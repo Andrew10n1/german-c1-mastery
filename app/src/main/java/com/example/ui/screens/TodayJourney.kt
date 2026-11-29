@@ -17,25 +17,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
-import com.example.ui.components.DomainHeroBand
-import com.example.ui.components.variedPillarHero
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
@@ -47,12 +40,21 @@ import com.example.ui.theme.LocalVibePalette
  * (the session player consumes that same order — a display-only reorder
  * would misrepresent the session that actually runs). The issue is dynamic
  * because its inputs are: the focus line (weakest pillar in words, from
- * the diagnostic snapshots), the lead beat's pillar imagery, the review
+ * the diagnostic snapshots), the lead beat's German title, the review
  * backlog line, and each beat's own controller reason. Two learners with
  * different weaknesses get different issues.
  *
- * Dominant element: the focus line + the first route item (large pillar
- * photograph, or large type when no photograph exists).
+ * Dominant element: the focus line + the first route item, set in large
+ * type. There is deliberately no photograph on the cover: the only images
+ * this layer could reach are the eight generic credited heroes rotated by
+ * hash (variedPillarHero), which cannot match the lesson — the device
+ * screenshot of 29 Nov 2026 showed a laboratory stock photo over a
+ * reading lesson ("Leseverstehen: Authentischer Kontext"). A beat carries
+ * no lesson imagery of its own (DailySessionBeat has no image field; the
+ * reading passage, media mission and authentic lesson carry none either),
+ * so the lead is a typographic cover: the German title is the largest
+ * thing on the screen. When lesson imagery exists one day, it — not a
+ * rotated generic hero — belongs here. (Visual-first de-text, 29 Nov 2026.)
  */
 
 /** Today's route shows three timed items, never an open-ended list. */
@@ -123,17 +125,20 @@ internal fun routeWhyToday(beat: DailySessionBeat): String =
     beat.controllerReason.ifBlank { "Fokus: ${beat.targetPillar.titleDe}" }
 
 /**
- * Today's route — the editorial issue's body. The lead beat dominates:
- * large pillar photograph (the strongest imagery follows the lead beat's
- * pillar, so a listening-led day looks listening-led), the session start
- * on the cover, and its reason as a standfirst underneath. Items 02/03 are
- * ruled text rows: number, sector · minutes, title, why today. A queue
- * longer than three items ends in one quiet "+ N weitere Einheiten" line.
+ * Today's route — the editorial issue's body. The lead beat is the cover
+ * story, set in type, never under a photograph: no lesson imagery exists
+ * at this layer (see the file header), so a photo here could only be a
+ * generic rotated hero that does not match the lesson. The lead carries
+ * the section kicker, the German title at headline size, its reason as a
+ * one-line standfirst, and the session start. Items 02/03 are ruled text
+ * rows in the National Geographic board manner: big numeral, sector ·
+ * minutes, title — no per-row explanation. A queue longer than three
+ * items ends in one quiet "+ N weitere Einheiten" line.
  *
- * Empty queue: an editorial moment, not a blank card — the composed cover
- * (hero_editorial_focus, already wired) with the directive's headline and
- * one next step (Entdecken). No photograph for the queue: the lead is set
- * in large type instead (type-led treatment, never a grey icon block).
+ * Empty queue: an editorial moment, not a card — the directive's headline
+ * in large type with its badge as a kicker, and one next step (Entdecken).
+ * No photograph, no explanatory sentence: the headline and the action
+ * already say what to do next.
  */
 @Composable
 internal fun TodayRoute(
@@ -150,88 +155,51 @@ internal fun TodayRoute(
     val hidden = queue.size - shown.size
     val routeMinutes = queue.sumOf { it.estimatedMinutes }
     val lead = shown.firstOrNull()
-    val hero = variedPillarHero(lead?.targetPillar, lead?.title.orEmpty())
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        if (lead != null && hero != null) {
+        if (queue.isEmpty()) {
+            // Typographic cover, no card: the badge is a kicker, the
+            // headline is the largest thing on the screen, Entdecken is
+            // the one next step. (Visual-first de-text, 29 Nov 2026:
+            // the DsHeroCard + pill + "Heute ist noch kein Pfad da …"
+            // sentence are gone — the sentence restated the action.)
+            if (emptyBadgeText.isNotBlank()) {
+                Text(
+                    text = emptyBadgeText.uppercase(),
+                    style = DsKickerStyle,
+                    color = palette.goldAccent
+                )
+            }
+            Text(
+                text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            DsGhostAction(
+                text = "Entdecken",
+                onClick = onExplore,
+                testTag = "empty_explore_btn"
+            )
+        } else if (lead != null) {
             Text(
                 text = "TODAY'S ROUTE · $routeMinutes MIN",
                 style = DsKickerStyle,
                 color = palette.textSecondary
             )
-            // The cover: the lead beat's pillar picks the photograph; the
-            // session length badge and the start action sit on it, so the
-            // primary action is in the first viewport.
-            DomainHeroBand(
-                hero = hero,
-                title = lead.title,
-                height = 264.dp,
-                badge = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
-                action = if (onStart != null && startLabel != null) {
-                    { HeroStartAction(label = startLabel, onClick = onStart) }
-                } else null
-            )
+            // The cover story in type: number · sector · minutes, the
+            // German title as the focal element, the engine's reason as
+            // a one-line standfirst, then the start action.
             Text(
-                text = routeWhyToday(lead),
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            shown.drop(1).forEachIndexed { i, beat -> RouteRow(index = i + 1, beat = beat) }
-            if (hidden > 0) {
-                Text(
-                    text = "+ $hidden weitere Einheiten",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = palette.textSecondary,
-                    modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
-                )
-            }
-        } else if (queue.isEmpty()) {
-            // No pillar hero for this queue (empty queue: no lead beat): the
-            // editorial brand graphic leads the cover instead of a bare
-            // gradient card. hero_editorial_focus was unreferenced anywhere
-            // in the main repo (verified by code search at HEAD d84940df);
-            // it is wired here rather than deleted. The file is a drawn
-            // graphic (dark ground, lime arc, 1600x640), not a photograph,
-            // so no photo credit applies and topArtCredit stays unset.
-            DsHeroCard(mood = DsMood.PRIMARY, topArt = R.drawable.hero_editorial_focus) {
-                if (emptyBadgeText.isNotBlank()) DsPill(text = emptyBadgeText, mood = DsMood.PRIMARY)
-                Text(
-                    text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
-                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-                Text(
-                    text = "Heute ist noch kein Pfad da — entdecke Artikel, Podcasts und Videos.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                DsGhostAction(
-                    text = "Entdecken",
-                    onClick = onExplore,
-                    testTag = "empty_explore_btn"
-                )
-            }
-        } else {
-            // Queue without a pillar photograph: type-led lead. The German
-            // title is the largest thing on the screen; no icon block.
-            Text(
-                text = "TODAY'S ROUTE · $routeMinutes MIN",
-                style = DsKickerStyle,
-                color = palette.textSecondary
-            )
-            Text(
-                text = "01 · ${lead!!.targetPillar.shortLabel}",
+                text = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
                 style = DsKickerStyle,
                 color = palette.goldAccent
             )
             Text(
                 text = lead.title,
-                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis
@@ -240,7 +208,7 @@ internal fun TodayRoute(
                 text = routeWhyToday(lead),
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             if (onStart != null && startLabel != null) {
@@ -264,7 +232,10 @@ internal fun TodayRoute(
     }
 }
 
-/** One subordinate route item: number, sector · minutes, title, why today. */
+/** One subordinate route item: number, sector · minutes, title. No
+ * per-row explanation — the board row is an index entry, not a card; the
+ * lead's standfirst already says why today. (Visual-first de-text,
+ * 29 Nov 2026: the routeWhyToday line under each of rows 02/03 is gone.) */
 @Composable
 private fun RouteRow(index: Int, beat: DailySessionBeat) {
     val palette = LocalVibePalette.current
@@ -302,42 +273,8 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Text(
-                    text = routeWhyToday(beat),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
         }
-    }
-}
-
-/** Primary action rendered inside the photographic cover: one tap to start. */
-@Composable
-private fun HeroStartAction(label: String, onClick: () -> Unit) {
-    val palette = LocalVibePalette.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .testTag("start_session_btn")
-            .semantics { contentDescription = label }
-            // DsShape.pill (29 Nov 2026, visual pass): the 48dp start action is a
-            // pill, not a circle — same rendering as CircleShape here, one token.
-            .clip(DsShape.pill)
-            .background(palette.primaryAccent)
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.onPrimaryAccent,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

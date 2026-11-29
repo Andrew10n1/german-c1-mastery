@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -241,8 +242,11 @@ fun ProfileScreen(
             LibraryArea("Verlauf", "Bearbeitete Inhalte"),
             LibraryArea("Meine Notizen", "Eigene Notizen"),
             LibraryArea("Wiederholung", "Geplante Wiederholungen")
-        ).forEach { area ->
-            DsGhostAction(text = "${area.label} — ${area.subtitle}", onClick = { onOpenLibraryArea(area.label) })
+        ).forEachIndexed { index, area ->
+            // 29 Nov 2026 (visual-first de-text): true divider-separated
+            // rows instead of centred ghost actions — no card chrome.
+            if (index > 0) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
+            LibraryRow(area = area, onClick = { onOpenLibraryArea(area.label) })
         }
 
         // Einstellungen: everything below configures, nothing here is an insight
@@ -328,8 +332,11 @@ fun ProfileScreen(
 
         DsCard {
             DsSectionHeader(title = "Gemini API")
+            // 29 Nov 2026 (visual-first de-text): one short line — the
+            // storage fact. The Firebase/billing sentences were cut here;
+            // restore them if the key-cost note is wanted back.
             Text(
-                text = "Firebase wird nicht verwendet. Dein persönlicher Gemini-Key wird verschlüsselt auf diesem Gerät gespeichert und direkt an Google gesendet. Abrechnung und Limits gelten für dein Google-Projekt.",
+                text = "Dein persönlicher Gemini-Key wird verschlüsselt auf diesem Gerät gespeichert und direkt an Google gesendet.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -432,7 +439,7 @@ fun ProfileScreen(
                 text = if (soundMuted) {
                     "Klang und Vibration aus. Die Lektionen selbst (Audio, Stimmen) bleiben unverändert."
                 } else {
-                    "Leise Bestätigungen, Phasen-Ticks und Welt-Ambiente begleiten die Sitzung. Stumm schaltbar, offline, gepaart mit Vibration."
+                    "Leise Bestätigungen, Phasen-Ticks und Welt-Ambiente begleiten die Sitzung."
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
@@ -748,7 +755,7 @@ fun ProfileScreen(
         DsCard {
             DsSectionHeader(title = "Deine Interessen")
             Text(
-                text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn. Du musst keine Inhalte selbst auswählen.",
+                text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -955,6 +962,40 @@ private data class LibraryArea(
     val subtitle: String
 )
 
+/**
+ * 29 Nov 2026 (visual-first de-text): one quiet library row — label left,
+ * count/detail right, separated from its neighbours by a hairline, no card
+ * chrome. Labels and subtitles are the existing strings, only re-laid-out.
+ */
+@Composable
+private fun LibraryRow(
+    area: LibraryArea,
+    onClick: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(onClick = onClick)
+            .padding(vertical = DsSpace.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        Text(
+            text = area.label,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+            color = palette.textPrimary,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = area.subtitle,
+            style = MaterialTheme.typography.labelMedium,
+            color = palette.textSecondary
+        )
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SavedWordsCard(
@@ -970,7 +1011,10 @@ private fun SavedWordsCard(
     val groups = remember(savedWords, groupIndex, now) {
         com.example.domain.vocabulary.SavedVocabularyCollections.group(savedWords, grouping, now)
     }
-    DsCard {
+    // 29 Nov 2026 (visual-first de-text): no card chrome — the Wortschatz
+    // list sits directly on the page as quiet divider-separated rows; the
+    // empty state is one short line, not a paragraph.
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         DsSectionHeader(
             title = "Mein Wortschatz",
             trailing = {
@@ -993,9 +1037,11 @@ private fun SavedWordsCard(
         )
         if (savedWords.isEmpty()) {
             Text(
-                text = "Tippe beim Lesen oder Hören ein Wort an und speichere seine Erklärung – hier sammelt sich dein persönlicher Wortschatz.",
+                text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+                color = palette.textSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         } else {
             // Collections view (feature review #7): group the flat list by real
@@ -1013,7 +1059,8 @@ private fun SavedWordsCard(
                         modifier = Modifier.padding(top = DsSpace.sm)
                     )
                 }
-                group.items.take(5).forEach { item ->
+                group.items.take(5).forEachIndexed { index, item ->
+                    if (index > 0) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
                 val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
                 var expanded by remember(item.word.id) { mutableStateOf(false) }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -1228,7 +1275,10 @@ private fun SelectablePill(
 private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportEngine.Report?) {
     if (report == null) return
     val palette = LocalVibePalette.current
-    DsCard {
+    // 29 Nov 2026 (visual-first de-text): no card chrome — a quiet editorial
+    // column on the page: headline + week pill as the focal element, plain
+    // divider-separated skill rows with counts (NatGeo-board style).
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = report.narrative.headlineDe,
@@ -1238,17 +1288,29 @@ private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportE
             )
             DsPill(text = "${report.windowWeeks} Wochen", mood = DsMood.NEUTRAL)
         }
-        report.narrative.linesDe.forEach { line ->
+        // Empty state (assessedSkillCount == 0): the engine's line is two
+        // sentences; only the first — the honest fact — is shown.
+        // With evidence, every narrative line is kept (each names a real
+        // finding), bullet-free and capped at two lines.
+        val linesToShow = if (report.assessedSkillCount == 0) {
+            report.narrative.linesDe.firstOrNull()?.let { listOf(firstSentence(it)) }.orEmpty()
+        } else {
+            report.narrative.linesDe
+        }
+        linesToShow.forEach { line ->
             Text(
-                text = "• $line",
+                text = line,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         }
         report.skills
             .filter { it.currentLevelPercent != null }
             .take(4)
-            .forEach { skill ->
+            .forEachIndexed { index, skill ->
+                if (index > 0) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
                 val level = skill.currentLevelPercent!!
                 val arrow = when (skill.trend.direction) {
                     com.example.domain.engine.ProgressionReportEngine.Direction.RISING -> "↑"
@@ -1292,4 +1354,13 @@ private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportE
             )
         }
     }
+}
+
+/**
+ * 29 Nov 2026 (visual-first de-text): first sentence of an existing engine
+ * line, verbatim — no invented words. Used for the empty-state one-liner.
+ */
+private fun firstSentence(line: String): String {
+    val first = line.substringBefore(". ").trim()
+    return if (first.endsWith(".")) first else "$first."
 }

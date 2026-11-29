@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +23,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
@@ -44,6 +44,11 @@ import com.example.ui.theme.LocalVibePalette
  * cards. Dominant element: the one collocation sentence due for review
  * (large Spectral), with its drill action. Everything else is a quiet
  * single-column list of text-led rows; nothing competes with the task.
+ *
+ * Visual-first de-text pass 29 Nov 2026: the review block's card box is
+ * removed — the due sentence sits on the bare canvas with a quiet rule
+ * under it; the header subtitle and the redundant review intros are cut.
+ * The German itself (expressions, examples, transfer prompt) is untouched.
  */
 @Composable
 fun UebenHubScreen(
@@ -70,8 +75,7 @@ fun UebenHubScreen(
         // practice choices start in the first viewport.
         com.example.ui.ds.DsScreenHeader(
             kicker = "Üben",
-            title = "Wähle deinen Fokus",
-            subtitle = "Gezielte Impulse für dein C1."
+            title = "Wähle deinen Fokus"
         )
 
         // Upgrade point 4: collocations and active vocabulary come back in review,
@@ -105,78 +109,76 @@ fun UebenHubScreen(
             val drillMinutes = (3 + (reviewSet.size * 3 + 1) / 2).coerceIn(4, 15)
             // One task, one focus: the review is text-led — no hero image
             // band competing with the sentence. The due expression is the
-            // dominant element on the whole hub.
-            DsCard(modifier = Modifier.testTag("uben_collocation_review"), contentPadding = 0.dp) {
-                Column(
-                    modifier = Modifier.padding(DsSpace.md),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
+            // dominant element on the whole hub. Visual-first 29 Nov 2026:
+            // no card box around it — the sentence sits on the bare canvas.
+            Column(
+                modifier = Modifier.testTag("uben_collocation_review"),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                Text(
+                    "KOLLOKATIONEN · HEUTE IM REVIEW",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
+                Text(
+                    "${reviewSet.size} Wendungen",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                if (!reviewOpen) {
+                    // One problem at a time: the first due expression, set
+                    // large in Spectral with its example sentence.
                     Text(
-                        "KOLLOKATIONEN · HEUTE IM REVIEW",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
+                        reviewSet.first().expression,
+                        style = DsArticleTitle,
+                        color = palette.textPrimary
                     )
-                    Text(
-                        "${reviewSet.size} Wendungen · erst abrufen, dann selbst anwenden",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                    if (!reviewOpen) {
-                        // One problem at a time: the first due expression, set
-                        // large in Spectral with its example sentence.
-                        Text(
-                            reviewSet.first().expression,
-                            style = DsArticleTitle,
-                            color = palette.textPrimary
-                        )
-                        reviewSet.first().naturalExampleDe?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
-                    } else {
-                        Text(
-                            "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                        reviewSet.forEach { entry ->
-                            Column(modifier = Modifier.padding(top = DsSpace.xs), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(
-                                    entry.expression,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
-                                )
-                                val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
-                                if (meta.isNotBlank()) {
-                                    Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                                }
-                                entry.naturalExampleDe?.let {
-                                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                                }
+                    reviewSet.first().naturalExampleDe?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
+                } else {
+                    reviewSet.forEach { entry ->
+                        Column(modifier = Modifier.padding(top = DsSpace.xs), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                entry.expression,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            val meta = listOfNotNull(entry.typeDe, entry.domainDe).joinToString(" · ")
+                            if (meta.isNotBlank()) {
+                                Text(meta, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            }
+                            entry.naturalExampleDe?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
                         }
-                        transfer?.let { task ->
-                            Spacer(modifier = Modifier.height(DsSpace.xs))
-                            Text(
-                                task.promptDe,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textPrimary,
-                                modifier = Modifier.testTag("uben_collocation_transfer")
-                            )
-                        }
                     }
-                    com.example.ui.ds.DsGlowButton(
-                        text = "Drill starten · $drillMinutes Min",
-                        onClick = onStartDrill,
-                        icon = AppIcon.PLAY,
-                        testTag = "uben_drill_start"
-                    )
-                    DsGhostAction(
-                        text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
-                        onClick = { reviewOpen = !reviewOpen },
-                        testTag = "uben_collocation_toggle"
-                    )
+                    transfer?.let { task ->
+                        Spacer(modifier = Modifier.height(DsSpace.xs))
+                        Text(
+                            task.promptDe,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("uben_collocation_transfer")
+                        )
+                    }
                 }
+                com.example.ui.ds.DsGlowButton(
+                    text = "Drill starten · $drillMinutes Min",
+                    onClick = onStartDrill,
+                    icon = AppIcon.PLAY,
+                    testTag = "uben_drill_start"
+                )
+                DsGhostAction(
+                    text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
+                    onClick = { reviewOpen = !reviewOpen },
+                    testTag = "uben_collocation_toggle"
+                )
             }
+            // Quiet rule, not a box edge: closes the focal block before
+            // the quiet list of areas below.
+            Spacer(modifier = Modifier.height(DsSpace.md))
+            HorizontalDivider(color = palette.borderStroke)
         }
 
         // Spontaneous speaking is the conversation entry, not a second hero:
@@ -199,12 +201,11 @@ fun UebenHubScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    "Frei antworten und Feedback bekommen · Ohne Vorbereitung · C1",
+                    "Ohne Vorbereitung · C1",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
                 )
             }
-            DsIconChip(icon = AppIcon.PLAY, mood = DsMood.PRIMARY, size = 48.dp)
         }
 
         DsSectionHeader(title = "Weitere Bereiche")

@@ -400,7 +400,7 @@ fun SessionPlayerScreen(
                                 kind = com.example.ui.ds.DsStateKind.EMPTY,
                                 title = if (queue.isEmpty()) "Keine Aufgaben bereit" else "Sitzung wird vorbereitet",
                                 body = if (queue.isEmpty()) {
-                                    "Dein Lernstand liefert gerade keine passenden Schritte. Kehre zu Heute zurück – dort baut der Coach den Plan neu auf."
+                                    "Dein Lernstand liefert gerade keine passenden Schritte."
                                 } else {
                                     "Die ersten Schritte werden zusammengestellt."
                                 },
@@ -601,11 +601,6 @@ fun SessionPlayerScreen(
                                             text = "Pausiert",
                                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                             color = palette.textPrimary
-                                        )
-                                        Text(
-                                            text = "Dein Fortschritt bleibt erhalten. Mach weiter, wenn du bereit bist.",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = palette.textSecondary
                                         )
                                         DsGlowButton(
                                             text = "Weiter lernen",

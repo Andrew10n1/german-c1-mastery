@@ -68,7 +68,6 @@ import com.example.ui.components.ReadingContext
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.domainHero
 import com.example.ui.components.WordMeaningSheet
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -458,10 +457,6 @@ fun ArticleReaderOverlay(
                             .height(1.dp)
                             .background(palette.textSecondary.copy(alpha = 0.18f))
                     )
-                    // §13.1 controls (text size, bookmark, notes, immersion)
-                    // live in the contextual drawer now — the header stays
-                    // one quiet row so nothing competes with the text (§3.4).
-                    // All test tags survive unchanged, inside the drawer.
                 }
             }
             Column(
@@ -586,20 +581,14 @@ fun ArticleReaderOverlay(
                                 wrapInStageSurface = false,
                                 modifier = Modifier.testTag("article_masthead"),
                                 headerExtra = {
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                    ) {
-                                        DsPill(
-                                            text = "Volltext · Wörter antippbar",
-                                            mood = DsMood.PRIMARY,
-                                            modifier = Modifier.weight(1f, fill = false)
-                                        )
-                                        DsPill(
-                                            text = "~$readingMinutes Min",
-                                            mood = DsMood.NEUTRAL,
-                                            modifier = Modifier.weight(1f, fill = false)
-                                        )
-                                        if (state.fromCache) {
+                                    // Only real status survives under the
+                                    // masthead: the reading time already lives
+                                    // in the source line, and the words are
+                                    // tappable without a pill saying so.
+                                    if (state.fromCache) {
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                        ) {
                                             DsPill(
                                                 text = "Offline gespeichert",
                                                 mood = DsMood.SECONDARY,
@@ -620,20 +609,15 @@ fun ArticleReaderOverlay(
                                     // resource hero; when it is the same, the credited
                                     // stage above already renders it — never duplicate.
                                     article.imageUrl?.takeIf { it != state.resource.imageUrl }?.let { imageUrl ->
-                                        DsCard {
-                                            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                                coil.compose.AsyncImage(
-                                                    model = imageUrl,
-                                                    contentDescription = "Titelbild des Originalartikels: ${article.title}",
-                                                    modifier = Modifier.fillMaxWidth()
-                                                )
-                                                Text(
-                                                    text = "Titelbild der Originalseite · „Original öffnen“ für den vollständigen Beitrag",
-                                                    style = MaterialTheme.typography.labelSmall,
-                                                    color = palette.textSecondary
-                                                )
-                                            }
-                                        }
+                                        // The publisher's own lead image, shown
+                                        // bare: the full-bleed stage above
+                                        // already carries the credit, and the
+                                        // image needs no caption explaining it.
+                                        coil.compose.AsyncImage(
+                                            model = imageUrl,
+                                            contentDescription = "Titelbild des Originalartikels: ${article.title}",
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
                                     }
                                 }
                             )
@@ -1029,13 +1013,10 @@ private fun ArticleContextDrawer(
                                 color = palette.textSecondary
                             )
                         }
-                        WordLookupUiState.Idle -> {
-                            Text(
-                                text = "Tippe ein Wort im Text an — Bedeutung, Beispiel und Satz erscheinen hier, ohne dass du deine Stelle verlierst.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
+                        // Idle shows nothing: the drawer opens onto the
+                        // lookup, not onto a paragraph about the drawer.
+                        // The words in the article are the instruction.
+                        WordLookupUiState.Idle -> Unit
                     }
                     // Satz — the tapped sentence, words still tappable, the
                     // tapped word highlighted; translation on demand, never
@@ -1084,12 +1065,6 @@ private fun ArticleContextDrawer(
                                 }
                             }
                         }
-                    } else {
-                        Text(
-                            text = "Tippe ein Wort im Text an — der Satz erscheint hier mit Übersetzung.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
                     }
                     // Lesen — the reader tools, moved out of the persistent
                     // toolbar. Same behaviour and test tags as before.

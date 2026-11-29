@@ -33,7 +33,6 @@ import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.SceneStageBackdrop
-import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalReducedMotion
@@ -46,11 +45,14 @@ import com.example.ui.theme.reducedDuration
  * innovation run; recon `files/innovation/recon-opening-motion.md` §A4).
  *
  * The first screen of a fresh session, before the first beat: the lesson's
- * real German sentence as hero (large serif), the pillar + phase, the "why
- * this step" lines naming the real weakness (session objective,
- * controller reason, dominant error archetype), session meta, and one
- * action — "Beginnen". No progress bar, no controls row, no waveform, no
- * bottom "Weiter": the cover IS the first screen.
+ * real German sentence as hero (large serif), the pillar + phase kicker
+ * (the cover's dateline), one short "why this step" line naming the real
+ * weakness (session objective, else controller reason, else dominant error
+ * archetype), the session meta line, and one action — "Beginnen". No beat
+ * title, no "Warum dieser Schritt?" label, no briefing copy: the sentence
+ * leads, the way a magazine cover leads with its headline. No progress bar,
+ * no controls row, no waveform, no bottom "Weiter": the cover IS the first
+ * screen.
  *
  * This is a WEAKNESS-LED cover: title + art alone is below the bar. If the
  * weakness data is absent, the cover shows the sentence + session objective
@@ -106,14 +108,18 @@ fun SessionCover(
         }
     }
 
-    // The "why this step" lines — all real repo content, nothing invented:
-    // the session objective, the controller's reason for this beat, and the
-    // dominant error archetype (the "Wichtigste Korrektur" line reuses the
-    // completion card's own wording, DailyBeatTransferCards.kt).
+    // The one "why this step" line — all real repo content, nothing invented:
+    // the session objective first, else the controller's reason for this
+    // beat, else the dominant error archetype (the "Wichtigste Korrektur"
+    // line reuses the completion card's own wording,
+    // DailyBeatTransferCards.kt). One line only — the cover is a magazine
+    // cover, not a briefing; the second and third lines never render.
     val objective = beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }
     val reason = beat.controllerReason.takeIf { it.isNotBlank() }
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
-    val hasWhy = objective != null || reason != null || archetypeLabel != null
+    val whyLine: String? = objective
+        ?: reason
+        ?: archetypeLabel?.let { "Wichtigste Korrektur: $it" }
 
     val kicker = buildString {
         append(beat.targetPillar.shortLabel.uppercase())
@@ -190,17 +196,11 @@ fun SessionCover(
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = palette.primaryAccent
                     )
-                    // The beat title orients the cover (which lesson this
-                    // sentence comes from) — omitted when the hero sentence
-                    // already IS the title, so it is never duplicated.
-                    if (heroSentence.trim() != beat.title.trim()) {
-                        Text(
-                            text = beat.title,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = palette.textSecondary
-                        )
-                    }
                     // Hero sentence — large serif, fully legible on frame one.
+                    // The beat title is gone: the kicker (pillar · phase)
+                    // already orients the cover, and the hero sentence IS
+                    // the lesson's sentence — a second German line above it
+                    // was a duplicate headline, not orientation.
                     Text(
                         text = heroSentence,
                         style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 38.sp),
@@ -210,40 +210,16 @@ fun SessionCover(
                 }
 
                 // Why this step, why now, for this learner — the intelligent
-                // part of the cover. The label renders only when at least
-                // one real line exists; a bare label over nothing is chrome.
-                if (hasWhy) {
-                    Column(
-                        modifier = Modifier.testTag("session_cover_why"),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                    ) {
-                        Text(
-                            text = "Warum dieser Schritt?",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
-                        )
-                        objective?.let {
-                            Text(
-                                text = it,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textPrimary
-                            )
-                        }
-                        reason?.let {
-                            Text(
-                                text = it,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
-                        archetypeLabel?.let {
-                            Text(
-                                text = "Wichtigste Korrektur: $it",
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                color = palette.accentFor(DsMood.GOLD)
-                            )
-                        }
-                    }
+                // part of the cover, in one short line. No "Warum dieser
+                // Schritt?" label: the line itself is the reason, and a
+                // label over a single line is chrome.
+                whyLine?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary,
+                        modifier = Modifier.testTag("session_cover_why")
+                    )
                 }
 
                 // Session meta — the header's own format, once.

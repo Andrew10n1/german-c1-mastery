@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +23,6 @@ import com.example.domain.engine.CoachDebriefEngine
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -48,6 +48,17 @@ import com.example.ui.theme.LocalVibePalette
  * where a session produced no observation for a concept; nothing is invented.
  * Per-concept engine fields and dated plan items are an engine task, not a
  * presentation task — see the lane log.
+ *
+ * Visual-first de-text (29 Nov 2026): the five glass cards are gone — the
+ * verdict, the four readings, the plan, the next session and the response
+ * are open sections separated by quiet rules, the way the Dweller/NatGeo
+ * references compose (one focal element leads, no card dashboard). Cut:
+ * the "Für die nächste Session" line (the next-session section says the
+ * same), "Du kannst jederzeit Einfluss auf dein Training nehmen." (it
+ * restates the section question) and "Du kannst deine Antwort jederzeit
+ * ändern." (the "Antwort ändern" action says it). Kept verbatim: the
+ * verdict, the strength line, all four readings, all plan rows, the next
+ * session summary, the saved-answer line, every button.
  */
 @Composable
 fun CoachDebriefScreen(
@@ -83,7 +94,7 @@ fun CoachDebriefScreen(
     LaunchedEffect(debrief) { current = debrief }
 
     // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure
-    // and section rhythm like the other hub screens. The celebration card
+    // and section rhythm like the other hub screens. The celebration
     // stays the screen's header; no second DsScreenHeader is added.
     DsScreen(modifier = modifier) {
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
@@ -91,29 +102,29 @@ fun CoachDebriefScreen(
         // keeps the verdict only. No ring, no minute/area pills: the session
         // length and the count of assessed skills do not change what the
         // learner does next (§1.6). The strongest moment leads, in words.
-        DsCard {
-            Box {
-                FocusCelebration(
-                    headline = "Du hast Fortschritte gemacht.",
-                    modifier = Modifier.matchParentSize(),
-                    onFinished = { /* bloom is one-shot; the card remains */ }
+        // No card: the bloom + serif verdict lead the screen on their own.
+        Box {
+            FocusCelebration(
+                headline = "Du hast Fortschritte gemacht.",
+                modifier = Modifier.matchParentSize(),
+                onFinished = { /* bloom is one-shot; the verdict remains */ }
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
+                Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                Text(
+                    current.feedback.strength,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
-                    Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text(
-                        current.feedback.strength,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary
-                    )
-                }
             }
         }
 
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
+
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
-        DsCard {
-            DsSectionHeader(title = "VIER LESARTEN DEINER SESSION")
+        DsSectionHeader(title = "VIER LESARTEN DEINER SESSION")
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",
@@ -141,23 +152,22 @@ fun CoachDebriefScreen(
                     ?: "Keine Ausdrücke zum Wiederholen in dieser Session.",
                 palette = palette
             )
-        }
+
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
         // The plan — the next three actions. CoachPlanItem carries no date, so
         // the plan is dated to the next session as a whole (see
         // nextSessionSummaryDe below), not per item.
-        DsCard {
-            DsSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
-            Text("Für die nächste Session", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-            current.plan.take(3).forEachIndexed { index, item ->
-                PlanRow(index = index + 1, item = item)
-            }
+        DsSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
+        current.plan.take(3).forEachIndexed { index, item ->
+            PlanRow(index = index + 1, item = item)
         }
 
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
+
         // Next session plan
-        DsCard {
-            DsSectionHeader(title = "NÄCHSTE SESSION")
-            Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        DsSectionHeader(title = "NÄCHSTE SESSION")
+        Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             if (!adjustmentSummaryDe.isNullOrBlank()) {
                 Text(
                     adjustmentSummaryDe,
@@ -171,11 +181,11 @@ fun CoachDebriefScreen(
                     current.assessedSkills.forEach { skill -> DsPill(text = skill.labelDe, mood = DsMood.SECONDARY) }
                 }
             }
-        }
+
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
         // Learner can respond (§7.19)
-        DsCard {
-            DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
+        DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
             if (answered && linkedResponse != null) {
                 val answerDe = when {
                     linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
@@ -187,14 +197,8 @@ fun CoachDebriefScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.accentFor(DsMood.SUCCESS)
                 )
-                Text(
-                    "Du kannst deine Antwort jederzeit ändern.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
                 DsGhostAction(text = "Antwort ändern", onClick = { answered = false })
             } else {
-            Text("Du kannst jederzeit Einfluss auf dein Training nehmen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             if (!showAdjust && !showDisagree) {
                 DsGlowButton(text = "Ja, klingt gut", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
@@ -233,7 +237,6 @@ fun CoachDebriefScreen(
                 }, enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY)
             }
             }
-        }
 
         DsGlowButton(text = "Zurück zur Heute-Ansicht", onClick = onClose, mood = DsMood.NEUTRAL)
     }

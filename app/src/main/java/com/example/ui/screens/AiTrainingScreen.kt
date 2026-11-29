@@ -1,7 +1,10 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -14,12 +17,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ui.ArenaMode
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
 import com.example.ui.TutorStreamUiState
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
@@ -27,6 +30,7 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
@@ -52,6 +56,17 @@ import com.example.ui.theme.SpectralReadingFamily
  * single current turn (no turn history exists), so there is no chat wall
  * to delete — the change is presentational: one focused coach turn as
  * the centrepiece, the answer field beneath it, waiting.
+ *
+ * Visual-first de-text (29 Nov 2026): the two glass cards are gone — the
+ * drills and the tutor are open sections separated by one quiet rule, the
+ * way the Dweller/NatGeo references compose (imagery and one focal element
+ * lead, no card dashboard). Cut: the header subtitle (it restated the
+ * section header), the idle drills intro paragraph, and the "Frag den
+ * Coach" paragraph (the header + input + button already say what to do).
+ * Kept verbatim: the German prompt, the options, the "WARUM DAS STIMMT"
+ * explanation, the coach's question, every button. Error strings are
+ * capped at two lines (presentational only — the message itself, and the
+ * underlying English-AI-error bug, belong to another lane).
  */
 @Composable
 fun AiTrainingScreen(
@@ -95,14 +110,14 @@ fun AiTrainingScreen(
 
         DsScreenHeader(
             kicker = "KI-Training",
-            title = "Trainiere deine Fehler.",
-            subtitle = "Drills zu deinen häufigsten Fehlern — und Antworten mit Begründung."
+            title = "Trainiere deine Fehler."
         )
 
         // ---- AI drills ----
-        DsCard {
+        // No card: one open section, the German prompt as the focal element.
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             DsSectionHeader(title = "KI-DRILLS ZU DEINEN FEHLERN")
-            // Generation status drives the card; the quiz itself comes from arenaState
+            // Generation status drives the section; the quiz itself comes from arenaState
             // (generateAdaptiveAiDrills hands its items to startArenaSession).
             val arena = arenaState
             when {
@@ -117,7 +132,7 @@ fun AiTrainingScreen(
                         DsGhostAction(text = "Neue Drills generieren", onClick = onGenerateDrills)
                     } else {
                         Text(
-                            "Aufgabe ${arena.questionNumber}/${arena.totalQuestions}",
+                            "Aufgabe ${arena.questionNumber}/${arena.totalQuestions} · ${arena.correctInSession} richtig",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.accentFor(DsMood.PRIMARY)
                         )
@@ -172,7 +187,13 @@ fun AiTrainingScreen(
                     }
                 }
                 drillGenState is DrillGenUiState.Error -> {
-                    Text(drillGenState.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                    Text(
+                        drillGenState.message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.warningRed,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
                     DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
                 }
                 drillGenState is DrillGenUiState.Loading -> Text(
@@ -181,11 +202,6 @@ fun AiTrainingScreen(
                     color = palette.textSecondary
                 )
                 drillGenState is DrillGenUiState.Idle -> {
-                    Text(
-                        "Der Coach erstellt dir Übungen genau zu deinem häufigsten Fehlertyp — auf Basis deiner bewerteten Antworten.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
                     DsGlowButton(text = "Drills generieren", onClick = onGenerateDrills, mood = DsMood.PRIMARY)
                 }
                 else -> {
@@ -195,20 +211,21 @@ fun AiTrainingScreen(
             }
         }
 
+        // One quiet rule between the two sections — no second box.
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
+
         // ---- Socratic tutor ----
         // §3.5 (29 Nov 2026, W6a): one question at a time, and the coach
         // waits. The coach's current turn is the centrepiece — a single
         // question to answer, not a lecture in a bubble — and the input
         // beneath it is the learner's answer, not a chat box. The state
         // holds one turn only, so nothing scrolls away into a history.
-        DsCard {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             DsSectionHeader(title = "FRAG DEN COACH")
             when (val t = tutorState) {
-                is TutorStreamUiState.Idle -> Text(
-                    "Stell eine Frage zu deinen Fehlern, Grammatik oder Strategie — der Coach antwortet mit einer Gegenfrage, nicht mit einem Vortrag. Antworte, dann fragt er weiter.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                // No intro paragraph: the header, the input and the button
+                // already say what to do. (Visual-first de-text, 29 Nov 2026.)
+                is TutorStreamUiState.Idle -> Unit
                 is TutorStreamUiState.Loading -> Text("Der Coach denkt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 is TutorStreamUiState.Streaming -> {
                     Text(
@@ -226,7 +243,13 @@ fun AiTrainingScreen(
                     )
                     Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
                 }
-                is TutorStreamUiState.Error -> Text(t.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                is TutorStreamUiState.Error -> Text(
+                    t.message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.warningRed,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
             // (Bug scan A-08, 29 Nov 2026.) The question was plain
             // remember, so rotation discarded a half-typed question.

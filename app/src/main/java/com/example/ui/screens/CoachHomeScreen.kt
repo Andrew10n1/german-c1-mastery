@@ -18,7 +18,6 @@ import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.components.C1RadarChart
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
@@ -59,6 +58,16 @@ import java.util.Locale
  * onOpenProfile, storyArcs, accentStyle) are kept for that contract:
  * Profile is reached from the quiet dock, and the story lives where the
  * reader meets it.
+ *
+ * Visual-first de-text (29 Nov 2026): the last three glass boxes are gone —
+ * the adaptive-prep skeleton, the prep error and the radar chart all render
+ * unboxed. The radar is now the screen's open visual under "Deine Säulen",
+ * the way the NatGeo board lets one image lead. Nothing else cut: this
+ * file already went through the W1 editorial redesign (masthead, one-line
+ * focus, route, quiet foot links), so there was no explanatory prose left
+ * to remove — every remaining line is a count, a status or a decision.
+ * NOTE: despite the name, this file renders the Heute home screen
+ * (MainActivity wires it to the Heute destination); the name is pre-existing.
  */
 @Composable
 fun CoachHomeScreen(
@@ -238,18 +247,14 @@ fun CoachHomeScreen(
 
         // Adaptive task preparation states
         if (isAdaptiveTaskPreparing) {
-            DsCard {
-                DsSkeletonLines(lineCount = 3)
-            }
+            DsSkeletonLines(lineCount = 3)
         }
         adaptiveTaskPreparationError?.let { error ->
-            DsCard {
-                DsStateView(
-                    kind = DsStateKind.ERROR,
-                    title = "Vorbereitung fehlgeschlagen",
-                    body = error
-                )
-            }
+            DsStateView(
+                kind = DsStateKind.ERROR,
+                title = "Vorbereitung fehlgeschlagen",
+                body = error
+            )
         }
 
         // Skill map (28 Nov 2026, visual pass, worker B): the six-pillar radar
@@ -262,12 +267,10 @@ fun CoachHomeScreen(
         // a dashboard widget.
         if (controlState.pillarSnapshots.isNotEmpty()) {
             DsSectionHeader(title = "Deine Säulen")
-            DsCard(contentPadding = DsSpace.md) {
-                C1RadarChart(
-                    snapshots = controlState.pillarSnapshots,
-                    modifier = Modifier.testTag("c1RadarChart")
-                )
-            }
+            C1RadarChart(
+                snapshots = controlState.pillarSnapshots,
+                modifier = Modifier.testTag("c1RadarChart")
+            )
         }
 
         // Quiet foot links replace the 2x2 action grid (29 Nov 2026, W1):
