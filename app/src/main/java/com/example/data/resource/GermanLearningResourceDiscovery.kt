@@ -27,6 +27,8 @@ private const val MAX_FEED_BYTES = 1_000_000
 /** Long podcast feeds are cut at a clean item boundary instead of being rejected. */
 private const val MAX_FEED_HARD_BYTES = 8_000_000
 private const val MAX_FEED_ITEMS = 60
+/** D23 (29 Nov 2026): at most this many manual redirect hops per feed fetch. */
+private const val MAX_FEED_REDIRECTS = 5
 
 internal fun truncateFeedAtItemBoundary(xml: String, maxItems: Int = MAX_FEED_ITEMS): String {
     var idx = -1
@@ -620,13 +622,20 @@ object GermanLearningResourceDiscovery {
         return result.distinctBy { it.url }.take(30)
     }
 
+    // D23 (29 Nov 2026): feed.id comes from the bundled asset JSON and was
+    // used raw as a filename — a crafted id containing "/" or ".." could
+    // write the feed cache outside learning_resource_feeds/. Same rule as
+    // ContentDropManager.sanitized(): only [A-Za-z0-9._-] survives.
+    private fun sanitizedFeedId(feedId: String): String =
+        feedId.replace(Regex("[^A-Za-z0-9._-]"), "_")
+
     private suspend fun fetchFeed(
         context: Context,
         feed: ResourceFeed,
         forceRefresh: Boolean = false
     ): Result<List<GermanLearningResource>> = withContext(Dispatchers.IO) {
         val directory = File(context.cacheDir, "learning_resource_feeds").apply { mkdirs() }
-        val cache = File(directory, "${feed.id}.xml")
+        val cache = File(directory, "${sanitizedFeedId(feed.id)}.xml")
         if (!forceRefresh && cache.exists() && System.currentTimeMillis() - cache.lastModified() < CACHE_TTL_MS) {
             runCatching { parseFeed(cache.readText(), feed) }
                 .getOrNull()
@@ -635,13 +644,7 @@ object GermanLearningResourceDiscovery {
         }
 
         val networkResult = runCatching {
-            val connection = (URL(feed.feedUrl).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 8_000
-                readTimeout = 10_000
-                instanceFollowRedirects = true
-                setRequestProperty("User-Agent", "GermanC1LearningController/1.0")
-                setRequestProperty("Accept", "application/rss+xml, application/rdf+xml, application/xml, text/xml")
-            }
+            val connection = openFeedConnection(feed)
             try {
                 if (connection.responseCode !in 200..299) {
                     error("HTTP ${connection.responseCode} beim Laden von ${feed.name}.")
@@ -675,6 +678,43 @@ object GermanLearningResourceDiscovery {
             if (!stale.isNullOrEmpty()) return@withContext Result.success(stale.map { it.copy(origin = ResourceOrigin.STALE_FEED) })
         }
         Result.failure(networkResult.exceptionOrNull() ?: IllegalStateException("Ressourcenfeed nicht verfügbar."))
+    }
+
+    /**
+     * D23 (29 Nov 2026): feed redirects used to be followed blindly
+     * (instanceFollowRedirects = true), so a feed host could redirect the
+     * app to an arbitrary host's body. Redirects are now followed manually
+     * (at most MAX_FEED_REDIRECTS hops), re-validating every hop the same
+     * way validatedArticleUrl validates article URLs: https only, host in
+     * feed.allowedHosts. A redirect to an unlisted host (or off HTTPS, or
+     * past the hop limit, or without a Location) fails the fetch and the
+     * stale cache is served instead. The initial URL's host is validated
+     * too. Only a non-redirect response is returned; the caller's
+     * responseCode check still rejects 4xx/5xx.
+     */
+    private fun openFeedConnection(feed: ResourceFeed): HttpURLConnection {
+        var current = runCatching { URI(feed.feedUrl) }.getOrNull()
+            ?: error("Feed-URL ungültig: ${feed.feedUrl}")
+        repeat(MAX_FEED_REDIRECTS + 1) {
+            require(current.scheme.equals("https", ignoreCase = true)) { "Feed-URL muss HTTPS sein." }
+            val host = current.host?.lowercase(Locale.ROOT)
+                ?: error("Feed-URL ohne Host: $current")
+            require(host in feed.allowedHosts) { "Feed-Host nicht freigegeben: $host" }
+            val connection = (URL(current.toASCIIString()).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8_000
+                readTimeout = 10_000
+                instanceFollowRedirects = false
+                setRequestProperty("User-Agent", "GermanC1LearningController/1.0")
+                setRequestProperty("Accept", "application/rss+xml, application/rdf+xml, application/xml, text/xml")
+            }
+            val code = connection.responseCode
+            if (code !in 300..399) return connection
+            val location = connection.getHeaderField("Location")
+            connection.disconnect()
+            if (location.isNullOrBlank()) error("Feed-Weiterleitung ohne Ziel (${feed.name}).")
+            current = current.resolve(location)
+        }
+        error("Zu viele Weiterleitungen beim Laden von ${feed.name}.")
     }
 
     private fun relevanceScore(resource: GermanLearningResource, plan: AdaptiveRemediationPlan): Int {

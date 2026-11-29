@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -13,6 +14,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.datastore.preferences.SharedPreferencesMigration
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.ConcurrentHashMap
 
@@ -142,9 +144,14 @@ object VideoPlaybackPrefs {
     internal fun legacyPositionKey(resourceKey: String) =
         longPreferencesKey("video_pos_${resourceKey.hashCode().toUInt().toString(16)}")
 
+    // D24 (29 Nov 2026): data.first() throws on a corrupt store (e.g. a
+    // torn write on process kill), so every reader degraded to a throw
+    // instead of its default. The standard DataStore corruption handling —
+    // catch and emit emptyPreferences() — makes a corrupt store read as
+    // "no values yet" (0 / null / "") instead of crashing the caller.
     suspend fun read(dataStore: DataStore<Preferences>, resourceKey: String): Long {
         val currentKey = positionKey(resourceKey)
-        val values = dataStore.data.first()
+        val values = dataStore.data.catch { emit(emptyPreferences()) }.first()
         return values[currentKey] ?: values[legacyPositionKey(resourceKey)] ?: 0L
     }
 
@@ -176,8 +183,10 @@ object PodcastMomentPrefs {
     internal fun savedAtKey(episodeKey: String) =
         longPreferencesKey("pod_moment_at_sha256_${episodeKey.sha256Hex()}")
 
+    // D24 (29 Nov 2026): see VideoPlaybackPrefs.read — a corrupt store now
+    // reads as "no saved moment" instead of throwing.
     suspend fun read(dataStore: DataStore<Preferences>, episodeKey: String): PodcastSavedMoment? {
-        val values = dataStore.data.first()
+        val values = dataStore.data.catch { emit(emptyPreferences()) }.first()
         val positionMs = values[positionKey(episodeKey)] ?: return null
         return PodcastSavedMoment(
             positionMs = positionMs,
@@ -208,15 +217,17 @@ object PodcastMomentPrefs {
 object DraftPrefs {
     fun seen(cardId: String) = longPreferencesKey("seen:$cardId")
 
+    // D24 (29 Nov 2026): see VideoPlaybackPrefs.read — a corrupt store now
+    // reads as "never seen" / "no draft" instead of throwing.
     suspend fun readSeen(dataStore: DataStore<Preferences>, cardId: String): Long =
-        dataStore.data.first()[seen(cardId)] ?: 0L
+        dataStore.data.catch { emit(emptyPreferences()) }.first()[seen(cardId)] ?: 0L
 
     suspend fun writeSeen(dataStore: DataStore<Preferences>, cardId: String, timestamp: Long) {
         dataStore.edit { it[seen(cardId)] = timestamp }
     }
 
     suspend fun readDraft(dataStore: DataStore<Preferences>, key: String): String =
-        dataStore.data.first()[stringPreferencesKey(key)] ?: ""
+        dataStore.data.catch { emit(emptyPreferences()) }.first()[stringPreferencesKey(key)] ?: ""
 
     suspend fun writeDraft(dataStore: DataStore<Preferences>, key: String, value: String) {
         dataStore.edit { it[stringPreferencesKey(key)] = value }

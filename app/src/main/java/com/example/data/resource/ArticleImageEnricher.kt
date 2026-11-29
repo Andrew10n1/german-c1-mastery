@@ -1,7 +1,8 @@
 package com.example.data.resource
 
 import kotlinx.coroutines.CancellationException
-import java.util.concurrent.ConcurrentHashMap
+import java.util.Collections
+import java.util.LinkedHashMap
 
 /**
  * Write-back bridge for topic imagery. The article lesson projection is
@@ -14,17 +15,39 @@ import java.util.concurrent.ConcurrentHashMap
  * Honesty rules enforced here: only the publisher's own declared image URL
  * (https) ever enters the cache - never a stock substitute - and sources
  * that require visiting the provider (preferOriginal) are never fetched.
+ *
+ * D27 (29 Nov 2026): the cache was an unbounded ConcurrentHashMap and a
+ * "no image" verdict was cached forever (process lifetime). It is now an
+ * access-ordered LRU capped at MAX_ENTRIES, and a NO_IMAGE entry expires
+ * after NO_IMAGE_TTL_MS so a publisher adding an og:image later in the
+ * same session is picked up on the next warm(). Positive entries never
+ * expire — publisher images are stable — the LRU bounds them instead.
  */
 object ArticleImageEnricher {
     private const val NO_IMAGE = ""
-    private val images = ConcurrentHashMap<String, String>()
+    private const val MAX_ENTRIES = 200
+    private const val NO_IMAGE_TTL_MS = 60L * 60 * 1000
+
+    private data class Entry(val url: String, val storedAtMs: Long)
+
+    private val images: MutableMap<String, Entry> = Collections.synchronizedMap(
+        object : LinkedHashMap<String, Entry>(16, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Entry>?): Boolean =
+                size > MAX_ENTRIES
+        }
+    )
 
     /** The harvested publisher image for a resource, or null when none is known. */
     fun cachedImageUrl(resourceId: String): String? =
-        images[resourceId]?.takeIf { it != NO_IMAGE }
+        images[resourceId]?.url?.takeIf { it != NO_IMAGE }
 
     /** True once a resource was fetched (with or without a resulting image). */
-    fun isResolved(resourceId: String): Boolean = images.containsKey(resourceId)
+    fun isResolved(resourceId: String): Boolean {
+        val entry = images[resourceId] ?: return false
+        // An expired "no image" verdict is unresolved: the next warm() retries it.
+        if (entry.url == NO_IMAGE && System.currentTimeMillis() - entry.storedAtMs > NO_IMAGE_TTL_MS) return false
+        return true
+    }
 
     /**
      * Fetch and cache the og:image for each eligible resource. Idempotent;
@@ -38,7 +61,7 @@ object ArticleImageEnricher {
         }
     ) {
         for (resource in resources) {
-            if (images.containsKey(resource.id)) continue
+            if (isResolved(resource.id)) continue
             if (resource.preferOriginal) continue
             if (resource.format !in setOf(
                     GermanResourceFormat.ARTICLE,
@@ -52,7 +75,10 @@ object ArticleImageEnricher {
             } catch (error: Exception) {
                 null
             }
-            images[resource.id] = url?.takeIf { it.startsWith("https://") } ?: NO_IMAGE
+            images[resource.id] = Entry(
+                url?.takeIf { it.startsWith("https://") } ?: NO_IMAGE,
+                System.currentTimeMillis()
+            )
         }
     }
 

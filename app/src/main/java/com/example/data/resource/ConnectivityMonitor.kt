@@ -15,8 +15,11 @@ object ConnectivityMonitor {
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 
+    // D27 (29 Nov 2026): a device without a ConnectivityManager used to be
+    // reported online, so the app attempted fetches that were guaranteed to
+    // fail. No manager means "unknown", and unknown is offline, not online.
     fun isOnline(context: Context): Boolean {
-        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return true
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
         val network = cm.activeNetwork ?: return false
         return hasValidatedInternet(cm.getNetworkCapabilities(network))
     }
@@ -29,7 +32,9 @@ object ConnectivityMonitor {
     fun onlineFlow(context: Context): Flow<Boolean> = callbackFlow {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         if (cm == null) {
-            trySend(true)
+            // D27 (29 Nov 2026): no manager means "unknown", and unknown is
+            // offline — the flow used to emit true here.
+            trySend(false)
             awaitClose { }
             return@callbackFlow
         }
