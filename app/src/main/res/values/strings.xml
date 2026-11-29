@@ -2,7 +2,12 @@
     <string name="app_name">German C1</string>
     <string name="widget_title">German C1 Mastery</string>
     <string name="widget_loading">Lade Fortschritt …</string>
-    <string name="widget_due_count">%1$d Wiederholungen fällig</string>
+    <!-- Bug-scan fix E-P2-4 (29 Nov 2026): the old %1$d string rendered
+         "1 Wiederholungen fällig". Use the plural via getQuantityString. -->
+    <plurals name="widget_due_count">
+        <item quantity="one">%1$d Wiederholung fällig</item>
+        <item quantity="other">%1$d Wiederholungen fällig</item>
+    </plurals>
     <string name="widget_due_empty">Heute fällig: nichts — starte frei</string>
     <string name="widget_error">Fortschritt nicht verfügbar</string>
 </resources>

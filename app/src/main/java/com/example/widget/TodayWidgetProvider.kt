@@ -88,7 +88,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 R.id.widget_due_text,
                 when {
                     dueCount == null -> context.getString(R.string.widget_error)
-                    dueCount > 0 -> context.getString(R.string.widget_due_count, dueCount)
+                    dueCount > 0 -> context.resources.getQuantityString(R.plurals.widget_due_count, dueCount, dueCount)
                     else -> context.getString(R.string.widget_due_empty)
                 }
             )
