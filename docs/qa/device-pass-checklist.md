@@ -229,6 +229,9 @@ are the pass criteria; record pass/fail per step in the §8 record.
    dropout works; graceful offline/error handling.
 3. Speaking surfaces render discussion, simulation, and naturalness-coach
    surfaces (previously rendered only, never exercised live).
+4. Speaking back button: from the speaking screen, use the back button/action.
+   **Expect:** returns to the previous screen, no crash, and no live session is
+   left running (microphone stops).
 
 ### 3.5 Data deletion, backup, and settings
 
@@ -241,6 +244,9 @@ are the pass criteria; record pass/fail per step in the §8 record.
    decision is pending — record the observed backup behaviour and do NOT
    decide the policy during the pass; flag it as `PENDING-HUMAN` in the §8
    record.
+4. Find the Gemini API-key setting in Profil now that settings are collapsed.
+   **Expect:** reachable without hunting — record the path taken and taps needed;
+   the key entry and the voice-consent toggle are both findable.
 
 ### 3.6 Upgrade check (only if a v23 database exists to upgrade)
 

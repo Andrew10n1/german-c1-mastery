@@ -110,6 +110,16 @@ fun LiveVoiceRoleplayDeck(
         voiceConsent = context.applicationContext.contentDataStore.data
             .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
     }
+    // 29 Nov 2026 (consent gate backstop): the controller refuses to connect
+    // when the consent setting is off — e.g. revoked in Profile after this
+    // screen read it, or the cached voiceConsent above is stale. Show the
+    // consent dialog instead of failing silently.
+    LaunchedEffect(liveController.liveConsentRequired) {
+        if (liveController.liveConsentRequired) {
+            showConsentDialog = true
+            liveController.clearLiveConsentRequired()
+        }
+    }
     var showConsentDialog by remember { mutableStateOf(false) }
 
     val permLauncher = rememberLauncherForActivityResult(
@@ -157,13 +167,17 @@ fun LiveVoiceRoleplayDeck(
             confirmButton = {
                 TextButton(onClick = {
                     voiceConsent = true
+                    showConsentDialog = false
                     scope.launch {
+                        // 29 Nov 2026 (consent gate): persist consent BEFORE
+                        // starting anything — the controller re-reads this key
+                        // before connecting, so the write must land first or
+                        // the gate refuses the start.
                         context.applicationContext.contentDataStore.edit {
                             it[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] = true
                         }
+                        permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                     }
-                    showConsentDialog = false
-                    permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                 }) { Text("Zustimmen") }
             },
             dismissButton = {
@@ -427,11 +441,16 @@ fun LiveVoiceRoleplayDeck(
                         onClick = {
                             when {
                                 isLive || isConnecting -> liveController.stopSession()
+                                // 29 Nov 2026 (consent gate): consent is checked
+                                // BEFORE mic permission — at 1c4f402 the hasMicPerm
+                                // branch came first, so Live started without
+                                // consent whenever Android permission was already
+                                // granted.
+                                !voiceConsent -> showConsentDialog = true
                                 hasMicPerm -> liveController.startLiveRoleplay(
                                     persona = liveController.activePersona,
                                     customContextPrompt = scenarioContextHint
                                 )
-                                !voiceConsent -> showConsentDialog = true
                                 else -> permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                             }
                         },

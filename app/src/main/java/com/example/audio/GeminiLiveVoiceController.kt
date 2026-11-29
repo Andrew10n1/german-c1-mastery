@@ -31,6 +31,8 @@ import com.example.domain.engine.DiagnosticController
 import com.example.domain.model.C1SkillDomain
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiLiveSession
+import com.example.data.settings.ContentPrefs
+import com.example.data.settings.contentDataStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -39,6 +41,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.first
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
@@ -174,6 +177,16 @@ class GeminiLiveVoiceController(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    // 29 Nov 2026 (consent gate): set when startLiveRoleplay refuses to connect
+    // because the Live voice consent setting is off. The UI observes this and
+    // shows the consent dialog instead of failing silently.
+    var liveConsentRequired by mutableStateOf(false)
+        private set
+
+    fun clearLiveConsentRequired() {
+        liveConsentRequired = false
+    }
+
     var latestPhonemeReport by mutableStateOf<GermanPhonemeReport?>(null)
         private set
 
@@ -216,10 +229,49 @@ class GeminiLiveVoiceController(
         errorMessage = null
     }
 
+    /**
+     * 29 Nov 2026 (consent gate): the Live flow streams microphone audio to
+     * Google Gemini Live. The consent setting (ContentPrefs.VOICE_RECORDING_CONSENT,
+     * defaults off — MainViewModel.voiceRecordingConsent, Profile toggle) must be
+     * checked BEFORE opening the WebSocket. Any read failure is treated as "no
+     * consent" — fail closed, never stream on an unknown.
+     */
+    private suspend fun hasLiveVoiceConsent(): Boolean {
+        return runCatching {
+            context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+        }.getOrDefault(false)
+    }
+
     @SuppressLint("MissingPermission")
     fun startLiveRoleplay(
         persona: LiveRoleplayPersona = activePersona,
         customContextPrompt: String? = null
+    ) {
+        // 29 Nov 2026 (consent gate — independent review, relayed by the owner):
+        // at 1c4f402 Live voice started without checking the consent flag when
+        // Android mic permission was already granted — the deck's dialog gate
+        // only ran on the not-yet-granted path and this controller never checked
+        // at all. Gate here, at the single choke point every UI flow calls
+        // (GeminiApiClient.connectLive is called only from
+        // startLiveRoleplayAfterConsent below): without
+        // consent, do NOT open the WebSocket and send NO audio; surface
+        // liveConsentRequired so the UI shows the consent dialog, and keep an
+        // honest message for surfaces that only read errorMessage.
+        liveConsentRequired = false
+        scope.launch {
+            if (!hasLiveVoiceConsent()) {
+                liveConsentRequired = true
+                errorMessage = "Für das Live-Gespräch ist deine Zustimmung nötig: deine Stimme wird in Echtzeit an Google Gemini Live übertragen. Bitte stimme im Dialog zu."
+                return@launch
+            }
+            startLiveRoleplayAfterConsent(persona, customContextPrompt)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun startLiveRoleplayAfterConsent(
+        persona: LiveRoleplayPersona,
+        customContextPrompt: String?
     ) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             connectionState = LiveConnectionState.ERROR
