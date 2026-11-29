@@ -51,8 +51,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import android.Manifest
 import android.content.pm.PackageManager
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
+import com.example.ui.theme.reducedDuration
 import kotlin.math.sqrt
 
 /**
@@ -178,9 +183,13 @@ fun AnchorWaveformHero(
 ) {
     val palette = LocalVibePalette.current
     val reduced = LocalReducedMotion.current
-    val bars = remember(seed, barCount) {
-        List(barCount) { i ->
-            val envelope = 0.35f + 0.65f * kotlin.math.sin(kotlin.math.PI * i / (barCount - 1f)).toFloat()
+    // Guard barCount < 2 (P2-26): barCount = 1 divides by zero in the
+    // envelope (sin(±Inf) -> NaN -> NaN bar height); a single bar is the
+    // honest minimum.
+    val safeBarCount = barCount.coerceAtLeast(2)
+    val bars = remember(seed, safeBarCount) {
+        List(safeBarCount) { i ->
+            val envelope = 0.35f + 0.65f * kotlin.math.sin(kotlin.math.PI * i / (safeBarCount - 1f)).toFloat()
             val texture = 0.55f + 0.45f * kotlin.math.abs(kotlin.math.sin(i * 0.71f + seed * 0.13f))
             (envelope * texture).coerceIn(0.08f, 1f)
         }
@@ -189,12 +198,12 @@ fun AnchorWaveformHero(
     val liveLevel = if (live) WaveformMeter.level else 0f
     Canvas(modifier = modifier) {
         val gap = 2.dp.toPx()
-        val barWidth = (size.width - gap * (barCount - 1)) / barCount
+        val barWidth = (size.width - gap * (safeBarCount - 1)) / safeBarCount
         bars.forEachIndexed { index, base ->
             val amplitude = if (live) {
                 // Real RMS modulates the mission's own silhouette; the centre
                 // bars react more, like a real waveform.
-                val centreBias = 1f - kotlin.math.abs(index - barCount / 2f) / barCount
+                val centreBias = 1f - kotlin.math.abs(index - safeBarCount / 2f) / safeBarCount
                 (base * (0.7f + 1.3f * liveLevel * (0.4f + centreBias))).coerceIn(0.06f, 1f)
             } else if (playing && !reduced) {
                 base * 0.9f
@@ -268,11 +277,20 @@ fun DsDrawOnBars(
     modifier: Modifier = Modifier,
     highlight: Color? = null
 ) {
+    // Labels and values drive two separate layouts (P2-14): a mismatch
+    // silently misaligns every label, so fail loudly instead.
+    require(labels.size == values.size) {
+        "DsDrawOnBars: labels (${labels.size}) must match values (${values.size})"
+    }
+    // Negative values draw off-canvas; clamp them away (P2-14).
+    val safeValues = values.map { it.coerceAtLeast(0f) }
     val palette = LocalVibePalette.current
     val reduced = LocalReducedMotion.current
     val progress by animateFloatAsState(
         targetValue = 1f,
-        animationSpec = if (reduced) tween(0) else tween(700, delayMillis = 120),
+        // Draw-on over Motion.LAYOUT_MS (P2-1): was a hardcoded 700 ms plus a
+        // 120 ms start delay, over the Motion maximum and no token.
+        animationSpec = if (reduced) tween(0) else tween(Motion.LAYOUT_MS),
         label = "drawOn"
     )
     Column(modifier = modifier) {
@@ -281,11 +299,13 @@ fun DsDrawOnBars(
                 .fillMaxWidth()
                 .height(96.dp)
         ) {
-            if (values.isEmpty()) return@Canvas
-            val maxV = (values.maxOrNull() ?: 1f).coerceAtLeast(0.001f)
+            if (safeValues.isEmpty()) return@Canvas
+            val maxV = (safeValues.maxOrNull() ?: 1f).coerceAtLeast(0.001f)
             val gap = 6.dp.toPx()
-            val barWidth = (size.width - gap * (values.size - 1)) / values.size
-            values.forEachIndexed { index, value ->
+            val barWidth = (size.width - gap * (safeValues.size - 1)) / safeValues.size
+            // Too many values for the width: no room for a bar (P2-14).
+            if (barWidth <= 0f) return@Canvas
+            safeValues.forEachIndexed { index, value ->
                 val h = (value / maxV) * size.height * progress
                 drawRoundRect(
                     color = highlight ?: palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.85f),
@@ -365,6 +385,11 @@ fun DsStateView(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null
 ) {
+    // Both-or-neither (P2-8): a label without an action (or vice versa) used
+    // to silently drop the button with no warning.
+    require((actionLabel == null) == (onAction == null)) {
+        "DsStateView: actionLabel and onAction must be set together"
+    }
     val palette = LocalVibePalette.current
     Column(
         modifier = modifier
@@ -390,13 +415,17 @@ fun DsStateView(
                     else -> DsMood.NEUTRAL
                 }
             ),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            // Decorative glyph (P2-8): hidden from TalkBack so it does not
+            // announce punctuation ("Ausrufezeichen", "Stern").
+            modifier = Modifier.clearAndSetSemantics { }
         )
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             color = palette.textPrimary,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() }
         )
         Text(
             text = body,
@@ -423,7 +452,8 @@ enum class DsStateKind { EMPTY, OFFLINE, ERROR, SUCCESS, ACHIEVEMENT }
 
 /**
  * Quiet Focus-Stage celebration: one amber particle bloom plus a serif verdict
- * line, fired once per debrief. Reduced motion keeps only the verdict fade.
+ * line, fired once per debrief. Reduced motion skips the celebration entirely
+ * (no bloom, no fade); onFinished still fires.
  */
 @Composable
 fun FocusCelebration(
@@ -438,7 +468,11 @@ fun FocusCelebration(
     val progress = remember { androidx.compose.runtime.mutableStateOf(0f) }
     LaunchedEffect(Unit) {
         val anim = androidx.compose.animation.core.Animatable(0f)
-        anim.animateTo(1f, tween(1400)) {
+        // Motion.DRAMATIC_MS, instant under reduced motion (P2-1): the
+        // verdict used to fade out over a hardcoded 1.4 s even under
+        // reduced motion. Under reduced motion the animation is instant, so
+        // progress jumps to 1f, nothing renders, and onFinished still fires.
+        anim.animateTo(1f, tween(reducedDuration(reduced, Motion.DRAMATIC_MS))) {
             progress.value = anim.value
         }
         progress.value = 1f
