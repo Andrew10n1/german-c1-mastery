@@ -1,6 +1,7 @@
 package com.example.data.curriculum
 
 import android.content.Context
+import android.util.Log
 import com.example.domain.model.AudioDeliverySpec
 import com.example.domain.model.BatchValidationReport
 import com.example.domain.model.C1VocabCard
@@ -21,6 +22,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object PersonalizedLibraryLoader {
+    private const val TAG = "PersonalizedLibraryLoader"
+
     @Volatile
     private var cached: PersonalizedLibraryBundle? = null
 
@@ -28,8 +31,18 @@ object PersonalizedLibraryLoader {
         cached?.let { return it }
         synchronized(this) {
             cached?.let { return it }
-            val raw = readJson(context)
-            val baseBundle = parse(JSONObject(raw))
+            // D5 (29 Nov 2026): a malformed library file used to throw and
+            // take the whole library down. A broken file now serves an empty
+            // base bundle (the year expansion still merges in below); bad
+            // entries are skipped per entry (see parse/parseExercisesArray).
+            // The fallback is NOT cached: a later call retries the parse.
+            val parsed = runCatching {
+                val raw = readJson(context)
+                parse(JSONObject(raw))
+            }.onFailure {
+                Log.w(TAG, "Personalized library unreadable, serving empty base library: ${it.message}", it)
+            }
+            val baseBundle = parsed.getOrDefault(emptyBundle())
             val expansion = YearExpansionLoader.load(context)
 
             val mergedFamilies = (baseBundle.scenarioFamilies + expansion.extraFamilies)
@@ -57,10 +70,21 @@ object PersonalizedLibraryLoader {
                 scenarioFamilies = mergedFamilies,
                 exercises = mergedExercises
             )
-            cached = fullBundle
+            // Cache only a successful base parse (even if empty): a failed
+            // load retries on the next call instead of poisoning the cache.
+            if (parsed.isSuccess) cached = fullBundle
             return fullBundle
         }
     }
+
+    private fun emptyBundle(): PersonalizedLibraryBundle = PersonalizedLibraryBundle(
+        contentAudit = ContentAuditReport("", "", emptyList(), emptyList(), emptyList()),
+        validationReport = BatchValidationReport(
+            "", 0, 0, emptyMap(), emptyMap(), emptyMap(), 0, emptyList(), emptyList(), ""
+        ),
+        scenarioFamilies = emptyList(),
+        exercises = emptyList()
+    )
 
     fun extractContextualExpressionCards(bundle: PersonalizedLibraryBundle): List<C1VocabCard> {
         val out = mutableListOf<C1VocabCard>()
@@ -122,7 +146,9 @@ object PersonalizedLibraryLoader {
     }
 
     private fun parse(root: JSONObject): PersonalizedLibraryBundle {
-        val ca = root.getJSONObject("contentAudit")
+        // D5 (29 Nov 2026): the audit/report sections are optional here —
+        // a file missing one still serves its families and exercises.
+        val ca = root.optJSONObject("contentAudit") ?: JSONObject()
         val audit = ContentAuditReport(
             learnerSummary = ca.optString("learnerSummary"),
             provisionalNote = ca.optString("provisionalNote"),
@@ -131,7 +157,7 @@ object PersonalizedLibraryLoader {
             missingCriticalGaps = ca.optJSONArray("missingCriticalGaps").toStringList()
         )
 
-        val vr = root.getJSONObject("validationReport")
+        val vr = root.optJSONObject("validationReport") ?: JSONObject()
         val report = BatchValidationReport(
             batchName = vr.optString("batchName"),
             totalExercises = vr.optInt("totalExercises", 0),
@@ -145,18 +171,22 @@ object PersonalizedLibraryLoader {
             integrationStatus = vr.optString("integrationStatus")
         )
 
-        val famArr = root.getJSONArray("scenarioFamilies")
-        val families = (0 until famArr.length()).map { i ->
-            val f = famArr.getJSONObject(i)
-            ScenarioFamily(
-                id = f.getString("id"),
-                title = f.optString("title"),
-                priorityRank = f.optInt("priorityRank", i + 1),
-                targetWeakness = f.optString("targetWeakness"),
-                environment = f.optString("environment"),
-                visualTheme = VisualSceneType.fromRaw(f.optString("visualTheme")),
-                description = f.optString("description")
-            )
+        val famArr = root.optJSONArray("scenarioFamilies") ?: JSONArray()
+        val families = (0 until famArr.length()).mapNotNull { i ->
+            val f = famArr.optJSONObject(i) ?: return@mapNotNull null
+            runCatching {
+                ScenarioFamily(
+                    id = f.getString("id"),
+                    title = f.optString("title"),
+                    priorityRank = f.optInt("priorityRank", i + 1),
+                    targetWeakness = f.optString("targetWeakness"),
+                    environment = f.optString("environment"),
+                    visualTheme = VisualSceneType.fromRaw(f.optString("visualTheme")),
+                    description = f.optString("description")
+                )
+            }.onFailure {
+                Log.w(TAG, "Skipping scenario family ${f.optString("id", "?")}: ${it.message}")
+            }.getOrNull()
         }
 
         val exercises = parseExercisesArray(root.optJSONArray("exercises"))
@@ -171,8 +201,11 @@ object PersonalizedLibraryLoader {
 
     internal fun parseExercisesArray(exArr: JSONArray?): List<PersonalizedExercise> {
         if (exArr == null) return emptyList()
-        return (0 until exArr.length()).map { i ->
-            val e = exArr.getJSONObject(i)
+        return (0 until exArr.length()).mapNotNull { i ->
+            val e = exArr.optJSONObject(i) ?: return@mapNotNull null
+            // D5 (29 Nov 2026): one bad exercise used to throw and fail the
+            // whole library/year expansion. Skip it (logged), keep the rest.
+            runCatching {
             val ar = e.optJSONObject("audioRequirements") ?: JSONObject()
             val spArr = e.optJSONArray("speakers") ?: JSONArray()
             val speakers = (0 until spArr.length()).map { si ->
@@ -203,13 +236,22 @@ object PersonalizedLibraryLoader {
                 )
             }
             val ctArr = e.optJSONArray("comprehensionTasks") ?: JSONArray()
-            val compTasks = (0 until ctArr.length()).map { ci ->
-                val c = ctArr.getJSONObject(ci)
+            val compTasks = (0 until ctArr.length()).mapNotNull { ci ->
+                val c = ctArr.optJSONObject(ci) ?: return@mapNotNull null
+                val options = c.optJSONArray("options").toStringList()
+                val correctIndex = c.optInt("correctIndex", 0)
+                // D15 (29 Nov 2026): an unchecked correctIndex either crashes
+                // scoring or grades a wrong option correct; duplicate options
+                // make the answer ambiguous. Skip the probe, keep the exercise.
+                if (options.isEmpty() || options.distinct().size != options.size || correctIndex !in options.indices) {
+                    Log.w(TAG, "Skipping comprehension task in exercise ${e.optString("id", "?")}: invalid correctIndex $correctIndex for ${options.size} options.")
+                    return@mapNotNull null
+                }
                 ComprehensionProbe(
                     type = c.optString("type"),
                     question = c.optString("question"),
-                    options = c.optJSONArray("options").toStringList(),
-                    correctIndex = c.optInt("correctIndex", 0),
+                    options = options,
+                    correctIndex = correctIndex,
                     acceptableInterpretations = c.optJSONArray("acceptableInterpretations").toStringList()
                 )
             }
@@ -264,6 +306,9 @@ object PersonalizedLibraryLoader {
                 delayedRetrievalTarget = e.optString("delayedRetrievalTarget"),
                 reviewSchedule = e.optString("reviewSchedule")
             )
+            }.onFailure {
+                Log.w(TAG, "Skipping library exercise ${e.optString("id", "?")}: ${it.message}")
+            }.getOrNull()
         }
     }
 
@@ -278,7 +323,16 @@ object PersonalizedLibraryLoader {
         val keys = keys()
         while (keys.hasNext()) {
             val k = keys.next()
-            out[k] = optInt(k, 0)
+            // D28 (29 Nov 2026): optInt(k, 0) silently mapped a non-numeric
+            // value (e.g. the string "3") to 0. Parse leniently: JSON numbers
+            // and numeric strings count; anything else is skipped (logged).
+            val parsed = when (val value = opt(k)) {
+                is Number -> value.toInt()
+                is String -> value.toIntOrNull()
+                else -> null
+            }
+            if (parsed != null) out[k] = parsed
+            else Log.w(TAG, "Skipping non-numeric validation-report count for key $k.")
         }
         return out
     }
