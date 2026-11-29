@@ -861,6 +861,8 @@ object RepoBundleLoader {
         C1Pillar.KONJUNKTIV -> VisualDiagramType.KONJUNKTIV_SPECTRUM
         C1Pillar.SATZGEFUEGE -> VisualDiagramType.SENTENCE_BRACKET_ARCH
         C1Pillar.NOMEN_VERB -> VisualDiagramType.COLLOCATION_NETWORK
+        C1Pillar.ADJEKTIV_NOMEN -> VisualDiagramType.COLLOCATION_NETWORK
+        C1Pillar.VERB_ADVERB -> VisualDiagramType.COLLOCATION_NETWORK
         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
     }

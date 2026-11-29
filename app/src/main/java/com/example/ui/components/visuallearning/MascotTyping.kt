@@ -173,10 +173,10 @@ fun MascotTyping(
                 // Drawn first, behind the body.
                 val tailPath = Path().apply {
                     moveTo(w * 0.20f, h * 0.84f)
-                    cubicBezierTo(w * 0.03f, h * 0.83f, w * 0.01f, h * 0.72f, w * 0.09f, h * 0.65f)
-                    cubicBezierTo(w * 0.15f, h * 0.60f, w * 0.14f, h * 0.57f, w * 0.08f, h * 0.54f)
-                    cubicBezierTo(w * 0.02f, h * 0.51f, w * 0.03f, h * 0.42f, w * 0.10f, h * 0.40f)
-                    cubicBezierTo(w * 0.15f, h * 0.38f, w * 0.14f, h * 0.34f, w * 0.09f, h * 0.33f)
+                    cubicTo(w * 0.03f, h * 0.83f, w * 0.01f, h * 0.72f, w * 0.09f, h * 0.65f)
+                    cubicTo(w * 0.15f, h * 0.60f, w * 0.14f, h * 0.57f, w * 0.08f, h * 0.54f)
+                    cubicTo(w * 0.02f, h * 0.51f, w * 0.03f, h * 0.42f, w * 0.10f, h * 0.40f)
+                    cubicTo(w * 0.15f, h * 0.38f, w * 0.14f, h * 0.34f, w * 0.09f, h * 0.33f)
                 }
                 drawPath(
                     path = tailPath,

@@ -1090,7 +1090,9 @@ fun PodcastPlayerCard(
                             // (ExamSimulationEngine.kt: "${s.correct} von
                             // ${s.total} Aufgaben richtig.").
                             if (workflowQuizReported) {
-                                val correctCount = firstAnswers.values.count { it }
+                                val correctCount = firstAnswers.entries.count { (questionIndex, answer) ->
+                                    answer == workflowQuestions[questionIndex].correctIndex
+                                }
                                 Text(
                                     text = "$correctCount von ${workflowQuestions.size} Fragen richtig.",
                                     style = MaterialTheme.typography.bodyMedium,

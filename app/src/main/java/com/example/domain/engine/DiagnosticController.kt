@@ -4705,6 +4705,8 @@ class DiagnosticController(
                 C1Pillar.RHETORIK -> 49f to 17f
                 C1Pillar.KONJUNKTIV -> 54f to 16f
                 C1Pillar.NOMEN_VERB -> 56f to 15f
+                C1Pillar.ADJEKTIV_NOMEN -> 55f to 15f
+                C1Pillar.VERB_ADVERB -> 55f to 15f
             }
             PillarMasteryEntity(
                 pillarId = pillar.id,

@@ -110,6 +110,7 @@ fun LiveVoiceRoleplayDeck(
         voiceConsent = context.applicationContext.contentDataStore.data
             .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
     }
+    var showConsentDialog by remember { mutableStateOf(false) }
     // 29 Nov 2026 (consent gate backstop): the controller refuses to connect
     // when the consent setting is off — e.g. revoked in Profile after this
     // screen read it, or the cached voiceConsent above is stale. Show the
@@ -120,7 +121,6 @@ fun LiveVoiceRoleplayDeck(
             liveController.clearLiveConsentRequired()
         }
     }
-    var showConsentDialog by remember { mutableStateOf(false) }
 
     val permLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()

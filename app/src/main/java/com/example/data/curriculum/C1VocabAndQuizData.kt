@@ -626,6 +626,8 @@ object C1VocabAndQuizData {
                         C1Pillar.KONJUNKTIV -> "Laut Prüfstandsprotokoll ___ der Schwellenwert zu keinem Zeitpunkt überschritten worden."
                         C1Pillar.SATZGEFUEGE -> "Das beim Lastwechsel kurz ___ Geräusch verschwand nach dem Software-Update."
                         C1Pillar.NOMEN_VERB -> "Im Trainerteam müssen wir der Belastungssteuerung stärker ___."
+                        C1Pillar.ADJEKTIV_NOMEN -> "Die ___ Auswirkungen der neuen Regelung waren bereits im Entwurf vorgesehen."
+                        C1Pillar.VERB_ADVERB -> "Er antwortete ___ auf die unbequeme Frage."
                         C1Pillar.MODALPARTIKELN -> "Schau dir die Messkurve ___ kurz ab Sekunde zwölf an – da sieht man den Sprung."
                         C1Pillar.RHETORIK -> "___ überzeugt der Ansatz theoretisch, in der Praxis fehlt uns jedoch die Prüfstandszeit."
                     },
@@ -634,6 +636,8 @@ object C1VocabAndQuizData {
                         C1Pillar.KONJUNKTIV -> listOf("sei", "ist", "wurde", "hatte")
                         C1Pillar.SATZGEFUEGE -> listOf("auftretende", "aufgetretene", "auftreten", "aufgetreten")
                         C1Pillar.NOMEN_VERB -> listOf("Rechnung tragen", "Rechnung machen", "Beachtung stellen", "Sorge legen")
+                        C1Pillar.ADJEKTIV_NOMEN -> listOf("erhebliche", "erheblich", "erheblichen", "erheblicher")
+                        C1Pillar.VERB_ADVERB -> listOf("zögernd", "zögernde", "zögerndem", "zögernder")
                         C1Pillar.MODALPARTIKELN -> listOf("doch mal", "angeblich", "sowieso nicht", "lediglich")
                         C1Pillar.RHETORIK -> listOf("Zwar", "Weil", "Obwohl", "Folglich")
                     },
@@ -643,6 +647,8 @@ object C1VocabAndQuizData {
                         C1Pillar.KONJUNKTIV -> VisualDiagramType.KONJUNKTIV_SPECTRUM
                         C1Pillar.SATZGEFUEGE -> VisualDiagramType.PARTICIPLE_UNPACK_TREE
                         C1Pillar.NOMEN_VERB -> VisualDiagramType.COLLOCATION_NETWORK
+                        C1Pillar.ADJEKTIV_NOMEN -> VisualDiagramType.COLLOCATION_NETWORK
+                        C1Pillar.VERB_ADVERB -> VisualDiagramType.COLLOCATION_NETWORK
                         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
                         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
                     },
@@ -651,6 +657,8 @@ object C1VocabAndQuizData {
                         C1Pillar.KONJUNKTIV -> "‚Sei … überschritten worden‘ markiert die Aussage ausdrücklich als indirekte Rede. Der Indikativ ist in anderen Kontexten ebenfalls möglich."
                         C1Pillar.SATZGEFUEGE -> "‚Auftretende‘ bezeichnet hier den gleichzeitig auftretenden Vorgang. ‚Aufgetretene‘ wäre in einem anderen Kontext für ein bereits aufgetretenes Geräusch möglich."
                         C1Pillar.NOMEN_VERB -> "‚Einer Sache Rechnung tragen‘ verlangt den Dativ: der Belastungssteuerung."
+                        C1Pillar.ADJEKTIV_NOMEN -> "‚Erhebliche Auswirkungen‘ ist eine feste Adjektiv-Nomen-Kollokation; die Adjektivendungs-Varianten sind nicht idiomatisch."
+                        C1Pillar.VERB_ADVERB -> "‚Zögernd antworten‘ verbindet Verb mit Adverb; Adjektivendungen wären hier grammatikalisch falsch."
                         C1Pillar.MODALPARTIKELN -> "‚Doch mal‘ kann hier eine Aufforderung als Vorschlag abtönen; der Tonfall beeinflusst die Wirkung."
                         C1Pillar.RHETORIK -> "‚Zwar … jedoch‘ räumt zunächst einen Punkt ein und stellt ihm dann eine Einschränkung gegenüber."
                     },
