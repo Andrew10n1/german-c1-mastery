@@ -667,7 +667,11 @@ private fun VideoStage(
             },
             update = { view -> if (view.player != player) view.player = player }
         )
-        if (state.isBuffering) {
+        // G2b (29 Nov 2026, lane C): while the overlay is visible the
+        // buffering ring lives on the play/pause button itself
+        // (VideoOverlayControls), so the standalone spinner only covers
+        // rebuffering with hidden controls — never two spinners at once.
+        if (state.isBuffering && !controlsVisible) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
                 color = LocalVibePalette.current.primaryAccent
@@ -780,14 +784,33 @@ internal fun VideoOverlayControls(
 ) {
     val speedLabel = formatSpeedLabel(VideoPlayerState.speedAt(state.speedIndex))
     Box(modifier = modifier.fillMaxSize()) {
-        if (!state.isBuffering) {
+        // G2b (29 Nov 2026, lane C): the play/pause button is always
+        // composed — including while buffering. The old `if (!isBuffering)`
+        // gate removed the only way to start playback exactly while the
+        // stream was still loading: the device tests wait for
+        // "Native Wiedergabe" (shown the moment the stream resolves) and
+        // click immediately, landing in the buffering window where no
+        // `video_play_pause` node existed. Tapping while buffering calls
+        // player.play() (playWhenReady), so playback starts the moment the
+        // stream is ready; while buffering the button carries a progress
+        // ring instead of being replaced by a spinner.
+        Box(
+            modifier = Modifier.align(Alignment.Center),
+            contentAlignment = Alignment.Center
+        ) {
+            if (state.isBuffering) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(76.dp),
+                    color = LocalVibePalette.current.primaryAccent
+                )
+            }
             VideoOverlayButton(
                 icon = if (state.isPlaying) AppIcon.PAUSE else AppIcon.PLAY,
                 contentDescription = if (state.isPlaying) "Pause" else "Abspielen",
                 onClick = { onControlsInteracted(); onTogglePlay() },
                 onFocusGained = onControlsInteracted,
                 size = 64.dp,
-                modifier = Modifier.align(Alignment.Center).testTag("video_play_pause")
+                modifier = Modifier.testTag("video_play_pause")
             )
         }
         // Bottom zone only once the poster has handed over (playing): before
