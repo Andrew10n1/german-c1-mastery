@@ -30,10 +30,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -150,11 +153,11 @@ fun ExploreScreen(
 ) {
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
-    var selectedTab by remember { mutableStateOf(ExploreTab.ARTIKEL) }
+    var selectedTab by rememberSaveable { mutableStateOf(ExploreTab.ARTIKEL) }
     // §47.5 editorial filters backed by real source data: Thema (sourceTags)
     // and Quelle (sourceName). Single-select; null = filter off.
-    var selectedTopic by remember { mutableStateOf<String?>(null) }
-    var selectedSource by remember { mutableStateOf<String?>(null) }
+    var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedSource by rememberSaveable { mutableStateOf<String?>(null) }
     // In-app study card for video/podcast/reference sources: the curated German
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
@@ -162,7 +165,15 @@ fun ExploreScreen(
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 
-    LaunchedEffect(Unit) { onRefresh() }
+    // (Bug scan A-06, 29 Nov 2026.) The refresh re-ran on every
+    // recreation (including rotation) while the tab/filters reset to
+    // ARTIKEL/null/null. The tab/filters are rememberSaveable now, and
+    // a refresh only fires when there is nothing to show yet — a
+    // rotation with a loaded report is a no-op (a failed/empty load
+    // still retries once on re-entry).
+    LaunchedEffect(Unit) {
+        if (state.report == null && !state.isLoading) onRefresh()
+    }
 
     val allResources = state.report?.resources.orEmpty()
     val savedResourceUrls = state.savedResources.map { it.url }.toSet()
@@ -630,7 +641,9 @@ private fun ResourceStudyCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                DsIconAction(icon = AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", onClick = onClose, size = 44.dp)
+                // (Bug scan A-05, 29 Nov 2026.) The study-card back button was 44 dp,
+                // 4 dp under the 48 dp touch-target directive.
+                DsIconAction(icon = AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", onClick = onClose, size = 48.dp)
                 DsPill(text = resource.format.name, mood = DsMood.SECONDARY)
             }
             Spacer(Modifier.height(DsSpace.md))
@@ -642,10 +655,20 @@ private fun ResourceStudyCard(
             // never scraped at runtime. The immersive player reports caption
             // availability truthfully and offers tap-to-vocabulary only for a
             // reviewed track.
-            val videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
-                val context = LocalContext.current
-                remember(resource.url) { VideoTranscriptRepository.outcomeFor(context, resource) }
-            } else null
+            // (Bug scan A-07, 29 Nov 2026.) The outcome lookup used to
+            // live in a remember() inside the video-only branch, and ran
+            // repository work during composition. The state is owned
+            // unconditionally and loaded off the main thread; a non-video
+            // resource simply stays null. The first frame shows no
+            // outcome until the load lands — the player renders its
+            // no-transcript state meanwhile.
+            val context = LocalContext.current
+            var videoOutcome by remember(resource.url) { mutableStateOf<VideoTranscriptIngestion.StudyOutcome?>(null) }
+            LaunchedEffect(resource.url) {
+                videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
+                    withContext(Dispatchers.IO) { VideoTranscriptRepository.outcomeFor(context, resource) }
+                } else null
+            }
             if (resource.format == GermanResourceFormat.VIDEO) {
                 VideoLearningPlayer(
                     resourceUrl = resource.url,
