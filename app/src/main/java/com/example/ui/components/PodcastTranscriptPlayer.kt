@@ -52,6 +52,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -128,6 +129,25 @@ internal enum class SleepTimerOption(val minutes: Int, val labelDe: String) {
 internal data class SleepTimerState(
     val option: SleepTimerOption,
     val deadlineMs: Long
+)
+
+/**
+ * P2-4 (29 Nov 2026): the sleep timer survives process death. The deadline
+ * is absolute wall-clock time, so saving (option name, deadlineMs) and
+ * restoring it resumes the countdown with the time that is actually left —
+ * it is never restarted. A deadline that already passed while the process
+ * was dead fires immediately on restore (the wait effect checks due-ness
+ * first). An unknown option name or a missing value restores to null
+ * (no timer) rather than inventing one.
+ */
+internal val sleepTimerSaver: Saver<SleepTimerState?, List<Any>> = Saver(
+    save = { state -> state?.let { listOf(it.option.name, it.deadlineMs) } },
+    restore = { saved ->
+        val option = (saved.getOrNull(0) as? String)
+            ?.let { name -> runCatching { SleepTimerOption.valueOf(name) }.getOrNull() }
+        val deadline = saved.getOrNull(1) as? Long
+        if (option != null && deadline != null) SleepTimerState(option, deadline) else null
+    }
 )
 
 /** Pure deadline math, kept separate so the pause contract is directly testable. */
@@ -355,7 +375,7 @@ fun PodcastPlayerCard(
 
     // Sleep timer: a real deadline, not an animated countdown. One LaunchedEffect
     // owns the wait and is cancelled automatically on dispose or re-selection.
-    var sleepTimer by remember(episode?.audioUrl) { mutableStateOf<SleepTimerState?>(null) }
+    var sleepTimer by rememberSaveable(episode?.audioUrl, stateSaver = sleepTimerSaver) { mutableStateOf<SleepTimerState?>(null) }
     var sleepNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var sleepNoticeDe by rememberSaveable(episode?.audioUrl) { mutableStateOf<String?>(null) }
     var showSleepPicker by rememberSaveable { mutableStateOf(false) }
