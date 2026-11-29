@@ -1,9 +1,13 @@
 name: Android quality
 
 # Heavy gate: runs for release candidates only (release/** branches, v* tags) or
-# manually, to save the free Actions allowance. Everyday changes are covered by
-# Android CI. A release candidate is NOT ready until this workflow has passed
-# on the exact commit being released; skipped is not passed.
+# manually. Everyday changes are covered by Android CI. A release candidate is
+# NOT ready until this workflow has passed on the exact commit being released;
+# skipped is not passed.
+# Runs on the self-hosted Windows runner on the owner's desktop, so no
+# GitHub-hosted minutes are used. Steps that run .sh scripts or shell tools use
+# Git Bash (shipped with Git for Windows, a runner prerequisite); everything
+# else runs in PowerShell.
 on:
   push:
     branches:
@@ -21,26 +25,48 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
+      - name: Use Android Studio SDK and Java 17
+        shell: powershell
+        run: |
+          # Standard locations only: the per-user Android Studio SDK and the JBR
+          # bundled with Android Studio. The runner currently runs interactively
+          # as the owner; if it is ever installed as a service, run that service
+          # as the owner's account, or the per-user SDK path below will not exist
+          # for the service account.
+          $sdk = $env:ANDROID_HOME
+          if (-not $sdk -or -not (Test-Path $sdk)) { $sdk = $env:ANDROID_SDK_ROOT }
+          if (-not $sdk -or -not (Test-Path $sdk)) { $sdk = "$env:LOCALAPPDATA\Android\Sdk" }
+          if (-not (Test-Path $sdk)) {
+            $found = Get-ChildItem 'C:\Users\*\AppData\Local\Android\Sdk' -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $sdk = $found.FullName }
+          }
+          if (-not (Test-Path $sdk)) { throw "Android SDK not found. Install Android Studio and its SDK (standard location: %LOCALAPPDATA%\Android\Sdk)." }
+          $jbr = 'C:\Program Files\Android\Android Studio\jbr'
+          if (-not (Test-Path $jbr)) { throw "Android Studio JBR not found at $jbr." }
+          "ANDROID_HOME=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ANDROID_SDK_ROOT=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "JAVA_HOME=$jbr" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "$jbr\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          "$sdk\platform-tools" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Install Android SDK packages
+        shell: powershell
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
-          fi
-          test -x "$SDKMANAGER"
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+          $sdkManager = "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat"
+          if (Test-Path $sdkManager) {
+            & $sdkManager --sdk_root="$env:ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+          } else {
+            Write-Host "sdkmanager not found at $sdkManager; assuming the Android Studio SDK already has the required packages"
+          }
+          foreach ($pkg in 'platforms\android-36', 'platforms\android-36.1', 'build-tools\36.0.0', 'build-tools\36.1.0') {
+            if (-not (Test-Path "$env:ANDROID_HOME\$pkg")) { throw "Missing Android SDK package: $pkg — install it in Android Studio > SDK Manager, or install cmdline-tools." }
+          }
 
       - name: Create temporary CI signing key
         shell: bash
@@ -61,13 +87,16 @@ jobs:
             -dname "CN=Temporary CI Build"
 
       - name: Fetch whisper.cpp sources
+        shell: powershell
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
 
       - name: Test CI diagnostics utility
-        run: python3 scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
+        shell: bash
+        run: python scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
-        run: chmod +x gradlew
+        shell: bash
+        run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
       - name: Restore Robolectric jar cache
         id: m2cache
@@ -78,13 +107,15 @@ jobs:
           restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Assemble release build
+        shell: bash
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
         run: scripts/ci-gradle-retry.sh --no-daemon :app:assembleRelease
 
       - name: Generate failure diagnosis
         if: always()
-        run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
+        shell: powershell
+        run: python scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
 
       - name: Upload CI diagnostics
         if: always()
@@ -96,22 +127,24 @@ jobs:
 
       - name: Check release APK keeps roadmap art resources
         if: success()
+        shell: bash
         run: |
           APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
-          AAPT2=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name aapt2 | sort | tail -1)
+          SDK_HOME="$(cygpath -u "${ANDROID_HOME:-$ANDROID_SDK_ROOT}")"
+          AAPT2=$(find "$SDK_HOME/build-tools" -name 'aapt2*' | sort | tail -1)
           echo "apk=$APK"
-          "$AAPT2" dump resources "$APK" > /tmp/apk-resources.txt
+          "$AAPT2" dump resources "$APK" > "$RUNNER_TEMP/apk-resources.txt"
           for p in chapter_stage unit_; do
-            echo "$p drawables in release APK: $(grep -c "drawable/$p" /tmp/apk-resources.txt)" | tee -a /tmp/retention.txt
+            echo "$p drawables in release APK: $(grep -c "drawable/$p" "$RUNNER_TEMP/apk-resources.txt")" | tee -a "$RUNNER_TEMP/retention.txt"
           done
-          cat /tmp/retention.txt >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/retention.txt" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload retention result
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: release-resource-retention
-          path: /tmp/retention.txt
+          path: ${{ runner.temp }}/retention.txt
           if-no-files-found: ignore
 
       - name: Upload test reports on failure
