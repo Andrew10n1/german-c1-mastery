@@ -35,6 +35,6 @@ workflows:
       - name: Build debug APK
         script: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m" -Pkotlin.daemon.jvmargs="-Xmx2560m" -Dorg.gradle.workers.max=2 -Dorg.gradle.parallel=false
+          ./gradlew --no-daemon assembleDebug -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" -Pkotlin.compiler.execution.strategy=in-process -Dorg.gradle.workers.max=2 -Dorg.gradle.parallel=false
     artifacts:
       - app/build/outputs/apk/debug/*.apk
