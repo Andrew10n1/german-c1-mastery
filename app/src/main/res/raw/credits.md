@@ -1,5 +1,27 @@
 # Credits — German C1 Mastery
 
+> **Status (29 Nov 2026, base HEAD `38fa0dc3`): photo-licence verification
+> (lane 5 continuation). 3 of the 19 bundled photographs are now
+> **VERIFIED** (§1: academic, culture, science — each with its Pixabay
+> page URL, photo ID, photographer and licence, evidenced below by
+> visual identity against attributed copies plus independent
+> attributions). `LICENSED_SCENE_PHOTOS` in `ScenePhotoHero.kt` is filled
+> with those three, keyed by the reading-passage ids that use them
+> (`rp_academic_01`, `rp_culture_05`, `rp_science_06`); the other 16
+> stay out of the map and stay UNVERIFIED here. §3 is **CORRECTED**: 7 of
+> its 8 files are illustrations, not photographs. Method limits, stated
+> plainly: `pixabay.com` is blocked for direct fetch in this workspace
+> and the Wayback Machine returned 403 for the academic page, so no
+> Pixabay page was opened directly and no upload date was read from
+> Pixabay itself — the culture upload date is therefore unestablished
+> and its licence era unpinned (all three eras permit the in-app use).
+> `credits.md` itself was read live at `38fa0dc3` (blob `5958e823`,
+> unchanged since `4d251078`); the photo binaries below were downloaded
+> from main earlier in this session and their blob SHAs are those
+> recorded at `4d251078` — the intervening commit `38fa0dc3` touched
+> only the voice controller, the device-pass checklist and traceability
+> (3 files, per its commit message), not `res/`.
+>
 > **Status (29 Nov 2026, push HEAD `4d251078`): revised from the 28 Nov 2026
 > version (base HEAD `d5b6f78b`). What changed in this revision:
 > - **§5 Fonts — VERIFIED.** All six bundled fonts are SIL Open Font
@@ -19,35 +41,135 @@
 > - **§1 context added.** Pixabay's three licence eras, so the
 >   UNVERIFIED verdicts can be read correctly.
 > - Every blob SHA below was re-verified live at `4d251078` (see Sources). The logo commit `829d0afc` changed `res/` (new launcher-icon XMLs, foreground layer-lists, Sonare rename strings) but none of the photo/font binaries cited below; all photo/font blob SHAs below were re-verified unchanged at `4d251078`. Three files moved since the lane's first verification at `fe65fe90` and are corrected here: `TodayJourney.kt`, `RoadmapPathScreen.kt`, `privacy.html`. `DomainHeroes.kt` and `DomainHeroRotationTest.kt` change with this push (D7 merge + second set); their SHAs below are the post-push blobs.
-> Every provenance claim below is taken from repo evidence only. Anything
-> marked **UNVERIFIED** has no per-item source record in the repo: no
-> Pixabay page URL, no photo ID, no upload date and no licence text is
-> recorded for any bundled photograph anywhere in the repo, so none is
-> stated here. Do not treat the in-app credit strings as verified
-> licences — they are code strings, not checked against the source site.
+> Every provenance claim below is taken from repo evidence only, except
+> the three VERIFIED rows in §1 (29 Nov 2026), whose source URL, photo
+> ID, photographer and licence are evidenced from the web as stated
+> there (visual identity against attributed copies + independent
+> attributions; the method and its limits are recorded in §1 and in the
+> Sources). Anything marked **UNVERIFIED** has no per-item source record
+> in the repo: no Pixabay page URL, no photo ID, no upload date and no
+> licence text is recorded for any bundled photograph anywhere in the
+> repo, so none is stated here. Do not treat the in-app credit strings
+> as verified licences — they are code strings, not checked against the
+> source site.
 
-## 1. The eight domain-hero photographs — UNVERIFIED
+## 1. The eight domain-hero photographs — 3 VERIFIED, 5 UNVERIFIED (29 Nov 2026)
 
 The eight photographs in `app/src/main/res/drawable-nodpi/img_reader_hero_*.jpg`,
 declared as the single shared set in
 `app/src/main/java/com/example/ui/components/DomainHeroes.kt`
 (blob SHA `0557dc6a3f0d2bd0dac26dcab40e132306b970a4`, this push — D7 merge + second set; was `34e90b3b3d885002dc25f32a1b6337bb842be49b` at `fe65fe90`, `c3d78ef85456c64943bce135d12772ed1477bcac` at `d5b6f78b`).
-The credit line shown in-app is quoted verbatim from that file. The
-Pixabay username in each line is a string in code only: the repo records
-no Pixabay photo page URL, no photo ID, no upload date and no licence for
-any of the eight, so the photographer attribution and the licence are
-both **UNVERIFIED**. All eight file blob SHAs below were re-verified unchanged at `4d251078`.
+The credit line shown in-app is quoted verbatim from that file. For the
+five rows still marked UNVERIFIED, the Pixabay username in each line is a
+string in code only: the repo records no Pixabay photo page URL, no photo
+ID, no upload date and no licence for any of the five, so the photographer
+attribution and the licence are both **UNVERIFIED**. The three VERIFIED
+rows were checked on 29 Nov 2026 against the web (evidence below each
+row's status); their blob SHAs are unchanged since `4d251078`.
 
 | Domain key | File | Blob SHA | In-app credit (verbatim) | Status |
 |---|---|---|---|---|
-| `ACADEMIC_RESEARCH` | `img_reader_hero_academic.jpg` | `7f25b41d47f2ce948f0518857b0cf0b50ff1b4b6` | `Foto: Falkenpost · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
+| `ACADEMIC_RESEARCH` | `img_reader_hero_academic.jpg` | `7f25b41d47f2ce948f0518857b0cf0b50ff1b4b6` | `Foto: Falkenpost · Pixabay` | **VERIFIED 29 Nov 2026** — Pixabay photo 1629308, Falkenpost, CC0 (evidence below) |
 | `LEGAL_ADMINISTRATIVE` | `img_reader_hero_legal.jpg` | `e96a7b79eb78473aa02b1c6e0e0b4d16c29b1cda` | `Foto: Tama66 · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
 | `BUSINESS_CORPORATE` | `img_reader_hero_business.jpg` | `e65bcf0d72470ac95e74ac2996b8dddfda4a77bf` | `Foto: mwitt1337 · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
-| `POLITICS_SOCIETY` | `img_reader_hero_politics.jpg` | `b0bf88b542da8978c72b94e5d4aa466dcd528eba` | `Foto: Kookay · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
-| `CULTURE_ARTS` | `img_reader_hero_culture.jpg` | `1d1fbf05c9a77760866949da97ac2c51149b82df` | `Foto: onkelglocke · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
-| `SCIENCE_TECHNOLOGY` | `img_reader_hero_science.jpg` | `f1b95e6ae569f5d697c2c6f3121e3f449ace39df` | `Foto: luvqs · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
+| `POLITICS_SOCIETY` | `img_reader_hero_politics.jpg` | `b0bf88b542da8978c72b94e5d4aa466dcd528eba` | `Foto: Kookay · Pixabay` | UNVERIFIED — image identity + photographer corroborated 29 Nov 2026 (see note below), but no Pixabay page URL, photo ID or licence established |
+| `CULTURE_ARTS` | `img_reader_hero_culture.jpg` | `1d1fbf05c9a77760866949da97ac2c51149b82df` | `Foto: onkelglocke · Pixabay` | **VERIFIED 29 Nov 2026** — Pixabay photo 4609877, onkelglocke (Andreas Glöckner), Pixabay free licence, era unpinned (evidence below) |
+| `SCIENCE_TECHNOLOGY` | `img_reader_hero_science.jpg` | `f1b95e6ae569f5d697c2c6f3121e3f449ace39df` | `Foto: luvqs · Pixabay` | **VERIFIED 29 Nov 2026** — Pixabay photo 2141259, luvqs, CC0 (evidence below) |
 | `PSYCHOLOGY_SOCIETY` | `img_reader_hero_psychology.jpg` | `577de9fa0864f6754024af3caf76fd9ad5ee08db` | `Foto: JESHOOTS-com · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
 | `ENVIRONMENT_URBAN` | `img_reader_hero_environment.jpg` | `ec0e0f35f9485c0afd16aea3829b83b81ea024ba` | `Foto: Pexels · Pixabay` | UNVERIFIED — username string only; no source URL or licence in repo |
+
+**Verification evidence, 29 Nov 2026 (base HEAD `38fa0dc3`).** Method for
+all three: the bundled file was downloaded from main and compared by
+eye against an independently attributed copy of the same photograph
+(identical composition, framing and details — not merely the same
+subject), and the photographer + licence were confirmed in at least two
+independent third-party attributions. No EXIF/XMP survives in any of the
+19 bundled files (metadata stripped), so the match rests on the image
+itself, not on embedded data. Limits: `pixabay.com` is blocked for
+direct fetch in this workspace and the Wayback Machine returned 403 for
+the academic page, so no Pixabay page was opened directly and no upload
+date was read from Pixabay itself.
+
+- **Academic — VERIFIED.** Source page:
+  `https://pixabay.com/photos/george-peabody-library-1629308/`
+  (cited as “Image source: Pixabay | Falkenpost” by
+  thecourieronline.co.uk). Photographer: Falkenpost — the same image is
+  credited “Falkenpost via Pixabay” / “Photo: Falkenpost/Pixabay” by
+  KAYAK, books.org, ilovelibraries.org and Arrival Guides, and a copy
+  carrying the filename
+  `falkenpost-george-peabody-library-1629308_1280` (danybon.com; the
+  same filename at uni-paderborn.de) is the same photograph as the
+  bundled file (George Peabody Library atrium, five tiers of cast-iron
+  balconies). Licence: **CC0** — by deduction, stated with its premises
+  rather than as a page-stated fact: Pixabay photo IDs are sequential
+  by upload, and photo 2141259 (science, below) was already in use on
+  29 Mar 2017 (patientworthy.com) and is CC0 per two independent
+  sources; 1629308 < 2141259, so 1629308 was published before 29 Mar
+  2017 — before the 9 Jan 2019 CC0 cut-off, so the CC0 era applies. The
+  upload date itself is not established.
+- **Culture — VERIFIED.** Source page:
+  `https://pixabay.com/photos/cinema-curtain-theater-film-4609877/`.
+  Photographer: onkelglocke (Andreas Glöckner — “Curtain Raise Image
+  by Andreas Glöckner from Pixabay”, enterprisetimes.co.uk). A copy at
+  tourisme64.com, filename `theatre-credit-onkelglocke-pixabay-4.jpg`,
+  is the same photograph as the bundled file (gold stage curtain, red
+  seat rows, identical folds). Licence: **Pixabay free licence** —
+  midnightsignals.net photo credits list
+  “movie-theater-curtain-theatre-movie-4609877.jpg by onkelglocke,
+  Pixabay Content License”, and storyboardthat lists “4609877 …
+  onkelglocke — License: Free for Most Commercial Use / No Attribution
+  Required / See https://pixabay.com/service/license/”. The upload date
+  is not established, so the era is **not pinned** (the two attributions
+  use different era wordings); all three Pixabay eras permit this
+  in-app use, so the use is covered either way.
+- **Science — VERIFIED.** Source page:
+  `https://pixabay.com/photos/scientist-drugstore-microscope-2141259/`
+  (older pages cite the `/en/` variant of the same URL). Photographer:
+  luvqs. Licence: **CC0 1.0**, stated by two independent sources: the
+  Relief Medical Hospital WordPress theme README (2018):
+  “Slider image, Copyright luvqs, License: CC0 1.0 Universal (CC0
+  1.0), Source:
+  https://pixabay.com/en/scientist-drugstore-microscope-2141259/”; and
+  buildyourgolfcart.com (published 21 Feb 2018): “Scientist by luvqs.
+  To the extent possible under law, the person who associated CC0 with
+  Scientist has waived all copyright and related or neighboring rights
+  to Scientist. Image obtained from
+  https://pixabay.com/en/scientist-drugstore-microscope-2141259/.”
+  Visual identity: the buildyourgolfcart copy (filename
+  `scientist-2141259_960_720-300x200.jpg`) and an independent crop
+  (wroclaw.pl, `lekarz-naukowiec-pixabay.jpg`) are the same photograph
+  as the bundled file (young man, white coat + hairnet, blue/white
+  microscope, same pose). Corroborated by “Scientist at the microscope:
+  Photo by luvqs on Pixabay” (ieu-monitoring.com, twice) and
+  discoverwildscience.com (“Image by luvqs via Pixabay”).
+
+**Politics — corroborated, NOT verified.** A copy at educheck.de,
+filename `hanover_kookay_pixabay.jpg`, is the same photograph as the
+bundled file (Neues Rathaus Hannover at dusk, scaffolding on both wings,
+Maschsee reflection, same tree branch top-left) — that filename
+attributes Kookay/Pixabay, matching the in-app credit, and Kookay is a
+real Pixabay user with Hannover photographs. But no Pixabay photo page
+URL, photo ID or licence statement for this image was found (web search
+returned no page; `pixabay.com` blocked for direct fetch), so the
+licence is not established and the row stays UNVERIFIED and out of
+`LICENSED_SCENE_PHOTOS`.
+
+**Where the three verified photos render.** `LICENSED_SCENE_PHOTOS` in
+`ScenePhotoHero.kt` holds one entry per reading passage whose domain
+matches a verified hero, reusing the existing hero drawable with the
+same credit: `rp_academic_01` (ACADEMIC_RESEARCH — “Thermomanagement
+bei 800-Volt-Architekturen: Herausforderungen und Lösungsansätze”),
+`rp_culture_05` (CULTURE_ARTS — “Große Geste, leere Mitte: 'Die
+Perser' am Stadttheater”), `rp_science_06` (SCIENCE_TECHNOLOGY —
+“'Die Maschine versteht nicht, sie interpoliert' — Gespräch mit einer
+Sprachmodellforscherin”) — all three in
+`app/src/main/assets/c1_reading_passages.json`, the only three
+year-expansion passages in a verified domain (16 passages, 16 distinct
+domains, checked 29 Nov 2026). Unit passages (`unit_reading_*`) all
+carry domain `GENERAL_C1` (`UnitReadingPassage.kt`), which has no
+domain hero, so none maps to a verified photo. The two
+`ReadingLibraryScreen` call sites check the licensed map first (see
+`ScenePhotoHero.kt` KDoc for why that check is needed).
 
 Note on the last row: the credit string records the photographer name as
 `Pexels`, with `Pixabay` as the source platform. That is what the code says;
@@ -92,16 +214,55 @@ photos with **no credit line at all** (re-checked at `4d251078` — blob unchang
 the eight heroes in §1, which always render with their credit. The §1
 Pixabay-eras note applies here too: no publish date, no per-photo licence.
 
-## 3. Other bundled photographs with no credit recorded anywhere in the repo — UNVERIFIED
+**Viewed 29 Nov 2026 (base HEAD `38fa0dc3`), no match found.** All three
+were downloaded from main and inspected: `topic_technologie.jpg` is a
+green circuit-board macro; `topic_gesellschaft.jpg` is a motion-blurred
+crowd crossing a zebra crossing; `topic_sport.jpg` is a female runner on
+an athletics track in a red/white-seated stadium. All three are generic
+stock-style images with no distinguishing mark, and no photographer is
+recorded for any of them, so no source page could be matched by web
+search. They stay UNVERIFIED and out of `LICENSED_SCENE_PHOTOS`.
 
-`app/src/main/res/drawable/*.jpg`. `HeroArt.kt`
-(blob SHA `4a74a6b88bb347a2e1246fc6b2c883b201463b1c`, re-verified unchanged at `4d251078`) describes them as “real bundled photography, never
-generated decoration”, but records no photographer, no source site and no
-licence for any of them. `SceneStage.kt`
+## 3. Other bundled `drawable/*.jpg` images — CORRECTED 29 Nov 2026: 7 are illustrations, not photographs; 1 photorealistic, provenance undetermined
+
+`app/src/main/res/drawable/*.jpg`.
+
+**CORRECTED 29 Nov 2026 (base HEAD `38fa0dc3`): the old heading called
+these eight “photographs with no credit recorded”. Visual inspection of
+all eight downloaded files shows that seven are illustrations, not
+photographs — so no photo licence applies to them, and the
+“real bundled photography” claim in `HeroArt.kt`
+(blob SHA `4a74a6b88bb347a2e1246fc6b2c883b201463b1c`) is SUPERSEDED for
+these seven:** `img_coaching_pitch.jpg` (stylised vector stadium in
+Dortmund yellow/black), `img_powertrain_cockpit.jpg` (rendered sports
+car on a dyno with holographic HUDs), `img_vibe_eq_cyan.jpg` (neon
+wireframe car), `img_visual_funino_pitch.jpg` (flat isometric
+children's-football training pitch), `img_visual_kasse_alltag.jpg`
+(flat bakery-checkout scene), `img_visual_powertrain_lab.jpg`
+(isometric engine test bench), `img_visual_swabia_roundtable.jpg`
+(flat conversation scene, “DEUTSCHLAND” map on the wall). Whether each
+was AI-generated or hand-drawn is **not** established from the files —
+no provenance record exists for any of them, and no EXIF/XMP survives
+in any of the 19 bundled files — so they are recorded as illustrations
+of unrecorded provenance, not as photographs and not as verified
+AI-generated plates (unlike the `chapter_stage` plates in §4/§9, whose
+AI provenance is recorded in code). They still render in-app without a
+credit line, and they stay out of `LICENSED_SCENE_PHOTOS`, which holds
+licensed photographs only.
+
+The eighth file, `ctx_hero_studio.jpg`, is photorealistic: a podcast
+studio with a “BERLIN PODCAST” neon sign, “BERLIN DISPATCH” mic flags
+and the Fernsehturm through the window. A real photograph and a
+photorealistic render cannot be told apart from the pixels, and with
+metadata stripped there is no way to tell here — so it stays
+**UNVERIFIED** as a photograph (no photographer, no source site, no
+licence recorded anywhere in the repo), and stays out of
+`LICENSED_SCENE_PHOTOS`.
+
+`SceneStage.kt`
 (blob SHA `2165e0068e3f5364307fa081031d2fd38de2be61`, re-verified at `4d251078`; was `b58784c0de40405aed11856f7fd001a1a25055be` at `d5b6f78b`)
 still states it explicitly: “The `img_*` plates carry no credit anywhere
-in the repo, so they render without one”. All eight are therefore
-**UNVERIFIED** and render in-app without a credit line. All eight file blob SHAs below were re-verified unchanged at `4d251078`.
+in the repo, so they render without one”. All eight file blob SHAs below were re-verified unchanged at `4d251078`.
 
 | File | Blob SHA | Used as |
 |---|---|---|
@@ -210,6 +371,13 @@ visual-weight question for the type owner, not a licence problem.
   lizenziert” and points the reader at “CREDITS” in the app. That
   blanket claim is **UNVERIFIED**: no per-photo licence record backs it
   (see §1–§3, including the Pixabay-eras note in §1).
+  **Update 29 Nov 2026 (base HEAD `38fa0dc3`):** 3 of the 19 bundled
+  photographs are now verified (§1: academic CC0, culture Pixabay free
+  licence, science CC0) — but the blanket claim is still unbacked as a
+  blanket: 16 of 19 remain unverified, and §3's seven illustrations are
+  not photographs at all. The legal texts could now name the three
+  verified photos specifically; that wording edit belongs to the legal
+  texts' owning lane, not this one.
 - `app/src/main/java/com/example/legal/LegalDocumentScreen.kt`
   (blob SHA `0e22274409d4f8df4f70f20c51a5a796f11f2864`, re-verified at `4d251078`; was `00e169a9af072e3acbabd47fb806765ed3bd519d` at `d5b6f78b`) says the same sources are “CC0/Open Source”. The two legal
   texts therefore word the licence claim differently (“frei lizenziert”
@@ -247,6 +415,20 @@ matters: for Pixabay it decides which of the three licence eras (§1)
 applies. Until then, no source URL or licence may be added from memory
 or guesswork. §5 (fonts) no longer needs this: the licences were
 verified from the files themselves on 29 Nov 2026.
+
+**Done 29 Nov 2026 (base HEAD `38fa0dc3`):** 3 of the 19 are verified
+(§1: academic, culture, science) by the method recorded there — visual
+identity of the bundled file against an independently attributed copy
+of the same photograph, plus at least two independent attributions of
+photographer + licence. Still owed: the 5 remaining heroes (§1: legal,
+business, politics — corroborated but not verified — psychology,
+environment), the 3 topic photos (§2), and the provenance of the 7
+illustrations + the photorealistic `ctx_hero_studio.jpg` (§3). Note the
+method limit found in this lane: `pixabay.com` itself is blocked for
+direct fetch in this workspace, so a Pixabay page URL + photo ID +
+licence can only be established when independent pages cite them — the
+owner (or a machine with Pixabay access) can close the remaining five
+heroes faster by opening the Pixabay pages directly.
 
 ## 9. The second hero set — the seven `chapter_stage` illustrations
 
@@ -355,6 +537,44 @@ which render any `DomainHero` with its credit.
   terms summaries and independent reviews): CC0 before 9 Jan 2019,
   Pixabay License 9 Jan 2019 – 17 Apr 2023, Pixabay Content License
   from 17 Apr 2023.
+- Photo-licence verification, 29 Nov 2026 (base HEAD `38fa0dc3`): all 19
+  bundled files downloaded from main and viewed; no EXIF/XMP in any of
+  them. Verification sources for the three VERIFIED heroes (all URLs
+  verbatim as cited by the attributing pages):
+  `https://pixabay.com/photos/george-peabody-library-1629308/`,
+  `https://pixabay.com/photos/cinema-curtain-theater-film-4609877/`,
+  `https://pixabay.com/photos/scientist-drugstore-microscope-2141259/`
+  (older pages cite the `/en/` variant);
+  `https://www.thecourieronline.co.uk/term-two-terrors-how-to-combat-the-blues-as-winter-closes/`
+  (academic page URL + Falkenpost);
+  `https://www.kayak.com.au/news/most-gorgeous-libraries/`,
+  `https://books.org/blog/beautifullibraries/`,
+  `https://ilovelibraries.org/article/video-chat-library-these-webcam-backdrops/`
+  (Falkenpost via Pixabay);
+  `https://midnightsignals.net/photo-credits`,
+  `https://www.storyboardthat.com/storyboards/dzepeda12/breaburn`,
+  `https://www.enterprisetimes.co.uk/2022/03/18/keyedin-to-relaunch-updated-and-upgraded-manufacturing-erp/movie-theater-4609877_1280/`
+  (culture: onkelglocke / Andreas Glöckner, Pixabay free licence);
+  `https://cdn.statically.io/wp/t/relief-medical-hospital/0.3.1/README.txt`,
+  `https://buildyourgolfcart.com/blog/ever-sold-golf-carts-scientists/`
+  (science: luvqs, CC0 1.0);
+  `https://ieu-monitoring.com/editorial/insight-eu-environment-monitoring-23-november-2022/394692?utm_source=ieu-portal`
+  (luvqs credit, corroboration);
+  `https://www.educheck.de/fitnesstrainer-ausbildung-hannover`
+  (politics copy, filename `hanover_kookay_pixabay.jpg` — corroboration
+  only, NOT verification). Visual-identity copies fetched 29 Nov 2026:
+  tourisme64.com `theatre-credit-onkelglocke-pixabay-4.jpg` (culture),
+  buildyourgolfcart.com `scientist-2141259_960_720-300x200.jpg` and
+  wroclaw.pl `lekarz-naukowiec-pixabay.jpg` (science), danybon.com
+  `falkenpost-george-peabody-library-1629308_1280-1140x570.jpg`
+  (academic). Method limits recorded in §1: `pixabay.com` blocked for
+  direct fetch in this workspace; web.archive.org returned 403 for the
+  academic Pixabay page; no Pixabay page was opened directly. Passage
+  ids/domains read live from `app/src/main/assets/c1_reading_passages.json`
+  (16 passages, 16 distinct domains), `c1_reading_passages_expansion.json`
+  (4), `c1_reading_passages_long.json` (4), and
+  `app/src/main/java/com/example/domain/model/UnitReadingPassage.kt`
+  (all unit passages `GENERAL_C1`).
 - Repo-wide code searches at HEAD for `Pixabay`, `Foto:`,
   `photographer`, `credit`, `CREDITS`, `openRawResource`, `OFL`,
   `hero_editorial_focus`, `chapter_stage`, `char_learner`: no per-photo

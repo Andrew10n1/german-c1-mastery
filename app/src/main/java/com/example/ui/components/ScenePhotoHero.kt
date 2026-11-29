@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.R
 
 /**
  * Photo hero for reading/library surfaces — the replacement for the
@@ -39,13 +40,24 @@ import androidx.compose.ui.unit.dp
  *   treatment the visual-first pass (6721e415) gave the Heute cover
  *   when no lesson imagery existed.
  *
- * The photo map starts EMPTY on purpose. Lane 5 (photo licences) fills
- * [LICENSED_SCENE_PHOTOS] with licensed assets only, one entry per
- * content id, each with its source URL / photographer / licence
- * recorded in app/src/main/res/raw/credits.md first. Do NOT add a
- * drawable here from memory, from an unverified Pixabay username
- * string, or from a hotlink. An entry without a credits.md record is
- * a licence violation waiting to happen, not a photo.
+ * The photo map started EMPTY on purpose (lane 7). Lane 5 (photo
+ * licences) filled it on 29 Nov 2026 with the three verified licensed
+ * assets only — one entry per content id, each with its source URL /
+ * photographer / licence recorded in app/src/main/res/raw/credits.md
+ * §1 first. Do NOT add a drawable here from memory, from an unverified
+ * Pixabay username string, or from a hotlink. An entry without a
+ * credits.md record is a licence violation waiting to happen, not a
+ * photo. The other 16 bundled images stay out: 5 heroes, 3 topic photos
+ * and the §3 set are still UNVERIFIED (see credits.md §1–§3).
+ *
+ * Reachability (29 Nov 2026, photo-licences lane): the two
+ * ReadingLibraryScreen call sites used to consult this map only when
+ * variedDomainHero returned null — which never happens for a non-blank
+ * passage id, so the map was dead code. Both call sites now check
+ * ScenePhotoResolver.photoFor(passage.id) FIRST: a verified licensed
+ * photo wins over the rotated domain hero (which may be one of the five
+ * still-unverified heroes). Passages without a licensed photo keep the
+ * old behaviour (rotated domain hero, else the 1dp rule).
  *
  * NOT verified: no compile, no test run, no CI, no device in this lane
  * (no JDK/SDK in this workspace). The call-site swap
@@ -63,13 +75,35 @@ data class ScenePhoto(
 
 /**
  * Licensed scene photos, keyed by content id (passage id).
- * EMPTY until lane 5 supplies verified licensed assets.
- * Asset path convention for lane 5: res/drawable-nodpi/scene_<id>.jpg
- * (bundled, licensed, credited) — or reuse of an already-licensed
- * hero via its existing drawable. Never a remote URL: scene heroes
- * must render offline.
+ * Filled 29 Nov 2026 (photo-licences lane, base HEAD `38fa0dc3`) with the
+ * three verified licensed assets only — see credits.md §1 for the source
+ * URL / photographer / licence of each. Asset convention: reuse of an
+ * already-licensed hero via its existing drawable (no new file staged).
+ * Never a remote URL: scene heroes must render offline.
+ *
+ * - `rp_academic_01` (ACADEMIC_RESEARCH, c1_reading_passages.json):
+ *   Falkenpost, Pixabay photo 1629308, CC0.
+ * - `rp_culture_05` (CULTURE_ARTS, c1_reading_passages.json):
+ *   onkelglocke (Andreas Glöckner), Pixabay photo 4609877, Pixabay free
+ *   licence (era unpinned — upload date not established).
+ * - `rp_science_06` (SCIENCE_TECHNOLOGY, c1_reading_passages.json):
+ *   luvqs, Pixabay photo 2141259, CC0 1.0.
+ * These are the only three year-expansion passages in a verified domain
+ * (16 passages, 16 distinct domains); unit passages are all GENERAL_C1
+ * and map to no verified photo. NOT verified: no compile, no test run,
+ * no CI, no device in this lane (no JDK/SDK in this workspace).
  */
-val LICENSED_SCENE_PHOTOS: Map<String, ScenePhoto> = emptyMap()
+val LICENSED_SCENE_PHOTOS: Map<String, ScenePhoto> = mapOf(
+    "rp_academic_01" to ScenePhoto(
+        R.drawable.img_reader_hero_academic, "Foto: Falkenpost · Pixabay"
+    ),
+    "rp_culture_05" to ScenePhoto(
+        R.drawable.img_reader_hero_culture, "Foto: onkelglocke · Pixabay"
+    ),
+    "rp_science_06" to ScenePhoto(
+        R.drawable.img_reader_hero_science, "Foto: luvqs · Pixabay"
+    )
+)
 
 object ScenePhotoResolver {
     fun photoFor(contentId: String): ScenePhoto? = LICENSED_SCENE_PHOTOS[contentId]

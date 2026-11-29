@@ -363,11 +363,26 @@ private fun DomainRail(
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
     val hero = variedDomainHero(passage.domain, passage.id)
+    val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
     DsCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        if (hero != null) {
+        if (licensedPhoto != null) {
+            // Verified licensed photo for this passage (photo-licences
+            // lane, 29 Nov 2026): it wins over the rotated domain hero,
+            // so the photo that renders is one whose source + licence are
+            // recorded in credits.md. This check has to come first: the
+            // old code only consulted the licensed map when
+            // variedDomainHero returned null, which never happens for a
+            // non-blank passage id — the map was unreachable dead code.
+            com.example.ui.components.ScenePhotoHero(
+                contentId = passage.id,
+                accent = palette.primaryAccent,
+                ground = palette.cardSurface
+            )
+            Spacer(Modifier.height(DsSpace.md))
+        } else if (hero != null) {
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -388,9 +403,9 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
             )
             Spacer(Modifier.height(DsSpace.md))
         } else {
-            // No photo for this domain: licensed photo if lane 5 supplied
-            // one for this passage, otherwise visual silence (a 1dp rule)
-            // — never a generated stand-in scene (lane 7, 29 Nov 2026).
+            // No photo for this domain and none licensed for this passage:
+            // visual silence (a 1dp rule) — never a generated stand-in
+            // scene (lane 7, 29 Nov 2026).
             com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
                 accent = palette.primaryAccent,
@@ -487,7 +502,18 @@ private fun PassageReader(
             style = DsArticleTitle,
             color = palette.textPrimary
         )
-        variedDomainHero(passage.domain, passage.id)?.let { hero ->
+        // Verified licensed photo first (photo-licences lane, 29 Nov 2026):
+        // same precedence fix as PassageCard — the licensed map used to be
+        // consulted only when variedDomainHero returned null, which never
+        // happens for a non-blank passage id.
+        val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
+        if (licensedPhoto != null) {
+            com.example.ui.components.ScenePhotoHero(
+                contentId = passage.id,
+                accent = palette.primaryAccent,
+                ground = palette.cardSurface
+            )
+        } else variedDomainHero(passage.domain, passage.id)?.let { hero ->
             // Static hero: the old slow zoom settle was decorative entrance
             // motion (directive §1.2) and is gone; the photograph itself is
             // the editorial move.
@@ -506,9 +532,9 @@ private fun PassageReader(
                 color = palette.textSecondary
             )
         } ?: run {
-            // No photo for this domain: licensed photo if lane 5 supplied
-            // one for this passage, otherwise visual silence (a 1dp rule)
-            // — never a generated stand-in scene (lane 7, 29 Nov 2026).
+            // No photo for this domain and none licensed for this passage:
+            // visual silence (a 1dp rule) — never a generated stand-in
+            // scene (lane 7, 29 Nov 2026).
             com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
                 accent = palette.primaryAccent,
