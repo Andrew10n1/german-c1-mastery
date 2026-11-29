@@ -71,6 +71,14 @@ fun CoachDebriefScreen(
     // never inherits the answer to an earlier one.
     val linkedResponse = savedResponse?.takeIf { it.answers(debrief) }
     var answered by remember(debrief.sessionId) { mutableStateOf(linkedResponse != null) }
+    // (Bug scan S-08, 29 Nov 2026.) answered was seeded once, so a saved
+    // response arriving late (async load) never flipped it and the learner
+    // could answer twice. Sync it when the linked response arrives; the
+    // "Antwort ändern" path still works because it sets answered = false
+    // without changing linkedResponse, so this effect does not re-fire.
+    LaunchedEffect(linkedResponse) {
+        if (linkedResponse != null) answered = true
+    }
 
     LaunchedEffect(debrief) { current = debrief }
 
