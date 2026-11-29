@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -25,7 +26,11 @@ object GeminiApiKeyStore {
         applicationContext = context.applicationContext
     }
 
-    fun hasApiKey(): Boolean = readEncryptedValue() != null
+    /**
+     * True only when a saved key exists AND decrypts (D-22): a corrupt saved
+     * value used to count as "has key" while every AI call failed on it.
+     */
+    fun hasApiKey(): Boolean = getApiKey() != null
 
     fun saveApiKey(value: String) {
         val apiKey = value.trim()
@@ -40,23 +45,36 @@ object GeminiApiKeyStore {
         check(saved) { "The Gemini API key could not be saved securely." }
     }
 
+    /**
+     * Returns the saved API key, or null when none is saved OR the saved value
+     * is corrupt/undecryptable (D-22 + E-P2-8, 29 Nov 2026): a corrupt key used
+     * to throw out of here — only the Base64 step was guarded, so a GCM/AEAD
+     * tag failure (or any other decrypt failure) crashed the caller. Returning
+     * null lets [requireApiKey] surface its friendly re-enter message instead,
+     * and saving a new key overwrites the corrupt value.
+     */
     fun getApiKey(): String? {
         val encoded = readEncryptedValue() ?: return null
         val payload = try {
             Base64.decode(encoded, Base64.NO_WRAP)
         } catch (error: IllegalArgumentException) {
-            throw IllegalStateException("The saved Gemini API key is corrupted. Remove it and enter it again.", error)
+            // Corrupt saved value — treat as no key, not a crash.
+            return null
         }
-        if (payload.size <= IV_LENGTH) {
-            throw IllegalStateException("The saved Gemini API key is corrupted. Remove it and enter it again.")
+        if (payload.size <= IV_LENGTH) return null
+        return try {
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(
+                Cipher.DECRYPT_MODE,
+                getOrCreateSecretKey(),
+                GCMParameterSpec(128, payload.copyOfRange(0, IV_LENGTH))
+            )
+            cipher.doFinal(payload.copyOfRange(IV_LENGTH, payload.size)).toString(Charsets.UTF_8)
+        } catch (error: GeneralSecurityException) {
+            // GCM/AEAD tag failure (tampered or undecryptable key), bad key or
+            // bad parameters — the saved key is unusable; treat as no key.
+            null
         }
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(
-            Cipher.DECRYPT_MODE,
-            getOrCreateSecretKey(),
-            GCMParameterSpec(128, payload.copyOfRange(0, IV_LENGTH))
-        )
-        return cipher.doFinal(payload.copyOfRange(IV_LENGTH, payload.size)).toString(Charsets.UTF_8)
     }
 
     fun requireApiKey(): String = getApiKey()
