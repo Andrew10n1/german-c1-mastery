@@ -35,7 +35,18 @@ data class ContentAssetEntity(
 )
 
 /** One session that actually used an asset; the reuse evidence for the coach. */
-@Entity(tableName = "content_asset_usages", indices = [Index(value = ["assetId"]), Index(value = ["epochDay"])])
+@Entity(
+    tableName = "content_asset_usages",
+    indices = [
+        Index(value = ["assetId"]),
+        Index(value = ["epochDay"]),
+        // D12 (29 Nov 2026): the "once per asset and day" dedup is enforced
+        // by the schema now, not only by the check-then-insert in
+        // ContentAssetDao.recordUsage. MIGRATION_25_26 dedups pre-existing
+        // rows before creating this index.
+        Index(value = ["assetId", "epochDay"], unique = true)
+    ]
+)
 data class ContentAssetUsageEntity(
     @PrimaryKey(autoGenerate = true) val usageId: Long = 0,
     val assetId: String,

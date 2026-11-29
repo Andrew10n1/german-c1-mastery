@@ -21,7 +21,11 @@ data class PillarMasteryEntity(
     val activityCompletionCount: Int = 0
 )
 
-@Entity(tableName = "assessment_results")
+@Entity(
+    tableName = "assessment_results",
+    // D14 (29 Nov 2026): queried by assessmentType (AVG(scorePercent) per type).
+    indices = [Index(value = ["assessmentType"])]
+)
 data class AssessmentResultEntity(
     @PrimaryKey val assessmentId: String,
     val assessmentType: String,
@@ -48,7 +52,11 @@ data class SpeakingBenchmarkRatingEntity(
     val createdAt: Long
 )
 
-@Entity(tableName = "learning_observations")
+@Entity(
+    tableName = "learning_observations",
+    // D14 (29 Nov 2026): queried by (taskType, itemVersion, createdAt).
+    indices = [Index(value = ["taskType", "itemVersion", "createdAt"])]
+)
 data class LearningObservationEntity(
     @PrimaryKey val observationId: String,
     val sessionId: String?,
@@ -143,7 +151,11 @@ data class AdaptiveTaskPromptEntity(
     val createdAt: Long
 )
 
-@Entity(tableName = "speaking_recordings")
+@Entity(
+    tableName = "speaking_recordings",
+    // D14 (29 Nov 2026): queried by promptId.
+    indices = [Index(value = ["promptId"])]
+)
 data class SpeakingRecordingEntity(
     @PrimaryKey val recordingId: String,
     val promptId: String,
@@ -155,7 +167,11 @@ data class SpeakingRecordingEntity(
     val createdAt: Long
 )
 
-@Entity(tableName = "writing_submissions")
+@Entity(
+    tableName = "writing_submissions",
+    // D14 (29 Nov 2026): queried by promptId.
+    indices = [Index(value = ["promptId"])]
+)
 data class WritingSubmissionEntity(
     @PrimaryKey val submissionId: String,
     val promptId: String,
@@ -176,7 +192,11 @@ data class ErrorPatternEntity(
     val lastTriggeredAt: Long
 )
 
-@Entity(tableName = "srs_card_state")
+@Entity(
+    tableName = "srs_card_state",
+    // D14 (29 Nov 2026): queried by nextReviewAt <= :now (due counts).
+    indices = [Index(value = ["nextReviewAt"])]
+)
 data class SrsCardStateEntity(
     @PrimaryKey val cardId: String,
     val stabilityDays: Float,
@@ -211,7 +231,11 @@ data class MasteryEventEntity(
     val occurredAt: Long
 )
 
-@Entity(tableName = "diagnostic_session_logs")
+@Entity(
+    tableName = "diagnostic_session_logs",
+    // D14 (29 Nov 2026): queried by timestamp >= :startedAt.
+    indices = [Index(value = ["timestamp"])]
+)
 data class DiagnosticSessionLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val timestamp: Long,

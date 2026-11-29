@@ -57,12 +57,15 @@ interface ContentAssetDao {
     @Transaction
     suspend fun recordUsage(asset: ContentAssetEntity, epochDay: Long, sessionKind: String, now: Long): Boolean {
         if (usageCountOnDay(asset.assetId, epochDay) > 0) return false
-        insertUsage(ContentAssetUsageEntity(assetId = asset.assetId, epochDay = epochDay, sessionKind = sessionKind, usedAt = now))
+        // D12 (29 Nov 2026): IGNORE + unique (assetId, epochDay) index makes
+        // the once-per-day guarantee hold even if two writers race past the
+        // check above; -1L means the row already existed.
+        if (insertUsage(ContentAssetUsageEntity(assetId = asset.assetId, epochDay = epochDay, sessionKind = sessionKind, usedAt = now)) == -1L) return false
         return touchUsage(asset.assetId, now) == 1
     }
 
-    @Insert
-    suspend fun insertUsage(usage: ContentAssetUsageEntity)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertUsage(usage: ContentAssetUsageEntity): Long
 
     @Query("SELECT * FROM content_asset_usages ORDER BY usedAt DESC")
     suspend fun usages(): List<ContentAssetUsageEntity>
