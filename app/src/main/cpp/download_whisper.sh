@@ -5,6 +5,12 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 WHISPER_VERSION="v1.5.4"
 WHISPER_DIR="${SCRIPT_DIR}/whisper.cpp"
 BUILD_DIR="${SCRIPT_DIR}/whisper_build"
+# Bug-scan fix E-P2-6 (29 Nov 2026): the ABI used to be hardcoded to
+# arm64-v8a, so no emulator build could ever get a Whisper library.
+# Pass ANDROID_ABI=x86_64 (or x86) for emulator builds — it must match the
+# Gradle abiFilters for that build (-PallAbis=true includes x86_64).
+ANDROID_ABI="${ANDROID_ABI:-arm64-v8a}"
+echo "Building whisper.cpp for ABI: ${ANDROID_ABI}"
 
 if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
     echo "Set ANDROID_NDK_HOME to the installed Android NDK directory." >&2
@@ -23,7 +29,7 @@ fi
 
 cmake -S "${WHISPER_DIR}" -B "${BUILD_DIR}" -G Ninja \
     -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
-    -DANDROID_ABI=arm64-v8a \
+    -DANDROID_ABI="${ANDROID_ABI}" \
     -DANDROID_PLATFORM=android-24 \
     -DWHISPER_BUILD_TESTS=OFF \
     -DWHISPER_BUILD_EXAMPLES=OFF \

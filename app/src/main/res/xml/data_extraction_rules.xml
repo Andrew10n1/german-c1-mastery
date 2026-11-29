@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
+    <!-- Bug-scan fix E-P2-9 (29 Nov 2026): see backup_rules.xml — DataStore
+         prefs are excluded for a clean-slate restore (same decision). -->
     <cloud-backup>
         <exclude domain="database" path="." />
         <exclude domain="file" path="speaking-recordings/" />
         <exclude domain="file" path="crash-reports/" />
         <exclude domain="file" path="funnel-events.jsonl" />
         <exclude domain="file" path="podcast-local-asr/" />
+    <exclude domain="file" path="datastore/" />
         <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
         <exclude domain="sharedpref" path="gemini_credentials.xml" />
     </cloud-backup>
@@ -15,6 +18,7 @@
         <exclude domain="file" path="crash-reports/" />
         <exclude domain="file" path="funnel-events.jsonl" />
         <exclude domain="file" path="podcast-local-asr/" />
+    <exclude domain="file" path="datastore/" />
         <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
         <exclude domain="sharedpref" path="gemini_credentials.xml" />
     </device-transfer>

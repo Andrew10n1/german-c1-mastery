@@ -28,6 +28,9 @@ android {
     // NDK configuration for whisper.cpp
     ndk {
       // Personal build: arm64 only (every current phone). Pass -PallAbis=true for emulators / 32-bit.
+      // Bug-scan note E-P2-6 (29 Nov 2026): emulator builds MUST use -PallAbis=true
+      // (and download_whisper.sh with ANDROID_ABI=x86_64); otherwise the APK ships
+      // no Whisper .so for x86_64 and local transcription is silently unavailable.
       if (project.hasProperty("allAbis")) {
         abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
       } else {
@@ -79,6 +82,9 @@ android {
       signingConfig = signingConfigs.getByName("debugConfig")
       // Debug-signed variants install side-by-side with any upload-signed build
       // already on the device, so testing never has to delete learner data.
+      // Bug-scan note E-P2-5 (29 Nov 2026): debug-signed by design — never
+      // distribute a personal APK beyond the owner's device; anyone can
+      // re-sign/replace it and its updates are not protected by the upload key.
       applicationIdSuffix = ".personal"
       matchingFallbacks += listOf("release")
     }
