@@ -141,8 +141,15 @@ fun LiveVoiceRoleplayDeck(
             onDismissRequest = { showConsentDialog = false },
             title = { Text("Sprachaufnahme (§38)") },
             text = {
+                // 29 Nov 2026 (privacy review, item 9): the dialog used to disclose only local
+                // retention. A Live conversation streams microphone audio to Google Gemini Live
+                // (GeminiLiveVoiceController.kt:774 sendAudioRealtime → GeminiApiClient.kt:365
+                // connectLive, generativelanguage.googleapis.com) for the whole session — the
+                // user must know before consenting. Local retention is a separate setting.
                 Text(
-                    "Für Sprechübungen nutzt die App das Mikrofon. Aufnahmen werden nur nach deiner " +
+                    "Für Sprechübungen nutzt die App das Mikrofon. Im Live-Gespräch wird deine Stimme " +
+                        "in Echtzeit an Google Gemini Live übertragen, damit die KI antworten kann — " +
+                        "nur während des Gesprächs. Aufnahmen werden nur nach deiner " +
                         "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
                         "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
                 )
