@@ -2,6 +2,7 @@ package com.example.ui.components.visuallearning
 
 import com.example.domain.model.C1VocabCard
 import java.util.Locale
+import org.json.JSONObject
 
 /**
  * Curated content sources for the vocabulary visual-learning components
@@ -25,10 +26,31 @@ import java.util.Locale
  * - Semantic relations: WORD_FAMILY comes from the vetted table (words
  *   sharing one root morpheme); REGISTER comes from the bank's own
  *   `register` tags on the headword's collocations. SYNONYM and ANTONYM
- *   have no source in the repo (no synonym/antonym field on any vocab
- *   model — `C1VocabCard` carries 11 fields, none of them a synonym), so
- *   those groups stay empty and [SemanticMap] renders only the groups
- *   that exist. That is the honest state, not a gap to fake.
+ *   come from `app/src/main/assets/c1_synonym_antonym_bank.json`
+ *   (SHA 106d9497 @ a7ac5317, verified live 29 Nov 2026: 30 entries —
+ *   13 SYNONYM / 17 ANTONYM; entry keys id / headword / relation /
+ *   partner / register / exampleDe / source; top-level `reviewStatus`
+ *   `ai-curated-editorial-review-pending`). [parseSynonymAntonymBank]
+ *   reads the bank's `entries` array 1:1 (same `org.json` pattern as
+ *   `YearExpansionLoader.parseVocabCards`) and [synonymAntonymFor]
+ *   feeds the groups into [semanticMapFor]. Every surfaced node names
+ *   its bank entry id and carries the "KI-kuratiert, Prüfung
+ *   ausstehend" label: the bank is AI-curated and NOT human-reviewed,
+ *   and must never be presented as reviewed. The bank's `register` is
+ *   the single value "Bildungssprache C1" on all 30 entries and it
+ *   carries no nuance field, so it cannot drive a formal-vs-informal
+ *   contrast or nuance text. The bank data itself is never edited here.
+ *
+ * Dated note (29 Nov 2026, lane B resume at HEAD a7ac5317): the
+ *   "no source" finding recorded below is SUPERSEDED. The bank
+ *   `c1_synonym_antonym_bank.json` (SHA 106d9497, 30 entries, schema
+ *   recorded above) now exists in the repo and is wired in by
+ *   [parseSynonymAntonymBank] / [synonymAntonymFor]. What the bank does
+ *   NOT carry: no nuance field, and a single uniform `register`
+ *   ("Bildungssprache C1") on every entry — so a formal-vs-informal
+ *   register contrast and nuance notes remain blocked on data and are
+ *   not fabricated here. The pre-bank record follows, kept for the
+ *   audit trail:
  *
  * Dated note (28 Nov 2026, completion run re-check at HEAD d5b6f78b): the
  *   no-source finding above was re-verified by a fresh repo-wide search
@@ -153,13 +175,20 @@ internal fun familyRelativesOf(headword: String): List<Pair<String, String>> {
  *   `Bildung & Wissenschaft`); the note names one attested expression
  *   and the full register tag. A headword whose collocations all share
  *   one register yields one node; a headword with none yields none.
- * - SYNONYM / ANTONYM: no repo source — never populated (see header).
+ * - SYNONYM / ANTONYM: from [synonymAntonymPairs] (the synonym/antonym
+ *   bank, parsed by [parseSynonymAntonymBank]); each node names its bank
+ *   entry id and is labelled KI-kuratiert / Prüfung ausstehend (see
+ *   header). With no pairs supplied the groups stay empty by design.
  *
  * The headword gloss is the `meaningEn` of the bank card whose expression
  * IS the headword; a headword that is only a token inside collocations
  * gets no gloss (the gloss belongs to the collocation, not the word).
  */
-fun semanticMapFor(headword: String, cards: List<C1VocabCard>): SemanticMapData {
+fun semanticMapFor(
+    headword: String,
+    cards: List<C1VocabCard>,
+    synonymAntonymPairs: List<SynonymAntonymPair> = emptyList()
+): SemanticMapData {
     val display = headword.trim()
     if (display.isBlank()) return SemanticMapData(headword = headword)
     val collocations = collocationCardsFor(display, cards)
@@ -175,6 +204,7 @@ fun semanticMapFor(headword: String, cards: List<C1VocabCard>): SemanticMapData 
             note = note
         )
     }
+    nodes += synonymAntonymFor(display, synonymAntonymPairs)
     val byRegister = collocations.groupBy { it.register }
     for ((register, group) in byRegister.entries.sortedBy { it.key }) {
         if (register.isBlank()) continue
@@ -190,6 +220,107 @@ fun semanticMapFor(headword: String, cards: List<C1VocabCard>): SemanticMapData 
         normaliseHeadword(it.expression) == normaliseHeadword(display)
     }?.meaningEn?.ifBlank { null }
     return SemanticMapData(headword = display, headwordMeaning = gloss, nodes = nodes)
+}
+
+// ---------------------------------------------------------------------------
+// Synonym / antonym bank (c1_synonym_antonym_bank.json)
+// ---------------------------------------------------------------------------
+
+/**
+ * One entry of the synonym/antonym bank. The bank is AI-curated and NOT
+ * human-reviewed (`reviewStatus ai-curated-editorial-review-pending` on
+ * the bank itself); [source] is the entry's own source note and the
+ * surfaced node always names [id] plus the review-pending label, so the
+ * provenance is visible wherever the pair is shown. The bank carries no
+ * nuance field and a single uniform `register` ("Bildungssprache C1"),
+ * so neither field can drive a register contrast or nuance text.
+ */
+data class SynonymAntonymPair(
+    val id: String,
+    val headword: String,
+    val relation: SemanticRelation,
+    val partner: String,
+    val register: String,
+    val exampleDe: String,
+    val source: String
+)
+
+/**
+ * Pure parser for the synonym/antonym bank JSON (same `org.json` pattern
+ * as `YearExpansionLoader.parseVocabCards`: `optJSONArray` /
+ * `optString`, no exceptions to the caller). Reads the top-level
+ * `entries` array 1:1; an entry is kept only when it has a non-blank
+ * id, headword and partner and a `relation` of SYNONYM or ANTONYM
+ * (anything else is skipped, never guessed). Malformed JSON or a
+ * missing `entries` array yields an empty list — the honest empty
+ * state, never a fabricated pair. No Context, no I/O: the caller owns
+ * reading the asset file and passes its text here.
+ */
+fun parseSynonymAntonymBank(jsonText: String): List<SynonymAntonymPair> {
+    if (jsonText.isBlank()) return emptyList()
+    return try {
+        val entries = JSONObject(jsonText).optJSONArray("entries") ?: return emptyList()
+        (0 until entries.length()).mapNotNull { i ->
+            val entry = entries.optJSONObject(i) ?: return@mapNotNull null
+            val id = entry.optString("id").trim()
+            val headword = entry.optString("headword").trim()
+            val partner = entry.optString("partner").trim()
+            if (id.isEmpty() || headword.isEmpty() || partner.isEmpty()) return@mapNotNull null
+            val relation = when (entry.optString("relation").trim().uppercase()) {
+                "SYNONYM" -> SemanticRelation.SYNONYM
+                "ANTONYM" -> SemanticRelation.ANTONYM
+                else -> return@mapNotNull null
+            }
+            SynonymAntonymPair(
+                id = id,
+                headword = headword,
+                relation = relation,
+                partner = partner,
+                register = entry.optString("register").trim(),
+                exampleDe = entry.optString("exampleDe").trim(),
+                source = entry.optString("source").trim()
+            )
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
+/**
+ * Synonym/antonym nodes for a headword, from the parsed bank pairs.
+ * Matches on the normalised headword (case-insensitive, exact word —
+ * never a substring guess). Synonymy and antonymy are symmetric, so a
+ * headword that is the *partner* of an entry yields the entry's
+ * headword as its related word (e.g. "deutlich" is the partner of
+ * syn_001 `erheblich` → `deutlich` and the headword of syn_030
+ * `deutlich` → `markant`, so it gets both). Every node carries the
+ * bank's authored `exampleDe` when present, the bank entry id
+ * ("Synonymbank: syn_001") and the review-pending label
+ * ("KI-kuratiert, Prüfung ausstehend") — the AI-curated provenance is
+ * part of the node, not a comment elsewhere. Sorted by partner word
+ * for stable rendering; empty when the bank holds nothing for the
+ * word.
+ */
+fun synonymAntonymFor(headword: String, pairs: List<SynonymAntonymPair>): List<SemanticMapNode> {
+    val wanted = normaliseHeadword(headword)
+    if (wanted.isBlank()) return emptyList()
+    return pairs.flatMap { pair ->
+        when {
+            normaliseHeadword(pair.headword) == wanted -> listOf(pair to pair.partner)
+            normaliseHeadword(pair.partner) == wanted -> listOf(pair to pair.headword)
+            else -> emptyList()
+        }
+    }
+        .distinctBy { (pair, word) -> pair.id to normaliseHeadword(word) }
+        .sortedBy { it.second }
+        .map { (pair, word) ->
+            val note = listOfNotNull(
+                pair.exampleDe.ifBlank { null }?.let { "Belegt in: „$it“" },
+                "Synonymbank: ${pair.id}",
+                "KI-kuratiert, Prüfung ausstehend"
+            ).joinToString(" · ")
+            SemanticMapNode(word = word, relation = pair.relation, note = note)
+        }
 }
 
 // ---------------------------------------------------------------------------
