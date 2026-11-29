@@ -79,17 +79,32 @@ fun ExamSimulationScreen(
     var secondsLeft by rememberSaveable { mutableStateOf(paper.totalBudgetMinutes * 60) }
     var showReport by rememberSaveable { mutableStateOf(false) }
 
-    var readingChoices by remember { mutableStateOf(mapOf<String, Int>()) }
-    var gapAnswers by remember { mutableStateOf(mapOf<String, String>()) }
-    var essayDrafts by remember { mutableStateOf(mapOf<String, String>()) }
+    // (Bug scan S-04, 29 Nov 2026.) Phase, section and clock already survived
+    // process death via rememberSaveable, but every answer map was plain
+    // remember — a kill-and-restore dropped the learner back into the same
+    // section with the clock running and all answers empty, so handing in
+    // reported ~0. The primitive maps are rememberSaveable now.
+    var readingChoices by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
+    var gapAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var essayDrafts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    // WritingFeedback is not saveable (no Saver/Parcelable) and the feedback
+    // can be re-requested from the saved essay draft, so it stays remember —
+    // only the drafts (the learner's work) survive process death.
     var writingFeedback by remember { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
-    var spokenTranscripts by remember { mutableStateOf(mapOf<String, String>()) }
+    var spokenTranscripts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
 
     // Section clock: pauses automatically when the paper is handed in.
     LaunchedEffect(phase, sectionIndex) {
         while (phase == "running" && secondsLeft > 0) {
             delay(1_000)
             secondsLeft -= 1
+        }
+        // (Bug scan S-03, 29 Nov 2026.) Nothing used to observe secondsLeft
+        // reaching 0 — the clock sat at 00:00:00 and the "timed" mock ran
+        // forever. Time expiring hands the paper in, like the manual button.
+        if (phase == "running") {
+            phase = "report"
+            showReport = true
         }
     }
 
@@ -110,13 +125,11 @@ fun ExamSimulationScreen(
 
         phase == "running" && sectionIndex < paper.sections.size -> {
             val section = paper.sections[sectionIndex]
-            val sectionBudget = section.kind.budgetMinutes * 60
             ExamSectionRunner(
                 paper = paper,
                 sectionIndex = sectionIndex,
                 section = section,
                 secondsLeftInExam = secondsLeft,
-                sectionBudgetSeconds = sectionBudget,
                 readingChoices = readingChoices,
                 onReadingChoice = { id, choice ->
                     readingChoices = readingChoices + (id to choice)
@@ -238,7 +251,10 @@ private fun ExamSectionRunner(
     sectionIndex: Int,
     section: ExamSimulationEngine.ExamSectionPlan,
     secondsLeftInExam: Int,
-    sectionBudgetSeconds: Int,
+    // (Bug scan S-03, 29 Nov 2026.) sectionBudgetSeconds was computed and
+    // passed but never read inside ExamSectionRunner — a dead parameter.
+    // Deleted rather than enforced: the exam is timed by the total clock,
+    // and a per-section limit was never shown or specified.
     readingChoices: Map<String, Int>,
     onReadingChoice: (String, Int) -> Unit,
     gapAnswers: Map<String, String>,
@@ -256,7 +272,12 @@ private fun ExamSectionRunner(
 ) {
     val palette = LocalVibePalette.current
     var taskIndex by rememberSaveable(section.kind.name) { mutableStateOf(0) }
-    val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.first()
+    // (Bug scan S-05, 29 Nov 2026.) The old fallback fell back to
+    // section.tasks.first() on the same list — an empty task list crashed
+    // composition with NoSuchElementException. A null task renders an empty
+    // state; the nav row below still advances (taskIndex < size - 1 is false
+    // for an empty list, so "Weiter" hands to the next section).
+    val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
     DsScreen(modifier = Modifier) {
         // Quiet exam chrome: section progress + honest exam clock.
@@ -279,7 +300,15 @@ private fun ExamSectionRunner(
             )
         }
 
-        when (task) {
+        if (task == null) {
+            // S-05 empty state: no tasks in this section.
+            Text(
+                text = "Für diesen Abschnitt liegen keine Aufgaben vor.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
+        } else {
+            when (task) {
             is ExamSimulationEngine.ExamTask.ReadingProbes -> ReadingProbesTask(
                 task = task,
                 choices = readingChoices,
@@ -317,6 +346,7 @@ private fun ExamSectionRunner(
                 transcript = spokenTranscripts[task.id].orEmpty(),
                 onTranscript = { onSpokenTranscript(task.id, it) }
             )
+            }
         }
 
         Row(
