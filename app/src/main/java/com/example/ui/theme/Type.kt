@@ -90,6 +90,20 @@ val MonoTelemetryStyle = TextStyle(
 )
 
 val Typography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = SpectralReadingFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 48.sp,
+        lineHeight = 54.sp,
+        letterSpacing = (-0.6).sp
+    ),
+    displayMedium = TextStyle(
+        fontFamily = SpectralReadingFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 40.sp,
+        lineHeight = 46.sp,
+        letterSpacing = (-0.5).sp
+    ),
     displaySmall = TextStyle(
         fontFamily = SpectralReadingFamily,
         fontWeight = FontWeight.Bold,

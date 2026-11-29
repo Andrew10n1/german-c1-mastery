@@ -320,7 +320,8 @@ fun ExploreScreen(
                     // so the masthead is kicker + title only.
                     DsScreenHeader(
                         kicker = "Entdecken",
-                        title = "Echtes Deutsch",
+                        title = "Entdecken.",
+                        subtitle = "Die Sprache. Die Kultur. Die Gegenwart.",
                         trailing = {
                             Box(
                                 modifier = Modifier

@@ -98,12 +98,12 @@ internal fun HomeMasthead(
         Text(text = dateline.uppercase(), style = DsKickerStyle, color = palette.textSecondary)
         Text(
             text = greeting,
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
+            style = MaterialTheme.typography.displayMedium,
+            color = palette.textPrimary
         )
         Text(
             text = HEUTE_HEADLINE,
-            style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleMedium,
             color = palette.textPrimary
         )
         if (!focusLine.isNullOrBlank()) {
