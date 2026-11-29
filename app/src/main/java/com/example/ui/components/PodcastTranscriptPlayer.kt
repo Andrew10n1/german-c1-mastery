@@ -611,6 +611,28 @@ fun PodcastPlayerCard(
                 }
                 episode != null -> {
                     val shownMs = if (isSeeking) seekPositionMs.toInt() else positionMs
+                    // Primary action first (29 Nov 2026, G2 + directive §3.4
+                    // HÖREN): play/pause sits directly under the hero, above
+                    // the fold — the device test asserts "Abspielen" displayed
+                    // at launch, and it was buried under timeline + slider +
+                    // skip row. Controls stay reachable and quiet; the
+                    // waveform below remains the episode's shape.
+                    DsGlowButton(
+                        text = when {
+                            isPlaying -> "Pause"
+                            isActive -> "Weiter hören"
+                            else -> "Abspielen"
+                        },
+                        onClick = {
+                            if (!isActive && restoredPositionMs > 0) {
+                                audioController.playPodcastFrom(episode, restoredPositionMs)
+                                onSeekRequested?.invoke(restoredPositionMs)
+                            } else {
+                                audioController.togglePodcastStream(episode)
+                            }
+                        },
+                        mood = DsMood.PRIMARY
+                    )
                     // Cue boundaries and playhead are real; live bars, when
                     // present, are real Visualizer RMS samples from this session.
                     // The seek Slider below still uses the real controller
@@ -727,22 +749,6 @@ fun PodcastPlayerCard(
                             modifier = Modifier.testTag("podcast_sleep_notice")
                         )
                     }
-                    DsGlowButton(
-                        text = when {
-                            isPlaying -> "Pause"
-                            isActive -> "Weiter hören"
-                            else -> "Abspielen"
-                        },
-                        onClick = {
-                            if (!isActive && restoredPositionMs > 0) {
-                                audioController.playPodcastFrom(episode, restoredPositionMs)
-                                onSeekRequested?.invoke(restoredPositionMs)
-                            } else {
-                                audioController.togglePodcastStream(episode)
-                            }
-                        },
-                        mood = DsMood.PRIMARY
-                    )
                     // Reference actions, in the app's German: "Weiter entdecken"
                     // opens more from this source (host hook; hidden when the
                     // host cannot offer it) and "Moment speichern" persists
