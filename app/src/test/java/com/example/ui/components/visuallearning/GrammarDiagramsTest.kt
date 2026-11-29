@@ -263,5 +263,80 @@ class GrammarDiagramsTest {
         compose.onNodeWithText("würde").assertIsDisplayed()
         compose.onNodeWithText("Was sich ändert: gehe → würde + spazieren gehen").assertIsDisplayed()
     }
+
+    @Test
+    fun konnektorenArgumentMap_rendersBlocksAndLinksFromPassageModel() {
+        // Model built by the selector's adapter from real passage text —
+        // verbatim rp_legal_02 paragraphs 0, 3, 5 (see DiscourseMarkersTest):
+        // claim + EFFECT ("deshalb") + CONTRAST ("allerdings").
+        val text = listOf(
+            "KI-generierter, vollständig fiktiver Lerntext. Die genannte Servicestelle, das Verfahren, die Termine und die Unterlagenanforderungen sind erfunden. Dieses Schreiben ist kein echter Bescheid, keine Rechtsberatung und kein Nachweis über Aufenthalt, Arbeit oder sonstige Berechtigungen.",
+            "Ihre Unterlagen sind im Übungssystem angelegt. Mit diesem Schreiben informieren wir Sie über den dokumentierten Bearbeitungsstand und bitten um eine Ergänzung. Über die beantragte Förderung ist noch nicht entschieden. Bitte unterscheiden Sie deshalb die technische Eingangsbestätigung, den Stand der Vollständigkeitsprüfung und die spätere inhaltliche Entscheidung. Diese drei Schritte werden in unserem fiktiven Verfahren getrennt dokumentiert; keiner davon darf ohne Weiteres mit einem anderen gleichgesetzt werden.",
+            "Dem Vorgang sind das ausgefüllte Formular und die Kursanmeldung zugeordnet. Beide Dateien konnten geöffnet werden. Bei der Anmeldung ist allerdings eine ältere Kursbezeichnung hinterlegt. Das ist zunächst ein Zuordnungsproblem, kein festgestellter Ablehnungsgrund. Bitte geben Sie bei weiteren Nachrichten sowohl die Vorgangsnummer als auch die neue Kursbezeichnung an, damit die Sachbearbeitung die Unterlagen miteinander vergleichen kann. Senden Sie bereits vorliegende Dateien nicht mehrfach ohne Erläuterung, da dadurch unklar werden kann, welche Fassung gelten soll."
+        ).joinToString("\n\n")
+        val model = konnektorenModelForPassage("Fiktives Verwaltungsschreiben", text)
+        assertTrue("The passage yields a Konnektoren model", model != null)
+
+        compose.setContent {
+            GermanC1Theme { KonnektorenArgumentMap(model = model!!) }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("konnektoren_map").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_claim_0").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_arg_1").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_arg_2").assertIsDisplayed()
+        // The links carry the passage's own connectors, not a table row.
+        compose.onNodeWithTag("konnektoren_link_deshalb").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_link_allerdings").assertIsDisplayed()
+        compose.onNodeWithText("KI-generierter, vollständig fiktiver Lerntext.").assertIsDisplayed()
+    }
+
+    @Test
+    fun structuralErrorDiagram_rendersFirstWrongFixture() {
+        // Render test only, with explicit roles: the component is fed a
+        // hand-built wrong/correct pair (words reused from the
+        // transformation tests above). This pins the rendering, NOT a feed
+        // path — no live first-wrong evidence can fill this model today
+        // (see GrammarVisualSelection.kt: no per-word roles on any
+        // interaction payload, so word-splitting would print false role
+        // labels under the learner's words).
+        val model = StructuralErrorModel(
+            wrong = AnnotatedSentence.singleClause(
+                words = listOf(
+                    DiagramWord("Ich", GrammarRole.SUBJEKT),
+                    DiagramWord("gehe", GrammarRole.PRAEDIKAT, isFiniteVerb = true),
+                    DiagramWord("spazieren", GrammarRole.ANGABE)
+                ),
+                verbPosition = VerbPosition.V2
+            ),
+            correct = AnnotatedSentence.singleClause(
+                words = listOf(
+                    DiagramWord("Ich", GrammarRole.SUBJEKT),
+                    DiagramWord("würde", GrammarRole.PRAEDIKAT, isFiniteVerb = true),
+                    DiagramWord("spazieren gehen", GrammarRole.PRAEDIKAT)
+                ),
+                verbPosition = VerbPosition.V2
+            ),
+            differingWrongTexts = setOf("gehe"),
+            differingCorrectTexts = setOf("würde", "spazieren gehen"),
+            faultNote = "„würde“ + Infinitiv drückt Irrealis aus."
+        )
+        compose.setContent {
+            GermanC1Theme { StructuralErrorDiagram(model = model) }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("structural_error").assertIsDisplayed()
+        compose.onNodeWithTag("structural_error_wrong").assertIsDisplayed()
+        compose.onNodeWithTag("structural_error_correct").assertIsDisplayed()
+        compose.onNodeWithTag("structural_error_fault").assertIsDisplayed()
+        compose.onNodeWithText("Fehler: „würde“ + Infinitiv drückt Irrealis aus.").assertIsDisplayed()
+        // The differing element is marked on BOTH sides (wrong "gehe",
+        // correct "würde" + "spazieren gehen").
+        compose.onNodeWithTag("structural_error_diff_wrong_1").assertIsDisplayed()
+        compose.onNodeWithTag("structural_error_diff_correct_1").assertIsDisplayed()
+        compose.onNodeWithTag("structural_error_diff_correct_2").assertIsDisplayed()
+    }
 }
 
