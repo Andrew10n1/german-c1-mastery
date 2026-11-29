@@ -610,7 +610,7 @@ unproven coverage stays PARTIAL/NOT ASSESSED, never GAP.
 | Requirement | Status | Evidence / note |
 |---|---|---|
 | No mandatory onboarding questionnaire/entry wizard | IMPLEMENTED | Owner decision 23 Nov replaced §41; code audit 23 Nov found no entry wizard — matches the revised requirement. |
-| Diagnostic engine retained, baseline via progressive assessment | IMPLEMENTED | DiagnosticController + s0-diagnose content exist; owner decision keeps them. Depth of progressive integration into early sessions unverified. |
+| Diagnostic engine retained, baseline via progressive assessment | IMPLEMENTED | DiagnosticController + s0-diagnose content exist; owner decision keeps them. Depth of progressive integration into early sessions unverified. **29 Nov 2026 (bug-scan fix, lane A — S-10; staged 29 Nov 2026, rebased onto HEAD `fb318fdf` in the consolidated retry):** `PlacementScreen.kt`: `index` + `chosenOptions` (item id → chosen option) are `rememberSaveable`; full `PlacementAnswer` values are rebuilt from `items` at submit; `items.getOrNull(index)` with a restart UI ("Von vorn beginnen") if the list shrinks below the restored index. Row status unchanged. NOT verified: no compile, no test run, no device/CI verification (no JDK/SDK here; CI minutes exhausted). |
 | Profile built progressively from evidence; manual adjust via Settings | PARTIAL | Bayesian learner model + Settings exist; full progressive-population coverage unverified. |
 
 ## 42 Gamification

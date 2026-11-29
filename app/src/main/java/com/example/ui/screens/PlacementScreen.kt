@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -74,8 +75,14 @@ fun PlacementScreen(
         return
     }
 
-    var index by remember { mutableStateOf(0) }
-    val answers = remember { mutableStateListOf<PlacementEngine.PlacementAnswer>() }
+    // (Bug scan S-10, 29 Nov 2026.) Progress was remember-only, so process
+    // death restarted the quiz from question 1 with all answers gone, and
+    // items[index] was unguarded if the list ever re-emitted shorter.
+    // The index and the chosen option per item id survive process death;
+    // full PlacementAnswer values are rebuilt from the items at submit time
+    // (pillar / difficulty tier come from the item itself).
+    var index by rememberSaveable { mutableStateOf(0) }
+    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
 
     if (items.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(DsSpace.xxl), contentAlignment = Alignment.Center) {
@@ -84,7 +91,32 @@ fun PlacementScreen(
         return
     }
 
-    val item = items[index]
+    val item = items.getOrNull(index)
+    if (item == null) {
+        // The list shrank below the restored index mid-quiz: offer a clean
+        // restart instead of crashing on items[index].
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "Die Einstufung hat sich geändert — bitte von vorn beginnen.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Button(
+                onClick = {
+                    chosenOptions = emptyMap()
+                    index = 0
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Von vorn beginnen") }
+        }
+        return
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -115,13 +147,24 @@ fun PlacementScreen(
         item.options.forEachIndexed { i, option ->
             OutlinedButton(
                 onClick = {
-                    answers += PlacementEngine.PlacementAnswer(
-                        itemId = item.id,
-                        pillar = item.pillar,
-                        difficultyTier = item.difficultyTier,
-                        correct = i == item.correctIndex
-                    )
-                    if (index + 1 < items.size) index++ else viewModel.submitPlacement(answers.toList())
+                    val updated = chosenOptions + (item.id to i)
+                    chosenOptions = updated
+                    if (index + 1 < items.size) {
+                        index++
+                    } else {
+                        viewModel.submitPlacement(
+                            items.mapNotNull { entry ->
+                                updated[entry.id]?.let { chosen ->
+                                    PlacementEngine.PlacementAnswer(
+                                        itemId = entry.id,
+                                        pillar = entry.pillar,
+                                        difficultyTier = entry.difficultyTier,
+                                        correct = chosen == entry.correctIndex
+                                    )
+                                }
+                            }
+                        )
+                    }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) { Text(option) }
