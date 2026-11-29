@@ -13,7 +13,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -44,6 +48,8 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.StyleCrest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Fortschritt — one of the five primary destinations (master spec §5.4):
@@ -132,16 +138,30 @@ fun FortschrittScreen(
 
         // Curriculum coverage (spec items 12–13): syllabus linked to units, gaps explicit,
         // authored can-do statements — no invented percentage.
+        // (Bug scan A-01 + A-18, 29 Nov 2026.) Two asset files were read and
+        // parsed on the main thread inside remember during composition, and a
+        // missing marker made indexOf return -1 so substring threw — the
+        // runCatching swallowed it and the card silently vanished. The load
+        // now runs on Dispatchers.IO, both marker positions are checked
+        // before slicing, and a failed load renders an explicit error card
+        // instead of disappearing without a trace.
         val coverageContext = LocalContext.current
-        val curriculumCoverage = remember(coverageContext) {
-            runCatching {
-                val mapJson = coverageContext.assets.open("c1_curriculum_map.json").bufferedReader().use { it.readText() }
-                val bundleJson = coverageContext.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() }
-                val start = bundleJson.indexOf("\"curriculumUnits\"")
-                val section = bundleJson.substring(start, bundleJson.indexOf("visualLessonDecks", start))
-                val unitIds = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").findAll(section).map { it.groupValues[1] }.toList()
-                CurriculumCoverageAnalyzer.analyze(mapJson, unitIds)
-            }.getOrNull()
+        var curriculumCoverage by remember { mutableStateOf<CurriculumCoverageAnalyzer.Report?>(null) }
+        var coverageFailed by remember { mutableStateOf(false) }
+        LaunchedEffect(coverageContext) {
+            val loaded = withContext(Dispatchers.IO) {
+                runCatching {
+                    val mapJson = coverageContext.assets.open("c1_curriculum_map.json").bufferedReader().use { it.readText() }
+                    val bundleJson = coverageContext.assets.open("c1_repo_bundle.json").bufferedReader().use { it.readText() }
+                    val start = bundleJson.indexOf("\"curriculumUnits\"")
+                    val end = if (start >= 0) bundleJson.indexOf("visualLessonDecks", start) else -1
+                    if (start < 0 || end < 0) return@runCatching null
+                    val section = bundleJson.substring(start, end)
+                    val unitIds = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").findAll(section).map { it.groupValues[1] }.toList()
+                    CurriculumCoverageAnalyzer.analyze(mapJson, unitIds)
+                }.getOrNull()
+            }
+            if (loaded == null) coverageFailed = true else curriculumCoverage = loaded
         }
         curriculumCoverage?.let { coverage ->
             DsCard {
@@ -193,6 +213,17 @@ fun FortschrittScreen(
                 }
                 Text(
                     text = "Alle ${coverage.mappings.size} Einheiten mit ihren Kann-Beschreibungen stehen im Lehrplan.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+        // A-18: a failed load is shown, not silently swallowed.
+        if (coverageFailed) {
+            DsCard {
+                DsSectionHeader(title = "Lehrplan-Abdeckung")
+                Text(
+                    text = "Die Lehrplan-Abdeckung konnte nicht geladen werden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
