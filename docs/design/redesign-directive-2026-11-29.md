@@ -1046,6 +1046,21 @@ and must be reverted.
 
 ### 7.3 Blocked / open — the redesign does not wait for these, and does not claim them
 
+> **Dated correction — 29 Nov 2026 (G1, G3).** Two lines below are superseded;
+> the original text is left intact as the record of what was known at the
+> base HEAD `2776b282`:
+> - The "Word-tap defect open, under investigation" line is superseded — the
+>   fix landed at `b33b785d` (consumption-independent tap detection in
+>   `TappableGermanText`, `WordTapComponents.kt`, 29 Nov 2026, lane C); device
+>   verification is pending — the unchanged
+>   `PodcastTranscriptPlayerDeviceTest` re-run decides it.
+> - The "Unit tests DO NOT COMPILE — 11 pre-existing test-source errors" line
+>   is superseded — lane F fixed 269/270 sites at `a7ac5317` (32 files);
+>   exactly 1 error remains (`VocabularySourcesTest.kt:48/53`, `col_ges_095`),
+>   whose fix is a `C1Pillar` taxonomy change (add `ADJEKTIV_NOMEN` +
+>   `VERB_ADVERB`) needing owner approval + a JDK/compile check. No Kotlin
+>   test result may be claimed until the suite compiles and runs.
+
 - **CI minutes used up** (free-tier minutes exhausted; user-reported
   22:59 CET, confirmed 23:00 CET). CI is not running at all — blocked by
   GitHub billing, not by code. No CI run exists for any recent commit; CI

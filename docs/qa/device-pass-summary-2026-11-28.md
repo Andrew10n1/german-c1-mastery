@@ -20,6 +20,32 @@ indicates the workflow controls are rendered outside the visible viewport with
 no scrollable ancestor in `PodcastPlayerCard`. Not fixed here — the component
 belongs to the visual/media lane. The test file was left unmodified.
 
+## Update — 29 Nov 2026 (G5; the record above is left intact)
+
+- **Scroll fix LANDED (`2396fd8f`, 29 Nov 2026).** The "Not fixed here"
+  finding above is superseded: `PodcastPlayerCard` now has a scrollable root
+  and the nested transcript `LazyColumn` is bounded in height, so the workflow
+  controls below the player header are reachable. A Robolectric regression
+  test (`PodcastPlayerCardScrollTest.kt`) landed at `37a7a6f7`. Device
+  verification of the fix is still pending — the unchanged device test re-run
+  decides it.
+- **Word-tap defect (G1) — fix LANDED, UNVERIFIED on device.** This summary
+  did not record it: tapping a transcript cue did not invoke `onWordTapped`
+  on either device — after the scroll fix the same device test progressed
+  past the scroll failure and failed later at the word-tap assertion. The fix
+  landed at `b33b785d` (consumption-independent tap detection in
+  `TappableGermanText`, `WordTapComponents.kt`); the test file was left
+  unmodified. Device verification pending — the unchanged device test re-run
+  decides it.
+- **Instrumented-suite status** (per
+  `docs/qa/device-build-verification-2026-11-29.md`, verified live 29 Nov
+  2026): Run A — 13 tests, 3 failures
+  (`PodcastTranscriptPlayerDeviceTest.localTranscriptProvenanceAndWordLookupRenderOnDevice`,
+  `assertIsDisplayed` at line 137; two `VideoNativePlaybackDeviceTest` tests,
+  no node with test tag `video_play_pause`). Run B crashed during
+  `PodcastPlaybackProbeTest` (`INSTRUMENTATION_CODE: 0`, no stack retained) —
+  unverified, no fix assigned.
+
 ## Coverage
 The full 22-test instrumented suite did not complete: a concurrent Gradle
 daemon stop from the parallel agent interrupted the run at 5/22. Re-run after
