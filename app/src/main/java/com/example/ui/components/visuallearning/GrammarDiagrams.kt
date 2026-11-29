@@ -1,7 +1,7 @@
 package com.example.ui.components.visuallearning
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -792,7 +792,7 @@ private fun AnnotatedSentenceLine(
 // ---------------------------------------------------------------------------
 
 /** ContentTransform for a linguistic change: the new form slides in from the direction of the change. */
-private fun AnimatedContentScope.grammarTransform(reducedMotion: Boolean): ContentTransform {
+private fun AnimatedContentTransitionScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
     val ms = reducedDuration(reducedMotion, Motion.LAYOUT_MS)
     return (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 3 } +
         fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
