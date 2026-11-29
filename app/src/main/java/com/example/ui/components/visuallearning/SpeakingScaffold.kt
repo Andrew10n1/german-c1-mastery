@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -277,10 +278,17 @@ fun SpeakingScaffoldCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var stageIndex by remember { mutableIntStateOf(0) }
+    var stageIndex by rememberSaveable { mutableIntStateOf(0) }
     val stages = data.stages.ifEmpty { stagesWithPhrases(emptyList(), emptyList()) }
-    val current = stages[stageIndex.coerceIn(0, stages.lastIndex)]
-    val next = nextStage(current.stage)
+    val safeIndex = stageIndex.coerceIn(0, stages.lastIndex)
+    val current = stages[safeIndex]
+    // B-P1-6 (29 Nov 2026): the next stage comes from data.stages itself, not
+    // from enum order via nextStage(). With a custom/subset list (e.g.
+    // [OPENING, CLOSING]) the old code labelled the button with a stage the
+    // UI would never show (ARGUMENT) and reported that stage to onStageChange
+    // while displaying CLOSING. nextStage() stays as the pure enum-order
+    // helper (covered by SpeakingScaffoldTest); the card no longer uses it.
+    val next = stages.getOrNull(safeIndex + 1)?.stage
     Column(
         modifier = modifier.testTag("speaking_scaffold"),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
