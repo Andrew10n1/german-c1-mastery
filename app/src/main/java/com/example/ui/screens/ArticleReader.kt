@@ -81,6 +81,7 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -324,12 +325,19 @@ fun ArticleReaderOverlay(
     val scope = rememberCoroutineScope()
     var bookmarked by remember(articleKey) { mutableStateOf(false) }
     var notes by remember(articleKey) { mutableStateOf("") }
+    // (Bug scan S-06, 29 Nov 2026.) The notes write effect used to fire
+    // immediately with the reset value "" and could land its edit before
+    // this load effect's data.first() returned — destroying the saved note.
+    // The write is now gated on notesLoaded (same pattern as immersiveLoaded
+    // below) and debounced instead of writing on every keystroke.
+    var notesLoaded by remember(articleKey) { mutableStateOf(false) }
     LaunchedEffect(articleKey) {
         if (articleKey.isNotBlank()) {
             readerDataStore.data.first().let { prefs ->
                 bookmarked = prefs[ReaderPrefs.bookmark(articleKey)] ?: false
                 notes = prefs[ReaderPrefs.notes(articleKey)] ?: ""
             }
+            notesLoaded = true
         }
     }
     var showNotes by remember { mutableStateOf(false) }
@@ -349,7 +357,10 @@ fun ArticleReaderOverlay(
         }
     }
     LaunchedEffect(notes, articleKey) {
-        if (articleKey.isNotBlank()) {
+        if (articleKey.isNotBlank() && notesLoaded) {
+            // Debounce: the effect restarts on every keystroke and the
+            // previous delay is cancelled, so only the settled text is saved.
+            delay(500)
             val value = notes
             readerDataStore.edit { it[ReaderPrefs.notes(articleKey)] = value }
         }
