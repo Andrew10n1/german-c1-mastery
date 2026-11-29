@@ -5,6 +5,14 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       java: 17
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous: true
     scripts:
       - name: Set Android SDK location
         script: |
