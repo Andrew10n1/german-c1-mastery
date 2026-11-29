@@ -1507,6 +1507,12 @@ class MainViewModel internal constructor(
                     }
                 }
                 contentDataStore.edit { it.clear() }
+                // 29 Nov 2026 (PARTIAL-hunter, L810): the voice-recording
+                // consent key lives in contentDataStore, so the wipe above
+                // deletes it on disk — but the in-memory StateFlow would stay
+                // `true` until restart and the Profile toggle would keep
+                // showing consent as granted. Reset it here.
+                _voiceRecordingConsent.value = false
                 // Bug-scan fix C-D3 (ViewModel part, 29 Nov 2026): these three
                 // DataStores survived "delete all learner data" and
                 // repopulated the app on next launch (session progress, video

@@ -612,6 +612,13 @@ interface DiagnosticDao {
     @Query("DELETE FROM cached_article_bodies")
     suspend fun clearCachedArticleBodies()
 
+    // 29 Nov 2026 (PARTIAL-hunter, L810): `story_arc_progress` was the one
+    // learner-data table absent from the delete-all wipe (flagged, not added,
+    // by the C-D3 DAO lane). Story arcs are learner progress, so they belong
+    // in the wipe like every other progress table.
+    @Query("DELETE FROM story_arc_progress")
+    suspend fun clearStoryArcProgress()
+
     @Transaction
     suspend fun deleteAllLearnerData() {
         clearPillarMastery()
@@ -646,6 +653,7 @@ interface DiagnosticDao {
         clearContentAssets()
         clearContentAssetUsages()
         clearCachedArticleBodies()
+        clearStoryArcProgress()
         clearAllDiscussionTurns()
     }
 
