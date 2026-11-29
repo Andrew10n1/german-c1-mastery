@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.domain.engine.ChangePointDetector
+import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.EvpmCalibrationEngine
 import com.example.domain.engine.EvpmCalibrationV2
 import com.example.domain.engine.FisherItemSelector
@@ -597,5 +598,33 @@ class PrecisionCalibrationTest {
         } finally {
             resetEngineState()
         }
+    }
+
+    @Test
+    fun `v2 does not calibrate a beat type from a single distinct outcome`() {
+        // D-10: one outcome shared by three predictions used to produce three
+        // identical ratios, so sd was 0, the CI "excluded" 1.0, and the beat
+        // type was calibrated on a sample of one.
+        val beat = DailyBeatType.ADAPTIVE_PROBE_BURST.name
+        val predictions = (0 until 3).map { EvpmCalibrationEngine.Prediction(beat, 3.0f, it.toLong()) }
+        val outcomes = listOf(EvpmCalibrationEngine.ScoredOutcome("QUIZ", 90, 100L))
+        val result = EvpmCalibrationV2.calibrate(predictions, outcomes, learnerAnchor = 72f, nowMs = 1_000L)
+        assertTrue(
+            "one distinct outcome must not calibrate the beat type",
+            result.multipliersByBeatType.isEmpty()
+        )
+        assertEquals(1, result.pairedSampleCount)
+    }
+
+    @Test
+    fun `v2 applies the multiplier when distinct outcomes genuinely agree`() {
+        // D-10: sd = 0 is legitimate when three distinct outcomes agree.
+        val beat = DailyBeatType.ADAPTIVE_PROBE_BURST.name
+        val predictions = (0 until 3).map { EvpmCalibrationEngine.Prediction(beat, 3.0f, it.toLong()) }
+        val outcomes = (0 until 3).map { EvpmCalibrationEngine.ScoredOutcome("QUIZ", 90, 100L + it) }
+        val result = EvpmCalibrationV2.calibrate(predictions, outcomes, learnerAnchor = 72f, nowMs = 1_000L)
+        val multiplier = result.multipliersByBeatType[beat]
+        assertNotNull("three agreeing distinct outcomes must calibrate", multiplier)
+        assertTrue("multiplier must exceed 1 for over-delivery (was $multiplier)", multiplier!! > 1f)
     }
 }

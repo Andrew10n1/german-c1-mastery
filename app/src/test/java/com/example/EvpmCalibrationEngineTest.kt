@@ -99,4 +99,49 @@ class EvpmCalibrationEngineTest {
         assertTrue(EvpmCalibrationEngine.calibrate(emptyList(), listOf(ScoredOutcome("QUIZ", 90, 1L))).multipliersByBeatType.isEmpty())
         assertTrue(EvpmCalibrationEngine.calibrate(listOf(Prediction("ADAPTIVE_PROBE_BURST", 3f, 0L)), emptyList()).multipliersByBeatType.isEmpty())
     }
+
+    @Test
+    fun `a zero score is a legitimate outcome, not missing data`() {
+        // D-09: the old `in 1..100` filter dropped 0% scores entirely.
+        val beat = DailyBeatType.ADAPTIVE_PROBE_BURST.name
+        val predictions = (0 until 3).map { Prediction(beat, 3.0f, it.toLong()) }
+        val outcomes = (0 until 3).map { ScoredOutcome("QUIZ", 0, 100L + it) }
+        val calibration = EvpmCalibrationEngine.calibrate(predictions, outcomes)
+        assertEquals(3, calibration.pairedSampleCount)
+        val multiplier = calibration.multipliersByBeatType[beat]!!
+        assertTrue("a 0-score outcome must pull the multiplier below 1 (was $multiplier)", multiplier < 1f)
+    }
+
+    @Test
+    fun `one outcome shared by many predictions counts once`() {
+        // D-10: the old code averaged every outcome in the window per prediction,
+        // so one outcome counted once per overlapping prediction and defeated the
+        // minimum-sample gate.
+        val beat = DailyBeatType.ADAPTIVE_PROBE_BURST.name
+        val predictions = (0 until 4).map { Prediction(beat, 3.0f, it.toLong()) }
+        val outcomes = listOf(ScoredOutcome("QUIZ", 90, 100L))
+        val calibration = EvpmCalibrationEngine.calibrate(predictions, outcomes)
+        assertEquals(1, calibration.pairedSampleCount)
+        assertTrue(
+            "one distinct outcome must not satisfy the minimum-sample gate",
+            calibration.multipliersByBeatType.isEmpty()
+        )
+    }
+
+    @Test
+    fun `a prediction pairs with its nearest outcome, not the window mean`() {
+        val beat = DailyBeatType.ADAPTIVE_PROBE_BURST.name
+        val predictions = (0 until 3).map { Prediction(beat, 3.0f, it.toLong()) }
+        val outcomes = listOf(
+            ScoredOutcome("QUIZ", 90, 100L),
+            ScoredOutcome("QUIZ", 36, 200L),
+            ScoredOutcome("QUIZ", 90, 300L)
+        )
+        val calibration = EvpmCalibrationEngine.calibrate(predictions, outcomes)
+        assertEquals(3, calibration.pairedSampleCount)
+        val multiplier = calibration.multipliersByBeatType[beat]!!
+        // Nearest pairing gives ratios 1.25, 0.5, 1.25 (mean 1.0); the window
+        // mean would give 0.875 for every prediction instead.
+        assertTrue("nearest pairing must average to ~1 here (was $multiplier)", multiplier > 0.99f && multiplier < 1.01f)
+    }
 }

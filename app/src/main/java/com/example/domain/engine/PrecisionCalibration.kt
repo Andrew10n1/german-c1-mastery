@@ -498,22 +498,18 @@ object EvpmCalibrationV2 {
             return WeightedCalibration(base.multipliersByBeatType, base.pairedSampleCount, emptySet())
         }
         val anchor = learnerAnchor.coerceIn(MIN_ANCHOR, MAX_ANCHOR)
-        val scored = outcomes.filter { it.scorePercent in 1..100 }
+        // D-09/D-10: the same one-outcome-per-prediction pairing as V1, so the
+        // two engines agree on which outcomes realize which predictions and a
+        // single outcome can no longer defeat the CI gate via identical ratios.
+        val pairs = EvpmCalibrationEngine.pairPredictionsWithOutcomes(predictions, outcomes)
         val suppressed = HashSet<String>()
         val multipliers = HashMap<String, Float>()
         for ((beatType, baseMultiplier) in base.multipliersByBeatType) {
-            val taskType = EvpmCalibrationEngine.taskTypeForBeatOrNullPublic(beatType) ?: continue
             val ratios = ArrayList<Pair<Float, Float>>() // ratio to recency weight
-            for (prediction in predictions.filter { it.beatType == beatType }) {
-                val windowEnd = prediction.predictedAt + EvpmCalibrationEngine.OUTCOME_WINDOW_MS
-                val realized = scored.filter {
-                    it.taskType == taskType && it.createdAt >= prediction.predictedAt && it.createdAt <= windowEnd
-                }
-                if (realized.isEmpty()) continue
-                val meanScore = realized.map { it.scorePercent }.average().toFloat()
+            for ((prediction, outcome) in pairs.filter { it.first.beatType == beatType }) {
                 val ageDays = ((nowMs - prediction.predictedAt).coerceAtLeast(0L)) / 86_400_000f
                 val recency = 0.5f.pow(ageDays / HALF_LIFE_DAYS)
-                ratios.add(meanScore / anchor to recency)
+                ratios.add(outcome.scorePercent / anchor to recency)
             }
             if (ratios.isEmpty()) {
                 suppressed.add(beatType)

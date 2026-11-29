@@ -116,6 +116,42 @@ object EvpmCalibrationEngine {
      * type recorded after the prediction (inside [OUTCOME_WINDOW_MS]) and turns the
      * realized-vs-expected ratio into a bounded, shrink-toward-1 multiplier per beat type.
      */
+    /**
+     * D-09/D-10 (29 Nov 2026): pairs each prediction with ONE outcome — the
+     * nearest scored outcome of its task type recorded after the prediction
+     * (inside [OUTCOME_WINDOW_MS]) — and uses each outcome at most once.
+     * Predictions are processed in `predictedAt` order for determinism. The
+     * old code averaged ALL outcomes in the window per prediction, so one
+     * outcome was counted once per overlapping prediction, `paired` counted
+     * predictions rather than distinct outcomes, and the V2 CI gate could pass
+     * on a single outcome (sd = 0 over identical ratios). A score of 0 is a
+     * legitimate outcome (D-09), not missing data.
+     */
+    fun pairPredictionsWithOutcomes(
+        predictions: List<Prediction>,
+        outcomes: List<ScoredOutcome>
+    ): List<Pair<Prediction, ScoredOutcome>> {
+        val scored = outcomes.filter { it.scorePercent in 0..100 }
+        val used = HashSet<Int>()
+        val pairs = ArrayList<Pair<Prediction, ScoredOutcome>>()
+        for (prediction in predictions.sortedBy { it.predictedAt }) {
+            val taskType = taskTypeForBeatOrNull(prediction.beatType) ?: continue
+            val windowEnd = prediction.predictedAt + OUTCOME_WINDOW_MS
+            val nearest = scored.withIndex()
+                .filter { (index, outcome) ->
+                    index !in used &&
+                        outcome.taskType == taskType &&
+                        outcome.createdAt >= prediction.predictedAt &&
+                        outcome.createdAt <= windowEnd
+                }
+                .minByOrNull { (_, outcome) -> outcome.createdAt }
+                ?: continue
+            used.add(nearest.index)
+            pairs.add(prediction to nearest.value)
+        }
+        return pairs
+    }
+
     fun calibrate(
         predictions: List<Prediction>,
         outcomes: List<ScoredOutcome>
@@ -123,17 +159,9 @@ object EvpmCalibrationEngine {
         if (predictions.isEmpty() || outcomes.isEmpty()) {
             return Calibration(multipliersByBeatType = emptyMap(), pairedSampleCount = 0)
         }
-        val scoredByTask = outcomes.filter { it.scorePercent in 1..100 }
         val ratiosByBeatType = HashMap<String, MutableList<Float>>()
-        for (prediction in predictions) {
-            val taskType = taskTypeForBeatOrNull(prediction.beatType) ?: continue
-            val windowEnd = prediction.predictedAt + OUTCOME_WINDOW_MS
-            val realized = scoredByTask.filter {
-                it.taskType == taskType && it.createdAt >= prediction.predictedAt && it.createdAt <= windowEnd
-            }
-            if (realized.isEmpty()) continue
-            val meanScore = realized.map { it.scorePercent }.average().toFloat()
-            val ratio = meanScore / EXPECTED_SCORE_ANCHOR
+        for ((prediction, outcome) in pairPredictionsWithOutcomes(predictions, outcomes)) {
+            val ratio = outcome.scorePercent / EXPECTED_SCORE_ANCHOR
             ratiosByBeatType.getOrPut(prediction.beatType) { mutableListOf() }.add(ratio)
         }
         val multipliers = ratiosByBeatType.mapValues { (_, ratios) ->
