@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -21,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import com.example.ui.components.DomainHeroBand
 import com.example.ui.components.GeneratedSceneCanvas
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -250,19 +249,18 @@ fun ExploreScreen(
                                     }
                                     .clickable(enabled = !state.isLoading, onClick = onRefresh)
                             ) {
-                                if (state.isLoading) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(24.dp).padding(2.dp),
-                                        strokeWidth = 2.dp,
-                                        color = palette.accentFor(DsMood.PRIMARY)
-                                    )
-                                } else {
-                                    DsIconChip(
-                                        icon = AppIcon.SWAP_VERTICAL,
-                                        mood = DsMood.NEUTRAL,
-                                        size = 44.dp
-                                    )
-                                }
+                                // Legacy spinner removed (29 Nov 2026, lane C,
+                                // directive §3.2/§4.2): loading states use the
+                                // skeleton cards / DsStateView only. While a
+                                // refresh is running the button is disabled
+                                // and its icon goes muted; the refresh state
+                                // is announced by the content description.
+                                DsIconChip(
+                                    icon = AppIcon.SWAP_VERTICAL,
+                                    mood = DsMood.NEUTRAL,
+                                    size = 44.dp,
+                                    modifier = if (state.isLoading) Modifier.alpha(0.45f) else Modifier
+                                )
                             }
                         }
                     )
@@ -369,58 +367,36 @@ fun ExploreScreen(
                         val featuredHero = variedDomainHero(featuredResource.heroDomain, featuredResource.url)
                         val featuredHasSourcePhoto =
                             !featuredResource.imageUrl.isNullOrBlank() && !featuredResource.imageCreditDe.isNullOrBlank()
-                        if (featuredHasSourcePhoto) {
-                            TopicImageWithCredit(
-                                imageUrl = featuredResource.imageUrl,
-                                creditDe = featuredResource.imageCreditDe,
-                                creditUrl = featuredResource.url,
-                                contentDescription = featuredResource.title,
-                                imageModifier = Modifier.height(210.dp),
-                                fallback = {
-                                    if (featuredHero != null) {
-                                        DomainHeroBand(hero = featuredHero, title = featuredResource.title, height = 210.dp)
-                                    } else {
-                                        TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            if (featuredHasSourcePhoto) {
+                                TopicImageWithCredit(
+                                    imageUrl = featuredResource.imageUrl,
+                                    creditDe = featuredResource.imageCreditDe,
+                                    creditUrl = featuredResource.url,
+                                    contentDescription = featuredResource.title,
+                                    imageModifier = Modifier.height(210.dp),
+                                    fallback = {
+                                        if (featuredHero != null) {
+                                            DomainHeroBand(hero = featuredHero, title = featuredResource.title, height = 210.dp)
+                                        } else {
+                                            TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
+                                        }
                                     }
-                                }
-                            )
-                        } else if (featuredHero != null) {
-                            DomainHeroBand(
-                                hero = featuredHero,
-                                title = featuredResource.title,
-                                height = 210.dp
-                            )
-                        } else {
-                        TopicImageWithCredit(
-                            imageUrl = featuredResource.imageUrl,
-                            creditDe = featuredResource.imageCreditDe,
-                            creditUrl = featuredResource.url,
-                            imageModifier = Modifier.height(148.dp),
-                            fallback = {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(104.dp)
-                                        .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
-                                        .background(
-                                            Brush.linearGradient(
-                                                listOf(
-                                                    palette.primaryAccent.copy(alpha = 0.22f),
-                                                    palette.elevatedSurface,
-                                                    palette.cardSurface
-                                                )
-                                            )
-                                        ),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    DsIconChip(
-                                        icon = iconForFormat(featuredResource.format),
-                                        mood = DsMood.PRIMARY,
-                                        size = 56.dp
-                                    )
-                                }
+                                )
+                            } else if (featuredHero != null) {
+                                DomainHeroBand(
+                                    hero = featuredHero,
+                                    title = featuredResource.title,
+                                    height = 210.dp
+                                )
+                            } else {
+                                // G20 (29 Nov 2026, lane C): the last grey
+                                // icon-block fallback is gone — content without
+                                // artwork gets the type-led TypographicCover,
+                                // never an icon block (directive §3.2/§4.2).
+                                TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
                             }
-                        )
+                            ExploreBandAffordance(featuredResource)
                         }
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
@@ -452,9 +428,20 @@ fun ExploreScreen(
                             )
                         }
                         DsGlowButton(
-                            text = if (featuredResource.preferOriginal) "Original öffnen" else "Lesen",
+                            // Per-medium action (29 Nov 2026, lane C,
+                            // directive §3.2): video is watched, audio is
+                            // listened to — only text is read.
+                            text = when (featuredResource.format) {
+                                GermanResourceFormat.VIDEO -> "Ansehen"
+                                GermanResourceFormat.PODCAST -> "Anhören"
+                                else -> if (featuredResource.preferOriginal) "Original öffnen" else "Lesen"
+                            },
                             onClick = { openResource(featuredResource) },
-                            icon = AppIcon.READING,
+                            icon = when (featuredResource.format) {
+                                GermanResourceFormat.VIDEO -> AppIcon.PLAY
+                                GermanResourceFormat.PODCAST -> AppIcon.LISTENING
+                                else -> AppIcon.READING
+                            },
                             modifier = Modifier.padding(horizontal = DsSpace.lg)
                         )
                         Row(
@@ -868,6 +855,65 @@ private fun ExploreFilterPill(
     }
 }
 
+/**
+ * Per-medium treatment on a card's image band (29 Nov 2026, lane C,
+ * directive §3.2): video gets an on-frame play affordance over the still,
+ * audio gets an audio strip naming the source — articles stay headline-led
+ * with no overlay. One reusable card for every medium was the failure;
+ * the band is where the medium shows itself first.
+ */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.ExploreBandAffordance(
+    resource: GermanLearningResource
+) {
+    when (resource.format) {
+        GermanResourceFormat.VIDEO -> {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(Color.Black.copy(alpha = 0.22f)),
+                contentAlignment = Alignment.Center
+            ) {
+                DsIconChip(
+                    icon = AppIcon.PLAY,
+                    mood = DsMood.PRIMARY,
+                    size = 56.dp,
+                    contentDescription = "Video ansehen"
+                )
+            }
+        }
+        GermanResourceFormat.PODCAST -> {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f))
+                        )
+                    )
+                    .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                DsIconChip(
+                    icon = AppIcon.LISTENING,
+                    mood = DsMood.GOLD,
+                    size = 32.dp
+                )
+                Text(
+                    text = "Anhören · ${resource.sourceName}",
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        else -> Unit
+    }
+}
+
 @Composable
 private fun ExploreStoryCard(
     resource: GermanLearningResource,
@@ -888,20 +934,23 @@ private fun ExploreStoryCard(
     // publisher artwork, so a feed-wide subject image cannot mask source art.
     if (hasSourcePhoto && !isCompact) {
         DsCard(onClick = onOpen, contentPadding = 0.dp) {
-            TopicImageWithCredit(
-                imageUrl = resource.imageUrl,
-                creditDe = resource.imageCreditDe,
-                creditUrl = resource.url,
-                contentDescription = resource.title,
-                imageModifier = Modifier.height(170.dp),
-                fallback = {
-                    if (hero != null) {
-                        DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
-                    } else {
-                        TypographicCover(resource = resource, palette = palette, accent = accent)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                TopicImageWithCredit(
+                    imageUrl = resource.imageUrl,
+                    creditDe = resource.imageCreditDe,
+                    creditUrl = resource.url,
+                    contentDescription = resource.title,
+                    imageModifier = Modifier.height(170.dp),
+                    fallback = {
+                        if (hero != null) {
+                            DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
+                        } else {
+                            TypographicCover(resource = resource, palette = palette, accent = accent)
+                        }
                     }
-                }
-            )
+                )
+                ExploreBandAffordance(resource = resource)
+            }
             Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
                 ExploreCardBody(
                     resource = resource,
@@ -922,7 +971,10 @@ private fun ExploreStoryCard(
     // photography; the typographic cover is the final honest fallback.
     if (hero != null) {
         DsCard(onClick = onOpen, contentPadding = 0.dp) {
-            DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
+                ExploreBandAffordance(resource = resource)
+            }
             Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
                 ExploreCardBody(
                     resource = resource,
@@ -943,16 +995,19 @@ private fun ExploreStoryCard(
         if (!isCompact) {
             // Topic image when the source provides one (with mandatory credit);
             // otherwise a designed typographic cover — never a bare icon block.
-            if (resource.imageUrl.isNullOrBlank()) {
-                TypographicCover(resource = resource, palette = palette, accent = accent)
-            } else {
-                TopicImageWithCredit(
-                    imageUrl = resource.imageUrl,
-                    creditDe = resource.imageCreditDe,
-                    creditUrl = resource.url,
-                    contentDescription = resource.title,
-                    imageModifier = Modifier.height(132.dp)
-                )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                if (resource.imageUrl.isNullOrBlank()) {
+                    TypographicCover(resource = resource, palette = palette, accent = accent)
+                } else {
+                    TopicImageWithCredit(
+                        imageUrl = resource.imageUrl,
+                        creditDe = resource.imageCreditDe,
+                        creditUrl = resource.url,
+                        contentDescription = resource.title,
+                        imageModifier = Modifier.height(132.dp)
+                    )
+                }
+                ExploreBandAffordance(resource = resource)
             }
         }
         ExploreCardBody(
