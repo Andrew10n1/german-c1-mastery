@@ -47,16 +47,27 @@ class AiOrchestrator(
         audio: ByteArray? = null,
         temperature: Double = 0.35,
     ): AIResponse {
-        val cacheKey = if (task.cacheable && audio == null) cache.key(task, promptId, prompt) else null
-        if (cacheKey != null) cache.get(cacheKey)?.let { cached ->
-            log.record(
-                AiCallLogEntry(
-                    taskId = task.id, providerId = "cache", model = "cache", promptId = promptId,
-                    latencyMs = 0, outcome = "CACHE_HIT", estimatedTotalTokens = 0,
-                    atMillis = nowMillis(),
+        val cacheKey = if (task.cacheable && audio == null) {
+            cache.key(task, promptId, prompt, schema, temperature)
+        } else {
+            null
+        }
+        if (cacheKey != null) {
+            val cached = cache.get(cacheKey)
+            // D-23: a cached response is only served when it still validates
+            // against the requested schema. The key now includes the schema, so
+            // this is belt-and-braces — but a schema whose fields changed must
+            // never silently serve a response that lacks what the caller needs.
+            if (cached != null && (schema == null || schema.validate(cached.text))) {
+                log.record(
+                    AiCallLogEntry(
+                        taskId = task.id, providerId = "cache", model = "cache", promptId = promptId,
+                        latencyMs = 0, outcome = "CACHE_HIT", estimatedTotalTokens = 0,
+                        atMillis = nowMillis(),
+                    )
                 )
-            )
-            return cached
+                return cached
+            }
         }
 
         val lastError: Throwable = try {
@@ -135,15 +146,36 @@ class AiUnavailableException(task: AiTask, cause: Throwable) :
 
 /**
  * LRU response cache for deterministic AI tasks (Phase 6: "AI response caching
- * where appropriate"). Keyed by task + prompt id + prompt hash; bounded to keep
- * memory predictable. Holds only cacheable, non-audio responses.
+ * where appropriate"). Keyed by task + prompt id + prompt hash + schema +
+ * temperature (D-23); bounded to keep memory predictable. Holds only
+ * cacheable, non-audio responses.
  */
 class AiResponseCache(private val capacity: Int = 64) {
     private val map = LinkedHashMap<String, AIResponse>(capacity, 0.75f, true)
 
-    fun key(task: AiTask, promptId: String?, prompt: String): String {
+    fun key(
+        task: AiTask,
+        promptId: String?,
+        prompt: String,
+        schema: AiJsonSchema? = null,
+        temperature: Double = 0.35,
+    ): String {
+        // D-23 (29 Nov 2026): the key must distinguish requests whose
+        // acceptable responses differ — the required schema (a response valid
+        // under one schema may lack fields another requires) and the
+        // temperature (a deterministic response is not a creative one).
+        // Previously only task + prompt id + prompt were hashed, so a cached
+        // response could be served to a request with a different schema or
+        // temperature. AiJsonSchema carries no version, so its identity here
+        // is its six required-field lists.
+        val schemaPart = schema?.let {
+            listOf(
+                it.requiredStrings, it.requiredIntegers, it.requiredNumbers,
+                it.requiredBooleans, it.requiredArrays, it.requiredObjects,
+            ).toString()
+        }.orEmpty()
         val digest = MessageDigest.getInstance("SHA-256")
-            .digest("${task.id}|${promptId.orEmpty()}|$prompt".toByteArray())
+            .digest("${task.id}|${promptId.orEmpty()}|$prompt|$schemaPart|$temperature".toByteArray())
         return digest.joinToString("") { "%02x".format(it) }
     }
 
