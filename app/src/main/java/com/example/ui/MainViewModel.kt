@@ -83,6 +83,7 @@ import com.example.data.settings.contentDataStore
 import com.example.data.settings.draftsDataStore
 import com.example.data.settings.onboardingDataStore
 import com.example.data.settings.sessionProgressDataStore
+import com.example.data.settings.videoPlaybackDataStore
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -98,6 +99,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 
 enum class ArenaMode(val title: String) {
     ADAPTIVE_CAT("80/20 Adaptive CAT"),
@@ -440,6 +442,9 @@ class MainViewModel internal constructor(
         // (NullPointerException on _contentInterests under fast CI DataStores).
         var lastAppliedAccent: AccentStyle? = null
         var lastAppliedIcon: Boolean? = null
+        // Bug-scan fix E-P1-4 (29 Nov 2026): the startup reminder reconcile
+        // used to read _remindersEnabled before this collector ever ran.
+        var reminderScheduleReconciled = false
         viewModelScope.launch {
             contentDataStore.data.collect { prefs ->
                 val accent = AccentStyle.fromId(prefs[ContentPrefs.ACCENT_STYLE])
@@ -481,6 +486,14 @@ class MainViewModel internal constructor(
                     com.example.ui.theme.ThemeAppIcon.apply(getApplication(), accent, iconEnabled)
                     lastAppliedAccent = accent
                     lastAppliedIcon = iconEnabled
+                }
+                // Bug-scan fix E-P1-4 (29 Nov 2026): reconcile the reminder
+                // schedule once, here, after the first persisted value lands
+                // — so a user who disabled reminders no longer gets them
+                // scheduled on every cold start from the default (true).
+                if (!reminderScheduleReconciled) {
+                    reminderScheduleReconciled = true
+                    updateReminderSchedule()
                 }
             }
         }
@@ -1072,11 +1085,9 @@ class MainViewModel internal constructor(
         if (initializeBackgroundTasks) {
             launchStartupJobs()
         }
-        // Reconcile the reminder schedule at startup so reminders that are already
-        // enabled get periodic work enqueued even without the user touching a toggle (§31).
-        if (initializeBackgroundTasks && _remindersEnabled.value) {
-            updateReminderSchedule()
-        }
+        // Reminder schedule reconcile moved into the hydration collector
+        // (E-P1-4, 29 Nov 2026): reading _remindersEnabled here ran before
+        // hydration and always saw the default (true).
     }
 
     private fun launchStartupJobs() {
@@ -1090,7 +1101,11 @@ class MainViewModel internal constructor(
         // outside Compose. generate=true fires the durable once-per-day
         // assembly job; the job claim keeps repeat calls cheap.
         viewModelScope.launch {
-            val state = controlState.filterNotNull().first()
+            // Bug-scan fix E-P2-13 (29 Nov 2026): first() waited forever if
+            // pillars never emitted; bound it so a stuck init cannot leak
+            // this job for the ViewModel's lifetime.
+            val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
+                ?: return@launch
             try {
                 diagnosticController.prepareAuthenticLesson(state, generate = true)
             } catch (error: CancellationException) {
@@ -1196,7 +1211,7 @@ class MainViewModel internal constructor(
                     diagnosticBriefing = state.aiDiagnosticBriefing,
                     sourceResource = resource
                 )
-                if (result!!.isSuccess || attempt == 1) break
+                if (result?.isSuccess == true || attempt == 1) break
                 delay(1_000L)
             }
             requireNotNull(result).fold(
@@ -1475,13 +1490,26 @@ class MainViewModel internal constructor(
                     File(getApplication<Application>().filesDir, "speaking-recordings"),
                     File(getApplication<Application>().cacheDir, "gemini_studio_wav"),
                     File(getApplication<Application>().cacheDir, "rss_feeds"),
-                    File(getApplication<Application>().cacheDir, "learning_resource_feeds")
+                    File(getApplication<Application>().cacheDir, "learning_resource_feeds"),
+                    // Bug-scan fix C-D3 (ViewModel part, 29 Nov 2026): installed
+                    // content-drop packs survived deletion. ContentDropManager
+                    // has no production caller, so no single on-disk base is
+                    // established in code — clear both plausible bases.
+                    File(getApplication<Application>().filesDir, "content-drops"),
+                    File(getApplication<Application>().cacheDir, "content-drops")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
                     }
                 }
                 contentDataStore.edit { it.clear() }
+                // Bug-scan fix C-D3 (ViewModel part, 29 Nov 2026): these three
+                // DataStores survived "delete all learner data" and
+                // repopulated the app on next launch (session progress, video
+                // positions, commander prefs).
+                sessionProgressDataStore.edit { it.clear() }
+                videoPlaybackDataStore.edit { it.clear() }
+                commanderDataStore.edit { it.clear() }
                 // Reader bookmarks/notes live in their own DataStore; deleting them
                 // is part of "delete all learner data" (data-flow doc, §38).
                 getApplication<Application>().clearReaderData()
@@ -2784,7 +2812,17 @@ class MainViewModel internal constructor(
 
     fun generateAdaptiveAiDrills(targetPillar: C1Pillar? = null) {
         val state = controlState.value ?: return
-        val pillar = targetPillar ?: state.pillarSnapshots.first().pillar
+        // Bug-scan fix E-P1-6 (29 Nov 2026): pillarSnapshots can be empty
+        // (other screens guard the same list); first() crashed the app.
+        val pillar = targetPillar
+            ?: state.pillarSnapshots.firstOrNull()?.pillar
+            ?: state.remediationPlan?.targetPillar
+        if (pillar == null) {
+            _drillGenState.value = DrillGenUiState.Error(
+                "Noch kein Lernprofil vorhanden – starte zuerst eine Session."
+            )
+            return
+        }
         val archetype = state.dominantErrorArchetype
         viewModelScope.launch {
             _drillGenState.value = DrillGenUiState.Loading
