@@ -80,7 +80,7 @@ import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.tactilePressScale
 
 /**
- * German C1 Mastery design system — governing art direction (user, 29 Nov 2026):
+ * Sonare design system — governing art direction (user, 29 Nov 2026):
  * the app is THREE things at once — an editorial language publication, a
  * modern learning instrument, and an immersive media product. Deep ink, never
  * flat black; asymmetric editorial composition, never equal-sized card grids;

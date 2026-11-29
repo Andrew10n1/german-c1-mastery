@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">German C1</string>
-    <string name="widget_title">German C1 Mastery</string>
+    <string name="app_name">Sonare</string>
+    <string name="widget_title">Sonare</string>
     <string name="widget_loading">Lade Fortschritt …</string>
     <!-- Bug-scan fix E-P2-4 (29 Nov 2026): the old %1$d string rendered
          "1 Wiederholungen fällig". Use the plural via getQuantityString. -->

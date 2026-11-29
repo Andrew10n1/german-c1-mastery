@@ -66,7 +66,7 @@ fun PaywallScreen(
                 color = palette.primaryAccent
             )
             Text(
-                "German C1 Mastery Premium",
+                "Sonare Premium",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = palette.textPrimary

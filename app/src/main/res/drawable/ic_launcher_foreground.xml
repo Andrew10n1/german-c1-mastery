@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Approved folded-ribbon letter (raster, exact) + themed dots, inset to stay inside the adaptive safe zone. -->
+<!-- Sonare launcher foreground — the § mark, centred in the adaptive safe zone.
+     29 Nov 2026: the folded-ribbon Ä letter + umlaut dots are retired; the § vector
+     carries its own placement (glyph height 620/1024, centred), so no insets. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_launcher_mark_letter" android:left="40dp" android:top="40dp" android:right="40dp" android:bottom="40dp" />
-    <item android:drawable="@drawable/ic_launcher_mark_dots_default" android:left="40dp" android:top="40dp" android:right="40dp" android:bottom="40dp" />
+    <item android:drawable="@drawable/ic_launcher_mark_section" />
 </layer-list>
