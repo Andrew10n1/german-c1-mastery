@@ -54,6 +54,7 @@ fun UebenHubScreen(
     onGrammar: () -> Unit,
     onDialogue: () -> Unit,
     onStartDrill: () -> Unit,
+    onOpenExam: () -> Unit = {},
     onBack: () -> Unit,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modules: List<com.example.domain.model.VisualLessonModule> = emptyList(),
@@ -247,6 +248,14 @@ fun UebenHubScreen(
                 }
             }
         }
+
+        // Bug-scan fix E-P1-1 (29 Nov 2026): the exam simulation was registered
+        // but reachable from nowhere in the app — this row opens it.
+        DsGhostAction(
+            text = "Prüfungssimulation starten",
+            onClick = onOpenExam,
+            testTag = "uben_exam"
+        )
 
         // Later item 3: short module check — real ability, not exam prep.
         if (checkModule != null) {

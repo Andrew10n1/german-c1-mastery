@@ -83,6 +83,7 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
+import com.example.ui.icons.glyphs.EqGlyphs
 import com.example.ui.theme.DockDestinationSpec
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
@@ -100,7 +101,6 @@ object NavRoutes {
     const val ACTION_OPEN_REVIEWS = "com.example.OPEN_REVIEWS"
 }
 const val ROUTE_PROFILE = "profile"
-const val ROUTE_PLAN = "plan"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
 // §47.1: definitive destinations Üben and Coach; old screens remain as sub-screens.
@@ -122,36 +122,36 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
         label = "Heute",
-        selectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.LEARN),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
         testTag = "nav_session"
     ),
     DockDestinationSpec(
         route = ROUTE_EXPLORE,
         label = "Entdecken",
-        selectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.EXPLORE),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
         route = ROUTE_UBEN,
         label = "Üben",
-        selectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.SPEAK),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
         route = ROUTE_COACH,
         label = "Coach",
-        selectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.PROGRESS),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.PROGRESS, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.PROGRESS, EqGlyphs.learn),
         testTag = "nav_fortschritt"
     ),
     DockDestinationSpec(
         route = ROUTE_PROFILE,
         label = "Profil",
-        selectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
-        unselectedIcon = iconSet.icons.getValue(AppIcon.PROFILE),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.PROFILE, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.PROFILE, EqGlyphs.learn),
         testTag = "nav_profile"
     )
 )
@@ -159,7 +159,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 /** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
 internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_COACH
-    ROUTE_SPEAK -> ROUTE_UBEN
+    ROUTE_SPEAK, ROUTE_LESESAAL -> ROUTE_UBEN
     else -> route
 }
 
@@ -231,8 +231,14 @@ fun GermanC1AppRoot(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
+    // screens too — the dock must not stay visible (and navigable) mid-exam
+    // or mid-purchase.
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
-        currentRoute == ROUTE_PROFILE
+        currentRoute == ROUTE_PROFILE ||
+        currentRoute == ROUTE_EXAM ||
+        currentRoute == ROUTE_PAYWALL ||
+        currentRoute == ROUTE_DEBRIEF
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -511,6 +517,7 @@ fun GermanC1AppRoot(
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
+                            onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
@@ -554,7 +561,8 @@ fun GermanC1AppRoot(
                                 if (day.isRoleplay) openSubScreen("story/${day.contentId}")
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
-                            onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) }
+                            onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) },
+                            onOpenPlacement = { openSubScreen(ROUTE_PLACEMENT) }
                         )
                     }
 
@@ -990,10 +998,16 @@ fun GermanC1AppRoot(
                                 },
                                 onOpenStory = { id -> openSubScreen("story/$id") },
                                 onOpenLibraryArea = { area ->
+                                    // Bug-scan fix E-P1-5 (29 Nov 2026): navigating to
+                                    // ROUTE_PROFILE from the profile screen was a
+                                    // launchSingleTop no-op. Wortschatz opens the
+                                    // saved-words library (Lesesaal), Wiederholung
+                                    // opens the due reviews (Üben).
                                     when (area) {
-                                        "Wortschatz", "Wiederholung" -> openSubScreen(ROUTE_PROFILE)
+                                        "Wortschatz" -> openSubScreen(ROUTE_LESESAAL)
+                                        "Wiederholung" -> openSubScreen(ROUTE_UBEN)
                                         "Lesezeichen", "Verlauf", "Meine Notizen" -> openSubScreen(ROUTE_EXPLORE)
-                                        else -> openSubScreen(ROUTE_PROFILE)
+                                        else -> openSubScreen(ROUTE_EXPLORE)
                                     }
                                 },
                                 onToggleInterest = viewModel::toggleContentInterest,

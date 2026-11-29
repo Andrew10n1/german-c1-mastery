@@ -63,6 +63,7 @@ fun CoachHubScreen(
     onOpenDebrief: () -> Unit = {},
     onOpenProgress: () -> Unit = {},
     onOpenAiTraining: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
@@ -391,6 +392,14 @@ fun CoachHubScreen(
                 }
             }
         }
+
+        // Bug-scan fix E-P1-2 (29 Nov 2026): the placement quiz was registered
+        // but reachable from nowhere in the app — this row opens it.
+        DsGhostAction(
+            text = "Einstufungstest starten",
+            onClick = onOpenPlacement,
+            testTag = "coach_placement_btn"
+        )
 
         DsGhostAction(text = "Zurück zu Heute", onClick = onBack)
     }
