@@ -143,7 +143,10 @@ fun SessionPlayerScreen(
     // SessionController is a plain mutable state machine. Skipping changes its
     // activeBeat without Compose observing that mutation, so explicitly invalidate
     // this screen after a skip to render the next activity (or completion state).
-    var sessionSkipRevision by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+    // (Bug scan S-01, 29 Nov 2026: pause/resume and the hint toggle mutate the
+    // same unobserved controller, so they bump this revision too — otherwise
+    // the "Pausiert" scrim sticks and the Tipp card never appears.)
+    var sessionUiRevision by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
         mutableStateOf(0)
     }
     val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
@@ -216,16 +219,24 @@ fun SessionPlayerScreen(
         liveVoiceController.stopSession()
     }
 
+    // The session audio stops when the screen leaves composition.
     DisposableEffect(Unit) {
-        // Sound language (item 2): the session's world ambience starts with the
-        // session and stops with it; muted in Profil, silent when the mute is on.
-        // The cue decision lives in SessionPlayerTransitions (pure, tested).
-        val ambienceCue = SessionPlayerTransitions.ambienceCueFor(
-            session.activeBeat?.personalizedExercise?.visualSceneType
-        )
+        onDispose { stopAudio() }
+    }
+
+    // Sound language (item 2): the session's world ambience follows the active
+    // beat's scene (Platz -> Uni -> Kantine -> Büro); muted in Profil, silent
+    // when the mute is on. (Bug scan A-12, 29 Nov 2026: the old
+    // DisposableEffect(Unit) read the first beat's scene once and never
+    // followed the session, so the whole session played the first beat's
+    // ambience — or silence. The audio stop stays in its own Unit effect so
+    // a scene change never stops session audio.)
+    // The cue decision lives in SessionPlayerTransitions (pure, tested).
+    val ambienceScene = session.activeBeat?.personalizedExercise?.visualSceneType
+    DisposableEffect(ambienceScene) {
+        val ambienceCue = SessionPlayerTransitions.ambienceCueFor(ambienceScene)
         ambienceCue?.let { com.example.ui.sound.FocusStageSoundManager.startAmbience(it) }
         onDispose {
-            stopAudio()
             com.example.ui.sound.FocusStageSoundManager.stopAmbience()
         }
     }
@@ -247,9 +258,22 @@ fun SessionPlayerScreen(
     }
 
     // A fully restored stint was already concluded before the process died;
-    // concluding again would double-count session activity.
+    // concluding again would double-count session activity. (Bug scan S-02,
+    // 29 Nov 2026: the comment stated the hazard but the code had no guard.)
+    // Only conclude a stint this composition has actually seen incomplete
+    // first: a restored session starts completed and must not re-fire
+    // onConcludeStint, while a stint completed live still concludes once.
+    var stintWasIncomplete by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        mutableStateOf(false)
+    }
+    var stintConclusionSent by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        mutableStateOf(false)
+    }
     LaunchedEffect(session.isStintCompleted) {
-        if (session.isStintCompleted) {
+        if (!session.isStintCompleted) {
+            stintWasIncomplete = true
+        } else if (stintWasIncomplete && !stintConclusionSent) {
+            stintConclusionSent = true
             onConcludeStint(
                 session.completedCount,
                 sessionStartedAtMs,
@@ -275,7 +299,7 @@ fun SessionPlayerScreen(
         session.setHint(false)
         session.skipBeat()?.let { skipped ->
             onSessionBeatSkipped(skipped.id)
-            sessionSkipRevision += 1
+            sessionUiRevision += 1
         }
     }
 
@@ -315,13 +339,14 @@ fun SessionPlayerScreen(
                     }
                 )
             } else {
-            // Skip invalidation (pre-existing mechanism — the read matters,
+            // Session invalidation (pre-existing mechanism — the read matters,
             // not the value): SessionController is a plain mutable state
             // machine, so this read during composition is what re-renders
-            // the screen after a skip. It used to feed the theater-glow
-            // seed; the glow is deleted, the read stays.
+            // the screen after a skip, a pause/resume or a hint toggle
+            // (S-01). It used to feed the theater-glow seed; the glow is
+            // deleted, the read stays.
             @Suppress("UNUSED_VARIABLE")
-            val skipRevision = sessionSkipRevision
+            val uiRevision = sessionUiRevision
             // Focus stage (directive §4.2, 29 Nov 2026, worker W5): the
             // breathing glow + particle drift were decorative motion — the
             // glow animated nothing linguistic, so both are deleted. The
@@ -341,6 +366,12 @@ fun SessionPlayerScreen(
                         .padding(vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                 ) {
+                    // (Bug scan A-13, 29 Nov 2026.) The active beat is
+                    // captured once so the null check below and the use in
+                    // the else branch can never disagree — the old
+                    // `session.activeBeat!!` re-read a plain getter on the
+                    // non-observable controller after the check.
+                    val activeBeat = session.activeBeat
                     if (session.isStintCompleted) {
                         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                             StintCompletedCard(
@@ -363,7 +394,7 @@ fun SessionPlayerScreen(
                                 onOpenCoachDebrief = onOpenCoachDebrief
                             )
                         }
-                    } else if (session.activeBeat == null) {
+                    } else if (activeBeat == null) {
                         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                             com.example.ui.ds.DsStateView(
                                 kind = com.example.ui.ds.DsStateKind.EMPTY,
@@ -378,7 +409,6 @@ fun SessionPlayerScreen(
                             )
                         }
                     } else {
-                        val activeBeat = session.activeBeat!!
                         // The only control row: pause / hint / skip stay obvious and
                         // 48 dp tall. Step position and remaining time are shown once
                         // in the wrapper's contextual line — never duplicated here.
@@ -394,6 +424,9 @@ fun SessionPlayerScreen(
                                 onClick = {
                                     session.togglePause()
                                     if (session.paused) stopAudio()
+                                    // S-01: the controller is unobserved — bump
+                                    // the revision so the label/scrim recompose.
+                                    sessionUiRevision += 1
                                 },
                                 modifier = Modifier
                                     .weight(1f)
@@ -402,7 +435,8 @@ fun SessionPlayerScreen(
                             )
                             DsGhostAction(
                                 text = "Tipp",
-                                onClick = { session.setHint(!session.showHint) },
+                                // S-01: bump the revision so the hint card recomposes.
+                                onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 },
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
@@ -575,7 +609,9 @@ fun SessionPlayerScreen(
                                         )
                                         DsGlowButton(
                                             text = "Weiter lernen",
-                                            onClick = { session.togglePause() },
+                                            // S-01: bump the revision so the
+                                            // scrim recomposes away on resume.
+                                            onClick = { session.togglePause(); sessionUiRevision += 1 },
                                             mood = DsMood.PRIMARY,
                                             testTag = "session_resume"
                                         )
