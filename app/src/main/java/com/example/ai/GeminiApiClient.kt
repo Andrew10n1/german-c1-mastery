@@ -134,6 +134,24 @@ object GeminiApiClient {
 
     private fun fallbackChain(): List<String> = listOf(TEXT_MODEL, TEXT_MODEL_FALLBACK)
 
+    /**
+     * D-20 (29 Nov 2026): statuses worth retrying on the fallback model —
+     * rate limits and transient server failures (500/502/503/504). Anything
+     * else (400/401/403/404/…) is a client/request problem the fallback model
+     * would hit too, so it fails fast.
+     */
+    private fun isFallbackEligible(e: GeminiApiException): Boolean =
+        e.statusCode == 429 || e.statusCode == 500 || e.statusCode == 502 ||
+            e.statusCode == 503 || e.statusCode == 504
+
+    /**
+     * D-20: transport failures worth retrying on the fallback model (timeouts,
+     * refused/reset connections, DNS). Other IOExceptions fail fast.
+     */
+    private fun isTransientTransportError(e: IOException): Boolean =
+        e is java.net.SocketTimeoutException || e is java.net.ConnectException ||
+            e is java.net.SocketException || e is java.net.UnknownHostException
+
     /** TTS model chain: primary TTS model first, then fallback. */
     private fun ttsFallbackChain(): List<String> = listOf(TTS_MODEL, TTS_MODEL_FALLBACK)
 
@@ -143,7 +161,12 @@ object GeminiApiClient {
             try {
                 return call(model)
             } catch (e: GeminiApiException) {
-                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                if (!isFallbackEligible(e)) throw e
+                lastError = e
+            } catch (e: IOException) {
+                // D-20: a transport failure (timeout, refused/reset connection,
+                // DNS) is worth one try on the fallback model, like a 5xx.
+                if (!isTransientTransportError(e)) throw e
                 lastError = e
             }
         }
@@ -189,19 +212,27 @@ object GeminiApiClient {
                 .put("parts", JSONArray().put(JSONObject().put("text", systemInstruction))))
             .put("contents", contents)
         var lastError: IOException? = null
+        var emittedAny = false
         for (model in fallbackChain()) {
             try {
-                emitSseFrom(model, body)
+                emitSseFrom(model, body) { emittedAny = true }
                 return@flow
             } catch (e: GeminiApiException) {
-                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                // D-19 x D-20: once any chunk reached the collector, falling back
+                // would re-emit the whole response and duplicate text — fail fast.
+                if (emittedAny || !isFallbackEligible(e)) throw e
+                lastError = e
+            } catch (e: IOException) {
+                if (emittedAny || !isTransientTransportError(e)) throw e
                 lastError = e
             }
         }
         throw lastError ?: IOException("Gemini streaming request failed.")
     }.flowOn(Dispatchers.IO)
 
-    private suspend fun kotlinx.coroutines.flow.FlowCollector<String>.emitSseFrom(model: String, body: JSONObject) {
+    private suspend fun kotlinx.coroutines.flow.FlowCollector<String>.emitSseFrom(
+        model: String, body: JSONObject, onChunk: () -> Unit = {}
+    ) {
         val url = modelUrl(model, "streamGenerateContent")
             .newBuilder()
             .addQueryParameter("alt", "sse")
@@ -217,7 +248,7 @@ object GeminiApiClient {
             if (!response.isSuccessful) {
                 throw apiError(response.code, responseBody.string())
             }
-            emitSseText(responseBody.source()) { chunk -> emit(chunk) }
+            emitSseText(responseBody.source()) { chunk -> onChunk(); emit(chunk) }
         }
     }
 
@@ -233,7 +264,10 @@ object GeminiApiClient {
             try {
                 return@withContext generateSpeechWithModel(model, turns, voices)
             } catch (e: GeminiApiException) {
-                if (e.statusCode != 503 && e.statusCode != 429) throw e
+                if (!isFallbackEligible(e)) throw e
+                lastError = e
+            } catch (e: IOException) {
+                if (!isTransientTransportError(e)) throw e
                 lastError = e
             }
         }
@@ -336,7 +370,6 @@ object GeminiApiClient {
             .scheme("https")
             .host("generativelanguage.googleapis.com")
             .addPathSegments("ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent")
-            .addQueryParameter("key", GeminiApiKeyStore.requireApiKey())
             .build()
         val session = GeminiLiveSession()
         val setupComplete = CompletableDeferred<Unit>()
@@ -393,7 +426,12 @@ object GeminiApiClient {
                 session.finish()
             }
         }
-        val request = Request.Builder().url(url).build()
+        // D-21: the API key travels in the `x-goog-api-key` header (as the REST
+        // calls already do), not in a `?key=` query parameter — a key in the URL
+        // lands in logs and request lines.
+        val request = Request.Builder().url(url)
+            .header("x-goog-api-key", GeminiApiKeyStore.requireApiKey())
+            .build()
         httpClient.newWebSocket(request, listener)
         return try {
             withTimeout(25_000L) { setupComplete.await() }
@@ -432,7 +470,19 @@ object GeminiApiClient {
             if (!line.startsWith("data:")) continue
             val data = line.removePrefix("data:").trim()
             if (data.isEmpty() || data == "[DONE]") continue
-            val chunk = extractText(JSONObject(data))
+            val json = JSONObject(data)
+            // D-19: a mid-stream error payload used to be swallowed — extractText
+            // returned "" and the stream just ended, silently truncated. Surface it
+            // as a GeminiApiException so the caller (and the fallback loop) sees it.
+            val error = json.optJSONObject("error")
+            if (error != null) {
+                throw GeminiApiException(
+                    error.optInt("code", 500),
+                    error.optString("message").takeIf { it.isNotBlank() }
+                        ?: "Gemini streaming failed."
+                )
+            }
+            val chunk = extractText(json)
             if (chunk.isNotEmpty()) emitChunk(chunk)
         }
     }
