@@ -4,11 +4,190 @@ Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and 
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.
 
-> **Dated note (29 Nov 2026, D7 taxonomy — ADJEKTIV_NOMEN + VERB_ADVERB added to `C1Pillar`):** owner decision 29 Nov 2026 ~14:29 CET ("yes, add them"). The decision itself was recorded by the docs push `7107205a`; this note records the fix landing. The collocation bank already carried the three labels (NOMEN_VERB 376 / ADJEKTIV_NOMEN 218 / VERB_ADVERB 156 of 750, `c1_collocations_bank.json`), and `VocabularySourcesTest.kt:61` (`col_ges_095`) referenced the missing `C1Pillar.ADJEKTIV_NOMEN` — the last unit-test compile error. Changes (base HEAD `7107205a`, all base blobs re-verified live): `C1Models.kt` — two entries (`adjektiv_nomen` / `verb_adverb`, icon VOCABULARY) + the collocation area keeps its 0.18 exam share, split by bank count (NOMEN_VERB 0.18 → 0.09, ADJEKTIV_NOMEN 0.05, VERB_ADVERB 0.04; total stays 1.00; the diagnostic normalises by the observed weight sum, so the weights are relative). Every exhaustive `when (pillar)` now branches for both (compile-forced, same-family value as NOMEN_VERB in each): `C1Taxonomy.skillFor` → VOCABULARY, `ContentGate.patternDensity` → NOMEN_VERB_PATTERNS, `GeminiC1Service.diagramForPillar` → COLLOCATION_NETWORK (+ the "two and six pillars" error message is now dynamic, `entries.size`), `AdaptiveRemediationPlanner` 5 sites → "COLLOCATION_NETWORK", `DomainHeroes.pillarHero` → LEGAL_ADMINISTRATIVE, `C1RoadmapComponents.pillarIcon` → Extension, `VisualSessionBeat` metaphor → NETWORK and `practiceDiagramFor` → COLLOCATION_NETWORK, `VisualInfographics.pillarAccentColor` → NOMEN_VERB's gold (its KDoc is deliberately local/fixed, not tokenised — unchanged by this). `PlacementEngine.PRIOR_MASTERY` + `DiagnosticController.placementPriors` and its `when`-fallback gain both pillars at NOMEN_VERB's prior (56f to 15f); `PRIOR_MASTERY.getValue` would have thrown without them. `VisualInfographics` radar: `count = 6` → `entries.size` and the six fixed perimeter labels → an indexed 8-position loop (the old code drew a hexagon and labelled only 6 of 8 pillars). `YearExpansionLoader.parseVocabCards` needed NO change — its `entries.find` fallback now matches the real labels, so the 750 cards arrive with true pillars instead of all NOMEN_VERB (the `VocabularySources.kt` Partnerwahl KDoc's "labels are lost" premise is superseded by a dated note in the same push; Partnerwahl itself extracts the partner by FORM and is unchanged). Placement: the bank had 15 items, ≥2 per old pillar and ZERO for the new ones, so `PlacementEngine.score().calibrated` could never become true and the first-run gate (`diagnosticCalibrated`) could never clear — this push adds 4 hand-authored items (`plc-adjn-1/2`, `plc-va-1/2`, tiers 2/3, adjective-declension and adverb-form items citing verbatim bank entries col_ges_095 / col_bild_091 / col_arb_100); bank is now 19 items, ≥2 per pillar. `VocabularySourcesTest` NOTE updated (the stale "no C1Pillar entry" claim); the other fixtures keep their pre-D7 NOMEN_VERB substitution (no test asserts their pillar — reassigning them is a follow-up). `C1CurriculumRepository` D21 comment updated: the new pillars have no visual modules yet (31 modules across the 6 older pillars), so `getModuleForPillar` falls back to the first module of any pillar for them. NOT changed on purpose: track-affinity lists in `DiagnosticController` (new pillars fall to `else → 1.0f` — tuning, not compilation; owner may add them to the ENGINEERING branch with NOMEN_VERB), `RepoBundleLoader.mapUnitToPillar` (its `else` rotates over `entries.size` — now 8 — by construction), the per-pillar chart colours (lane 4's palette work, not this lane). NO row status changed; no counts recounted (39/64/0/16 from `7107205a` stands). NOT verified: no compile, no unit/UI test run, no CI, no device — no JDK/SDK here; the build (Codemagic / runner) is the verifier. The unit-test compile error is fixed in code only until a build proves it.
-
 > **Dated correction (29 Nov 2026, docs status update — HEAD `c3ea05e6`):** (1) The §27 dark-palette row moves VERIFIED → PARTIAL: its "lime system in use" claim is wrong — live code at this HEAD reads `primaryAccent = Color(0xFFE8A33D)` (Stage amber) at `app/src/main/java/com/example/ui/theme/Color.kt:127` (file SHA `122b6f47`, unchanged by `c3ea05e6`, which touched `WordTapComponents.kt` + the traceability notes only); no `#D5FF55` in `Color.kt`. The dark palette is in use, but the accent is amber, not the spec's lime. (2) Owner decision 29 Nov 2026 ~14:26 CET: the accent is now Antique Gold `#D2A452` on Obsidian `#111214`; amber `#E8A33D` is superseded as the accent and lime `#D5FF55` is out. The Antique Gold change is NOT yet in code (7-item coordinator applying it). (3) Owner decision 29 Nov 2026 ~14:29 CET: D7 taxonomy DECIDED — add ADJEKTIV_NOMEN + VERB_ADVERB to `C1Pillar` (fixes the last unit-test error, `VocabularySourcesTest.kt:48/53`); the fix is with the 7-item coordinator. (4) The gap-closure plan is now in the repo as `docs/qa/gap-closure-plan-2026-11-29.md`; the roadmap to Play Store publication is 20 Jan 2027 (fast plan: parallel lanes; DaF reviewer OFF the launch path — launch at content 9/15, reviewer lifts it in the first update; hard floor is Google's 14-day closed test). (5) Fux mascot artwork direction: soft fluffy 3D-plush style, per the reference image the user sent 29 Nov 2026; user approved the plush style ~14:30 CET; rebuild in progress (video + Compose), staged, lands with the experience-direction staging. The visual-first "STAGED ONLY" correction below was already applied by the G1 commit `c3ea05e6` and is not duplicated here. **Recount (29 Nov 2026, HEAD `c3ea05e6`, prefix-match over the requirement tables, excluding the 24-point upgrade-list checklist table and the §48 priority list, which carry no requirement status): IMPLEMENTED 39 / PARTIAL 64 / NOT ASSESSED 0 / VERIFIED 16 (119 rows, excluding the 2 DESCOPED rows; 121 including them).** The only status change in this pass is the §27 dark-palette row VERIFIED → PARTIAL above. NOT verified: no compile, no test run, no CI, no device — the Codemagic build from `fe65fe90` is pending (sign-in was stuck at the emailed-key step; the user is completing it in the browser). No teacher-review rows touched.
 >
 > **Dated note (29 Nov 2026, G1 word-tap fix — transcript player):** the word-tap defect is in the TRANSCRIPT player, not the article reader (user gap report 29 Nov 2026): tapping a transcript cue did not invoke `onWordTapped` (`tappedWord` null, `PodcastTranscriptPlayerDeviceTest` red on both devices) even after the first G1 fix `b33b785d` (custom `detectWordTapGestures` in `WordTapComponents.kt`). Root cause traced in code: the detector observed the up in the `Initial` pass (root → leaf, so the two scroll containers see the up first) and abandoned the tap on a consumed up (`changedToUpIgnoreConsumed() && isConsumed`) — the same failure mode `detectTapGestures` had, re-introduced one line lower. Fix in `WordTapComponents.kt` (base blob verified live at HEAD `fe65fe90`): the up is now observed in the `Main` pass (leaf → root, as `awaitFirstDown` and every Compose tap detector do — verified against AOSP `TapGestureDetector.kt`/`DragGestureDetector.kt`: `awaitFirstDown` is Main-pass, `awaitTouchSlopOrCancellation` is Main-pass and does not consume the up), and the consumed-up abandonment branch is deleted; scrolls stay excluded by the touch-slop check, long presses by `longPressFired`. Article-reader taps unaffected (flat layout). New unit test `WordTapGestureTest.kt` (UNRUN — no JDK/SDK here): tap in the nested-scroll transcript layout, tap in the flat layout, drag-past-slop fires no tap. The experience-direction reading lane's staged `WordTapComponents.kt` (collocations/register in the sheet) is based on the pre-fix live blob and must rebase onto this landing before it pushes. NO row status changed; no counts recounted (39/63/0/17 stands). NOT verified: no compile, no unit/UI test run, no CI, no device re-run of `PodcastTranscriptPlayerDeviceTest` — the device re-run decides G1.
+
+> **Dated note (29 Nov 2026, experience-direction landing — code HEAD `be71f00c`):** the ten staged lane notes below (§01 TODAY, §02 DISCOVER, §03 READING, §04 LISTEN, §05 TRAIN, §06 SPEAK, §07 WRITE, §08 COACH, §09 PROFILE, §10 NAV + design system) were staged 29 Nov 2026 and landed 29 Nov 2026 at HEAD `be71f00cb570ba9e7128d8332dd04f5e4608f5be` (32 code/test files, one commit; this doc follows in the same landing). The "staged only / NOT landed" wording inside the ten notes is their state at writing, not their state now. Base blobs re-verified live at HEAD `8915d0e1` (D7) before pushing: every staged file's base matched live except `VisualSessionBeat.kt`, whose live blob had moved `78af336f` → `094e25a8` under the D7 taxonomy commit `8915d0e1` — the D7 branches (ADJEKTIV_NOMEN / VERB_ADVERB sharing the collocation-network branches) were merged in, not clobbered. `WordTapComponents.kt` was rebased by 3-way merge onto the G1 fix `c3ea05e6` (Main-pass up observation kept). `MainActivity.kt` gained the one-line SPEAK onBack wiring (`onBack = { popOrGoHome() }` at the ROUTE_SPEAK call site) so DsBackAction + SPEAK + onBack landed together. No row status changed; no counts recounted. **Recount re-proved (29 Nov 2026, HEAD `be71f00c`, Status-column prefix-match over all tables except the upgrade-list checklist, whose Status is the 3rd column): IMPLEMENTED 39 / PARTIAL 64 / NOT ASSESSED 0 / VERIFIED 16 (119 rows; 121 including the 2 DESCOPED rows) — unchanged.** Correction to the 29 Nov 2026 recount note above: its prose says the §48 priority list is excluded, but the count 39 = 31 (requirement tables) + 8 (§48 list); the §48 list's 8 IMPLEMENTED rows ARE included. Corrections to stale claims inside the ten notes: the LISTEN note's "last recount, 39/63/0/17 at HEAD 7c19cd7f, stands" is SUPERSEDED by 39/64/0/16 (§27 VERIFIED → PARTIAL, docs push 7107205a); the COACH note's base blob `CoachDebriefScreen e3856aea` is superseded by live `50fb38f9` (the only difference is an 8-line KDoc audit note); the TODAY note's base blobs `TodayJourney 68f3c475, CoachHomeScreen 21636a3d` are superseded by live `7bc3be77 / 7056b052`; the SPEAK note's `MainActivity.kt:651` line number is the staged file's numbering at writing — the wiring landed at the ROUTE_SPEAK call site as recorded above. NOT verified: no compile, no unit/UI test run, no CI, no device render (no JDK/SDK here; CI minutes used up); the 10 new/updated test files are UNRUN. No teacher-review rows touched.
+>
+> **Dated note (29 Nov 2026, experience direction §01 TODAY — staged, landed be71f00c):**
+> 29 Nov 2026 — Experience direction §01 TODAY (staged only, HEAD
+> e656c39a; base blobs TodayJourney 68f3c475, CoachHomeScreen 21636a3d —
+> both re-verified live at e656c39a; work starts from the visual-first
+> staged copies): no invented numbers on Heute. The focus line strips the
+> engine's synthesised "Schätzung N %" clause at the presentation layer
+> (new pure helper `evidenceSummaryWithoutEstimate` in CoachHomeScreen.kt;
+> zero-evidence pillar now reads "Keine offenen Fehler · noch keine
+> bewerteten Belege"); measured accuracy with evaluated counts
+> ("Genauigkeit X % · N gültige Belege") is kept as evidence. The "Warum
+> heute dieser Fokus?" block is evidence-only (stripped why + evidence
+> lines, plus the weakest pillar's actual open errors as
+> "wrong" → "correct" when the focus is that pillar). Fux merged from the
+> mascot lane (beside the focus line, empty queue; adds no copy) — landing
+> depends on the mascot lane's new `MascotTyping.kt`, not on main yet.
+> Typographic cover kept (no lesson imagery exists); no new German strings;
+> no hero photo. New test `TodayFocusEvidenceTest` (4 tests, UNRUN).
+> NOT verified: compile, unit/UI tests, device render. Statuses stay NOT
+> ASSESSED (or current) until landing + compile + device pass. Follow-ups
+> flagged, not fixed here: the engine still emits "Schätzung X %" in
+> `evidenceSummaryDe` (any other surface rendering it verbatim still shows
+> it — engine fix + `ProficiencyProfileTest` is a separate change); confirm
+> the "Deine Säulen" radar renders no synthesised % labels.
+>
+> **Dated note (29 Nov 2026, experience direction §02 DISCOVER — staged only, not landed):** `ExploreScreen.kt` restaged from the Entdecken resources lane's staged copy (live base blob `f0ebdeb2`, HEAD `e656c39a`, re-verified live before staging; the Entdecken fixes are intact — entry refresh, German Thema labels, honest feed-failure line, default tab = first tab with content, Quellen card deleted, overlay-open callback). §02 changes, presentation-only: category tabs and the Thema/Quelle filter row are now a quiet section index (plain text labels, accent rule under the selected one; `ExploreFilterPill` deleted, replaced by `ExploreSectionIndexItem` — tab order, labels and selection behaviour unchanged); masthead subtitle dropped (the index names the categories); featured cover is the dominant element (image 300 → 340 dp, opens on tap like the podcast/video stories, real kicker from `exploreMetaLine` above the serif headline, deck 3 → 2 lines, duplicate metadata line folded into the kicker, label-row date removed as duplicated); stream is one editorial index under the existing "Alle Inhalte" ("Dein nächster Lesestoff" is mockup copy, not a repo string; order and caps — 4 interest + 8 rest — unchanged); "Aus dem Inhalt" intro line cut; study card shows German format labels (`displayLabel()`) instead of raw enum names. No new German strings; no test file changed (`ExploreTabsTest` asserts only the untouched pure functions `defaultExploreTab` / `sourceTagLabelDe`); no row status changed, no counts recounted (39/63/0/17 stands). NOT verified: no compile, no unit-test run, no CI, no device render — a device screenshot against the governing direction is still the acceptance test. Note: a push of the governing doc itself (`docs/design/experience-direction-2026-11-29.md`) failed on a GitHub HTTP 429 (rate limit) on 29 Nov 2026 and was NOT retried; the doc is staged only.
+>
+> **Dated note (29 Nov 2026, experience direction §03 READING — staged only, not landed):** reading lane, staged against live HEAD `6721e415` (visual-first de-text pass landed as `6721e415`; visual-maps as `709cb800`; governing doc as `9971fc5e` after the earlier GitHub 429 on that push cleared on its own — no retry was attempted by this lane). Bases re-verified live by SHA at `6721e415`: `ArticleReader.kt` `58a228f7` (the visual-first staged copy is now live main — this lane's staged file builds on that live file, S-06 notes-write guard kept intact), `WordTapComponents.kt` `37e3c031`, `ArticleReaderInteractionTest.kt` `9ba027da`, this file `5f61b6f2`. (1) Word-tap is now the SPRACHENTDECKUNG layer (further move 4): the word-meaning sheet's Ready state shows word, meaning, meaning in this context, the register as its own REGISTER level-note section, bank-attested collocations (KOLLOKATIONEN, max 3, from `c1_collocations_bank.json` via `collocationCardsFor` over `YearExpansionLoader.load().extraVocabCards`, loaded on Dispatchers.IO), and the existing save action; the drawer's Wortschatz section mirrors it. `collocationCardsFor` is unchanged by the visual-maps landing (only additive helpers in `VocabularySources.kt`). Labels reuse repo strings only ("WORTERKLÄRUNG", "BEISPIELSATZ", "AUS DEINEM TEXT", "Register", "Kollokationen"); the doc's "SPRACHENTDECKUNG" / "IN DIESEM KONTEXT" / "SPRACHNIVEAU" / "WORTVERBINDUNGEN" do not exist as repo strings. The G1 tap fix (`awaitFirstDown(requireUnconsumed = false)`) is untouched. (2) Reading progress is honest (further move 9): the header shows "LESEFORTSCHRITT — N / M Absätze" from measured paragraph bounds (a paragraph counts once its bottom has scrolled past the viewport top; headings are not paragraphs; end-of-article and fits-on-screen count whole); the rail fill and its semantics now follow that count, and the old scroll-fraction percentage is gone. One new test (`readingProgress_showsParagraphCount_notPercentage`) added, UNRUN. (3) Lesesaal inline reader dock-hide hook is DOCUMENTED, not wired: `PassageReader` (`ReadingLibraryScreen.kt:446`, live blob `92063013` at `9971fc5e`) opens on local state `openPassageId` (`:134`), which MainActivity cannot see — hoist it to MainActivity-owned state mirroring Explore's `articleReaderState` and hide the dock while non-null; that needs `ReadingLibraryScreen.kt` + `MainActivity.kt`, outside this lane's files. The same file's `PassageReader` hairline (`:461-463`) is still scroll-fraction based and is a follow-up, not fixed here. Paper-mode merge note: the paper-mode staging of `ArticleReader.kt` is still stale (drops the S-06 guard) and must rebase onto `58a228f7` (now live main) before merging; this lane's staged file is the one that keeps the guard. No row status changed; no counts recounted. NOT verified: no compile, no unit-test run, no CI, no device/screenshot evidence.
+>
+> **Dated note (29 Nov 2026, LISTEN lane — experience direction §04 + further
+> moves 5 and 8, staged only, base HEAD `6721e415`, live traceability blob
+> `5f61b6f2aaccfd8fa3d49cc58fc729763291d9da`):** `PodcastTranscriptPlayer.kt`
+> (live blob `8845493e…`) and `ListeningSupport.kt` (live blob `9ad820eb…`)
+> staged with: played/total time in the player (`podcast_total`) and in the
+> session replay controls (`listening_replay_time`); current-phrase centrepiece
+> (large serif active cue with neighbouring-cue context, tappable without
+> stopping playback); two listen modes in the transcript card — "Transkript"
+> (following) and "Schlüsselstellen" (expression discovery from
+> `mission.keyCollocationsToCatch`, gated behind the listening attempt,
+> seek-to-occurrence via `firstCueIndexForPhrase`); first-attempt quiz count
+> ("N von M Fragen richtig.") in the Fragen tab, already reported to the host
+> via `onWorkflowQuizResult` / `recordPilotMediaQuizResult`. No row status
+> changed; no counts recounted (the last recount, 39/63/0/17 at HEAD `7c19cd7f`,
+> stands — this note changes no statuses). Named gaps, not fixed here: the
+> doc's literal mode labels ("Mit Text lernen" / "Ausdrücke entdecken") do not
+> exist in the repo (exact-phrase search: 0 hits); the Hör-Check answer is
+> local state only, never reported or persisted; `ListeningSupport` factories
+> drop the probes' answer data (options + correct index) and a checkable
+> version needs the session phase-gate decision; Entdecken hosts and the
+> session media beat synthesise the mission with empty collocations/check data
+> (`asLiveMediaMission`), so only the pilot media step carries real expressions
+> and a quiz. NOT verified: no compile, no unit/UI test run, no CI, no device
+> render; new unit tests added and marked UNRUN. Statuses stay NOT ASSESSED
+> (or their current status) until the staged files land on main AND are
+> verified by a compile and a device pass.
+>
+> **Dated note (29 Nov 2026, experience direction §05 TRAIN — staged only, NOT landed):** lane TRAIN stages two files against live base blobs re-verified at HEAD `e656c39a` (`UebenHubScreen.kt` `0cf505af`, `AiTrainingScreen.kt` `1d1f05d6`): the Üben hub kicker is renamed user-facing Üben → Trainieren (move 12; internal identifiers, `uben_*` testTags and route constants unchanged; the dock label belongs to the nav-design lane); `AiTrainingScreen.kt` merges the Entdecken lane's top back control (chevron + "Zurück", same base blob) with the visual-first unboxed sections and restored tally, and restructures the arena item into per-type layouts (move 7) switched on `C1QuizItem.pillar` — grammar (transformation), vocabulary (retrieval in context), speaking/pragmatics (conversation), rhetoric (document) — with the shared shell (tally, options, check/advance, feedback) as the only common chrome, and the item's `trapNote` now rendered in the feedback block (the "why the others don't work" note the banks already author; no screen rendered it before). No new exercise types, no new data, no new German strings (kickers are `archetype.labelDe` / `pillar.shortLabel`). Deliberately NOT done: no listening layout (`C1QuizItem` carries no audio/transcript field), no timer (only `questionStartMs` exists; the mockup `02:41` is concept copy), no GAP-2 rewire (product decision). No row status changes in this note; the last recount (39/63/0/17 at HEAD `7c19cd7f`) stands — this note changes no statuses, so the counts are unaffected. NOT verified: no compile, no unit/UI test run, no device render (no JDK/SDK in this workspace); `AiTrainingInteractionTest` / `WorkerEVisualPassTest` / `SpeakingSurfacesDeviceTest` compatibility was traced by code read only — re-run at the landing HEAD. Statuses stay NOT ASSESSED (or their current status) until landing + compile + device pass.
+>
+> **Dated note (29 Nov 2026, experience direction §06 SPEAK — staged, landed be71f00c):**
+> 29 Nov 2026 — Experience direction §06 SPEAK (staged only, HEAD
+> `709cb800`; base blobs `SpeakHomeScreen.kt` `6b9d2e52`, `SpeakingScaffold.kt`
+> `f8b390aa`, `ScreenCoverageVoiceExploreTest.kt` `506b6785` — all re-verified
+> live at `709cb800`, byte-identical to the `e656c39a` fetch; HEAD moved
+> twice during this lane (`9971fc5e` governing doc, then `709cb800`
+> visual-maps + Entdecken fixes) and neither commit touched these files): the speaking
+> experience loses every text field + answer button and becomes a
+> conversation. `SpeakHomeScreen.kt` (1116 → 1281 lines): the live
+> conversation deck stays first (personas, focus, `LiveVoiceRoleplayDeck`
+> with tap-to-talk + live transcript — already voice-first, untouched); the
+> screen hoists the last completed user turn
+> (`voiceController.conversationTurns.lastOrNull { it.isUser }?.textDe`) as
+> the single input every exercise below consumes. Removed: coach typed
+> sentence + situation fields, mediation field, quick-reply field,
+> discussion reply field, simulation reply field, reconstruction field, and
+> the reformulation + transfer fields inside the coach loop. Each card now
+> shows the spoken draft (labelled with the field's old label string, e.g.
+> "Deine Vermittlung für den Adressaten …") and its existing action only
+> when a fresh spoken turn exists; a turn is consumed once per card (text
+> comparison against the last used turn — no new state machinery beyond a
+> `String?` per card). The coach's five-part feedback renders from the
+> existing `NaturalnessGuidance` data only: unnatural expression
+> (`unnaturalFormDe`), idiomatic alternative (`options[].textDe`), reasoning
+> (`whyDe`), follow-up challenge (`reusePromptDe` as the transfer prompt);
+> the four-viewpoint block (incl. the grammar-not-assessed and
+> understood/not-understood honesty notes) is kept verbatim. NO score, NO
+> percentage: the mediation "Abdeckung der Kernaussagen: N %" line is
+> deleted (the six checklist rows + engine note carry the verdict) and the
+> quick-reply "($cov % Treffer)" parenthetical is deleted (qualitative
+> verdict + `registerNoteDe` remain). One percentage remains on the screen
+> deliberately: native-shadowing "Textabdeckung N%" — a measured transcript
+> coverage whose count lives inside `NativeShadowingCard` (not this lane's
+> file); flagged in code for the move-1 numbers lane. Back control added
+> per the nav-design lane's note: `DsBackAction` ("Zurück",
+> `testTag="speak_back_btn"`) at the top of the screen, wired to a new
+> `onBack: () -> Unit = {}` parameter — the nav lane wires it to
+> `popOrGoHome()` at the `ROUTE_SPEAK` call site in `MainActivity`; the
+> default no-op keeps existing call sites and tests compiling. Deliberately
+> NOT done: (1) the five-part feedback's "strongest sentence" is OMITTED —
+> `NaturalnessGuidance` (`domain/engine/NaturalnessCoach.kt`) evaluates one
+> utterance and carries no per-sentence scoring, and `coachNaturalness`
+> (`MainViewModel.kt:2716-2744`) takes a single utterance; building it needs
+> a sentence-ranking data source that does not exist (see speak-notes.md).
+> (2) The doc's mockup question "Was denkst du darüber?" and topic line are
+> concept copy, NOT implemented — no new German strings anywhere in this
+> lane; the engine's speaking focus (`objective`) is the topic/question and
+> is now also passed to the coach as the situation (`contextDe`). (3)
+> `SpeakingScaffold.kt` is UNCHANGED (no text field, no answer button in it;
+> stage machine already conversation-structured; it is used by
+> `VisualSessionBeat.kt` for session beats and this screen has no
+> `SpeakingScaffoldData` source to host it). (4) Audio engine internals
+> (`GeminiLiveVoiceController`, `WhisperRecognizer`, `LiveVoiceRoleplayDeck`)
+> read only, untouched. (5) DiscussionMap % demotion lives in
+> `DiscussionMap.kt` (not this lane's file). (6) The doc's "Tippen, um zu
+> sprechen" line is concept copy — the deck's existing "Live-Gespräch
+> starten" button is the tap-to-talk control. (7) One stale word fixed by
+> deletion only: RepairDrillCard "das Live-Gespräch unten" → "das
+> Live-Gespräch" (the deck renders above the card). New test
+> `sprechenHatKeinTextfeld` in `ScreenCoverageVoiceExploreTest.kt` asserts
+> no coach/discussion/simulation/mediation field text exists in Idle and the
+> coach card + back action render — UNRUN. NOT verified: no compile, no
+> unit/UI test run, no device render (no JDK/SDK in this workspace). Two
+> landing dependencies, both recorded in speak-notes.md: `DsBackAction`
+> must land (nav-design lane's `DesignSystem.kt`) before or with this file
+> or it does not compile; the nav lane must add the one-line
+> `onBack = { popOrGoHome() }` at `MainActivity.kt:651` (`ROUTE_SPEAK`).
+> Statuses stay NOT ASSESSED (or their current status) until landing +
+> compile + device pass. Pending: the governing-doc push to main FAILED on
+> a GitHub HTTP 429 earlier on 29 Nov 2026 and then landed as `9971fc5e`
+> once the limit cleared on its own — no push was retried from this lane.
+>
+> **Dated note (29 Nov 2026, experience direction §07 WRITE — STAGED ONLY, not pushed):** writing studio per the governing experience direction (29 Nov 2026, §07 + further move 3): the correction box is removed, feedback lives in the text. `VisualSessionBeat.kt` (base blob `78af336f`, HEAD `6721e415`): writing beat (`renderVisualProductionBeat`, writingPrompt branch) de-chromed — prompt Surface → quiet kicker/headline/deck/meta, field label → kicker above a bare text area, reference/model DsCards → plain text; Success branch renders the draft with inline annotations (`WritingAnnotatedDraft`) instead of the `DsCard` correction box, register compare suppressed there (same transformations, listed twice). `WritingStructure.kt` (base `49e4b475`): new annotation engine — `WritingSuggestion` / `WritingSpanAnchor`, `writingSuggestionsFromResult`, `applySuggestionToText`, `annotatedDraftText`, `WritingAnnotatedDraft` (accept edits the span in place, reject dismisses, understand shows "WARUM DAS STIMMT" + reasoning); `WritingStructureCard` gains defaulted `showRegisterCompare`. `WritingStructureTest.kt` (base `bb1fc431`): 5 new tests, UNRUN. Span-anchor gap (honest minimum): `WritingTransformation` (`C1Models.kt`) carries no offsets/sentence index, so anchors are the first exact occurrences of `originalPhrase`; absent phrases list against their own phrase, never dropped, never given an invented span; `result.upgradedText` (whole corrected text) is deliberately never shown. Action labels "Annehmen" / "Ablehnen" / "Verstehen" reuse words attested in repo content, not pre-existing UI labels — see write-notes.md. NO row status is changed by this note: staged only, NOT compiled, NOT test-run, NOT seen rendered on a device. Status may move only with the landing commit SHA plus a compile/device check. Staged files: `files/experience-direction/staging/write/` (write-notes.md). NOT verified: compile, unit/UI tests, device render.
+>
+> **Dated note (29 Nov 2026, experience direction §08 COACH — staged, landed be71f00c):**
+> 29 Nov 2026 — Experience direction §08 COACH (staged only, HEAD
+> e656c39a; base blobs CoachDebriefScreen e3856aea, FortschrittScreen
+> 2fb8bd59 [landed A11], CoachHubScreen 225f2385, MainViewModel 945149dd —
+> pusher must re-verify before applying): evidence-based Coach, no
+> invented percentages. CoachHub PROFIL loses the per-skill "$score%" and
+> its percentage bar (evidence lines only); Fortschritt loses per-skill
+> average numbers/bars, "Ø NN%" averages, weakness accuracy percentages
+> and mastery bars, and weekly average percentages/bars — the weekly chart
+> is re-based on assessment counts per skill and rows now show "N Belege"
+> + week-over-week point change; the four Debrief ConceptReadings stay
+> verbatim (audit found no percentage there). G-1 fixed: MainViewModel
+> drill/tutor errors no longer pass raw English text through — drills fall
+> back to the existing German line only, and both coach-stream failures
+> reuse the repo's existing "Der KI-Coach ist gerade nicht erreichbar.
+> Versuch es gleich nochmal." No new German strings invented. NOT
+> verified: compile, unit/UI tests, device render. Statuses stay NOT
+> ASSESSED (or current) until landing + compile + device pass. Follow-ups
+> flagged, not fixed here: engine-owned residual percentages reaching the
+> Coach screen via SessionPriorityPlanner.evidenceLineDe ("Konfidenz NN%")
+> and trainingLineDe ("(NN%)"), and the same raw-localizedMessage
+> passthrough at 8+ other MainViewModel sites; the owed VM-level error-text
+> test needs a Gemini seam first (UNRUN).
+>
+> **Dated note (29 Nov 2026, experience direction §09 PROFILE — staged, landed be71f00c):**
+> 29 Nov 2026 — Experience direction §09 PROFILE (staged only, HEAD
+> fe65fe90; base blob ProfileScreen 49457cde [visual-first staging,
+> landed 6721e415] — pusher must re-verify before applying):
+> progressively revealed personal archive (move 11). The archive opens
+> with the journey (ProgressionCard) and the saved words
+> (SavedWordsCard); "Meine Bibliothek" and "Einstellungen" start closed
+> and reveal on tap via their header rows (chevron, existing
+> expand/collapse idiom, no new navigation model, no new German
+> strings). The conditional "Ausstehende KI-Bewertungen" alert moved
+> above Einstellungen so the reveal can never hide work waiting on a
+> retry. Fux merged into the empty saved-vocabulary branch (mascot
+> lane's placement; depends on the mascot lane's `MascotTyping.kt`
+> landing in the same push). Settings stay carded — de-carding left for
+> a render-checked pass (DsCard's glass/padding containment cannot be
+> re-verified by code read alone). Achievements not built: no
+> achievements data reaches this screen. New test
+> `ProfileArchiveRevealTest` (4 tests, UNRUN) asserts the reveal by
+> composition. NOT verified: compile, unit/UI tests, device render.
+> Statuses stay NOT ASSESSED (or current) until landing + compile +
+> device pass.
+>
+> **Dated note (29 Nov 2026, experience direction §10 — NAV + design system lane, STAGED ONLY, base HEAD `e656c39a`):** staged (not pushed, not landed): `MainActivity.kt` (base blob `b545e91a`, starting from the Entdecken lane's staged copy — its `exploreOverlayOpen` dock-hide and Profil back fixes are preserved), `DesignSystem.kt` (base `e0f825da`), `Color.kt` (base `122b6f47`, merged with the paper-mode lane's staged `paperVibePalette()`), `MainActivityNavigationTest.kt` (base `b42a412e`, + Trainieren label assertion) and new `DsBackActionTest.kt` (all new/changed tests UNRUN — no JDK/SDK here). Changes: (1) dock label Üben → Trainieren (user-facing only; `ROUTE_UBEN`/`"uben"`/`UebenHubScreen` unchanged); (2) the dock now also hides on the speaking route (`ROUTE_SPEAK`), the roleplay story route (`story/…`) and whenever the article reader is open (`articleReaderState != Idle`, hoisted from the Explore/session composables — the reader is an overlay, not a route); the session route already hid it, and Entdecken overlays already reported via `exploreOverlayOpen`; (3) GAP-1 fixed by a new shared `DsBackAction` (chevron 44dp + label, left-aligned, one 48dp touch target) and the Profil back migrated to it (`profile_back_btn` kept) — `DsGhostAction` itself is NOT changed, its other call sites ("Debrief öffnen", "Neue Drills generieren", …) are quiet secondary actions, correct as centred text; (4) tokens aligned to the §10 values — Obsidian #111214 → `canvasBg`, Graphite #252528 → `cardSurface` (+ `dockSurface`), Editorial Paper #EEE9DF → paper-mode `canvasBg` (from the paper-mode staging value #F5EFE3; paper contrast re-verified on #EEE9DF, lowest 4.72:1 — but the paper-mode staged `ThemeContrastTest` values were computed on #F5EFE3 and must be re-based before they run green); Antique Gold #D2A452 NOT adopted as a token value — the shipped amber #E8A33D stays per the governing art-direction doc, owner decision pending. Named gaps (not fixed here): SpeakHomeScreen has no in-app back control and takes no `onBack` (`SpeakHomeScreen.kt`, verified live at HEAD — the SPEAK lane must add a `DsBackAction` wired to `popOrGoHome()`; system back is the only way back from ROUTE_SPEAK until then); no LISTEN/SPEAK/WRITE lane has documented a focus hook yet, so this lane wired from the existing route/state structure; the inline Lesesaal passage reader has no overlay-open hook in MainActivity (READ lane owns it); GAP-2 (Üben Hören/Schreiben → generic session) is a product decision, deliberately untouched. **No row status changed; no counts recounted** (the last recount 39/63/0/17 at HEAD `7c19cd7f` stands). NOT verified: no compile, no unit-test run, no CI, no device render. NOTE (updated): the governing experience-direction doc push that FAILED on a GitHub HTTP 429 on 29 Nov 2026 has since landed as `9971fc5e` ("docs: experience direction — the goal", byte-identical to the staged copy, verified live) — no pusher action remains on that item; all five base blobs in this note were re-verified identical at HEAD `9971fc5e`.
 
 > **Dated correction (29 Nov 2026 — visual-first note below, "STAGED ONLY, not pushed"):** SUPERSEDED — the visual-first de-text pass LANDED on main as `6721e415` on 29 Nov 2026 ("feat(ui): visual-first de-text pass — Heute/Üben/Coach/Profil/session/reader (29 Nov 2026)"), read-back verified byte-identical by the staging pusher. The "STAGED ONLY, not pushed" phrase in the note below is stale as of that landing; the note's content (files, base blobs, function-trace evidence, named gaps GAP-1/GAP-2) stands, and its "NOT verified: compile, unit/UI tests, device render" still holds. No row status changes by this correction.
 
