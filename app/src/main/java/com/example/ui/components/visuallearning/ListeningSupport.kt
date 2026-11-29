@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -17,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -322,6 +326,7 @@ fun ListeningReplayControls(
                         border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke),
                         modifier = Modifier
                             .weight(1f)
+                            .heightIn(min = 48.dp)
                             .clip(DsShape.pill)
                             .clickable { audioController?.updateSpeed(speed) }
                     ) {
@@ -329,7 +334,10 @@ fun ListeningReplayControls(
                             text = label,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .wrapContentHeight(Alignment.CenterVertically)
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
                         )
                     }
                 }
@@ -372,7 +380,14 @@ fun ListeningTranscriptReveal(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var revealedIds by remember { mutableStateOf(emptySet<String>()) }
+    // Saved as a list (Set has no default saver); survives process death
+    // so revealed transcript sections stay revealed (P2-4).
+    var revealedIds by rememberSaveable(
+        saver = listSaver(
+            save = { it.toList() },
+            restore = { it.toSet() }
+        )
+    ) { mutableStateOf(emptySet<String>()) }
     DsCard(modifier = modifier.testTag("listening_transcript")) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Text(
@@ -424,7 +439,7 @@ fun ListeningKeyPhraseStrip(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var attempted by remember { mutableStateOf(false) }
+    var attempted by rememberSaveable { mutableStateOf(false) }
     val visible = keyPhrasesAfterAttempt(attempted, keyPhrases)
     DsCard(modifier = modifier.testTag("listening_key_phrases")) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
