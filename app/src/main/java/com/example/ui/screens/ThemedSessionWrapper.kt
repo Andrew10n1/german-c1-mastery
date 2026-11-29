@@ -59,7 +59,15 @@ fun ThemedSessionWrapper(
     etaMinutes: Int? = null,
     content: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    onExit: (() -> Unit)? = null
+    onExit: (() -> Unit)? = null,
+    /**
+     * Whether the session header (contextual line, phase ribbon, "Warum
+     * dieser Schritt?") renders. Default true — every other call site is
+     * unchanged. SessionPlayerScreen passes false while the weakness-led
+     * editorial cover is up, so the cover is the first screen with no
+     * dashboard chrome above it; the cover owns its own minimal exit.
+     */
+    showHeader: Boolean = true
 ) {
     val palette = LocalVibePalette.current
     val eta = etaMinutes ?: controlState.directive.estimatedMinutes
@@ -75,7 +83,9 @@ fun ThemedSessionWrapper(
         val viewportWidth = LocalConfiguration.current.screenWidthDp
         val twoColumn = viewportWidth >= 600
 
-        if (twoColumn) {
+        // The cover owns the whole stage: on wide viewports the header
+        // column would otherwise leave an empty rail beside the cover.
+        if (twoColumn && showHeader) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -114,12 +124,14 @@ fun ThemedSessionWrapper(
                     .fillMaxSize()
                     .widthIn(max = 620.dp)
             ) {
-                SessionHeader(
-                    controlState = controlState,
-                    activeBeat = activeBeat,
-                    etaMinutes = eta,
-                    onExit = onExit
-                )
+                if (showHeader) {
+                    SessionHeader(
+                        controlState = controlState,
+                        activeBeat = activeBeat,
+                        etaMinutes = eta,
+                        onExit = onExit
+                    )
+                }
 
                 Column(
                     modifier = Modifier

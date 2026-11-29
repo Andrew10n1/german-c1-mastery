@@ -51,7 +51,9 @@ import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
+import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
@@ -152,6 +154,42 @@ fun SessionPlayerScreen(
     // Item 5: the audio is the hero — meter the real playback RMS from the
     // active MediaPlayer session while it plays, release with the screen.
     val context = LocalContext.current
+
+    // Editorial cover (29 Nov 2026, innovation run): a weakness-led opening
+    // shown ONLY on a fresh start — first beat, nothing restored, nothing
+    // completed. Never on resume (restored ids, initialBeatIndex > 0, or a
+    // completed beat all skip the cover), and never re-shown after the first
+    // beat completes. Dismissal is a tap on "Beginnen", never a timer.
+    val shouldShowCover = initialBeatIndex == 0 &&
+        restoredCompletedBeatIds.isEmpty() &&
+        restoredSkippedBeatIds.isEmpty() &&
+        session.completedCount == 0
+    var showCover by remember(initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
+        mutableStateOf(shouldShowCover)
+    }
+    val coverBeat = session.activeBeat
+    // Hero-sentence module, resolved the same way VisualSessionBeat resolves
+    // it (orderedModules first, repository fallback) — guarded against an
+    // empty module list, which the beat renderer does not guard.
+    val coverModule: VisualLessonModule? = remember(coverBeat?.id) {
+        val beat = coverBeat
+        if (beat == null || !beat.offersCurriculumModule) {
+            null
+        } else {
+            controlState.orderedModules
+                .firstOrNull { it.module.pillar == beat.targetPillar }
+                ?.module
+                ?: run {
+                    val modules = C1CurriculumRepository.getInstance(context.applicationContext)
+                        .getModulesForPillar(beat.targetPillar)
+                    if (modules.isEmpty()) null
+                    else modules.getOrNull(Math.abs(beat.id.hashCode()) % modules.size)
+                }
+        }
+    }
+    val coverHeroSentence = remember(coverBeat, coverModule) {
+        coverBeat?.let { SessionPlayerTransitions.coverHeroSentence(it, coverModule) } ?: ""
+    }
 
     // Diagnostic checkpoint: proves the session screen actually entered composition,
     // so an export shows whether a reported "start closes the app" failure happens
@@ -255,7 +293,28 @@ fun SessionPlayerScreen(
             com.example.ui.sound.FocusStageSoundManager.stopAmbience()
             onExitToHome()
         },
+        // While the cover is up the header stays hidden, so the cover is the
+        // first screen with no dashboard chrome above it.
+        showHeader = !showCover,
         content = {
+            if (showCover && coverBeat != null) {
+                // The pilot-resume gate stays BEHIND the dismissal: the beat
+                // (and its checkpoint load) first composes after "Beginnen",
+                // and the skeleton branch below still guards it.
+                SessionCover(
+                    beat = coverBeat,
+                    controlState = controlState,
+                    heroSentence = coverHeroSentence,
+                    totalBeats = session.totalCount,
+                    etaMinutes = session.etaMinutes,
+                    onBegin = { showCover = false },
+                    onExit = {
+                        stopAudio()
+                        com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                        onExitToHome()
+                    }
+                )
+            } else {
             // Skip invalidation (pre-existing mechanism — the read matters,
             // not the value): SessionController is a plain mutable state
             // machine, so this read during composition is what re-renders
@@ -526,6 +585,7 @@ fun SessionPlayerScreen(
                         }
                     }
                 }
+            }
             }
         }
     )
