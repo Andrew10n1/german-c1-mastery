@@ -4,7 +4,7 @@
 
 # German C1 Mastery
 
-An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard acid lime · Safran saffron · Zinnober vermilion · Lagune cyan).
+An immersive visual-first Android app for advanced German (C1) mastery — controller-driven adaptive sessions with four dark accent themes (Standard amber · Safran saffron · Zinnober vermilion · Lagune cyan).
 
 ## Status (29 Nov 2026)
 
@@ -27,12 +27,29 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
   has a designed fallback cover, `DsStateView`/`DsIconAction` carry states and 48 dp targets,
   German session labels. Per-item status:
   [visual/UX audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
+
+> **Dated correction (29 Nov 2026):** "Standard acid lime" in the header above and in the
+> theme lists below describes the spec palette, not the shipped code. What ships is amber
+> `#E8A33D` (`primaryAccent`, "Stage amber"); Zinnober is `#F0705F` since `886659c3` (was
+> `#D64B45`). The substitution is ratified for redesign purposes in the redesign directive §1.4
+> (`8e8b955b`, 29 Nov 2026): Spectral + Plus Jakarta Sans + Space Grotesk + amber is the
+> shipped system; the spec's Literata/Manrope/Inter + acid lime `#D5FF55` do not apply.
+> The "Verified" bullet above was also corrected in this pass (see the frozen-snapshot note
+> there). The "What's new" sections below are dated history and are left as written, except
+> for the two dated notes added in this pass.
 - **Verified:** `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
-  79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`). Device evidence: an automated
-  pass ran 28–29 Nov 2026 on an emulator and a physical SM-S918B
+  79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`) — that figure is frozen at its
+  27 Nov snapshot, not a current result. No full-suite run on `3ce0aa4` or later is recorded, and
+  the unit-test suite does **not** compile at HEAD `373cb4f5` (29 Nov 2026): lane F fixed 269/270
+  unresolved-reference sites at `a7ac5317` and exactly 1 error remains
+  (`VocabularySourcesTest.kt:48/53`, `col_ges_095`), whose fix is a `C1Pillar` taxonomy change
+  needing owner approval + a JDK/compile check. Python suites were last re-run for real at
+  `a7ac5317`: **73 pass + 2 infra errors**. CI is not running (minutes used up). Device evidence:
+  an automated pass ran 28–29 Nov 2026 on an emulator and a physical SM-S918B
   ([summary](docs/qa/device-pass-summary-2026-11-28.md)); the instrumented suite was
-  interrupted at 5/22, no device row is marked done, and one finding is open
-  (`PodcastPlayerCard` workflow controls render outside the visible viewport).
+  interrupted at 5/22, no device row is marked done. The `PodcastPlayerCard` finding is no
+  longer open as written: the scroll fix landed at `2396fd8f` and the play-button move at
+  `b95dbf21`; device verification of both is still pending.
 
 ## What's new (26 Nov 2026)
 
@@ -61,6 +78,11 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - AI evaluation dataset: all 110 benchmark + 12 seed cases carry a German-C1 review verdict
   (97 + 12 agree; 13 contested cases flagged in `docs/qa/ai-evaluation-cases.json` for
   correction before evaluator-accuracy claims)
+  > **Dated correction (29 Nov 2026):** of the 13 contested cases flagged in the v1.6 section
+  > above, 3 (writing-008, reading-004, reading-011) were resolved to PASS from their recorded
+  > AI review notes in `3ce0aa4` (28 Nov 2026), and 10 objectively contradictory expected
+  > verdicts were corrected; all 110/110 benchmark cases are now `ai-reviewed` (traceability
+  > §36 row). Still no independent teacher sign-off and no blind live-model run.
 
 ## v1.2.3 (25 Nov 2026)
 
@@ -68,6 +90,10 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Accent themes renamed to neutral German color names: **Safran** (saffron yellow), **Zinnober** (vermilion red), **Lagune** (lagoon cyan) — same colors and visuals, no brand references
 - Renamed launcher-alias icons, foreground drawables and hero photography to match; users who had a themed accent selected fall back to Standard once and re-pick in Profil
 - UI logic extracted from composables into domain controllers (`SessionController` / `FlowController` / `ActivityController`); traceability report reconciled with the code
+  > **Dated correction (29 Nov 2026):** `FlowController`/`ActivityController` were removed as
+  > unused stubs on 25 Nov 2026; transition/lifecycle logic still lives in `SessionPlayerScreen`
+  > / `VisualSessionBeat` (traceability §34 stays PARTIAL — a minimal slice, `SessionPlayerTransitions.kt`,
+  > landed at `f3636695`; the full split is TOO-RISKY and needs its own design + device verification).
 
 ## What's new in v1.2.2
 
@@ -108,7 +134,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 - Speaking practice lives as session beats and in the Sprechen sub-screen (opened from Üben and Coach)
 
 ### Visual-first learning experience
-- Four **accent themes** — Standard (acid lime), Safran (saffron yellow), Zinnober (vermilion), Lagune (lagoon cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
+- Four **accent themes** — Standard (amber `#E8A33D`), Safran (saffron yellow), Zinnober (vermilion `#F0705F`), Lagune (lagoon cyan) — sharing the same layout, typography and component structure. The app is dark-only (owner instruction 25 Nov 2026, superseding the 24 Nov §47.13 light-mode requirement).
 - **8 interactive grammar diagrams**: NominalTransformFlow, KonjunktivSpectrum, ParticipleUnpackTree, SentenceBracketArch, ModalParticleMatrix, ArgumentPyramid, CollocationNetwork, TekamoloPipeline
 - **Imprint-style SRS cards** with visual memory battery instead of abstract intervals
 - **6 visual metaphor types**: transform flow, spectrum, matrix, pipeline, pyramid, network
@@ -125,7 +151,7 @@ An immersive visual-first Android app for advanced German (C1) mastery — contr
 ## Architecture
 
 - **Navigation**: Five primary destinations — Heute, Entdecken, Üben, Coach, Profil (Sprechen and Fortschritt are contextual sub-screens, not tabs)
-- **Theming**: 4 dark accent themes (Standard acid lime, Safran saffron, Zinnober vermilion, Lagune cyan) with shared layout, typography and component structure; the accent color differs
+- **Theming**: 4 dark accent themes (Standard amber, Safran saffron, Zinnober vermilion, Lagune cyan) with shared layout, typography and component structure; the accent color differs
 - **Audio**: PCM-based voice activity detection, speech-boundary timing, pronunciation evidence
 - **Data**: Room persistence with migrations from schema version 3 → 25
 - **AI**: Gemini API for adaptive quiz generation, speaking evaluation, and dynamic domain content

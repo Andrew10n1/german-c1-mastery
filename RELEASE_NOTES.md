@@ -1,5 +1,18 @@
 # German C1 Mastery — Release Notes
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **"pushed to `main` as of `74189aed`" is frozen at 28 Nov 2026.** Current `main` is `373cb4f5`
+  (130 commits since audit HEAD `3ce0aa4`); 12 commits landed since `e1b7023f` (finish-lane
+  redesigns `9af42af7`/`dc6a3b9f`/`0e3227c1`/`887a70a0`/`74ddf89a`/`12639652`/`373cb4f5`,
+  photos `eaca91c0`).
+- **"Unreleased" below is frozen at the 27 Nov eighth batch** — it does not cover the 28–29 Nov
+  work (FSRS `3f9d18b7`, native audio/video, finish-lane redesigns, G1/G2a/G2b fixes).
+- **Next release tag must still be `v1.2.6`** — verified live: `app/build.gradle.kts:23-24`
+  reads versionName `1.2.6` / versionCode 8; Room version 25 (`AppDatabase.kt:47`).
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Release status (28 Nov 2026):** published releases are **v1.2.4** and **v1.2.5**, both with
 > the signed `app-release.apk` attached on GitHub Releases. v1.2.5 contains the session-start
 > crash fix (`d8aa421`, `9659fd4`). The signing upload keystore was generated 27 Nov 2026 and

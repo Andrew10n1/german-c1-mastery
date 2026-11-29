@@ -1,5 +1,19 @@
 # Content map (source-read; existence vs connection vs pedagogical integration)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **"Last status (27 Nov 2026)" is a frozen snapshot.** Content changed on 28 Nov 2026: the
+  LanguageTool sweep checked 7,847 segments, found 510 real German errors, and 496 corrections
+  landed (`dfb5f57f` + `8f0751c7`); the re-sweep found zero fixable real errors remaining
+  (`docs/qa/automated-content-checks-2026-11-28.md`, HEAD `8f0751c7`). Bundle counts are
+  unchanged (46/46/46).
+- **Synonym/antonym bank wired** at `99b763b1` (28 Nov); bank remains AI-curated, editorial
+  review pending. The video-row correction noted as "still owed" in the traceability note is
+  satisfied — the completion run corrected it on 28 Nov.
+- Editorial review is still pending; content is 9/15. **NOT verified in this pass:** no
+  compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** no curriculum content changed since this map was written;
 > the bundle still holds 46 units / 46 decks / 46 listening entries as described below.
 > The 27 Nov work was engine calibration, reliability, diagnostics and visuals

@@ -5,11 +5,19 @@ This folder is organized by the app's major product and engineering areas. Start
 ## Baseline and status
 
 - [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
-- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026, updated 27 Nov 2026; suite baseline at that date 929 tests / 0 failures @ `291f323` — the 746-test figure was an older baseline).
+- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026, updated 29 Nov 2026; Status-column recount at HEAD `373cb4f5`: IMPLEMENTED 38 / PARTIAL 62 / NOT ASSESSED 0 / VERIFIED 19; suite baseline at 27 Nov 2026 was 929 tests / 0 failures @ `291f323` — the 746-test figure was an older baseline).
 - [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
 
 > **Reconciliation (28 Nov 2026, updated for HEAD `7d41136b`):** the dated figures below are frozen at their
 > 27 Nov commit (`291f323`: 159 classes, 929 tests, 0 failures, 79 skipped) and are not current HEAD. Later snapshots differ by run, not just growth: `RELEASE_NOTES.md` (27 Nov, eighth batch) records 170 suites, 1009 tests, 83 skipped, 0 failures; the [full project audit 28 Nov 2026](qa/full-project-audit-2026-11-28.md) records 926 completed, 5 failed, 1 skipped @ `2f05ad5` (suite uncompilable on `main` until the `ConnectivityMonitorTest` fix in that commit). Current `main` is `7d41136b` (28 Nov 2026, `3ce0aa4` plus the 1.2.6 version bump and doc corrections, no code changes since `3ce0aa4`); no full-suite run on `3ce0aa4` or later is recorded yet — re-run before quoting a current count. Device verification remains pending.
+
+> **Update (29 Nov 2026, HEAD `373cb4f5`, 130 commits since audit HEAD `3ce0aa4`):** the
+> reconciliation above is frozen at 28 Nov and `main` has moved on — 12 commits since `e1b7023f`
+> (governing photos `eaca91c0`; finish-lane redesigns `9af42af7` Entdecken, `dc6a3b9f` Lesen/Hören,
+> `0e3227c1` Heute, `887a70a0` Sprechen, `74ddf89a` grammar, `12639652` reflective, `373cb4f5` Üben).
+> Still no full-suite run on `3ce0aa4` or later; the unit-test suite does **not** compile at this
+> HEAD (lane F fixed 269/270 sites at `a7ac5317`; 1 error remains, `VocabularySourcesTest.kt:48/53`
+> `col_ges_095`). CI is not running (minutes used up). Device verification remains pending.
 
 ## Current state (27 Nov 2026)
 
@@ -32,6 +40,18 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 - §47.7 Coach hub (committed): Lernprofil rows show knowledge → evidence → confidence → training over **ten** dimensions (`COLLOCATIONS` added); Lernplan shows the next 3 session priorities from `SessionPriorityPlanner`; the coach priority carries "Warum das wichtig ist".
 - Visual/UX mission (27 Nov evening, `a60263c`, `3f8ba4b`, `291f323`): Heute starts from inside the cover (`HeroStartAction`, 264 dp hero so the path stays in the 320 dp viewport); Üben opens on "HEUTE IM REVIEW" with an expander and a photo band on "Spontan sprechen"; Entdecken renders `TypographicCover` when a source has no photograph; `DsStateView` replaces raw empty/error text (Coach, Explore, reader, player); `DsIconAction` gives icon-only controls 48 dp; session skip label is German; `MainViewModel.restorableSessionSkippedBeatIds()` restores skipped beats on resume. Per-item status and gaps: [audit](qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening) · [change note](changes/2026-11-27-premium-visual-ux-mission.md). One test assertion was corrected, not a behaviour: `SessionInterruptionTest.completedIdsTakePrecedenceOverRestoredSkippedIds` now expects no active beat, matching `SessionController`.
 - Still open: `:macrobenchmark:assembleBenchmark` R8 gate; native video/audio player (video path is still a WebView); one credit component; a second hero set; skeletons on Coach/Heute/Fortschritt/Üben; every `PENDING-DEVICE` row in [the device checklist](qa/device-checklist.md) (only one bounded phone run, 25 Nov 2026, on build 1.2.3 — it predates all of the above); a second device pass on the v1.2.5 build.
+  > **SUPERSEDED 29 Nov 2026 (old list kept as the 27 Nov record):** the R8 *build* gate is
+  > fixed locally (`60d6c1f`, `:macrobenchmark:assembleBenchmark` + `:app:assembleDebug` BUILD
+  > SUCCESSFUL) — what is still missing is physical-device baselines (battery 7% +
+  > NOT-SELF-INSTRUMENTING blocked the runs; benchmark variants are now unshrunk, so future
+  > numbers must be labelled unminified). Native video landed 28 Nov (`VideoLearningPlayer`,
+  > `4b8f396`) and a native audio sheet landed the same day (`PodcastAudioSheet`, `55154ddc`);
+  > the WebView remains only as the provider-embed fallback for unresolvable sources (N1,
+  > `1d676e71`). The credit component is now used in several surfaces (`DsPhotoThumb`,
+  > `DsHeroCard` art band, `SceneStage`, `PassageCard`). Device evidence is no longer only the
+  > 25 Nov run: an automated pass ran 28–29 Nov 2026 ([summary](qa/device-pass-summary-2026-11-28.md),
+  > 5/22 interrupted, no device row done). Still open: second hero set, TalkBack/font-scaling/
+  > touch-target device QA, teacher review, and the device pass itself.
 
 ## Guides
 - [Visual learning and premium UX acceptance](quality/VISUAL_ACCEPTANCE.md) — mandatory visual, graphics, interaction, and rendered-evidence gate for user-facing features.
