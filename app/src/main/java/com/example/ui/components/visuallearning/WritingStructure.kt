@@ -385,8 +385,15 @@ fun WritingRevisionChecklist(dimensions: List<RubricDimension>, modifier: Modifi
     val palette = LocalVibePalette.current
     // P2-4 (29 Nov 2026): the revision checklist survives rotation; the
     // set is saved as a list (sets have no default saveable support).
+    // Compile fix (29 Nov 2026): this must be `stateSaver`, not `saver`.
+    // In runtime-saveable 1.7.x (Compose BOM 2024.10.01) the overload whose
+    // init returns MutableState<T> takes its custom saver as `stateSaver`;
+    // `saver` binds the plain-value overload instead, so T was inferred as
+    // MutableState<Set<String>> and the listSaver lambdas (written for the
+    // Set<String> value) no longer type-checked (errors 93-98). The
+    // explicit <Set<String>, String> pins the saver to the value type.
     var checkedIds by rememberSaveable(
-        saver = listSaver(
+        stateSaver = listSaver<Set<String>, String>(
             save = { it.toList() },
             restore = { it.toSet() }
         )
