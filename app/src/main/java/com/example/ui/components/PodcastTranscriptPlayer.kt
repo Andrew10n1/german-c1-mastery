@@ -51,6 +51,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -112,7 +113,7 @@ private sealed interface TranscriptUi {
 
 private fun formatMs(ms: Int): String {
     val totalSeconds = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
+    return "%d:%02d".format(java.util.Locale.US, totalSeconds / 60, totalSeconds % 60)
 }
 
 /** Sleep-timer choices are real playback deadlines, not decorative countdowns. */
@@ -306,17 +307,17 @@ fun PodcastPlayerCard(
 
     var seekPositionMs by remember(episode?.audioUrl) { mutableFloatStateOf(0f) }
     var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
-    var segmentLoopEndMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
-    var workflowMode by remember(episode?.audioUrl) { mutableIntStateOf(0) }
-    var mainIdeaDraft by remember(episode?.audioUrl) { mutableStateOf("") }
-    var summaryDraft by remember(episode?.audioUrl) { mutableStateOf("") }
-    var argumentDraft by remember(episode?.audioUrl) { mutableStateOf("") }
-    var evidenceDraft by remember(episode?.audioUrl) { mutableStateOf("") }
-    var counterDraft by remember(episode?.audioUrl) { mutableStateOf("") }
-    var responseDraft by remember(episode?.audioUrl) { mutableStateOf("") }
+    var segmentLoopEndMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
+    var workflowMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
+    var mainIdeaDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
+    var summaryDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
+    var argumentDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
+    var evidenceDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
+    var counterDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
+    var responseDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
     val selectedAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
     val firstAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
-    var workflowQuizReported by remember(episode?.audioUrl) { mutableStateOf(false) }
+    var workflowQuizReported by rememberSaveable(episode?.audioUrl) { mutableStateOf(false) }
 
     // Restore the last listening position when this episode is opened again.
     // The controller owns live playback; this map survives episode switches
@@ -327,7 +328,7 @@ fun PodcastPlayerCard(
     }
     val restoredPositionMs = episode?.let { lastPositions[it.audioUrl] }?.takeIf { it > 0 && !isActive } ?: 0
 
-    var wordContextMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
+    var wordContextMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
 
     // Saved moment: this episode + position + the cue spoken there, persisted
     // in DataStore (PodcastMomentPrefs) so it survives re-entry. One moment
@@ -343,8 +344,8 @@ fun PodcastPlayerCard(
     // owns the wait and is cancelled automatically on dispose or re-selection.
     var sleepTimer by remember(episode?.audioUrl) { mutableStateOf<SleepTimerState?>(null) }
     var sleepNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var sleepNoticeDe by remember(episode?.audioUrl) { mutableStateOf<String?>(null) }
-    var showSleepPicker by remember { mutableStateOf(false) }
+    var sleepNoticeDe by rememberSaveable(episode?.audioUrl) { mutableStateOf<String?>(null) }
+    var showSleepPicker by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(sleepTimer?.deadlineMs) {
         val timer = sleepTimer ?: return@LaunchedEffect
         while (true) {
@@ -414,8 +415,8 @@ fun PodcastPlayerCard(
         if (asrStatus.phase == "READY" && asrStatus.audioUrl == episode?.audioUrl) reloadTick++
     }
 
-    var showModelDownloadConfirm by remember { mutableStateOf(false) }
-    var createErrorDe by remember(episode?.audioUrl) { mutableStateOf<String?>(null) }
+    var showModelDownloadConfirm by rememberSaveable { mutableStateOf(false) }
+    var createErrorDe by rememberSaveable(episode?.audioUrl) { mutableStateOf<String?>(null) }
     var autoTranscriptionStarted by remember(episode?.audioUrl) { mutableStateOf(false) }
     var transcriptionRetryTick by remember { mutableIntStateOf(0) }
     var asrJob by remember { mutableStateOf<Job?>(null) }
@@ -724,7 +725,7 @@ fun PodcastPlayerCard(
                             },
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_speed")
                         ) {
-                            Text("Tempo ${"%.2f".format(audioController.playbackSpeed)}×")
+                            Text("Tempo ${formatSpeedLabel(audioController.playbackSpeed)}")
                         }
                         TextButton(
                             onClick = { showSleepPicker = true },
@@ -733,14 +734,16 @@ fun PodcastPlayerCard(
                             Text(if (sleepTimer == null) "Einschläfer" else "Einschläfer · an")
                         }
                     }
-                    if (sleepTimer != null) {
+                    // Local val instead of sleepTimer!! (P2-9): the null check
+                    // above does not smart-cast a mutable state delegate.
+                    sleepTimer?.let { timer ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Timer: ${formatMs(sleepTimerRemainingMs(sleepNowMs, sleepTimer!!.deadlineMs).toInt())}",
+                                text = "Timer: ${formatMs(sleepTimerRemainingMs(sleepNowMs, timer.deadlineMs).toInt())}",
                                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                                 color = palette.accentFor(DsMood.PRIMARY),
                                 modifier = Modifier.testTag("podcast_sleep_remaining")
