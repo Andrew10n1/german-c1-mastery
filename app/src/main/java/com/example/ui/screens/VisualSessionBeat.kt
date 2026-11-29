@@ -1298,10 +1298,23 @@ internal fun renderVisualLessonBeat(
             val enrichedStructure = remember(passage.id) {
                 enrichTextStructure(paragraphsFromText(passage.text, passage.title))
             }
+            // Grammar wiring (29 Nov 2026, deck-path fix): a GRAMMAR_DIAGRAM
+            // beat with a passage never reaches the deck — this branch
+            // returns first. The selector's Konnektoren model is derived
+            // from THIS passage (same argumentMapForPassage derivation as
+            // the ArgumentMap above), so it renders here, beside the
+            // passage it visualises. No other visual can fire: the
+            // selector returns null for every other visualisation (see
+            // GrammarVisualSelection.kt — missing data per visualisation).
+            val grammarVisual = grammarVisualForBeat(beat, module)
             if (!retrievalMode || showText) {
                 if (argumentMap.nodes.isNotEmpty()) {
                     ArgumentMap(data = argumentMap)
                 }
+                // The grammar visual for this passage, when the selector
+                // returns one — hidden during retrieval, exactly like the
+                // passage itself.
+                grammarVisual?.invoke()
                 TextStructure(data = enrichedStructure)
             }
             if (retrievalMode && !showText) questionBlock()

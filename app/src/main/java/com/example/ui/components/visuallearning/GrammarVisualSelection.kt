@@ -75,13 +75,15 @@ import com.example.domain.model.asReadingPassage
  *   selector returns null for first-wrong evidence rather than render a
  *   diagram that mislabels the learner's words.
  *
- * Known limit (renderer ordering, not selection): `renderVisualLessonBeat`
+ * Renderer path (29 Nov 2026, deck-path fix): `renderVisualLessonBeat`
  * returns from the passage branch whenever a passage is attached
  * (`beat.readingPassage` or the repo unit's `asReadingPassage()`), so the
  * deck is only reached when no passage exists. The Konnektoren branch
- * therefore fires only once a future path reaches the deck with a passage
- * attached. The wiring is in place and correct; the branch is not
- * reachable in the current renderer flow.
+ * therefore renders in the passage branch, beside the passage it
+ * visualises (hidden during retrieval, exactly like the passage); the
+ * deck slot covers module-only beats with no passage. `VisualSessionBeatTest`
+ * pins both paths. (SUPERSEDED 29 Nov 2026 — the earlier "fires only once
+ * a future path reaches the deck with a passage" limit no longer holds.)
  */
 sealed interface GrammarVisualChoice {
     /** Argument map built from the beat's own passage text. */
