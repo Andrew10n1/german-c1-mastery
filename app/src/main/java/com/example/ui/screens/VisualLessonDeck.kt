@@ -443,12 +443,12 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
 private fun CheckStage(slide: VisualSlide, chosen: Int?, rewardTrigger: SuccessToken?, onPick: (Int) -> Unit) {
     val cp = slide.checkpoint ?: return
     val palette = LocalVibePalette.current
-    androidx.compose.foundation.layout.Box {
-        SuccessBurst(
-            trigger = rewardTrigger,
-            accent = palette.primaryAccent,
-            modifier = Modifier.matchParentSize()
-        )
+    // Motion rework (29 Nov 2026, recon-opening-motion §B2-15/16, §C2): no
+    // particle burst over the exercise any more. The celebration is the rule
+    // that was applied, rendered as a quiet static chip BELOW the exercise
+    // once the correct option is picked (rewardTrigger is only set on a
+    // correct pick) — never an overlay, never animated.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         InteractiveExercise(
             prompt = cp.prompt,
             options = cp.options,
@@ -457,6 +457,12 @@ private fun CheckStage(slide: VisualSlide, chosen: Int?, rewardTrigger: SuccessT
             explanation = cp.feedback,
             lockAfterSelection = false,
             onSelect = onPick
+        )
+        SuccessBurst(
+            trigger = rewardTrigger,
+            accent = palette.primaryAccent,
+            modifier = Modifier.fillMaxWidth(),
+            verdict = "Merke: ${slide.highlightRule}"
         )
     }
 }
