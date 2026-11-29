@@ -232,6 +232,11 @@ are the pass criteria; record pass/fail per step in the §8 record.
 4. Speaking back button: from the speaking screen, use the back button/action.
    **Expect:** returns to the previous screen, no crash, and no live session is
    left running (microphone stops).
+5. Revoke Live voice consent mid-session: start a Live conversation, switch
+   to Profil, turn the voice-consent toggle off, return to the speaking
+   screen. **Expect:** the running session stops promptly (microphone stops,
+   WebSocket closes), the consent dialog is shown, and no further audio is
+   sent; re-consenting and starting again works.
 
 ### 3.5 Data deletion, backup, and settings
 

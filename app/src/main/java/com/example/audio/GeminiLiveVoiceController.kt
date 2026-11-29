@@ -41,7 +41,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
@@ -210,6 +212,9 @@ class GeminiLiveVoiceController(
     private var micStreamJob: Job? = null
     private var receiveJob: Job? = null
     private var phonemeCloudJob: Job? = null
+    // 29 Nov 2026 (consent revoke mid-session): watches the consent key for
+    // the whole session lifetime; see watchLiveVoiceConsent().
+    private var consentWatchJob: Job? = null
 
     private var audioRecord: AudioRecord? = null
     private var audioTrack: AudioTrack? = null
@@ -240,6 +245,36 @@ class GeminiLiveVoiceController(
         return runCatching {
             context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
         }.getOrDefault(false)
+    }
+
+    /**
+     * 29 Nov 2026 (consent revoke mid-session — follow-up to the consent
+     * gate): the gate in startLiveRoleplay only checks consent BEFORE
+     * connecting. If the user revokes consent in Profile DURING a live
+     * session, the running session must stop promptly so no further audio
+     * is sent after revocation. This watcher collects the consent key for
+     * the whole session lifetime (connecting + live) and stops the session
+     * the moment it flips to false. It runs as a child of connectionJob,
+     * so stopSession() (which cancels connectionJob) also ends the watch;
+     * stopSession() cancels it explicitly as well. Any read failure ends
+     * the watch without stopping the session — the gate already verified
+     * consent at start, and a failed read is not a revocation; the
+     * DataStore flow re-emits on the next write.
+     */
+    private suspend fun watchLiveVoiceConsent() {
+        runCatching {
+            context.applicationContext.contentDataStore.data
+                .map { prefs -> prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false }
+                .collect { consented ->
+                    if (!consented) {
+                        liveConsentRequired = true
+                        errorMessage = "Die Zustimmung für das Live-Gespräch wurde widerrufen. Das Gespräch wurde beendet — es wird keine Stimme mehr an Google Gemini Live übertragen."
+                        stopSession()
+                    }
+                }
+        }.onFailure { err ->
+            Log.w(TAG, "Live consent watch ended", err)
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -296,6 +331,16 @@ class GeminiLiveVoiceController(
 
         connectionJob = scope.launch {
             try {
+                // 29 Nov 2026 (consent revoke mid-session): watch the consent
+                // key for the whole session lifetime — a revoke during
+                // connecting or live stops the session promptly. Started
+                // first so the connecting window is covered too; no audio
+                // can have been sent yet (the mic loop only starts after
+                // the session goes LIVE).
+                consentWatchJob = launch {
+                    watchLiveVoiceConsent()
+                }
+
                 val scenarioContext = buildString {
                     appendLine(persona.systemPromptDe)
                     if (!customContextPrompt.isNullOrBlank()) {
@@ -374,6 +419,8 @@ class GeminiLiveVoiceController(
     }
 
     fun stopSession(clearTranscript: Boolean = false) {
+        consentWatchJob?.cancel()
+        phonemeCloudJob?.cancel()
         micStreamJob?.cancel()
         receiveJob?.cancel()
         connectionJob?.cancel()
@@ -603,6 +650,15 @@ class GeminiLiveVoiceController(
                 isAnalyzingCloudPhonemes = true
                 try {
                     recordingPersistenceJob.join()
+                    // 29 Nov 2026 (consent revoke mid-session): this job
+                    // sends recorded audio to Google — re-check consent here
+                    // so a job launched just as consent was revoked never
+                    // sends after revocation. The local report (computed
+                    // above) is unaffected.
+                    if (!hasLiveVoiceConsent()) {
+                        Log.i(TAG, "Skipping cloud phoneme evaluation: Live voice consent revoked")
+                        return@launch
+                    }
                     val wavBytes = WavPcmEncoder.wrapPcm16MonoToWav(pcmBytes, INPUT_SAMPLE_RATE)
                     val evaluation = geminiService.evaluateGermanPronunciationAudio(
                         wavBytes = wavBytes,
