@@ -22,6 +22,11 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
     companion object {
         private val nativeLock = Any()
         @Volatile private var activeNativeOwnerToken: Any? = null
+        // D-15 (29 Nov 2026): in-flight blocking native calls, counted under
+        // nativeLock. release() defers while any call is in flight instead
+        // of blocking on it for up to 300 s.
+        @Volatile private var inFlightNativeCalls = 0
+        @Volatile private var releasePending = false
         val isNativeAvailable: Boolean get() = nativeLoaded
         private const val TAG = "WhisperRecognizer"
         private val nativeLoaded: Boolean = try {
@@ -54,11 +59,13 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
         }
         if (initialized) return true
         if (activeNativeOwnerToken != null && activeNativeOwnerToken !== ownerToken) return false
+        if (releasePending) return false
 
         return withContext(Dispatchers.IO) {
             try {
                 val modelFile = installedModel ?: copyModelFromAssets()
                 synchronized(nativeLock) {
+                    if (releasePending) return@synchronized false
                     if (activeNativeOwnerToken != null && activeNativeOwnerToken !== this@WhisperRecognizer.ownerToken) return@synchronized false
                     if (initialized && activeNativeOwnerToken === this@WhisperRecognizer.ownerToken) return@synchronized true
                     if (!nativeInitialize(modelFile.absolutePath, useGpu)) return@synchronized false
@@ -87,23 +94,68 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
         timeoutMs: Int = 300_000
     ): TranscriptionResult {
         if (!initialized) return TranscriptionResult(error = "Whisper is not initialized")
+        // D-15: claim the call under the lock, then run the blocking JNI call
+        // OUTSIDE it. The old code held the global lock for up to 300 s, so
+        // release() and every other instance blocked behind one transcription.
+        if (!claimNativeCall()) return TranscriptionResult(error = "Whisper is not initialized")
         return withContext(Dispatchers.IO) {
-            runCatching { parseResult(synchronized(nativeLock) { check(activeNativeOwnerToken === this@WhisperRecognizer.ownerToken); nativeTranscribe(audioData, language, translate, timeoutMs.coerceIn(1, 300_000)) }) }
-                .getOrElse { error ->
-                    Log.e(TAG, "Transcription failed", error)
-                    TranscriptionResult(error = error.message ?: "Transcription failed")
-                }
+            try {
+                runCatching { parseResult(nativeTranscribe(audioData, language, translate, timeoutMs.coerceIn(1, 300_000))) }
+                    .getOrElse { error ->
+                        Log.e(TAG, "Transcription failed", error)
+                        TranscriptionResult(error = error.message ?: "Transcription failed")
+                    }
+            } finally {
+                finishNativeCall()
+            }
         }
     }
 
     suspend fun transcribeStreaming(audioChunk: FloatArray, isLast: Boolean): TranscriptionResult {
         if (!initialized) return TranscriptionResult(error = "Whisper is not initialized")
+        // D-15: same claim-outside-the-lock pattern as transcribe().
+        if (!claimNativeCall()) return TranscriptionResult(error = "Whisper is not initialized")
         return withContext(Dispatchers.IO) {
-            runCatching { parseResult(synchronized(nativeLock) { check(activeNativeOwnerToken === this@WhisperRecognizer.ownerToken); nativeTranscribeStreaming(audioChunk, isLast) }) }
-                .getOrElse { error ->
-                    Log.e(TAG, "Streaming transcription failed", error)
-                    TranscriptionResult(error = error.message ?: "Streaming transcription failed")
-                }
+            try {
+                runCatching { parseResult(nativeTranscribeStreaming(audioChunk, isLast)) }
+                    .getOrElse { error ->
+                        Log.e(TAG, "Streaming transcription failed", error)
+                        TranscriptionResult(error = error.message ?: "Streaming transcription failed")
+                    }
+            } finally {
+                finishNativeCall()
+            }
+        }
+    }
+
+    /**
+     * D-15: claims one blocking native call under the lock (ownership + no
+     * release pending) and counts it as in flight. The JNI call itself then
+     * runs outside the lock.
+     */
+    private fun claimNativeCall(): Boolean = synchronized(nativeLock) {
+        if (activeNativeOwnerToken !== ownerToken || releasePending) false
+        else {
+            inFlightNativeCalls++
+            true
+        }
+    }
+
+    /**
+     * D-15: ends one in-flight call. When the last in-flight call ends while
+     * a release is pending, the deferred release completes here — the native
+     * model is freed under the lock, so a new initialize() can never sneak in
+     * between clearing the owner token and freeing the model.
+     */
+    private fun finishNativeCall() {
+        synchronized(nativeLock) {
+            inFlightNativeCalls--
+            if (inFlightNativeCalls <= 0 && releasePending) {
+                inFlightNativeCalls = 0
+                releasePending = false
+                activeNativeOwnerToken = null
+                runCatching { nativeRelease() }
+            }
         }
     }
 
@@ -121,10 +173,21 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
     }
 
     fun release() {
-        if (activeNativeOwnerToken !== ownerToken) { initialized = false; return }
+        // D-15: never block on an in-flight transcription (up to 300 s).
+        // This instance is unusable immediately; the native model is freed
+        // at once only when nothing is in flight, otherwise the release is
+        // deferred to the last in-flight call's finishNativeCall().
+        initialized = false
+        if (activeNativeOwnerToken !== ownerToken) return
         synchronized(nativeLock) {
-            if (activeNativeOwnerToken === ownerToken) { nativeRelease(); activeNativeOwnerToken = null }
-            initialized = false
+            if (activeNativeOwnerToken === ownerToken) {
+                if (inFlightNativeCalls == 0) {
+                    activeNativeOwnerToken = null
+                    runCatching { nativeRelease() }
+                } else {
+                    releasePending = true
+                }
+            }
         }
     }
 
@@ -155,15 +218,29 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
         val segmentsJson = result.optJSONArray("segments")
         val segments = buildList {
             if (segmentsJson != null) {
+                // D-52 (29 Nov 2026): optDouble returns NaN for a missing
+                // timestamp, and NaN used to flow into TranscriptionSegment.
+                // Drop segments with neither timestamp; default a missing
+                // start to the previous segment end (or 0.0), a missing end
+                // to the start; end never precedes start.
+                var previousEnd = 0.0
                 for (index in 0 until segmentsJson.length()) {
                     val segment = segmentsJson.optJSONObject(index) ?: continue
+                    val startValue = segment.optDouble("start")
+                    val endValue = segment.optDouble("end")
+                    val hasStart = startValue.isFinite()
+                    val hasEnd = endValue.isFinite()
+                    if (!hasStart && !hasEnd) continue
+                    val start = if (hasStart) startValue else previousEnd
+                    val end = maxOf(if (hasEnd) endValue else start, start)
                     add(
                         TranscriptionSegment(
-                            start = segment.optDouble("start"),
-                            end = segment.optDouble("end"),
+                            start = start,
+                            end = end,
                             text = segment.optString("text")
                         )
                     )
+                    previousEnd = end
                 }
             }
         }
