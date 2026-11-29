@@ -3,7 +3,6 @@ package com.example.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitPointerEventScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -180,7 +181,11 @@ private suspend fun PointerInputScope.detectWordTapGestures(
                 }
                 val change = event.changes.firstOrNull { it.id == downId } ?: continue
                 lastEventTimeMs = change.uptimeMillis
-                if (change.isCanceled) {
+                // Compose exposes no separate "canceled" flag on a change:
+                // a pointer leaving the stream (lift or system cancel)
+                // arrives as pressed -> false. An up another gesture already
+                // consumed is the stolen-gesture case: abandon, never a tap.
+                if (change.changedToUpIgnoreConsumed() && change.isConsumed) {
                     cancelled = true
                     continue
                 }
@@ -498,8 +503,18 @@ fun WordMeaningSheet(
                             )
                             // "Satz verstehen": whole-sentence translation under the
                             // source sentence, on demand (never auto-fetched).
-                            if (sentenceTranslationState != null && onTranslateSentence != null) {
-                                when (val ts = sentenceTranslationState) {
+                            // Hoisted out of the when subject: `when (val ts =
+                            // sentenceTranslationState)` defeats the null-check
+                            // smart cast on the parameter, so the compiler saw
+                            // a nullable subject and demanded a 'null' branch
+                            // (compile error 9, 29 Nov 2026). A local val
+                            // smart-casts normally, and the when over the
+                            // non-null state is exhaustive over the four
+                            // SentenceTranslationUiState subtypes — no dead
+                            // null/else branch needed.
+                            val ts = sentenceTranslationState
+                            if (ts != null && onTranslateSentence != null) {
+                                when (ts) {
                                     is com.example.ui.SentenceTranslationUiState.Hidden -> {
                                         Box(
                                             modifier = Modifier

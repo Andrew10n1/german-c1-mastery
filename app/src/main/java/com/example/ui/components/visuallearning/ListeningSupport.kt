@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -382,10 +383,16 @@ fun ListeningTranscriptReveal(
     val palette = LocalVibePalette.current
     // Saved as a list (Set has no default saver); survives process death
     // so revealed transcript sections stay revealed (P2-4).
+    // The saver is typed for the MutableState itself: rememberSaveable's
+    // init returns MutableState<Set<String>>, so the saver must be a
+    // Saver<MutableState<Set<String>>, List<String>> — without the explicit
+    // type arguments the compiler inferred Saver<Set<String>, ...> from the
+    // lambdas and the delegate no longer type-checked (compile errors 14-19,
+    // 29 Nov 2026).
     var revealedIds by rememberSaveable(
-        saver = listSaver(
-            save = { it.toList() },
-            restore = { it.toSet() }
+        saver = listSaver<MutableState<Set<String>>, String>(
+            save = { it.value.toList() },
+            restore = { mutableStateOf(it.toSet()) }
         )
     ) { mutableStateOf(emptySet<String>()) }
     DsCard(modifier = modifier.testTag("listening_transcript")) {

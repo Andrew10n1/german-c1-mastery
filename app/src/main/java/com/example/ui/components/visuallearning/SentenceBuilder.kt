@@ -194,6 +194,7 @@ internal fun parseSelectedIndices(csv: String, validCount: Int, maxCount: Int = 
         .distinct()
         .take(maxCount.coerceAtLeast(0))
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SentenceBuilder(
     puzzle: SentenceBuilderPuzzle,
