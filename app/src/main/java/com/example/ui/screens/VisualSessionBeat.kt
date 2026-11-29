@@ -1,17 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -129,6 +117,8 @@ import com.example.ui.components.UnitVisualLearningExperience
 import com.example.ui.components.visuallearning.ArgumentMap
 import com.example.ui.components.visuallearning.CollocationWeb
 import com.example.ui.components.visuallearning.DiscussionMapCard
+import com.example.ui.components.visuallearning.GrammarVisualChoice
+import com.example.ui.components.visuallearning.KonnektorenArgumentMap
 import com.example.ui.components.visuallearning.ListeningSupportCard
 import com.example.ui.components.visuallearning.SemanticMap
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
@@ -143,6 +133,7 @@ import com.example.ui.components.visuallearning.enrichTextStructure
 import com.example.ui.components.visuallearning.listeningSupportFromMission
 import com.example.ui.components.visuallearning.paragraphsFromText
 import com.example.ui.components.visuallearning.parseSynonymAntonymBank
+import com.example.ui.components.visuallearning.selectGrammarVisual
 import com.example.ui.components.visuallearning.semanticMapFor
 import com.example.ui.components.visuallearning.speakingScaffoldFromExercise
 import com.example.ui.components.visuallearning.speakingScaffoldFromPrompt
@@ -666,6 +657,27 @@ private fun VisualBeatBottomAction(
 // ============================================================
 // Beat Renderers
 // ============================================================
+
+/**
+ * Builds the hosted grammar visual for a lesson beat, or null when no
+ * honest mapping exists (see `selectGrammarVisual` in
+ * `GrammarVisualSelection.kt` — the deck renders the slide's own
+ * `ConceptVisual` when this is null). `lessonModule` is reserved for
+ * slide-aware selection; no slide carries structured grammar data today,
+ * so selection uses beat data only. The pilot stage-0 path is
+ * deliberately untouched: a `GRAMMAR_DIAGRAM` beat at stage 0 renders
+ * the unit deck + clause puzzle and never reaches the deck.
+ */
+@Composable
+private fun grammarVisualForBeat(
+    beat: DailySessionBeat,
+    lessonModule: VisualLessonModule?
+): @Composable (() -> Unit)? {
+    val choice = remember(beat.id, beat.visualSupport) { selectGrammarVisual(beat) } ?: return null
+    return when (choice) {
+        is GrammarVisualChoice.Konnektoren -> ({ KonnektorenArgumentMap(model = choice.model) })
+    }
+}
 
 @Composable
 internal fun renderVisualLessonBeat(
@@ -1305,6 +1317,11 @@ internal fun renderVisualLessonBeat(
                 val slideIndex = lessonModule.slides.indexOfFirst { it.id == slideId }
                 if (slideIndex >= 0) onSlideCheckpoint(lessonModule.pillar, slideIndex, correct)
             },
+            // Grammar wiring (29 Nov 2026): the deck host slot is fed the
+            // beat's declared support plus the selector's visualisation
+            // (null = no hosted visual, the slide's ConceptVisual renders).
+            visualSupport = beat.visualSupport,
+            grammarVisual = grammarVisualForBeat(beat, lessonModule),
             onFinished = onComplete
         )
     }
