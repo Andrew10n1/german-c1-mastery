@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -690,6 +691,8 @@ private fun VideoStage(
             VideoOverlayControls(
                 state = state,
                 playing = playing,
+                title = title,
+                sourceLine = posterCredit ?: posterHero?.credit,
                 onSeek = onSeek,
                 onTogglePlay = onTogglePlay,
                 onCycleSpeed = onCycleSpeed,
@@ -773,6 +776,10 @@ private fun VideoPosterFrame(
 internal fun VideoOverlayControls(
     state: VideoPlayerState,
     playing: Boolean,
+    /** Quiet on-frame title; blank hides the title row (source-compatible default). */
+    title: String = "",
+    /** Quiet on-frame source (poster credit); null hides the source line. */
+    sourceLine: String? = null,
     onSeek: (Int) -> Unit,
     onTogglePlay: () -> Unit,
     onCycleSpeed: () -> Unit,
@@ -784,6 +791,44 @@ internal fun VideoOverlayControls(
 ) {
     val speedLabel = formatSpeedLabel(VideoPlayerState.speedAt(state.speedIndex))
     Box(modifier = modifier.fillMaxSize()) {
+        // Quiet title + source, on the frame and auto-hiding with the rest
+        // of the overlay (§3.4): present, never competing with the picture.
+        // The top scrim is legibility only — it lets the title sit on the
+        // picture and fades to nothing, like the bottom control scrim.
+        if (title.isNotBlank()) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Black.copy(alpha = 0.55f),
+                            1f to Color.Transparent
+                        )
+                    )
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("video_title")
+                )
+                if (!sourceLine.isNullOrBlank()) {
+                    Text(
+                        text = sourceLine,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White.copy(alpha = 0.78f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.testTag("video_source")
+                    )
+                }
+            }
+        }
         // G2b (29 Nov 2026, lane C): the play/pause button is always
         // composed — including while buffering. The old `if (!isBuffering)`
         // gate removed the only way to start playback exactly while the

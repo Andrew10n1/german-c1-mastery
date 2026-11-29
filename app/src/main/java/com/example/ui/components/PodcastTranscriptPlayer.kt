@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
@@ -637,6 +638,15 @@ fun PodcastPlayerCard(
                     // present, are real Visualizer RMS samples from this session.
                     // The seek Slider below still uses the real controller
                     // duration only; the timeline alone takes the label fallback.
+                    // The waveform is the episode's shape (§3.4): prominent,
+                    // labelled as the transcript sections it is — not a
+                    // progress bar with decoration.
+                    Text(
+                        text = "Wellenform · Transkript-Abschnitte",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("podcast_waveform_label")
+                    )
                     ListeningTimeline(
                         positionMs = shownMs,
                         durationMs = timelineDurationMs,
@@ -1238,6 +1248,26 @@ fun PodcastPlayerCard(
                                 .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs),
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
+                            // The current sentence — one cue, not a paragraph:
+                            // a fixed amber rail (the article reader's
+                            // margin-rail motif) marks it, on top of the wash
+                            // and semibold that were already there. The rail
+                            // is always composed, transparent when inactive,
+                            // so the text never shifts when the highlight
+                            // moves with the audio.
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 8.dp)
+                                    .size(width = 3.dp, height = 44.dp)
+                                    .background(
+                                        if (isActiveCue) {
+                                            palette.accentFor(DsMood.PRIMARY)
+                                        } else {
+                                            androidx.compose.ui.graphics.Color.Transparent
+                                        },
+                                        RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp)
+                                    )
+                            )
                             if (start != null) {
                                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                                     Box(
@@ -1734,9 +1764,12 @@ private fun EpisodeMetaLine(
 }
 
 /**
- * Timeline visualization: cue boundaries and playhead come from real cue
- * timestamps and playback position. [liveSamples] are real Visualizer RMS
- * samples from the active audio session; when absent, no bars are drawn.
+ * Timeline visualization — the waveform is the episode's shape (§3.4), not
+ * a progress bar with decoration: cue bars draw amber behind the playhead
+ * and muted ahead of it, so the waveform itself carries progress. Cue
+ * boundaries and playhead come from real cue timestamps and playback
+ * position. [liveSamples] are real Visualizer RMS samples from the active
+ * audio session; when absent, no bars are drawn.
  */
 @Composable
 internal fun ListeningTimeline(
@@ -1766,21 +1799,26 @@ internal fun ListeningTimeline(
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .height(96.dp)
             .testTag("podcast_timeline")
             .semantics { contentDescription = description }
     ) {
         val y = size.height * 0.5f
         // Pre-rendered strip from the transcript: cue durations, not audio
         // amplitude. Live bars overlay it in gold while playing.
+        // The waveform IS the progress: a bar whose time slice is behind
+        // the playhead draws in amber, a bar ahead stays muted — there is
+        // no separate progress bar underneath it anymore (§3.4).
         if (cueWaveform.isNotEmpty()) {
             val cueBarStep = (size.width - 8.dp.toPx()) / cueWaveform.size.toFloat()
             cueWaveform.forEachIndexed { index, amplitude ->
                 if (amplitude <= 0f) return@forEachIndexed
                 val x = 4.dp.toPx() + index * cueBarStep
                 val span = waveformBarSpan(size.height, amplitude)
+                val played = durationMs > 0 &&
+                    ((index + 0.5f) * durationMs / cueWaveform.size) <= positionMs
                 drawLine(
-                    color = palette.textSecondary.copy(alpha = 0.5f),
+                    color = if (played) accent else palette.textSecondary.copy(alpha = 0.5f),
                     start = Offset(x, span.start),
                     end = Offset(x, span.endInclusive),
                     strokeWidth = 3.dp.toPx(),
@@ -1804,21 +1842,10 @@ internal fun ListeningTimeline(
                 )
             }
         }
-        drawLine(
-            color = palette.elevatedSurface,
-            start = Offset(0f, y),
-            end = Offset(size.width, y),
-            strokeWidth = 5f,
-            cap = StrokeCap.Round
-        )
+        // No separate progress track: the bars above carry progress (amber
+        // behind the playhead, muted ahead). Only the cue ticks, the
+        // active-cue marker and the playhead dot remain on the centre line.
         if (durationMs > 0) {
-            drawLine(
-                brush = Brush.horizontalGradient(listOf(accent, palette.heroSecondaryAccent)),
-                start = Offset(0f, y),
-                end = Offset(size.width * fraction, y),
-                strokeWidth = 5f,
-                cap = StrokeCap.Round
-            )
             cueStartsMs.forEach { cueMs ->
                 val x = size.width * timelineFraction(cueMs, durationMs)
                 drawLine(
