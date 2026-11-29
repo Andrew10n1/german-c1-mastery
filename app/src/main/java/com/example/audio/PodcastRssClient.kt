@@ -174,7 +174,13 @@ object PodcastRssClient {
                 connectTimeout = 10_000
                 readTimeout = 12_000
                 instanceFollowRedirects = true
-                setRequestProperty("User-Agent", "GermanC1MasteryApp/2.0 (Personal)")
+                // (Entdecken sources, 29 Nov 2026.) The app's own UA
+                // ("GermanC1MasteryApp/2.0 (Personal)") is the most likely
+                // publisher-side block for podcast RSS: several hosts sit
+                // behind bot protection that rejects non-browser clients,
+                // so podcast episodes never loaded. Same stock
+                // Chrome-on-Android UA as the feed fetcher.
+                setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
                 setRequestProperty("Accept", "application/rss+xml, application/xml, text/xml")
             }
             try {

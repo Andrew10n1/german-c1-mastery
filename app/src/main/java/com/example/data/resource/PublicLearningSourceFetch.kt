@@ -118,7 +118,15 @@ internal object PublicLearningSourceFetch {
                 }
             val request = Request.Builder()
                 .url(next)
-                .header("User-Agent", "GermanC1MasteryApp/2.0")
+                // (Entdecken sources, 29 Nov 2026.) The app's own UA
+                // ("GermanC1MasteryApp/2.0") is the most likely publisher-side
+                // block for the in-app article reader and transcript fetch:
+                // several of these pages sit behind bot protection that
+                // rejects non-browser clients, so tapping a source loaded
+                // nothing. Same stock Chrome-on-Android UA as the feed
+                // fetcher (GermanLearningResourceDiscovery) and the ZDF
+                // resolver.
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
                 .build()
             val call = client.newBuilder()
                 .callTimeout(callTimeoutMs, TimeUnit.MILLISECONDS)

@@ -55,7 +55,8 @@
    "feedUrl": "https://newsfeed.zeit.de/index",
    "allowedHosts": [
     "zeit.de",
-    "www.zeit.de"
+    "www.zeit.de",
+    "newsfeed.zeit.de"
    ],
    "format": "VISUAL_MAGAZINE",
    "relatedSkills": [
@@ -73,7 +74,8 @@
    "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
    "allowedHosts": [
     "dw.com",
-    "www.dw.com"
+    "www.dw.com",
+    "rss.dw.com"
    ],
    "format": "ARTICLE",
    "relatedSkills": [

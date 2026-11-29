@@ -175,7 +175,7 @@ object GermanLearningResourceDiscovery {
             id = "zeit",
             name = "DIE ZEIT",
             feedUrl = "https://newsfeed.zeit.de/index",
-            allowedHosts = setOf("zeit.de", "www.zeit.de"),
+            allowedHosts = setOf("zeit.de", "www.zeit.de", "newsfeed.zeit.de"),
             format = GermanResourceFormat.VISUAL_MAGAZINE,
             relatedSkills = setOf(C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS),
             accessNoteDe = "Ein Teil der Beiträge ist kostenpflichtig"
@@ -184,7 +184,7 @@ object GermanLearningResourceDiscovery {
             id = "dw",
             name = "Deutsche Welle",
             feedUrl = "https://rss.dw.com/rdf/rss-de-top",
-            allowedHosts = setOf("dw.com", "www.dw.com"),
+            allowedHosts = setOf("dw.com", "www.dw.com", "rss.dw.com"),
             format = GermanResourceFormat.ARTICLE,
             relatedSkills = setOf(C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY),
             accessNoteDe = "Kostenfrei zugängliche Nachrichten und Lernangebote"
