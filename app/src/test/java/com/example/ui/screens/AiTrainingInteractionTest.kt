@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -274,6 +275,67 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Antwort ändern").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertExists()
+    }
+
+    // 29 Nov 2026 (lane 3a): Hörverstehen items render the audio-first
+    // listening layout — kicker + play control, transcript hidden until
+    // the learner has listened once.
+    @Test
+    fun listeningItem_showsAudioFirstLayout_andRevealsTranscriptAfterPlay() {
+        val item = quizItem().copy(
+            pillar = C1Pillar.SATZGEFUEGE,
+            promptDe = "Was sagt die Sprecherin zu Beginn?",
+            contextSnippet = "Gespräch im Radio",
+            spokenAudioText = "Guten Morgen, liebe Zuhörerinnen und Zuhörer."
+        )
+        compose.setContent {
+            GermanC1Theme {
+                AiTrainingScreen(
+                    drillGenState = DrillGenUiState.Success(emptyList()),
+                    tutorState = TutorStreamUiState.Idle,
+                    arenaState = arena(item),
+                    onGenerateDrills = {},
+                    onAskCoach = {},
+                    onSelectArenaOption = {},
+                    onSubmitArenaAnswer = {},
+                    onAdvanceArena = {},
+                    onExit = {}
+                )
+            }
+        }
+        compose.onNodeWithText("Hörverstehen").assertIsDisplayed()
+        compose.onNodeWithText("Anhören").assertIsDisplayed()
+        compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").assertDoesNotExist()
+        compose.onNodeWithTag("listening_play").performScrollTo().performClick()
+        compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").assertIsDisplayed()
+    }
+
+    // 29 Nov 2026 (lane 3a, D7 gap): the collocation pillars fell through
+    // the per-type switch and rendered no task body at all.
+    @Test
+    fun adjektivNomenItem_rendersVocabularyBody() {
+        val item = quizItem().copy(
+            pillar = C1Pillar.ADJEKTIV_NOMEN,
+            promptDe = "Welches Adjektiv passt?",
+            contextSnippet = "eine ___ Entscheidung"
+        )
+        compose.setContent {
+            GermanC1Theme {
+                AiTrainingScreen(
+                    drillGenState = DrillGenUiState.Success(emptyList()),
+                    tutorState = TutorStreamUiState.Idle,
+                    arenaState = arena(item),
+                    onGenerateDrills = {},
+                    onAskCoach = {},
+                    onSelectArenaOption = {},
+                    onSubmitArenaAnswer = {},
+                    onAdvanceArena = {},
+                    onExit = {}
+                )
+            }
+        }
+        compose.onNodeWithText("eine ___ Entscheidung").assertIsDisplayed()
+        compose.onNodeWithText("Welches Adjektiv passt?").assertIsDisplayed()
     }
 }
 

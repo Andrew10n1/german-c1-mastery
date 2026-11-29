@@ -230,7 +230,14 @@ data class C1QuizItem(
     val sourceResourceAccessNote: String? = null,
     val generatedContentKey: String? = null,
     val qualityGateChecksJson: String? = null,
-    val qualityGateEvaluatorVersion: String? = null
+    val qualityGateEvaluatorVersion: String? = null,
+    /**
+     * Authored spoken text for Hörverstehen diagnostic items (bundle
+     * `spokenAudioText`, 29 Nov 2026 lane 3a). The listening layout plays
+     * it with the device's own TTS; it is the audio of the exercise, not
+     * context. Null for every other item.
+     */
+    val spokenAudioText: String? = null
 )
 
 data class C1VocabCard(

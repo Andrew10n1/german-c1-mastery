@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -16,11 +17,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.audio.DialogueTtsController
+import com.example.audio.speedLabel
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
 import com.example.ui.ArenaMode
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
@@ -165,13 +170,32 @@ fun AiTrainingScreen(
                         // own pillar; the options, the check/advance
                         // buttons and the feedback block below are the
                         // shared shell, identical for every type.
-                        when (item.pillar) {
-                            C1Pillar.NOMINALISIERUNG,
-                            C1Pillar.KONJUNKTIV,
-                            C1Pillar.SATZGEFUEGE -> GrammarTaskBody(item)
-                            C1Pillar.NOMEN_VERB -> VocabularyTaskBody(item)
-                            C1Pillar.MODALPARTIKELN -> ConversationTaskBody(item)
-                            C1Pillar.RHETORIK -> ArgumentTaskBody(item)
+                        // TRAIN (29 Nov 2026, lane 3a): audio first when the
+                        // item carries spoken text — Hörverstehen diagnostic
+                        // items bring `spokenAudioText` from the bundle
+                        // (RepoBundleLoader); the layout plays it with the
+                        // on-device TTS and reveals the transcript only
+                        // after the first listen. No invented audio: the
+                        // text is authored bundle data, the voice is the
+                        // device's own TTS.
+                        if (item.spokenAudioText != null) {
+                            ListeningTaskBody(item)
+                        } else {
+                            when (item.pillar) {
+                                C1Pillar.NOMINALISIERUNG,
+                                C1Pillar.KONJUNKTIV,
+                                C1Pillar.SATZGEFUEGE -> GrammarTaskBody(item)
+                                // D7 (29 Nov 2026): the two collocation
+                                // pillars fell through the switch and
+                                // rendered no task body at all — they are
+                                // vocabulary, same retrieval-in-context
+                                // layout as NOMEN_VERB.
+                                C1Pillar.NOMEN_VERB,
+                                C1Pillar.ADJEKTIV_NOMEN,
+                                C1Pillar.VERB_ADVERB -> VocabularyTaskBody(item)
+                                C1Pillar.MODALPARTIKELN -> ConversationTaskBody(item)
+                                C1Pillar.RHETORIK -> ArgumentTaskBody(item)
+                            }
                         }
                         item.options.forEachIndexed { index, option ->
                             val selected = arena.selectedOptionIndex == index
@@ -322,12 +346,16 @@ fun AiTrainingScreen(
  *
  * The discriminator is [C1QuizItem.pillar], the exercise-type data the
  * engine already carries (bank items and AI drills alike — AI drills are
- * generated per target pillar + archetype). There is deliberately NO
- * listening layout here: [C1QuizItem] carries no audio or transcript
- * field, so an audio-first layout would be decoration, not data —
- * listening lives in the audio experiences (Entdecken / session).
- * The shared shell (tally, options, check/advance, feedback) stays in
- * [AiTrainingScreen] and is identical for every type.
+ * generated per target pillar + archetype). Listening is the exception:
+ * items that carry [C1QuizItem.spokenAudioText] (Hörverstehen diagnostic
+ * items, from the bundle) render the audio-first [ListeningTaskBody]
+ * instead of their pillar layout — the spoken text is played with the
+ * on-device TTS and shown as a transcript only after the first listen.
+ * 29 Nov 2026 (lane 3a) SUPERSEDES the earlier "no listening layout"
+ * note: the field did exist in the bundle (`spokenAudioText`) and the
+ * loader flattened it into the context snippet; it is now preserved as
+ * its own field. The shared shell (tally, options, check/advance,
+ * feedback) stays in [AiTrainingScreen] and is identical for every type.
  */
 @Composable
 private fun GrammarTaskBody(item: C1QuizItem) {
@@ -421,6 +449,78 @@ private fun ArgumentTaskBody(item: C1QuizItem) {
     Text(
         item.promptDe,
         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.textPrimary
+    )
+}
+
+@Composable
+private fun ListeningTaskBody(item: C1QuizItem) {
+    val palette = LocalVibePalette.current
+    // Same on-device TTS pattern as the session's unit dialogue
+    // (VisualSessionBeat): local German voice, labelled as synthetic,
+    // replay + three speed steps, released on dispose.
+    val context = LocalContext.current
+    val dialogueTts = remember(context) { DialogueTtsController(context) }
+    DisposableEffect(dialogueTts) {
+        onDispose { dialogueTts.release() }
+    }
+    // The transcript stays hidden until the learner has listened once —
+    // the exercise is comprehension from audio, not reading.
+    var heard by rememberSaveable { mutableStateOf(false) }
+    val spoken = item.spokenAudioText.orEmpty()
+    Text(
+        C1SkillDomain.LISTENING.labelDe,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.accentFor(DsMood.PRIMARY)
+    )
+    Text(
+        "Synthetische Stimme · lokale Sprachausgabe, offline und kostenlos",
+        style = MaterialTheme.typography.labelSmall,
+        color = palette.textSecondary
+    )
+    DsGhostAction(
+        text = if (dialogueTts.isSpeaking) "Vorlesen … (Stoppen)" else "Anhören",
+        onClick = {
+            if (dialogueTts.isSpeaking) dialogueTts.stop()
+            else {
+                dialogueTts.speak(spoken)
+                heard = true
+            }
+        },
+        testTag = "listening_play"
+    )
+    DsGhostAction(
+        text = "Wiederholen",
+        onClick = { dialogueTts.replay() },
+        testTag = "listening_replay"
+    )
+    DsGhostAction(
+        text = "Tempo: ${speedLabel(dialogueTts.speed)}",
+        onClick = { dialogueTts.cycleSpeed() },
+        testTag = "listening_speed"
+    )
+    dialogueTts.errorMessage?.let { message ->
+        Text(
+            message,
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+    }
+    if (heard) {
+        Text(
+            spoken,
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textPrimary
+        )
+    }
+    if (item.contextSnippet.isNotBlank()) {
+        Text(item.contextSnippet, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+    }
+    // One task, one focus (§3.5): the prompt is the question to answer
+    // from what was heard.
+    Text(
+        item.promptDe,
+        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
         color = palette.textPrimary
     )
 }

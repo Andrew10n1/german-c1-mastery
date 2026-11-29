@@ -763,10 +763,16 @@ object RepoBundleLoader {
                     require(correctOptionIndex in opts.take(4).indices) { "Diagnostic ${d.optString("id")} correctOptionIndex $correctOptionIndex out of range." }
                     val skillCat = d.optString("skillCategory")
                     val pillar = mapSkillCategoryToPillar(skillCat)
+                    // 29 Nov 2026 (lane 3a): Hörverstehen items carry their
+                    // spoken text (`spokenAudioText`) — it is the audio of
+                    // the exercise, not context. Keep it as its own field
+                    // so the listening layout can play it; only
+                    // non-listening items keep the old quoted embedding.
+                    val isListening = skillCat == "HOERVERSTEHEN"
                     val spoken = d.optString("spokenAudioText").takeIf { it.isNotBlank() && it != "null" }
                     val snippet = buildString {
                         append(d.optString("contextDe"))
-                        if (spoken != null) {
+                        if (spoken != null && !isListening) {
                             append("\n„")
                             append(spoken)
                             append("“")
@@ -786,7 +792,8 @@ object RepoBundleLoader {
                             explanationDe = d.optString("analysisRationaleDe"),
                             explanationEn = d.optString("headlineDe"),
                             trapNote = d.optString("dialectNote").takeIf { it.isNotBlank() && it != "null" }
-                                ?: "Ziel-Antwortlatenz: < ${d.optInt("maxLatencyBenchmarkSeconds", 4)}s"
+                                ?: "Ziel-Antwortlatenz: < ${d.optInt("maxLatencyBenchmarkSeconds", 4)}s",
+                            spokenAudioText = if (isListening) spoken else null
                         )
                     )
                 }
