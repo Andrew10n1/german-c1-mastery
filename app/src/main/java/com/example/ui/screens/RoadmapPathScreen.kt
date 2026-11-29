@@ -292,7 +292,7 @@ private fun RoadmapNodeCircle(
     motionEnabled: Boolean = true,
     onStart: (() -> Unit)?
 ) {
-    // Subtle pulse on the current node's lime ring.
+    // Subtle pulse on the current node's Antique Gold ring. (29 Nov 2026: was "lime" — the ring is palette.primaryAccent, Antique Gold #D2A452. Comment only.)
     val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT) {
         val transition = rememberInfiniteTransition(label = "node_pulse")
         transition.animateFloat(

@@ -372,7 +372,7 @@ data class MasterControlState(
     // Current, playable candidates only; never hold a stale copy of generated content.
     val availableSessionBeats: List<DailySessionBeat> = emptyList(),
     val manualSessionQueueActive: Boolean = false,
-    /** Saved vocabulary words, for inline lime glow in transcripts and readers. */
+    /** Saved vocabulary words, for inline Antique Gold glow in transcripts and readers. (29 Nov 2026: was "lime" — corrected; the words render via TappableGermanText's primaryAccent highlight, Antique Gold #D2A452. Comment only.) */
     val savedVocabularyWords: List<String> = emptyList()
 )
 

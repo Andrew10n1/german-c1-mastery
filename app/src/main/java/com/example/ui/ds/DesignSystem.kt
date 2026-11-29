@@ -86,7 +86,7 @@ import com.example.ui.theme.tactilePressScale
  * flat black; asymmetric editorial composition, never equal-sized card grids;
  * large expressive serif headlines (Spectral) + precise sans UI (Plus Jakarta
  * Sans); German as the visual centerpiece; large cinematic crops; restrained,
- * meaningful accents — one stage-amber signal (DsMood.PRIMARY, hero / CTA
+ * meaningful accents — one Antique Gold signal (DsMood.PRIMARY, hero / CTA
  * only); quiet navigation; variable density.
  *
  * Fixed rules — typography scale, spacing, elevation, interaction states,
@@ -111,8 +111,10 @@ import com.example.ui.theme.tactilePressScale
  * repo-specific redesign directive at
  * docs/design/redesign-directive-2026-11-29.md governs the per-screen
  * redesign; this header records the direction it must follow. The shipped
- * system is amber #E8A33D + Spectral; the spec's lime / Literata
- * ratification is inventory gap G10 and still an owner decision.)
+ * system is Antique Gold #D2A452 + Spectral (owner decision 29 Nov 2026,
+ * superseding the directive §1.4's amber #E8A33D); the spec's lime /
+ * Literata ratification was inventory gap G10, closed for redesign
+ * purposes in the directive §1.4 (8e8b955b).)
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
  * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / Zinnober / Lagune / Safran)

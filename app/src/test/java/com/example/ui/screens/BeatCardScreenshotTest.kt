@@ -482,7 +482,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         // Stage 4: reading with retrieval questions.
         compose.onNodeWithText("LESEN · ${passage.wordCount} WÖRTER", substring = true).assertExists()
         // Inline key-term highlighting surface renders (span math: ReadingHighlightsTest;
-        // visual lime marking is inspected on the pilot_07_reading shot).
+        // visual Antique Gold marking is inspected on the pilot_07_reading shot). (29 Nov 2026: was "lime" — the marking is the primaryAccent highlight, Antique Gold #D2A452. Comment only.)
         compose.onNodeWithTag("pilot_reading_text").assertExists()
         shot("pilot_07_reading")
         revealAndClick(compose.onNodeWithTag("pilot_gloss_0"))

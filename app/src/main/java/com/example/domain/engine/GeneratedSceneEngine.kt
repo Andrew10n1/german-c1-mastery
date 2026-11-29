@@ -57,6 +57,6 @@ object GeneratedSceneEngine {
         return points
     }
 
-    /** Accent alpha for the scene's lime light source, deterministic per id. */
+    /** Accent alpha for the scene's Antique Gold light source, deterministic per id. (29 Nov 2026: was "lime" — corrected to the shipped Antique Gold accent #D2A452; comment only.) */
     fun accentAlpha(spec: GeneratedSceneSpec): Float = paletteShifts[spec.paletteIndex]
 }

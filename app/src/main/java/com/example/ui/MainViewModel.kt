@@ -424,7 +424,7 @@ class MainViewModel internal constructor(
         attachWordTts(com.example.audio.DialogueTtsController(getApplication<Application>()))
     }
 
-    // "Dein Stil": persisted accent choice, default lime. Swap only, no full themes.
+    // "Dein Stil": persisted accent choice, default Antique Gold. Swap only, no full themes. (29 Nov 2026: was "default lime" — AccentStyle.DEFAULT carries a null accent, so the default renders primaryAccent Antique Gold #D2A452. Comment only.)
     private val _accentStyle = MutableStateFlow(AccentStyle.fromId(null))
     val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
 

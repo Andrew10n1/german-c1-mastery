@@ -75,9 +75,11 @@ import com.example.ui.theme.LocalVibePalette
 /**
  * Tap-a-word reading surface: serif body text where every German word is a
  * lookup target (GermanWordTapTargets owns tokenization; offsets are UTF-16).
- * [highlightedWords] marks the passage's curated key terms inline (single lime
+ * [highlightedWords] marks the passage's curated key terms inline (single Antique Gold
  * accent, underlined as tappable); highlighting is additive only — the text,
  * offsets and tap/long-press behavior are unchanged, highlighted or not.
+ * (29 Nov 2026: was "lime" — corrected to the shipped Antique Gold accent
+ * #D2A452; the highlight renders primaryAccent. Comment only.)
  */
 @Composable
 fun TappableGermanText(

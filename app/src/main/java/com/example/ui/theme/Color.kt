@@ -57,7 +57,7 @@ enum class VibeVisualStyle(
     /** Ambient glow alpha multiplier for the single signature style. */
     val glowAlphaScale: Float
 ) {
-    /** The one app design: dark stage canvas, warm amber signal, quiet rounded surfaces. */
+    /** The one app design: dark stage canvas, warm Antique Gold signal, quiet rounded surfaces. */
     SIGNATURE(
         smallRadiusDp = 8, mediumRadiusDp = 12, largeRadiusDp = 16, heroRadiusDp = 22,
         trackRadiusDp = 2, tinyRadiusDp = 3, miniRadiusDp = 6, tileRadiusDp = 10,
@@ -102,7 +102,7 @@ data class VibePalette(
 /**
  * The app design ("Focus Stage"): a C1 learner's daily session is a performance
  * on a dark, cinematic stage — one anchor topic, seven phases, deep attention.
- * The stage amber is the single signal color, used with restraint. Dark-only
+ * The Antique Gold accent is the single signal color, used with restraint. Dark-only
  * identity (§47.13). Every screen consumes these tokens via LocalVibePalette.
  *
  * Token alignment (29 Nov 2026, experience direction §10 — exact values
@@ -112,13 +112,15 @@ data class VibePalette(
  * - Graphite #252528 → cardSurface (was #1A1D20); dockSurface tracks it.
  *   elevatedSurface stays #262A2E — one step above Graphite, so cards stay
  *   distinct from elevated surfaces.
- * - Antique Gold #D2A452 is NOT adopted as a token value: the shipped
- *   signal amber stays #E8A33D and the highlight gold stays #E8C872, per
- *   the governing art-direction doc ("The shipped system is amber
- *   #E8A33D"). Adopting #D2A452 as primaryAccent would recolour the whole
- *   app's signal and needs an owner decision; the mapping is recorded in
- *   files/experience-direction/staging/nav-design/nav-design-notes.md.
- * - Kept deliberately: onPrimaryAccent #0E1116 (dark ink on amber — an
+ * - Antique Gold #D2A452 IS adopted as the accent (29 Nov 2026, owner
+ *   decision ~14:26 CET — the "needs an owner decision" condition in the
+ *   pre-change record is now met): primaryAccent #E8A33D → #D2A452,
+ *   ambientGlow to match. The highlight gold #E8C872 stays (an
+ *   accent-family tint, not the accent literal); the governing
+ *   art-direction doc's "shipped system is amber" is superseded for the
+ *   accent by that decision. The paper print accents below are
+ *   contrast-derived darkened tints, not the accent literal — unchanged.
+ * - Kept deliberately: onPrimaryAccent #0E1116 (dark ink on Antique Gold — an
  *   ink, not a surface) and the heroTintTop/Bottom #0E1116 photo tints.
  *   Text ratios on the new canvas move by ≤0.15 (e.g. textPrimary
  *   16.40 → 16.25, textSecondary 7.24 → 7.17) — AA holds everywhere.
@@ -145,8 +147,8 @@ fun darkVibePalette(): VibePalette = VibePalette(
     imprintStageText = Color(0xFFF5F2EA),   // Warm stage headline
     imprintStageSubtext = stageSilver,
     borderStroke = Color(0xFF2E3236),
-    primaryAccent = Color(0xFFE8A33D),      // Stage amber - the one signal color, used with restraint
-    onPrimaryAccent = Color(0xFF0E1116),    // Dark ink on amber
+    primaryAccent = Color(0xFFD2A452),      // Antique Gold - the one signal color, used with restraint (owner decision 29 Nov 2026, superseding Stage amber #E8A33D)
+    onPrimaryAccent = Color(0xFF0E1116),    // Dark ink on Antique Gold
     secondaryAccent = stageSilver,    // Silver supporting accent
     onSecondaryAccent = Color(0xFF101214),
     tertiaryAccent = Color(0xFF7FB069),     // Muted editorial green (success states)
@@ -158,7 +160,7 @@ fun darkVibePalette(): VibePalette = VibePalette(
     heroTintBottom = Color(0xEC0E1116),
     heroSecondaryAccent = Color(0xFFF5D9A8),      // Pale amber highlight for gradients
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x1AE8A33D),        // Amber glow, dialed low - restraint
+    ambientGlow = Color(0x1AD2A452),        // Antique Gold glow, dialed low - restraint
     surfaceBorderRim = Color(0x14FFFFFF),
     dockSurface = Color(0xF2252528)        // Graphite at 0.95 alpha — tracks cardSurface
 )
