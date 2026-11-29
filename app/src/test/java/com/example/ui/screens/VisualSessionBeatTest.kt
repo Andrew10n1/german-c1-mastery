@@ -41,6 +41,15 @@ import org.robolectric.annotation.Config
  * SEMANTIC_MAP memory beat renders the partner choice for a decomposable
  * card, and renders no choice when the card does not decompose cleanly.
  *
+ * Plus visual-maps tests (29 Nov 2026): the SEMANTIC_MAP block renders
+ * all three visuals from the whole bank — the map, the web and the
+ * formation for a bank card; the honest formation empty state for a
+ * card with no vetted split; the map and the formation for a
+ * headword-less card ("ein Studium aufnehmen"). The unstamped
+ * rhetoric reading beat now renders the Konnektoren map (gate 1 is
+ * stamp OR rhetoric reading beat); a marker-less passage still
+ * renders no map.
+ *
  * NOT run here: no JDK/SDK in this workspace. CI is the arbiter.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -67,12 +76,22 @@ class VisualSessionBeatTest {
         comprehensionTasks = emptyList()
     )
 
-    private fun beat(visualSupport: VisualSupportKind?) = DailySessionBeat(
+    private fun beat(
+        visualSupport: VisualSupportKind?,
+        readingPassage: C1ReadingPassage = passage()
+    ) = DailySessionBeat(
         id = "beat_grammar", sectorNumber = 1,
         beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
         title = "Grammatik", controllerReason = "Test",
         estimatedMinutes = 25, targetPillar = C1Pillar.RHETORIK,
-        visualSupport = visualSupport, readingPassage = passage()
+        visualSupport = visualSupport, readingPassage = readingPassage
+    )
+
+    private fun markerlessPassage() = C1ReadingPassage(
+        id = "rp_markerless", domain = "Test", textType = "Text",
+        cefrLevel = "C1", wordCount = 6, source = "Test",
+        title = "Test", text = "Ein kurzer Text ohne jeden Diskursmarker.",
+        comprehensionTasks = emptyList()
     )
 
     @Test
@@ -100,11 +119,38 @@ class VisualSessionBeatTest {
     }
 
     @Test
-    fun unstampedBeatWithPassage_rendersPassageWithoutKonnektorenMap() {
+    fun unstampedReadingBeatWithPassage_rendersKonnektorenMapInPassageBranch() {
+        // 29 Nov 2026, visual maps: gate 1 is stamp OR rhetoric reading
+        // beat — a reading beat can never carry the grammar stamp, so the
+        // old "unstamped beat renders no map" expectation is replaced by
+        // the new behaviour: the unstamped rhetoric reading beat renders
+        // the selector's Konnektoren map beside the passage.
         compose.setContent {
             GermanC1Theme {
                 renderVisualLessonBeat(
                     beat = beat(null),
+                    module = null,
+                    pillarColor = Color(0xFFE8A33D),
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("pilot_reading_text").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_map").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_claim_0").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_link_deshalb").assertIsDisplayed()
+    }
+
+    @Test
+    fun unstampedBeatWithMarkerlessPassage_rendersPassageWithoutKonnektorenMap() {
+        // The passage's own markers are the honest evidence: a passage
+        // with no argument structure still renders no map, stamp or not.
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualLessonBeat(
+                    beat = beat(null, markerlessPassage()),
                     module = null,
                     pillarColor = Color(0xFFE8A33D),
                     onComplete = {}
@@ -245,5 +291,101 @@ class VisualSessionBeatTest {
         compose.waitForIdle()
 
         compose.onNodeWithTag("collocation_partner_choice").assertDoesNotExist()
+    }
+
+    // --- Visual maps (29 Nov 2026): the SEMANTIC_MAP block renders all
+    // three visuals from the whole bank, not only the ≤3-card SRS deck.
+    // Fixtures are VERBATIM bank entries; every card is built with
+    // C1Pillar.NOMEN_VERB, which is what the runtime produces for all
+    // bank cards (parseVocabCards fallback).
+
+    @Test
+    fun semanticMapMemoryBeat_rendersMapWebAndFormationForBankCard() {
+        // "eine Untersuchung durchführen" (col_bild_001): centre
+        // "Untersuchung" — the map self-attests one REGISTER node, the
+        // web lists the card itself, the formation splits Untersuchung.
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualMemoryBeat(
+                    beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
+                    pillarColor = Color(0xFFE8A33D),
+                    onRateCard = { _, _ -> },
+                    audioController = null,
+                    onAssessVocabulary = { _, _, _, _ -> },
+                    allCards = partnerPool,
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_web").assertIsDisplayed()
+        compose.onNodeWithTag("word_formation").assertIsDisplayed()
+    }
+
+    @Test
+    fun semanticMapMemoryBeat_rendersHonestFormationEmptyStateForCardWithoutSplit() {
+        // "eine Entscheidung treffen" (col_arb_005): neither "Entscheidung"
+        // nor "treffen" has a vetted split — the formation shows its honest
+        // empty text instead of vanishing, while the map and the web still
+        // render from the bank.
+        val card = vocabCard(
+            "col_arb_005", "eine Entscheidung treffen",
+            "to make a decision",
+            "Der Vorstand traf eine einstimmige Entscheidung.",
+            "Goethe C1 / Arbeit & Wirtschaft",
+            "Entscheidung treffen; ‚eine Wahl treffen', aber ‚einen Entschluss fassen'."
+        )
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualMemoryBeat(
+                    beat = memoryBeat(card),
+                    pillarColor = Color(0xFFE8A33D),
+                    onRateCard = { _, _ -> },
+                    audioController = null,
+                    onAssessVocabulary = { _, _, _, _ -> },
+                    allCards = partnerPool + card,
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_web").assertIsDisplayed()
+        compose.onNodeWithTag("word_formation_empty").assertIsDisplayed()
+    }
+
+    @Test
+    fun semanticMapMemoryBeat_rendersMapAndFormationForHeadwordlessCard() {
+        // "ein Studium aufnehmen" (col_bild_007): no capitalised token
+        // except "Studium" — the map centres on it, the web lists the
+        // card itself, and the formation splits the verb "aufnehmen"
+        // (auf + nehmen), which a headword-only lookup could never reach.
+        val card = vocabCard(
+            "col_bild_007", "ein Studium aufnehmen",
+            "to begin studies",
+            "Im Wintersemester nahm sie ein Studium der Umweltwissenschaften auf.",
+            "Goethe C1 / Bildung & Wissenschaft"
+        )
+        compose.setContent {
+            GermanC1Theme {
+                renderVisualMemoryBeat(
+                    beat = memoryBeat(card),
+                    pillarColor = Color(0xFFE8A33D),
+                    onRateCard = { _, _ -> },
+                    audioController = null,
+                    onAssessVocabulary = { _, _, _, _ -> },
+                    allCards = partnerPool + card,
+                    onComplete = {}
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_web").assertIsDisplayed()
+        compose.onNodeWithTag("word_formation").assertIsDisplayed()
     }
 }

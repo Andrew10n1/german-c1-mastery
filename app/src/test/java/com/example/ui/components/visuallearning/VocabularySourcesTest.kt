@@ -21,6 +21,11 @@ import org.junit.Test
  * VERBATIM entries from app/src/main/assets/c1_synonym_antonym_bank.json
  * (SHA 106d9497 @ a7ac5317) — syn_001 / syn_013 / syn_029 / syn_030 with
  * their real ids, relations, partners, examples and sources.
+ * 29 Nov 2026, visual maps: centre-word fallback (`centreWordFor`),
+ * token formation lookup (`firstSplittableToken`) and token
+ * synonym/antonym lookup (`synonymAntonymForTokens` + the `expression`
+ * parameter of `semanticMapFor`) — verbatim bank entries
+ * (c1_collocations_bank.json, blob deb0a683 @ 24bbfc0b).
  */
 class VocabularySourcesTest {
 
@@ -321,6 +326,99 @@ class VocabularySourcesTest {
         assertTrue(sameRoot("bauen", "bauen"))
         assertTrue(!sameRoot("ab", "an"))
         assertTrue(!sameRoot("frag", "fragt"))
+    }
+
+    // 29 Nov 2026, visual maps: the centre-word fallback, the token
+    // formation lookup and the token synonym/antonym lookup. Fixtures
+    // are verbatim bank entries (c1_collocations_bank.json, blob
+    // deb0a683 @ 24bbfc0b; c1_synonym_antonym_bank.json, blob 106d9497).
+
+    @Test
+    fun `centreWordFor falls back to the longest token for headword-less expressions`() {
+        // Verbatim bank entries with no capitalised token (verb/adverb
+        // collocations): the map centres on the longest token instead of
+        // rendering nothing.
+        assertEquals("jemandem", centreWordFor("sich mit jemandem einigen"))
+        assertEquals("verzichten", centreWordFor("auf etwas verzichten"))
+        // A headword still wins over a longer lowercase token.
+        assertEquals("Studium", centreWordFor("ein Studium aufnehmen"))
+        assertEquals("Belege", centreWordFor("Belege anführen"))
+        assertEquals("Untersuchung", centreWordFor("eine Untersuchung durchführen"))
+        assertEquals("", centreWordFor(""))
+    }
+
+    @Test
+    fun `firstSplittableToken finds the verb split of a verb-final collocation`() {
+        // Verbatim bank entries: the split follows the words the card
+        // contains, not only its headword.
+        assertEquals("aufnehmen", firstSplittableToken("ein Studium aufnehmen"))
+        assertEquals("anführen", firstSplittableToken("Belege anführen"))
+        assertEquals("Untersuchung", firstSplittableToken("eine Untersuchung durchführen"))
+        assertNull(firstSplittableToken("eine Entscheidung treffen"))
+        assertNull(firstSplittableToken("Quatschwort"))
+        val aufnehmen = wordFormationFor("aufnehmen")
+        assertEquals(
+            listOf("auf" to MorphemeKind.PREFIX, "nehmen" to MorphemeKind.ROOT),
+            aufnehmen.morphemes.map { it.text to it.kind }
+        )
+        assertTrue(decompositionIsComplete(aufnehmen))
+        val anfuehren = wordFormationFor("anführen")
+        assertEquals(
+            listOf("an" to MorphemeKind.PREFIX, "führen" to MorphemeKind.ROOT),
+            anfuehren.morphemes.map { it.text to it.kind }
+        )
+        assertTrue(decompositionIsComplete(anfuehren))
+    }
+
+    @Test
+    fun `synonym antonym lookup matches per token of the expression`() {
+        // The bank's words are adjectives, verbs and connectors, while a
+        // collocation's headword is almost always a noun — a headword-only
+        // lookup can never fire. The token lookup matches the words the
+        // card actually contains.
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        val nodes = synonymAntonymForTokens("Kosten deutlich senken", pairs)
+        assertEquals(listOf("erheblich", "markant"), nodes.map { it.word })
+        assertTrue(nodes.all { it.relation == SemanticRelation.SYNONYM })
+        assertTrue(nodes.first { it.word == "erheblich" }.note?.contains("Synonymbank: syn_001") == true)
+        assertTrue(nodes.first { it.word == "markant" }.note?.contains("Synonymbank: syn_030") == true)
+        // A single-word expression behaves exactly like the headword lookup.
+        assertEquals(
+            synonymAntonymFor("deutlich", pairs).map { it.word },
+            synonymAntonymForTokens("deutlich", pairs).map { it.word }
+        )
+        assertTrue(synonymAntonymForTokens("eine Untersuchung durchführen", pairs).isEmpty())
+    }
+
+    @Test
+    fun `semantic map with expression renders token synonyms for a noun headword`() {
+        // "Kosten deutlich senken" (col_arb_100, verbatim) centres on the
+        // noun "Kosten" — which no bank pair mentions — but the expression
+        // token "deutlich" carries two synonym relations.
+        val pairs = parseSynonymAntonymBank(synonymBankJson)
+        val kosten = card(
+            "col_arb_100", C1Pillar.NOMEN_VERB, "Kosten deutlich senken",
+            "to reduce costs significantly",
+            "Durch Automatisierung ließen sich die Stückkosten deutlich senken.",
+            "Goethe C1 / Arbeit & Wirtschaft"
+        )
+        val withoutExpression = semanticMapFor("Kosten", listOf(kosten), pairs)
+        assertTrue(
+            "headword-only lookup can never fire: no bank pair mentions a noun headword",
+            withoutExpression.nodes.none {
+                it.relation == SemanticRelation.SYNONYM || it.relation == SemanticRelation.ANTONYM
+            }
+        )
+        val withExpression = semanticMapFor(
+            "Kosten", listOf(kosten), pairs, expression = "Kosten deutlich senken"
+        )
+        val synonyms = withExpression.nodes.filter { it.relation == SemanticRelation.SYNONYM }
+        assertEquals(listOf("erheblich", "markant"), synonyms.map { it.word })
+        // The REGISTER group still self-attests on the centre word.
+        assertEquals(
+            listOf("Arbeit & Wirtschaft"),
+            withExpression.nodes.filter { it.relation == SemanticRelation.REGISTER }.map { it.word }
+        )
     }
 }
 

@@ -36,10 +36,19 @@ import org.junit.Test
  *
  * Claim under test: the selector returns a visualisation ONLY when the
  * beat carries real data that fills the model — a `GRAMMAR_DIAGRAM`
- * stamp, a rhetoric diagnostic, and a passage whose own text yields
- * argument blocks + connector links. Every other combination returns
- * null, so the deck falls back to the slide's own `ConceptVisual`
- * instead of a fabricated grammar model.
+ * stamp OR a rhetoric reading beat with a passage, a rhetoric
+ * diagnostic, and a passage whose own text yields argument blocks +
+ * connector links. Every other combination returns null, so the deck
+ * falls back to the slide's own `ConceptVisual` instead of a
+ * fabricated grammar model.
+ *
+ * 29 Nov 2026, visual maps: gate 1 is stamp OR rhetoric reading beat
+ * (a reading beat can never carry the grammar stamp, so the stamp
+ * alone made the map unreachable in generated sessions). The old test
+ * "null when the beat carries no grammar-diagram stamp" pinned the
+ * stamp-only contract and is replaced by the new boundary below:
+ * unstamped + rhetoric + passage selects the map, unstamped without
+ * rhetoric or without a passage still returns null.
  *
  * The passage fixture is VERBATIM text from
  * app/src/main/assets/c1_reading_passages.json, passage rp_legal_02
@@ -151,15 +160,49 @@ class GrammarVisualSelectionTest {
     )
 
     @Test
-    fun `null when the beat carries no grammar-diagram stamp`() {
+    fun `null when the beat is unstamped and has no rhetoric reading passage`() {
+        // Gate 1 (29 Nov 2026, visual maps): stamp OR rhetoric reading
+        // beat. Without either, the selector still returns null — the
+        // stamp is not the only evidence, but SOME evidence is required.
         assertNull(
-            "No stamp = no hosted visual, never a generic placeholder",
-            selectGrammarVisual(beat(visualSupport = null, readingPassage = passage()))
+            "Unstamped rhetoric beat with no passage: no argument text to map",
+            selectGrammarVisual(beat(visualSupport = null))
         )
         assertNull(
-            "An argument-map stamp is not the grammar slot",
-            selectGrammarVisual(beat(visualSupport = VisualSupportKind.ARGUMENT_MAP, readingPassage = passage()))
+            "Unstamped non-rhetoric beat with a passage: the diagnostic does not point at rhetoric",
+            selectGrammarVisual(
+                beat(
+                    pillar = C1Pillar.KONJUNKTIV,
+                    visualSupport = null,
+                    readingPassage = passage()
+                )
+            )
         )
+        assertNull(
+            "An argument-map stamp is not the grammar slot, and the beat is not rhetoric",
+            selectGrammarVisual(
+                beat(
+                    pillar = C1Pillar.KONJUNKTIV,
+                    visualSupport = VisualSupportKind.ARGUMENT_MAP,
+                    readingPassage = passage()
+                )
+            )
+        )
+    }
+
+    @Test
+    fun `unstamped rhetoric reading beat with an argument-bearing passage selects Konnektoren`() {
+        // A reading beat can never carry the GRAMMAR_DIAGRAM stamp (the
+        // generator stamps reading beats with the reading support kind),
+        // so the stamp alone made the map unreachable in generated
+        // sessions. The passage's own markers are the honest evidence.
+        val choice = selectGrammarVisual(beat(visualSupport = null, readingPassage = passage()))
+        assertTrue("An unstamped rhetoric reading beat with the real passage selects Konnektoren", choice is GrammarVisualChoice.Konnektoren)
+        val model = (choice as GrammarVisualChoice.Konnektoren).model
+        assertEquals("claim + 4 argument blocks (the abschließend paragraph yields none)", 5, model.blocks.size)
+        assertEquals(listOf("These", "Beleg", "Einwand", "Beleg", "Einwand"), model.blocks.map { it.labelDe })
+        assertEquals("One link per argument block, chained in paragraph order", 4, model.links.size)
+        assertEquals(listOf("deshalb", "allerdings", "deshalb", "dagegen"), model.links.map { it.connector })
     }
 
     @Test

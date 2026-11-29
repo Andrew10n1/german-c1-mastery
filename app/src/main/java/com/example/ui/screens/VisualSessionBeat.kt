@@ -127,11 +127,12 @@ import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WordFormation
 import com.example.ui.components.visuallearning.WritingStructureCard
 import com.example.ui.components.visuallearning.argumentMapForPassage
+import com.example.ui.components.visuallearning.centreWordFor
 import com.example.ui.components.visuallearning.collocationPartnerTaskFor
 import com.example.ui.components.visuallearning.collocationWebFor
-import com.example.ui.components.visuallearning.decompositionIsComplete
 import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.components.visuallearning.enrichTextStructure
+import com.example.ui.components.visuallearning.firstSplittableToken
 import com.example.ui.components.visuallearning.listeningSupportFromMission
 import com.example.ui.components.visuallearning.paragraphsFromText
 import com.example.ui.components.visuallearning.parseSynonymAntonymBank
@@ -1537,29 +1538,40 @@ internal fun renderVisualMemoryBeat(
             onSpeak = audioController?.let { audio -> { audio.speakPhrase(entry.card.expression) } }
         )
         // Visual support stamped by the generator (28 Nov 2026, completion
-        // run): the semantic map / collocation web / word formation for the
-        // card on stage, built from the beat's own queued cards (real repo
-        // cards) via VocabularySources. Rendered only on SEMANTIC_MAP beats
-        // and only when the source holds data for this headword — otherwise
-        // the deck stays exactly as it was (honest empty state, no invented
-        // relations). Headword = the longest capitalised token of the
-        // expression, the content noun of a German collocation ("eine
-        // Untersuchung durchführen" -> "Untersuchung"); a documented
-        // heuristic, not a parser — when it finds nothing, nothing renders.
+        // run; rewired 29 Nov 2026, visual maps): the semantic map /
+        // collocation web / word formation for the card on stage, built
+        // from the whole merged bank (real repo cards) via
+        // VocabularySources — not only the ≤3 cards of the SRS deck, so
+        // the map and the web can actually show relations. Rendered only
+        // on SEMANTIC_MAP beats. Centre word = the longest capitalised
+        // token of the expression, the content noun of a German
+        // collocation ("eine Untersuchung durchführen" -> "Untersuchung");
+        // a headword-less card centres on its longest token ("ein Studium
+        // aufnehmen" -> "aufnehmen"). All three components carry their
+        // own honest empty states ("Keine verwandten Wörter hinterlegt."
+        // / "Keine Kollokationen hinterlegt." / "Keine Wortbildung
+        // hinterlegt."), so no silent guard is needed here: a card with
+        // no relations for its centre still renders the empty text
+        // instead of vanishing. Synonym/antonym nodes come from the
+        // expression's own tokens ("Kosten deutlich senken" -> "erheblich"
+        // / "markant" via "deutlich"); the formation chips come from the
+        // longest token with a vetted split ("aufnehmen" in "ein Studium
+        // aufnehmen"), falling back to the centre word when no token
+        // splits, so the formation's own empty text renders. Nothing is
+        // invented: every node, chip and example is attested in the bank
+        // or the vetted morpheme table.
         if (beat.visualSupport == VisualSupportKind.SEMANTIC_MAP) {
-            val headword = entry.card.expression.split(Regex("[^A-Za-zÄÖÜäöüß]+"))
-                .filter { it.isNotEmpty() && it.first().isUpperCase() }
-                .maxByOrNull { it.length }.orEmpty()
-            if (headword.isNotEmpty()) {
-                val deckCards = deck.map { it.card }
-                val semanticMap = semanticMapFor(headword, deckCards, synonymAntonymPairs)
-                if (semanticMap.nodes.isNotEmpty()) {
-                    SemanticMap(data = semanticMap)
-                }
-                val webNodes = collocationWebFor(headword, deckCards)
-                if (webNodes.isNotEmpty()) {
-                    CollocationWeb(headword = headword, nodes = webNodes)
-                }
+            val centreWord = centreWordFor(entry.card.expression)
+            if (centreWord.isNotEmpty()) {
+                val semanticMap = semanticMapFor(
+                    headword = centreWord,
+                    cards = allCards,
+                    synonymAntonymPairs = synonymAntonymPairs,
+                    expression = entry.card.expression
+                )
+                SemanticMap(data = semanticMap)
+                val webNodes = collocationWebFor(centreWord, allCards)
+                CollocationWeb(headword = centreWord, nodes = webNodes)
                 // Partnerwahl (29 Nov 2026, innovation run): the collocation
                 // partner choice for the card on stage — the learner completes
                 // the dictionary-form frame from four real bank words, then
@@ -1575,10 +1587,8 @@ internal fun renderVisualMemoryBeat(
                         retrievabilityPercent = entry.retrievabilityPercent
                     )
                 }
-                val formation = wordFormationFor(headword)
-                if (decompositionIsComplete(formation)) {
-                    WordFormation(data = formation)
-                }
+                val formationWord = firstSplittableToken(entry.card.expression) ?: centreWord
+                WordFormation(data = wordFormationFor(formationWord))
             }
         }
         }

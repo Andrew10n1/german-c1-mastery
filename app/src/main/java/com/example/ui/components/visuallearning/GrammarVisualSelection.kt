@@ -18,7 +18,16 @@ import com.example.domain.model.asReadingPassage
  * Selection rule ([selectGrammarVisual]): a [GrammarVisualChoice] is
  * returned only when ALL of these hold:
  * - the beat is stamped `GRAMMAR_DIAGRAM` (the generator's stamp is the
- *   only claim that this beat is a grammar beat at all);
+ *   only claim that this beat is a grammar beat at all) — OR the beat
+ *   is a rhetoric reading beat carrying a passage (`readingPassage !=
+ *   null` with `targetPillar == RHETORIK`, or the remediation plan's
+ *   target pillar is RHETORIK): a reading beat can never carry the
+ *   stamp (the generator stamps reading beats with the reading support
+ *   kind, not the grammar one), so requiring the stamp made the map
+ *   unreachable in generated sessions — the reading beat is the only
+ *   live path that carries an argument-bearing passage, and the
+ *   passage's own markers (gate 4 below) are the honest evidence, not
+ *   the stamp;
  * - the diagnostic points at rhetoric: `targetPillar == RHETORIK`, or the
  *   remediation plan's target pillar is RHETORIK (the pillar and the
  *   remediation evidence are the only per-learner grammar signals on the
@@ -96,11 +105,20 @@ sealed interface GrammarVisualChoice {
  * own `ConceptVisual` instead of a fabricated grammar model.
  */
 fun selectGrammarVisual(beat: DailySessionBeat): GrammarVisualChoice? {
-    if (beat.visualSupport != VisualSupportKind.GRAMMAR_DIAGRAM) return null
+    val passage = beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage()
+    val hasPassage = passage?.text?.isNotBlank() == true
     val isRhetoric = beat.targetPillar == C1Pillar.RHETORIK ||
         beat.remediationPlan?.targetPillar == C1Pillar.RHETORIK
+    // Gate 1 — stamp OR rhetoric reading beat. A reading beat can never
+    // carry the GRAMMAR_DIAGRAM stamp (the generator stamps reading beats
+    // with the reading support kind), so the stamp alone made this map
+    // unreachable in generated sessions: the reading beat is the only live
+    // path that carries an argument-bearing passage. A rhetoric reading
+    // beat with a passage is the same honest evidence — the passage's own
+    // markers (gate 4) decide whether a map exists, not the stamp.
+    val stamped = beat.visualSupport == VisualSupportKind.GRAMMAR_DIAGRAM
+    if (!stamped && !(isRhetoric && hasPassage)) return null
     if (!isRhetoric) return null
-    val passage = beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage()
     val text = passage?.text.orEmpty()
     if (text.isBlank()) return null
     val model = konnektorenModelForPassage(passage?.title, text) ?: return null

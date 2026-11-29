@@ -168,6 +168,54 @@ internal fun familyRelativesOf(headword: String): List<Pair<String, String>> {
 }
 
 /**
+ * The word a visual for [expression] is centred on.
+ *
+ * The longest capitalised token of the expression when it has one (the
+ * noun the collocation is about — "Untersuchung" in "eine Untersuchung
+ * durchführen"), else the longest token of the expression. The fallback
+ * keeps the 86 headword-less bank entries (verb/adverb collocations
+ * such as "ein Studium aufnehmen") centred on a real word from the card
+ * — "aufnehmen" — instead of rendering nothing. The centre is always a
+ * token of the expression itself, so the REGISTER group still
+ * self-attests (the card matches its own centre). For 2 of the 86 the
+ * longest token is a pronoun/adverb ("jemandem" in "sich mit jemandem
+ * einigen", "voneinander" in "erheblich voneinander abweichen") — an
+ * odd centre, but a real word from the card, and the formation lookup
+ * below still picks the content word. A stopword list was deliberately
+ * not added: it would be an invented heuristic for 0.3% of the bank.
+ */
+fun centreWordFor(expression: String): String {
+    val tokens = expression
+        .split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+        .filter { it.isNotEmpty() }
+    return tokens.filter { it.first().isUpperCase() }.maxByOrNull { it.length }
+        ?: tokens.maxByOrNull { it.length }
+        ?: ""
+}
+
+/**
+ * The longest token of [expression] that has a complete vetted morpheme
+ * split, or null when no token does.
+ *
+ * The formation lookup must follow the words the card actually
+ * contains, not only its headword: a verb-final collocation such as
+ * "ein Studium aufnehmen" splits on its verb ("aufnehmen" → auf +
+ * nehmen), and "Belege anführen" splits on "anführen" (an + führen).
+ * Longest first, so a headword with a split still wins over a shorter
+ * verb ("Untersuchung" in "eine Untersuchung durchführen"); a token
+ * with no split ("treffen" in "eine Entscheidung treffen") simply
+ * yields nothing and the honest empty state renders.
+ */
+fun firstSplittableToken(expression: String): String? {
+    val tokens = expression
+        .split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+        .filter { it.isNotEmpty() }
+        .distinct()
+        .sortedByDescending { it.length }
+    return tokens.firstOrNull { decompositionIsComplete(wordFormationFor(it)) }
+}
+
+/**
  * Semantic map for a headword, from the bank cards + the vetted table:
  * - WORD_FAMILY: vetted-table words sharing the headword's root; the note
  *   names the bank expression the relative is attested in.
@@ -180,6 +228,11 @@ internal fun familyRelativesOf(headword: String): List<Pair<String, String>> {
  *   bank, parsed by [parseSynonymAntonymBank]); each node names its bank
  *   entry id and is labelled KI-kuratiert / Prüfung ausstehend (see
  *   header). With no pairs supplied the groups stay empty by design.
+ *   Matched per token of [expression] when it is supplied (see
+ *   [synonymAntonymForTokens]) — the bank's words are adjectives, verbs
+ *   and connectors, while the headword is almost always a noun, so a
+ *   headword-only lookup can never fire (0 of 57 bank words overlap
+ *   any headword); the token lookup is what makes the groups render.
  *
  * The headword gloss is the `meaningEn` of the bank card whose expression
  * IS the headword; a headword that is only a token inside collocations
@@ -188,7 +241,8 @@ internal fun familyRelativesOf(headword: String): List<Pair<String, String>> {
 fun semanticMapFor(
     headword: String,
     cards: List<C1VocabCard>,
-    synonymAntonymPairs: List<SynonymAntonymPair> = emptyList()
+    synonymAntonymPairs: List<SynonymAntonymPair> = emptyList(),
+    expression: String? = null
 ): SemanticMapData {
     val display = headword.trim()
     if (display.isBlank()) return SemanticMapData(headword = headword)
@@ -205,7 +259,7 @@ fun semanticMapFor(
             note = note
         )
     }
-    nodes += synonymAntonymFor(display, synonymAntonymPairs)
+    nodes += synonymAntonymForTokens(expression ?: display, synonymAntonymPairs)
     val byRegister = collocations.groupBy { it.register }
     for ((register, group) in byRegister.entries.sortedBy { it.key }) {
         if (register.isBlank()) continue
@@ -322,6 +376,38 @@ fun synonymAntonymFor(headword: String, pairs: List<SynonymAntonymPair>): List<S
             ).joinToString(" · ")
             SemanticMapNode(word = word, relation = pair.relation, note = note)
         }
+}
+
+/**
+ * Synonym/antonym nodes for every word of [expression], from the parsed
+ * bank pairs — the token-level lookup [semanticMapFor] uses when it is
+ * given the card's full expression.
+ *
+ * The bank's 57 words are adjectives, verbs and connectors
+ * ("deutlich", "erheblich", "abweichen", "diskutieren"), while a
+ * collocation's headword is almost always a noun, so a headword-only
+ * lookup matches nothing (0 of 57 bank words overlap any headword).
+ * Matching per token makes the groups fire on the words the card
+ * actually contains: "Kosten deutlich senken" yields "erheblich"
+ * (SYNONYM, syn_001) and "markant" (SYNONYM, syn_030) via its token
+ * "deutlich"; "Umsätze steigern" yields "mindern" (ANTONYM) via
+ * "steigern". Each token's lookup is [synonymAntonymFor] (symmetric,
+ * exact-word, never a substring guess); nodes are deduplicated by
+ * relation + word and sorted by word for stable rendering. A
+ * single-word expression behaves exactly like [synonymAntonymFor], so
+ * callers without an expression keep the old result.
+ */
+fun synonymAntonymForTokens(
+    expression: String,
+    pairs: List<SynonymAntonymPair>
+): List<SemanticMapNode> {
+    val words = expression
+        .split(Regex("[^A-Za-zÄÖÜäöüß]+"))
+        .filter { it.isNotEmpty() }
+        .distinctBy { normaliseHeadword(it) }
+    return words.flatMap { synonymAntonymFor(it, pairs) }
+        .distinctBy { it.relation to normaliseHeadword(it.word) }
+        .sortedBy { it.word }
 }
 
 // ---------------------------------------------------------------------------
