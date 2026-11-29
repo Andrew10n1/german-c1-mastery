@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -387,6 +388,15 @@ fun SentenceBuilder(
                         selectedCsv = ""
                         checked = false
                         completed = false
+                        // B-P1-3 (29 Nov 2026): the old reset left the attempt
+                        // counters standing, so the "Versuch N" label kept
+                        // counting from the pre-reset tries, the "next drill"
+                        // section could appear on the first wrong check of
+                        // the new try, and onFirstWrong/onSecondWrong never
+                        // fired again for the retried puzzle.
+                        attempts = 0
+                        firstWrongReported = false
+                        secondWrongReported = false
                     },
                     modifier = Modifier
                         .testTag("grammar_builder_reset")
@@ -622,6 +632,8 @@ private fun SlotChip(
         enabled = enabled,
         modifier = Modifier
             .testTag(testTag)
+            // P2-2 (29 Nov 2026): 48 dp touch-target minimum (was ~37 dp).
+            .heightIn(min = 48.dp)
             .semantics {
                 this@semantics.contentDescription = contentDescription
                 this@semantics.role = Role.Button
@@ -663,6 +675,8 @@ private fun PoolChip(
         enabled = enabled,
         modifier = Modifier
             .testTag(testTag)
+            // P2-2 (29 Nov 2026): 48 dp touch-target minimum (was ~37 dp).
+            .heightIn(min = 48.dp)
             .semantics {
                 this@semantics.contentDescription = contentDescription
                 this@semantics.role = Role.Button
