@@ -206,7 +206,7 @@ class MainActivity : ComponentActivity() {
             // Dein Stil: accent swap only, applied over the base palette
             val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
             // Dark-only design: system light mode never inverts the app identity.
-            GermanC1Theme(darkTheme = true) {
+            GermanC1Theme {
                 val basePalette = LocalVibePalette.current
                 val styledPalette = remember(basePalette, accentStyle) {
                     val accent = accentStyle.accent

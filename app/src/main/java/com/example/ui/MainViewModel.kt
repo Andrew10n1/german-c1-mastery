@@ -372,6 +372,10 @@ class MainViewModel internal constructor(
     private val onboardingDataStore = application.onboardingDataStore
     private val sessionProgressDataStore = application.sessionProgressDataStore
     private val draftsDataStore = application.draftsDataStore
+    // Compile-fix lane D (29 Nov 2026): videoPlaybackDataStore is a Context
+    // extension (AppPreferenceStores.kt); the bare imported name does not
+    // resolve in this ViewModel. Hold it like the sibling stores above.
+    private val videoPlaybackDataStore = application.videoPlaybackDataStore
     private val _sessionProgress = MutableStateFlow(
         SessionResumePlanner.StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet())
     )

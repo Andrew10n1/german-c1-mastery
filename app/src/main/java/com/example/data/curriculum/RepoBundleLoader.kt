@@ -182,8 +182,12 @@ object RepoBundleLoader {
         val vidArr = root.optJSONArray("lessonVideos") ?: JSONArray()
         for (i in 0 until vidArr.length()) {
             // D5 (29 Nov 2026): one bad video used to fail the whole bundle.
+            // Compile-fix lane D (29 Nov 2026): `obj` is try-local, so the
+            // catch below cannot see it — keep the id in a hoisted var.
+            var videoUnitId = "?"
             try {
                 val obj = vidArr.getJSONObject(i)
+                videoUnitId = obj.optString("unitId", "?")
                 val unitId = obj.getString("unitId")
             videosByUnit[unitId] = UnitVideoInfo(
                 unitId = unitId,
@@ -199,7 +203,7 @@ object RepoBundleLoader {
                 )
             )
             } catch (e: Exception) {
-                Log.w(TAG, "Skipping lesson video ${obj.optString("unitId", "?")}: ${e.message}")
+                Log.w(TAG, "Skipping lesson video $videoUnitId: ${e.message}")
             }
         }
 
@@ -317,9 +321,13 @@ object RepoBundleLoader {
 
         for (i in 0 until unitsArr.length()) {
             // D5 (29 Nov 2026): one bad unit used to fail the whole bundle.
+            // Compile-fix lane D (29 Nov 2026): `u`/`id` are try-local, so
+            // the catch below cannot see them — keep the id in a hoisted var.
+            var unitIdForLog = "?"
             try {
             val u = unitsArr.getJSONObject(i)
             val id = u.getString("id")
+            unitIdForLog = id
             // D29 (29 Nov 2026): a string stage silently became 0 via optInt
             // and a negative stage crashed mapUnitToPillar (negative index).
             val stage = when (val rawStage = u.opt("stage")) {
@@ -464,7 +472,7 @@ object RepoBundleLoader {
                 )
             }
             } catch (e: Exception) {
-                Log.w(TAG, "Skipping curriculum unit ${u.optString("id", "?")}: ${e.message}")
+                Log.w(TAG, "Skipping curriculum unit $unitIdForLog: ${e.message}")
             }
         }
 
