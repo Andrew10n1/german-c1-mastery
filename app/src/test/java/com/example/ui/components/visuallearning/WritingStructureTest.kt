@@ -87,8 +87,41 @@ class WritingStructureTest {
         assertEquals(1, changes.size)
         assertEquals("wegen dem Wetter", changes[0].informalDe)
         assertEquals("wegen des Wetters", changes[0].formalDe)
-        assertEquals("wegen des Wetters", changes[0].changedSpanDe)
+        // B-P1-5 (29 Nov 2026): the span is the actual change ("s Wetters"),
+        // not the whole upgraded phrase as the old assertion pinned.
+        assertEquals("s Wetters", changes[0].changedSpanDe)
         assertTrue(changes[0].noteDe.contains("Kasus nach wegen"))
+    }
+
+    @Test
+    fun `changed span is the diff, not the whole upgraded phrase`() {
+        assertEquals("s Wetters", changedSpanBetween("wegen dem Wetter", "wegen des Wetters"))
+        assertEquals("s", changedSpanBetween("wegen dem", "wegen des"))
+        assertEquals(".", changedSpanBetween("Ich finde das gut", "Ich finde das gut."))
+        assertEquals("", changedSpanBetween("Alles bleibt gleich.", "Alles bleibt gleich."))
+        assertEquals(
+            "völlig neu formuliert",
+            changedSpanBetween("kurz und knapp", "völlig neu formuliert")
+        )
+    }
+
+    @Test
+    fun `register changes carry the diff span`() {
+        val changes = registerChangesFromTransformations(
+            listOf(
+                WritingTransformation(
+                    originalPhrase = "wegen dem Wetter",
+                    upgradedPhrase = "wegen des Wetters",
+                    ruleTag = "Kasus nach wegen",
+                    explanation = "wegen regiert den Genitiv.",
+                    originalValidity = WritingOriginalValidity.INCORRECT,
+                    category = WritingFeedbackCategory.ERROR
+                )
+            )
+        )
+        assertEquals(1, changes.size)
+        assertEquals("s Wetters", changes[0].changedSpanDe)
+        assertTrue(changes[0].formalDe.contains(changes[0].changedSpanDe))
     }
 
     @Test

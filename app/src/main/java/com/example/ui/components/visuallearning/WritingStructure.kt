@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -133,13 +135,34 @@ fun rubricDimensionsFromScores(dimensionScores: Map<String, Int>): List<RubricDi
 }
 
 /** Evaluator transformations become register comparisons (original → upgraded). */
+/**
+ * The changed span inside [upgraded]: the middle part that differs from
+ * [original], by longest common prefix/suffix (B-P1-5, 29 Nov 2026). The
+ * old code set the span to the whole upgraded phrase, so the register
+ * compare highlighted everything — i.e. nothing. Identical phrases have
+ * no changed span (""), so no misleading highlight renders; a fully
+ * rewritten phrase diffs to the whole upgraded text, as before.
+ */
+fun changedSpanBetween(original: String, upgraded: String): String {
+    if (original == upgraded) return ""
+    var prefix = 0
+    while (prefix < original.length && prefix < upgraded.length &&
+        original[prefix] == upgraded[prefix]
+    ) prefix++
+    var suffix = 0
+    while (suffix < original.length - prefix && suffix < upgraded.length - prefix &&
+        original[original.length - 1 - suffix] == upgraded[upgraded.length - 1 - suffix]
+    ) suffix++
+    return upgraded.substring(prefix, upgraded.length - suffix)
+}
+
 fun registerChangesFromTransformations(transformations: List<WritingTransformation>): List<RegisterChange> =
     transformations.filter { it.originalPhrase.isNotBlank() && it.upgradedPhrase.isNotBlank() }
         .map { transformation ->
             RegisterChange(
                 informalDe = transformation.originalPhrase,
                 formalDe = transformation.upgradedPhrase,
-                changedSpanDe = transformation.upgradedPhrase,
+                changedSpanDe = changedSpanBetween(transformation.originalPhrase, transformation.upgradedPhrase),
                 noteDe = listOf(transformation.ruleTag, transformation.explanation)
                     .filter { it.isNotBlank() }.joinToString(" — ")
             )
@@ -360,7 +383,14 @@ fun RegisterCompareCard(changes: List<RegisterChange>, modifier: Modifier = Modi
 @Composable
 fun WritingRevisionChecklist(dimensions: List<RubricDimension>, modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
-    var checkedIds by remember { mutableStateOf(emptySet<String>()) }
+    // P2-4 (29 Nov 2026): the revision checklist survives rotation; the
+    // set is saved as a list (sets have no default saveable support).
+    var checkedIds by rememberSaveable(
+        saver = listSaver(
+            save = { it.toList() },
+            restore = { it.toSet() }
+        )
+    ) { mutableStateOf(emptySet<String>()) }
     val progress = revisionProgress(checkedIds, dimensions.size)
     DsCard(modifier = modifier.testTag("writing_revision_checklist")) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
