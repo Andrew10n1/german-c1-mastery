@@ -113,4 +113,26 @@ class PhaseBudgetOrderingTest {
         )
         assertTrue(true)
     }
+
+    @Test
+    fun `at most one urgent beat may exceed the total session budget`() {
+        // D-38: urgent beats bypass the PHASE budget by design (a repair probe
+        // must never be cut because another phase consumed the budget), but the
+        // old code let every urgent beat bypass the TOTAL session budget too.
+        val ordered = listOf(
+            beat("beat_probe_repair_1", SessionPhase.DISCOVER, 12, ev = 90f),
+            beat("beat_probe_repair_2", SessionPhase.DISCOVER, 12, ev = 80f),
+            beat("beat_probe_repair_3", SessionPhase.DISCOVER, 12, ev = 70f),
+            beat("normal", SessionPhase.RETAIN, 3, ev = 10f)
+        )
+        val kept = StintSequenceOptimizer.applyPhaseBudgets(
+            ordered = ordered,
+            budgets = mapOf(SessionPhase.DISCOVER to 2, SessionPhase.RETAIN to 3),
+            plannedMinutes = 15
+        )
+        // The first repair fits the 15-minute session; the second uses the one
+        // allowed urgent overrun (12 + 12 = 24 min); the third repair must be
+        // cut, and the normal beat cannot be added on top of the overrun.
+        assertEquals(listOf("beat_probe_repair_1", "beat_probe_repair_2"), kept.map { it.id })
+    }
 }

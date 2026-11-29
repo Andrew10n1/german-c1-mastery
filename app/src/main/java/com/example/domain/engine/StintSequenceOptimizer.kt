@@ -1430,6 +1430,11 @@ object StintSequenceOptimizer {
         val selected = mutableListOf<DailySessionBeat>()
         val phaseSpent = mutableMapOf<SessionPhase, Int>()
         var totalSpentSeconds = 0
+        // D-38 (29 Nov 2026): at most one urgent beat per session may exceed the
+        // total session budget. Urgent beats still bypass the PHASE budget (the
+        // stated intent above), but the old code let every urgent beat bypass
+        // the TOTAL budget too, so a session could run arbitrarily long.
+        var urgentOverruns = 0
 
         SessionPhase.LOOP.forEach { phase ->
             val budgetSeconds = (budgets[phase] ?: 0).coerceAtLeast(0) * 60
@@ -1443,8 +1448,10 @@ object StintSequenceOptimizer {
                 // additional phase (e.g. Discover) consumed part of the budget.
                 val isUrgent = beat.remediationPlan != null || beat.id.startsWith("beat_probe_repair")
                 val fitsPhase = isUrgent || isFirstInPhase || usedInPhase + seconds <= budgetSeconds
-                val fitsSession = isUrgent || totalSpentSeconds + seconds <= totalBudgetSeconds
+                val overrunsSession = totalSpentSeconds + seconds > totalBudgetSeconds
+                val fitsSession = !overrunsSession || (isUrgent && urgentOverruns == 0)
                 if (fitsPhase && fitsSession) {
+                    if (isUrgent && overrunsSession) urgentOverruns++
                     selected += beat.copy(
                         playableDurationSeconds = seconds,
                         estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(seconds)
