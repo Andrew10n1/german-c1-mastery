@@ -133,6 +133,8 @@ object ReaderPrefs {
     fun bookmark(articleKey: String) = booleanPreferencesKey("bm_$articleKey")
     fun notes(articleKey: String) = stringPreferencesKey("notes_$articleKey")
     val immersive = booleanPreferencesKey("reader_immersive")
+    /** Paper mode (29 Nov 2026): light reading for the article reader only, persisted across articles. */
+    val paperMode = booleanPreferencesKey("reader_paper_mode")
 }
 
 /** Playback positions are keyed by a collision-resistant digest of resource identity. */

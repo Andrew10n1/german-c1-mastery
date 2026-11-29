@@ -416,6 +416,33 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithTag("article_body_paragraph_0").assertExists()
     }
 
+    @Test
+    fun paperModeToggle_switchesReaderToPaper_andPersistsAcrossRecreation() {
+        render(ready())
+        // The toggle lives in the contextual drawer, with the other reader
+        // tools (text size, bookmark, notes, immersion).
+        compose.onNodeWithTag("article_context_btn").performClick()
+        compose.onNodeWithTag("article_paper_mode_btn").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Papier aus").assertExists()
+        // Paper is a reader preference, not per-article state: re-creating
+        // the reader (a new article open) loads the persisted value
+        // instead of resetting to dark.
+        render(ready())
+        compose.onNodeWithTag("article_context_btn").performClick()
+        compose.onNodeWithText("Papier aus").assertExists()
+    }
+
+    @Test
+    fun paperModeToggle_canBeSwitchedOffAgain() {
+        render(ready())
+        compose.onNodeWithTag("article_context_btn").performClick()
+        compose.onNodeWithTag("article_paper_mode_btn").performClick()
+        compose.onNodeWithText("Papier aus").assertExists()
+        compose.onNodeWithTag("article_paper_mode_btn").performClick()
+        compose.onNodeWithText("Papier").assertExists()
+    }
+
     private companion object {
         const val SHORT_TEXT = "Erwachsene lernen Sprachen anders als Kinder.\n\n" +
             "Zweiter Absatz mit klaren Wörtern und Satzbau."

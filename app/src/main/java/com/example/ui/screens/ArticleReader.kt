@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -30,9 +31,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -54,6 +58,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -64,6 +69,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.datastore.preferences.core.edit
 import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
@@ -88,6 +94,7 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.paperVibePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -164,16 +171,19 @@ private fun ArticleOpeningStage(
         }
         // Scrim: a 0.55 floor rising to opaque at the bottom, so the title and
         // credit rows sit on strong scrim; the amber kicker rides an opaque pill
-        // below instead of the photo.
+        // below instead of the photo. The scrim reads imprintStageBg (not
+        // canvasBg) so the photo stage keeps its dark scrim when the reader
+        // is in paper mode; in dark mode the two tokens are the same
+        // near-black, so nothing changes there.
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to palette.canvasBg.copy(alpha = 0.55f),
-                        0.30f to palette.canvasBg.copy(alpha = 0.55f),
-                        0.55f to palette.canvasBg.copy(alpha = 0.70f),
-                        1f to palette.canvasBg
+                        0f to palette.imprintStageBg.copy(alpha = 0.55f),
+                        0.30f to palette.imprintStageBg.copy(alpha = 0.55f),
+                        0.55f to palette.imprintStageBg.copy(alpha = 0.70f),
+                        1f to palette.imprintStageBg
                     )
                 )
         )
@@ -280,7 +290,36 @@ fun ArticleReaderOverlay(
     onRetry: (() -> Unit)? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
-    val palette = LocalVibePalette.current
+    // Paper mode (29 Nov 2026): light reading for the article only — the
+    // rest of the app stays dark. Persisted across articles, like immersion;
+    // the switch itself is instant, no animation.
+    var paperMode by remember { mutableStateOf(false) }
+    var paperModeLoaded by remember { mutableStateOf(false) }
+    // Paper mode: a cream page needs dark status-bar icons; the dark theme
+    // sets light ones, so flip them while paper is on and restore on
+    // dispose. Instant — no animation. No-op under Robolectric (no
+    // Activity window). GermanC1Theme owns the default; this only overrides
+    // it for the reader's lifetime.
+    val view = LocalView.current
+    DisposableEffect(paperMode) {
+        val window = (view.context as? Activity)?.window
+        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
+        val wasLightStatusBars = controller?.isAppearanceLightStatusBars
+        val wasLightNavBars = controller?.isAppearanceLightNavigationBars
+        if (paperMode) {
+            controller?.isAppearanceLightStatusBars = true
+            controller?.isAppearanceLightNavigationBars = true
+        }
+        onDispose {
+            if (wasLightStatusBars != null) controller?.isAppearanceLightStatusBars = wasLightStatusBars
+            if (wasLightNavBars != null) controller?.isAppearanceLightNavigationBars = wasLightNavBars
+        }
+    }
+    // The palette the whole overlay renders with: paper when the mode is on,
+    // the dark stage palette otherwise. The Surface below also provides it
+    // as LocalVibePalette, so the drawer, masthead, word sheet and pills —
+    // which read the local, not this variable — follow it too.
+    val palette = if (paperMode) paperVibePalette() else LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
     val accent = palette.accentFor(DsMood.PRIMARY)
     val readyState = state as? ArticleReaderUiState.Ready
@@ -396,6 +435,16 @@ fun ArticleReaderOverlay(
     }
     val readerDataStore = context.readerDataStore
     val scope = rememberCoroutineScope()
+    LaunchedEffect(articleKey) {
+        paperMode = readerDataStore.data.first()[ReaderPrefs.paperMode] ?: false
+        paperModeLoaded = true
+    }
+    LaunchedEffect(paperMode, paperModeLoaded) {
+        if (paperModeLoaded) {
+            val value = paperMode
+            readerDataStore.edit { it[ReaderPrefs.paperMode] = value }
+        }
+    }
     var bookmarked by remember(articleKey) { mutableStateOf(false) }
     var notes by remember(articleKey) { mutableStateOf("") }
     // (Bug scan S-06, 29 Nov 2026.) The notes write effect used to fire
@@ -453,6 +502,14 @@ fun ArticleReaderOverlay(
         label = "article_progress"
     )
 
+    // Paper mode reaches the components that read the palette from the
+    // CompositionLocal (drawer, masthead, word sheet, pills) through this
+    // provider; the overlay body itself uses `palette` above. The switch is
+    // instant: a provided value just recomposes, and there is no colour
+    // animation on this path (GermanC1Theme's accent cross-fade lives above
+    // the reader and never sees it). The body is not re-indented — the
+    // provider only adds one nesting level.
+    CompositionLocalProvider(LocalVibePalette provides palette) {
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = palette.canvasBg
@@ -889,6 +946,8 @@ fun ArticleReaderOverlay(
                 onNotesChange = { notes = it },
                 immersive = immersive,
                 onToggleImmersive = { immersive = !immersive },
+                paperMode = paperMode,
+                onTogglePaperMode = { paperMode = !paperMode },
                 sentenceTranslationState = sentenceTranslationState,
                 onTranslateSentence = onTranslateSentence,
                 onSpeakWord = onSpeakWord,
@@ -916,6 +975,7 @@ fun ArticleReaderOverlay(
                 }
             }
         )
+    }
     }
 }
 
@@ -1006,6 +1066,8 @@ private fun ArticleContextDrawer(
     onNotesChange: (String) -> Unit,
     immersive: Boolean,
     onToggleImmersive: () -> Unit,
+    paperMode: Boolean,
+    onTogglePaperMode: () -> Unit,
     sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
     onTranslateSentence: (() -> Unit)?,
     onSpeakWord: ((String) -> Unit)?,
@@ -1268,6 +1330,17 @@ private fun ArticleContextDrawer(
                             .heightIn(min = 48.dp),
                         testTag = "article_immersive_btn"
                     )
+                    // Paper mode: light reading for the article only. Unlike
+                    // immersion it hides nothing, so the drawer stays open —
+                    // the page turns paper in front of the reader.
+                    DsGhostAction(
+                        text = if (paperMode) "Papier aus" else "Papier",
+                        onClick = onTogglePaperMode,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                        testTag = "article_paper_mode_btn"
+                    )
                     if (showNotes) {
                         OutlinedTextField(
                             value = notes,
@@ -1276,7 +1349,21 @@ private fun ArticleContextDrawer(
                                 .fillMaxWidth()
                                 .testTag("article_notes_field"),
                             label = { Text("Deine Notizen zu diesem Artikel") },
-                            minLines = 2
+                            minLines = 2,
+                            // Palette-driven field colours: in dark mode these
+                            // are exactly the Material defaults (via
+                            // GermanC1Theme's colorScheme), so nothing changes
+                            // there; on paper they keep typed notes legible
+                            // instead of rendering light scheme text on cream.
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedTextColor = palette.textPrimary,
+                                unfocusedTextColor = palette.textPrimary,
+                                focusedLabelColor = palette.primaryAccent,
+                                unfocusedLabelColor = palette.textSecondary,
+                                cursorColor = palette.primaryAccent,
+                                focusedBorderColor = palette.primaryAccent,
+                                unfocusedBorderColor = palette.borderStroke
+                            )
                         )
                     }
                 }

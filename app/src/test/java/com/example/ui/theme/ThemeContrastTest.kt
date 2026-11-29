@@ -112,5 +112,90 @@ class ThemeContrastTest {
             assertContrast("${style.id} accent-as-text on top-bar surface over white photo", accent, topBarBg, 4.5)
         }
     }
-}
 
+    /**
+     * Paper mode (29 Nov 2026, owner decision): the article reader's light
+     * reading mode — warm Editorial Paper #EEE9DF (§10-aligned 29 Nov 2026
+     * from the paper-mode staging value #F5EFE3), deep ink text #0E1513,
+     * darkened print accents. Same WCAG 2.1 AA bar as the dark tokens: body
+     * text 4.5:1 on every paper surface, every accent-as-text 4.5:1. Pills
+     * render accent text on an accent@0.10 tint over the surface — but only
+     * on canvas and card, the surfaces pills actually render on in the
+     * reader (masthead on canvasBg; word sheet and drawer panel on
+     * cardSurface; elevatedSurface is used only for the progress track, no
+     * pill renders on it). That scoping matters: on elevated, three pill
+     * tints fall below AA (amber 4.35, warm stone 4.46, green 4.44 — computed
+     * from the token values in code), so the pill loop is scoped to canvas +
+     * card instead of asserting a guarantee the design does not make.
+     * Ratios computed from the token values in code (Python WCAG 2.1,
+     * §10 table in files/experience-direction/staging/nav-design/
+     * nav-design-notes.md): ink on paper 15.29:1; print amber 5.71:1;
+     * warm stone 5.82:1; lowest text print amber 4.97:1 on elevated;
+     * pill tints 4.72–5.20:1 on canvas/card. The photo stage keeps its dark
+     * scrim, so its pairs are covered by the dark tests above plus the
+     * stage check below.
+     */
+    @Test
+    fun paperMode_bodyTextPassesAaOnEveryPaperSurface() {
+        val paper = paperVibePalette()
+        val surfaces = mapOf(
+            "paper canvasBg" to paper.canvasBg,
+            "paper cardSurface" to paper.cardSurface,
+            "paper elevatedSurface" to paper.elevatedSurface
+        )
+        for ((surfaceName, surface) in surfaces) {
+            assertContrast("paper textPrimary on $surfaceName", paper.textPrimary, surface, 4.5)
+            assertContrast("paper textSecondary on $surfaceName", paper.textSecondary, surface, 4.5)
+        }
+    }
+
+    @Test
+    fun paperMode_accentsPassAaAsTextAndPillInk() {
+        val paper = paperVibePalette()
+        val accents = mapOf(
+            "primaryAccent" to paper.primaryAccent,
+            "secondaryAccent" to paper.secondaryAccent,
+            "tertiaryAccent" to paper.tertiaryAccent,
+            "goldAccent" to paper.goldAccent,
+            "warningRed" to paper.warningRed
+        )
+        val surfaces = mapOf(
+            "paper canvasBg" to paper.canvasBg,
+            "paper cardSurface" to paper.cardSurface,
+            "paper elevatedSurface" to paper.elevatedSurface
+        )
+        val pillSurfaces = mapOf(
+            "paper canvasBg" to paper.canvasBg,
+            "paper cardSurface" to paper.cardSurface
+        )
+        for ((accentName, accent) in accents) {
+            for ((surfaceName, surface) in surfaces) {
+                assertContrast("paper $accentName as text on $surfaceName", accent, surface, 4.5)
+            }
+            for ((surfaceName, surface) in pillSurfaces) {
+                val tintedPillBg = accent.copy(alpha = 0.10f).compositeOver(surface)
+                assertContrast("paper $accentName pill text on $surfaceName", accent, tintedPillBg, 4.5)
+            }
+        }
+        assertContrast(
+            "paper onPrimaryAccent on primaryAccent",
+            paper.onPrimaryAccent, paper.primaryAccent, 4.5
+        )
+        assertContrast(
+            "paper onSecondaryAccent on secondaryAccent",
+            paper.onSecondaryAccent, paper.secondaryAccent, 4.5
+        )
+        assertContrast(
+            "paper contentColorOnAccent on primaryAccent",
+            contentColorOnAccent(paper.primaryAccent), paper.primaryAccent, 4.5
+        )
+    }
+
+    @Test
+    fun paperMode_stageKeepsDarkScrimPairs() {
+        val paper = paperVibePalette()
+        assertContrast("paper imprintStageText on stage", paper.imprintStageText, paper.imprintStageBg, 4.5)
+        assertContrast("paper imprintStageSubtext on stage", paper.imprintStageSubtext, paper.imprintStageBg, 4.5)
+        assertContrast("paper borderStroke visible on canvas", paper.borderStroke, paper.canvasBg, 1.2)
+    }
+}
