@@ -17,6 +17,15 @@ data class NativeArticle(
 )
 
 object NativeArticleRepository {
+    /**
+     * D8 (29 Nov 2026): a cached body older than this is stale — it is still
+     * served when the network fails, but a fresh fetch is attempted first.
+     */
+    const val CACHE_TTL_MS = 24L * 60 * 60 * 1000
+
+    /** D8 (29 Nov 2026): at most this many article bodies are kept on disk. */
+    const val MAX_CACHED_ARTICLES = 200
+
     suspend fun load(resource: GermanLearningResource): Result<NativeArticle> = try {
         require(!resource.preferOriginal) { "Diese Quelle enthält wichtige Grafiken, Interaktionen oder Rechtehinweise. Bitte vollständig beim Anbieter öffnen; keine textreduzierte Kopie." }
         require(resource.format in setOf(GermanResourceFormat.ARTICLE, GermanResourceFormat.VISUAL_MAGAZINE)) {
@@ -27,14 +36,24 @@ object NativeArticleRepository {
     catch (error: Exception) { Result.failure(error) }
 
     /**
-     * §37 offline: prefer a cached body; on a successful network fetch, persist it.
-     * Returns a flag so the UI can honestly label offline vs freshly fetched content.
+     * §37 offline: prefer a fresh cached body; on a successful network fetch,
+     * persist it. Returns a flag so the UI can honestly label offline vs
+     * freshly fetched content.
+     *
+     * D8 (29 Nov 2026): cached bodies used to never expire and the table grew
+     * without bound. Now a body older than CACHE_TTL_MS (24 h) is stale: the
+     * network is tried first, and the stale body is served only if the fetch
+     * fails (still flagged cached, so the UI never presents it as fresh).
+     * A successful fresh save also bounds the table: entries older than the
+     * TTL are evicted and only the MAX_CACHED_ARTICLES most recent bodies
+     * are kept.
      */
     suspend fun loadWithCache(
         resource: GermanLearningResource,
         dao: CachedArticleDao
     ): Result<Pair<NativeArticle, Boolean>> {
-        dao.get(resource.url)?.let { cached ->
+        val cached = dao.get(resource.url)
+        if (cached != null && System.currentTimeMillis() - cached.fetchedAt < CACHE_TTL_MS) {
             return Result.success(
                 NativeArticle(cached.title, cached.body, cached.url, noticeDe = cached.noticeDe, imageUrl = cached.imageUrl) to true
             )
@@ -49,8 +68,14 @@ object NativeArticleRepository {
                     noticeDe = article.noticeDe,
                     imageUrl = article.imageUrl,
                 ))
+                dao.pruneOlderThan(System.currentTimeMillis() - CACHE_TTL_MS)
+                dao.pruneBeyondCap(MAX_CACHED_ARTICLES)
             }
-        }.map { it to false }
+        }.map { it to false }.recoverCatching { error ->
+            cached?.let {
+                NativeArticle(it.title, it.body, it.url, noticeDe = it.noticeDe, imageUrl = it.imageUrl) to true
+            } ?: throw error
+        }
     }
 
     fun parse(html: String, sourceUrl: String, fallbackTitle: String): NativeArticle {

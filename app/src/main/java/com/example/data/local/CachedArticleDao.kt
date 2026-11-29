@@ -16,4 +16,15 @@ interface CachedArticleDao {
 
     @Query("SELECT url FROM cached_article_bodies ORDER BY fetchedAt DESC")
     suspend fun cachedUrls(): List<String>
+
+    /** D8 (29 Nov 2026): evict entries fetched before [cutoffEpochMs]. */
+    @Query("DELETE FROM cached_article_bodies WHERE fetchedAt < :cutoffEpochMs")
+    suspend fun pruneOlderThan(cutoffEpochMs: Long): Int
+
+    /** D8 (29 Nov 2026): keep only the [keep] most recently fetched bodies. */
+    @Query("DELETE FROM cached_article_bodies WHERE url NOT IN (SELECT url FROM cached_article_bodies ORDER BY fetchedAt DESC LIMIT :keep)")
+    suspend fun pruneBeyondCap(keep: Int): Int
+
+    @Query("SELECT COUNT(*) FROM cached_article_bodies")
+    suspend fun count(): Int
 }
