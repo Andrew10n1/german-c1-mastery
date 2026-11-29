@@ -64,15 +64,20 @@ fun DsSkeletonBox(
     )
 }
 
-/** A text-line skeleton block: a heading line plus two body lines. */
+/**
+ * A text-line skeleton block: a heading line plus [lineCount] - 1 body lines.
+ * `lineCount <= 0` renders nothing (29 Nov 2026, bug-scan P0-1: the old
+ * `repeat(lineCount - 1)` threw `IllegalArgumentException` for `lineCount = 0`).
+ */
 @Composable
 fun DsSkeletonLines(
     modifier: Modifier = Modifier,
     lineCount: Int = 3
 ) {
+    if (lineCount <= 0) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         DsSkeletonBox(Modifier.width(140.dp).height(16.dp))
-        repeat(lineCount - 1) {
+        repeat((lineCount - 1).coerceAtLeast(0)) {
             DsSkeletonBox(Modifier.fillMaxWidth(0.92f).height(12.dp))
         }
     }
