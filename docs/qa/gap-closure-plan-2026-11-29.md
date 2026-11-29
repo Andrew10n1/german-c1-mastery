@@ -46,14 +46,14 @@ Built from the gap report the user sent 29 Nov 2026 14:14 CET (inventory + trace
 
 | Item | Exit criteria | Status |
 |---|---|---|
-| Exclude SRS self-ratings (0/45/75/95) from pillar mastery (DiagnosticController.kt ~3672, ~3340) + test | Self-ratings no longer move pillar mastery; test proves it | NOT STARTED |
+| Exclude SRS self-ratings (0/45/75/95) from pillar mastery (DiagnosticController.kt ~3672, ~3340) + test | Self-ratings no longer move pillar mastery; test proves it | DONE (29 Nov 2026) |
 | Audit percentage figures in progress copy vs "never invent proficiency percentages" (D3) | Every % either evidence-backed or removed | NOT STARTED |
 | Make content review independent of the generator, or record its limits honestly (AiOutputGuard + ContentGate) | Review independence documented or the limit stated in the docs | NOT STARTED |
 | Generate the missing Room schema exports (migrations 3–14, 17, 24, 26); un-ignore migration tests | Schema exports committed; @Ignored migration tests (MigrationChainTest.kt 51, 103, 247–288) running | NOT STARTED |
 | Move release signing off the debug keystore (password "android" hard-coded in app/build.gradle.kts:61–66, 79–82) | Release signed with a dedicated key + real password; hard-coded password gone | NOT STARTED |
 | Fix applicationId `com.aistudio.germanc1.vxmqpl` (leftover template ID) before release | New application ID; changing it after release breaks updates, so this is now-or-never | NOT STARTED |
 | ai-repair.yml: stop committing LLM-written patches to main with no human review | Human review gate on the workflow, or the workflow disabled | NOT STARTED |
-| NonBinaryEvidence.fromRawEvidence: stop swallowing all exceptions into empty evidence | Corrupt records surface instead of failing silently | NOT STARTED |
+| NonBinaryEvidence.fromRawEvidence: stop swallowing all exceptions into empty evidence | Corrupt records surface instead of failing silently | DONE (29 Nov 2026) |
 
 ## Phase 2 — Make practice visual (work in order of use)
 

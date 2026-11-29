@@ -1,5 +1,6 @@
 package com.example.domain.engine
 
+import org.json.JSONException
 import org.json.JSONObject
 import kotlin.math.roundToInt
 
@@ -26,10 +27,16 @@ data class NonBinaryEvidence(
     val metacognitiveNote: String? = null
 ) {
     companion object {
+        /**
+         * Parses stored non-binary evidence. Malformed JSON is a corrupt record and must
+         * surface: it throws [IllegalArgumentException] naming the offending payload
+         * instead of silently degrading to empty evidence (a silent empty would
+         * misclassify the observation downstream).
+         */
         fun fromRawEvidence(json: String): NonBinaryEvidence {
-            return try {
+            try {
                 val obj = JSONObject(json)
-                NonBinaryEvidence(
+                return NonBinaryEvidence(
                     responseTimeMs = if (obj.has("responseTimeMs") && !obj.isNull("responseTimeMs")) obj.getLong("responseTimeMs") else null,
                     hesitationCount = if (obj.has("hesitationCount") && !obj.isNull("hesitationCount")) obj.getInt("hesitationCount") else null,
                     hesitationMarkers = if (obj.has("hesitationMarkers") && !obj.isNull("hesitationMarkers")) {
@@ -46,8 +53,11 @@ data class NonBinaryEvidence(
                     confidenceRating = if (obj.has("confidenceRating") && !obj.isNull("confidenceRating")) obj.getDouble("confidenceRating").toFloat() else null,
                     metacognitiveNote = if (obj.has("metacognitiveNote") && !obj.isNull("metacognitiveNote")) obj.getString("metacognitiveNote") else null
                 )
-            } catch (e: Exception) {
-                NonBinaryEvidence()
+            } catch (e: JSONException) {
+                throw IllegalArgumentException(
+                    "Corrupt non-binary evidence JSON (first 120 chars): ${json.take(120)}",
+                    e
+                )
             }
         }
 
@@ -91,6 +101,14 @@ data class EvidenceRichness(
 
 object LearningEvidenceRules {
     const val DELAYED_RECALL_GAP_MS = 48L * 60L * 60L * 1000L
+
+    /**
+     * Evaluator version stamped on SRS self-rating observations
+     * (DiagnosticController.recordSrsReview). MASTER-SPEC §24: self-ratings never
+     * establish production/naturalness/retention — these observations are scheduling
+     * evidence only and must never move pillar mastery.
+     */
+    const val SRS_SELF_RATING_EVALUATOR_VERSION = "local-srs-v1"
 
     fun classify(
         taskType: String,

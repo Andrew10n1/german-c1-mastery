@@ -7,6 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 
 class LearningEvidenceRulesTest {
@@ -151,6 +152,30 @@ class LearningEvidenceRulesTest {
         assertTrue(richness.contributesToMastery)
         assertTrue(richness.masteryContribution > 1.0f)
         assertNotNull(richness.nonBinary)
+    }
+
+    @Test
+    fun malformed_evidence_json_throws_instead_of_silently_returning_empty() {
+        // Well-formed (including empty) JSON still parses; only corrupt records throw.
+        assertEquals(NonBinaryEvidence(), NonBinaryEvidence.fromRawEvidence("{}"))
+        listOf("{not json", "", "[1, 2]", """{"responseTimeMs": "not-a-number"}""").forEach { badJson ->
+            try {
+                NonBinaryEvidence.fromRawEvidence(badJson)
+                fail("Expected IllegalArgumentException for malformed evidence JSON: $badJson")
+            } catch (e: IllegalArgumentException) {
+                assertTrue(e.message!!.contains("Corrupt non-binary evidence"))
+            }
+        }
+    }
+
+    @Test
+    fun classify_propagates_malformed_evidence_json() {
+        try {
+            LearningEvidenceRules.classify("QUIZ", true, 90, assisted = false, "{not json")
+            fail("Expected IllegalArgumentException for malformed evidence JSON")
+        } catch (e: IllegalArgumentException) {
+            assertTrue(e.message!!.contains("Corrupt non-binary evidence"))
+        }
     }
 
     @Test

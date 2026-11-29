@@ -3366,7 +3366,14 @@ class DiagnosticController(
             observation.scorePercent,
             assisted
         )
-        if (!LearningEvidenceRules.contributesToMastery(eventType) || pillar == null) {
+        // MASTER-SPEC §24 (29 Nov 2026): SRS self-ratings never establish
+        // production/naturalness/retention. The 0/45/75/95 score is the learner's own
+        // rating, not measured evidence — the observation is recorded as evidence for
+        // scheduling, but it must not move pillar mastery. VocabularyMasteryPolicy
+        // already excludes the same evaluator version from the item-level ladder.
+        val isSrsSelfRating =
+            observation.evaluatorVersion == LearningEvidenceRules.SRS_SELF_RATING_EVALUATOR_VERSION
+        if (!LearningEvidenceRules.contributesToMastery(eventType) || pillar == null || isSrsSelfRating) {
             dao.persistEvidenceEvent(
                 observation,
                 MasteryEventEntity(
@@ -3701,7 +3708,7 @@ class DiagnosticController(
                 }
             ).toString(),
             rawEvidenceJson = nonBinaryEvidence,
-            evaluatorVersion = "local-srs-v1",
+            evaluatorVersion = LearningEvidenceRules.SRS_SELF_RATING_EVALUATOR_VERSION,
             confidence = 0.65f,
             isValid = true,
             skillDomain = if (delayedRecall) C1SkillDomain.RETENTION else C1SkillDomain.VOCABULARY

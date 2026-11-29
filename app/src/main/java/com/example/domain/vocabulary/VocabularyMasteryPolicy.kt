@@ -2,6 +2,7 @@ package com.example.domain.vocabulary
 
 import com.example.data.local.LearningObservationEntity
 import com.example.data.local.SrsCardStateEntity
+import com.example.domain.engine.LearningEvidenceRules
 import org.json.JSONObject
 
 /** Instinct, 2026-11-23. Stage is derived from persisted item-specific evidence, not a checkbox. */
@@ -20,7 +21,7 @@ object VocabularyMasteryPolicy {
         val itemEvidence = observations.filter { it.itemVersion == cardId || it.promptId == cardId }
         val assessed = itemEvidence.filter {
             it.isValid && it.confidence >= 0.6f && (it.scorePercent ?: -1) >= 70 &&
-                !it.taskType.contains("SELF") && it.evaluatorVersion != "local-srs-v1"
+                !it.taskType.contains("SELF") && it.evaluatorVersion != LearningEvidenceRules.SRS_SELF_RATING_EVALUATOR_VERSION
         }
         fun data(event: LearningObservationEntity) = runCatching { JSONObject(event.rawEvidenceJson) }.getOrDefault(JSONObject())
         val production = assessed.filter { event ->

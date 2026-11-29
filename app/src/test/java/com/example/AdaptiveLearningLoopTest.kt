@@ -1186,6 +1186,50 @@ class AdaptiveLearningLoopTest {
         assertEquals(1, dao.countMasteryEvents("DELAYED_RECALL"))
     }
 
+    @Test
+    fun `SRS self-ratings are recorded as evidence but never move pillar mastery`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val cards = C1CurriculumRepository(
+            ApplicationProvider.getApplicationContext<Context>()
+        ).getAllVocabCards().take(2)
+        assertEquals(2, cards.size)
+        val now = System.currentTimeMillis()
+        val pillarIds = cards.map { it.pillar.id }.distinct()
+        val initial = pillarIds.associateWith { pillarId ->
+            requireNotNull(dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == pillarId })
+        }
+        // First card: 49-hour gap, so the strong self-rating (quality 4 -> 95)
+        // classifies DELAYED_RECALL, the mastery-contributing path before this fix.
+        // Second card: no prior SRS state, so the same rating classifies SRS_RECALL.
+        dao.upsertSrsState(
+            SrsCardStateEntity(
+                cardId = cards[0].id,
+                stabilityDays = 5f,
+                difficulty = 5f,
+                repetitions = 3,
+                lapses = 0,
+                nextReviewAt = now,
+                lastQuality = 3,
+                lastReviewedAt = now - 49L * 60L * 60L * 1000L
+            )
+        )
+        cards.forEach { card -> controller.recordSrsReview(card, quality = 4) }
+        pillarIds.forEach { pillarId ->
+            val after = requireNotNull(
+                dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == pillarId }
+            )
+            val before = requireNotNull(initial[pillarId])
+            assertEquals(before.masteryScore, after.masteryScore, 0.001f)
+            assertEquals(before.attemptsCount, after.attemptsCount)
+            assertEquals(before.correctCount, after.correctCount)
+        }
+        // Evidence is still recorded; only the pillar update is skipped.
+        assertEquals(1, dao.countMasteryEvents("DELAYED_RECALL"))
+        assertEquals(1, dao.getValidObservationsForTask("DELAYED_RECALL").size)
+        assertEquals(1, dao.getValidObservationsForTask("SRS_RECALL").size)
+    }
+
     private fun readingItems(prefix: String, passage: String): List<C1QuizItem> {
         val questions = listOf(
             "Welche Hauptfunktion der Bibliothek wird neben der Ausleihe hervorgehoben?",
