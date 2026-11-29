@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -105,6 +106,13 @@ fun DiscussionMapCard(
     val palette = LocalVibePalette.current
     val detectedMoves = data.feedback?.detectedMoves?.map { it.move }?.toSet().orEmpty()
     val turnsByPerspective = data.turns.groupBy { it.perspectiveId }
+    // Per-turn move evidence, detected once per turns change — not on
+    // every recomposition. `feedback.detectedMoves` cannot supply it: the
+    // evaluator aggregates across turns and drops which turn each move
+    // came from (P2-12).
+    val evidenceByTurn = remember(data.turns) {
+        data.turns.associateWith { DiscussionFeedbackEvaluator.detectMoves(it.replyText) }
+    }
     DsCard(modifier = modifier.testTag("discussion_map")) {
         Text(
             text = "DISKUSSION · §19",
@@ -186,8 +194,7 @@ fun DiscussionMapCard(
                             color = palette.textPrimary
                         )
                         for ((index, turn) in turns.withIndex()) {
-                            val evidence = DiscussionFeedbackEvaluator
-                                .detectMoves(turn.replyText)
+                            val evidence = evidenceByTurn[turn].orEmpty()
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
                                     text = "„${turn.replyText.trim().take(240)}“",
@@ -335,9 +342,12 @@ fun DiscussionMapCard(
                 .horizontalScroll(rememberScrollState())
         ) {
             for (move in ArgumentMove.entries) {
+                val detected = move in detectedMoves
                 DsPill(
-                    text = move.labelDe,
-                    mood = if (move in detectedMoves) DsMood.PRIMARY else DsMood.NEUTRAL
+                    // Detected moves are marked by text as well as colour:
+                    // colour alone is not a marker (P2-12).
+                    text = if (detected) "${move.labelDe} · Nachgewiesen" else move.labelDe,
+                    mood = if (detected) DsMood.PRIMARY else DsMood.NEUTRAL
                 )
             }
         }
