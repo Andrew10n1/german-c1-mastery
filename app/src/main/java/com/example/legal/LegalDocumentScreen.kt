@@ -54,7 +54,7 @@ Die App betreibt keinen eigenen Server und erstellt kein Benutzerkonto. Es gibt 
 Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail wird ergänzt]
 
 5. Rechte Dritter
-Die von der App genutzten Fotoquellen (Pixabay) und Sprachmodelle (whisper.cpp, CC0/Open Source) sind frei lizenziert; Quellenangaben finden Sie im App-Ordner „CREDITS“.
+Die von der App genutzten Fotos stammen von Pixabay. Drei der 19 gebündelten Fotos sind in der App unter Profil → „Bildnachweise“ mit Quelle und Lizenz dokumentiert; die Lizenz der übrigen Fotos ist dort noch nicht dokumentiert. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
 """.trim()
 )
 
