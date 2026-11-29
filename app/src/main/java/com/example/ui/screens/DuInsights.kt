@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +41,16 @@ import java.util.Locale
  * Editorial style: graphite surfaces, tabular numerals, one amber accent.
  * The calendar shows real recorded activity; the chart only ever plots
  * evaluated, valid observations — never XP, minutes or completions.
+ *
+ * 29 Nov 2026 (Heute W1, directive §1.6/§4.2): the streak calendar is
+ * demoted, never the hero. The month grid and the headline streak number
+ * are deleted — neither changes what the learner does next. What remains
+ * is one quiet 7-day rhythm line. The trend card keeps its bars and gains
+ * a one-line trajectory reading (rising / falling / stable, from the same
+ * evaluated averages), so it answers "what changed". Both composables keep
+ * their signatures: FortschrittScreen calls them and is not this lane's
+ * file — its streak presentation becomes this quiet line with no call-site
+ * change.
  */
 
 private fun zeroedLocalCalendar(): Calendar = Calendar.getInstance().apply {
@@ -64,134 +74,42 @@ fun StreakCalendarCard(
         dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     }
     // API-24-safe date math (no java.time/desugaring): local-midnight
-    // "epoch days" are used consistently for grid, today and activity keys.
-    val todayCal = remember { zeroedLocalCalendar() }
-    val todayEpochDay = remember { todayCal.timeInMillis / DAY_MS }
-    val monthLabel = remember {
-        SimpleDateFormat("MMMM yyyy", Locale.GERMANY).format(todayCal.time)
+    // "epoch days" are used consistently for today and activity keys.
+    val todayEpochDay = remember { zeroedLocalCalendar().timeInMillis / DAY_MS }
+    // Last 7 days, oldest first; today is the last dot. A streak count is a
+    // subordinate fact here, never a headline number (29 Nov 2026, W1).
+    val activeLast7 = remember(activeDays, todayEpochDay) {
+        (6 downTo 0).map { back -> activeDays.contains(todayEpochDay - back) }
     }
-    val monthGrid = remember {
-        val first = zeroedLocalCalendar().apply { set(Calendar.DAY_OF_MONTH, 1) }
-        val leadingBlanks = (first.get(Calendar.DAY_OF_WEEK) + 5) % 7 // Monday first
-        val daysInMonth = first.getActualMaximum(Calendar.DAY_OF_MONTH)
-        val firstEpochDay = first.timeInMillis / DAY_MS
-        Triple(leadingBlanks, daysInMonth, firstEpochDay)
-    }
+    val activeCount = activeLast7.count { it }
 
     DsCard {
-        DsSectionHeader(
-            title = "Dein Rhythmus",
-            trailing = {
-                Row(
-                    verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                ) {
-                    Text(
-                        text = "$streakDays",
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontFeatureSettings = "tnum"
-                        ),
-                        color = accent
-                    )
-                    Text(
-                        text = "Tage in Folge",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(bottom = 3.dp)
-                    )
-                }
-            }
-        )
-        Text(
-            text = monthLabel.replaceFirstChar { it.uppercase(Locale.GERMAN) },
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
-        )
-        Row(modifier = Modifier.fillMaxWidth()) {
-            listOf("M", "D", "M", "D", "F", "S", "S").forEach { label ->
-                Text(
-                    text = label,
-                    style = tnumLabel,
-                    color = palette.textSecondary,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
-        val totalCells = monthGrid.first + monthGrid.second
-        val rows = (totalCells + 6) / 7
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            repeat(rows) { row ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    repeat(7) { col ->
-                        val cellIndex = row * 7 + col
-                        val day = cellIndex - monthGrid.first + 1
-                        if (day < 1 || day > monthGrid.second) {
-                            Box(modifier = Modifier.weight(1f).height(34.dp))
-                        } else {
-                            val cellEpochDay = monthGrid.third + (day - 1)
-                            val isToday = cellEpochDay == todayEpochDay
-                            val isFuture = cellEpochDay > todayEpochDay
-                            val isActive = activeDays.contains(cellEpochDay)
-                            val bg = when {
-                                isActive -> accent
-                                else -> palette.cardSurface
-                            }
-                            val borderColor = when {
-                                isToday && !isActive -> accent
-                                else -> androidx.compose.ui.graphics.Color.Transparent
-                            }
-                            val textColor = when {
-                                isActive -> palette.canvasBg
-                                isFuture -> palette.textSecondary.copy(alpha = 0.4f)
-                                else -> palette.textSecondary
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(34.dp)
-                                    .padding(2.dp)
-                                    // No radius token (28 Nov 2026): 9.dp is this stat cell's own radius (also its border, below); no scale step.
-                                    .clip(RoundedCornerShape(9.dp))
-                                    .background(bg)
-                                    .border(1.dp, borderColor, RoundedCornerShape(9.dp)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "$day",
-                                    style = tnumLabel.copy(
-                                        fontWeight = if (isActive || isToday) FontWeight.Bold else FontWeight.Normal
-                                    ),
-                                    color = textColor
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        DsSectionHeader(title = "Dein Rhythmus")
         Row(
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).background(accent))
-                Text("aktiv", style = tnumLabel, color = palette.textSecondary)
+            activeLast7.forEachIndexed { index, active ->
+                val isToday = index == activeLast7.lastIndex
+                val borderColor = when {
+                    active -> accent
+                    isToday -> accent
+                    else -> palette.textSecondary.copy(alpha = 0.4f)
+                }
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
+                        .background(if (active) accent else androidx.compose.ui.graphics.Color.Transparent)
+                        .border(1.dp, borderColor, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
+                )
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                Box(modifier = Modifier.width(10.dp).height(10.dp).clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)).border(1.dp, accent, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp)))
-                Text("heute", style = tnumLabel, color = palette.textSecondary)
-            }
+            Text(
+                text = "$activeCount von 7 Tagen aktiv" +
+                    if (streakDays > 0) " · $streakDays Tage in Folge" else "",
+                style = tnumLabel,
+                color = palette.textSecondary
+            )
         }
     }
 }
@@ -215,6 +133,24 @@ fun ProficiencyTrendCard(
     }
     val weeks = trend.weeks
     val evaluatedWeeks = trend.evaluatedWeeks
+    // One-line trajectory reading from the same evaluated averages (29 Nov
+    // 2026, W1): latest vs earliest evaluated week. ±5 points is a
+    // presentation threshold for calling a move a rise or a fall, not a
+    // diagnostic cut-off — the numbers themselves stay visible in the bars.
+    val trajectoryDe = remember(weeks) {
+        val evaluated = weeks.mapNotNull { it.average }
+        if (evaluated.size < 2) {
+            null
+        } else {
+            val delta = evaluated.last().toFloat() - evaluated.first().toFloat()
+            val deltaPoints = delta.toInt()
+            when {
+                deltaPoints >= 5 -> "Steigend — $deltaPoints Punkte über dem ersten Wert."
+                deltaPoints <= -5 -> "Rückläufig — ${-deltaPoints} Punkte unter dem ersten Wert."
+                else -> "Stabil — kaum Veränderung über die letzten Wochen."
+            }
+        }
+    }
 
     DsCard {
         DsSectionHeader(
@@ -286,6 +222,13 @@ fun ProficiencyTrendCard(
                 style = tnumLabel,
                 color = palette.textSecondary
             )
+            trajectoryDe?.let { line ->
+                Text(
+                    text = line,
+                    style = tnumLabel.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+            }
         }
     }
 }

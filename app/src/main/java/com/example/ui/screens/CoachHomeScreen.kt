@@ -1,16 +1,9 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,47 +11,54 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.components.C1RadarChart
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsHeroCard
-import com.example.ui.ds.DsIconChip
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsProgressRing
+import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.DsStatTile
-import com.example.ui.ds.accentFor
-import com.example.R
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 /**
- * Heute — merged home: the coach's directive and today's plan (from the
- * Tagesplan extraction, TodayPlanSections) plus the glanceable cockpit stats.
- * Signature stays stable for the paused screen-contract test.
+ * Heute — a personal learning editorial, not a dashboard (29 Nov 2026, W1,
+ * directive §3.1). One issue per day: dateline, headline, one-line focus,
+ * lead item, three-item route. The composition is dynamic because its
+ * inputs are: the focus line (the engine's evidence report when it has
+ * one, otherwise the weakest pillar in words from the diagnostic
+ * snapshots), the lead beat's pillar imagery, and the review backlog.
+ *
+ * Deleted against "does this change what the learner does next?" (§1.6):
+ * the C1-Index/Readiness stat row (it restated the radar below it, with
+ * less detail), the weekly-performances pill, the 2x2 action grid
+ * (replaced by three quiet foot links — the dock already navigates), the
+ * "Weiterlernen" module card, the "Entdecke etwas Neues" cards, the story
+ * arcs, the decision-feed "Warum diese Empfehlung?" card (the evidence
+ * report's own why answers the same question for today's focus), the goal
+ * ring and the stat pills in the masthead, and the auroraWash on the
+ * masthead (decorative gradient, §4.2). The radar chart is untouched:
+ * "Deine Säulen", gated on pillarSnapshots.isNotEmpty(), exactly where
+ * the visual pass put it.
+ *
+ * Signature stays stable for the paused screen-contract test. Parameters
+ * that no longer render anything on this screen (learningObservations,
+ * onOpenProfile, storyArcs, accentStyle) are kept for that contract:
+ * Profile is reached from the quiet dock, and the story lives where the
+ * reader meets it.
  */
 @Composable
 fun CoachHomeScreen(
@@ -82,17 +82,11 @@ fun CoachHomeScreen(
     // §7.9: flexible per-session duration; defaults to the curated plan length,
     // snapped to the nearest selectable option (15/25/35/45/60).
     val durationOptions = listOf(15, 25, 35, 45, 60)
-    var showWhy by remember { mutableStateOf(false) }
     var selectedMinutes by remember(totalMinutes) {
         mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
     }
-    // §6: evidence-based insight — valid scored performances in the last 7 days.
-    val weeklyScoredCount = remember(learningObservations) {
-        val cutoff = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
-        learningObservations.count { it.isValid && it.scorePercent != null && it.createdAt >= cutoff }
-    }
-    val dateLabel = remember {
-        SimpleDateFormat("EEEE, d. MMMM", Locale.GERMAN).format(Date())
+    val dateline = remember {
+        SimpleDateFormat("EEEE · d MMMM", Locale.GERMAN).format(Date())
     }
     val greeting = remember {
         when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
@@ -101,111 +95,76 @@ fun CoachHomeScreen(
             else -> "Guten Abend."
         }
     }
+    val directive = controlState.directive
+
+    // §6.2: genuinely due reviews (seen before, SRS state exists) — the
+    // backlog is the story when it exists, not a badge on a card. New
+    // expressions (never studied) are not a backlog and get no line.
+    val dueReviewCards = remember(controlState.orderedSrsCards) {
+        controlState.orderedSrsCards.filter { it.isDue && it.state != null }
+    }
+
+    // Weakness ranking from the engine's own diagnostic snapshots: the
+    // profile projection sorts weakest-first (lowest mastery, then most
+    // open mistakes) and already labels zero-attempt pillars as estimates
+    // ("Schätzung"), so the focus line never presents a prior as measured.
+    val weaknessRanking = remember(controlState.pillarSnapshots, controlState.unresolvedMistakes) {
+        controlState.toProficiencyProfile().remainingWeaknesses
+    }
+    val weakest = weaknessRanking.firstOrNull()
+
+    // Today's focus, one line, specific — in this order: the engine's
+    // evidence report in its own words; the weakest pillar with its
+    // evidence summary; the directive's headline; nothing (masthead omits
+    // the standfirst rather than inventing one).
+    val evidenceReport = controlState.learnerEvidenceReport
+    val focusLine: String? = when {
+        evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() ->
+            evidenceReport.todayFocusDe
+        weakest != null -> "${weakest.pillar.shortLabel}: ${weakest.evidenceSummaryDe}"
+        directive.headline.isNotBlank() -> directive.headline
+        else -> null
+    }
 
     DsScreen(modifier = modifier) {
         HomeMasthead(
-            dateLabel = dateLabel,
+            dateline = dateline,
             greeting = greeting,
+            focusLine = focusLine,
             minutesToday = controlState.minutesToday,
-            goalMinutes = controlState.dailyGoalMinutes,
-            streakDays = controlState.streakDays,
-            sessionCount = queue.size,
-            totalMinutes = totalMinutes,
-            onOpenProfile = onOpenProfile,
-            modifier = Modifier.auroraWash(base = palette.canvasBg, accent = palette.goldAccent, fillBase = false)
+            goalMinutes = controlState.dailyGoalMinutes
         )
 
-        // Focal cover: photograph, today's headline, and the primary start action in the
-        // first viewport (audit 27 Nov 2026 — the CTA must not sit below the fold).
-        // Session length is adjustable directly under the cover, before starting.
-        val directive = controlState.directive
-        TodayPathHero(
-            badgeText = directive.badgeText,
-            headline = directive.headline,
-            queue = queue,
-            topArt = null,
-            anchorKey = queue.firstOrNull()?.authenticLessonId ?: queue.firstOrNull()?.id,
-            onStart = if (queue.isNotEmpty()) {
-                { onStartSession(selectedMinutes) }
-            } else null,
-            startLabel = "Session beginnen · $selectedMinutes Min",
-            underCover = {
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    DurationSegments(
-                        options = durationOptions,
-                        selected = selectedMinutes,
-                        onSelect = { selectedMinutes = it }
-                    )
-                    if (selectedMinutes != totalMinutes) {
-                        Text(
-                            text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            modifier = Modifier.testTag("duration_plan_note")
-                        )
-                    }
-                }
-            }
-        )
-
-        // §6.2 recommendation order: an interrupted session resumes first.
-        if (resumeAvailable) {
-            DsGlowButton(
-                text = "Unterbrochene Session fortsetzen",
-                onClick = onResumeSession,
-                icon = AppIcon.PLAY,
-                testTag = "resume_session_btn"
+        // The backlog, as a line of the issue — never a badge.
+        if (dueReviewCards.isNotEmpty()) {
+            Text(
+                text = "${dueReviewCards.size} Ausdrücke zur Wiederholung fällig.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
             )
         }
 
-        // §6.1E: one concise, evidence-based observation (never invented).
-        if (weeklyScoredCount > 0) {
-            DsPill(
-                text = "$weeklyScoredCount Leistungen diese Woche",
-                mood = DsMood.SECONDARY,
-                icon = AppIcon.PROGRESS
+        // Critical weakness in words: open mistakes flow into the route.
+        if (controlState.unresolvedMistakes.isNotEmpty()) {
+            Text(
+                text = "${controlState.unresolvedMistakes.size} offene Stolpersteine — " +
+                    "dein Coach priorisiert sie in der nächsten Session.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
             )
         }
 
         // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).
         // Shown only when the engine has enough scored evidence; never invented.
-        val evidenceReport = controlState.learnerEvidenceReport
+        // Recomposed (29 Nov 2026, W1): no card, no icon chips — one quiet
+        // toggle under the focus line, expanding to the why + its evidence.
         if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
             var whyExpanded by remember { mutableStateOf(false) }
-            DsCard(
-                onClick = { whyExpanded = !whyExpanded },
-                contentPadding = DsSpace.md,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.PRIMARY, size = 38.dp)
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                    ) {
-                        Text(
-                            text = "DEIN FOKUS",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
-                            color = palette.textSecondary
-                        )
-                        Text(
-                            text = evidenceReport.todayFocusDe,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            maxLines = if (whyExpanded) 2 else 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                    DsIconChip(
-                        icon = if (whyExpanded) AppIcon.CHEVRON_UP else AppIcon.CHEVRON_DOWN,
-                        mood = DsMood.NEUTRAL,
-                        size = 32.dp
-                    )
-                }
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                DsGhostAction(
+                    text = if (whyExpanded) "Warum? ausblenden" else "Warum heute dieser Fokus?",
+                    onClick = { whyExpanded = !whyExpanded }
+                )
                 if (whyExpanded) {
                     Text(
                         text = evidenceReport.todayWhyDe,
@@ -227,205 +186,50 @@ fun CoachHomeScreen(
             }
         }
 
-        // §6.2 order 2: review preview. Redesign 26 Nov 2026 (Instinct): separate genuinely
-        // due reviews (seen before, SRS state exists) from new expressions that were never
-        // studied, so a fresh install does not show its whole pool as overdue.
-        val dueReviewCards = remember(controlState.orderedSrsCards) {
-            controlState.orderedSrsCards.filter { it.isDue && it.state != null }
-        }
-        val newExpressionCards = remember(controlState.orderedSrsCards) {
-            controlState.orderedSrsCards.filter { it.isDue && it.state == null }
-        }
-        if (dueReviewCards.isNotEmpty()) {
-            DsCard {
-                DsSectionHeader(title = "Fällige Wiederholungen")
-                Text(
-                    text = "${dueReviewCards.size} Ausdrücke bereit zum Abruf.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    dueReviewCards.take(3).forEach { due ->
-                        DsPill(text = due.card.expression, mood = DsMood.SECONDARY)
-                    }
-                }
-                DsGhostAction(
-                    text = "Wiederholen im Training",
-                    onClick = { onStartSession(selectedMinutes) },
-                    testTag = "home_review_btn"
-                )
-            }
-        } else if (newExpressionCards.isNotEmpty()) {
-            DsCard {
-                DsSectionHeader(title = "Neue Ausdrücke")
-                Text(
-                    text = "${newExpressionCards.size} Ausdrücke warten darauf, entdeckt zu werden. Noch nichts überfällig.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    newExpressionCards.take(3).forEach { fresh ->
-                        DsPill(text = fresh.card.expression, mood = DsMood.SECONDARY)
-                    }
-                }
-            }
-        }
+        // The route: lead item + two more, each timed and with its reason.
+        TodayRoute(
+            queue = queue,
+            onStart = if (queue.isNotEmpty()) {
+                { onStartSession(selectedMinutes) }
+            } else null,
+            startLabel = "Session beginnen · $selectedMinutes Min",
+            emptyHeadline = directive.headline,
+            emptyBadgeText = directive.badgeText,
+            onExplore = { openSubScreen("explore") }
+        )
 
-        // §6.2 order 3: critical weakness (open mistakes) before the daily session.
-        if (controlState.unresolvedMistakes.isNotEmpty()) {
-            DsCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    DsIconChip(icon = AppIcon.ADAPTATION, mood = DsMood.DANGER)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "${controlState.unresolvedMistakes.size} offene Stolpersteine",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.accentFor(DsMood.DANGER)
-                        )
-                        Text(
-                            text = "Dein Coach priorisiert sie in der nächsten Session.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-            }
-        }
-
-        // §6.2 step 4: continue an unfinished learning pathway (partially done module).
-        val unfinishedModule = remember(controlState.orderedModules) {
-            controlState.orderedModules.firstOrNull { it.slidesCompleted > 0 && it.masteryPercent < 100 }
-        }
-        if (unfinishedModule != null) {
-            DsCard {
-                DsSectionHeader(title = "Weiterlernen")
+        // Session length is the route's decision: how long today's issue runs.
+        if (queue.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 Text(
-                    text = "${unfinishedModule.module.title} · ${unfinishedModule.masteryPercent}% gemeistert",
-                    style = MaterialTheme.typography.bodySmall,
+                    text = "WIE LANGE HEUTE?",
+                    style = DsKickerStyle,
                     color = palette.textSecondary
                 )
-                Text(
-                    text = unfinishedModule.controllerReason.ifBlank { "Dein Coach empfiehlt, hier weiterzumachen." },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
+                DurationSegments(
+                    options = durationOptions,
+                    selected = selectedMinutes,
+                    onSelect = { selectedMinutes = it }
                 )
-            }
-        }
-
-        DsCard(contentPadding = DsSpace.md) {
-            // Feature review #4: explain WHY this recommendation, from real evidence.
-            DsGhostAction(
-                text = if (showWhy) "Warum? ausblenden" else "Warum diese Empfehlung?",
-                onClick = { showWhy = !showWhy },
-                testTag = "home_why_toggle"
-            )
-            if (showWhy) {
-                val feed = controlState.decisionFeed.take(3)
-                if (feed.isEmpty()) {
+                if (selectedMinutes != totalMinutes) {
                     Text(
-                        "Für eine Begründung liegen noch keine bewerteten Daten vor.",
-                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
-                    )
-                } else {
-                    feed.forEach { event ->
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                                DsPill(text = event.metricBadge, mood = DsMood.SECONDARY)
-                                Text(event.titleDe, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                            }
-                            Text(event.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
-                    }
-                }
-            }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                HomeActionTile("Sprechen", "Frei reden, Feedback", AppIcon.SPEAK, DsMood.PRIMARY,
-                    { openSubScreen("speak") }, Modifier.weight(1f).testTag("quick_speak_btn"))
-                HomeActionTile("Prüfung", "Simulation", AppIcon.QUIZ, DsMood.GOLD,
-                    { openSubScreen("exam") }, Modifier.weight(1f).testTag("exam_simulation_btn"))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-                HomeActionTile("Entdecken", "Artikel, Podcasts, Videos", AppIcon.EXPLORE, DsMood.SECONDARY,
-                    { openSubScreen("explore") }, Modifier.weight(1f).testTag("home_explore_btn"))
-                HomeActionTile("Lesen", "Lesesaal", AppIcon.READING, DsMood.SECONDARY,
-                    { openSubScreen("lesesaal") }, Modifier.weight(1f).testTag("home_lesesaal_btn"))
-            }
-        }
-
-        // §6.2 step 6 + §47.4: "Entdecke etwas Neues" — a small editorial
-        // selection (at most two secondary cards side by side).
-        val editorialItems = remember(controlState.orderedModules) {
-            controlState.orderedModules
-                .filter { it.slidesCompleted == 0 }
-                .take(2)
-                .map { it.module.title }
-        }
-        if (editorialItems.isNotEmpty()) {
-            DsCard {
-                DsSectionHeader(title = "Entdecke etwas Neues")
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    editorialItems.forEach { title ->
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
-                                .clickable { openSubScreen("explore") }
-                                .padding(DsSpace.sm)
-                                .testTag("home_editorial_item")
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = "Für dich ausgewählt",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.accentFor(DsMood.PRIMARY)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Continuing story: where the learner stands in each track's arc ("Kapitel N").
-        if (storyArcs.isNotEmpty()) {
-            DsCard {
-                DsSectionHeader(title = "Deine Geschichte")
-                storyArcs.forEach { arc ->
-                    Text(
-                        text = "${arc.recurringCharacterDe} · Kapitel ${arc.chapter} von ${arc.totalChapters}",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        text = arc.arcTitleDe + " — " + arc.summaryDe,
+                        text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("duration_plan_note")
                     )
                 }
             }
+        }
+
+        // §6.2 recommendation order: an interrupted session resumes first.
+        if (resumeAvailable) {
+            DsGlowButton(
+                text = "Unterbrochene Session fortsetzen",
+                onClick = onResumeSession,
+                icon = AppIcon.PLAY,
+                testTag = "resume_session_btn"
+            )
         }
 
         // Adaptive task preparation states
@@ -444,21 +248,14 @@ fun CoachHomeScreen(
             }
         }
 
-        // Quiet stat row: two real signals, no metric grid competing with
-        // the featured session (editorial direction).
-        DsSectionHeader(title = "Dein Stand")
-        HomeStatRow(
-            c1Evidence = controlState.hasScoredSkillEvidence,
-            c1Index = controlState.overallC1Index.toInt(),
-            readinessEvidence = controlState.hasFunctionalReadinessEvidence,
-            readiness = controlState.functionalC1ReadinessPercent
-        )
-
         // Skill map (28 Nov 2026, visual pass, worker B): the six-pillar radar
         // from VisualInfographics.kt, fed by the live diagnostic snapshots
         // already carried by controlState — no new data pipeline, no signature
         // change. Hidden until at least one pillar snapshot exists, so an
-        // empty grid never renders as a false profile.
+        // empty grid never renders as a false profile. UNTOUCHED by the
+        // 29 Nov 2026 Heute redesign (W1): same position, same gating,
+        // same "Deine Säulen" header — it is a diagnostic instrument, not
+        // a dashboard widget.
         if (controlState.pillarSnapshots.isNotEmpty()) {
             DsSectionHeader(title = "Deine Säulen")
             DsCard(contentPadding = DsSpace.md) {
@@ -469,29 +266,34 @@ fun CoachHomeScreen(
             }
         }
 
-    }
-}
+        // Quiet foot links replace the 2x2 action grid (29 Nov 2026, W1):
+        // the dock already navigates the five destinations; these three
+        // sub-screens (Sprechen, Prüfung, Lesesaal) have no dock entry, so
+        // they stay reachable as text links — never as cards.
+        // DsGhostAction is fillMaxWidth, so each link gets a weighted third.
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Box(modifier = Modifier.weight(1f)) {
+                DsGhostAction(
+                    text = "Sprechen",
+                    onClick = { openSubScreen("speak") },
+                    testTag = "quick_speak_btn"
+                )
+            }
+            Box(modifier = Modifier.weight(1f)) {
+                DsGhostAction(
+                    text = "Prüfung",
+                    onClick = { openSubScreen("exam") },
+                    testTag = "exam_simulation_btn"
+                )
+            }
+            Box(modifier = Modifier.weight(1f)) {
+                DsGhostAction(
+                    text = "Lesesaal",
+                    onClick = { openSubScreen("lesesaal") },
+                    testTag = "home_lesesaal_btn"
+                )
+            }
+        }
 
-/** Home score tiles show a number only when scored evidence backs it; otherwise "Offen" (not assessed yet). */
-internal fun homeScoreText(hasEvidence: Boolean, percent: Int): String =
-    if (hasEvidence) "$percent%" else "Offen"
-
-@Composable
-internal fun HomeStatRow(c1Evidence: Boolean, c1Index: Int, readinessEvidence: Boolean, readiness: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)) {
-        DsStatTile(
-            value = homeScoreText(c1Evidence, c1Index),
-            label = "C1 Index",
-            mood = DsMood.PRIMARY,
-            icon = AppIcon.PROGRESS,
-            modifier = Modifier.weight(1f)
-        )
-        DsStatTile(
-            value = homeScoreText(readinessEvidence, readiness),
-            label = "Readiness",
-            mood = DsMood.SECONDARY,
-            icon = AppIcon.TACTICAL,
-            modifier = Modifier.weight(1f)
-        )
     }
 }

@@ -2,19 +2,13 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,218 +25,290 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.domain.engine.DailySessionBeat
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsHeroCard
-import com.example.ui.ds.DsIconAction
-import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsShape
-import com.example.ui.ds.DsProgressRing
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
 import com.example.ui.components.DomainHeroBand
 import com.example.ui.components.variedPillarHero
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Heute redesign (26 Nov 2026, Instinct): the day reads as a visible path.
- * Daily-goal ring up top, today's session as a node timeline, a segmented
- * duration control, and a 2x2 action grid. Presentation only: all state
- * comes in through parameters.
+ * Heute redesign (29 Nov 2026, W1 — directive §3.1): the day reads as an
+ * issue prepared for today's learner, not a dashboard. Dateline, headline,
+ * one-line focus, lead item, three-item route. Presentation only: all state
+ * comes in through parameters; the route order is the engine queue's order
+ * (the session player consumes that same order — a display-only reorder
+ * would misrepresent the session that actually runs). The issue is dynamic
+ * because its inputs are: the focus line (weakest pillar in words, from
+ * the diagnostic snapshots), the lead beat's pillar imagery, the review
+ * backlog line, and each beat's own controller reason. Two learners with
+ * different weaknesses get different issues.
+ *
+ * Dominant element: the focus line + the first route item (large pillar
+ * photograph, or large type when no photograph exists).
  */
 
-/** Fraction of the daily goal done, clamped. Pure, unit-testable. */
-internal fun dailyGoalFraction(minutesToday: Int, goalMinutes: Int): Float =
-    if (goalMinutes <= 0) 0f else (minutesToday.toFloat() / goalMinutes).coerceIn(0f, 1f)
+/** Today's route shows three timed items, never an open-ended list. */
+private const val ROUTE_SIZE = 3
 
+/** The issue's fixed editorial headline (directive §3.1, model composition). */
+private const val HEUTE_HEADLINE = "Dein Deutsch. Eine Stufe höher."
+
+/**
+ * Editorial masthead: dateline, a small time-of-day greeting, the fixed
+ * headline, the one-line focus (standfirst), and one quiet line on today's
+ * goal progress. No goal ring, no stat pills, no settings gear: the ring
+ * and the pills did not change what the learner does next, and Profile is
+ * reached from the quiet dock.
+ */
 @Composable
 internal fun HomeMasthead(
-    dateLabel: String,
+    dateline: String,
     greeting: String,
+    focusLine: String?,
     minutesToday: Int,
     goalMinutes: Int,
-    streakDays: Int,
-    sessionCount: Int,
-    totalMinutes: Int,
-    onOpenProfile: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val left = (goalMinutes - minutesToday).coerceAtLeast(0)
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Text(text = dateLabel.uppercase(), style = DsKickerStyle, color = palette.textSecondary)
+        Text(text = dateline.uppercase(), style = DsKickerStyle, color = palette.textSecondary)
+        Text(
+            text = greeting,
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary
+        )
+        Text(
+            text = HEUTE_HEADLINE,
+            style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary
+        )
+        if (!focusLine.isNullOrBlank()) {
             Text(
-                text = greeting,
-                style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            Box(
-                modifier = Modifier
-                    .testTag("daily_goal_ring")
-                    .semantics { contentDescription = "Tagesziel: $minutesToday von $goalMinutes Minuten" }
-            ) {
-                DsProgressRing(
-                    progress = dailyGoalFraction(minutesToday, goalMinutes),
-                    size = 108.dp,
-                    strokeWidth = 7.dp,
-                    mood = if (left == 0) DsMood.GOLD else DsMood.PRIMARY
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = if (left == 0) "✓" else "$left",
-                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                            color = if (left == 0) palette.goldAccent else palette.textPrimary
-                        )
-                        Text(
-                            text = if (left == 0) "geschafft" else "Min. übrig",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
-            }
-            DsIconAction(
-                icon = AppIcon.SETTINGS,
-                contentDescription = "Einstellungen öffnen",
-                onClick = onOpenProfile,
-                modifier = Modifier.testTag("open_profile_btn"),
-                mood = DsMood.NEUTRAL,
-                size = 36.dp
-            )
-        }
-    }
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-    ) {
-        DsPill(text = "$totalMinutes Min", mood = DsMood.PRIMARY, icon = AppIcon.TIMER)
-        DsPill(text = "$sessionCount Einheiten", mood = DsMood.SECONDARY, icon = AppIcon.LEARN)
-        if (streakDays > 0) DsPill(text = "$streakDays Tage Serie", mood = DsMood.GOLD, icon = AppIcon.STREAK)
-    }
-    }
-}
-
-/** One node on today's path. [last] hides the connector below it. */
-@Composable
-private fun PathNode(index: Int, beat: DailySessionBeat, last: Boolean) {
-    val palette = LocalVibePalette.current
-    val accent = palette.accentFor(if (index == 0) DsMood.PRIMARY else DsMood.SECONDARY)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .testTag("today_path_node_$index"),
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(40.dp)) {
-            DsIconChip(icon = beat.targetPillar.icon, mood = if (index == 0) DsMood.PRIMARY else DsMood.SECONDARY, size = 40.dp)
-            if (!last) {
-                Box(
-                    modifier = Modifier
-                        .width(2.dp)
-                        .weight(1f)
-                        .background(accent.copy(alpha = 0.35f))
-                )
-            }
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(bottom = if (last) 0.dp else DsSpace.md),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            Text(
-                text = beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
-                color = if (index == 0) accent else palette.textSecondary
-            )
-            Text(
-                text = beat.title,
-                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                text = focusLine,
+                style = MaterialTheme.typography.titleMedium,
                 color = palette.textPrimary,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
         }
+        Text(
+            text = if (minutesToday > 0) {
+                "$minutesToday von $goalMinutes Min heute geschafft"
+            } else {
+                "Tagesziel: $goalMinutes Min — noch nichts heute"
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
     }
 }
 
 /**
- * Hero: the session cover. One focal point — today's photograph with the
- * serif headline and the session length as a badge over it — and the rest of
- * the queue as a compact list below the fold of the image.
+ * Why a beat is on today's route, in the engine's own words when it has
+ * them; otherwise the pillar it serves. Pure, unit-testable. Never invented:
+ * the fallback names real diagnostic data (the pillar's German title).
+ */
+internal fun routeWhyToday(beat: DailySessionBeat): String =
+    beat.controllerReason.ifBlank { "Fokus: ${beat.targetPillar.titleDe}" }
+
+/**
+ * Today's route — the editorial issue's body. The lead beat dominates:
+ * large pillar photograph (the strongest imagery follows the lead beat's
+ * pillar, so a listening-led day looks listening-led), the session start
+ * on the cover, and its reason as a standfirst underneath. Items 02/03 are
+ * ruled text rows: number, sector · minutes, title, why today. A queue
+ * longer than three items ends in one quiet "+ N weitere Einheiten" line.
+ *
+ * Empty queue: an editorial moment, not a blank card — the composed cover
+ * (hero_editorial_focus, already wired) with the directive's headline and
+ * one next step (Entdecken). No photograph for the queue: the lead is set
+ * in large type instead (type-led treatment, never a grey icon block).
  */
 @Composable
-internal fun TodayPathHero(
-    badgeText: String,
-    headline: String,
+internal fun TodayRoute(
     queue: List<DailySessionBeat>,
-    topArt: Int?,
-    modifier: Modifier = Modifier,
-    anchorKey: String? = null,
-    maxNodes: Int = 5,
-    onStart: (() -> Unit)? = null,
-    startLabel: String? = null,
-    underCover: (@Composable () -> Unit)? = null
+    onStart: (() -> Unit)?,
+    startLabel: String?,
+    emptyHeadline: String,
+    emptyBadgeText: String,
+    onExplore: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val shown = queue.take(maxNodes)
+    val shown = queue.take(ROUTE_SIZE)
     val hidden = queue.size - shown.size
-    // The cover: first beat's pillar picks the photograph; headline + length
-    // badge sit on the full-bleed band. Focal point of the screen.
-    val lead = queue.firstOrNull()
+    val routeMinutes = queue.sumOf { it.estimatedMinutes }
+    val lead = shown.firstOrNull()
     val hero = variedPillarHero(lead?.targetPillar, lead?.title.orEmpty())
-    if (hero != null && lead != null) {
-        DomainHeroBand(
-            hero = hero,
-            title = headline.ifBlank { lead.title },
-            height = if (onStart != null && startLabel != null) 264.dp else 210.dp,
-            badge = "${queue.sumOf { it.estimatedMinutes }} Min · ${queue.size} Schritte",
-            action = if (onStart != null && startLabel != null) {
-                { HeroStartAction(label = startLabel, onClick = onStart) }
-            } else null
-        )
-        underCover?.invoke()
-        Column(modifier = modifier.padding(top = DsSpace.md)) {
-            QueueTail(shown.drop(1), hidden, hasLead = true)
-        }
-        return
-    }
-    // No pillar hero for this queue (empty queue: no lead beat): the editorial
-    // brand graphic leads the cover instead of a bare gradient card.
-    // hero_editorial_focus was unreferenced anywhere in the main repo (verified
-    // by code search at HEAD d84940df); it is wired here rather than deleted.
-    // The file is a drawn graphic (dark ground, lime arc, 1600x640), not a
-    // photograph, so no photo credit applies and topArtCredit stays unset.
-    DsHeroCard(modifier = modifier, mood = DsMood.PRIMARY, topArt = topArt ?: R.drawable.hero_editorial_focus, anchorKey = anchorKey) {
-        if (badgeText.isNotBlank()) DsPill(text = badgeText, mood = DsMood.PRIMARY)
-        Text(
-            text = headline,
-            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
-        )
-        if (onStart != null && startLabel != null) {
-            DsGlowButton(
-                text = startLabel,
-                onClick = onStart,
-                icon = AppIcon.PLAY,
-                testTag = "start_session_btn"
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        if (lead != null && hero != null) {
+            Text(
+                text = "TODAY'S ROUTE · $routeMinutes MIN",
+                style = DsKickerStyle,
+                color = palette.textSecondary
             )
+            // The cover: the lead beat's pillar picks the photograph; the
+            // session length badge and the start action sit on it, so the
+            // primary action is in the first viewport.
+            DomainHeroBand(
+                hero = hero,
+                title = lead.title,
+                height = 264.dp,
+                badge = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
+                action = if (onStart != null && startLabel != null) {
+                    { HeroStartAction(label = startLabel, onClick = onStart) }
+                } else null
+            )
+            Text(
+                text = routeWhyToday(lead),
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            shown.drop(1).forEachIndexed { i, beat -> RouteRow(index = i + 1, beat = beat) }
+            if (hidden > 0) {
+                Text(
+                    text = "+ $hidden weitere Einheiten",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textSecondary,
+                    modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
+                )
+            }
+        } else if (queue.isEmpty()) {
+            // No pillar hero for this queue (empty queue: no lead beat): the
+            // editorial brand graphic leads the cover instead of a bare
+            // gradient card. hero_editorial_focus was unreferenced anywhere
+            // in the main repo (verified by code search at HEAD d84940df);
+            // it is wired here rather than deleted. The file is a drawn
+            // graphic (dark ground, lime arc, 1600x640), not a photograph,
+            // so no photo credit applies and topArtCredit stays unset.
+            DsHeroCard(mood = DsMood.PRIMARY, topArt = R.drawable.hero_editorial_focus) {
+                if (emptyBadgeText.isNotBlank()) DsPill(text = emptyBadgeText, mood = DsMood.PRIMARY)
+                Text(
+                    text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Text(
+                    text = "Heute ist noch kein Pfad da — entdecke Artikel, Podcasts und Videos.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGhostAction(
+                    text = "Entdecken",
+                    onClick = onExplore,
+                    testTag = "empty_explore_btn"
+                )
+            }
+        } else {
+            // Queue without a pillar photograph: type-led lead. The German
+            // title is the largest thing on the screen; no icon block.
+            Text(
+                text = "TODAY'S ROUTE · $routeMinutes MIN",
+                style = DsKickerStyle,
+                color = palette.textSecondary
+            )
+            Text(
+                text = "01 · ${lead!!.targetPillar.shortLabel}",
+                style = DsKickerStyle,
+                color = palette.goldAccent
+            )
+            Text(
+                text = lead.title,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = routeWhyToday(lead),
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (onStart != null && startLabel != null) {
+                DsGlowButton(
+                    text = startLabel,
+                    onClick = onStart,
+                    icon = AppIcon.PLAY,
+                    testTag = "start_session_btn"
+                )
+            }
+            shown.drop(1).forEachIndexed { i, beat -> RouteRow(index = i + 1, beat = beat) }
+            if (hidden > 0) {
+                Text(
+                    text = "+ $hidden weitere Einheiten",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textSecondary,
+                    modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
+                )
+            }
         }
-        Column(modifier = Modifier.padding(top = DsSpace.xs)) {
-            QueueTail(shown, hidden, hasLead = false)
+    }
+}
+
+/** One subordinate route item: number, sector · minutes, title, why today. */
+@Composable
+private fun RouteRow(index: Int, beat: DailySessionBeat) {
+    val palette = LocalVibePalette.current
+    Column(modifier = Modifier.fillMaxWidth().testTag("today_path_node_$index")) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(palette.textSecondary.copy(alpha = 0.25f))
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = DsSpace.md),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            Text(
+                text = "0${index + 1}",
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                color = palette.goldAccent
+            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = beat.title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = routeWhyToday(beat),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -274,24 +340,12 @@ private fun HeroStartAction(label: String, onClick: () -> Unit) {
     }
 }
 
-/** The path nodes under the cover (or inside the legacy hero card). */
-@Composable
-private fun QueueTail(shown: List<DailySessionBeat>, hidden: Int, hasLead: Boolean) {
-    val palette = LocalVibePalette.current
-    Column(modifier = Modifier.padding(top = if (hasLead) 0.dp else DsSpace.xs)) {
-        shown.forEachIndexed { i, beat -> PathNode(i, beat, last = i == shown.lastIndex && hidden <= 0) }
-        if (hidden > 0) {
-            Text(
-                text = "+ $hidden weitere Einheiten",
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary,
-                modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
-            )
-        }
-    }
-}
-
-/** Segmented duration control (single pill track, selected segment filled). */
+/**
+ * Segmented duration control (single pill track, selected segment filled).
+ * Unchanged internals (29 Nov 2026, W1): the recomposition is placement —
+ * it now sits under the route, labelled "Wie lange heute?" by the caller,
+ * as the session-length decision for the route above it.
+ */
 @Composable
 internal fun DurationSegments(
     options: List<Int>,
@@ -329,38 +383,6 @@ internal fun DurationSegments(
                     color = if (on) palette.onPrimaryAccent else palette.textSecondary
                 )
             }
-        }
-    }
-}
-
-/** Large action tile for the 2x2 grid. */
-@Composable
-internal fun HomeActionTile(
-    title: String,
-    caption: String,
-    icon: AppIcon,
-    mood: DsMood,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-    DsCard(modifier = modifier, onClick = onClick, contentPadding = DsSpace.md) {
-        DsIconChip(icon = icon, mood = mood, size = 44.dp)
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = caption,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
         }
     }
 }
