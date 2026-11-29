@@ -78,9 +78,19 @@ object ContentAssetPipeline {
     fun discover(resource: GermanLearningResource): Boolean =
         !resource.preferOriginal && resource.url.startsWith("https://")
 
+    // D11 (29 Nov 2026): the id used to be two 32-bit hashes — two different
+    // URLs (or the same title on different sites) could collide and share an
+    // assetId, merging their usage evidence. It is now the SHA-256 of the URL
+    // (the same function AuthenticLessonStore.fingerprint already uses for
+    // lesson ids). New assets only: existing rows are keyed by sourceUrl (the
+    // @PrimaryKey) and keep their stored assetId — ingest() returns an
+    // existing READY row untouched and advance() never rewrites assetId — so
+    // old usage rows stay attached to the right asset. No unique index on
+    // assetId and no FK usages→assets are added: a migration touching those
+    // tables risks failing on shipped databases, and no code deletes assets,
+    // so orphan usages cannot arise.
     fun assetId(resource: GermanLearningResource): String =
-        "asset-" + Integer.toHexString(resource.url.hashCode()) + "-" +
-            Integer.toHexString(resource.title.hashCode())
+        "asset-" + AuthenticLessonStore.fingerprint(resource.url)
 
     // --- Stage 2: extraction -----------------------------------------------
 

@@ -98,8 +98,21 @@ class PersonalVocabularyRepository(
 ) {
     constructor(context: Context) : this(AppDatabase.getInstance(context.applicationContext))
     private val dao = db.savedVocabularyDao()
-    private val reviewMutex = Mutex()
     val words = dao.observeWords()
+
+    companion object {
+        // D18 (29 Nov 2026): the review mutex was per-instance, so two
+        // review() calls from different repository instances could both read
+        // the same prev state and one review was silently lost. The lock is
+        // now process-wide (MainViewModel holds the only instance in
+        // practice, but the guarantee is structural now, not incidental).
+        // The read-outside-transaction part is deliberately unchanged:
+        // moving the getSrsState read inside commitReview's @Transaction
+        // would touch the FSRS branch logic in review(), which is excluded
+        // from this lane; the process-wide mutex closes the
+        // concurrent-instance hole.
+        private val reviewMutex = Mutex()
+    }
 
     suspend fun lookup(word: String, contextSentence: String, sourceTitle: String,
         sourceUrl: String? = null, targetLanguage: String = "English"): Result<ContextualWordMeaning> = try {
@@ -133,10 +146,18 @@ class PersonalVocabularyRepository(
     catch (cancelled: CancellationException) { throw cancelled }
     catch (error: Exception) { Result.failure(error) }
 
-    /** Called only after the learner taps Save on the displayed meaning. Dedup by lemma+sense+language. */
+    /** Called only after the learner taps Save on the displayed meaning. Dedup by word+lemma+sense+language. */
     suspend fun save(meaning: ContextualWordMeaning): SavedWordSenseEntity {
         require(meaning.word.isNotBlank() && meaning.lemma.isNotBlank() && meaning.translation.isNotBlank())
-        val key = listOf(meaning.lemma, meaning.meaningDe, meaning.targetLanguage)
+        // D19 (29 Nov 2026): the dedup key used to omit the surface word
+        // form, so two different forms with the same lemma/meaning/language
+        // (different inflections, near-identical AI glosses) collided and
+        // the second save() silently returned the first word's entity.
+        // Note: words saved before this fix keep their old (word-less)
+        // key/id; re-saving one creates a second row under the new key. The
+        // old row is untouched and still reviewable — no data is lost and no
+        // migration rewrites stored keys.
+        val key = listOf(meaning.word, meaning.lemma, meaning.meaningDe, meaning.targetLanguage)
             .joinToString("|") { it.trim().lowercase(Locale.GERMAN) }
         val id = "saved-word:${AuthenticLessonStore.fingerprint(key)}"
         val entity = SavedWordSenseEntity(id, key, meaning.word, meaning.lemma, meaning.meaningDe,

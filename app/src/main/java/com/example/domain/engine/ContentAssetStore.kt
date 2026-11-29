@@ -84,8 +84,18 @@ class ContentAssetStore(private val dao: ContentAssetDao, private val now: () ->
         val ready = dao.reusable()
         if (focusSkills.isEmpty()) return ready
         return ready.filter { asset ->
-            val skills = asset.objectivesJson
-            focusSkills.any { f -> skills.contains("\"${f.name}\"") }
+            // D31 (29 Nov 2026): skill matching used to be a substring search
+            // over the serialized objectivesJson — a skill name appearing
+            // inside another string value (a vocabulary item, task text)
+            // false-positived the asset as relevant for a skill it was never
+            // mapped to. Parse the skillDomains array and match against the
+            // parsed set; malformed JSON matches nothing.
+            val domains = runCatching {
+                JSONObject(asset.objectivesJson).optJSONArray("skillDomains")
+                    ?.let { arr -> (0 until arr.length()).map { arr.optString(it) }.toSet() }
+                    ?: emptySet()
+            }.getOrDefault(emptySet())
+            focusSkills.any { it.name in domains }
         }
     }
 }
