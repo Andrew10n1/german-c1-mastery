@@ -43,7 +43,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUp
-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -134,6 +133,20 @@ fun TappableGermanText(
  * tap, and a hold past the long-press timeout still opens the governing
  * phrase, exactly as before. Contract unchanged: tap = single word,
  * long-press = auto-extended collocation.
+ *
+ * G1 follow-up (29 Nov 2026, HEAD `fe65fe90`): the `Initial`-pass observation
+ * above did NOT fix the transcript tap — `PodcastTranscriptPlayerDeviceTest`
+ * stayed red (`tappedWord` null on both devices). Root cause: in the `Initial`
+ * pass the event flows root → leaf, so the two scroll containers observe the
+ * up before this leaf does, and this detector then abandoned the tap on a
+ * consumed up (the `changedToUpIgnoreConsumed() && isConsumed` guard below)
+ * — the same failure mode `detectTapGestures` had, re-introduced one line
+ * lower. The fix observes the up in the `Main` pass (leaf → root, as
+ * `awaitFirstDown` and every Compose tap detector do): the leaf sees the up
+ * before any ancestor can consume it, so a tap is a tap. The consumed-up
+ * guard is deleted, not moved: a scroll is still excluded by the touch-slop
+ * check, and a long press by `longPressFired`. Article-reader taps are
+ * unaffected (flat layout, no ancestor consumes anything either way).
  */
 private suspend fun PointerInputScope.detectWordTapGestures(
     text: String,
@@ -157,10 +170,10 @@ private suspend fun PointerInputScope.detectWordTapGestures(
                 val waitMs = if (longPressFired) null
                     else (deadlineMs - lastEventTimeMs).coerceAtLeast(0L)
                 val event = if (waitMs == null) {
-                    awaitPointerEvent(PointerEventPass.Initial)
+                    awaitPointerEvent(PointerEventPass.Main)
                 } else {
                     withTimeoutOrNull(waitMs) {
-                        awaitPointerEvent(PointerEventPass.Initial)
+                        awaitPointerEvent(PointerEventPass.Main)
                     }
                 }
                 if (event == null) {
@@ -181,14 +194,13 @@ private suspend fun PointerInputScope.detectWordTapGestures(
                 }
                 val change = event.changes.firstOrNull { it.id == downId } ?: continue
                 lastEventTimeMs = change.uptimeMillis
-                // Compose exposes no separate "canceled" flag on a change:
-                // a pointer leaving the stream (lift or system cancel)
-                // arrives as pressed -> false. An up another gesture already
-                // consumed is the stolen-gesture case: abandon, never a tap.
-                if (change.changedToUpIgnoreConsumed() && change.isConsumed) {
-                    cancelled = true
-                    continue
-                }
+                // G1 (29 Nov 2026): no consumed-up abandonment here any
+                // more. In the Main pass this leaf observes the up before
+                // any ancestor can consume it, so a consumed up cannot
+                // arrive — and abandoning on one was the defect: it dropped
+                // transcript taps exactly when a scroll container had seen
+                // the up first. Scrolls are still excluded by the slop
+                // check below, long presses by longPressFired.
                 if ((change.position - downPosition).getDistance() > touchSlop) {
                     movedBeyondSlop = true
                 }
