@@ -14,7 +14,9 @@ import com.example.domain.engine.SceneComposition
 
 /**
  * Draws a unit's generated scene (deterministic per content id) as a hero backdrop.
- * Dark graphite ground with a lime light source, in the app's editorial style.
+ * Dark graphite ground with an amber light source (the theme accent), in the
+ * app's editorial style. (29 Nov 2026, lane E: was "lime" — corrected to the
+ * shipped amber accent; no visual change, comment only.)
  */
 @Composable
 fun GeneratedSceneCanvas(
@@ -30,7 +32,7 @@ fun GeneratedSceneCanvas(
         val w = size.width
         val h = size.height
         drawRect(ground)
-        // lime light source
+        // amber light source (the theme accent)
         drawCircle(
             color = accent.copy(alpha = accentAlpha * 0.55f),
             radius = w * 0.06f,

@@ -82,9 +82,14 @@ import com.example.ui.theme.tactilePressScale
  *
  * One design for the whole app: a premium German learning magazine crossed
  * with an intelligent coach. Obsidian canvas, graphite cards, editorial-white
- * type, one acid-lime signal color used with restraint (DsMood.PRIMARY, hero,
- * CTA only). Article surfaces read in Playfair serif (DsArticleTitle /
+ * type, one stage-amber signal color used with restraint (DsMood.PRIMARY, hero,
+ * CTA only). Article surfaces read in Spectral serif (DsArticleTitle /
  * DsReadingBody in ui/theme/Type.kt); app chrome stays sans.
+ * (29 Nov 2026, lane E: this header previously said "acid-lime" and "Playfair
+ * serif" — corrected to the shipped system, amber #E8A33D + Spectral. The
+ * spec's lime / Literata ratification is inventory gap G10 and still an
+ * owner decision; this edit decides nothing, it only stops the comment
+ * contradicting the code.)
  *
  * One brain for the whole app: every component reads [LocalVibePalette] and
  * [MaterialTheme.shapes]. Themes (Dein Stil: Standard / Zinnober / Lagune / Safran)
