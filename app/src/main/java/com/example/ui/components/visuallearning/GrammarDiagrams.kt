@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +46,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -1251,11 +1255,15 @@ data class VerbToEndModel(
 )
 
 /**
- * The motion IS the lesson: revealing step 2 swaps the clause order with a
- * slide in the direction of travel (gated on reduced motion — instant
- * under reduced motion), the verb stays amber in both states, and a drawn
- * arrow traces its path from the V2 slot to the end slot. Tapping a word
- * isolates it.
+ * The motion IS the lesson: revealing step 2 shows the subordinate clause
+ * with the finite verb as ONE travelling chip — it starts at the V2 slot
+ * (measured on the word sitting there) and glides to the end slot over
+ * `Motion.LAYOUT_MS`, along the drawn arrow that stays as the path
+ * underneath; the verb stays amber in both states. Under reduced motion
+ * the chip renders instantly in its end slot (no travel, no flash of the
+ * start state). Tapping a word isolates it.
+ *
+ * Test tag for the travelling chip: `verb_to_end_travelling_verb`.
  *
  * Test tags: `verb_to_end`, `verb_to_end_main`, `verb_to_end_subordinate`,
  * `verb_to_end_arrow`, `verb_to_end_word_<index>`.
@@ -1274,6 +1282,29 @@ fun VerbToEndDiagram(
     // so it can never dim the wrong word in the other clause.
     val subordinateShown = revealed >= 1
     var isolatedIndex by rememberSaveable(subordinateShown) { mutableStateOf<Int?>(null) }
+    // Real verb travel (29 Nov 2026): the finite verb is one chip that
+    // travels from its V2 slot to the end slot when the subordinate clause
+    // is revealed. The two slots are measured in the subordinate layout
+    // (the V2 slot is the word sitting at index 1, where the verb stood
+    // in the main clause); the chip's own rest position is the end slot.
+    // Keyed on subordinateShown so the travel replays every time the
+    // subordinate clause is revealed.
+    val verbIndex = model.subordinateClause.indexOfFirst { it.isFiniteVerb }
+    val startSlotIndex = if (model.subordinateClause.size >= 2 && verbIndex != 1) 1 else -1
+    var verbEndCentre by remember(subordinateShown) { mutableStateOf<Offset?>(null) }
+    var verbStartCentre by remember(subordinateShown) { mutableStateOf<Offset?>(null) }
+    var travelTarget by remember(subordinateShown) { mutableStateOf(0f) }
+    val travelProgress by animateFloatAsState(
+        targetValue = travelTarget,
+        animationSpec = tween(
+            durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS),
+            easing = Motion.easeEnter
+        ),
+        label = "verbTravel"
+    )
+    LaunchedEffect(verbStartCentre, verbEndCentre) {
+        if (verbStartCentre != null && verbEndCentre != null) travelTarget = 1f
+    }
     val steps = listOf(
         "Der Hauptsatz: Das Verb steht an zweiter Stelle.",
         "Die Konjunktion erscheint — das Verb wandert ans Ende.",
@@ -1367,13 +1398,68 @@ fun VerbToEndDiagram(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             model.subordinateClause.forEachIndexed { index, word ->
-                                DiagramWordChip(
-                                    word = word,
-                                    dimmed = isolatedIndex != null && isolatedIndex != index,
-                                    emphasised = word.isFiniteVerb,
-                                    onClick = { isolatedIndex = if (isolatedIndex == index) null else index },
-                                    testTag = "verb_to_end_word_$index"
-                                )
+                                val chip: @Composable () -> Unit = {
+                                    DiagramWordChip(
+                                        word = word,
+                                        dimmed = isolatedIndex != null && isolatedIndex != index,
+                                        emphasised = word.isFiniteVerb,
+                                        onClick = { isolatedIndex = if (isolatedIndex == index) null else index },
+                                        testTag = "verb_to_end_word_$index"
+                                    )
+                                }
+                                when {
+                                    index == verbIndex -> {
+                                        // The outer Box stays at the verb's end slot: its
+                                        // measured centre IS the travel destination. The
+                                        // inner chip translates from the V2 slot to here;
+                                        // the outer position never moves, so the delta
+                                        // cannot feed back into the measurement.
+                                        Box(
+                                            modifier = Modifier
+                                                .onGloballyPositioned { coordinates ->
+                                                    verbEndCentre = coordinates.positionInRoot() +
+                                                        Offset(
+                                                            coordinates.size.width / 2f,
+                                                            coordinates.size.height / 2f
+                                                        )
+                                                }
+                                                .testTag("verb_to_end_travelling_verb")
+                                        ) {
+                                            Box(
+                                                modifier = Modifier.graphicsLayer {
+                                                    val start = verbStartCentre
+                                                    val end = verbEndCentre
+                                                    if (start != null && end != null) {
+                                                        translationX = (1f - travelProgress) * (start.x - end.x)
+                                                        translationY = (1f - travelProgress) * (start.y - end.y)
+                                                        alpha = 1f
+                                                    } else {
+                                                        // Unmeasured: invisible but laid out in
+                                                        // its end slot, so the clause never
+                                                        // reflows and the first measured frame
+                                                        // starts the travel from the V2 slot
+                                                        // instead of flashing the end state.
+                                                        alpha = 0f
+                                                    }
+                                                }
+                                            ) { chip() }
+                                        }
+                                    }
+                                    index == startSlotIndex -> {
+                                        // Measurement only: the word sitting in the V2
+                                        // slot marks where the verb travels from.
+                                        Box(
+                                            modifier = Modifier.onGloballyPositioned { coordinates ->
+                                                verbStartCentre = coordinates.positionInRoot() +
+                                                    Offset(
+                                                        coordinates.size.width / 2f,
+                                                        coordinates.size.height / 2f
+                                                    )
+                                            }
+                                        ) { chip() }
+                                    }
+                                    else -> chip()
+                                }
                             }
                         }
                         // The verb's path: drawn arrow from the V2 slot to the end slot.
