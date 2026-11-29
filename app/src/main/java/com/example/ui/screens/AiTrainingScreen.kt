@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -78,23 +79,11 @@ fun AiTrainingScreen(
             // (generateAdaptiveAiDrills hands its items to startArenaSession).
             val arena = arenaState
             when {
-                drillGenState is DrillGenUiState.Error -> {
-                    Text(drillGenState.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
-                    DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
-                }
-                drillGenState is DrillGenUiState.Loading -> Text(
-                    "Der Coach stellt deine Übungen zusammen …",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                drillGenState is DrillGenUiState.Idle -> {
-                    Text(
-                        "Der Coach erstellt dir Übungen genau zu deinem häufigsten Fehlertyp — auf Basis deiner bewerteten Antworten.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                    DsGlowButton(text = "Drills generieren", onClick = onGenerateDrills, mood = DsMood.PRIMARY)
-                }
+                // (Bug scan A-09, 29 Nov 2026.) The live quiz is checked
+                // FIRST: drillGenState used to be checked before the arena,
+                // so a (re-)generation while a quiz was in progress hid the
+                // live quiz behind a loading line. Error/Loading/Idle only
+                // render when no session is running.
                 arena.mode == ArenaMode.AI_CUSTOM_DRILLS && !arena.sessionFinished -> {
                     val item = arena.currentItem
                     if (item == null) {
@@ -155,6 +144,23 @@ fun AiTrainingScreen(
                         }
                     }
                 }
+                drillGenState is DrillGenUiState.Error -> {
+                    Text(drillGenState.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                    DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
+                }
+                drillGenState is DrillGenUiState.Loading -> Text(
+                    "Der Coach stellt deine Übungen zusammen …",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                drillGenState is DrillGenUiState.Idle -> {
+                    Text(
+                        "Der Coach erstellt dir Übungen genau zu deinem häufigsten Fehlertyp — auf Basis deiner bewerteten Antworten.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                    DsGlowButton(text = "Drills generieren", onClick = onGenerateDrills, mood = DsMood.PRIMARY)
+                }
                 else -> {
                     Text("Drills abgeschlossen.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     DsGhostAction(text = "Neue Drills generieren", onClick = onGenerateDrills)
@@ -195,7 +201,9 @@ fun AiTrainingScreen(
                 }
                 is TutorStreamUiState.Error -> Text(t.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
             }
-            var question by remember { mutableStateOf("") }
+            // (Bug scan A-08, 29 Nov 2026.) The question was plain
+            // remember, so rotation discarded a half-typed question.
+            var question by rememberSaveable { mutableStateOf("") }
             OutlinedTextField(
                 value = question,
                 onValueChange = { question = it },
@@ -203,13 +211,20 @@ fun AiTrainingScreen(
                 placeholder = { Text("Deine Antwort …") },
                 textStyle = MaterialTheme.typography.bodyMedium
             )
+            // (Bug scan A-08, 29 Nov 2026.) The button was always enabled
+            // and fired a coach request with a blank question. It is
+            // disabled while the question is blank (the guard in onClick
+            // is belt-and-braces).
             DsGlowButton(
                 text = "Antworten",
                 onClick = {
-                    onAskCoach(question.trim())
-                    question = ""
+                    if (question.isNotBlank()) {
+                        onAskCoach(question.trim())
+                        question = ""
+                    }
                 },
-                mood = DsMood.PRIMARY
+                mood = DsMood.PRIMARY,
+                enabled = question.isNotBlank()
             )
         }
 
