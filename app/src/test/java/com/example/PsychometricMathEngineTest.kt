@@ -297,4 +297,64 @@ class PsychometricMathEngineTest {
             assertTrue("Retrievability must stay inside its documented clamp", values.all { it in 0.05f..1.0f })
         }
     }
+
+    @Test
+    fun urgency_is_continuous_across_band_edges() {
+        val state = SrsCardStateEntity(
+            cardId = "urgency-continuity",
+            stabilityDays = 2.4f,
+            difficulty = 5f,
+            repetitions = 3,
+            lapses = 0,
+            nextReviewAt = 0L,
+            lastQuality = 3,
+            lastReviewedAt = 0L
+        )
+        // D-07: anchors preserved from the old band values at the edges.
+        assertEquals(72f, PsychometricMathEngine.computeCustomSrsUrgency(state, 0.75f), 0.01f)
+        assertEquals(46.8f, PsychometricMathEngine.computeCustomSrsUrgency(state, 0.91f), 0.01f)
+        assertEquals(16f, PsychometricMathEngine.computeCustomSrsUrgency(state, 0.96f), 0.01f)
+        assertEquals(3f, PsychometricMathEngine.computeCustomSrsUrgency(state, 1.0f), 0.01f)
+        // No step at any edge: the old table jumped ~22 points at r = 0.91.
+        for (edge in listOf(0.75f, 0.91f, 0.96f)) {
+            val below = PsychometricMathEngine.computeCustomSrsUrgency(state, edge - 0.0001f)
+            val above = PsychometricMathEngine.computeCustomSrsUrgency(state, edge + 0.0001f)
+            assertTrue(
+                "urgency must be continuous at r=$edge (below=$below, above=$above)",
+                kotlin.math.abs(below - above) < 0.5f
+            )
+        }
+        // The lapse term is uniform: +20 for 2 lapses at every retrievability.
+        val lapsed = state.copy(lapses = 2)
+        for (r in listOf(0.5f, 0.8f, 0.95f)) {
+            assertEquals(
+                20f,
+                PsychometricMathEngine.computeCustomSrsUrgency(lapsed, r) -
+                    PsychometricMathEngine.computeCustomSrsUrgency(state, r),
+                0.01f
+            )
+        }
+    }
+
+    @Test
+    fun stability_does_not_balloon_on_a_good_review_at_full_retrievability() {
+        val now = 1_000L * 86_400_000L
+        val state = SrsCardStateEntity(
+            cardId = "fresh-card",
+            stabilityDays = 2.4f,
+            difficulty = 5f,
+            repetitions = 3,
+            lapses = 0,
+            nextReviewAt = now,
+            lastQuality = 3,
+            lastReviewedAt = now
+        )
+        // D-08: a just-reviewed card reads R = 1; the old 0.18 gain floor made
+        // stability grow ~3.9x on a Good review here.
+        val rNow = PsychometricMathEngine.computeCustomSrsRetrievability(state, now)
+        assertTrue("setup: a just-reviewed card must read R~=1 (was $rNow)", rNow > 0.99f)
+        val next = PsychometricMathEngine.computeCustomSrsNextState(state, 3, now)
+        val ratio = next.stabilityDays / state.stabilityDays
+        assertTrue("stability must not grow ~3.9x on a Good review at R~=1 (ratio=$ratio)", ratio < 1.5f)
+    }
 }

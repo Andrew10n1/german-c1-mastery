@@ -55,71 +55,70 @@ object ItemCalibration {
     data class Trial(val archetypeId: String, val difficulty: Int, val isCorrect: Boolean)
 
     fun fitArchetypeOffsets(trials: List<Trial>, meanTheta: Float): Map<String, Float> {
-        val saved = PsychometricMathEngine.archetypeBetaOffsets
-        val savedTiers = PsychometricMathEngine.tierBetaOffsets
-        try {
-            // Fit against the uncalibrated defaults so refits do not compound.
-            PsychometricMathEngine.archetypeBetaOffsets = emptyMap()
-            PsychometricMathEngine.tierBetaOffsets = FloatArray(4)
-            val byArchetype = trials.groupBy { it.archetypeId }
-            val offsets = HashMap<String, Float>()
-            for ((archetype, answers) in byArchetype) {
-                val n = answers.size
-                if (n < MIN_ANSWERS) continue
-                // An archetype is calibrated at its dominant difficulty tier.
-                val tier = answers.groupingBy { it.difficulty.coerceIn(1, 4) }
-                    .eachCount().maxByOrNull { it.value }!!.key
-                val p = answers.count { it.isCorrect }.toFloat() / n
-                val c = PsychometricMathEngine.GUESSING_FLOOR
-                val q = ((p - c) / (1f - c)).coerceIn(0.04f, 0.96f)
-                val a = PsychometricMathEngine.difficultyToDiscrimination(tier, false)
-                val bHat = meanTheta - ln(q / (1f - q)) / a
-                val raw = bHat - PsychometricMathEngine.difficultyToBeta(tier)
-                offsets[archetype] = (raw * (n / (n + SHRINKAGE))).coerceIn(-MAX_OFFSET, MAX_OFFSET)
-            }
-            return offsets
-        } finally {
-            PsychometricMathEngine.archetypeBetaOffsets = saved
-            PsychometricMathEngine.tierBetaOffsets = savedTiers
+        // D-32 (29 Nov 2026): fit against the uncalibrated defaults via explicit
+        // parameters — the old code zeroed the shared @Volatile globals and
+        // restored them in `finally`, so a concurrent caller read zeroed offsets
+        // mid-fit. This function is now pure: it reads no global and writes
+        // none; the caller installs the result in one volatile write.
+        // (The archetype offsets themselves are not read here — only the tier
+        // beta is, via the zero-offsets overload — so no archetype parameter
+        // is needed.)
+        val zeroOffsets = FloatArray(4)
+        val noDiscriminations = FloatArray(0)
+        val byArchetype = trials.groupBy { it.archetypeId }
+        val offsets = HashMap<String, Float>()
+        for ((archetype, answers) in byArchetype) {
+            val n = answers.size
+            if (n < MIN_ANSWERS) continue
+            // An archetype is calibrated at its dominant difficulty tier.
+            val tier = answers.groupingBy { it.difficulty.coerceIn(1, 4) }
+                .eachCount().maxByOrNull { it.value }!!.key
+            val p = answers.count { it.isCorrect }.toFloat() / n
+            val c = PsychometricMathEngine.GUESSING_FLOOR
+            val q = ((p - c) / (1f - c)).coerceIn(0.04f, 0.96f)
+            val a = PsychometricMathEngine.difficultyToDiscrimination(tier, false, noDiscriminations)
+            val bHat = meanTheta - ln(q / (1f - q)) / a
+            val raw = bHat - PsychometricMathEngine.difficultyToBeta(tier, zeroOffsets)
+            offsets[archetype] = (raw * (n / (n + SHRINKAGE))).coerceIn(-MAX_OFFSET, MAX_OFFSET)
         }
+        return offsets
     }
 
     fun fitDiscriminations(trials: List<Trial>, meanTheta: Float): FloatArray {
-        val savedTiers = PsychometricMathEngine.tierBetaOffsets
-        try {
-            PsychometricMathEngine.tierBetaOffsets = FloatArray(4)
-            val fitted = FloatArray(4)
-            for (tier in 1..4) {
-                val tierAnswers = trials.filter { it.difficulty.coerceIn(1, 4) == tier }
-                val n = tierAnswers.size
-                if (n < MIN_DISCRIMINATION_ANSWERS) continue
-                // With a single accuracy per tier the logit slope is not identifiable from
-                // anonymous answers; the observable proxy is the spread of per-archetype
-                // accuracies inside the tier: a discriminating tier shows archetype
-                // accuracies spread across the 0..1 range, a flat tier does not.
-                val nTotal = n.toFloat()
-                val archAccuracies = tierAnswers.groupBy { it.archetypeId }
-                    .mapNotNull { (_, answers) ->
-                        val m = answers.size
-                        if (m < 3) null else answers.count { it.isCorrect }.toFloat() / m
-                    }
-                if (archAccuracies.size < 3) continue
-                val spread = (archAccuracies.max() - archAccuracies.min())
-                // slope proxy: a tier whose items spread learners over the full 0..1 range at
-                // fixed theta behaves like a low-discrimination tier (its variance is item,
-                // not ability). Map spread [0.15..0.85] -> a [MAX_A..MIN_A].
-                val normalized = ((spread - 0.15f) / (0.85f - 0.15f)).coerceIn(0f, 1f)
-                val aSpread = MAX_A - normalized * (MAX_A - MIN_A)
-                val raw = aSpread
-                fitted[tier - 1] = (raw * (n / (nTotal + DISCRIMINATION_SHRINKAGE)) +
-                    PsychometricMathEngine.difficultyToDiscrimination(tier, false) *
-                    (DISCRIMINATION_SHRINKAGE / (nTotal + DISCRIMINATION_SHRINKAGE)))
-                    .coerceIn(MIN_A, MAX_A)
-            }
-            return fitted
-        } finally {
-            PsychometricMathEngine.tierBetaOffsets = savedTiers
+        // D-32 (29 Nov 2026): no global mutation — the old code zeroed the shared
+        // tier offsets (which this fit never even reads) and restored them in
+        // `finally`. The shrink target is the hardcoded default discrimination,
+        // passed explicitly as an empty array.
+        val noDiscriminations = FloatArray(0)
+        val fitted = FloatArray(4)
+        for (tier in 1..4) {
+            val tierAnswers = trials.filter { it.difficulty.coerceIn(1, 4) == tier }
+            val n = tierAnswers.size
+            if (n < MIN_DISCRIMINATION_ANSWERS) continue
+            // With a single accuracy per tier the logit slope is not identifiable from
+            // anonymous answers; the observable proxy is the spread of per-archetype
+            // accuracies inside the tier: a discriminating tier shows archetype
+            // accuracies spread across the 0..1 range, a flat tier does not.
+            val nTotal = n.toFloat()
+            val archAccuracies = tierAnswers.groupBy { it.archetypeId }
+                .mapNotNull { (_, answers) ->
+                    val m = answers.size
+                    if (m < 3) null else answers.count { it.isCorrect }.toFloat() / m
+                }
+            if (archAccuracies.size < 3) continue
+            val spread = (archAccuracies.max() - archAccuracies.min())
+            // slope proxy: a tier whose items spread learners over the full 0..1 range at
+            // fixed theta behaves like a low-discrimination tier (its variance is item,
+            // not ability). Map spread [0.15..0.85] -> a [MAX_A..MIN_A].
+            val normalized = ((spread - 0.15f) / (0.85f - 0.15f)).coerceIn(0f, 1f)
+            val aSpread = MAX_A - normalized * (MAX_A - MIN_A)
+            val raw = aSpread
+            fitted[tier - 1] = (raw * (n / (nTotal + DISCRIMINATION_SHRINKAGE)) +
+                PsychometricMathEngine.difficultyToDiscrimination(tier, false, noDiscriminations) *
+                (DISCRIMINATION_SHRINKAGE / (nTotal + DISCRIMINATION_SHRINKAGE)))
+                .coerceIn(MIN_A, MAX_A)
         }
+        return fitted
     }
 }
 

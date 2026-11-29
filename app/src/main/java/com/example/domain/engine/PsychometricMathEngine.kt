@@ -156,9 +156,17 @@ object PsychometricMathEngine {
         else -> 1.40f
     }
 
-    fun difficultyToBeta(difficultyTier: Int): Float {
+    fun difficultyToBeta(difficultyTier: Int): Float =
+        difficultyToBeta(difficultyTier, tierBetaOffsets)
+
+    /**
+     * Beta against explicitly supplied tier offsets (D-32, 29 Nov 2026): the
+     * calibration fitters pass a zero array here to fit against the
+     * uncalibrated defaults, instead of zeroing the shared global.
+     */
+    fun difficultyToBeta(difficultyTier: Int, offsets: FloatArray): Float {
         val tier = difficultyTier.coerceIn(1, 4)
-        return defaultBeta(tier) + tierBetaOffsets[tier - 1]
+        return defaultBeta(tier) + (offsets.getOrNull(tier - 1) ?: 0f)
     }
 
     fun probabilityAtMastery(mastery: Float, difficultyTier: Int, isAiSurgical: Boolean = false): Float {
@@ -226,22 +234,34 @@ object PsychometricMathEngine {
         return posteriorMean.coerceIn(15f, 99f) to sqrt(posteriorVariance).coerceIn(4.5f, 26.5f)
     }
 
-    fun difficultyToDiscrimination(difficultyTier: Int, isAiSurgical: Boolean): Float {
+    fun difficultyToDiscrimination(difficultyTier: Int, isAiSurgical: Boolean): Float =
+        difficultyToDiscrimination(difficultyTier, isAiSurgical, tierDiscriminations)
+
+    /**
+     * Discrimination against explicitly supplied fitted values (D-32, 29 Nov
+     * 2026): the calibration fitters pass an empty array to force the
+     * hardcoded defaults, instead of relying on (or mutating) the shared
+     * global. `isAiSurgical` is accepted for signature compatibility; AI
+     * items get no extra discrimination — they are unreviewed and must not
+     * count as more informative than curated items.
+     */
+    fun difficultyToDiscrimination(
+        difficultyTier: Int,
+        isAiSurgical: Boolean,
+        discriminations: FloatArray
+    ): Float {
         val tier = difficultyTier.coerceIn(1, 4)
         // Fitted per-tier discriminations take precedence. They are fitted per whole tier;
-        // fractional difficulties interpolate them in probabilityAtDifficulty. AI-generated
-        // items get no extra discrimination: they are unreviewed and must not count as more
-        // informative than curated items.
-        if (tierDiscriminations.size == 4 && tierDiscriminations[tier - 1] > 0f) {
-            return tierDiscriminations[tier - 1]
+        // fractional difficulties interpolate them in probabilityAtDifficulty.
+        if (discriminations.size == 4 && discriminations[tier - 1] > 0f) {
+            return discriminations[tier - 1]
         }
-        val baseA = when (tier) {
+        return when (tier) {
             1 -> 1.15f
             2 -> 1.30f
             3 -> 1.48f
             else -> 1.62f
         }
-        return baseA
     }
 
     fun masteryToTheta(mastery: Float): Float = (mastery - 50f) / 22f
@@ -422,18 +442,28 @@ object PsychometricMathEngine {
     /**
      * Desirable-Difficulty Urgency Curve:
      * Peaks sharply as retrievability approaches and drops below the 90% retention cliff.
+     *
+     * D-07 (29 Nov 2026): continuous piecewise-linear in retrievability. The
+     * old step table jumped at every band edge (46.8 -> 25 at r = 0.91,
+     * 16 -> 3 at r = 0.96), so a card could lose most of its urgency from a
+     * negligible retrievability change. The anchors preserve the old band
+     * values at the edges (0.75 -> 72, 0.91 -> 46.8, 0.96 -> 16, 1.0 -> 3)
+     * and the original slope of 85 below 0.75; the slopes between anchors are
+     * (next anchor - anchor) / (next edge - edge). The lapse term is uniform
+     * (10 per lapse) instead of jumping 14 -> 10 -> 0 between bands.
      */
     fun computeCustomSrsUrgency(
         state: SrsCardStateEntity?,
         retrievability: Float
     ): Float {
         if (state == null) return 38f
-        val deficit = (targetRetention.coerceIn(0.72f, 0.97f) - retrievability)
+        val lapseTerm = state.lapses * 10f
         return when {
-            retrievability <= 0.75f -> 72f + (0.75f - retrievability) * 85f + state.lapses * 14f
-            retrievability <= 0.91f -> 48f + deficit * 120f + state.lapses * 10f
-            retrievability <= 0.96f -> 16f + (0.96f - retrievability) * 180f
-            else -> 3f // Freshly consolidated -> very low marginal ROI right now
+            retrievability <= 0.75f -> 72f + (0.75f - retrievability) * 85f + lapseTerm
+            retrievability <= 0.91f -> 72f + (retrievability - 0.75f) * -157.5f + lapseTerm
+            retrievability <= 0.96f -> 46.8f + (retrievability - 0.91f) * -616f + lapseTerm
+            // Freshly consolidated -> very low marginal ROI right now; never below 3.
+            else -> (16f + (retrievability - 0.96f) * -325f).coerceAtLeast(3f) + lapseTerm
         }
     }
 
@@ -484,7 +514,10 @@ object PsychometricMathEngine {
             val hardPenalty = if (q == 2) 0.58f else 1.0f
             val easyBonus = if (q == 4) 1.38f else 1.0f
             val retrievabilityGain = exp(0.82f * (1f - rNow)) - 1f
-            val growth = 1f + 3.1f * (11f - nextD) * prevS.pow(-0.18f) * retrievabilityGain.coerceAtLeast(0.18f) * hardPenalty * easyBonus
+            // D-08: the old 0.18 floor on the gain made stability grow ~2.8-3.9x
+            // even at retrievability ~= 1 (gain ~= 0). A just-reviewed card
+            // needs only a small stability bump, not a near-quadrupling.
+            val growth = 1f + 3.1f * (11f - nextD) * prevS.pow(-0.18f) * retrievabilityGain.coerceAtLeast(0.02f) * hardPenalty * easyBonus
             (prevS * growth).coerceIn(0.5f, 120f)
         }
 
@@ -584,25 +617,26 @@ object IrtCalibration {
     const val MAX_OFFSET = 0.6f
 
     fun fitTierOffsets(answers: List<Pair<Int, Boolean>>, meanTheta: Float): FloatArray {
+        // D-32 (29 Nov 2026): fit against the uncalibrated defaults via explicit
+        // parameters — zero offsets and no fitted discriminations. The old code
+        // zeroed the shared @Volatile globals and restored them in `finally`, so
+        // a concurrent caller (e.g. a plan build during `recalibrateIrt`) read
+        // zeroed offsets mid-fit. This function is now pure: it reads no global
+        // and writes none; the caller installs the result in one volatile write.
+        val zeroOffsets = FloatArray(4)
+        val noDiscriminations = FloatArray(0)
         val offsets = FloatArray(4)
-        val saved = PsychometricMathEngine.tierBetaOffsets
-        try {
-            // Fit against the uncalibrated defaults so refits do not compound.
-            PsychometricMathEngine.tierBetaOffsets = FloatArray(4)
-            for (tier in 1..4) {
-                val tierAnswers = answers.filter { it.first.coerceIn(1, 4) == tier }
-                val n = tierAnswers.size
-                if (n < MIN_ANSWERS) continue
-                val p = tierAnswers.count { it.second }.toFloat() / n
-                val c = PsychometricMathEngine.GUESSING_FLOOR
-                val q = ((p - c) / (1f - c)).coerceIn(0.04f, 0.96f)
-                val a = PsychometricMathEngine.difficultyToDiscrimination(tier, false)
-                val bHat = meanTheta - ln(q / (1f - q)) / a
-                val raw = bHat - PsychometricMathEngine.difficultyToBeta(tier)
-                offsets[tier - 1] = (raw * (n / (n + SHRINKAGE))).coerceIn(-MAX_OFFSET, MAX_OFFSET)
-            }
-        } finally {
-            PsychometricMathEngine.tierBetaOffsets = saved
+        for (tier in 1..4) {
+            val tierAnswers = answers.filter { it.first.coerceIn(1, 4) == tier }
+            val n = tierAnswers.size
+            if (n < MIN_ANSWERS) continue
+            val p = tierAnswers.count { it.second }.toFloat() / n
+            val c = PsychometricMathEngine.GUESSING_FLOOR
+            val q = ((p - c) / (1f - c)).coerceIn(0.04f, 0.96f)
+            val a = PsychometricMathEngine.difficultyToDiscrimination(tier, false, noDiscriminations)
+            val bHat = meanTheta - ln(q / (1f - q)) / a
+            val raw = bHat - PsychometricMathEngine.difficultyToBeta(tier, zeroOffsets)
+            offsets[tier - 1] = (raw * (n / (n + SHRINKAGE))).coerceIn(-MAX_OFFSET, MAX_OFFSET)
         }
         return offsets
     }

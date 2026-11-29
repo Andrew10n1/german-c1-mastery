@@ -557,4 +557,45 @@ class PrecisionCalibrationTest {
         assertEquals(2, report.repairRequests)
         assertEquals(0, report.sprintRequests)
     }
+
+    @Test
+    fun `fitting archetype offsets and discriminations ignores previously fitted globals`() {
+        // D-32: same contract as fitTierOffsets — the fitters must be pure
+        // functions of their inputs and never write the shared globals.
+        val trials = List(30) { ItemCalibration.Trial("weaker_genitive", 2, true) } +
+            List(30) { ItemCalibration.Trial("other", 2, false) } +
+            List(30) { ItemCalibration.Trial("third", 2, it % 2 == 0) }
+        PsychometricMathEngine.tierBetaOffsets = floatArrayOf(0.5f, -0.4f, 0.3f, -0.2f)
+        PsychometricMathEngine.archetypeBetaOffsets = mapOf("weaker_genitive" to 0.5f, "other" to -0.5f)
+        PsychometricMathEngine.tierDiscriminations = floatArrayOf(2.0f, 2.0f, 2.0f, 2.0f)
+        try {
+            val archetypes = ItemCalibration.fitArchetypeOffsets(trials, meanTheta = 0.4f)
+            val discriminations = ItemCalibration.fitDiscriminations(trials, meanTheta = 0.4f)
+            assertTrue(
+                "archetype fit must not mutate the shared tier offsets",
+                PsychometricMathEngine.tierBetaOffsets.contentEquals(floatArrayOf(0.5f, -0.4f, 0.3f, -0.2f))
+            )
+            assertTrue(
+                "archetype fit must not mutate the shared archetype offsets",
+                PsychometricMathEngine.archetypeBetaOffsets == mapOf("weaker_genitive" to 0.5f, "other" to -0.5f)
+            )
+            assertTrue(
+                "discrimination fit must not mutate the shared discriminations",
+                PsychometricMathEngine.tierDiscriminations.contentEquals(floatArrayOf(2.0f, 2.0f, 2.0f, 2.0f))
+            )
+            resetEngineState()
+            val refittedArchetypes = ItemCalibration.fitArchetypeOffsets(trials, meanTheta = 0.4f)
+            val refittedDiscriminations = ItemCalibration.fitDiscriminations(trials, meanTheta = 0.4f)
+            assertEquals(
+                "archetype fit must depend only on the trials, not on previously fitted globals",
+                refittedArchetypes, archetypes
+            )
+            assertTrue(
+                "discrimination fit must depend only on the trials, not on previously fitted globals",
+                refittedDiscriminations.contentEquals(discriminations)
+            )
+        } finally {
+            resetEngineState()
+        }
+    }
 }
