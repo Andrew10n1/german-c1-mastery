@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -167,7 +168,10 @@ fun semanticMapLayout(
     val grouped = groupSemanticNodes(nodes)
     val placements = mutableListOf<SemanticNodePlacement>()
     for ((relation, group) in grouped) {
-        val sector = sectorAngleDeg.getValue(relation)
+        // P2-15 (29 Nov 2026): getValue() threw NoSuchElementException at
+        // draw time if SemanticRelation ever grew a fifth value; an unknown
+        // relation now falls back to the SYNONYM sector instead of crashing.
+        val sector = sectorAngleDeg[relation] ?: -60.0
         group.forEachIndexed { index, node ->
             val spread = if (group.size == 1) 0.0 else (index - (group.size - 1) / 2.0) * 22.0
             val angleRad = (sector + spread) * PI / 180.0
@@ -223,6 +227,28 @@ fun SemanticMap(
             return@DsCard
         }
         val grouped = remember(data.nodes) { groupSemanticNodes(data.nodes) }
+        // P2-15 (29 Nov 2026): the three Paints used to be allocated inside
+        // the draw lambda on every draw. They are created once per palette
+        // here; only textSize (which needs the canvas size) is set per draw.
+        val edgePaint = remember(palette) {
+            Paint().apply {
+                color = palette.textSecondary.toArgb()
+                textAlign = Paint.Align.CENTER
+            }
+        }
+        val centrePaint = remember(palette) {
+            Paint().apply {
+                color = palette.onPrimaryAccent.toArgb()
+                textAlign = Paint.Align.CENTER
+                isFakeBoldText = true
+            }
+        }
+        val wordPaint = remember(palette) {
+            Paint().apply {
+                color = palette.textPrimary.toArgb()
+                textAlign = Paint.Align.CENTER
+            }
+        }
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -236,22 +262,9 @@ fun SemanticMap(
                 }
         ) {
             val layout = semanticMapLayout(data.nodes, size.width, size.height)
-            val edgePaint = Paint().apply {
-                color = palette.textSecondary.toArgb()
-                textSize = size.minDimension * 0.032f
-                textAlign = Paint.Align.CENTER
-            }
-            val centrePaint = Paint().apply {
-                color = palette.onPrimaryAccent.toArgb()
-                textSize = size.minDimension * 0.045f
-                textAlign = Paint.Align.CENTER
-                isFakeBoldText = true
-            }
-            val wordPaint = Paint().apply {
-                color = palette.textPrimary.toArgb()
-                textSize = size.minDimension * 0.038f
-                textAlign = Paint.Align.CENTER
-            }
+            edgePaint.textSize = size.minDimension * 0.032f
+            centrePaint.textSize = size.minDimension * 0.045f
+            wordPaint.textSize = size.minDimension * 0.038f
             // Edges first, then shapes on top; edges carry the relation label.
             for (placement in layout.placements) {
                 drawLine(
@@ -265,16 +278,33 @@ fun SemanticMap(
                     (layout.center.y + placement.center.y) / 2f
                 )
                 drawIntoCanvas { canvas ->
+                    // P2-15 (29 Nov 2026): the label used to sit ON the edge
+                    // line, so the line struck through its own text. A small
+                    // surface chip behind the text keeps it readable.
+                    val label = placement.node.relation.labelDe
+                    val labelWidth = edgePaint.measureText(label)
+                    drawRoundRect(
+                        color = palette.elevatedSurface,
+                        topLeft = Offset(
+                            mid.x - labelWidth / 2f - 4f,
+                            mid.y - edgePaint.textSize * 0.75f
+                        ),
+                        size = Size(labelWidth + 8f, edgePaint.textSize * 1.1f),
+                        cornerRadius = CornerRadius(4f)
+                    )
                     canvas.nativeCanvas.drawText(
-                        placement.node.relation.labelDe, mid.x, mid.y, edgePaint
+                        label, mid.x, mid.y, edgePaint
                     )
                 }
             }
             // Centre: amber disc with the headword (truncated, never clipped).
             drawCircle(color = palette.primaryAccent, radius = layout.centerRadiusPx, center = layout.center)
             drawIntoCanvas { canvas ->
+                // P2-15 (29 Nov 2026): drawText positions the BASELINE, so
+                // the headword used to render half a text height too low.
                 canvas.nativeCanvas.drawText(
-                    data.headword.take(18), layout.center.x, layout.center.y, centrePaint
+                    data.headword.take(18), layout.center.x,
+                    layout.center.y + centrePaint.textSize * 0.35f, centrePaint
                 )
             }
             // Related words: one shape per relation, word underneath.
@@ -409,8 +439,13 @@ enum class CollocationPattern(val labelDe: String) {
         fun fromTypeDe(typeDe: String?): CollocationPattern {
             val label = typeDe?.trim()?.lowercase() ?: return OTHER
             return when {
-                "nomen-verb" in label || "nomen_verb" in label -> VERB_NOUN
+                "nomen-verb" in label || "nomen_verb" in label ||
+                    "verb-nomen" in label || "verb_nomen" in label -> VERB_NOUN
                 "adjektiv" in label -> ADJECTIVE_NOUN
+                // B-P1-4 (29 Nov 2026): verb-first labels ("Verb-Nomen-…")
+                // contain a noun component, so they are VERB_NOUN — the old
+                // startsWith("verb") fallback misfiled them as VERB_ADVERB.
+                "nomen" in label && label.startsWith("verb") -> VERB_NOUN
                 label.startsWith("verb") -> VERB_ADVERB
                 else -> OTHER
             }
@@ -468,7 +503,7 @@ fun CollocationWeb(
     onNodeClick: (CollocationWebNode) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    var expandedExpression by remember { mutableStateOf<String?>(null) }
+    var expandedExpression by rememberSaveable { mutableStateOf<String?>(null) }
     DsCard(modifier = modifier.testTag("collocation_web")) {
         Text(
             text = "KOLLOKATIONEN",
@@ -619,7 +654,11 @@ fun WordFormation(
     onMorphemeClick: (Morpheme) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    var selected by remember { mutableStateOf<Morpheme?>(null) }
+    // P2-4 (29 Nov 2026): Morpheme is not saveable, so the saved state is
+    // the selected morpheme's text (also the chip testTag identity); the
+    // object is derived back from the data on each composition.
+    var selectedText by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected = data.morphemes.firstOrNull { it.text == selectedText }
     DsCard(modifier = modifier.testTag("word_formation")) {
         Text(
             text = "WORTBILDUNG",
@@ -664,7 +703,7 @@ fun WordFormation(
                         .heightIn(min = 48.dp)
                         .testTag("morpheme_chip_${morpheme.text}")
                         .clickable {
-                            selected = if (isSelected) null else morpheme
+                            selectedText = if (isSelected) null else morpheme.text
                             onMorphemeClick(morpheme)
                         },
                     shape = RoundedCornerShape(DsSpace.md),
