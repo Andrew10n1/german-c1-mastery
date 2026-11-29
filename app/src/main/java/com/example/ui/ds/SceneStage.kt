@@ -7,13 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -22,7 +15,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntSize
@@ -30,9 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.VisualSceneType
 import com.example.ui.components.ImageCredit
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.Motion
 import com.example.ui.theme.edgeVignette
 import kotlin.math.cos
 import kotlin.math.sin
@@ -40,15 +30,18 @@ import kotlin.math.sin
 /**
  * Focus Stage scene stage (item 1 of the immersion delta): every scene type
  * renders as a full-bleed key-art stage behind the beat, in the app's existing
- * illustration style, with a slow parallax drift and a quiet per-scene motif
- * drawn in code. The image provider for new art was unavailable at build time,
- * so the stages map onto the full set of existing paintings and photo plates
- * (chapter_stage0-6, img_visual_*, img_*), plus a code-drawn motif and tonal
- * grade that make the two shared paintings visually distinct. This is staging
- * and coverage of the existing cast and style, not a new look.
+ * illustration style, with a quiet per-scene motif drawn in code. The image
+ * provider for new art was unavailable at build time, so the stages map onto
+ * the full set of existing paintings and photo plates (chapter_stage0-6,
+ * img_visual_*, img_*), plus a code-drawn motif and tonal grade that make the
+ * two shared paintings visually distinct. This is staging and coverage of the
+ * existing cast and style, not a new look.
  *
- * Parallax respects the system reduced-motion setting and renders statically
- * when it is on (item 19/21 contract).
+ * The key art is static (29 Nov 2026, motion rework, recon-opening-motion
+ * §B2-5, §C2): the 12-second infinite parallax drift is removed — it taught
+ * nothing and moved forever behind text the learner was reading. The 29 Nov
+ * pass already deleted the glow and drift particles for exactly this reason;
+ * the drift was the same class of motion, still shipping. Scrim + motif stay.
  */
 
 /** Full key-art mapping: every scene type has its own stage base painting. */
@@ -92,33 +85,8 @@ fun sceneKeyArtCredit(sceneType: VisualSceneType): String? = when (sceneType) {
     else -> null
 }
 
-/** Slow horizontal drift of the key art behind the content. */
-@Composable
-fun Modifier.sceneStageParallax(): Modifier {
-    val reducedMotion = LocalReducedMotion.current
-    if (reducedMotion) return this
-    val transition = rememberInfiniteTransition(label = "sceneStageDrift")
-    val phase by transition.animateFloat(
-        initialValue = -1f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = Motion.SCENE_DRIFT_MS,
-                easing = LinearEasing
-            ),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "sceneStagePhase"
-    )
-    return graphicsLayer {
-        translationX = phase * 14f
-        scaleX = 1.06f
-        scaleY = 1.06f
-    }
-}
-
 /**
- * Full-bleed scene stage: key art, parallax drift, gradient scrim into the
+ * Full-bleed scene stage: static key art, gradient scrim into the
  * stage-night canvas, vignette, and the per-scene motif in the corner.
  */
 @Composable
@@ -141,7 +109,6 @@ fun SceneStageBackdrop(
             modifier = Modifier
                 .fillMaxSize()
                 .clipToBounds()
-                .sceneStageParallax()
         )
         // Scrim: keeps text on the stage readable while the art stays visible.
         // 28 Nov 2026 (worker A): the scrim colour is the canvasBg token, not
