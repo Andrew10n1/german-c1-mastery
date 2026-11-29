@@ -14,10 +14,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -42,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +60,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -77,22 +83,27 @@ fun AmbientVibeBackdrop(
     val palette = LocalVibePalette.current
     val glowScale = palette.visualStyle.glowAlphaScale
     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val drift = if (reducedMotion) {
-        0f
-    } else {
-        val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
-        atmosphere.animateFloat(
-            initialValue = -1f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 28_000, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "ambientDrift"
-        ).value
-    }
-    val glow = accentColor?.copy(alpha = (if (palette.isDark) 0.16f else 0.08f) * glowScale)
-        ?: palette.ambientGlow.copy(alpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f))
+    // The transition is remembered unconditionally (P2-5): it used to live
+    // in the else branch only, so the slot count changed if reduced motion
+    // flipped.
+    val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
+    val animatedDrift by atmosphere.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 28_000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "ambientDrift"
+    )
+    val drift = if (reducedMotion) 0f else animatedDrift
+    // One glow formula for both branches (P2-19): the accent branch used to
+    // hardcode 0.16f/0.08f, which duplicates the default ambientGlow alpha but
+    // diverges from the dark palette's 0.102f — the same backdrop glowed
+    // differently depending on whether a caller passed an accent colour.
+    val glowAlpha = (palette.ambientGlow.alpha * glowScale).coerceAtMost(1f)
+    val glow = accentColor?.copy(alpha = glowAlpha)
+        ?: palette.ambientGlow.copy(alpha = glowAlpha)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -211,30 +222,29 @@ fun PulsingStatusDot(
     modifier: Modifier = Modifier
 ) {
     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val (alpha, scale) = if (reducedMotion) {
-        1f to 1f
-    } else {
-        val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
-        val alpha by inf.animateFloat(
-            initialValue = 0.45f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(900, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "dotAlpha"
-        )
-        val scale by inf.animateFloat(
-            initialValue = 0.85f,
-            targetValue = 1.15f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(900, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "dotScale"
-        )
-        alpha to scale
-    }
+    // Both animations are remembered unconditionally (P2-5): they used to
+    // live in the else branch only, so the slot count changed if reduced
+    // motion flipped.
+    val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
+    val animatedAlpha by inf.animateFloat(
+        initialValue = 0.45f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "dotAlpha"
+    )
+    val animatedScale by inf.animateFloat(
+        initialValue = 0.85f,
+        targetValue = 1.15f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "dotScale"
+    )
+    val (alpha, scale) = if (reducedMotion) 1f to 1f else animatedAlpha to animatedScale
 
     Box(
         modifier = modifier
@@ -257,7 +267,6 @@ fun SegmentedPillMenu(
     testTagPrefix: String = "segmented_tab"
 ) {
     val palette = LocalVibePalette.current
-    val haptic = LocalHapticFeedback.current
     val count = options.size.coerceAtLeast(1)
     val safeIndex = selectedIndex.coerceIn(0, count - 1)
     // Reduced motion (29 Nov 2026, lane E): the indicator and label colours
@@ -296,41 +305,74 @@ fun SegmentedPillMenu(
                     .background(palette.primaryAccent)
             )
 
-            Row(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .selectableGroup()
+            ) {
                 options.forEachIndexed { idx, label ->
-                    val selected = idx == safeIndex
-                    val textColor by animateColorAsState(
-                        targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
-                        animationSpec = tween(reducedDuration(reducedMotion, 220), easing = FastOutSlowInEasing),
-                        label = "segLabel_$idx"
-                    )
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clip(DsShape.pill)
-                            .clickable {
-                                if (!selected) {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelect(idx)
-                                }
-                            }
-                            .testTag("${testTagPrefix}_$idx"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
-                            ),
-                            color = textColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                    key(idx) {
+                        SegmentedPillOption(
+                            label = label,
+                            selected = idx == safeIndex,
+                            onSelect = { onSelect(idx) },
+                            testTag = "${testTagPrefix}_$idx"
                         )
                     }
                 }
             }
         }
+    }
+}
+
+/**
+ * One segment of [SegmentedPillMenu]. A keyed child (P2-16): the label-colour
+ * animation used to be remembered inside the options loop, so a list-size
+ * change across recompositions shifted the slot table. The item is
+ * `selectable`, so TalkBack announces which segment is selected.
+ */
+@Composable
+private fun RowScope.SegmentedPillOption(
+    label: String,
+    selected: Boolean,
+    onSelect: () -> Unit,
+    testTag: String
+) {
+    val palette = LocalVibePalette.current
+    val haptic = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
+    val textColor by animateColorAsState(
+        targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
+        animationSpec = tween(reducedDuration(reducedMotion, 220), easing = FastOutSlowInEasing),
+        label = "segLabel"
+    )
+    Box(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(DsShape.pill)
+            .selectable(
+                selected = selected,
+                onClick = {
+                    if (!selected) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onSelect()
+                    }
+                },
+                role = Role.Tab
+            )
+            .testTag(testTag),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
+            ),
+            color = textColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -355,11 +397,9 @@ fun FloatingDockNavigationBar(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val haptic = LocalHapticFeedback.current
-    val activeIdx = destinations.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
-    // Reduced motion (29 Nov 2026, lane E): the active pill and label tints
-    // switch instantly instead of cross-fading over 220–240 ms.
-    val reducedMotion = LocalReducedMotion.current
+    // -1 when the route matches no destination (B-P1-9): no tab is selected
+    // instead of wrongly highlighting the first one.
+    val activeIdx = destinations.indexOfFirst { it.route == currentRoute }
 
     // Docked editorial bar (26 Nov 2026 redesign, Instinct): edge-to-edge surface,
     // accent hairline on top, icon sits in a pill indicator, label always visible.
@@ -387,77 +427,111 @@ fun FloatingDockNavigationBar(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .padding(horizontal = 8.dp, vertical = 8.dp)
-                .height(60.dp),
+                .height(60.dp)
+                .selectableGroup(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             destinations.forEachIndexed { idx, dest ->
-                val selected = idx == activeIdx
-                val pillAlpha by animateFloatAsState(
-                    targetValue = if (selected) 1f else 0f,
-                    animationSpec = tween(reducedDuration(reducedMotion, 240)),
-                    label = "dockPill_$idx"
-                )
-                val itemTint by animateColorAsState(
-                    targetValue = if (selected) palette.onPrimaryAccent else palette.textSecondary,
-                    animationSpec = tween(reducedDuration(reducedMotion, 220)),
-                    label = "dockTint_$idx"
-                )
-                val labelTint by animateColorAsState(
-                    targetValue = if (selected) palette.textPrimary else palette.textSecondary,
-                    animationSpec = tween(reducedDuration(reducedMotion, 220)),
-                    label = "dockLabel_$idx"
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .minimumInteractiveComponentSize()
-                        .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
-                        .clickable {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelect(dest.route)
-                        }
-                        .testTag(dest.testTag),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .width(52.dp)
-                            .height(30.dp)
-                            .clip(CircleShape)
-                            .background(palette.primaryAccent.copy(alpha = pillAlpha)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                            contentDescription = dest.label,
-                            tint = itemTint,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        if (dest.badge) {
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .padding(top = 3.dp, end = 8.dp)
-                                    .size(8.dp)
-                                    .clip(CircleShape)
-                                    .background(palette.goldAccent)
-                            )
-                        }
-                    }
-                    Text(
-                        text = dest.label,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                        ),
-                        color = labelTint,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 3.dp)
+                key(idx) {
+                    DockItem(
+                        dest = dest,
+                        selected = idx == activeIdx,
+                        onSelect = { onSelect(dest.route) }
                     )
                 }
             }
         }
+    }
+}
+
+/**
+ * One dock destination. A keyed child (P2-16): the pill/tint animations used
+ * to be remembered inside the destinations loop, so a list-size change
+ * across recompositions shifted the slot table. The item is `selectable`,
+ * so TalkBack announces which destination is selected, and the badge is
+ * announced via stateDescription (the gold dot itself carries no semantics).
+ */
+@Composable
+private fun RowScope.DockItem(
+    dest: DockDestinationSpec,
+    selected: Boolean,
+    onSelect: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val haptic = LocalHapticFeedback.current
+    // Reduced motion (29 Nov 2026, lane E): the active pill and label tints
+    // switch instantly instead of cross-fading over 220–240 ms.
+    val reducedMotion = LocalReducedMotion.current
+    val pillAlpha by animateFloatAsState(
+        targetValue = if (selected) 1f else 0f,
+        animationSpec = tween(reducedDuration(reducedMotion, 240)),
+        label = "dockPill"
+    )
+    val itemTint by animateColorAsState(
+        targetValue = if (selected) palette.onPrimaryAccent else palette.textSecondary,
+        animationSpec = tween(reducedDuration(reducedMotion, 220)),
+        label = "dockTint"
+    )
+    val labelTint by animateColorAsState(
+        targetValue = if (selected) palette.textPrimary else palette.textSecondary,
+        animationSpec = tween(reducedDuration(reducedMotion, 220)),
+        label = "dockLabel"
+    )
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .minimumInteractiveComponentSize()
+            .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
+            .selectable(
+                selected = selected,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onSelect()
+                },
+                role = Role.Tab
+            )
+            .semantics {
+                if (dest.badge) stateDescription = "Wiederholung fällig"
+            }
+            .testTag(dest.testTag),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .width(52.dp)
+                .height(30.dp)
+                .clip(CircleShape)
+                .background(palette.primaryAccent.copy(alpha = pillAlpha)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                contentDescription = dest.label,
+                tint = itemTint,
+                modifier = Modifier.size(22.dp)
+            )
+            if (dest.badge) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 3.dp, end = 8.dp)
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(palette.goldAccent)
+                )
+            }
+        }
+        Text(
+            text = dest.label,
+            style = MaterialTheme.typography.labelSmall.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            ),
+            color = labelTint,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 3.dp)
+        )
     }
 }
