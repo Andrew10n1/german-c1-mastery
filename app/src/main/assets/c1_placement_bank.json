@@ -1,8 +1,8 @@
 {
   "provenance": {
     "created": "2026-11-26",
-    "purpose": "Pre-course placement (master-spec §1). Items are hand-authored for this bank; each targets one C1 grammar pillar at a stated difficulty tier. Serves PlacementEngine; no external source claims.",
-    "scoring": "Initial calibration requires at least two answered items in each of the six C1 grammar pillars. The result is a grammar starting profile, not a general CEFR placement."
+    "purpose": "Pre-course placement (master-spec §1). Items are hand-authored for this bank; each targets one C1 pillar at a stated difficulty tier. Serves PlacementEngine; no external source claims.",
+    "scoring": "Initial calibration requires at least two answered items in each of the eight C1 pillars. The result is a grammar starting profile, not a general CEFR placement."
   },
   "placementItems": [
     {
@@ -214,6 +214,62 @@
       ],
       "correctIndex": 2,
       "explanationDe": "Dem Antrag wird stattgegeben — festes Passiv der Verwaltungssprache."
+    },
+    {
+      "id": "plc-adjn-1",
+      "pillar": "ADJEKTIV_NOMEN",
+      "difficultyTier": 2,
+      "promptDe": "„Nach einer ___ Untersuchung war der Verdacht ausgeräumt.“ — Welche Form passt?",
+      "options": [
+        "gründlichen",
+        "gründliche",
+        "gründlichem",
+        "gründlicher"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Nach dem unbestimmten Artikel im Dativ steht die schwache Adjektivendung -en: einer gründlichen Untersuchung. Die Kollokation ist im Kollokationsbank-Eintrag col_ges_095 belegt."
+    },
+    {
+      "id": "plc-adjn-2",
+      "pillar": "ADJEKTIV_NOMEN",
+      "difficultyTier": 3,
+      "promptDe": "„Die Aussage stützt sich auf eine ___ Umfrage unter 2.000 Studierenden.“ — Welche Form passt?",
+      "options": [
+        "repräsentative",
+        "repräsentativ",
+        "repräsentativen",
+        "repräsentatives"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Nach dem unbestimmten Artikel im Akkusativ (Femininum) steht die Endung -e: eine repräsentative Umfrage. Die Kollokation ist im Kollokationsbank-Eintrag col_bild_091 belegt."
+    },
+    {
+      "id": "plc-va-1",
+      "pillar": "VERB_ADVERB",
+      "difficultyTier": 2,
+      "promptDe": "„Durch Automatisierung ließen sich die Stückkosten ___ senken.“ — Welche Form passt?",
+      "options": [
+        "deutlich",
+        "deutliche",
+        "deutlichen",
+        "deutliches"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "Das Adverb bleibt unflektiert: Kosten deutlich senken. Die flektierten Formen gehören zum Adjektiv, nicht zum Adverb. Die Kollokation ist im Kollokationsbank-Eintrag col_arb_100 belegt."
+    },
+    {
+      "id": "plc-va-2",
+      "pillar": "VERB_ADVERB",
+      "difficultyTier": 3,
+      "promptDe": "„In der Debatte nahm die Opposition ___ Stellung zu dem Vorschlag.“ — Welche Form passt?",
+      "options": [
+        "kritisch",
+        "kritische",
+        "kritischen",
+        "kritisches"
+      ],
+      "correctIndex": 0,
+      "explanationDe": "kritisch Stellung nehmen ist die feste Verb-Adverb-Verbindung; das Adverb bleibt unflektiert, die flektierten Formen sind Adjektivformen und hier falsch."
     }
   ]
 }

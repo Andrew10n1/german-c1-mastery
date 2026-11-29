@@ -210,7 +210,11 @@ private object C1PatternLexicon {
             C1Pillar.NOMINALISIERUNG -> NOMINALISIERUNG_PATTERNS
             C1Pillar.KONJUNKTIV -> KONJUNKTIV_PATTERNS
             C1Pillar.SATZGEFUEGE -> SATZGEFUEGE_PATTERNS
-            C1Pillar.NOMEN_VERB -> NOMEN_VERB_PATTERNS
+            C1Pillar.NOMEN_VERB,
+            // D7 (29 Nov 2026): the collocation patterns share the NOMEN_VERB
+            // marker set — all three detect collocation density in text.
+            C1Pillar.ADJEKTIV_NOMEN,
+            C1Pillar.VERB_ADVERB -> NOMEN_VERB_PATTERNS
             C1Pillar.MODALPARTIKELN -> MODALPARTIKELN_PATTERNS
             C1Pillar.RHETORIK -> RHETORIK_PATTERNS
         }

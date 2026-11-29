@@ -815,6 +815,9 @@ class DiagnosticController(
                     C1Pillar.RHETORIK -> 49f to 17f
                     C1Pillar.KONJUNKTIV -> 54f to 16f
                     C1Pillar.NOMEN_VERB -> 56f to 15f
+                    // D7 (29 Nov 2026): same Day-1 prior as NOMEN_VERB.
+                    C1Pillar.ADJEKTIV_NOMEN -> 56f to 15f
+                    C1Pillar.VERB_ADVERB -> 56f to 15f
                 }
                 PillarMasteryEntity(
                     pillarId = pillar.id,
@@ -868,7 +871,10 @@ class DiagnosticController(
         C1Pillar.MODALPARTIKELN to (46f to 18f),
         C1Pillar.RHETORIK to (49f to 17f),
         C1Pillar.KONJUNKTIV to (54f to 16f),
-        C1Pillar.NOMEN_VERB to (56f to 15f)
+        C1Pillar.NOMEN_VERB to (56f to 15f),
+        // D7 (29 Nov 2026): same Day-1 prior as NOMEN_VERB — same collocation family.
+        C1Pillar.ADJEKTIV_NOMEN to (56f to 15f),
+        C1Pillar.VERB_ADVERB to (56f to 15f)
     )
 
     /**

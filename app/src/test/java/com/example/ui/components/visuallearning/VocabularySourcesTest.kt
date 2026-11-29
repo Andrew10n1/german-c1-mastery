@@ -45,11 +45,12 @@ class VocabularySourcesTest {
     )
 
     /** Real bank entries (verbatim, with ids) used by every test below. */
-    // NOTE (29 Nov 2026): the bank's own pillars ADJEKTIV_NOMEN / VERB_ADVERB have no
-    // C1Pillar entry, so those cards use NOMEN_VERB here - no test asserts their pillar.
-    // col_ges_095 keeps the missing ADJEKTIV_NOMEN reference: its ADJECTIVE_NOUN pattern
-    // IS asserted, so it cannot be substituted without weakening the test; it needs a
-    // C1Pillar entry (production) or an assertion change.
+    // NOTE (29 Nov 2026; D7 29 Nov 2026 — ADJEKTIV_NOMEN / VERB_ADVERB are now
+    // C1Pillar entries, owner decision): col_ges_095 uses C1Pillar.ADJEKTIV_NOMEN
+    // as written — its ADJECTIVE_NOUN pattern IS asserted. The other cards that
+    // the bank tags ADJEKTIV_NOMEN / VERB_ADVERB still use NOMEN_VERB here (the
+    // pre-D7 substitution) — no test asserts their pillar; reassigning them to
+    // their true pillars is a follow-up, not part of this fix.
     private val bankCards = listOf(
         card(
             "col_bild_001", C1Pillar.NOMEN_VERB, "eine Untersuchung durchführen",

@@ -2,6 +2,17 @@ package com.example.domain.model
 
 import com.example.ui.icons.AppIcon
 
+/**
+ * The eight C1 pillars (D7, 29 Nov 2026, owner decision: ADJEKTIV_NOMEN +
+ * VERB_ADVERB added — the collocation bank already carried the three labels,
+ * 376 / 218 / 156 of 750, and the test suite referenced the missing entries).
+ * `examWeight` is the pillar's share of the exam model; the six weights summed
+ * to exactly 1.00. The collocation area keeps its 0.18 share, split across its
+ * three attested patterns by bank count: NOMEN_VERB 0.09, ADJEKTIV_NOMEN 0.05,
+ * VERB_ADVERB 0.04 — the total stays 1.00. The diagnostic normalises by the
+ * observed weight sum, so the weights are relative; the 1.00 total is a
+ * convention, not a mathematical requirement.
+ */
 enum class C1Pillar(
     val id: String,
     val shortLabel: String,
@@ -39,7 +50,23 @@ enum class C1Pillar(
         shortLabel = "Funktionsverb",
         titleDe = "Nomen-Verb-Verbindungen",
         subtitleEn = "C1 academic & institutional collocations",
-        examWeight = 0.18f,
+        examWeight = 0.09f,
+        icon = AppIcon.VOCABULARY
+    ),
+    ADJEKTIV_NOMEN(
+        id = "adjektiv_nomen",
+        shortLabel = "Adjektiv+Nomen",
+        titleDe = "Adjektiv-Nomen-Verbindungen",
+        subtitleEn = "Adjective–noun collocations",
+        examWeight = 0.05f,
+        icon = AppIcon.VOCABULARY
+    ),
+    VERB_ADVERB(
+        id = "verb_adverb",
+        shortLabel = "Verb+Adverb",
+        titleDe = "Verb-Adverb-Verbindungen",
+        subtitleEn = "Verb–adverb collocations",
+        examWeight = 0.04f,
         icon = AppIcon.VOCABULARY
     ),
     MODALPARTIKELN(

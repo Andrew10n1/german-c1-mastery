@@ -52,7 +52,7 @@ object PlacementEngine {
 
     data class PlacementResult(
         val placedPillars: List<PlacedPillar>,
-        /** Average estimate across the six assessed German C1 grammar pillars only. */
+        /** Average estimate across the eight assessed C1 pillars. */
         val overallGrammarMastery: Float,
         /** True when every assessed grammar pillar has the minimum evidence for a starting estimate. */
         val calibrated: Boolean
@@ -72,7 +72,10 @@ object PlacementEngine {
         C1Pillar.MODALPARTIKELN to 46f,
         C1Pillar.RHETORIK to 49f,
         C1Pillar.KONJUNKTIV to 54f,
-        C1Pillar.NOMEN_VERB to 56f
+        C1Pillar.NOMEN_VERB to 56f,
+        // D7 (29 Nov 2026): same Day-1 prior as NOMEN_VERB — same collocation family.
+        C1Pillar.ADJEKTIV_NOMEN to 56f,
+        C1Pillar.VERB_ADVERB to 56f
     )
 
     /** Items answered at a tier far from the pillar's current estimate move it more. */

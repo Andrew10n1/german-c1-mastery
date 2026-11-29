@@ -88,7 +88,10 @@ fun pillarHero(pillar: com.example.domain.model.C1Pillar?): DomainHero? = when (
     com.example.domain.model.C1Pillar.NOMINALISIERUNG -> DOMAIN_HEROES["ACADEMIC_RESEARCH"]
     com.example.domain.model.C1Pillar.KONJUNKTIV -> DOMAIN_HEROES["POLITICS_SOCIETY"]
     com.example.domain.model.C1Pillar.SATZGEFUEGE -> DOMAIN_HEROES["BUSINESS_CORPORATE"]
-    com.example.domain.model.C1Pillar.NOMEN_VERB -> DOMAIN_HEROES["LEGAL_ADMINISTRATIVE"]
+    com.example.domain.model.C1Pillar.NOMEN_VERB,
+    // D7 (29 Nov 2026): the collocation patterns share NOMEN_VERB's hero — same kind of work.
+    com.example.domain.model.C1Pillar.ADJEKTIV_NOMEN,
+    com.example.domain.model.C1Pillar.VERB_ADVERB -> DOMAIN_HEROES["LEGAL_ADMINISTRATIVE"]
     com.example.domain.model.C1Pillar.MODALPARTIKELN -> DOMAIN_HEROES["PSYCHOLOGY_SOCIETY"]
     com.example.domain.model.C1Pillar.RHETORIK -> DOMAIN_HEROES["SCIENCE_TECHNOLOGY"]
     null -> null

@@ -1372,7 +1372,10 @@ private fun renderVisualStoryBeat(
         C1Pillar.MODALPARTIKELN -> com.example.ui.components.VisualMetaphorType.MATRIX
         C1Pillar.SATZGEFUEGE -> com.example.ui.components.VisualMetaphorType.PIPELINE
         C1Pillar.RHETORIK -> com.example.ui.components.VisualMetaphorType.PYRAMID
-        C1Pillar.NOMEN_VERB -> com.example.ui.components.VisualMetaphorType.NETWORK
+        C1Pillar.NOMEN_VERB,
+        // D7 (29 Nov 2026): the collocation patterns share the network metaphor.
+        C1Pillar.ADJEKTIV_NOMEN,
+        C1Pillar.VERB_ADVERB -> com.example.ui.components.VisualMetaphorType.NETWORK
     }
 
     val metaphor = com.example.ui.components.VisualMetaphor(
@@ -1796,7 +1799,10 @@ private fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, Stri
     C1Pillar.NOMINALISIERUNG -> Triple(VisualDiagramType.NOMINAL_TRANSFORM_FLOW, "weil er schnell entschied", "wegen seiner schnellen Entscheidung")
     C1Pillar.KONJUNKTIV -> Triple(VisualDiagramType.KONJUNKTIV_SPECTRUM, "", "")
     C1Pillar.SATZGEFUEGE -> Triple(VisualDiagramType.TEKAMOLO_PIPELINE, "", "")
-    C1Pillar.NOMEN_VERB -> Triple(VisualDiagramType.COLLOCATION_NETWORK, "", "")
+    C1Pillar.NOMEN_VERB,
+    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+    C1Pillar.ADJEKTIV_NOMEN,
+    C1Pillar.VERB_ADVERB -> Triple(VisualDiagramType.COLLOCATION_NETWORK, "", "")
     C1Pillar.MODALPARTIKELN -> Triple(VisualDiagramType.MODAL_PARTICLE_MATRIX, "", "")
     C1Pillar.RHETORIK -> Triple(
         VisualDiagramType.CONCESSION_CONTRAST,

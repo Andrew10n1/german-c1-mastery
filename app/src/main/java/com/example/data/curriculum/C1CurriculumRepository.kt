@@ -205,8 +205,10 @@ class C1CurriculumRepository(context: Context? = null) {
     // D21 (29 Nov 2026): the fallback was an unguarded .first() — a pillar
     // with zero modules threw NoSuchElementException. The preferred module is
     // still first; otherwise the pillar's first module, otherwise the first
-    // module of any pillar (all 6 pillars have modules today, so the last
-    // fallback is latent insurance). Only a repository with no modules at all
+    // module of any pillar. D7 (29 Nov 2026): the 6 older pillars have modules;
+    // ADJEKTIV_NOMEN / VERB_ADVERB have none yet, so the last fallback is live
+    // for them (they render the first module of any pillar) and latent
+    // insurance for the rest. Only a repository with no modules at all
     // still throws — there is no meaningful module to return.
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
         getModulesForPillar(pillar).firstOrNull { it.id == preferredModuleIdFor(pillar) }

@@ -328,7 +328,7 @@ class GeminiC1Service(
 
             val adjArray = root.getJSONArray("difficultyAdjustments")
             if (adjArray.length() !in 2..C1Pillar.entries.size) {
-                throw IllegalStateException("AI orchestration must calibrate between two and six pillars.")
+                throw IllegalStateException("AI orchestration must calibrate between two and ${C1Pillar.entries.size} pillars.")
             }
             val adjustments = (0 until adjArray.length()).map { idx ->
                 val adjustment = adjArray.getJSONObject(idx)
@@ -1629,7 +1629,10 @@ class GeminiC1Service(
         C1Pillar.NOMINALISIERUNG -> VisualDiagramType.NOMINAL_TRANSFORM_FLOW
         C1Pillar.KONJUNKTIV -> VisualDiagramType.KONJUNKTIV_SPECTRUM
         C1Pillar.SATZGEFUEGE -> VisualDiagramType.PARTICIPLE_UNPACK_TREE
-        C1Pillar.NOMEN_VERB -> VisualDiagramType.COLLOCATION_NETWORK
+        C1Pillar.NOMEN_VERB,
+        // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+        C1Pillar.ADJEKTIV_NOMEN,
+        C1Pillar.VERB_ADVERB -> VisualDiagramType.COLLOCATION_NETWORK
         C1Pillar.MODALPARTIKELN -> VisualDiagramType.MODAL_PARTICLE_MATRIX
         C1Pillar.RHETORIK -> VisualDiagramType.ARGUMENT_PYRAMID
     }

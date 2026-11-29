@@ -58,7 +58,10 @@ object AdaptiveRemediationPlanner {
                     C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
                     C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
                     C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
-                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.NOMEN_VERB,
+                    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+                    C1Pillar.ADJEKTIV_NOMEN,
+                    C1Pillar.VERB_ADVERB -> "COLLOCATION_NETWORK"
                     C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
                     C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
                 }
@@ -76,7 +79,10 @@ object AdaptiveRemediationPlanner {
                     C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
                     C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
                     C1Pillar.SATZGEFUEGE -> "SENTENCE_BRACKET_ARCH"
-                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.NOMEN_VERB,
+                    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+                    C1Pillar.ADJEKTIV_NOMEN,
+                    C1Pillar.VERB_ADVERB -> "COLLOCATION_NETWORK"
                     C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
                     C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
                 }
@@ -94,7 +100,10 @@ object AdaptiveRemediationPlanner {
                     C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
                     C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
                     C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
-                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.NOMEN_VERB,
+                    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+                    C1Pillar.ADJEKTIV_NOMEN,
+                    C1Pillar.VERB_ADVERB -> "COLLOCATION_NETWORK"
                     C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
                     C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
                 }
@@ -112,7 +121,10 @@ object AdaptiveRemediationPlanner {
                     C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
                     C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
                     C1Pillar.SATZGEFUEGE -> "SENTENCE_BRACKET_ARCH"
-                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.NOMEN_VERB,
+                    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+                    C1Pillar.ADJEKTIV_NOMEN,
+                    C1Pillar.VERB_ADVERB -> "COLLOCATION_NETWORK"
                     C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
                     C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
                 }
@@ -130,7 +142,10 @@ object AdaptiveRemediationPlanner {
                     C1Pillar.NOMINALISIERUNG -> "NOMINAL_TRANSFORM_FLOW"
                     C1Pillar.KONJUNKTIV -> "KONJUNKTIV_SPECTRUM"
                     C1Pillar.SATZGEFUEGE -> "PARTICIPLE_UNPACK_TREE"
-                    C1Pillar.NOMEN_VERB -> "COLLOCATION_NETWORK"
+                    C1Pillar.NOMEN_VERB,
+                    // D7 (29 Nov 2026): the collocation patterns share the collocation network.
+                    C1Pillar.ADJEKTIV_NOMEN,
+                    C1Pillar.VERB_ADVERB -> "COLLOCATION_NETWORK"
                     C1Pillar.MODALPARTIKELN -> "MODAL_PARTICLE_MATRIX"
                     C1Pillar.RHETORIK -> "ARGUMENT_PYRAMID"
                 }

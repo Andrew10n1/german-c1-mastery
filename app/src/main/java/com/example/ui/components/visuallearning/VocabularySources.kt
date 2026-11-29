@@ -478,6 +478,14 @@ fun wordFormationFor(word: String): WordFormationData {
  * partners of other collocations, and nothing is scored — the only SRS
  * input stays the `VisualMemoryCard` rating buttons.
  *
+ * D7 (29 Nov 2026, owner decision): `C1Pillar` now has ADJEKTIV_NOMEN +
+ * VERB_ADVERB, so `YearExpansionLoader.parseVocabCards` maps the bank's
+ * labels through instead of falling back to NOMEN_VERB — the 750 cards now
+ * arrive with their true pillars (376 / 218 / 156). The form rules below are
+ * unchanged: they still extract the partner by FORM, not by pillar, so
+ * Partnerwahl behaviour is unchanged; only the "labels are lost" premise of
+ * the CORRECTION paragraph below is superseded.
+ *
  * CORRECTION to the recon (verified live 29 Nov 2026): the partner is
  * extracted by FORM, not by the bank's `pillar`. `YearExpansionLoader
  * .parseVocabCards` maps any bank pillar with no `C1Pillar` entry to

@@ -73,19 +73,24 @@ fun dimensionLabelDe(id: String): String = when (id) {
 }
 
 /**
- * Fixed pillar identity colours. Five of the six values coincide with palette
+ * Fixed pillar identity colours. Seven of the eight values coincide with palette
  * tokens, but they are NOT token references on purpose: a pillar's colour is
  * its fixed identity and must not follow the "Dein Stil" accent swap (under
  * Zinnober the NOMINALISIERUNG pillar would otherwise turn red). Sage
  * `#C8D6B9` exists nowhere else. Keep this palette local and fixed; do not
  * "tokenise" it into primaryAccent etc. (28 Nov 2026, completion run,
  * worker A — reviewed, deliberately unchanged.)
+ * D7 (29 Nov 2026): ADJEKTIV_NOMEN + VERB_ADVERB share NOMEN_VERB's gold —
+ * one identity colour for the collocation area.
  */
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
     C1Pillar.NOMINALISIERUNG -> Color(0xFFE8A33D)
     C1Pillar.KONJUNKTIV -> Color(0xFFF5D9A8)
     C1Pillar.SATZGEFUEGE -> Color(0xFF7FB069)
-    C1Pillar.NOMEN_VERB -> Color(0xFFE8C872)
+    C1Pillar.NOMEN_VERB,
+    // D7 (29 Nov 2026): the collocation patterns share NOMEN_VERB's gold.
+    C1Pillar.ADJEKTIV_NOMEN,
+    C1Pillar.VERB_ADVERB -> Color(0xFFE8C872)
     C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)
     C1Pillar.RHETORIK -> Color(0xFFC8D6B9)
 }
@@ -121,7 +126,9 @@ fun C1RadarChart(
             ) {
                 val center = Offset(size.width / 2f, size.height / 2f)
                 val radius = size.minDimension / 2f - 8.dp.toPx()
-                val count = 6
+                // D7 (29 Nov 2026): eight pillars now — the polygon, axes and
+                // labels all derive from the taxonomy, never a hardcoded 6.
+                val count = C1Pillar.entries.size
 
                 // Concentric grid polygons (25%, 50%, 75%, 100%)
                 listOf(0.25f, 0.50f, 0.75f, 1.0f).forEach { level ->
@@ -204,20 +211,23 @@ fun C1RadarChart(
                 }
             }
 
-            // Perimeter Labels
-            val topSnap = ordered[0]
-            val topRightSnap = ordered[1]
-            val bottomRightSnap = ordered[2]
-            val bottomSnap = ordered[3]
-            val bottomLeftSnap = ordered[4]
-            val topLeftSnap = ordered[5]
-
-            RadarLabelBadge(topSnap, Alignment.TopCenter, Modifier.align(Alignment.TopCenter))
-            RadarLabelBadge(topRightSnap, Alignment.TopEnd, Modifier.align(Alignment.TopEnd).padding(top = 34.dp))
-            RadarLabelBadge(bottomRightSnap, Alignment.BottomEnd, Modifier.align(Alignment.BottomEnd).padding(bottom = 34.dp))
-            RadarLabelBadge(bottomSnap, Alignment.BottomCenter, Modifier.align(Alignment.BottomCenter))
-            RadarLabelBadge(bottomLeftSnap, Alignment.BottomStart, Modifier.align(Alignment.BottomStart).padding(bottom = 34.dp))
-            RadarLabelBadge(topLeftSnap, Alignment.TopStart, Modifier.align(Alignment.TopStart).padding(top = 34.dp))
+            // Perimeter Labels — D7 (29 Nov 2026): eight pillars now, so the
+            // labels are placed by index around the octagon (top, then clockwise)
+            // instead of six fixed slots; the list must track C1Pillar.entries.
+            val labelPlacements = listOf(
+                Alignment.TopCenter to Modifier.align(Alignment.TopCenter),
+                Alignment.TopEnd to Modifier.align(Alignment.TopEnd).padding(top = 34.dp),
+                Alignment.CenterEnd to Modifier.align(Alignment.CenterEnd),
+                Alignment.BottomEnd to Modifier.align(Alignment.BottomEnd).padding(bottom = 34.dp),
+                Alignment.BottomCenter to Modifier.align(Alignment.BottomCenter),
+                Alignment.BottomStart to Modifier.align(Alignment.BottomStart).padding(bottom = 34.dp),
+                Alignment.CenterStart to Modifier.align(Alignment.CenterStart),
+                Alignment.TopStart to Modifier.align(Alignment.TopStart).padding(top = 34.dp)
+            )
+            ordered.forEachIndexed { i, snap ->
+                val (alignment, placement) = labelPlacements[i % labelPlacements.size]
+                RadarLabelBadge(snap, alignment, placement)
+            }
         }
     }
 }

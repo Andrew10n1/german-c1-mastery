@@ -17,7 +17,10 @@ object C1Taxonomy {
         C1Pillar.NOMINALISIERUNG,
         C1Pillar.SATZGEFUEGE,
         C1Pillar.KONJUNKTIV -> C1SkillDomain.GRAMMAR
-        C1Pillar.NOMEN_VERB -> C1SkillDomain.VOCABULARY
+        // D7 (29 Nov 2026): the two collocation patterns are vocabulary, like NOMEN_VERB.
+        C1Pillar.NOMEN_VERB,
+        C1Pillar.ADJEKTIV_NOMEN,
+        C1Pillar.VERB_ADVERB -> C1SkillDomain.VOCABULARY
         C1Pillar.MODALPARTIKELN -> C1SkillDomain.PRAGMATICS
         C1Pillar.RHETORIK -> C1SkillDomain.SPEAKING
     }
