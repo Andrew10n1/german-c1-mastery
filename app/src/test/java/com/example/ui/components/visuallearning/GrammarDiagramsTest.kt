@@ -1,6 +1,7 @@
 package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -263,3 +264,4 @@ class GrammarDiagramsTest {
         compose.onNodeWithText("Was sich ändert: gehe → würde + spazieren gehen").assertIsDisplayed()
     }
 }
+

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
@@ -79,3 +80,4 @@ class ArticleReaderVisualShotTest : BeatShotTestBase() {
         shot("article_reader_failed_390")
     }
 }
+

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -160,3 +161,4 @@ class RealContentWideShotTest : RealContentBase() {
     @Test fun homeReturningWide() = checkHome("returning_wide_840", returning = true)
     @Test fun homeFreshWide() = checkHome("fresh_wide_840", returning = false)
 }
+

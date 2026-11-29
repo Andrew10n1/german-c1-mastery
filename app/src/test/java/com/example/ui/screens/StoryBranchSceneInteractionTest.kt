@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -127,3 +128,4 @@ class StoryBranchSceneInteractionTest {
         assertTrue(recap.lines.first().text.contains("Szene 2 von"))
     }
 }
+

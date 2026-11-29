@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -118,3 +119,4 @@ class PodcastPlayerVisualShotTest {
     @Config(sdk = [35], qualifiers = "w840dp-h1000dp-xxhdpi")
     fun podcastPlayerAt840() = render(840, "podcast_player_editorial")
 }
+

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithText
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.SituationEvalUiState
@@ -68,3 +69,4 @@ class SessionPlayerIndexLabelTest : RealContentBase() {
 
     @Test fun lastBeatShowsLastStep() = checkLabelAt(-2)
 }
+

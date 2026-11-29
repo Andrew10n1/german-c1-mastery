@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -216,3 +218,4 @@ class UebenHubScreenTest {
         trapNote = "Nicht mit der Zeitform verwechseln."
     )
 }
+

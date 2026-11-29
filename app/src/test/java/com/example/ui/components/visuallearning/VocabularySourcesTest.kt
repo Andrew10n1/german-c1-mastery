@@ -37,6 +37,11 @@ class VocabularySourcesTest {
     )
 
     /** Real bank entries (verbatim, with ids) used by every test below. */
+    // NOTE (29 Nov 2026): the bank's own pillars ADJEKTIV_NOMEN / VERB_ADVERB have no
+    // C1Pillar entry, so those cards use NOMEN_VERB here - no test asserts their pillar.
+    // col_ges_095 keeps the missing ADJEKTIV_NOMEN reference: its ADJECTIVE_NOUN pattern
+    // IS asserted, so it cannot be substituted without weakening the test; it needs a
+    // C1Pillar entry (production) or an assertion change.
     private val bankCards = listOf(
         card(
             "col_bild_001", C1Pillar.NOMEN_VERB, "eine Untersuchung durchführen",
@@ -64,19 +69,19 @@ class VocabularySourcesTest {
             "Goethe C1 / Medien & Technik"
         ),
         card(
-            "col_bild_045", C1Pillar.ADJEKTIV_NOMEN, "starke Nachfrage",
+            "col_bild_045", C1Pillar.NOMEN_VERB, "starke Nachfrage",
             "strong demand",
             "Kurse für Wirtschaftsdeutsch verzeichnen starke Nachfrage.",
             "Goethe C1 / Bildung & Wissenschaft"
         ),
         card(
-            "col_bild_091", C1Pillar.ADJEKTIV_NOMEN, "eine repräsentative Umfrage",
+            "col_bild_091", C1Pillar.NOMEN_VERB, "eine repräsentative Umfrage",
             "a representative survey",
             "Die Aussage stützt sich auf eine repräsentative Umfrage unter 2.000 Studierenden.",
             "Goethe C1 / Bildung & Wissenschaft"
         ),
         card(
-            "col_med_042", C1Pillar.VERB_ADVERB, "Nachfrage bestehen",
+            "col_med_042", C1Pillar.NOMEN_VERB, "Nachfrage bestehen",
             "to exist as demand",
             "Nach tragbaren Geräten besteht große Nachfrage.",
             "Goethe C1 / Medien & Technik"
@@ -209,3 +214,4 @@ class VocabularySourcesTest {
         assertTrue(!sameRoot("frag", "fragt"))
     }
 }
+
