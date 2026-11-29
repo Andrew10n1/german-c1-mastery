@@ -2845,9 +2845,14 @@ class MainViewModel internal constructor(
                         customAiItems = items
                     )
                 },
-                onFailure = { err ->
+                // 29 Nov 2026 (experience direction §08, G-1): the raw
+                // exception message used to pass through verbatim here
+                // ("AI unavailable for task …" on the device). Only the
+                // repo's existing German line is shown now; the retry path
+                // ("Erneut versuchen" → onGenerateDrills) is unchanged.
+                onFailure = {
                     _drillGenState.value = DrillGenUiState.Error(
-                        err.localizedMessage ?: "Die Übungen konnten gerade nicht erstellt werden."
+                        "Die Übungen konnten gerade nicht erstellt werden."
                     )
                 }
             )
@@ -2869,13 +2874,21 @@ class MainViewModel internal constructor(
                 if (buffer.isNotBlank()) {
                     _tutorState.value = TutorStreamUiState.Success(buffer.toString())
                 } else {
-                    _tutorState.value = TutorStreamUiState.Error("Coach returned an empty response.")
+                    // 29 Nov 2026 (§08, G-1): was the hard-coded English
+                    // "Coach returned an empty response." Reuses verbatim the
+                    // repo's existing German coach-failure line (same line
+                    // the naturalness coach already falls back to).
+                    _tutorState.value = TutorStreamUiState.Error("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                // 29 Nov 2026 (§08, G-1): was e.localizedMessage verbatim
+                // with the hard-coded English fallback "Streaming coach
+                // request failed." Same German line as above; the re-ask
+                // path (input + "Antworten" stay live) is unchanged.
                 _tutorState.value = TutorStreamUiState.Error(
-                    e.localizedMessage ?: "Streaming coach request failed."
+                    "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
                 )
             }
         }

@@ -104,6 +104,27 @@ data class VibePalette(
  * on a dark, cinematic stage — one anchor topic, seven phases, deep attention.
  * The stage amber is the single signal color, used with restraint. Dark-only
  * identity (§47.13). Every screen consumes these tokens via LocalVibePalette.
+ *
+ * Token alignment (29 Nov 2026, experience direction §10 — exact values
+ * Obsidian #111214 / Editorial Paper #EEE9DF / Graphite #252528 / Antique
+ * Gold #D2A452):
+ * - Obsidian #111214 → canvasBg (was #0E1116).
+ * - Graphite #252528 → cardSurface (was #1A1D20); dockSurface tracks it.
+ *   elevatedSurface stays #262A2E — one step above Graphite, so cards stay
+ *   distinct from elevated surfaces.
+ * - Antique Gold #D2A452 is NOT adopted as a token value: the shipped
+ *   signal amber stays #E8A33D and the highlight gold stays #E8C872, per
+ *   the governing art-direction doc ("The shipped system is amber
+ *   #E8A33D"). Adopting #D2A452 as primaryAccent would recolour the whole
+ *   app's signal and needs an owner decision; the mapping is recorded in
+ *   files/experience-direction/staging/nav-design/nav-design-notes.md.
+ * - Kept deliberately: onPrimaryAccent #0E1116 (dark ink on amber — an
+ *   ink, not a surface) and the heroTintTop/Bottom #0E1116 photo tints.
+ *   Text ratios on the new canvas move by ≤0.15 (e.g. textPrimary
+ *   16.40 → 16.25, textSecondary 7.24 → 7.17) — AA holds everywhere.
+ * - Typography restraint (§10): serif stays reserved for stories /
+ *   insights / moments of significance (Spectral in Type.kt) — no serif
+ *   headline was added to any card here.
  */
 // Dark-only (P2-6, 29 Nov 2026): the former isDark flag was dead — this
 // always returned the dark palette — so the parameter is removed instead of
@@ -116,8 +137,8 @@ private val stageSilver = Color(0xFF9BA1A5)
 /** Default dark stage palette — kept as the explicit default for tests/previews. */
 fun darkVibePalette(): VibePalette = VibePalette(
     isDark = true,
-    canvasBg = Color(0xFF0E1116),           // Stage night canvas
-    cardSurface = Color(0xFF1A1D20),        // Graphite card
+    canvasBg = Color(0xFF111214),           // Obsidian — main immersive canvas (§10)
+    cardSurface = Color(0xFF252528),        // Graphite — secondary surfaces (§10)
     elevatedSurface = Color(0xFF262A2E),    // Slate elevated container
     imprintStageBg = Color(0xFF0C0E10),     // Session stage, near-black
     imprintStageSurface = Color(0xFF171A1D),
@@ -139,7 +160,53 @@ fun darkVibePalette(): VibePalette = VibePalette(
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
     ambientGlow = Color(0x1AE8A33D),        // Amber glow, dialed low - restraint
     surfaceBorderRim = Color(0x14FFFFFF),
-    dockSurface = Color(0xF21A1D20)
+    dockSurface = Color(0xF2252528)        // Graphite at 0.95 alpha — tracks cardSurface
+)
+
+/**
+ * Paper mode (29 Nov 2026, owner decision): a light reading mode for the
+ * article reader ONLY — not a full light theme and not a theme picker; the
+ * app stays dark-only everywhere else, and §47.13 stays DESCOPED for full
+ * light mode. A warm printed page: Editorial Paper #EEE9DF (experience
+ * direction §10 — aligned 29 Nov 2026 from the paper-mode staging value
+ * cream #F5EFE3; the paper-mode toggle, persistence and S-06 guard are
+ * untouched), deep ink text #0E1513 (brand ink). Every text pair is
+ * WCAG 2.1 AA (4.5:1) on every paper surface — re-verified on #EEE9DF
+ * (lowest: print amber 4.97:1 on elevated, pill tints 4.72–5.20:1; full
+ * table in files/experience-direction/staging/nav-design/nav-design-notes.md)
+ * — but the paper tests in ThemeContrastTest were computed on #F5EFE3 and
+ * must be re-based to the values in that table before they run green.
+ * The accents are darkened print versions of the stage amber/green/gold/red so
+ * accent-as-text (drop cap, kicker, pills, translation) still passes on
+ * paper. The photo opening stage keeps its dark scrim (imprintStage* stay
+ * dark), so the stage headline never sits on cream.
+ */
+fun paperVibePalette(): VibePalette = VibePalette(
+    isDark = false,
+    canvasBg = Color(0xFFEEE9DF),        // Editorial Paper — reading environments (§10)
+    cardSurface = Color(0xFFEDE3CC),     // Deeper paper (drawer, cards)
+    elevatedSurface = Color(0xFFE6DABD), // Paper rail/track
+    imprintStageBg = Color(0xFF0C0E10),  // Photo stage stays dark
+    imprintStageSurface = Color(0xFF171A1D),
+    imprintStageText = Color(0xFFF5F2EA),
+    imprintStageSubtext = stageSilver,
+    borderStroke = Color(0xFFD5C9AC),    // Paper hairline (decorative, 1.43:1)
+    primaryAccent = Color(0xFF7C5110),   // Print amber — 5.71:1 on Editorial Paper
+    onPrimaryAccent = Color(0xFFEEE9DF), // Editorial Paper on print amber — 5.71:1
+    secondaryAccent = Color(0xFF5F584A), // Warm stone (dark mirrors this: secondary == textSecondary)
+    onSecondaryAccent = Color(0xFFEEE9DF), // Editorial Paper on warm stone — 5.82:1
+    tertiaryAccent = Color(0xFF37632B),  // Print green
+    goldAccent = Color(0xFF6B5412),      // Print gold
+    warningRed = Color(0xFFA02C22),      // Print red
+    textPrimary = Color(0xFF0E1513),     // Deep ink
+    textSecondary = Color(0xFF5F584A),   // Warm stone — 5.82:1 on Editorial Paper
+    heroTintTop = Color(0x300E1116),
+    heroTintBottom = Color(0xEC0E1116),
+    heroSecondaryAccent = Color(0xFFF5D9A8),
+    heroDrawableRes = R.drawable.img_vibe_eq_cyan,
+    ambientGlow = Color(0x147C5110),     // Print amber glow, dialed low
+    surfaceBorderRim = Color(0x40FFFFFF),
+    dockSurface = Color(0xF2EDE3CC)
 )
 
 /**

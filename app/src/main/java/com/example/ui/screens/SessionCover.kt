@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.ui.components.TopicImageWithCredit
+import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsMood
@@ -229,6 +230,15 @@ fun SessionCover(
                     color = palette.textSecondary
                 )
             }
+
+                // Session companion (29 Nov 2026): Fux types beside the
+                // session meta — a greeting, not a loader. No entrance
+                // animation: he is fully legible on frame one like the hero
+                // sentence; the typing loop is ambient and stops entirely
+                // under reduced motion (see MascotTyping).
+                MascotTyping(
+                    modifier = Modifier.padding(top = DsSpace.sm)
+                )
 
             // The one action. Never animated, never timed.
             DsGlowButton(

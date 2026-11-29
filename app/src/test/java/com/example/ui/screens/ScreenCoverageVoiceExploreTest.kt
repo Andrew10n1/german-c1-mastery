@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
@@ -50,6 +52,35 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
         settle()
         compose.onNodeWithText("Szenarien", substring = true).assertIsDisplayed()
         shot("redesign_sprechen_real_390")
+    }
+
+    @Test fun sprechenHatKeinTextfeld() = runTestBlock {
+        // §06 (29 Nov 2026, UNRUN — no JDK/SDK in this workspace; Codemagic/CI
+        // is the arbiter): the speaking experience has no text field and no
+        // answer button — the coach and discussion cards take spoken turns
+        // only. The back-action assertion needs the nav-design lane's
+        // DsBackAction (DesignSystem.kt) to have landed first.
+        val state = realState(returning = true)
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    SpeakHomeScreen(
+                        controlState = state,
+                        naturalnessState = NaturalnessCoachUiState.Idle,
+                        onCoachNaturalness = { _, _ -> },
+                        onSaveCorrection = {},
+                        onResetCoach = {}
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithText("Dein Satz auf Deutsch").assertDoesNotExist()
+        compose.onNodeWithText("Dein Beitrag zur Diskussion").assertDoesNotExist()
+        compose.onNodeWithText("Deine Reaktion auf Deutsch").assertDoesNotExist()
+        compose.onNodeWithText("Deine Vermittlung für den Adressaten").assertDoesNotExist()
+        compose.onNodeWithText("Natürlichkeits-Coach", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("speak_back_btn").assertIsDisplayed()
     }
 
     @Test fun entdeckenRealState() = runTestBlock {

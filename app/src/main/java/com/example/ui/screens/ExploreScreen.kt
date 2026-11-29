@@ -314,10 +314,12 @@ fun ExploreScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                     // Redesign 26 Nov 2026 (Instinct): decorative atelier scene removed so
                     // the first viewport shows content, not an empty hero.
+                    // (Experience direction §02, 29 Nov 2026.) No subtitle:
+                    // the section index below already names the categories,
+                    // so the masthead is kicker + title only.
                     DsScreenHeader(
                         kicker = "Entdecken",
                         title = "Echtes Deutsch",
-                        subtitle = "Artikel, Podcasts, Videos",
                         trailing = {
                             Box(
                                 modifier = Modifier
@@ -347,12 +349,22 @@ fun ExploreScreen(
                             }
                         }
                     )
-                    androidx.compose.foundation.layout.FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    // (Experience direction §02, 29 Nov 2026.) Categories
+                    // are navigation, not a wall of filter pills: a minimal
+                    // section index — plain text labels, a short accent rule
+                    // under the selected one. Order, labels and selection
+                    // behaviour are unchanged; only the rendering changed.
+                    LazyRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        ExploreTab.entries.forEach { tab ->
-                            ExploreFilterPill(
+                        items(
+                            count = ExploreTab.entries.size,
+                            key = { index -> "tab:${ExploreTab.entries[index].name}" }
+                        ) { index ->
+                            val tab = ExploreTab.entries[index]
+                            ExploreSectionIndexItem(
                                 label = tab.label,
                                 selected = selectedTab == tab,
                                 palette = palette,
@@ -360,9 +372,21 @@ fun ExploreScreen(
                             )
                         }
                     }
+                    // Hairline under the section index: navigation ends here,
+                    // content begins below.
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(palette.textPrimary.copy(alpha = 0.08f))
+                    )
                     // §47.5 second filter row: Thema and Quelle, from real
                     // source metadata. Shown only when there is something to
                     // filter by, so curated minimums never show empty chips.
+                    // (Experience direction §02, 29 Nov 2026.) The filter
+                    // row uses the same quiet index treatment as the tabs —
+                    // plain text labels, no pill wall. Filtering itself is
+                    // unchanged.
                     val topicOptions = remember(allResources) {
                         allResources.flatMap { it.sourceTags }.distinct().sorted()
                     }
@@ -388,7 +412,7 @@ fun ExploreScreen(
                                     key = { index -> "topic:${topicOptions[index]}" }
                                 ) { index ->
                                     val topic = topicOptions[index]
-                                    ExploreFilterPill(
+                                    ExploreSectionIndexItem(
                                         label = sourceTagLabelDe(topic),
                                         selected = selectedTopic == topic,
                                         palette = palette,
@@ -409,7 +433,7 @@ fun ExploreScreen(
                                     key = { index -> "source:${sourceOptions[index]}" }
                                 ) { index ->
                                     val source = sourceOptions[index]
-                                    ExploreFilterPill(
+                                    ExploreSectionIndexItem(
                                         label = source,
                                         selected = selectedSource == source,
                                         palette = palette,
@@ -466,6 +490,10 @@ fun ExploreScreen(
                         onToggleCompleted = { onToggleCompleted(featuredResource) }
                     )
                 }
+                // (Experience direction §02, 29 Nov 2026.) Quiet space
+                // around the cover: it is the dominant element, and the
+                // front page breathes before the next story begins.
+                item { Spacer(Modifier.height(DsSpace.xxl)) }
             }
 
             // Podcast story: the first podcast that is not the featured story,
@@ -515,15 +543,11 @@ fun ExploreScreen(
                 expressionSentenceFor(resource)?.let { sentence -> resource to sentence }
             }.take(3)
             if (expressionEntries.isNotEmpty()) {
+                // (Experience direction §02, 29 Nov 2026.) No intro line:
+                // each entry names its source, and the row opens it — the
+                // explanation was prose the magazine does not need.
                 item {
                     DsSectionHeader(title = "Aus dem Inhalt")
-                }
-                item {
-                    Text(
-                        text = "Sätze aus den Inhalten dieser Ausgabe — tippe einen Satz an, um zur Quelle zu springen.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
                 }
                 expressionEntries.forEach { (resource, sentence) ->
                     item {
@@ -553,26 +577,19 @@ fun ExploreScreen(
                     topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
                 }
             }.take(4)
-            if (interestResources.isNotEmpty()) {
-                item { DsSectionHeader(title = "Deine Interessen") }
-                interestResources.forEach { resource ->
-                    item {
-                        ExploreStreamEntry(
-                            resource = resource,
-                            palette = palette,
-                            saved = isSaved(resource),
-                            onOpen = { openResource(resource) },
-                            onToggleSave = { onToggleSave(resource) },
-                            completed = resource.url in completedUrls,
-                            onToggleCompleted = { onToggleCompleted(resource) }
-                        )
-                    }
-                }
-            }
             val remainingStream = streamResources.filter { it !in interestResources }.take(8)
-            if (remainingStream.isNotEmpty()) {
+            // One editorial index (experience direction §02, 29 Nov 2026):
+            // interest matches lead, the rest follows, under a single
+            // heading — the direction's "Dein nächster Lesestoff" list.
+            // That heading is mockup copy, not a repo string, so the
+            // existing "Alle Inhalte" heads the index. Order and caps
+            // (4 interest + 8 rest) are unchanged.
+            val editorialIndex = interestResources + remainingStream
+            if (editorialIndex.isNotEmpty()) {
+                // Quiet space before the index: the stream is its own movement.
+                item { Spacer(Modifier.height(DsSpace.xxl)) }
                 item { DsSectionHeader(title = "Alle Inhalte") }
-                remainingStream.forEach { resource ->
+                editorialIndex.forEach { resource ->
                     item {
                         ExploreStreamEntry(
                             resource = resource,
@@ -720,11 +737,14 @@ private fun ResourceStudyCard(
                 // (Bug scan A-05, 29 Nov 2026.) The study-card back button was 44 dp,
                 // 4 dp under the 48 dp touch-target directive.
                 DsIconAction(icon = AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", onClick = onClose, size = 48.dp)
-                DsPill(text = resource.format.name, mood = DsMood.SECONDARY)
+                // (Experience direction §02, 29 Nov 2026.) German format
+                // label, not the raw enum name — same class as the Thema
+                // chips the Entdecken lane fixed.
+                DsPill(text = resource.format.displayLabel(), mood = DsMood.SECONDARY)
             }
             Spacer(Modifier.height(DsSpace.md))
             Text(resource.title, style = DsArticleTitle, color = palette.textPrimary)
-            Text("${resource.sourceName} · ${resource.format.name}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            Text("${resource.sourceName} · ${resource.format.displayLabel()}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             Spacer(Modifier.height(DsSpace.lg))
 
             // Tier-1 video transcripts are curated and reviewed at curation time,
@@ -878,31 +898,40 @@ private fun TypographicCover(
         )
     }
 }
+/**
+ * Quiet section navigation (experience direction §02, 29 Nov 2026): a
+ * category tab / filter is a plain text label with a short accent rule
+ * under the selected one — never a pill. Replaces ExploreFilterPill,
+ * which rendered every tab and filter as a bordered pill (a wall of
+ * filter pills). Labels, order and selection behaviour are unchanged.
+ */
 @Composable
-private fun ExploreFilterPill(
+private fun ExploreSectionIndexItem(
     label: String,
     selected: Boolean,
     palette: VibePalette,
     onClick: () -> Unit
 ) {
     val accent = palette.accentFor(DsMood.PRIMARY)
-    androidx.compose.material3.Surface(
-        modifier = Modifier
-            // DsShape.pill (29 Nov 2026, visual pass): filter pill, one token;
-            // same rendering as CircleShape here.
-            .clip(DsShape.pill)
-            .clickable(onClick = onClick),
-        shape = DsShape.pill,
-        color = if (selected) accent else palette.elevatedSurface,
-        border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) accent else palette.borderStroke)
+    Column(
+        modifier = Modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
         Text(
-            text = label,
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 16.dp),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
+            text = label.uppercase(),
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
+            ),
+            color = if (selected) accent else palette.textSecondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
+        )
+        Box(
+            modifier = Modifier
+                .width(20.dp)
+                .height(2.dp)
+                .background(if (selected) accent else Color.Transparent)
         )
     }
 }
@@ -980,42 +1009,36 @@ private fun FeaturedStory(
     val featuredHasSourcePhoto =
         !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "TITELGESCHICHTE",
-                style = DsKickerStyle,
-                color = palette.accentFor(DsMood.PRIMARY)
-            )
-            resource.publishedAt?.takeIf { it.isNotBlank() }?.let { date ->
-                Text(
-                    text = date,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-        // Large photograph (300.dp band): the source's own credited photo when
+        // Section marker for the cover. The date is not repeated here: it
+        // already lives in the cover kicker below (exploreMetaLine).
+        Text(
+            text = "TITELGESCHICHTE",
+            style = DsKickerStyle,
+            color = palette.accentFor(DsMood.PRIMARY)
+        )
+        // Large photograph (340.dp band): the source's own credited photo when
         // it exists, else the domain hero as a Dweller-style cover with the
         // headline set over its legibility scrim, else the type-led cover.
         // The per-medium band affordance (lane C) rides on the band: video
         // gets its on-frame play, audio its source strip.
-        Box(modifier = Modifier.fillMaxWidth()) {
+        // (Experience direction §02, 29 Nov 2026.) The cover opens on tap,
+        // like the podcast and video stories below — the button underneath
+        // is the explicit action, not the only way in.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpen)
+        ) {
             if (featuredHasSourcePhoto) {
                 TopicImageWithCredit(
                     imageUrl = resource.imageUrl,
                     creditDe = resource.imageCreditDe,
                     creditUrl = resource.url,
                     contentDescription = resource.title,
-                    imageModifier = Modifier.height(300.dp),
+                    imageModifier = Modifier.height(340.dp),
                     fallback = {
                         if (featuredHero != null) {
-                            DomainHeroBand(hero = featuredHero, title = resource.title, height = 300.dp)
+                            DomainHeroBand(hero = featuredHero, title = resource.title, height = 340.dp)
                         } else {
                             TypographicCover(resource, palette, palette.accentFor(DsMood.PRIMARY))
                         }
@@ -1025,7 +1048,7 @@ private fun FeaturedStory(
                 DomainHeroBand(
                     hero = featuredHero,
                     title = resource.title,
-                    height = 300.dp
+                    height = 340.dp
                 )
             } else {
                 // G20 (29 Nov 2026, lane C): the last grey icon-block fallback
@@ -1035,6 +1058,20 @@ private fun FeaturedStory(
             }
             ExploreBandAffordance(resource)
         }
+        // Cover kicker (experience direction §02, 29 Nov 2026): source ·
+        // format · reading time · date · provenance, in one quiet line
+        // above the headline — the magazine kicker (e.g. KULTUR · 8 MIN
+        // LESEZEIT). The separate metadata line below the deck is gone:
+        // every part of it lives here now, exactly once. When the
+        // domain-hero band carries the headline on the photo, the kicker
+        // sits below the image, above the deck.
+        Text(
+            text = exploreMetaLine(resource, includeReadingTime = true),
+            style = DsKickerStyle,
+            color = palette.accentFor(DsMood.PRIMARY),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
         // The domain-hero cover already carries the headline on the photo;
         // the source-photo path sets it below, in the same large serif.
         if (featuredHero == null || featuredHasSourcePhoto) {
@@ -1043,7 +1080,8 @@ private fun FeaturedStory(
                 style = DsArticleTitle,
                 color = palette.textPrimary,
                 maxLines = 3,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.clickable(onClick = onOpen)
             )
         }
         if (resource.summaryDe.isNotBlank()) {
@@ -1051,17 +1089,10 @@ private fun FeaturedStory(
                 text = resource.summaryDe,
                 style = DsReadingBodyCompact,
                 color = palette.textSecondary,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Text(
-            text = exploreMetaLine(resource, includeReadingTime = true),
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
         DsGlowButton(
             // Per-medium action (29 Nov 2026, lane C, directive §3.2): video
             // is watched, audio is listened to — only text is read.

@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1QuizItem
 import com.example.ui.ArenaMode
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
@@ -67,6 +69,27 @@ import com.example.ui.theme.SpectralReadingFamily
  * explanation, the coach's question, every button. Error strings are
  * capped at two lines (presentational only — the message itself, and the
  * underlying English-AI-error bug, belong to another lane).
+ *
+ * Entdecken resources lane (29 Nov 2026): the back control moved from a
+ * bare centred word at the bottom to a chevron + "Zurück" at the top
+ * (study-card pattern), fixing the device-reported GAP-1 rendering.
+ *
+ * TRAIN (experience direction §05, move 7, 29 Nov 2026): one template no
+ * longer governs all drills. The arena item now renders through a
+ * per-type switch on [C1QuizItem.pillar] — grammar shows the linguistic
+ * transformation (archetype kicker + gap sentence, context as a quiet
+ * source line), vocabulary shows retrieval in context (the context leads
+ * large, the prompt follows as the retrieval question), speaking/
+ * pragmatics shows the conversation (the turn leads, the situation
+ * follows), rhetoric shows the document (the passage in body text, the
+ * prompt as the argument decision). Only the shared shell is common
+ * chrome: the tally, the options, check/advance, and the feedback block.
+ * The feedback block now also renders the item's `trapNote` — the
+ * "why the others don't work" note the banks already author per item
+ * (bank + AI drills both carry it; `GeminiC1Service` requires it) and
+ * that no screen rendered before. No new exercise types, no new data,
+ * no new German strings: kickers are `archetype.labelDe` /
+ * `pillar.shortLabel`, both repo strings.
  */
 @Composable
 fun AiTrainingScreen(
@@ -90,7 +113,7 @@ fun AiTrainingScreen(
         // was a bare centred word at the bottom of the screen
         // (DsGhostAction is text-only). Proper back control: arrow +
         // label, top-left, same pattern as the study card; the bottom
-        // ghost is deleted.
+        // ghost is deleted. (Entdecken resources lane; kept by TRAIN.)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -136,16 +159,19 @@ fun AiTrainingScreen(
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.accentFor(DsMood.PRIMARY)
                         )
-                        // One task, one focus (§3.5): the German prompt is the
-                        // centrepiece; the session tally is a quiet line, not
-                        // a score to chase.
-                        Text(
-                            item.promptDe,
-                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-                            color = palette.textPrimary
-                        )
-                        if (item.contextSnippet.isNotBlank()) {
-                            Text(item.contextSnippet, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        // TRAIN (29 Nov 2026, §05 / move 7): the exercise
+                        // type decides the layout — one template must not
+                        // govern all of them. The switch reads the item's
+                        // own pillar; the options, the check/advance
+                        // buttons and the feedback block below are the
+                        // shared shell, identical for every type.
+                        when (item.pillar) {
+                            C1Pillar.NOMINALISIERUNG,
+                            C1Pillar.KONJUNKTIV,
+                            C1Pillar.SATZGEFUEGE -> GrammarTaskBody(item)
+                            C1Pillar.NOMEN_VERB -> VocabularyTaskBody(item)
+                            C1Pillar.MODALPARTIKELN -> ConversationTaskBody(item)
+                            C1Pillar.RHETORIK -> ArgumentTaskBody(item)
                         }
                         item.options.forEachIndexed { index, option ->
                             val selected = arena.selectedOptionIndex == index
@@ -173,13 +199,20 @@ fun AiTrainingScreen(
                             // explanation says WHY the correct form works, in
                             // the sentence's own terms — the ✓/✗ marking above
                             // already shows the learner's form against the
-                            // correct one.
+                            // correct one. The trap note says why the other
+                            // options fail here (§05: "warum die anderen
+                            // Möglichkeiten hier nicht funktionieren") — it
+                            // is authored per item in the banks and required
+                            // of AI drills, and was never rendered before.
                             Text(
                                 "WARUM DAS STIMMT",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.accentFor(DsMood.PRIMARY)
                             )
                             Text(item.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            if (item.trapNote.isNotBlank()) {
+                                Text(item.trapNote, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            }
                             DsGlowButton(text = "Weiter", onClick = onAdvanceArena, mood = DsMood.PRIMARY)
                         } else if (arena.selectedOptionIndex != null) {
                             DsGlowButton(text = "Antwort prüfen", onClick = onSubmitArenaAnswer, mood = DsMood.PRIMARY)
@@ -278,4 +311,116 @@ fun AiTrainingScreen(
             )
         }
     }
+}
+
+/**
+ * TRAIN per-type task bodies (29 Nov 2026, experience direction §05,
+ * move 7). Each renders the SAME item fields in a different composition —
+ * the field that leads, and the role the context plays, is what makes the
+ * type. No new data, no new strings: kickers are the item's own
+ * `archetype.labelDe` / `pillar.shortLabel`.
+ *
+ * The discriminator is [C1QuizItem.pillar], the exercise-type data the
+ * engine already carries (bank items and AI drills alike — AI drills are
+ * generated per target pillar + archetype). There is deliberately NO
+ * listening layout here: [C1QuizItem] carries no audio or transcript
+ * field, so an audio-first layout would be decoration, not data —
+ * listening lives in the audio experiences (Entdecken / session).
+ * The shared shell (tally, options, check/advance, feedback) stays in
+ * [AiTrainingScreen] and is identical for every type.
+ */
+@Composable
+private fun GrammarTaskBody(item: C1QuizItem) {
+    val palette = LocalVibePalette.current
+    // The linguistic transformation: the archetype names what is trained
+    // ("Kasus & Rektion"), the gap sentence is the focal element, the
+    // context is only a quiet source line above it.
+    Text(
+        item.archetype.labelDe,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.accentFor(DsMood.PRIMARY)
+    )
+    if (item.contextSnippet.isNotBlank()) {
+        Text(item.contextSnippet, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+    }
+    // One task, one focus (§3.5): the German prompt is the centrepiece.
+    Text(
+        item.promptDe,
+        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
+        color = palette.textPrimary
+    )
+}
+
+@Composable
+private fun VocabularyTaskBody(item: C1QuizItem) {
+    val palette = LocalVibePalette.current
+    // Retrieval in context: the context is the cue and leads large — the
+    // learner retrieves the expression FROM it — and the prompt follows
+    // as the retrieval question. If an item carries no context, the
+    // prompt itself leads at the same scale.
+    Text(
+        item.pillar.shortLabel,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.accentFor(DsMood.PRIMARY)
+    )
+    if (item.contextSnippet.isNotBlank()) {
+        Text(
+            item.contextSnippet,
+            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
+            color = palette.textPrimary
+        )
+        Text(item.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+    } else {
+        Text(
+            item.promptDe,
+            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
+            color = palette.textPrimary
+        )
+    }
+}
+
+@Composable
+private fun ConversationTaskBody(item: C1QuizItem) {
+    val palette = LocalVibePalette.current
+    // Expression and conversation: the turn to say leads, and the
+    // situation it lands in follows as a full line beneath it — the
+    // screen reads as an exchange, turn first, situation second.
+    Text(
+        item.pillar.shortLabel,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.accentFor(DsMood.PRIMARY)
+    )
+    Text(
+        item.promptDe,
+        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
+        color = palette.textPrimary
+    )
+    if (item.contextSnippet.isNotBlank()) {
+        Text(
+            item.contextSnippet,
+            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily),
+            color = palette.textSecondary
+        )
+    }
+}
+
+@Composable
+private fun ArgumentTaskBody(item: C1QuizItem) {
+    val palette = LocalVibePalette.current
+    // The document: the passage reads in body text (a document is read,
+    // not displayed), and the prompt follows as the argument decision in
+    // a bold line beneath it.
+    Text(
+        item.pillar.shortLabel,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.accentFor(DsMood.PRIMARY)
+    )
+    if (item.contextSnippet.isNotBlank()) {
+        Text(item.contextSnippet, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+    }
+    Text(
+        item.promptDe,
+        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+        color = palette.textPrimary
+    )
 }

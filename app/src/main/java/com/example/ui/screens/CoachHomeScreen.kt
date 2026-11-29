@@ -34,6 +34,24 @@ import java.util.Date
 import java.util.Locale
 
 /**
+ * Experience direction §01 / move 1 (29 Nov 2026): a focus or evidence
+ * line must never show a synthesised proficiency percentage. The engine
+ * builds evidence summaries as " · "-separated clauses; with zero
+ * evaluated attempts the accuracy clause is the mastery prior, labelled
+ * "Schätzung X %" (DiagnosticStateModels.toProficiencyProfile, 26 Nov
+ * 2026 change: "Schätzung X % · noch keine bewerteten Belege"). That
+ * clause is dropped here at the presentation layer — the engine still
+ * emits it, so this file strips it where it renders. What remains is the
+ * real evidence: the open-error count and "noch keine bewerteten Belege".
+ * Measured accuracy ("Genauigkeit X % · N gültige Belege", attempts > 0)
+ * is NOT stripped: it is measured over real evaluated items and always
+ * arrives with its count, so it is evidence, not synthesis. Pure and
+ * unit-testable; see TodayFocusEvidenceTest (UNRUN — no JDK here).
+ */
+internal fun evidenceSummaryWithoutEstimate(summaryDe: String): String =
+    summaryDe.split(" · ").filterNot { it.trimStart().startsWith("Schätzung") }.joinToString(" · ")
+
+/**
  * Heute — a personal learning editorial, not a dashboard (29 Nov 2026, W1,
  * directive §3.1). One issue per day: dateline, headline, one-line focus,
  * lead item, three-item route. The composition is dynamic because its
@@ -68,6 +86,14 @@ import java.util.Locale
  * to remove — every remaining line is a count, a status or a decision.
  * NOTE: despite the name, this file renders the Heute home screen
  * (MainActivity wires it to the Heute destination); the name is pre-existing.
+ *
+ * Experience direction §01 / move 1 (29 Nov 2026): no invented numbers.
+ * The focus line no longer renders the engine's synthesised estimate —
+ * evidenceSummaryWithoutEstimate drops the "Schätzung N %" clause, so a
+ * zero-evidence pillar reads "Keine offenen Fehler · noch keine bewerteten
+ * Belege" instead of "… · Schätzung 45 % · …". The "Warum heute dieser
+ * Fokus?" block is evidence-only (stripped why + evidence lines, plus the
+ * weakest pillar's actual open errors when the focus is that pillar).
  */
 @Composable
 fun CoachHomeScreen(
@@ -119,8 +145,11 @@ fun CoachHomeScreen(
 
     // Weakness ranking from the engine's own diagnostic snapshots: the
     // profile projection sorts weakest-first (lowest mastery, then most
-    // open mistakes) and already labels zero-attempt pillars as estimates
-    // ("Schätzung"), so the focus line never presents a prior as measured.
+    // open mistakes) and labels zero-attempt pillars as estimates
+    // ("Schätzung") — but the label still carries the synthesised prior
+    // percentage, so the focus line strips that clause before rendering
+    // (evidenceSummaryWithoutEstimate, experience direction §01 / move 1,
+    // 29 Nov 2026). A prior is never presented as measured.
     val weaknessRanking = remember(controlState.pillarSnapshots, controlState.unresolvedMistakes) {
         controlState.toProficiencyProfile().remainingWeaknesses
     }
@@ -134,7 +163,7 @@ fun CoachHomeScreen(
     val focusLine: String? = when {
         evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() ->
             evidenceReport.todayFocusDe
-        weakest != null -> "${weakest.pillar.shortLabel}: ${weakest.evidenceSummaryDe}"
+        weakest != null -> "${weakest.pillar.shortLabel}: ${evidenceSummaryWithoutEstimate(weakest.evidenceSummaryDe)}"
         directive.headline.isNotBlank() -> directive.headline
         else -> null
     }
@@ -171,7 +200,26 @@ fun CoachHomeScreen(
         // Shown only when the engine has enough scored evidence; never invented.
         // Recomposed (29 Nov 2026, W1): no card, no icon chips — one quiet
         // toggle under the focus line, expanding to the why + its evidence.
-        if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
+        // Experience direction §01 / move 1 (29 Nov 2026): the expanded block
+        // is evidence-only. The engine's why + evidence lines render with
+        // any synthesised estimate segment stripped
+        // (evidenceSummaryWithoutEstimate — the engine's measured averages
+        // arrive with their evaluated counts, so they stay). And when
+        // today's focus IS the weakest pillar (no evidence report), the
+        // block shows that pillar's actual open errors — wrong form →
+        // right form — so the learner sees what is really wrong, not a
+        // percentage. The error lines render only in that weakest-focus
+        // case, so an error is never attributed to a different focus than
+        // the one in the focus line above.
+        val focusIsWeakestPillar = evidenceReport?.todayFocusDe.isNullOrBlank()
+        val weakestOpenErrors = if (focusIsWeakestPillar) {
+            weakest?.openMistakeExamples.orEmpty()
+        } else {
+            emptyList()
+        }
+        val showWhy = (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) ||
+            weakestOpenErrors.isNotEmpty()
+        if (showWhy) {
             var whyExpanded by remember { mutableStateOf(false) }
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 DsGhostAction(
@@ -179,16 +227,27 @@ fun CoachHomeScreen(
                     onClick = { whyExpanded = !whyExpanded }
                 )
                 if (whyExpanded) {
-                    Text(
-                        text = evidenceReport.todayWhyDe,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    evidenceReport.todayWhyEvidence.take(2).forEach { line ->
+                    if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
                         Text(
-                            text = line,
+                            text = evidenceSummaryWithoutEstimate(evidenceReport.todayWhyDe),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        evidenceReport.todayWhyEvidence.take(2).forEach { line ->
+                            Text(
+                                text = evidenceSummaryWithoutEstimate(line),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    weakestOpenErrors.take(2).forEach { example ->
+                        Text(
+                            text = "\"${example.wrongChoice}\" → \"${example.correctForm}\"",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
                             maxLines = 1,

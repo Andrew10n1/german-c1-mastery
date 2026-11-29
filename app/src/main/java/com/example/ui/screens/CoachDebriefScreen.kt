@@ -23,6 +23,7 @@ import com.example.domain.engine.CoachDebriefEngine
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
+import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -59,6 +60,14 @@ import com.example.ui.theme.LocalVibePalette
  * ändern." (the "Antwort ändern" action says it). Kept verbatim: the
  * verdict, the strength line, all four readings, all plan rows, the next
  * session summary, the saved-answer line, every button.
+ *
+ * Experience direction §08, moves 1 + 10 (29 Nov 2026): evidence audit —
+ * this screen shows no proficiency percentage, no estimated score and no
+ * "Schätzung" anywhere (verified by grep); the four ConceptReadings are
+ * the evidence themselves, in words, with the engine's own "keine … in
+ * dieser Session" fallbacks where a session produced no observation.
+ * Nothing was removed here; the audit is recorded so the next lane does
+ * not re-litigate it.
  */
 @Composable
 fun CoachDebriefScreen(
@@ -110,6 +119,11 @@ fun CoachDebriefScreen(
                 onFinished = { /* bloom is one-shot; the verdict remains */ }
             )
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    // Milestone (29 Nov 2026): the session is complete —
+                    // Fux celebrates quietly at the top of the
+                    // finished-session header. No confetti, no trophy, no
+                    // score; he is the celebration.
+                    MascotTyping(showTerminal = false, compact = true)
                 Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
                 Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                 Text(
@@ -125,6 +139,10 @@ fun CoachDebriefScreen(
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
         DsSectionHeader(title = "VIER LESARTEN DEINER SESSION")
+        // Fux presents the four readings — he frames the real
+        // linguistic reasons the engine found; he replaces no
+        // content and adds no copy.
+        MascotTyping(showTerminal = false, compact = true)
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",

@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
+import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
@@ -55,6 +56,16 @@ import com.example.ui.theme.LocalVibePalette
  * so the lead is a typographic cover: the German title is the largest
  * thing on the screen. When lesson imagery exists one day, it — not a
  * rotated generic hero — belongs here. (Visual-first de-text, 29 Nov 2026.)
+ *
+ * Experience direction §01 (29 Nov 2026): TODAY assembles one experience,
+ * not a list — the cover story in type plus exactly one next step (the
+ * session start; rows 02/03 are that one session's own beats, not
+ * separate tasks). Fux greets beside the focus line (mascot lane, merged
+ * here — he only appears when there is real focus data) and keeps the
+ * empty queue company; he adds no copy. The focus line itself arrives as
+ * a parameter from CoachHomeScreen, which strips any synthesised estimate
+ * ("Schätzung N %") before passing it in — this file renders it verbatim
+ * and contains no percentage of its own.
  */
 
 /** Today's route shows three timed items, never an open-ended list. */
@@ -96,13 +107,25 @@ internal fun HomeMasthead(
             color = palette.textPrimary
         )
         if (!focusLine.isNullOrBlank()) {
-            Text(
-                text = focusLine,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.textPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
+            // Fux greets beside the real today-focus (the weakest
+            // pillar, in the engine's words) — he only appears when
+            // there is real focus data, never with generic
+            // motivational text (see MascotTyping). (Mascot lane,
+            // merged 29 Nov 2026, experience direction §01.)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                MascotTyping(showTerminal = false, compact = true)
+                Text(
+                    text = focusLine,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.textPrimary,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
         Text(
             text = if (minutesToday > 0) {
@@ -173,6 +196,10 @@ internal fun TodayRoute(
                     color = palette.goldAccent
                 )
             }
+            // Fux keeps the empty queue company — he adds no new copy;
+            // the headline + Entdecken are the one honest next step.
+            // (Mascot lane, merged 29 Nov 2026, experience direction §01.)
+            MascotTyping(showTerminal = false, compact = true)
             Text(
                 text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),

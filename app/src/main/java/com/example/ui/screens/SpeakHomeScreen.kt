@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import com.example.audio.LiveRoleplayPersona
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.domain.engine.MasterControlState
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -69,6 +68,7 @@ import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
@@ -102,6 +102,12 @@ fun SpeakHomeScreen(
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
     onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
     pronunciationDrills: List<com.example.domain.engine.PronunciationDrillItem> = emptyList(),
+    // §06 / nav-design handoff (29 Nov 2026): the dock hides on ROUTE_SPEAK,
+    // so the speaking experience needs its own quiet way back. The nav lane
+    // wires this to popOrGoHome() at the ROUTE_SPEAK call site in
+    // MainActivity; the default is a no-op so existing call sites and
+    // tests compile until that one line lands.
+    onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -122,16 +128,22 @@ fun SpeakHomeScreen(
     )
     val contextHint = listOfNotNull(baseHint, wordReuseHint).joinToString(" ")
     val scrollState = rememberScrollState()
-    // (Bug scan A-02, 29 Nov 2026.) Mediation / quick-reply answers used to
-    // live in remember() calls inside forEach loops: remember slots are
-    // positional, so a list change reset or shuffled typed input. The answers
-    // now live in these keyed maps owned by the screen. The answer maps are
-    // rememberSaveable (A-14: rotation/process death); the feedback and
-    // coverage results are re-derivable via their buttons, so they stay
-    // plain remember.
-    var mediationAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    // §06 (29 Nov 2026): the live conversation is the screen's only input.
+    // The learner speaks in the deck above; every exercise below consumes
+    // the last completed user turn as its answer — there is no text field
+    // anywhere on this screen. The deck streams the live partial transcript
+    // itself; this is the completed turn the cards act on.
+    val spokenUtterance = voiceController.conversationTurns.lastOrNull { it.isUser }?.textDe.orEmpty()
+    // (Bug scan A-02, 29 Nov 2026, retired by §06.) Mediation / quick-reply
+    // answers used to live in keyed rememberSaveable maps because typed
+    // input in forEach loops reset on list changes. The text fields are
+    // gone, so the answer maps are gone with them — the bug class cannot
+    // recur with no typed input. What remains is per-item "already
+    // evaluated" text (so a spoken turn is consumed once) plus the
+    // re-derivable feedback/coverage results, which stay plain remember.
+    var mediationEvaluated by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
     var mediationFeedbacks by remember { mutableStateOf(mapOf<String, com.example.domain.engine.MediationPracticeEngine.MediationFeedback>()) }
-    var drillAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var drillEvaluated by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
     var drillCoverages by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
     val drillSummary = remember(pronunciationDrills) {
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
@@ -144,6 +156,11 @@ fun SpeakHomeScreen(
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
+        // §06 (29 Nov 2026): the speaking experience owns the screen — the
+        // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
+        // DsBackAction is the nav-design lane's shared back control
+        // (DesignSystem.kt); it must land before or with this file.
+        DsBackAction(text = "Zurück", onClick = onBack, testTag = "speak_back_btn")
         // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
         // coaching content start in the first viewport.
         // Phoneme coaching card (item 3): today's weakest word with its tip.
@@ -334,9 +351,11 @@ fun SpeakHomeScreen(
                 color = palette.textPrimary
             )
             mediationScenarios.forEach { med ->
-                // A-02: reads from the keyed maps above — no remember()
-                // inside this loop.
-                val mediationAnswer = mediationAnswers[med.id].orEmpty()
+                // §06 (29 Nov 2026): no typed mediation. The learner speaks
+                // the mediation in the live conversation above; the last
+                // spoken turn is the draft. A turn already evaluated for
+                // this scenario is consumed — a new turn is needed.
+                val mediationDraft = spokenUtterance.takeIf { it.isNotBlank() && mediationEvaluated[med.id] != it }
                 val mediationFeedback = mediationFeedbacks[med.id]
                 DsCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -367,22 +386,28 @@ fun SpeakHomeScreen(
                             color = palette.textSecondary
                         )
                         // Mediation depth: free answer instead of only reading the model.
-                        OutlinedTextField(
-                            value = mediationAnswer,
-                            onValueChange = { mediationAnswers = mediationAnswers + (med.id to it) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("speak_mediation_input_${med.id}"),
-                            placeholder = { Text("Deine Vermittlung für den Adressaten …") },
-                            minLines = 3
-                        )
-                        DsGhostAction(
-                            text = "Bewerten",
-                            onClick = {
-                                mediationFeedbacks = mediationFeedbacks + (med.id to
-                                    com.example.domain.engine.MediationPracticeEngine.evaluate(med, mediationAnswers[med.id].orEmpty()))
-                            }
-                        )
+                        // Spoken, not typed: the draft is the last spoken turn.
+                        mediationDraft?.let { draft ->
+                            Text(
+                                "Deine Vermittlung für den Adressaten …",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Text(
+                                draft,
+                                style = DsReadingBody,
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("speak_mediation_spoken_${med.id}")
+                            )
+                            DsGhostAction(
+                                text = "Bewerten",
+                                onClick = {
+                                    mediationFeedbacks = mediationFeedbacks + (med.id to
+                                        com.example.domain.engine.MediationPracticeEngine.evaluate(med, draft))
+                                    mediationEvaluated = mediationEvaluated + (med.id to draft)
+                                }
+                            )
+                        }
                         mediationFeedback?.let { fb ->
                             Column(Modifier.testTag("speak_mediation_feedback_${med.id}")) {
                                 if (fb.descriptorDe.isNotBlank()) {
@@ -392,11 +417,11 @@ fun SpeakHomeScreen(
                                         color = palette.textSecondary
                                     )
                                 }
-                                Text(
-                                    "Abdeckung der Kernaussagen: ${fb.coveragePercent} % (Einschätzung, keine CEFR-Note)",
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = if (fb.passed) palette.tertiaryAccent else palette.textPrimary
-                                )
+                                // §06 (29 Nov 2026): no percentage. The six
+                                // checklist rows below ARE the verdict — which
+                                // points hold and which do not — plus the
+                                // engine's note. (The old line showed
+                                // fb.coveragePercent % here.)
                                 fb.checklist.forEach { (label, ok) ->
                                     Text(
                                         (if (ok) "✓ " else "✗ ") + label,
@@ -421,33 +446,43 @@ fun SpeakHomeScreen(
                 color = palette.textPrimary
             )
             com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
-                // A-02: reads from the keyed maps above — no remember()
-                // inside this loop.
-                val drillAnswer = drillAnswers[drill.id].orEmpty()
+                // §06 (29 Nov 2026): no typed quick reply. The learner speaks
+                // the reply in the live conversation above; the last spoken
+                // turn is the draft. A turn already checked for this drill
+                // is consumed — a new turn is needed.
+                val drillDraft = spokenUtterance.takeIf { it.isNotBlank() && drillEvaluated[drill.id] != it }
                 val drillCoverage = drillCoverages[drill.id]
                 DsCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        OutlinedTextField(
-                            value = drillAnswer,
-                            onValueChange = { drillAnswers = drillAnswers + (drill.id to it) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("speak_quickreply_input_${drill.id}"),
-                            placeholder = { Text("Deine spontane Kurzantwort …") },
-                            minLines = 2
-                        )
-                        DsGhostAction(
-                            text = "Antwort prüfen",
-                            onClick = {
-                                drillCoverages = drillCoverages + (drill.id to
-                                    com.example.domain.engine.SimulationEngine.checkQuickReply(drill, drillAnswers[drill.id].orEmpty()))
-                            }
-                        )
-                        drillCoverage?.let { cov ->
+                        drillDraft?.let { draft ->
                             Text(
-                                if (cov >= 50) "Passt ($cov % Treffer). ${drill.registerNoteDe}"
-                                else "Noch weit von einer natürlichen Antwort entfernt ($cov %). ${drill.registerNoteDe}",
+                                "Deine spontane Kurzantwort …",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Text(
+                                draft,
+                                style = DsReadingBody,
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("speak_quickreply_spoken_${drill.id}")
+                            )
+                            DsGhostAction(
+                                text = "Antwort prüfen",
+                                onClick = {
+                                    drillCoverages = drillCoverages + (drill.id to
+                                        com.example.domain.engine.SimulationEngine.checkQuickReply(drill, draft))
+                                    drillEvaluated = drillEvaluated + (drill.id to draft)
+                                }
+                            )
+                        }
+                        drillCoverage?.let { cov ->
+                            // §06: no percentage — the qualitative verdict
+                            // plus the register note carry the feedback.
+                            // (The old line showed "($cov % Treffer)".)
+                            Text(
+                                if (cov >= 50) "Passt. ${drill.registerNoteDe}"
+                                else "Noch weit von einer natürlichen Antwort entfernt. ${drill.registerNoteDe}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary,
                                 modifier = Modifier.testTag("speak_quickreply_result_${drill.id}")
@@ -465,18 +500,30 @@ fun SpeakHomeScreen(
 
         ListeningCard(
             onPronunciationResult = onPronunciationResult,
-            onWordFeedback = onWordFeedback
+            onWordFeedback = onWordFeedback,
+            spokenUtterance = spokenUtterance
         )
 
-        DiscussionCard(aiTopic = aiDiscussionTopic, onGenerate = onGenerateDiscussionTopic)
+        DiscussionCard(
+            aiTopic = aiDiscussionTopic,
+            onGenerate = onGenerateDiscussionTopic,
+            spokenUtterance = spokenUtterance
+        )
 
-        SimulationCard(aiTurn = aiSimulationTurn, onGenerate = onGenerateSimulationTurn)
+        SimulationCard(
+            aiTurn = aiSimulationTurn,
+            onGenerate = onGenerateSimulationTurn,
+            spokenUtterance = spokenUtterance
+        )
 
         NaturalnessCoachCard(
             state = naturalnessState,
             onCoach = onCoachNaturalness,
             onSave = onSaveCorrection,
-            onReset = onResetCoach
+            onReset = onResetCoach,
+            spokenUtterance = spokenUtterance,
+            // The speaking focus is the situation the learner spoke about.
+            contextDe = objective
         )
 
         // §3.5 (29 Nov 2026, W6a): the live deck used to render last, inside
@@ -580,7 +627,7 @@ private fun RepairDrillCard() {
             }
         }
         Text(
-            "Kuratiertes Training, kein KI-Inhalt. Sag deine Antwort laut — das Live-Gespräch unten ist dein Übungsraum.",
+            "Kuratiertes Training, kein KI-Inhalt. Sag deine Antwort laut — das Live-Gespräch ist dein Übungsraum.",
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
@@ -592,15 +639,20 @@ private fun NaturalnessCoachCard(
     state: NaturalnessCoachUiState,
     onCoach: (String, String) -> Unit,
     onSave: (RegisterOption) -> Unit,
-    onReset: () -> Unit
+    onReset: () -> Unit,
+    // §06 (29 Nov 2026): the coach's input is spoken, not typed — the last
+    // completed user turn from the live conversation above, with the
+    // screen's speaking focus as the situation. Reformulation and transfer
+    // are spoken turns too; there is no text field in this card.
+    spokenUtterance: String = "",
+    contextDe: String = ""
 ) {
     val palette = LocalVibePalette.current
-    var utterance by remember { mutableStateOf("") }
-    var contextDe by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<Int?>(null) }
-    var reformulation by remember { mutableStateOf("") }
-    var transfer by remember { mutableStateOf("") }
     var stage by remember { mutableStateOf(SpeakingReformulationLoop.Stage.FEEDBACK) }
+    // A spoken turn already used as a reformulation / transfer is consumed.
+    var consumedReformulation by remember { mutableStateOf<String?>(null) }
+    var consumedTransfer by remember { mutableStateOf<String?>(null) }
     DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
@@ -613,10 +665,20 @@ private fun NaturalnessCoachCard(
             is NaturalnessCoachUiState.Success -> {
                 val guidance = state.guidance
                 LaunchedEffect(guidance) {
-                    reformulation = ""
-                    transfer = ""
+                    consumedReformulation = null
+                    consumedTransfer = null
                     stage = SpeakingReformulationLoop.Stage.FEEDBACK
                 }
+                // §06 five-part feedback, built from the existing evaluation
+                // data (NaturalnessGuidance) — only parts with real data
+                // behind them render:
+                // (1) strongest sentence — OMITTED: the coach evaluates one
+                //     utterance, so nothing ranks sentences (see speak-notes).
+                // (2) unnatural expression — guidance.unnaturalFormDe
+                // (3) idiomatic alternative — guidance.options[].textDe
+                // (4) reasoning — guidance.whyDe
+                // (5) follow-up challenge — guidance.reusePromptDe
+                // No score, no percentage, ever.
                 // §3.5 (29 Nov 2026, W6a): focused correction + four separate
                 // concepts, never collapsed into one score. The learner's
                 // sentence sits beside the more natural formulation, with the
@@ -709,44 +771,65 @@ private fun NaturalnessCoachCard(
                         )
                     }
                     SpeakingReformulationLoop.Stage.REFORMULATE -> {
-                        OutlinedTextField(
-                            value = reformulation,
-                            onValueChange = { reformulation = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            minLines = 2,
-                            maxLines = 4,
-                            label = { Text("Deine eigene neue Fassung") },
-                            supportingText = {
-                                if (reformulation.isNotBlank() && SpeakingReformulationLoop.isUnchanged(state.utterance, reformulation)) {
-                                    Text("Bitte verändere deinen Satz wirklich – eine Kopie zählt nicht.", color = palette.warningRed)
-                                }
+                        // Spoken reformulation: the fresh turn since the
+                        // coached sentence — not the coached sentence itself,
+                        // not a turn already submitted here. Speak it in the
+                        // live conversation above; it appears here.
+                        val draft = spokenUtterance.takeIf {
+                            it.isNotBlank() && it != state.utterance && it != consumedReformulation
+                        }
+                        draft?.let {
+                            Text(
+                                "Deine eigene neue Fassung",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Text(
+                                it,
+                                style = DsReadingBody,
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("speak_reformulation_spoken")
+                            )
+                            if (SpeakingReformulationLoop.isUnchanged(state.utterance, it)) {
+                                Text("Bitte verändere deinen Satz wirklich – eine Kopie zählt nicht.", color = palette.warningRed)
                             }
-                        )
+                        }
                         DsGlowButton(
                             text = "Reformulierung abschicken",
-                            onClick = { stage = SpeakingReformulationLoop.Stage.TRANSFER },
-                            enabled = SpeakingReformulationLoop.canSubmit(state.utterance, reformulation),
+                            onClick = { consumedReformulation = draft; stage = SpeakingReformulationLoop.Stage.TRANSFER },
+                            enabled = draft != null && SpeakingReformulationLoop.canSubmit(state.utterance, draft),
                             modifier = Modifier.testTag("speak_reformulation_submit")
                         )
                     }
                     SpeakingReformulationLoop.Stage.TRANSFER -> {
                         Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                         Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        OutlinedTextField(
-                            value = transfer,
-                            onValueChange = { transfer = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            minLines = 2,
-                            maxLines = 3,
-                            label = { Text("Deine Antwort im neuen Kontext") }
-                        )
+                        // Spoken transfer: a fresh turn for the new situation
+                        // — not the coached sentence, not the reformulation,
+                        // not a turn already saved here.
+                        val draft = spokenUtterance.takeIf {
+                            it.isNotBlank() && it != state.utterance && it != consumedReformulation && it != consumedTransfer
+                        }
+                        draft?.let {
+                            Text(
+                                "Deine Antwort im neuen Kontext",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary
+                            )
+                            Text(
+                                it,
+                                style = DsReadingBody,
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("speak_transfer_spoken")
+                            )
+                        }
                         if (state.saved) {
                             Text("Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.", style = MaterialTheme.typography.labelMedium, color = palette.tertiaryAccent)
                         } else {
                             DsGlowButton(
                                 text = "Zum Wiederholen speichern",
-                                onClick = { selected?.let { onSave(guidance.options[it]) } },
-                                enabled = transfer.isNotBlank() && selected != null,
+                                onClick = { consumedTransfer = draft; selected?.let { onSave(guidance.options[it]) } },
+                                enabled = draft != null && selected != null,
                                 modifier = Modifier.testTag("speak_transfer_save")
                             )
                         }
@@ -756,8 +839,9 @@ private fun NaturalnessCoachCard(
                 DsGhostAction(
                     text = "Neuer Satz",
                     onClick = {
-                        onReset(); utterance = ""; contextDe = ""; reformulation = ""; transfer = ""
+                        onReset()
                         selected = null; stage = SpeakingReformulationLoop.Stage.FEEDBACK
+                        consumedReformulation = null; consumedTransfer = null
                     }
                 )
             }
@@ -767,19 +851,42 @@ private fun NaturalnessCoachCard(
                 }
             }
             else -> {
-                OutlinedTextField(value = utterance, onValueChange = { utterance = it }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4, label = { Text("Dein Satz auf Deutsch") })
-                OutlinedTextField(value = contextDe, onValueChange = { contextDe = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Situation (optional)") })
+                // Voice-first entry: the spoken transcript is the input.
+                // Nothing spoken yet → the intro above and the live
+                // conversation are the prompt; there is no field to type
+                // into. "Coach fragen" sends the spoken sentence.
+                if (spokenUtterance.isNotBlank()) {
+                    Text(
+                        "DEIN SATZ",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        spokenUtterance,
+                        style = DsReadingBody,
+                        color = palette.textPrimary,
+                        modifier = Modifier.testTag("speak_coach_spoken")
+                    )
+                }
                 if (state is NaturalnessCoachUiState.Error) {
                     Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                 }
-                DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(utterance, contextDe) }, enabled = utterance.isNotBlank())
+                if (spokenUtterance.isNotBlank()) {
+                    DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })
+                }
             }
         }
     }
 }
 
 @Composable
-private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
+private fun DiscussionCard(
+    aiTopic: DiscussionTopic?,
+    onGenerate: () -> Unit,
+    // §06 (29 Nov 2026): the contribution is spoken — the last completed
+    // user turn from the live conversation above. No text field.
+    spokenUtterance: String = ""
+) {
     val palette = LocalVibePalette.current
     // Durable discussion progression (completion run; MASTER-SPEC §19):
     // the DAO behind the stored discussion turns (Room v25).
@@ -876,12 +983,19 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                 }
             }
         }
-        // (Bug scan A-14, 29 Nov 2026.) The reply draft and the selected
-        // perspective were remember-only and vanished on rotation/process
-        // death. (progress stays remember: DiscussionProgress is not
-        // saveable, and it is restored from Room by the effect above.)
-        var replyText by rememberSaveable(topic?.id) { mutableStateOf("") }
+        // (Bug scan A-14, 29 Nov 2026, as amended by §06.) The selected
+        // perspective was remember-only and vanished on rotation/process
+        // death; it stays rememberSaveable. The reply draft used to be a
+        // typed field (same fix); there is no draft state any more — the
+        // spoken turn arrives as a parameter and is consumed once
+        // (progress stays remember: DiscussionProgress is not saveable,
+        // and it is restored from Room by the effect above.)
         var turnPerspectiveId by rememberSaveable(topic?.id) { mutableStateOf<String?>(null) }
+        // Tapped move starter, offered as the opening to speak — the learner
+        // says it aloud; it is never pasted into the recorded turn.
+        var moveOpener by rememberSaveable(topic?.id) { mutableStateOf("") }
+        var consumedSpoken by rememberSaveable(topic?.id) { mutableStateOf<String?>(null) }
+        val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
         topic?.let { currentTopic ->
             DiscussionMapCard(
                 data = discussionMapFromTopic(
@@ -895,32 +1009,44 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                     val stem = DiscussionEngine.moveStems[move].orEmpty()
                         .substringBefore("\u2026").trim()
                     if (stem.isNotEmpty()) {
-                        replyText = (replyText.trim() + " " + stem).trim()
+                        moveOpener = stem
                     }
                 }
             )
-            OutlinedTextField(
-                value = replyText,
-                onValueChange = { replyText = it },
-                label = { Text("Dein Beitrag zur Diskussion") },
-                placeholder = { Text("Argumentiere — gern auch gegen die eigene Meinung.") },
-                modifier = Modifier.fillMaxWidth().testTag("speak_discussion_reply"),
-                minLines = 2
-            )
-            DsGlowButton(
-                text = "Beitrag hinzufügen",
-                onClick = {
-                    val text = replyText.trim()
-                    if (text.isNotEmpty()) {
+            // §06: the tapped starter is a prompt to speak, not text to
+            // submit — it clears once the spoken turn is recorded below.
+            if (moveOpener.isNotBlank()) {
+                Text(
+                    "„$moveOpener …“",
+                    style = DsReadingBody,
+                    color = palette.textSecondary
+                )
+            }
+            draft?.let { spoken ->
+                Text(
+                    "Dein Beitrag zur Diskussion",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                Text(
+                    spoken,
+                    style = DsReadingBody,
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("speak_discussion_spoken")
+                )
+                DsGlowButton(
+                    text = "Beitrag hinzufügen",
+                    onClick = {
                         val updated = progress.recordTurn(
                             DiscussionTurn(
                                 topicId = currentTopic.id,
                                 perspectiveId = turnPerspectiveId,
-                                replyText = text
+                                replyText = spoken
                             )
                         )
                         progress = updated
-                        replyText = ""
+                        consumedSpoken = spoken
+                        moveOpener = ""
                         // Persist this topic's turns (only once the stored
                         // turns have loaded — before that, the load effect
                         // above saves any turns recorded early, so an early
@@ -936,10 +1062,10 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
                                 }
                             }
                         }
-                    }
-                },
-                modifier = Modifier.testTag("speak_discussion_add_turn")
-            )
+                    },
+                    modifier = Modifier.testTag("speak_discussion_add_turn")
+                )
+            }
         }
     }
 }
@@ -947,16 +1073,23 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
 @Composable
 private fun SimulationCard(
     aiTurn: SimulationTurn?,
-    onGenerate: (String, String, String, Int, String) -> Unit
+    onGenerate: (String, String, String, Int, String) -> Unit,
+    // §06 (29 Nov 2026): the reaction is spoken — the last completed user
+    // turn from the live conversation above. No text field.
+    spokenUtterance: String = ""
 ) {
     val palette = LocalVibePalette.current
     // (Bug scan A-17, 29 Nov 2026.) scenarios.first() crashed if the list
     // were ever empty; the selection is now null-tolerant.
     var selectedId by remember { mutableStateOf(SimulationEngine.scenarios.firstOrNull()?.id) }
-    // (Bug scan A-14, 29 Nov 2026.) Turn position and the reply draft were
-    // remember-only and vanished on rotation/process death.
+    // (Bug scan A-14, 29 Nov 2026, as amended by §06.) Turn position was
+    // remember-only and vanished on rotation/process death; it stays
+    // rememberSaveable. The reply draft used to be a typed field (same
+    // fix); there is no draft state any more — the spoken turn arrives
+    // as a parameter and is consumed once.
     var turnIndex by rememberSaveable(selectedId) { mutableIntStateOf(0) }
-    var learnerReply by rememberSaveable { mutableStateOf("") }
+    var consumedSpoken by rememberSaveable { mutableStateOf<String?>(null) }
+    val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     val scenario = remember(selectedId) { selectedId?.let { SimulationEngine.scenario(it) } }
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
@@ -993,19 +1126,27 @@ private fun SimulationCard(
                 }
                 if (aiTurn != null) DsPill(text = "KI-generiert", mood = DsMood.GOLD)
             }
-            OutlinedTextField(
-                value = learnerReply,
-                onValueChange = { learnerReply = it },
-                modifier = Modifier.fillMaxWidth(),
-                minLines = 2,
-                maxLines = 3,
-                label = { Text("Deine Reaktion auf Deutsch") }
-            )
-            DsGhostAction(
-                text = "KI antwortet als ${s.character.name}",
-                onClick = { onGenerate(s.situationDe, s.character.personalityDe, s.character.goalDe, turnIndex + 1, learnerReply) },
-                testTag = "speak_simulation_ai"
-            )
+            draft?.let { spoken ->
+                Text(
+                    "Deine Reaktion auf Deutsch",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                Text(
+                    spoken,
+                    style = DsReadingBody,
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("speak_simulation_spoken")
+                )
+                DsGhostAction(
+                    text = "KI antwortet als ${s.character.name}",
+                    onClick = {
+                        consumedSpoken = spoken
+                        onGenerate(s.situationDe, s.character.personalityDe, s.character.goalDe, turnIndex + 1, spoken)
+                    },
+                    testTag = "speak_simulation_ai"
+                )
+            }
             DsGhostAction(
                 text = "Skript-Zug weiter",
                 onClick = {
@@ -1022,7 +1163,10 @@ private fun SimulationCard(
 @Composable
 private fun ListeningCard(
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
-    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {}
+    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
+    // §06 (29 Nov 2026): the reconstruction is spoken — the last completed
+    // user turn from the live conversation above. No text field.
+    spokenUtterance: String = ""
 ) {
     val palette = LocalVibePalette.current
     var mode by remember { mutableStateOf(0) } // 0 = shadowing, 1 = reconstruction, 2 = native podcast
@@ -1037,7 +1181,8 @@ private fun ListeningCard(
         )
     }
     val gaps = remember(turns) { ListeningReconstructionEngine.buildGaps(turns) }
-    var answer by remember { mutableStateOf("") }
+    var consumedSpoken by remember { mutableStateOf<String?>(null) }
+    val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
     DsCard(modifier = Modifier.testTag("speak_listening_card")) {
         DsSectionHeader(title = "Hören (§15)")
@@ -1078,6 +1223,12 @@ private fun ListeningCard(
                 modifier = Modifier.fillMaxWidth()
             )
             nativeCoverage?.let { coverage ->
+                // §06 note (29 Nov 2026): this is the ONE percentage left on
+                // this screen, and it stays deliberately — it is a measured
+                // transcript coverage from the shadowing engine, not an
+                // invented proficiency score, and the count behind it lives
+                // inside NativeShadowingCard (not this lane's file). The
+                // move-1 numbers lane owns converting it to a count.
                 Text(
                     "Textabdeckung $coverage% · keine Aussprachebewertung",
                     style = MaterialTheme.typography.labelSmall,
@@ -1089,17 +1240,31 @@ private fun ListeningCard(
                 Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                 // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                 Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
-                OutlinedTextField(
-                    value = answer,
-                    onValueChange = { answer = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Deine Rekonstruktion") },
-                    minLines = 2, maxLines = 3
-                )
+                // §06: the reconstruction is spoken aloud, not typed —
+                // the learner says the missing line in the live
+                // conversation; the spoken turn is scored as-is.
+                draft?.let { spoken ->
+                    Text(
+                        "Deine Rekonstruktion",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        spoken,
+                        style = DsReadingBody,
+                        color = palette.textPrimary,
+                        modifier = Modifier.testTag("speak_reconstruction_spoken")
+                    )
+                }
                 DsGlowButton(
                     text = "Prüfen",
-                    onClick = { result = ListeningReconstructionEngine.score(gap, answer) },
-                    enabled = answer.isNotBlank(),
+                    onClick = {
+                        draft?.let {
+                            result = ListeningReconstructionEngine.score(gap, it)
+                            consumedSpoken = it
+                        }
+                    },
+                    enabled = draft != null,
                     modifier = Modifier.testTag("speak_reconstruction_check")
                 )
                 result?.let { r ->

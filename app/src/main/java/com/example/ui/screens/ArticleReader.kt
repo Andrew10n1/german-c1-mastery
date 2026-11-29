@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +46,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -64,10 +69,13 @@ import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.WordLookupUiState
+import com.example.ui.components.CollocationListSection
 import com.example.ui.components.ReadingContext
+import com.example.ui.components.RegisterNoteSection
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.domainHero
 import com.example.ui.components.WordMeaningSheet
+import com.example.ui.components.rememberCollocationsFor
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -313,6 +321,72 @@ fun ArticleReaderOverlay(
         onWordTapped(word, sentence, readyState?.article?.title.orEmpty(), readyState?.article?.sourceUrl)
     }
     val scrollState = rememberScrollState()
+    // Honest reading progress (experience direction §03, further move 9):
+    // paragraphs read / total paragraphs from the real article — never a
+    // synthesised percentage. A paragraph counts once it has been read
+    // through, i.e. its bottom edge has scrolled past the top of the
+    // viewport; reaching the end of the article counts the last paragraph,
+    // and an article that fits on one screen counts whole. Section
+    // headings ("## "-marked or short standalone lines) are structure, not
+    // paragraphs, so they are in neither count. Bounds come from layout
+    // (onGloballyPositioned), not from the scroll fraction: the scroll
+    // fraction is what the old rail showed, and mapping it onto a count
+    // would still be a synthesis.
+    var scrollColumnCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var measureColumnCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    // Paragraph bounds in measure-column coordinates: index in
+    // articleParagraphs -> (top within the column, height). positionInParent
+    // is scroll-independent, so these are written once per layout.
+    val paragraphBounds = remember { mutableStateMapOf<Int, Pair<Float, Float>>() }
+    val recordParagraphBounds: (Int, LayoutCoordinates) -> Unit = { index, coords ->
+        val top = coords.positionInParent().y
+        val height = coords.size.height.toFloat()
+        val previous = paragraphBounds[index]
+        if (previous == null || previous.first != top || previous.second != height) {
+            paragraphBounds[index] = top to height
+        }
+    }
+    // Hoisted out of the Ready branch: the header progress line needs the
+    // paragraph list before the branch renders. Same split as before.
+    val articleParagraphs = remember(readyState?.article?.text) {
+        readyState?.article?.text
+            ?.split(Regex("\n\\s*\n"))
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?: emptyList()
+    }
+    // Body paragraphs only: the lede (index 0) is always a paragraph, the
+    // rest count unless they are section headings.
+    val bodyParagraphIndices = remember(articleParagraphs) {
+        articleParagraphs.indices.filter { index ->
+            index == 0 || !isSectionHeading(articleParagraphs[index])
+        }
+    }
+    val totalParagraphs = bodyParagraphIndices.size
+    // Top of the measure column inside the scroll content, in pixels.
+    // positionInRoot moves with scrolling, so the scroll offset is added
+    // back: the result is constant across scroll positions.
+    val measureTopPx: Float? = run {
+        val scrollCoords = scrollColumnCoords
+        val measureCoords = measureColumnCoords
+        if (scrollCoords == null || measureCoords == null) null
+        else measureCoords.positionInRoot().y - scrollCoords.positionInRoot().y + scrollState.value
+    }
+    // Paragraphs read, in plain steps (no smart-cast chain across when
+    // branches: each guard returns early, so `top` below is non-null).
+    val paragraphsRead: Int = run {
+        if (totalParagraphs == 0) return@run 0
+        if (scrollState.maxValue > 0 && scrollState.value >= scrollState.maxValue) {
+            return@run totalParagraphs
+        }
+        val top = measureTopPx ?: return@run 0
+        if (scrollState.maxValue == 0) return@run totalParagraphs
+        bodyParagraphIndices.count { index ->
+            val bounds = paragraphBounds[index] ?: return@count false
+            val bottomPx = top + bounds.first + bounds.second
+            bottomPx <= scrollState.value
+        }
+    }
     val context = LocalContext.current
     // §13.1: bookmark + notes, persisted per article (DataStore).
     val articleKey = when (state) {
@@ -364,13 +438,17 @@ fun ArticleReaderOverlay(
             readerDataStore.edit { it[ReaderPrefs.notes(articleKey)] = value }
         }
     }
-    val readingProgress = if (scrollState.maxValue > 0) {
-        (scrollState.value.toFloat() / scrollState.maxValue).coerceIn(0f, 1f)
+    // The rail is the same hairline, but its fill is now the honest
+    // paragraph count, not the scroll fraction: the old
+    // scrollState.value / maxValue was a synthesised percentage wearing a
+    // rail's clothes. The fill steps per paragraph read; the tween only
+    // smooths the step. Reduced motion snaps to the actual position
+    // instead of tweening.
+    val progressFraction = if (totalParagraphs > 0) {
+        (paragraphsRead.toFloat() / totalParagraphs).coerceIn(0f, 1f)
     } else 0f
-    // Purposeful, restrained feedback: the rail tracks the reader. Reduced
-    // motion snaps to the actual position instead of tweening.
     val shownProgress by animateFloatAsState(
-        targetValue = readingProgress,
+        targetValue = progressFraction,
         animationSpec = if (reducedMotion) snap<Float>(0) else tween<Float>(120),
         label = "article_progress"
     )
@@ -392,7 +470,14 @@ fun ArticleReaderOverlay(
                     .background(palette.elevatedSurface)
                     .testTag("article_progress_track")
                     .semantics {
-                        progressBarRangeInfo = ProgressBarRangeInfo(shownProgress, 0f..1f)
+                        // Honest range: paragraphs read out of total
+                        // paragraphs, not a 0..1 scroll fraction.
+                        if (totalParagraphs > 0) {
+                            progressBarRangeInfo = ProgressBarRangeInfo(
+                                paragraphsRead.toFloat(),
+                                0f..totalParagraphs.toFloat()
+                            )
+                        }
                     }
             ) {
                 Box(
@@ -457,6 +542,39 @@ fun ArticleReaderOverlay(
                             .height(1.dp)
                             .background(palette.textSecondary.copy(alpha = 0.18f))
                     )
+                    // Honest reading progress (§03, move 9): paragraphs read
+                    // / total paragraphs, from the real article. The doc
+                    // shows this line after the body; it sits here instead
+                    // because live progress must be visible while reading,
+                    // not only at the end of the article. Same words, same
+                    // count. "LESEFORTSCHRITT" / "Absätze" are the doc's own
+                    // §03 words, prescribed by the brief — neither occurs
+                    // in main source as a label.
+                    if (readyState != null && totalParagraphs > 0) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = DsSpace.screenX),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            Text(
+                                text = "LESEFORTSCHRITT",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = "$paragraphsRead / $totalParagraphs Absätze",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                maxLines = 1,
+                                modifier = Modifier.testTag("article_reading_progress")
+                            )
+                        }
+                    }
                 }
             }
             Column(
@@ -464,6 +582,7 @@ fun ArticleReaderOverlay(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .testTag("article_scroll")
+                    .onGloballyPositioned { scrollColumnCoords = it }
                     .let { base ->
                         if (immersive) base.pointerInput(Unit) {
                             detectTapGestures(onTap = { immersive = false })
@@ -495,7 +614,8 @@ fun ArticleReaderOverlay(
                         .widthIn(max = 680.dp)
                         .align(Alignment.CenterHorizontally)
                         .padding(horizontal = DsSpace.screenX)
-                        .padding(top = DsSpace.xl, bottom = 64.dp),
+                        .padding(top = DsSpace.xl, bottom = 64.dp)
+                        .onGloballyPositioned { measureColumnCoords = it },
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xl)
                 ) {
                     when (state) {
@@ -544,13 +664,12 @@ fun ArticleReaderOverlay(
                         }
                         is ArticleReaderUiState.Ready -> {
                             val article = state.article
-                            // Split once: first paragraph becomes the lede, the rest
-                            // breathes as separate blocks with section markers.
-                            val paragraphs = remember(article.text) {
-                                article.text.split(Regex("\n\\s*\n"))
-                                    .map { it.trim() }
-                                    .filter { it.isNotEmpty() }
-                            }
+                            // Split once, hoisted to the overlay scope: the
+                            // header progress line needs the paragraph list
+                            // before this branch renders. First paragraph
+                            // becomes the lede, the rest breathes as
+                            // separate blocks with section markers.
+                            val paragraphs = articleParagraphs
                             val readingMinutes = remember(article.text) {
                                 val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
                                 maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
@@ -635,7 +754,9 @@ fun ArticleReaderOverlay(
                                     fontWeight = FontWeight.Medium
                                 )
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .onGloballyPositioned { recordParagraphBounds(0, it) },
                                     verticalAlignment = Alignment.Top
                                 ) {
                                     Text(
@@ -674,7 +795,9 @@ fun ArticleReaderOverlay(
                             paragraphs.drop(1).forEachIndexed { index, paragraph ->
                                 if (isSectionHeading(paragraph)) {
                                     Column(
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
                                         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                                     ) {
                                         Box(
@@ -699,7 +822,9 @@ fun ArticleReaderOverlay(
                                     }
                                 } else {
                                     Row(
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
                                         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                                     ) {
                                         Box(
@@ -958,9 +1083,6 @@ private fun ArticleContextDrawer(
                                 style = DsArticleTitle,
                                 color = palette.textPrimary
                             )
-                            if (meaning.registerDe.isNotBlank()) {
-                                DsPill(text = meaning.registerDe, mood = DsMood.NEUTRAL)
-                            }
                             Text(
                                 text = meaning.translation,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -971,6 +1093,9 @@ private fun ArticleContextDrawer(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
+                            // §03 level note, same as the word sheet: the
+                            // register as its own line, not a pill.
+                            RegisterNoteSection(meaning.registerDe)
                             if (meaning.exampleDe.isNotBlank()) {
                                 Text(
                                     text = meaning.exampleDe,
@@ -978,6 +1103,10 @@ private fun ArticleContextDrawer(
                                     color = palette.textPrimary
                                 )
                             }
+                            // §03 collocations from the bank, same lookup as
+                            // the word sheet; nothing renders when the bank
+                            // holds nothing for the word.
+                            CollocationListSection(rememberCollocationsFor(meaning.lemma))
                             if (onSpeakWord != null) {
                                 Box(Modifier.clickable { onSpeakWord(meaning.lemma) }) {
                                     DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)

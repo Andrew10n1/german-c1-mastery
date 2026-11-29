@@ -856,6 +856,76 @@ fun DsGhostAction(
     }
 }
 
+/**
+ * Quiet back control (GAP-1 fix, 29 Nov 2026): chevron + label, left-aligned,
+ * top-left — the study card's pattern, as one shared component.
+ *
+ * Why a new component instead of fixing [DsGhostAction]: the ghost is
+ * text-only by design and its other call sites are NOT back controls —
+ * "Debrief öffnen", "Neue Drills generieren", "Fortschritt im Detail
+ * öffnen" are quiet secondary actions that are correct as centred text.
+ * Giving the ghost a chevron and left alignment would mis-render all of
+ * them. Back controls migrate here instead; the Entdecken lane's three
+ * back sites (Profil in MainActivity, Coach hub, AI training) already use
+ * this exact pattern inline (DsIconAction chevron 44dp + label) and can
+ * migrate to this component with no visual change.
+ *
+ * One touch target: the whole row is clickable (48dp min height, the
+ * touch-target floor the audit pins), not just the chevron — the
+ * Entdecken inline version only made the icon tappable. The chevron chip
+ * mirrors [DsIconAction]'s NEUTRAL chip (textSecondary tint at 0.16
+ * alpha on dark) so the two render identically. The label is
+ * [MaterialTheme.typography.labelLarge] in [VibePalette.textPrimary],
+ * as in the Entdecken sites.
+ *
+ * @param testTag kept on the row, so existing assertions (e.g.
+ * `profile_back_btn`) still find it.
+ */
+@Composable
+fun DsBackAction(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String? = null
+) {
+    val palette = LocalVibePalette.current
+    val haptic = LocalHapticFeedback.current
+    val chipSize = 44.dp
+    val accent = palette.accentFor(DsMood.NEUTRAL)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onClick()
+            })
+            .semantics { this.contentDescription = text }
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(chipSize)
+                .clip(MaterialTheme.shapes.medium)
+                .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+            contentAlignment = Alignment.Center
+        ) {
+            ThemeIcon(icon = AppIcon.CHEVRON_LEFT, size = chipSize * 0.52f, tint = accent)
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = palette.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
 /** Mono telemetry value (timers, percentages, counts) in the dedicated tabular style. */
 @Composable
 fun DsMonoValue(

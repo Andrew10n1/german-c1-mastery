@@ -129,6 +129,12 @@ fun splitTranscriptIntoSegments(transcript: String, wordsPerSegment: Int = 25): 
 fun keyPhrasesAfterAttempt(attempted: Boolean, phrases: List<String>): List<String> =
     if (attempted) phrases else emptyList()
 
+/** §04 LISTEN — played/total time (29 Nov 2026). Same "M:SS" shape as the podcast player's formatMs. */
+internal fun listeningFormatMs(ms: Int): String {
+    val totalSeconds = (ms / 1000).coerceAtLeast(0)
+    return "%d:%02d".format(java.util.Locale.US, totalSeconds / 60, totalSeconds % 60)
+}
+
 /**
  * Focus cues from an authentic mission: the curated collocations to catch,
  * the spoken-features note, and the comprehension probes as questions to
@@ -362,6 +368,25 @@ fun ListeningReplayControls(
                     progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
                     modifier = Modifier.fillMaxWidth()
                 )
+            }
+            // §04 LISTEN — time as played / total (29 Nov 2026). Shown only
+            // when the duration is known; no total is invented.
+            if (audioController != null && audioController.durationMs > 0) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().testTag("listening_replay_time"),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = listeningFormatMs(audioController.positionMs),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    Text(
+                        text = listeningFormatMs(audioController.durationMs),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
             }
             audioController?.errorMessage?.let { error ->
                 Text(text = error, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)

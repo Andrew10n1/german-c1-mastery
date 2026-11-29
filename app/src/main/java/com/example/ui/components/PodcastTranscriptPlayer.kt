@@ -183,6 +183,19 @@ internal fun resolveSeekTarget(targetMs: Int, durationMs: Int): Int? =
     if (durationMs <= 0) null else targetMs.coerceIn(0, durationMs)
 
 /**
+ * §04 LISTEN — first transcript cue containing [phrase] (29 Nov 2026):
+ * the expression-discovery mode seeks to where an expression is actually
+ * spoken. Case-insensitive, trims the phrase; -1 when the phrase is blank
+ * or no cue contains it, so the caller renders a plain row instead of a
+ * seek that goes nowhere.
+ */
+internal fun firstCueIndexForPhrase(cues: List<PublishedTranscriptCue>, phrase: String): Int {
+    val needle = phrase.trim()
+    if (needle.isEmpty()) return -1
+    return cues.indexOfFirst { cue -> cue.text.contains(needle, ignoreCase = true) }
+}
+
+/**
  * Total length in ms from an RSS `itunes:duration` label, which the feed
  * supplies raw: "360" (seconds), "6:00" or "1:06:00". Returns 0 when the
  * label is not a duration ("Live-MP3" fallback) so callers fall back to
@@ -342,6 +355,17 @@ fun PodcastPlayerCard(
     var pendingSeekMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
     var segmentLoopEndMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
     var workflowMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
+    // §04 LISTEN — two listen modes (29 Nov 2026): 0 = transcript-following
+    // ("Transkript"), 1 = expression discovery ("Schlüsselstellen"). The
+    // doc's literal labels ("Mit Text lernen" / "Ausdrücke entdecken") do
+    // not exist anywhere in the repo (exact-phrase search at HEAD
+    // e7f5700a: 0 hits), so the modes use the repo's own labels; the doc
+    // wording is a content decision, not an implementation string. Keyed per
+    // episode like workflowMode. expressionsRevealed is the ListeningSupport
+    // key-phrase gate applied here: expressions are discovered after
+    // listening, not given away before it.
+    var listenMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
+    var expressionsRevealed by rememberSaveable(episode?.audioUrl) { mutableStateOf(false) }
     var mainIdeaDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
     var summaryDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
     var argumentDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
@@ -746,13 +770,15 @@ fun PodcastPlayerCard(
                             color = palette.textSecondary,
                             modifier = Modifier.testTag("podcast_elapsed")
                         )
+                        // §04 LISTEN — time as played / total ("08:42 / 22:16",
+                        // 29 Nov 2026). The remaining time was the same
+                        // information as a negative and is dropped; the total
+                        // is honest (unknown duration still shows "–:––").
                         Text(
-                            text = if (durationMs > 0) {
-                                "−${formatMs((durationMs - shownMs).coerceAtLeast(0))}"
-                            } else "–:––",
+                            text = if (durationMs > 0) formatMs(durationMs) else "–:––",
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                             color = palette.textSecondary,
-                            modifier = Modifier.testTag("podcast_remaining")
+                            modifier = Modifier.testTag("podcast_total")
                         )
                     }
                     Row(
@@ -1054,6 +1080,24 @@ fun PodcastPlayerCard(
                                     }
                                 }
                             }
+                            // §04 LISTEN, further move 8 — the record shows what
+                            // was actually understood, never a play count (29 Nov
+                            // 2026). First-attempt answers only: the count is the
+                            // learner's first choices, already reported to the
+                            // host via onWorkflowQuizResult (recorded by the
+                            // session host with recordPilotMediaQuizResult).
+                            // The wording follows the repo's own count pattern
+                            // (ExamSimulationEngine.kt: "${s.correct} von
+                            // ${s.total} Aufgaben richtig.").
+                            if (workflowQuizReported) {
+                                val correctCount = firstAnswers.values.count { it }
+                                Text(
+                                    text = "$correctCount von ${workflowQuestions.size} Fragen richtig.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = palette.textPrimary,
+                                    modifier = Modifier.testTag("podcast_workflow_quiz_result")
+                                )
+                            }
                         }
                     }
                     3 -> {
@@ -1207,7 +1251,65 @@ fun PodcastPlayerCard(
                     }
                 }
             )
-            when (val state = transcriptState) {
+            // §04 LISTEN — two listen modes (29 Nov 2026). "Transkript": the
+            // transcript follows the audio and the current phrase is the
+            // visual centre (centrepiece in the Ready branch below).
+            // "Schlüsselstellen": expression discovery from the mission's
+            // key collocations, gated behind the listening attempt like
+            // ListeningSupport's key-phrase strip. The switch lives in this
+            // card — not the workflow card — so both modes exist in every
+            // host: the Entdecken host renders no workflow controls.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { listenMode = 0 }
+                        .testTag("podcast_listen_mode_transcript")
+                ) {
+                    DsPill(
+                        text = "Transkript",
+                        mood = if (listenMode == 0) DsMood.PRIMARY else DsMood.NEUTRAL
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { listenMode = 1 }
+                        .testTag("podcast_listen_mode_expressions")
+                ) {
+                    DsPill(
+                        text = "Schlüsselstellen",
+                        mood = if (listenMode == 1) DsMood.PRIMARY else DsMood.NEUTRAL
+                    )
+                }
+            }
+            if (listenMode == 1) {
+                ListeningExpressionsMode(
+                    keyPhrases = mission.keyCollocationsToCatch,
+                    cues = ready?.transcript?.cues ?: emptyList(),
+                    activeCueIndex = activeCueIndex,
+                    revealed = expressionsRevealed,
+                    onReveal = { expressionsRevealed = true },
+                    onWordTapped = { word, sentence ->
+                        // Snapshot the listening position BEFORE the host
+                        // opens meaning/save actions, so context survives.
+                        wordContextMs = positionMs
+                        onWordTapped(
+                            word,
+                            sentence,
+                            episode?.title ?: mission.title,
+                            episode?.sourceUrl ?: episode?.audioUrl
+                        )
+                    },
+                    onSeekToCue = { startMs -> playCueAt(startMs) },
+                    highlightedWords = highlightedWords
+                )
+            } else when (val state = transcriptState) {
                 TranscriptUi.Loading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     SkeletonBar(1f, 12.dp)
                     SkeletonBar(0.92f, 12.dp)
@@ -1226,6 +1328,57 @@ fun PodcastPlayerCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
+                    // §04 LISTEN — the current phrase is the visual centre
+                    // (29 Nov 2026): the active cue in large serif, with the
+                    // neighbouring cues as context, above the following list.
+                    // Words stay tappable here without stopping playback
+                    // (same handler as the list rows). Nothing renders before
+                    // the first cue is active, so no phrase is invented and
+                    // the cue text never appears twice while paused.
+                    if (activeCueIndex >= 0) {
+                        val activeCue = transcript.cues.getOrNull(activeCueIndex)
+                        if (activeCue != null) {
+                            Column(
+                                modifier = Modifier.testTag("podcast_current_phrase"),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                            ) {
+                                transcript.cues.getOrNull(activeCueIndex - 1)?.let { prev ->
+                                    Text(
+                                        text = prev.text,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                TappableGermanText(
+                                    text = activeCue.text,
+                                    onWordTapped = { word, sentence ->
+                                        wordContextMs = positionMs
+                                        onWordTapped(
+                                            word,
+                                            sentence,
+                                            episode?.title ?: mission.title,
+                                            episode?.sourceUrl ?: episode?.audioUrl
+                                        )
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    style = DsArticleTitle,
+                                    color = palette.textPrimary,
+                                    highlightedWords = highlightedWords
+                                )
+                                transcript.cues.getOrNull(activeCueIndex + 1)?.let { next ->
+                                    Text(
+                                        text = next.text,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                    }
                     // Auto-follow (§13.4): while audio plays, the transcript scrolls
                     // the active cue into view. User-toggleable; manual scrolling in
                     // the list pauses following until re-enabled or replay.
@@ -1575,6 +1728,110 @@ fun PodcastPlayerCard(
                 TextButton(onClick = { showModelDownloadConfirm = false }) { Text("Abbrechen") }
             }
         )
+    }
+}
+
+/**
+ * §04 LISTEN — "Ausdrücke entdecken" mode (29 Nov 2026). Expression
+ * discovery from the mission's key collocations, gated behind the listening
+ * attempt like the key-phrase strip in ListeningSupport: the gate text and
+ * button are that strip's own strings, reused here.
+ *
+ * - A collocation that occurs in the loaded transcript seeks to where it is
+ *   actually spoken ([firstCueIndexForPhrase] + the occurrence timestamp);
+ *   one that does not occur renders as a plain row — no seek to nowhere.
+ * - The active cue renders with tappable words, so expressions are
+ *   discovered in what is being heard right now, without stopping playback.
+ * - When the host carries no curated collocations (Entdecken and the
+ *   session media beat both synthesise the mission with an empty list —
+ *   see asLiveMediaMission) the current phrase is still the discovery
+ *   surface; with neither collocations nor an active cue the honest empty
+ *   state is shown instead of an invented list.
+ */
+@Composable
+private fun ListeningExpressionsMode(
+    keyPhrases: List<String>,
+    cues: List<PublishedTranscriptCue>,
+    activeCueIndex: Int,
+    revealed: Boolean,
+    onReveal: () -> Unit,
+    onWordTapped: (String, String) -> Unit,
+    onSeekToCue: (Int) -> Unit,
+    highlightedWords: List<String>,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        if (!revealed) {
+            Text(
+                text = "Die wichtigsten Ausdrücke erscheinen erst, wenn du den Beitrag gehört hast.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            DsGlowButton(
+                text = "Gehört — Schlüsselstellen zeigen",
+                onClick = onReveal,
+                mood = DsMood.PRIMARY
+            )
+            return@Column
+        }
+        val phrases = keyPhrases.filter { it.isNotBlank() }.distinct()
+        if (phrases.isEmpty() && activeCueIndex < 0) {
+            Text(
+                text = "Keine Schlüsselstellen hinterlegt.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textPrimary
+            )
+            return@Column
+        }
+        phrases.forEach { phrase ->
+            val cueIndex = firstCueIndexForPhrase(cues, phrase)
+            val cueStartMs = cues.getOrNull(cueIndex)?.startMs?.toInt()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "• $phrase",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.weight(1f)
+                )
+                if (cueIndex >= 0 && cueStartMs != null) {
+                    Text(
+                        text = formatMs(cueStartMs),
+                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                        color = palette.textSecondary
+                    )
+                    TextButton(
+                        onClick = { onSeekToCue(cueStartMs) },
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("podcast_expression_seek")
+                    ) { Text("Zur Stelle") }
+                }
+            }
+        }
+        if (activeCueIndex >= 0) {
+            cues.getOrNull(activeCueIndex)?.let { cue ->
+                Text(
+                    text = "Tippe ein Wort für Bedeutung, Beispiel und Satzübersetzung.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+                TappableGermanText(
+                    text = cue.text,
+                    onWordTapped = onWordTapped,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("podcast_expression_cue_text"),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.textPrimary,
+                    highlightedWords = highlightedWords
+                )
+            }
+        }
     }
 }
 

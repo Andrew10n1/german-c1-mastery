@@ -27,7 +27,6 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsIconChip
-import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -228,29 +227,28 @@ fun CoachHubScreen(
                         )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.
+                        // 29 Nov 2026 (experience direction §08, moves 1 + 10): no
+                        // proficiency percentage and no percentage bar here. The
+                        // score was a synthesised verdict from a handful of
+                        // assessments; what the learner sees now is the evidence
+                        // itself — how many assessments, when last, and what is
+                        // being trained — in words, via evidenceLineDe /
+                        // trainingLineDe. The standing labels from the mockup
+                        // (Stark / Fortgeschritten / In Entwicklung) are concept
+                        // copy and do not exist in the repo, so no label is
+                        // invented; the evidence lines carry the standing.
                         skillEvidence.forEach { skill ->
-                            val score = skill.latestScorePercent
-                            val rated = skill.assessmentCount > 0 && score != null
+                            val rated = skill.assessmentCount > 0 && skill.latestScorePercent != null
                             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(skill.skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                                    if (rated) {
-                                        Text("$score%", style = MaterialTheme.typography.labelMedium,
-                                            color = palette.accentFor(DsMood.PRIMARY))
-                                    } else {
+                                    if (!rated) {
                                         Text("noch keine Daten", style = MaterialTheme.typography.labelSmall,
                                             color = palette.textSecondary)
                                     }
-                                }
-                                if (rated) {
-                                    DsLinearProgress(
-                                        progress = (score ?: 0) / 100f,
-                                        mood = if ((score ?: 0) >= 70) DsMood.SUCCESS else DsMood.PRIMARY,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
                                 }
                                 Text(
                                     SessionPriorityPlanner.evidenceLineDe(skill),
@@ -358,6 +356,12 @@ fun CoachHubScreen(
                     Text("Das sind Prioritäten, keine festen Termine – du kannst den Plan jederzeit anpassen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
                 // Later item 1: honest completion estimate (never a C1 promise).
+                // 29 Nov 2026 (experience direction §08, moves 1 + 10): this
+                // estimate STAYS — it is not a proficiency percentage. It is a
+                // tempo-based projection shown only with its stated basis
+                // (basisDe), and the insufficient-data branch says so honestly
+                // instead of showing a date. If the basis ever stops being
+                // shown, this card goes with it.
                 DsCard(modifier = Modifier.testTag("finish_date_estimate_card")) {
                     DsSectionHeader(title = "WANN BIST DU FERTIG?")
                     when (val estimate = finishDateEstimate) {

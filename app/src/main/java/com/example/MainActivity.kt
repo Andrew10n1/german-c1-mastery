@@ -67,6 +67,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
+import com.example.ui.ArticleReaderUiState
 import com.example.ui.MainViewModel
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.ExamSimulationEngine
@@ -82,7 +83,7 @@ import com.example.billing.PaywallScreen
 import com.example.billing.rememberPremiumBilling
 import com.example.legal.LegalDocumentScreen
 import com.example.ui.screens.ProfileScreen
-import com.example.ui.ds.DsIconAction
+import com.example.ui.ds.DsBackAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
@@ -138,7 +139,9 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     ),
     DockDestinationSpec(
         route = ROUTE_UBEN,
-        label = "Üben",
+        // §10 (29 Nov 2026): Üben → Trainieren, user-facing only.
+        // ROUTE_UBEN / "uben" and UebenHubScreen stay as-is (internal).
+        label = "Trainieren",
         selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         testTag = "nav_speak"
@@ -271,11 +274,28 @@ fun GermanC1AppRoot(
     // check above never hid the dock over them — a tap meant for the card
     // could land on Coach. ExploreScreen reports overlay state up.
     var exploreOverlayOpen by remember { mutableStateOf(false) }
+    // (§10 nav vanishes inside experiences, 29 Nov 2026.) The article
+    // reader is not a route either — it is an overlay rendered from
+    // viewModel.articleReaderState in the Explore and session composables
+    // below — so its state is hoisted here: any non-Idle state (Loading /
+    // Ready / Failed) means the reading experience owns the screen. The
+    // local collections in those two composables read this hoisted value.
+    val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
         currentRoute == ROUTE_PROFILE ||
         currentRoute == ROUTE_EXAM ||
         currentRoute == ROUTE_PAYWALL ||
         currentRoute == ROUTE_DEBRIEF ||
+        // Speaking experience (§06): the conversation owns the screen.
+        // GAP (named, 29 Nov 2026): SpeakHomeScreen has no in-app back
+        // control and takes no onBack — the SPEAK lane must add a
+        // DsBackAction wired to popOrGoHome(); until then the system back
+        // gesture/button is the only way back from ROUTE_SPEAK.
+        currentRoute == ROUTE_SPEAK ||
+        // Roleplay story (§06 conversation): dialogue scenes with audio;
+        // StoryRoute wires onClose through to StoryPlayerScreen.
+        currentRoute?.startsWith("story/") == true ||
+        articleReaderState != ArticleReaderUiState.Idle ||
         exploreOverlayOpen
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
@@ -507,7 +527,7 @@ fun GermanC1AppRoot(
                     composable(ROUTE_EXPLORE) {
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
-                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         ExploreScreen(
@@ -644,7 +664,11 @@ fun GermanC1AppRoot(
                                 onGenerateDiscussionTopic = { viewModel.generateDiscussionTopic() },
                                 onGenerateSimulationTurn = { situation, personality, goal, turn, reply ->
                                     viewModel.generateSimulationTurn(situation, personality, goal, turn, reply)
-                                }
+                                },
+                                // SPEAK back (29 Nov 2026, experience direction §06/§10): the
+                                // screen's DsBackAction ("Zurück", speak_back_btn) needs this
+                                // wiring — DsBackAction + SPEAK + onBack land together.
+                                onBack = { popOrGoHome() }
                             )
                         }
                     }
@@ -683,7 +707,7 @@ fun GermanC1AppRoot(
                         val authenticAssessmentState by viewModel.authenticAssessmentState.collectAsStateWithLifecycle()
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
-                        val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+                        // articleReaderState is hoisted above (dock decision) — reused here.
                         val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
                         Box(modifier = Modifier.fillMaxSize()) {
@@ -1015,26 +1039,16 @@ fun GermanC1AppRoot(
                         Column(modifier = Modifier.fillMaxSize()) {
                             // (Profil, 29 Nov 2026 — device feedback.) The
                             // back control was a bare centred word
-                            // (DsGhostAction is text-only). Proper back
-                            // control: arrow + label, top-left, same
-                            // pattern as the study card.
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                DsIconAction(
-                                    icon = AppIcon.CHEVRON_LEFT,
-                                    contentDescription = "Zurück",
-                                    onClick = { popOrGoHome() },
-                                    size = 44.dp,
-                                    modifier = Modifier.testTag("profile_back_btn")
-                                )
-                                Text(
-                                    text = "Zurück",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = palette.textPrimary
-                                )
-                            }
+                            // (DsGhostAction is text-only). DsBackAction is
+                            // the converged pattern: the Entdecken lane's
+                            // study-card chevron + label, as one shared
+                            // component with one touch target (see
+                            // DesignSystem.kt). testTag kept.
+                            DsBackAction(
+                                text = "Zurück",
+                                onClick = { popOrGoHome() },
+                                testTag = "profile_back_btn"
+                            )
                             ProfileScreen(
                                 dailyGoalMinutes = state.dailyGoalMinutes,
                                 selectedTrack = state.selectedContextTrack,

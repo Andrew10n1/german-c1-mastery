@@ -35,9 +35,16 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Üben — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's
+ * Trainieren — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's
  * session. Select an activity and start immediately; practice still produces
  * learning evidence used by future session planning.
+ *
+ * TRAIN (experience direction §05 / move 12, 29 Nov 2026): user-facing
+ * "Üben" renamed to "Trainieren" (hub kicker below). Internal identifiers
+ * (UebenHubScreen, uben_* testTags, route constants) are NOT renamed.
+ * "Die Übungsmodule konnten nicht geladen werden." is deliberately
+ * unchanged: "Trainingsmodule" exists nowhere in the repo, and renaming
+ * the compound would invent a German string.
  *
  * Redesign 29 Nov 2026 (directive §3.5, worker W5): one task, one focus.
  * The dashboard-grid composition is deleted — no 2-column grid of equal
@@ -74,7 +81,7 @@ fun UebenHubScreen(
         // Redesign 26 Nov 2026 (Instinct): compact header instead of an art hero, so the
         // practice choices start in the first viewport.
         com.example.ui.ds.DsScreenHeader(
-            kicker = "Üben",
+            kicker = "Trainieren",
             title = "Wähle deinen Fokus"
         )
 

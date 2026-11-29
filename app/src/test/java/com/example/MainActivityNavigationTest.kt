@@ -27,6 +27,12 @@ class MainActivityNavigationTest {
     fun bottomBarExposesCurrentPrimaryDestinations() {
         val destinations = topDestinationsFor(appIconSet())
         val expectedTags = listOf("nav_session", "nav_explore", "nav_speak", "nav_fortschritt", "nav_profile")
+        // §10 (29 Nov 2026, UNRUN): Üben → Trainieren — user-facing label
+        // only; route and testTag ("nav_speak") are internal and unchanged.
+        assertEquals(
+            listOf("Heute", "Entdecken", "Trainieren", "Coach", "Profil"),
+            destinations.map { it.label }
+        )
 
         assertEquals(expectedTags, destinations.map { it.testTag })
 
@@ -45,6 +51,8 @@ class MainActivityNavigationTest {
                 hasTestTag("nav_fortschritt") or hasTestTag("nav_profile")
         ).assertCountEquals(5)
         expectedTags.forEach { compose.onNodeWithTag(it).assertExists() }
+        // §10 (29 Nov 2026, UNRUN): the renamed destination renders.
+        compose.onNodeWithText("Trainieren").assertExists()
     }
 }
 

@@ -32,6 +32,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -44,6 +45,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
@@ -54,9 +56,13 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.domain.vocabulary.GermanWordTapTargets
 import com.example.domain.vocabulary.WordTapTarget
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import com.example.data.curriculum.YearExpansionLoader
 import com.example.domain.vocabulary.ReadingHighlights
 import com.example.ui.WordLookupUiState
+import com.example.ui.components.visuallearning.collocationCardsFor
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -308,10 +314,105 @@ internal fun wordMeaningProvenanceLabel(provenance: String): String =
     if (provenance.startsWith("AI_")) "KI-generiert" else provenance
 
 /**
+ * Bank-attested collocations for [lemma] (experience direction §03,
+ * further move 4 — the WORTVERBINDUNGEN part of the SPRACHENTDECKUNG
+ * layer). The lookup is the same pure function the vocabulary maps use
+ * ([collocationCardsFor]) over the same bank (`c1_collocations_bank.json`,
+ * 750 entries, via `YearExpansionLoader.load().extraVocabCards`) — no
+ * collocation is invented, and a word the bank holds nothing for gets an
+ * empty list, never a fabricated line.
+ *
+ * The load runs on Dispatchers.IO and is cached by the loader itself
+ * (one parse for the whole year expansion, then memory), so the first
+ * tapped word pays the parse off the main thread and later taps are a
+ * filter over the cached cards. The sheet shows the section only once
+ * the lookup returns non-empty; while it loads, nothing renders — the
+ * section must never appear with invented content while waiting.
+ */
+@Composable
+fun rememberCollocationsFor(lemma: String): List<String> {
+    val appContext = LocalContext.current.applicationContext
+    val collocations by produceState(initialValue = emptyList<String>(), key1 = lemma) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val cards = YearExpansionLoader.load(appContext).extraVocabCards
+                collocationCardsFor(lemma, cards).take(3).map { it.expression }
+            }.getOrDefault(emptyList())
+        }
+    }
+    return collocations
+}
+
+/**
+ * The level note of the §03 layer (SPRACHNIVEAU in the doc): the register
+ * the lookup actually carries (`registerDe`, e.g. "Alltagssprache"). The
+ * doc's richer note ("präziser als verstehen; abstrakte und
+ * argumentative Zusammenhänge") has no data behind it in the app — no
+ * field on the meaning carries a comparative or contextual note — so the
+ * register is shown as it is, under the repo's existing "Register" label
+ * (`VisualLearning` semantic-relation label), and nothing is invented
+ * around it. Renders nothing when the register is blank.
+ */
+@Composable
+fun RegisterNoteSection(registerDe: String) {
+    if (registerDe.isBlank()) return
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        Text(
+            text = "REGISTER",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textSecondary
+        )
+        Text(
+            text = registerDe,
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textPrimary
+        )
+    }
+}
+
+/**
+ * The WORTVERBINDUNGEN part of the §03 layer: the bank-attested
+ * collocations for the tapped word, one per line. The label reuses the
+ * repo's existing word "Kollokationen" (vocabulary-maps empty state:
+ * "Keine Kollokationen hinterlegt."); the doc's heading
+ * "WORTVERBINDUNGEN" does not exist as a string in the repo. Renders
+ * nothing when the bank holds nothing for the word — the honest empty
+ * state, never an invented collocation.
+ */
+@Composable
+fun CollocationListSection(expressions: List<String>) {
+    if (expressions.isEmpty()) return
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        Text(
+            text = "KOLLOKATIONEN",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textSecondary
+        )
+        expressions.forEach { expression ->
+            Text(
+                text = "· $expression",
+                style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                color = palette.textPrimary
+            )
+        }
+    }
+}
+
+/**
  * Editorial bottom sheet for a tapped word: model-assisted contextual gloss,
  * saved only via the explicit CTA (contract: never auto-save, never guess).
  * [onRetry] re-runs the lookup for the failed word when provided; without
  * it the Failed state has no retry action.
+ *
+ * (Experience direction §03, further move 4, 29 Nov 2026.) The Ready state
+ * is the SPRACHENTDECKUNG layer: word, meaning, meaning in this context,
+ * level note (the register), bank-attested collocations, save to
+ * vocabulary — one layer, no dictionary pop-up chrome. The doc's headings
+ * are concept labels, not repo strings, so the sheet keeps the repo's own
+ * labels ("WORTERKLÄRUNG", "BEISPIELSATZ", "AUS DEINEM TEXT", "Register",
+ * "Kollokationen"); see the section comments for the mapping.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -427,7 +528,10 @@ fun WordMeaningSheet(
                 }
                 is WordLookupUiState.Ready -> {
                     val meaning = state.meaning
-                    // Editorial kicker, same motif as DsSectionHeader
+                    // Editorial kicker, same motif as DsSectionHeader.
+                    // "WORTERKLÄRUNG" is the repo's existing kicker for
+                    // this layer; the doc's "SPRACHENTDECKUNG" does not
+                    // exist as a string in the repo.
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -454,9 +558,11 @@ fun WordMeaningSheet(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.xs),
                         verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                     ) {
-                        if (meaning.registerDe.isNotBlank()) {
-                            DsPill(text = meaning.registerDe, mood = DsMood.NEUTRAL)
-                        }
+                        // The register is NOT a pill here any more: it is the
+                        // level note of the §03 layer and has its own
+                        // REGISTER section below (RegisterNoteSection), so
+                        // the pill would duplicate it. The provenance pill
+                        // stays: it is the honest source label, not a level.
                         // The provenance is a code ("AI_CONTEXTUAL_GLOSS_V1",
                         // "AI_NATURALNESS_COACH_V1", ...): known AI codes say
                         // "KI-generiert", anything else is shown verbatim so
@@ -475,11 +581,21 @@ fun WordMeaningSheet(
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = palette.accentFor(DsMood.PRIMARY)
                     )
+                    // The meaning in this context: the German gloss the
+                    // lookup produced for this sentence (meaningDe). It
+                    // stays unlabeled, directly under the translation —
+                    // no section label for a German meaning exists in the
+                    // repo (the doc's "IN DIESEM KONTEXT" is a concept
+                    // label, not a repo string), and the "AUS DEINEM TEXT"
+                    // quote below anchors it to the sentence it came from.
                     Text(
                         text = meaning.meaningDe,
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary
                     )
+                    // SPRACHNIVEAU in the doc's §03 pattern: the level note
+                    // is the register the lookup carries (RegisterNoteSection).
+                    RegisterNoteSection(meaning.registerDe)
                     if (meaning.exampleDe.isNotBlank()) {
                         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                             Text(
@@ -494,6 +610,12 @@ fun WordMeaningSheet(
                             )
                         }
                     }
+                    // WORTVERBINDUNGEN in the doc's §03 pattern: collocations
+                    // attested for this lemma in the curated bank
+                    // (rememberCollocationsFor). Nothing renders while the
+                    // lookup loads or when the bank holds nothing for the
+                    // word — never an invented collocation.
+                    CollocationListSection(rememberCollocationsFor(meaning.lemma))
                     // Pull-quote: the sentence the word came from
                     Box(
                         modifier = Modifier

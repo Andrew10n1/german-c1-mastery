@@ -121,10 +121,12 @@ import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.GrammarVisualChoice
 import com.example.ui.components.visuallearning.KonnektorenArgumentMap
 import com.example.ui.components.visuallearning.ListeningSupportCard
+import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.components.visuallearning.SemanticMap
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
 import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WordFormation
+import com.example.ui.components.visuallearning.WritingAnnotatedDraft
 import com.example.ui.components.visuallearning.WritingStructureCard
 import com.example.ui.components.visuallearning.argumentMapForPassage
 import com.example.ui.components.visuallearning.centreWordFor
@@ -1856,19 +1858,14 @@ private fun renderVisualProductionBeat(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-                color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
-            ) {
-                Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(prompt.topic, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                }
-            }
+            // §07 WRITE (29 Nov 2026): the document surface, not a stage
+            // card — kicker, topic as the headline, the prompt as one deck
+            // line, the word count as a quiet meta line. No Surface, no
+            // border: the text is the interface.
+            Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            Text(prompt.topic, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+            Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
 
             // Visual support stamped by the generator: the argument-structure
             // planner for this writing prompt (blocks, register note, rubric
@@ -1877,23 +1874,30 @@ private fun renderVisualProductionBeat(
                 WritingStructureCard(data = writingStructureFromPrompt(prompt))
             }
 
-            // Original draft reference card when in rewrite mode
+            // Original draft reference when in rewrite mode: plain text
+            // under a quiet kicker, not a card — the revision reads against
+            // the first draft, and the draft itself is the reference.
             if (rewriteMode && originalDraft.isNotBlank()) {
-                DsCard {
-                    Text("DEINE ERSTE FASSUNG (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                    Text(originalDraft, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                }
+                Text("DEINE ERSTE FASSUNG (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                Text(originalDraft, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
             }
 
+            // The document surface: the field label becomes a quiet kicker
+            // above the field, so the text area itself is bare — the text
+            // is the interface, chrome reduced to the minimum.
+            Text(
+                if (rewriteMode) "Überarbeitete Fassung (eigenständige Korrektur)" else "Deine eigene Fassung (Erster Entwurf)",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textSecondary
+            )
             OutlinedTextField(
                 value = if (rewriteMode) revisedDraft else originalDraft,
                 onValueChange = {
                     if (rewriteMode) revisedDraft = it else originalDraft = it
                 },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = { Text(if (rewriteMode) "Überarbeitete Fassung (eigenständige Korrektur)" else "Deine eigene Fassung (Erster Entwurf)") },
                 // 28 Nov 2026 (worker A): the field's default container is
-                // transparent, so label + text sat bare over the stage
+                // transparent, so text sat bare over the stage
                 // backdrop. An opaque cardSurface container puts them on
                 // 6.48:1 (textSecondary) / 14.68:1 (textPrimary) instead.
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
@@ -1955,6 +1959,12 @@ private fun renderVisualProductionBeat(
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textSecondary
                         )
+                        // Session companion (29 Nov 2026): Fux types while
+                        // the evaluation runs — the wait has a face, not just
+                        // lines. Under reduced motion he sits still and the
+                        // code shows in full at once; the label and the
+                        // skeletons below are unchanged.
+                        MascotTyping()
                         DsSkeletonLine(widthFraction = 0.85f)
                         DsSkeletonLine(widthFraction = 0.6f)
                         DsSkeletonLine(widthFraction = 0.4f)
@@ -1989,7 +1999,23 @@ private fun renderVisualProductionBeat(
                         revisionResult = result
                     }
 
-                    DsCard {
+                    // §07 WRITE (29 Nov 2026): the correction box is gone.
+                    // Feedback lives in the text: the learner's draft renders
+                    // with the evaluator's suggestions as tappable spans
+                    // (WritingAnnotatedDraft) — accept edits the span in
+                    // place, reject dismisses it, understand shows the
+                    // reasoning. The register compare is NOT rendered here
+                    // any more: it listed the same transformations a second
+                    // time. The revision checklist stays — it is the
+                    // contextual grammar / vocabulary / cohesion tool, driven
+                    // by the diagnostic's dimension scores. The full
+                    // corrected text (result.upgradedText) is deliberately
+                    // never shown: the AI teaches revision, not replacement.
+                    // An open Column, not a card: no chrome around feedback.
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
                         // Delegated (remember) properties can't be smart-cast; capture values into locals.
                         val initialScore = initialResult?.c1Score
                         val revisionScore = revisionResult?.c1Score
@@ -1997,9 +2023,9 @@ private fun renderVisualProductionBeat(
                         // Feedback is a lesson, not a verdict (directive §3.5,
                         // 29 Nov 2026): the collapsed c1Score is demoted to a
                         // quiet line. The five separate dimensions render
-                        // below via WritingStructureCard (planner + register
-                        // compare + revision checklist from the diagnostic),
-                        // never as one percentage.
+                        // below via WritingStructureCard (planner + revision
+                        // checklist from the diagnostic), never as one
+                        // percentage.
                         val header = if (isRevision) {
                             "ÜBERARBEITUNG · RUNDE 2"
                         } else {
@@ -2020,9 +2046,19 @@ private fun renderVisualProductionBeat(
                         Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                         Text(scoreLine, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
 
+                        WritingAnnotatedDraft(
+                            draftText = activeText,
+                            result = result,
+                            onApplySuggestion = { _, newText ->
+                                if (rewriteMode) revisedDraft = newText else originalDraft = newText
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
                         WritingStructureCard(
                             data = writingStructureFromPrompt(prompt),
-                            diagnostic = result
+                            diagnostic = result,
+                            showRegisterCompare = false
                         )
 
                         if (!rewriteMode) {
@@ -2073,10 +2109,8 @@ private fun renderVisualProductionBeat(
             }
 
             if (showModel) {
-                DsCard {
-                    Text("C1-MUSTERSTRUKTUR (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                }
+                Text("C1-MUSTERSTRUKTUR (REFERENZ)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                Text(prompt.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
             }
         }
         return

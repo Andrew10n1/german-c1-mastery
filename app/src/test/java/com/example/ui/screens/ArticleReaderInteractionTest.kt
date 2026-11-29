@@ -213,6 +213,22 @@ class ArticleReaderInteractionTest {
     }
 
     @Test
+    fun readingProgress_showsParagraphCount_notPercentage() {
+        // Experience direction §03, further move 9 (29 Nov 2026, staged,
+        // UNRUN): progress is paragraphs read / total paragraphs from the
+        // real article — never a synthesised percentage. UNRUN: no JDK/SDK
+        // in this workspace; desktop/CI must run it after landing.
+        val longText = (1..12).joinToString("\n\n") { "Absatz $it mit klaren Wörtern und langem Satzbau." }
+        render(ArticleReaderUiState.Ready(article(text = longText), resource()))
+        compose.onNodeWithTag("article_reading_progress").assertTextEquals("0 / 12 Absätze")
+        compose.onNodeWithText("LESEFORTSCHRITT").assertExists()
+        compose.onNodeWithTag("article_scroll").performTouchInput { swipeUp() }
+        compose.waitForIdle()
+        compose.onNodeWithText("0 / 12 Absätze").assertDoesNotExist()
+        compose.onNodeWithTag("article_reading_progress").assertExists()
+    }
+
+    @Test
     fun readerLayout_fits320WithoutHorizontalOverflow() {
         render(ready(), width = 320, height = 1000)
         compose.onNodeWithTag("article_progress_track").assertWidthIsEqualTo(320.dp)

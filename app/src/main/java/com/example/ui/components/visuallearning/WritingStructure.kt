@@ -1,11 +1,15 @@
 package com.example.ui.components.visuallearning
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,13 +27,17 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.domain.model.WritingFeedbackCategory
+import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.WritingTransformation
 import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
@@ -454,11 +462,18 @@ fun WritingRevisionChecklist(dimensions: List<RubricDimension>, modifier: Modifi
  * compare (after evaluation only) and rubric revision checklist.
  * When [diagnostic] is present, register changes and dimension scores come
  * from it; otherwise the prompt-derived data is used.
+ *
+ * [showRegisterCompare] exists for the §07 WRITE inline-annotation
+ * surface (29 Nov 2026): where the feedback already renders as inline
+ * annotations ([WritingAnnotatedDraft]), the compare would list the same
+ * transformations a second time, so the call site suppresses it. Every
+ * other call site keeps the default.
  */
 @Composable
 fun WritingStructureCard(
     data: WritingStructureData,
     diagnostic: WritingDiagnosticResult? = null,
+    showRegisterCompare: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val changes = diagnostic?.let { registerChangesFromTransformations(it.transformations) }
@@ -471,7 +486,343 @@ fun WritingStructureCard(
     ) {
         WritingArgumentPlanner(data = data)
         WritingCohesionStrip(markers = data.cohesionMarkers)
-        RegisterCompareCard(changes = changes)
+        if (showRegisterCompare) {
+            RegisterCompareCard(changes = changes)
+        }
         WritingRevisionChecklist(dimensions = dimensions)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Inline writing annotations — §07 WRITE (29 Nov 2026)
+// ---------------------------------------------------------------------------
+//
+// Feedback lives IN the text, not in a correction box. The evaluator's
+// suggestions render as tappable underlined spans in the learner's own
+// draft, each with accept / reject / understand — using the existing
+// correction data ([WritingDiagnosticResult.transformations]). Accepting a
+// suggestion edits that span in place; rejecting dismisses it; "Verstehen"
+// shows the reasoning ("WARUM DAS STIMMT" + the evaluator's explanation).
+// The full corrected text ([WritingDiagnosticResult.upgradedText]) is
+// deliberately never rendered anywhere: the AI teaches revision, not
+// replacement.
+//
+// Span anchors — the honest minimum, stated plainly: the correction model
+// carries NO span data ([C1Models.kt] `WritingTransformation` has only
+// `originalPhrase` / `upgradedPhrase` / `ruleTag` / `explanation` /
+// `originalValidity` / `category` — no offsets, no sentence index). The
+// anchor is therefore the first exact occurrence of `originalPhrase` in
+// the draft. A suggestion whose phrase does not occur in the current draft
+// (the evaluator quoted loosely, or the learner already edited the text)
+// is NOT dropped and NOT given an invented span: it lists below the draft
+// against its own phrase, with the same three actions (Annehmen only when
+// the phrase is present in the text — otherwise there is nothing to edit
+// in place). There is no sentence-level anchor in the data, so no
+// suggestion can be listed "against the sentence it belongs to" — that
+// needs a span/sentence field on the evaluator output first (see
+// write-notes.md, "Deliberately NOT done").
+
+/** Where a suggestion anchors in the learner's draft. */
+sealed interface WritingSpanAnchor {
+    /** The phrase occurs in the draft at this character offset. */
+    data class Anchored(val startIndex: Int) : WritingSpanAnchor
+
+    /** The phrase does not occur in the current draft text. Listed against
+     * its own phrase below the draft; never dropped, never given an
+     * invented span. */
+    data object Unanchored : WritingSpanAnchor
+}
+
+/** One evaluator suggestion, anchored (or honestly unanchored) to the draft. */
+data class WritingSuggestion(
+    val id: Int,
+    val originalPhrase: String,
+    val upgradedPhrase: String,
+    val ruleTag: String,
+    val explanation: String,
+    val category: WritingFeedbackCategory,
+    val validity: WritingOriginalValidity,
+    val anchor: WritingSpanAnchor
+) {
+    /** The reasoning line shown by "Verstehen": rule + explanation, joined
+     * exactly as the register compare already joins them
+     * ([RegisterChange.noteDe]). */
+    val noteDe: String
+        get() = listOf(ruleTag, explanation).filter { it.isNotBlank() }.joinToString(" — ")
+
+    val isAnchored: Boolean get() = anchor is WritingSpanAnchor.Anchored
+}
+
+/**
+ * Map an evaluator result onto anchored suggestions for [draftText].
+ * Skipped, never invented: blank originals (the same guard as
+ * [registerChangesFromTransformations]) and pairs where nothing changes
+ * (`original == upgraded` — e.g. a strength the evaluator restated
+ * verbatim, where there is no span to revise).
+ */
+fun writingSuggestionsFromResult(
+    result: WritingDiagnosticResult,
+    draftText: String
+): List<WritingSuggestion> =
+    result.transformations.mapIndexedNotNull { index, transformation ->
+        if (transformation.originalPhrase.isBlank()) return@mapIndexedNotNull null
+        if (transformation.originalPhrase == transformation.upgradedPhrase) return@mapIndexedNotNull null
+        val startIndex = draftText.indexOf(transformation.originalPhrase)
+        WritingSuggestion(
+            id = index,
+            originalPhrase = transformation.originalPhrase,
+            upgradedPhrase = transformation.upgradedPhrase,
+            ruleTag = transformation.ruleTag,
+            explanation = transformation.explanation,
+            category = transformation.category,
+            validity = transformation.originalValidity,
+            anchor = if (startIndex >= 0) WritingSpanAnchor.Anchored(startIndex) else WritingSpanAnchor.Unanchored
+        )
+    }
+
+/**
+ * Accept a suggestion: replace the anchored span in place and return the
+ * new text; the rest of the draft is untouched. An unanchored suggestion
+ * falls back to its first occurrence in [text] when one exists; when the
+ * phrase is absent the text is returned unchanged — callers only offer
+ * "Annehmen" when the phrase is present (see [WritingAnnotatedDraft]).
+ * A stale anchor (the text changed since anchoring) is guarded by
+ * [String.regionMatches]: a span that no longer holds the original phrase
+ * is never replaced.
+ */
+fun applySuggestionToText(text: String, suggestion: WritingSuggestion): String {
+    val startIndex = when (val anchor = suggestion.anchor) {
+        is WritingSpanAnchor.Anchored -> anchor.startIndex
+        WritingSpanAnchor.Unanchored -> text.indexOf(suggestion.originalPhrase)
+    }
+    if (startIndex < 0) return text
+    if (startIndex + suggestion.originalPhrase.length > text.length) return text
+    if (!text.regionMatches(startIndex, suggestion.originalPhrase, 0, suggestion.originalPhrase.length)) return text
+    return text.substring(0, startIndex) + suggestion.upgradedPhrase +
+        text.substring(startIndex + suggestion.originalPhrase.length)
+}
+
+/**
+ * The draft as reading text: open (not yet accepted/rejected) anchored
+ * suggestions are underlined; the selected span is tinted in the accent.
+ * Overlapping spans keep the earliest — the later suggestion still lists
+ * below the draft, anchored to the same words.
+ */
+fun annotatedDraftText(
+    text: String,
+    suggestions: List<WritingSuggestion>,
+    selectedId: Int?,
+    accent: Color
+): AnnotatedString {
+    val anchored = suggestions
+        .filter { it.isAnchored }
+        .sortedBy { (it.anchor as WritingSpanAnchor.Anchored).startIndex }
+    return buildAnnotatedString {
+        var cursor = 0
+        for (suggestion in anchored) {
+            val start = (suggestion.anchor as WritingSpanAnchor.Anchored).startIndex
+            val end = (start + suggestion.originalPhrase.length).coerceAtMost(text.length)
+            if (start < cursor || start >= text.length || end <= start) continue
+            if (start > cursor) append(text.substring(cursor, start))
+            pushStringAnnotation(tag = "writing-suggestion", annotation = suggestion.id.toString())
+            withStyle(
+                SpanStyle(
+                    textDecoration = TextDecoration.Underline,
+                    color = if (suggestion.id == selectedId) accent else Color.Unspecified,
+                    background = if (suggestion.id == selectedId) accent.copy(alpha = 0.16f) else Color.Unspecified,
+                    fontWeight = if (suggestion.id == selectedId) FontWeight.Bold else FontWeight.Normal
+                )
+            ) { append(text.substring(start, end)) }
+            pop()
+            cursor = end
+        }
+        if (cursor < text.length) append(text.substring(cursor))
+    }
+}
+
+/**
+ * The learner's draft as the interface: the evaluated text with the
+ * evaluator's suggestions as tappable underlined spans, and the selected
+ * suggestion's annotation directly beneath it — original → proposed change
+ * (changed span highlighted, as in the register compare), reasoning on
+ * "Verstehen", accept / reject / understand.
+ *
+ * State is keyed on the diagnostic [result]: a new evaluation round resets
+ * selections and dismissals, while accepting a suggestion only changes the
+ * draft text, so dismissals survive across accepts. Accepted suggestions
+ * leave the open list (their phrase is gone from the text); rejected ones
+ * are unmarked and never re-listed for this result.
+ *
+ * The three action labels reuse words already in the repo ("Annehmen" /
+ * "Ablehnen" / "Verstehen" — attested in repo content; see write-notes.md).
+ * All three render as [DsGhostAction]s, not a second [com.example.ui.ds.DsGlowButton]:
+ * the design system allows at most one loud button per screen and the
+ * writing beat already has one ("Entwurf bewerten" / "Jetzt eigenständig
+ * überarbeiten"); "Annehmen" sits on an opaque pill so it still reads as
+ * the primary of the three.
+ */
+@Composable
+fun WritingAnnotatedDraft(
+    draftText: String,
+    result: WritingDiagnosticResult,
+    onApplySuggestion: (WritingSuggestion, String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    var selectedId by rememberSaveable(result) { mutableStateOf<Int?>(null) }
+    var rejectedIds by rememberSaveable(
+        result,
+        stateSaver = listSaver<Set<Int>, Int>(
+            save = { it.toList() },
+            restore = { it.toSet() }
+        )
+    ) { mutableStateOf(emptySet<Int>()) }
+    var acceptedIds by rememberSaveable(
+        result,
+        stateSaver = listSaver<Set<Int>, Int>(
+            save = { it.toList() },
+            restore = { it.toSet() }
+        )
+    ) { mutableStateOf(emptySet<Int>()) }
+    var understoodIds by rememberSaveable(
+        result,
+        stateSaver = listSaver<Set<Int>, Int>(
+            save = { it.toList() },
+            restore = { it.toSet() }
+        )
+    ) { mutableStateOf(emptySet<Int>()) }
+
+    val all = remember(draftText, result) { writingSuggestionsFromResult(result, draftText) }
+    val open = all.filter { it.id !in acceptedIds && it.id !in rejectedIds }
+    val anchored = open.filter { it.isAnchored }
+    val unanchored = open.filter { !it.isAnchored }
+    val selected = open.firstOrNull { it.id == selectedId }
+    val annotated = remember(draftText, open, selectedId) {
+        annotatedDraftText(draftText, anchored, selectedId, accent)
+    }
+
+    Column(
+        modifier = modifier.testTag("writing_annotated_draft"),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        if (draftText.isNotBlank()) {
+            ClickableText(
+                text = annotated,
+                style = MaterialTheme.typography.bodyLarge.copy(color = palette.textPrimary),
+                modifier = Modifier.fillMaxWidth().testTag("writing_annotated_text"),
+                onClick = { offset ->
+                    val hit = annotated.getStringAnnotations(
+                        tag = "writing-suggestion",
+                        start = offset,
+                        end = offset
+                    ).firstOrNull()
+                    selectedId = hit?.item?.toIntOrNull()
+                }
+            )
+        }
+        // Suggestions the evaluator quoted but this draft does not contain:
+        // listed against their own phrase (the only anchor the data has),
+        // never dropped, never given an invented span. Tapping one selects
+        // it into the same annotation panel below.
+        unanchored.forEach { suggestion ->
+            Text(
+                text = suggestion.originalPhrase,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = if (suggestion.id == selectedId) FontWeight.Bold else FontWeight.Normal
+                ),
+                color = if (suggestion.id == selectedId) accent else palette.textSecondary,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { selectedId = suggestion.id }
+                    .testTag("writing_suggestion_unanchored_${suggestion.id}")
+            )
+        }
+        if (selected != null) {
+            // Annotation panel for the selected suggestion, directly under
+            // the text — a ruled section, not a card.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(palette.borderStroke)
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                if (selected.ruleTag.isNotBlank()) {
+                    Text(
+                        text = selected.ruleTag,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = accent
+                    )
+                }
+                Text(
+                    text = "Vorher: ${selected.originalPhrase}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+                Text(
+                    text = highlightedText(
+                        selected.upgradedPhrase,
+                        changedSpanBetween(selected.originalPhrase, selected.upgradedPhrase),
+                        accent
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                if (selected.id in understoodIds && selected.noteDe.isNotBlank()) {
+                    Text(
+                        text = "WARUM DAS STIMMT",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = accent
+                    )
+                    Text(
+                        text = selected.noteDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary
+                    )
+                }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    // "Annehmen" only when the phrase is present in the
+                    // current text — otherwise there is nothing to edit in
+                    // place and the tap would be a silent no-op.
+                    if (draftText.contains(selected.originalPhrase)) {
+                        DsGhostAction(
+                            text = "Annehmen",
+                            onClick = {
+                                val newText = applySuggestionToText(draftText, selected)
+                                acceptedIds = acceptedIds + selected.id
+                                selectedId = null
+                                onApplySuggestion(selected, newText)
+                            },
+                            modifier = Modifier.weight(1f),
+                            testTag = "writing_suggestion_accept_${selected.id}",
+                            background = palette.elevatedSurface
+                        )
+                    }
+                    DsGhostAction(
+                        text = "Ablehnen",
+                        onClick = {
+                            rejectedIds = rejectedIds + selected.id
+                            selectedId = null
+                        },
+                        modifier = Modifier.weight(1f),
+                        testTag = "writing_suggestion_reject_${selected.id}"
+                    )
+                    DsGhostAction(
+                        text = "Verstehen",
+                        onClick = {
+                            understoodIds =
+                                if (selected.id in understoodIds) understoodIds - selected.id
+                                else understoodIds + selected.id
+                        },
+                        modifier = Modifier.weight(1f),
+                        testTag = "writing_suggestion_understand_${selected.id}"
+                    )
+                }
+            }
+        }
     }
 }

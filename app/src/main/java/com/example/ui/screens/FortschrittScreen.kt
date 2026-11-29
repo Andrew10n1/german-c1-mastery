@@ -37,7 +37,6 @@ import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsDrawOnBars
-import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsScreen
@@ -62,6 +61,15 @@ import kotlinx.coroutines.withContext
  * ring was removed from both of its call sites (the Sprachprofil lead and the
  * per-competency rows) the private composable had no use left. A ring that
  * does not change what the learner does next is decoration (§1.6, §4.2).
+ *
+ * 29 Nov 2026 (experience direction §08, moves 1 + 10): the percentages
+ * are gone too — per-skill average numbers and bars, the "Ø NN%" averages,
+ * the weakness accuracy percentages and mastery bars, and the weekly
+ * average percentages and bars. In their place: evidence counts
+ * ("N Belege") per skill and per week, the week-over-week point change,
+ * and the weekly chart re-based on assessment counts per skill. The
+ * "Schätzung, kein Nachweis" caption stays: it is the honest thin-evidence
+ * line for a zero-attempt pillar, now with no number beside it.
  */
 @Composable
 fun FortschrittScreen(
@@ -280,6 +288,13 @@ fun FortschrittScreen(
                         )
                     }
                     Spacer(Modifier.height(DsSpace.sm))
+                    // 29 Nov 2026 (experience direction §08, moves 1 + 10): no
+                    // proficiency number and no percentage bar per skill. The
+                    // average score was a synthesised verdict; the row now
+                    // shows the evidence itself — how many evaluated answers
+                    // stand behind this skill ("N Belege", the same wording
+                    // the card below already used). Rows still sort by the
+                    // average (an invisible ordering, not a shown score).
                     proficiencyProfile.demonstratedCompetencies
                         .sortedByDescending { it.averageScorePercent }
                         .take(5)
@@ -295,40 +310,27 @@ fun FortschrittScreen(
                                     color = palette.textPrimary
                                 )
                                 Text(
-                                    text = "${comp.averageScorePercent}",
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.accentFor(DsMood.PRIMARY)
+                                    text = "${comp.assessmentCount} Belege",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = palette.textSecondary
                                 )
                             }
-                            DsLinearProgress(
-                                progress = (comp.averageScorePercent / 100f).coerceIn(0f, 1f),
-                                mood = DsMood.PRIMARY
-                            )
                         }
                 }
             }
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
                 DsCard {
                     DsSectionHeader(title = "Das kannst du schon")
-                    // Label wraps instead of clipping; evidence as quiet caption
+                    // Label wraps instead of clipping; evidence as quiet caption.
+                    // 29 Nov 2026 (§08, moves 1 + 10): the "Ø NN%" average is
+                    // gone — the competency label and its evidence count are
+                    // the row now; the average was a synthesised percentage.
                     proficiencyProfile.demonstratedCompetencies.take(4).forEach { comp ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                        ) {
-                            Text(
-                                text = comp.competencyLabelDe,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                color = palette.textPrimary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                text = "Ø ${comp.averageScorePercent}%",
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY)
-                            )
-                        }
+                        Text(
+                            text = comp.competencyLabelDe,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = palette.textPrimary
+                        )
                         Text(
                             text = "${comp.assessmentCount} Belege",
                             style = MaterialTheme.typography.labelMedium,
@@ -342,28 +344,18 @@ fun FortschrittScreen(
                 DsCard {
                     DsSectionHeader(title = "Daran arbeitest du")
                     proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = weakness.pillar.titleDe,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            // 26 Nov 2026 (Instinct): per-pillar gate. A zero-attempt pillar shows a
-                            // labeled prior estimate, never measured accuracy. Value is never clipped:
-                            // the tier moves to the caption line instead of a truncating pill.
-                            Text(
-                                text = if (weakness.attemptsCount == 0)
-                                    "≈ ${weakness.accuracyPercent} %"
-                                else "${weakness.accuracyPercent} %",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY)
-                            )
-                        }
+                        // 29 Nov 2026 (§08, moves 1 + 10): the accuracy
+                        // percentage and the mastery bar are gone — both were
+                        // synthesised scores (the zero-attempt one was a prior
+                        // dressed as "≈ NN %"). What remains is the evidence
+                        // in words: the caption below still says honestly
+                        // whether this is measured or "Schätzung, kein
+                        // Nachweis", plus the per-pillar evidence summary.
+                        Text(
+                            text = weakness.pillar.titleDe,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
                         Text(
                             text = buildString {
                                 if (weakness.attemptsCount == 0) append("Schätzung, kein Nachweis")
@@ -372,10 +364,6 @@ fun FortschrittScreen(
                             },
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
-                        )
-                        DsLinearProgress(
-                            progress = (weakness.mastery / 100f).coerceIn(0f, 1f),
-                            mood = DsMood.PRIMARY
                         )
                         // Per-pillar honest summary (Schätzung/Belege) from the domain projection.
                         Text(
@@ -466,10 +454,15 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
         if (report.skills.isNotEmpty()) {
             Spacer(Modifier.height(DsSpace.xs))
             // Draw-on evidence chart: one bar per skill with valid scored
-            // evidence this week, rising once to its real average. Skills
-            // without evidence are named below, never zero-filled here.
+            // evidence this week. 29 Nov 2026 (§08, moves 1 + 10): the bars
+            // used to rise to the weekly average score percent — a
+            // proficiency percentage in chart form. They now rise to the
+            // count of evaluated assessments per skill (assessmentCount,
+            // the evidence itself); the per-skill rows below carry the
+            // week-over-week change in points. Skills without evidence are
+            // named below, never zero-filled here.
             DsDrawOnBars(
-                values = report.skills.map { skillSummary -> skillSummary.averageScorePercent.toFloat() },
+                values = report.skills.map { skillSummary -> skillSummary.assessmentCount.toFloat() },
                 labels = report.skills.map { skillSummary ->
                     C1SkillDomain.fromId(skillSummary.skillId)?.labelDe?.take(4) ?: skillSummary.skillId.take(4)
                 }
@@ -492,10 +485,14 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
+                        // 29 Nov 2026 (§08, moves 1 + 10): the "NN%" weekly
+                        // average and its percentage bar are gone. What stays
+                        // is the honest trend: the point change vs last week
+                        // (deltaPoints), plus the assessment count behind it.
                         Text(
-                            text = "${skillSummary.averageScorePercent}%",
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary
+                            text = "${skillSummary.assessmentCount} Belege",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
                         )
                         if (skillSummary.deltaPoints != null) {
                             val delta = skillSummary.deltaPoints
@@ -512,10 +509,6 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
                         }
                     }
                 }
-                DsLinearProgress(
-                    progress = (skillSummary.averageScorePercent / 100f).coerceIn(0f, 1f),
-                    mood = DsMood.PRIMARY
-                )
             }
         }
 

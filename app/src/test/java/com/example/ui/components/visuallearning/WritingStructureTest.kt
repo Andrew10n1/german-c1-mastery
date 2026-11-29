@@ -187,4 +187,93 @@ class WritingStructureTest {
         assertEquals(66, dimensions.first { it.id == "naturalness" }.scorePercent)
         assertEquals("c1-assessment-rubric-v2", diagnostic.rubricVersion)
     }
+
+    // §07 WRITE inline annotations (29 Nov 2026) — UNRUN (no JDK/SDK in
+    // this workspace; run on desktop/CI before landing claims them).
+
+    private fun diagnosticWith(vararg transformations: WritingTransformation) =
+        WritingDiagnosticResult(
+            estimatedLevel = "C1", c1Score = 72, upgradedText = "…",
+            diagnosticFeedback = "Gut strukturiert.",
+            detectedArchetypes = emptyList(),
+            transformations = transformations.toList(),
+            dimensionScores = emptyMap(),
+            confidence = 0.8f
+        )
+
+    private fun transformation(original: String, upgraded: String) =
+        WritingTransformation(
+            originalPhrase = original, upgradedPhrase = upgraded,
+            ruleTag = "Kasus", explanation = "Genitiv.",
+            originalValidity = WritingOriginalValidity.INCORRECT,
+            category = WritingFeedbackCategory.ERROR
+        )
+
+    @Test
+    fun `suggestions anchor to the first occurrence in the draft and mark absent phrases unanchored`() {
+        val draft = "Wegen dem Wetter blieben wir zu Hause. Wegen dem Wetter war es kalt."
+        val suggestions = writingSuggestionsFromResult(
+            diagnosticWith(
+                transformation("Wegen dem Wetter", "Wegen des Wetters"),
+                transformation("fehlt im Text", "ersetzt")
+            ),
+            draft
+        )
+        assertEquals(2, suggestions.size)
+        assertEquals(WritingSpanAnchor.Anchored(0), suggestions[0].anchor)
+        assertEquals(WritingSpanAnchor.Unanchored, suggestions[1].anchor)
+        assertTrue(suggestions[0].isAnchored)
+        assertTrue(!suggestions[1].isAnchored)
+    }
+
+    @Test
+    fun `suggestions skip blank originals and identical original-upgraded pairs`() {
+        val suggestions = writingSuggestionsFromResult(
+            diagnosticWith(
+                transformation("", "leerer Ursprung"),
+                transformation("Alles bleibt gleich.", "Alles bleibt gleich."),
+                transformation("wegen dem", "wegen des")
+            ),
+            "wegen dem Wetter"
+        )
+        assertEquals(1, suggestions.size)
+        assertEquals("wegen dem", suggestions[0].originalPhrase)
+    }
+
+    @Test
+    fun `applying a suggestion replaces only the anchored span in place`() {
+        val draft = "Wegen dem Wetter blieben wir zu Hause."
+        val suggestions = writingSuggestionsFromResult(
+            diagnosticWith(transformation("Wegen dem Wetter", "Wegen des Wetters")),
+            draft
+        )
+        assertEquals("Wegen des Wetters blieben wir zu Hause.", applySuggestionToText(draft, suggestions[0]))
+    }
+
+    @Test
+    fun `applying a suggestion is a no-op when the phrase is absent`() {
+        val suggestions = writingSuggestionsFromResult(
+            diagnosticWith(transformation("fehlt", "ersetzt")),
+            "Anderer Text."
+        )
+        assertEquals(1, suggestions.size)
+        assertEquals("Anderer Text.", applySuggestionToText("Anderer Text.", suggestions[0]))
+    }
+
+    @Test
+    fun `anchors re-derive after an accept so a second suggestion still lands`() {
+        val draft = "Wegen dem Wetter und wegen dem Lärm blieben wir zu Hause."
+        val both = diagnosticWith(
+            transformation("Wegen dem Wetter", "Wegen des Wetters"),
+            transformation("wegen dem Lärm", "wegen des Lärms")
+        )
+        val first = writingSuggestionsFromResult(both, draft)
+        val revised = applySuggestionToText(draft, first[0])
+        assertEquals("Wegen des Wetters und wegen dem Lärm blieben wir zu Hause.", revised)
+        val second = writingSuggestionsFromResult(both, revised)
+        // The accepted phrase is gone from the text (unanchored now); the
+        // second suggestion still anchors — at its new offset.
+        assertEquals(WritingSpanAnchor.Unanchored, second[0].anchor)
+        assertEquals(WritingSpanAnchor.Anchored(22), second[1].anchor)
+    }
 }
