@@ -8,6 +8,8 @@ Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Übe
 
 ## Status (29 Nov 2026)
 
+> **Status update (29 Nov 2026, ~14:30 CET, HEAD `c3ea05e6`):** Progress **65%**. Scores (out of 15, evidence-based): visual 11, consistency 12, pedagogy 11, content 9, interactive 11, media 11, eight-track 10, accessibility 11, performance 7, QA 10, release 5. **Deadline (fast plan): publishable on the Play Store by 20 Jan 2027** — lanes run in parallel; the DaF reviewer is OFF the launch path (launch at content 9/15 with automated checks, the reviewer lifts it in the first update); the hard floor is Google's 14-day closed test. **Palette DECIDED** 29 Nov 2026 ~14:26 CET: Antique Gold `#D2A452` on Obsidian `#111214`; amber `#E8A33D` superseded as the accent, lime `#D5FF55` out. **Taxonomy DECIDED** 29 Nov 2026 ~14:29 CET: add ADJEKTIV_NOMEN + VERB_ADVERB to `C1Pillar` (fixes the last unit-test error; the fix is with the 7-item coordinator). **Fux mascot:** redrawn in the soft fluffy 3D-plush style of the reference image the user sent; the user approved the plush style ~14:30 CET; the video + Compose rebuild is in progress, staged, and lands with the experience-direction staging. **Gaps + roadmap:** [gap-closure plan](docs/qa/gap-closure-plan-2026-11-29.md) (Phases 0–6) and [traceability](docs/qa/master-spec-traceability.md) (recount 39/64/0/16, 29 Nov 2026). **In flight:** the 7-item batch and the experience-direction implementation (all 10 sections + design system, 52 files staged 29 Nov 2026 ~14:27 CET, NOT pushed — landing is held until this docs push lands, to avoid parallel-push clobbers). The G1 transcript word-tap fix landed as `c3ea05e6` (up observed in the Main pass; new `WordTapGestureTest` unrun; the device re-run of `PodcastTranscriptPlayerDeviceTest` decides G1).
+
 - **Current version:** v1.2.6 (versionCode 8) on `main`. The latest published releases are
   v1.2.4 and v1.2.5 on GitHub Releases (signed, R8-minified `app-release.apk`, 12.8 MB).
   The upload keystore was generated on 27 Nov 2026 and must be kept forever — it is stored
@@ -23,7 +25,12 @@ Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Übe
 - **Main compiles:** `41dfc4c6` (Codemagic build #3, 29 Nov 2026) was the first green main
   compile. The 24 Phase 2 bug-fix batches (`e656c39a`) and the Entdecken / visual-maps /
   visual-first lanes (`6721e415`) landed after it and are **uncompiled** — the next Codemagic
-  build is the arbiter. No device verification of the new work yet.
+  build is the arbiter. A Codemagic build from `fe65fe90` started 14:09 CET 29 Nov 2026, but
+  sign-in was stuck at the emailed authentication-key step (the automatic code entry failed
+  its destination check every time and no approval card appeared); the user is completing
+  sign-in in the browser now, so there is no build result yet. HEAD has since moved to
+  `c3ea05e6` (G1 word-tap fix), so the pending build is one commit behind. No device
+  verification of the new work yet.
 - **Visuals:** Focus Stage immersion batches (`5ef748c`, `04564c5`); photography-first surfaces
   (Entdecken card heroes, Heute visual session cover, Üben scenario artwork) and the §47.7
   Coach-hub compliance are on `main`. **Premium visual/UX mission** (`a60263c`, `3f8ba4b`,
@@ -32,7 +39,7 @@ Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Übe
   German session labels. Per-item status:
   [visual/UX audit](docs/qa/audits/product-visual-ux-audit.md#implementation-status--27-nov-2026-evening).
 - **Design system:** dark editorial identity — Spectral + Plus Jakarta Sans + Space Grotesk +
-  amber `#E8A33D` — with a light reading mode ("paper mode") for reading surfaces only.
+  Antique Gold `#D2A452` — with a light reading mode ("paper mode") for reading surfaces only.
   No theme picker, no colour customisation. Colours are exact: Obsidian `#111214`,
   Editorial Paper `#EEE9DF`, Graphite `#252528`, Antique Gold `#D2A452`.
   The spec's Literata/Manrope/Inter + acid lime `#D5FF55` do not apply (see the dated
@@ -47,13 +54,23 @@ Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Übe
 > The "Verified" bullet above was also corrected in this pass (see the frozen-snapshot note
 > there). The "What's new" sections below are dated history and are left as written, except
 > for the two dated notes added in this pass.
+>
+> **Dated correction (29 Nov 2026, ~14:26 CET):** the "What ships is amber `#E8A33D`" sentence
+> in the correction above is SUPERSEDED — the owner decided Antique Gold `#D2A452` on Obsidian
+> `#111214` as the accent; amber is superseded and lime `#D5FF55` is out. The Antique Gold
+> change is not yet in code (the 7-item coordinator is applying it); until it lands, the
+> shipped accent is still amber `#E8A33D` (`ui/theme/Color.kt:127`, HEAD `c3ea05e6`).
 - **Verified:** `:app:testDebugUnitTest` = 159 classes, 929 tests, 0 failures, 0 errors,
   79 skipped (27 Nov 2026, `main` @ `291f323`, `--rerun-tasks`) — that figure is frozen at its
   27 Nov snapshot, not a current result. The unit-test suite has exactly 1 known error at
   current HEAD (`VocabularySourcesTest.kt:48/53`, `col_ges_095`), whose fix is a `C1Pillar`
-  taxonomy change needing owner approval + a JDK/compile check. Python suites were last
+  taxonomy change — DECIDED 29 Nov 2026 ~14:29 CET (add ADJEKTIV_NOMEN + VERB_ADVERB); the
+  fix is with the 7-item coordinator and still needs a JDK/compile check. Python suites were last
   re-run for real at `e656c39a`: **73 pass + 2 infra errors** (29 Nov 2026; 9 of 23 files
   were mirrored from the `0ef71cae` mirror during a GitHub rate-limit window — re-run pending).
+  Traceability recount (29 Nov 2026, HEAD `c3ea05e6`): IMPLEMENTED 39 / PARTIAL 64 /
+  NOT ASSESSED 0 / VERIFIED 16 (119 rows; the §27 dark-palette row moved VERIFIED → PARTIAL —
+  its "lime system in use" claim was wrong, the shipped accent is amber `#E8A33D`).
   CI is not running (minutes used up). Device evidence:
   an automated pass ran 28–29 Nov 2026 on an emulator and a physical SM-S918B
   ([summary](docs/qa/device-pass-summary-2026-11-28.md)); the instrumented suite was
