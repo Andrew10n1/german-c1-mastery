@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.LocalContext
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.ui.WordLookupUiState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Route host for the story player: resolves one coaching-track scenario,
@@ -34,10 +36,24 @@ fun StoryRoute(
 ) {
     val context = LocalContext.current.applicationContext
     val repo = remember(context) { C1CurriculumRepository(context) }
-    val scenario = remember(scenarioId) {
-        repo.getTrackRoleplayScenarios().firstOrNull { it.id == scenarioId }
+    // (Bug scan A-01, 29 Nov 2026.) The repository reads used to run in
+    // remember() during composition — the first call triggers the lazy
+    // bundle load (full asset parse) on the main thread. The bundle is now
+    // warmed on Dispatchers.IO and the reads are gated on it: until then the
+    // player shows its "wird gerade vorbereitet" empty state. The warm-up
+    // failure is swallowed on purpose so a broken bundle still fails exactly
+    // as before (in the reads below), never as a silent empty story.
+    var bundleReady by remember { mutableStateOf(false) }
+    LaunchedEffect(repo) {
+        runCatching { withContext(Dispatchers.IO) { repo.getTrackRoleplayScenarios() } }
+        bundleReady = true
     }
-    val characters = remember(repo) { repo.getTrackCharacters() }
+    val scenario = remember(scenarioId, bundleReady) {
+        if (!bundleReady) null else repo.getTrackRoleplayScenarios().firstOrNull { it.id == scenarioId }
+    }
+    val characters = remember(repo, bundleReady) {
+        if (!bundleReady) emptyList() else repo.getTrackCharacters()
+    }
     val arc = remember(scenario) {
         scenario?.let { repo.getTrackStoryArc(it.contextTrack) }
     }

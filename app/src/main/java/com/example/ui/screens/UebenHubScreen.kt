@@ -13,6 +13,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,7 +33,11 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
+import com.example.domain.vocabulary.CollocationEntry
+import com.example.domain.vocabulary.CollocationReviewBuilder
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Trainieren — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's
@@ -89,27 +94,34 @@ fun UebenHubScreen(
         // then get reused in an unfamiliar situation. Nothing invented — entries
         // trace to the registry's authored sources; empty or broken data shows nothing.
         val reviewContext = LocalContext.current
-        val collocationReview = remember(reviewContext) {
-            runCatching {
-                val bundle = com.example.data.curriculum.RepoBundleLoader.load(reviewContext)
-                val expansion = com.example.data.curriculum.YearExpansionLoader.load(reviewContext)
-                val rankJson = reviewContext.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() }
-                val ranker = com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(rankJson)
-                val entries = com.example.domain.vocabulary.CollocationRegistry.fromSources(
-                    bundle.repoVocabCards, expansion.authenticListeningMissions
-                )
-                // API-24-safe local-midnight epoch day (no java.time: minSdk 24, no desugaring)
-                val epochDay = java.util.Calendar.getInstance().run {
-                    set(java.util.Calendar.HOUR_OF_DAY, 0)
-                    set(java.util.Calendar.MINUTE, 0)
-                    set(java.util.Calendar.SECOND, 0)
-                    set(java.util.Calendar.MILLISECOND, 0)
-                    timeInMillis / 86_400_000L
-                }
-                val reviewSet = com.example.domain.vocabulary.CollocationReviewBuilder.dailyReview(entries, ranker, epochDay)
-                val transfer = com.example.domain.vocabulary.CollocationReviewBuilder.transferTask(reviewSet, epochDay)
-                reviewSet to transfer
-            }.getOrNull()
+        // (Bug scan A-01, 29 Nov 2026.) The bundle/expansion/rank loads used
+        // to run in remember() during composition — full asset parses on the
+        // main thread. They now load on Dispatchers.IO into state; the card
+        // below is hidden until the review lands.
+        var collocationReview by remember { mutableStateOf<Pair<List<CollocationEntry>, CollocationReviewBuilder.TransferTask?>?>(null) }
+        LaunchedEffect(reviewContext) {
+            collocationReview = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bundle = com.example.data.curriculum.RepoBundleLoader.load(reviewContext)
+                    val expansion = com.example.data.curriculum.YearExpansionLoader.load(reviewContext)
+                    val rankJson = reviewContext.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() }
+                    val ranker = com.example.domain.vocabulary.VocabularyFrequencyRanker.fromAssetJson(rankJson)
+                    val entries = com.example.domain.vocabulary.CollocationRegistry.fromSources(
+                        bundle.repoVocabCards, expansion.authenticListeningMissions
+                    )
+                    // API-24-safe local-midnight epoch day (no java.time: minSdk 24, no desugaring)
+                    val epochDay = java.util.Calendar.getInstance().run {
+                        set(java.util.Calendar.HOUR_OF_DAY, 0)
+                        set(java.util.Calendar.MINUTE, 0)
+                        set(java.util.Calendar.SECOND, 0)
+                        set(java.util.Calendar.MILLISECOND, 0)
+                        timeInMillis / 86_400_000L
+                    }
+                    val reviewSet = com.example.domain.vocabulary.CollocationReviewBuilder.dailyReview(entries, ranker, epochDay)
+                    val transfer = com.example.domain.vocabulary.CollocationReviewBuilder.transferTask(reviewSet, epochDay)
+                    reviewSet to transfer
+                }.getOrNull()
+            }
         }
         collocationReview?.takeIf { it.first.isNotEmpty() }?.let { (reviewSet, transfer) ->
             var reviewOpen by remember { mutableStateOf(false) }

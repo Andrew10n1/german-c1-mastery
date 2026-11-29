@@ -23,9 +23,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,6 +57,72 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
 import kotlinx.coroutines.delay
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * JSON Saver for the exam writing-feedback map (bug scan S-04 remainder,
+ * 29 Nov 2026). `WritingFeedback` is not Parcelable, so the map survives
+ * process death as one JSON string instead: without it a kill-and-restore
+ * dropped the AI feedback and the Schreiben section reported 0 ("Kein Text
+ * bewertet.") even though the essay drafts survived. A corrupt restore
+ * restores as an empty map — the feedback is re-requestable from the draft.
+ */
+private val writingFeedbackSaver: Saver<MutableState<Map<String, WritingFeedbackEngine.WritingFeedback>>, String> =
+    Saver(
+        save = { state ->
+            JSONObject().apply {
+                state.value.forEach { (id, fb) ->
+                    put(id, JSONObject().apply {
+                        put("overallPercent", fb.overallPercent)
+                        put("improvedVersion", fb.improvedVersion)
+                        put("source", fb.source)
+                        put("errorLabels", JSONArray(fb.errorLabels))
+                        put("dimensions", JSONArray().apply {
+                            fb.dimensions.forEach { d ->
+                                put(JSONObject().apply {
+                                    put("dimension", d.dimension)
+                                    put("score", d.score)
+                                    put("commentDe", d.commentDe)
+                                })
+                            }
+                        })
+                    })
+                }
+            }.toString()
+        },
+        restore = { json ->
+            mutableStateOf(
+                runCatching {
+                    val root = JSONObject(json)
+                    val out = mutableMapOf<String, WritingFeedbackEngine.WritingFeedback>()
+                    val keys = root.keys()
+                    while (keys.hasNext()) {
+                        val id = keys.next()
+                        val o = root.getJSONObject(id)
+                        val dims = o.getJSONArray("dimensions")
+                        out[id] = WritingFeedbackEngine.WritingFeedback(
+                            dimensions = (0 until dims.length()).map { i ->
+                                val d = dims.getJSONObject(i)
+                                WritingFeedbackEngine.DimensionScore(
+                                    dimension = d.getString("dimension"),
+                                    score = d.getInt("score"),
+                                    commentDe = d.getString("commentDe")
+                                )
+                            },
+                            overallPercent = o.getInt("overallPercent"),
+                            errorLabels = (0 until o.getJSONArray("errorLabels").length()).map { i ->
+                                o.getJSONArray("errorLabels").getString(i)
+                            },
+                            improvedVersion = o.getString("improvedVersion"),
+                            source = o.getString("source")
+                        )
+                    }
+                    out.toMap()
+                }.getOrNull() ?: emptyMap()
+            )
+        }
+    )
 
 /**
  * Exam simulation mode: one full timed Goethe-C1 mock (Lesen / Hören /
@@ -87,10 +155,10 @@ fun ExamSimulationScreen(
     var readingChoices by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
     var gapAnswers by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
     var essayDrafts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
-    // WritingFeedback is not saveable (no Saver/Parcelable) and the feedback
-    // can be re-requested from the saved essay draft, so it stays remember —
-    // only the drafts (the learner's work) survive process death.
-    var writingFeedback by remember { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
+    // WritingFeedback is not Parcelable, so it survives through the JSON
+    // Saver above — without it a kill-and-restore dropped the feedback and
+    // the Schreiben section reported 0 even with the essay drafts intact.
+    var writingFeedback by rememberSaveable(saver = writingFeedbackSaver) { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
     var spokenTranscripts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
 
     // Section clock: pauses automatically when the paper is handed in.

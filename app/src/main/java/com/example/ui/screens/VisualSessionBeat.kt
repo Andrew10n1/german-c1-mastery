@@ -44,6 +44,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -733,8 +734,16 @@ internal fun renderVisualLessonBeat(
         pilotStage = stage
         unit?.id?.let { onPilotStageAdvanced(it, stage) }
     }
-    var showPuzzle by remember(beat.id) { mutableStateOf(false) }
-    var puzzleSolved by remember(beat.id) { mutableStateOf(false) }
+    // (Bug scan A-14 remainder, 29 Nov 2026.) The primitive in-beat states
+    // that are safe to keep across rotation/process death are
+    // rememberSaveable now (puzzle flags, recall text, passage navigation,
+    // deck index, stage response, probe selection, mission phase); the recall
+    // text pairs with pilotStage, which already resumes from a persisted
+    // checkpoint. Deliberately NOT converted: the writing drafts (a
+    // LaunchedEffect resets them per prompt, which would wipe a restored
+    // value), and the maps/results (not saveable without a Saver).
+    var showPuzzle by rememberSaveable(beat.id) { mutableStateOf(false) }
+    var puzzleSolved by rememberSaveable(beat.id) { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     fun hostOf(url: String) = url.substringAfter("://").substringBefore('/')
     // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
@@ -1130,8 +1139,8 @@ internal fun renderVisualLessonBeat(
     }
     if (unit != null && pilotStage == 5) {
         val deck = unit.visualDeck
-        var retrievalText by remember(beat.id) { mutableStateOf("") }
-        var solutionRevealed by remember(beat.id) { mutableStateOf(false) }
+        var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
+        var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -1170,12 +1179,12 @@ internal fun renderVisualLessonBeat(
     (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
         // First tap per question is the only evidence; later taps (after the explanation) are not.
         val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
-        var openGloss by remember(passage.id) { mutableIntStateOf(-1) }
-        var taskIndex by remember(passage.id) { mutableIntStateOf(0) }
-        var selected by remember(passage.id) { mutableStateOf<Int?>(null) }
-        var retrievalMode by remember(passage.id) { mutableStateOf(false) }
+        var openGloss by rememberSaveable(passage.id) { mutableIntStateOf(-1) }
+        var taskIndex by rememberSaveable(passage.id) { mutableIntStateOf(0) }
+        var selected by rememberSaveable(passage.id) { mutableStateOf<Int?>(null) }
+        var retrievalMode by rememberSaveable(passage.id) { mutableStateOf(false) }
         val task = passage.comprehensionTasks.getOrNull(taskIndex)
-        var showText by remember(passage.id) { mutableStateOf(false) }
+        var showText by rememberSaveable(passage.id) { mutableStateOf(false) }
         val questionBlock: @Composable () -> Unit = {
             if (retrievalMode) {
                 task?.let { currentTask ->
@@ -1430,7 +1439,7 @@ internal fun renderVisualMemoryBeat(
         return
     }
     val palette = LocalVibePalette.current
-    var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
+    var cardIndex by rememberSaveable(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
     val draftsDataStore = androidx.compose.ui.platform.LocalContext.current.applicationContext.draftsDataStore
     // Synonym/antonym bank (29 Nov 2026, push lane P5): loaded ONCE per
@@ -1613,7 +1622,7 @@ private fun AuthenticStageResponseCard(
 ) {
     val palette = LocalVibePalette.current
     val stageId = beat.authenticLessonStageId ?: return
-    var response by remember(stageId) { mutableStateOf("") }
+    var response by rememberSaveable(stageId) { mutableStateOf("") }
     val stageState = when (assessmentState) {
         is AuthenticAssessmentUiState.Loading -> assessmentState.takeIf { it.stageId == stageId }
         is AuthenticAssessmentUiState.Success -> assessmentState.takeIf { it.stageId == stageId }
@@ -2380,7 +2389,7 @@ private fun renderVisualSituationBeat(
 @Composable
 private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
     val palette = LocalVibePalette.current
-    var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable(probe.id) { mutableStateOf<Int?>(null) }
     // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov 2026):
     // correct → the explanation is framed as the WHY; incorrect → the
     // correct form is named and the learner's pick is marked (letter
@@ -2452,7 +2461,7 @@ internal fun renderVisualMediaBeat(
 ) {
     val palette = LocalVibePalette.current
     beat.authenticListeningMission?.let { mission ->
-        var phase by remember(mission.id) { mutableIntStateOf(0) }
+        var phase by rememberSaveable(mission.id) { mutableIntStateOf(0) }
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             // Anchor article's topic image as the mission header (16:9); only
             // when the engine carried a credited image, never a substitute.

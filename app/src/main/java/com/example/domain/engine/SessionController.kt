@@ -83,6 +83,10 @@ class SessionController(
     val etaMinutes: Int
         get() = queue
             .filter { it.id !in completedIds && it.id !in skippedIds }
+            // (Bug scan D-35/D-36 remainder, 29 Nov 2026.) Count each distinct
+            // beat id once — duplicate ids in the queue used to double-count
+            // their minutes here while completion already counted an id once.
+            .distinctBy { it.id }
             .sumOf { it.estimatedMinutes }
 
     /** Whether the hint overlay is currently shown. */
