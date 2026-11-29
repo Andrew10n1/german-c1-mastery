@@ -659,17 +659,10 @@ fun DsLinearProgress(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val clamped = progress.coerceIn(0f, 1f)
-    // Reduced motion (29 Nov 2026, lane E): under reduced motion the bar
-    // renders at its value immediately; otherwise it sweeps in over
-    // Motion.DRAMATIC_MS (400 ms, the Motion maximum).
-    val animated by animateFloatAsState(
-        targetValue = clamped,
-        animationSpec = tween(
-            reducedDuration(LocalReducedMotion.current, Motion.DRAMATIC_MS),
-            easing = FastOutSlowInEasing
-        ),
-        label = "dsLinear"
-    )
+    // Motion rework (29 Nov 2026, recon-opening-motion §B2-9, §C2): the
+    // 400 ms entrance sweep is removed — the bar renders its final value
+    // directly. The value matters; the sweep does not. Nothing else in this
+    // function changes.
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -679,7 +672,7 @@ fun DsLinearProgress(
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth(animated)
+                .fillMaxWidth(clamped)
                 .height(height)
                 .clip(CircleShape)
                 .background(dsAccentBrush(mood))
