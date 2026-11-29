@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,12 +31,19 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
+import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 
 /**
  * Üben — practice hub (MASTER-SPEC §47.6). Targeted training instead of today's
  * session. Select an activity and start immediately; practice still produces
  * learning evidence used by future session planning.
+ *
+ * Redesign 29 Nov 2026 (directive §3.5, worker W5): one task, one focus.
+ * The dashboard-grid composition is deleted — no 2-column grid of equal
+ * cards. Dominant element: the one collocation sentence due for review
+ * (large Spectral), with its drill action. Everything else is a quiet
+ * single-column list of text-led rows; nothing competes with the task.
  */
 @Composable
 fun UebenHubScreen(
@@ -94,39 +102,35 @@ fun UebenHubScreen(
         collocationReview?.takeIf { it.first.isNotEmpty() }?.let { (reviewSet, transfer) ->
             var reviewOpen by remember { mutableStateOf(false) }
             val drillMinutes = (3 + (reviewSet.size * 3 + 1) / 2).coerceIn(4, 15)
+            // One task, one focus: the review is text-led — no hero image
+            // band competing with the sentence. The due expression is the
+            // dominant element on the whole hub.
             DsCard(modifier = Modifier.testTag("uben_collocation_review"), contentPadding = 0.dp) {
-                com.example.ui.components.DOMAIN_HEROES["BUSINESS_CORPORATE"]?.let { hero ->
-                    com.example.ui.components.DomainHeroBand(
-                        hero = hero,
-                        title = "Kollokationen",
-                        height = 212.dp,
-                        badge = "HEUTE IM REVIEW",
-                        contentDescription = "Team am Besprechungstisch – Wendungen wiederholen",
-                        action = {
-                            com.example.ui.ds.DsGlowButton(
-                                text = "Drill starten · $drillMinutes Min",
-                                onClick = onStartDrill,
-                                icon = AppIcon.PLAY,
-                                testTag = "uben_drill_start"
-                            )
-                        }
-                    )
-                }
                 Column(
                     modifier = Modifier.padding(DsSpace.md),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
+                    Text(
+                        "KOLLOKATIONEN · HEUTE IM REVIEW",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
                     Text(
                         "${reviewSet.size} Wendungen · erst abrufen, dann selbst anwenden",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
                     if (!reviewOpen) {
+                        // One problem at a time: the first due expression, set
+                        // large in Spectral with its example sentence.
                         Text(
                             reviewSet.first().expression,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            style = DsArticleTitle,
                             color = palette.textPrimary
                         )
+                        reviewSet.first().naturalExampleDe?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
                     } else {
                         Text(
                             "Wendekombinationen aus deinem Kurs – heute wieder dran, dann in neuer Situation.",
@@ -159,6 +163,12 @@ fun UebenHubScreen(
                             )
                         }
                     }
+                    com.example.ui.ds.DsGlowButton(
+                        text = "Drill starten · $drillMinutes Min",
+                        onClick = onStartDrill,
+                        icon = AppIcon.PLAY,
+                        testTag = "uben_drill_start"
+                    )
                     DsGhostAction(
                         text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
                         onClick = { reviewOpen = !reviewOpen },
@@ -168,41 +178,32 @@ fun UebenHubScreen(
             }
         }
 
-        DsCard(
-            onClick = onSpontaneousSpeaking,
-            contentPadding = 0.dp,
-            modifier = Modifier.testTag("uben_spontaneous_speaking")
+        // Spontaneous speaking is the conversation entry, not a second hero:
+        // a quiet text-led row — the review sentence above stays dominant.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clickable(onClick = onSpontaneousSpeaking)
+                .testTag("uben_spontaneous_speaking")
+                .padding(vertical = DsSpace.xs),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            com.example.ui.components.DOMAIN_HEROES["CULTURE_ARTS"]?.let { hero ->
-                com.example.ui.components.DomainHeroBand(
-                    hero = hero,
-                    title = "Spontan sprechen",
-                    height = 132.dp,
-                    badge = "HEUTE IM FOKUS",
-                    contentDescription = "Gesprächsszene – spontan sprechen"
+            DsIconChip(icon = AppIcon.CONVERSATION, mood = DsMood.PRIMARY, size = 48.dp)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    "Spontan sprechen",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Text(
+                    "Frei antworten und Feedback bekommen · Ohne Vorbereitung · C1",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
                 )
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(DsSpace.md),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        "Frei antworten und Feedback bekommen",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        "Ohne Vorbereitung · C1",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                }
-                DsIconChip(icon = AppIcon.PLAY, mood = DsMood.PRIMARY, size = 48.dp)
-            }
+            DsIconChip(icon = AppIcon.PLAY, mood = DsMood.PRIMARY, size = 48.dp)
         }
 
         DsSectionHeader(title = "Weitere Bereiche")
@@ -213,52 +214,36 @@ fun UebenHubScreen(
             Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur", "LEGAL_ADMINISTRATIVE"),
             Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben", "SCIENCE_TECHNOLOGY")
         )
-        categories.chunked(2).forEach { rowCategories ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                rowCategories.forEach { category ->
-                    DsCard(
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 132.dp)
-                            .testTag(category.testTag),
-                        onClick = category.onClick,
-                        contentPadding = 0.dp
-                    ) {
-                        com.example.ui.components.DOMAIN_HEROES[category.heroKey]?.let { hero ->
-                            androidx.compose.foundation.Image(
-                                painter = androidx.compose.ui.res.painterResource(hero.resId),
-                                contentDescription = category.title,
-                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(52.dp)
-                            )
-                        }
-                        Column(
-                            modifier = Modifier.padding(DsSpace.md),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            DsIconChip(icon = category.icon, mood = DsMood.SECONDARY, size = 36.dp)
-                            Text(
-                                text = category.title,
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary,
-                                maxLines = 1
-                            )
-                            Text(
-                                text = category.caption,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary,
-                                maxLines = 2
-                            )
-                        }
+        // Dashboard grid deleted (directive §4.2): the areas are one quiet
+        // single-column list of text-led rows, not equal cards in two columns.
+        // heroKey stays on Category for callers; no image is rendered here.
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            categories.forEach { category ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clickable(onClick = category.onClick)
+                        .testTag(category.testTag)
+                        .padding(vertical = DsSpace.xs),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    DsIconChip(icon = category.icon, mood = DsMood.SECONDARY, size = 36.dp)
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = category.title,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            maxLines = 1
+                        )
+                        Text(
+                            text = category.caption,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 2
+                        )
                     }
-                }
-                if (rowCategories.size == 1) {
-                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -276,7 +261,8 @@ fun UebenHubScreen(
             )
             DsGhostAction(text = "Check beenden", onClick = { checkModule = null })
         } else if (modules.isNotEmpty()) {
-            DsCard(modifier = Modifier.testTag("uben_module_check_list")) {
+            // Quiet list, not a card: the module check is one row per module.
+            Column(modifier = Modifier.testTag("uben_module_check_list")) {
                 DsSectionHeader(title = "Modul-Check")
                 Text("Kurze Aufgaben aus deinem Modul – echtes Können, kein Prüfungsergebnis.",
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -289,7 +275,7 @@ fun UebenHubScreen(
                 }
             }
         } else {
-            DsCard(modifier = Modifier.testTag("uben_module_check_empty")) {
+            Column(modifier = Modifier.testTag("uben_module_check_empty")) {
                 com.example.ui.ds.DsStateView(
                     kind = com.example.ui.ds.DsStateKind.EMPTY,
                     title = "Keine Module verfügbar",

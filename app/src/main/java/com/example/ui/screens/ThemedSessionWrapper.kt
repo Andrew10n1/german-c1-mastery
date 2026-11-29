@@ -40,9 +40,16 @@ import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Unified session shell: amber aurora backdrop plus ONE compact contextual line
- * and a quiet phase indicator. The learning activity keeps the dominant space;
- * chrome never duplicates progress, time or phase information.
+ * Unified session shell: a quiet ambient backdrop plus ONE compact contextual
+ * line and a quiet phase indicator. The learning activity keeps the dominant
+ * space; chrome never duplicates progress, time or phase information.
+ *
+ * Legibility contract (G9, 29 Nov 2026 — see
+ * docs/qa/session-stage-legibility-2026-11-29.md): the backdrop is atmosphere,
+ * never competition. Art is capped at 0.12 alpha, the header sits on a
+ * 0.92-opaque surface, and a canvas-coloured gradient scrim (0.00 → 0.15 →
+ * 0.35) deepens toward the bottom. If a backdrop ever reduces the legibility
+ * of the sentence or the task, the backdrop loses.
  */
 @Composable
 fun ThemedSessionWrapper(
@@ -126,6 +133,14 @@ fun ThemedSessionWrapper(
     }
 }
 
+/**
+ * G9 legibility contract (29 Nov 2026): atmosphere, not competition. The
+ * [EnergyFlowBackdrop] art is capped at 0.12 alpha and the vertical scrim
+ * (canvasBg 0.00 → 0.15 → 0.35) only deepens the ink toward the bottom —
+ * no backdrop element may reduce the legibility of the sentence or the task
+ * on stage. All geometry is size-relative (fillMaxSize canvas), so the
+ * backdrop covers wide/tablet stages exactly like narrow ones.
+ */
 @Composable
 private fun SessionAmbientBackdrop(
     palette: com.example.ui.theme.VibePalette,
@@ -150,6 +165,12 @@ private fun SessionAmbientBackdrop(
     }
 }
 
+/**
+ * Flowing-line atmosphere, drawn size-relative from the canvas size. Art
+ * alphas are 0.04–0.06 for the lines and 0.12 at most for the dots (G9:
+ * measured in docs/qa/session-stage-legibility-2026-11-29.md). Static by
+ * construction — no animation, so safe under reduced motion.
+ */
 @Composable
 private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
     androidx.compose.foundation.Canvas(

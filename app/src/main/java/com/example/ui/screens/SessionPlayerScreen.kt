@@ -2,11 +2,6 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
@@ -79,7 +74,6 @@ import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 import com.example.ui.theme.reducedDuration
-import com.example.ui.theme.particleDrift
 
 @Composable
 fun SessionPlayerScreen(
@@ -262,26 +256,23 @@ fun SessionPlayerScreen(
             onExitToHome()
         },
         content = {
-            // Focus theater: an ambient breathing glow behind the session content
-            // pulls the eye to the stage and dims everything else perceptually.
-            val activeBeatSeed = (session.activeBeat?.id?.hashCode() ?: 0) xor sessionSkipRevision
-            val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-            val theaterGlow = rememberInfiniteTransition(label = "theater").animateFloat(
-                initialValue = 0.03f,
-                targetValue = 0.07f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = 2600, easing = FastOutSlowInEasing),
-                    repeatMode = RepeatMode.Reverse
-                ),
-                label = "theaterGlow"
-            )
-            val theaterAlpha = if (reducedMotion) 0.05f else theaterGlow.value
+            // Skip invalidation (pre-existing mechanism — the read matters,
+            // not the value): SessionController is a plain mutable state
+            // machine, so this read during composition is what re-renders
+            // the screen after a skip. It used to feed the theater-glow
+            // seed; the glow is deleted, the read stays.
+            @Suppress("UNUSED_VARIABLE")
+            val skipRevision = sessionSkipRevision
+            // Focus stage (directive §4.2, 29 Nov 2026, worker W5): the
+            // breathing glow + particle drift were decorative motion — the
+            // glow animated nothing linguistic, so both are deleted. The
+            // stage keeps a static low-alpha tint (the old reduced-motion
+            // value), so reduced-motion and full-motion render identically.
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(palette.primaryAccent.copy(alpha = theaterAlpha), RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp))
-                    .particleDrift(color = palette.goldAccent, count = 10, seed = activeBeatSeed)
+                    .background(palette.primaryAccent.copy(alpha = 0.05f), RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp))
                     .padding(DsSpace.md)
             ) {
                 Column(
@@ -446,11 +437,6 @@ fun SessionPlayerScreen(
                                                 translationX = slide.value * 28.dp.toPx()
                                                 alpha = 1f - 0.3f * slide.value
                                             }
-                                            .particleDrift(
-                                                color = palette.goldAccent,
-                                                count = 8,
-                                                seed = beatForRender.hashCode()
-                                            )
                                     ) {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),

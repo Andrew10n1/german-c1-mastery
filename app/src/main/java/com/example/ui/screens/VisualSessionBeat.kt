@@ -38,7 +38,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -143,6 +142,7 @@ import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.components.visuallearning.enrichTextStructure
 import com.example.ui.components.visuallearning.listeningSupportFromMission
 import com.example.ui.components.visuallearning.paragraphsFromText
+import com.example.ui.components.visuallearning.parseSynonymAntonymBank
 import com.example.ui.components.visuallearning.semanticMapFor
 import com.example.ui.components.visuallearning.speakingScaffoldFromExercise
 import com.example.ui.components.visuallearning.speakingScaffoldFromPrompt
@@ -155,6 +155,7 @@ import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
@@ -239,7 +240,7 @@ fun VisualSessionBeat(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
-    // One signal accent: lime. Pillar identity lives in label + icon, not hue.
+    // One signal accent: amber. Pillar identity lives in label + icon, not hue.
     val pillarColor = palette.primaryAccent
 
     // Visual beat type mapping
@@ -1162,9 +1163,21 @@ internal fun renderVisualLessonBeat(
                             correctIndex = currentTask.correctIndex,
                             selectedIndex = selected,
                             explanation = currentTask.explanation,
+                            // Feedback is a lesson, not a verdict (directive
+                            // §3.5, 29 Nov 2026): the explanation is framed
+                            // as the WHY; a wrong pick names the correct
+                            // form, marks the learner's pick (letter
+                            // prefixes) and scaffolds with a first letter —
+                            // never the answer itself.
+                            subtitle = if (selected != null && selected != currentTask.correctIndex) {
+                                currentTask.options.getOrNull(currentTask.correctIndex)?.firstOrNull()?.let { first ->
+                                    "Tipp: Die richtige Antwort beginnt mit „$first“ — lies den Satz noch einmal und achte auf die Struktur."
+                                }
+                            } else null,
                             lockAfterSelection = false,
-                            correctMessagePrefix = "Richtig · ",
-                            wrongMessagePrefix = "Noch prüfen · ",
+                            showLetterPrefixes = true,
+                            correctMessagePrefix = "Warum das stimmt · ",
+                            wrongMessagePrefix = "Nicht ganz · Richtig ist: „${currentTask.options.getOrNull(currentTask.correctIndex) ?: ""}“ · ",
                             onSelect = { index ->
                                 if (taskIndex !in firstChoice) firstChoice[taskIndex] = (index == currentTask.correctIndex)
                                 selected = index
@@ -1371,6 +1384,21 @@ private fun renderVisualMemoryBeat(
     var cardIndex by remember(beat.id) { mutableIntStateOf(0) }
     val entry = deck[cardIndex.coerceAtMost(deck.lastIndex)]
     val draftsDataStore = androidx.compose.ui.platform.LocalContext.current.applicationContext.draftsDataStore
+    // Synonym/antonym bank (29 Nov 2026, push lane P5): loaded ONCE per
+    // beat from `c1_synonym_antonym_bank.json` via the same
+    // `context.assets.open(...)` pattern YearExpansionLoader.readAssetFile
+    // uses, then parsed by the pure parseSynonymAntonymBank (no I/O of its
+    // own). A missing or malformed bank yields emptyList() — the semantic
+    // map then renders exactly as before (SYNONYM/ANTONYM groups stay
+    // empty by design; no invented relations). The bank is AI-curated,
+    // review pending; every surfaced node names its entry id plus the
+    // review-pending label (see VocabularySources.kt).
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val synonymAntonymPairs = remember(beat.id) {
+        runCatching {
+            context.assets.open("c1_synonym_antonym_bank.json").bufferedReader().use { it.readText() }
+        }.getOrNull()?.let { parseSynonymAntonymBank(it) }.orEmpty()
+    }
     var seenAt by remember(beat.id, cardIndex) { mutableStateOf(0L) }
     LaunchedEffect(beat.id, cardIndex) {
         seenAt = DraftPrefs.readSeen(draftsDataStore, entry.card.id)
@@ -1463,7 +1491,7 @@ private fun renderVisualMemoryBeat(
                 .maxByOrNull { it.length }.orEmpty()
             if (headword.isNotEmpty()) {
                 val deckCards = deck.map { it.card }
-                val semanticMap = semanticMapFor(headword, deckCards)
+                val semanticMap = semanticMapFor(headword, deckCards, synonymAntonymPairs)
                 if (semanticMap.nodes.isNotEmpty()) {
                     SemanticMap(data = semanticMap)
                 }
@@ -1518,15 +1546,18 @@ private fun AuthenticStageResponseCard(
             when (stageState) {
                 is AuthenticAssessmentUiState.Success -> {
                     val assessment = stageState.assessment
-                    Text(
-                        "BEWERTET · ${assessment.scorePercent}/100",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.SUCCESS)
-                    )
+                    // Feedback is a lesson, not a verdict (directive §3.5,
+                    // 29 Nov 2026): the feedback leads; the collapsed score
+                    // is a quiet line underneath, never the headline.
                     Text(assessment.feedbackDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     if (assessment.nextStepDe.isNotBlank()) {
                         Text(assessment.nextStepDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
+                    Text(
+                        "Bewertung: ${assessment.scorePercent}/100",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
                     DsGlowButton(
                         text = "Weiter",
                         onClick = onAdvance,
@@ -1542,12 +1573,13 @@ private fun AuthenticStageResponseCard(
                         enabled = stageState !is AuthenticAssessmentUiState.Loading
                     )
                     if (stageState is AuthenticAssessmentUiState.Loading) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp), color = pillarColor, strokeWidth = 2.dp)
+                        // Loading state (directive §5.3, 29 Nov 2026): skeleton
+                        // lines, not a spinner — the state is designed, not a
+                        // bare indicator.
+                        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                             Text("Dein Coach bewertet …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                            DsSkeletonLine(widthFraction = 0.85f)
+                            DsSkeletonLine(widthFraction = 0.6f)
                         }
                     }
                     if (stageState is AuthenticAssessmentUiState.Error) {
@@ -1822,7 +1854,20 @@ private fun renderVisualProductionBeat(
             }
 
             when (writingEvalState) {
-                is WritingEvalUiState.Loading -> CircularProgressIndicator()
+                is WritingEvalUiState.Loading -> {
+                    // Loading state (directive §5.3, 29 Nov 2026): skeleton
+                    // lines with a plain-language label, not a spinner.
+                    DsCard {
+                        Text(
+                            "Entwurf wird bewertet …",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textSecondary
+                        )
+                        DsSkeletonLine(widthFraction = 0.85f)
+                        DsSkeletonLine(widthFraction = 0.6f)
+                        DsSkeletonLine(widthFraction = 0.4f)
+                    }
+                }
                 is WritingEvalUiState.Error -> {
                     Text(
                         writingEvalState.message,
@@ -1857,23 +1902,36 @@ private fun renderVisualProductionBeat(
                         val initialScore = initialResult?.c1Score
                         val revisionScore = revisionResult?.c1Score
                         val isRevision = rewriteMode && initialScore != null && revisionScore != null
+                        // Feedback is a lesson, not a verdict (directive §3.5,
+                        // 29 Nov 2026): the collapsed c1Score is demoted to a
+                        // quiet line. The five separate dimensions render
+                        // below via WritingStructureCard (planner + register
+                        // compare + revision checklist from the diagnostic),
+                        // never as one percentage.
                         val header = if (isRevision) {
-                            val delta = result.c1Score - initialScore
-                            val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
-                            "REASSESSMENT (RUNDE 2) · ${result.c1Score}/100 ($deltaPrefix Pkt.)"
+                            "ÜBERARBEITUNG · RUNDE 2"
                         } else {
-                            "STRUKTUR- UND FEHLERFEEDBACK · ${result.c1Score}/100"
+                            "STRUKTUR- UND FEHLERFEEDBACK"
+                        }
+                        val scoreLine = if (isRevision) {
+                            // initialScore is non-null when isRevision holds,
+                            // but it is a captured local (no smart cast
+                            // through the boolean) — Elvis keeps this safe.
+                            val delta = result.c1Score - (initialScore ?: result.c1Score)
+                            val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
+                            "Bewertung: ${result.c1Score}/100 ($deltaPrefix Pkt.) · ${result.estimatedLevel}"
+                        } else {
+                            "Bewertung: ${result.c1Score}/100 · ${result.estimatedLevel}"
                         }
 
                         Text(header, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                        Text(scoreLine, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
 
-                        if (result.transformations.isNotEmpty()) {
-                            Text("Empfohlene Umformungen:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                            result.transformations.take(4).forEach { transformation ->
-                                Text("${transformation.ruleTag}: ${transformation.originalPhrase} → ${transformation.upgradedPhrase}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                            }
-                        }
+                        WritingStructureCard(
+                            data = writingStructureFromPrompt(prompt),
+                            diagnostic = result
+                        )
 
                         if (!rewriteMode) {
                             DsGlowButton(
@@ -1990,7 +2048,10 @@ private fun renderVisualProductionBeat(
                             }
                             Text(
                                 text = exercise.promptDe ?: "Formuliere einen C1-Satz zu dieser Situation.",
-                                style = MaterialTheme.typography.bodyLarge,
+                                // The task sentence is the dominant element
+                                // (directive §3.5): large Spectral, not a
+                                // body-text line inside the cue surface.
+                                style = DsArticleTitle,
                                 color = palette.textPrimary
                             )
                         }
@@ -2191,6 +2252,18 @@ private fun renderVisualSituationBeat(
 private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
     val palette = LocalVibePalette.current
     var selected by remember(probe.id) { mutableStateOf<Int?>(null) }
+    // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov 2026):
+    // correct → the explanation is framed as the WHY; incorrect → the
+    // correct form is named and the learner's pick is marked (letter
+    // prefixes); difficult → after a wrong pick a first-letter scaffold
+    // appears without revealing the answer, and the learner may retry
+    // (selection is local only; no evidence is recorded here).
+    val wrongPick = selected != null && selected != probe.correctIndex
+    val scaffold = if (wrongPick) {
+        probe.options.getOrNull(probe.correctIndex)?.firstOrNull()?.let { first ->
+            "Tipp: Die richtige Antwort beginnt mit „$first“ — lies den Satz noch einmal und achte auf die Struktur."
+        }
+    } else null
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
@@ -2203,10 +2276,12 @@ private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarCol
             correctIndex = probe.correctIndex,
             selectedIndex = selected,
             explanation = probe.explanationDe.takeIf { it.isNotBlank() },
-            lockAfterSelection = true,
+            subtitle = scaffold,
+            lockAfterSelection = false,
             showOutcomeIcons = true,
-            correctMessagePrefix = "",
-            wrongMessagePrefix = "",
+            showLetterPrefixes = true,
+            correctMessagePrefix = "Warum das stimmt · ",
+            wrongMessagePrefix = "Nicht ganz · Richtig ist: „${probe.options.getOrNull(probe.correctIndex) ?: ""}“ · ",
             kickerColor = pillarColor,
             onSelect = { selected = it },
             modifier = Modifier.padding(DsSpace.lg)
@@ -2547,7 +2622,10 @@ private fun renderVisualTransferBeat(
                         }
                         Text(
                             beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            // The recall target is the task sentence — the
+                            // dominant element (directive §3.5): large
+                            // Spectral, not a body-text line.
+                            style = DsArticleTitle,
                             color = palette.textPrimary
                         )
                     }
@@ -2561,6 +2639,15 @@ private fun renderVisualTransferBeat(
 // Ambient Backdrop (shared)
 // ============================================================
 
+/**
+ * G9 legibility contract (29 Nov 2026 — see
+ * docs/qa/session-stage-legibility-2026-11-29.md): backdrops are atmosphere,
+ * not competition. The per-accent backdrops draw at 0.04–0.06 alpha, the
+ * radial scrim below only deepens the ink toward the edges, and the top bar
+ * and empty card sit on 0.92-opaque surfaces — so the sentence and the task
+ * stay legible on every stage width. If a backdrop ever reduces legibility
+ * by any amount, the backdrop loses.
+ */
 @Composable
 private fun SessionAmbientBackdrop(
     palette: com.example.ui.theme.VibePalette,
@@ -2589,17 +2676,20 @@ private fun SessionAmbientBackdrop(
             }
         }
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(Color.Transparent, palette.canvasBg.copy(alpha = 0.15f), palette.canvasBg.copy(alpha = 0.35f)),
-                        center = Offset(300f, 180f),
-                        radius = 600f
-                    )
+        // Size-relative radial scrim (29 Nov 2026, G9): the old fixed
+        // pixels — center Offset(300f, 180f), radius 600f — did not cover
+        // wide/tablet stages. A Canvas draw scope supplies the stage size,
+        // so the scrim now scales with the stage it covers. A plain
+        // Modifier.background cannot see the size, hence the Canvas.
+        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+            drawRect(
+                brush = Brush.radialGradient(
+                    colors = listOf(Color.Transparent, palette.canvasBg.copy(alpha = 0.15f), palette.canvasBg.copy(alpha = 0.35f)),
+                    center = Offset(size.width * 0.5f, size.height * 0.22f),
+                    radius = maxOf(size.width, size.height) * 0.75f
                 )
-        )
+            )
+        }
     }
 }
 
@@ -2622,23 +2712,10 @@ private fun TrackTelemetryGrid(palette: com.example.ui.theme.VibePalette) {
     }
 }
 
-@Composable
-private fun DynoGraphBackdrop(palette: com.example.ui.theme.VibePalette) {
-    androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-        val width = size.width
-        val height = size.height
-        val color = palette.primaryAccent.copy(alpha = 0.05f)
-        val secondaryColor = palette.secondaryAccent.copy(alpha = 0.04f)
-        val path = Path()
-        val steps = 20
-        for (i in 0..steps) {
-            val x = width * i / steps
-            val torqueY = height * (0.7f - 0.3f * kotlin.math.sin(i * 0.6f + 0.5f))
-            if (i == 0) path.moveTo(x, torqueY) else path.lineTo(x, torqueY)
-        }
-        drawPath(path, color, style = Stroke(1.5.dp.toPx()))
-    }
-}
+// DynoGraphBackdrop deleted 29 Nov 2026 (worker W5): private to this file
+// with zero call sites — the accent switch in SessionAmbientBackdrop only
+// ever selected TrackTelemetryGrid / EnergyFlowBackdrop / PitchZonesBackdrop.
+// See directive §4.1 (dead code is deleted, not left "for later").
 
 @Composable
 private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
@@ -2705,14 +2782,27 @@ private fun PilotMediaQuizCard(
         Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         presentedQuestions.forEachIndexed { questionIndex, question ->
+            // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov
+            // 2026): the explanation is framed as the WHY, the correct
+            // form is named on a wrong pick, the learner's pick is marked
+            // (letter prefixes), and a first-letter scaffold appears after
+            // a wrong pick without revealing the answer.
+            val picked = selected[questionIndex]
+            val scaffold = if (picked != null && picked != question.correctIndex) {
+                question.options.getOrNull(question.correctIndex)?.firstOrNull()?.let { first ->
+                    "Tipp: Die richtige Antwort beginnt mit „$first“ — hör bzw. lies noch einmal und achte auf die Struktur."
+                }
+            } else null
             InteractiveExercise(
                 prompt = question.question,
                 options = question.options,
                 correctIndex = question.correctIndex,
                 selectedIndex = selected[questionIndex],
                 explanation = question.explanation,
+                subtitle = scaffold,
                 lockAfterSelection = false,
-                correctMessagePrefix = "Richtig · ",
+                showLetterPrefixes = true,
+                correctMessagePrefix = "Warum das stimmt · ",
                 wrongMessagePrefix = "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ",
                 optionTestTagPrefix = "pilot_media_quiz_${questionIndex}_",
                 onSelect = { optionIndex ->

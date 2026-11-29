@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,7 +45,6 @@ import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -107,6 +105,7 @@ import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
+import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
@@ -338,20 +337,16 @@ internal fun StintCompletedCard(
                     }
                 }
             } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
-                        color = palette.accentFor(DsMood.SECONDARY)
-                    )
+                // Coach evaluation in progress: skeleton lines, not a
+                // spinner (directive §4.2 / §5.3, 29 Nov 2026, worker W5).
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         text = "Dein Coach wertet die Session aus...",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
+                    DsSkeletonLine(widthFraction = 0.85f)
+                    DsSkeletonLine(widthFraction = 0.6f)
                 }
             }
         }
