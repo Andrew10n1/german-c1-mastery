@@ -86,6 +86,47 @@ class VideoMediaReliabilityTest {
     }
 
     @Test
+    fun `stream resolver continues past a rejected VideoObject to a permitted one`() {
+        // D-11: the old code returned null as soon as the first VideoObject's
+        // contentUrl failed the policy check, instead of trying the next block.
+        val html = """<html><script type="application/ld+json">
+            {"@type":"VideoObject","name":"Falsch","contentUrl":"https://evil.example.net/x.mp4"}
+            </script><script type="application/ld+json">
+            {"@type":"VideoObject","name":"Richtig","contentUrl":"https://zdfvod.akamaized.net/i/x/master.m3u8"}
+            </script></html>""".trimIndent()
+        assertEquals("https://zdfvod.akamaized.net/i/x/master.m3u8", ZdfVideoStreamResolver.extractContentUrl(html))
+    }
+
+    @Test
+    fun `approved host page without video evidence falls back honestly`() {
+        // D-42: PUBLISHER_EMBED used to be granted to any page on an approved
+        // host, including plain articles with no video.
+        val article = VideoSourcePolicy.decide("https://www.zdf.de/nachrichten/artikel-100")
+        assertEquals(VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK, article.mode)
+        assertNull(article.playbackUrl)
+        val embed = VideoSourcePolicy.decide("https://www.youtube-nocookie.com/embed/abc123")
+        assertEquals(VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED, embed.mode)
+    }
+
+    @Test
+    fun `extension-less media on a dedicated media CDN is native playback`() {
+        // D-43: isPermittedDirectMedia used to reject every extension-less URL,
+        // including real streams on hosts that serve media, not web pages.
+        val stream = "https://zdfvod.akamaized.net/i/mp4/none/zdf/beitrag/master"
+        assertTrue(VideoSourcePolicy.isPermittedDirectMedia(stream))
+        val decision = VideoSourcePolicy.decide(
+            resourceUrl = "https://www.zdf.de/video/beitrag-100",
+            directVideoUrl = stream
+        )
+        assertEquals(VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT, decision.mode)
+        // ...but an extension-less URL on a general publisher host is not media.
+        assertFalse(VideoSourcePolicy.isPermittedDirectMedia("https://www.zdf.de/video/beitrag-100"))
+        // ...and a web page on a media CDN is not media either.
+        assertFalse(VideoSourcePolicy.isPermittedDirectMedia("https://zdfvod.akamaized.net/index.html"))
+        assertFalse(VideoSourcePolicy.isPermittedDirectMedia("https://zdfvod.akamaized.net/"))
+    }
+
+    @Test
     fun `only approved publisher pages are eligible for stream resolution`() {
         assertTrue(VideoSourcePolicy.isApprovedPublisherPage("https://www.zdf.de/video/beitrag-100"))
         assertFalse(VideoSourcePolicy.isApprovedPublisherPage("https://evil.example.net/video/1"))

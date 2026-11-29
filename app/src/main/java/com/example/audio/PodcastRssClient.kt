@@ -54,14 +54,28 @@ object PodcastRssClient {
     private fun isPublicLiteralAddress(host: String): Boolean {
         val literal = host.removePrefix("[").removeSuffix("]")
         val isIpv4Literal = literal.matches(Regex("\\d{1,3}(\\.\\d{1,3}){3}"))
-        if (!isIpv4Literal && !literal.contains(':')) return true
+        if (!isIpv4Literal && !literal.contains(':')) {
+            // D-39 (29 Nov 2026): a hostname is not a literal — the old code
+            // returned true for it without any check, so an internal hostname
+            // (e.g. metadata.google.internal) passed as "public". Resolve it
+            // and require EVERY resolved address to be public; fail closed
+            // when resolution fails.
+            val addresses = runCatching { InetAddress.getAllByName(host) }.getOrNull()
+                ?: return false
+            if (addresses.isEmpty()) return false
+            return addresses.all { isPublicAddress(it) }
+        }
         val address = runCatching { InetAddress.getByName(literal) }.getOrNull() ?: return false
-        return !address.isAnyLocalAddress && !address.isLoopbackAddress &&
-            !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
-            !address.isMulticastAddress() &&
-            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc
-                )
+        return isPublicAddress(address)
     }
+
+    /** True only for a public (non-private, non-loopback, non-link-local, non-multicast, non-ULA) address. */
+    private fun isPublicAddress(address: InetAddress): Boolean =
+        !address.isAnyLocalAddress && !address.isLoopbackAddress &&
+            !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
+            !address.isMulticastAddress &&
+            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc)
+
 
     val feeds: List<PodcastFeedSpec> = listOf(
         PodcastFeedSpec(
@@ -282,7 +296,16 @@ object PodcastRssClient {
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()
                         val encType = parser.getAttributeValue(null, "type").orEmpty()
-                        if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || encUrl.contains(".mp3", true) || encUrl.contains(".m4a", true) || encType.isBlank())) {
+                        // D-40 (29 Nov 2026): the media check looks at the URL
+                        // PATH extension, not a substring of the whole URL (a
+                        // ".mp3" in a query string or a path segment is not a
+                        // media file), and a blank enclosure type no longer
+                        // counts as audio. A declared audio MIME type is still
+                        // authoritative (podigee serves extension-less mp3s).
+                        val encPath = runCatching { URI(encUrl.trim()) }.getOrNull()?.path
+                            .orEmpty().lowercase()
+                        val isAudioPath = encPath.endsWith(".mp3") || encPath.endsWith(".m4a")
+                        if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || isAudioPath)) {
                             audioUrl = validHttpsUrl(encUrl).orEmpty()
                         }
                     }
@@ -319,7 +342,9 @@ object PodcastRssClient {
                                 title = title.trim(),
                                 audioUrl = audioUrl.trim(),
                                 pubDate = pubDate.take(16).trim(),
-                                durationLabel = duration.ifBlank { "Live-MP3" },
+                                // D-41 (29 Nov 2026): a missing duration is not a
+                                // live stream — the old "Live-MP3" label claimed one.
+                                durationLabel = duration.ifBlank { "—" },
                                 summaryDe = cleanDesc,
                                 sourceUrl = validHttpsUrl(sourceUrl),
                                 transcriptUrl = transcriptUrl,
