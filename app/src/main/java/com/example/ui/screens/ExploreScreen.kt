@@ -1,13 +1,16 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,8 +20,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import com.example.ui.components.DomainHero
 import com.example.ui.components.DomainHeroBand
-import com.example.ui.components.GeneratedSceneCanvas
+import com.example.ui.components.ImageCredit
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.verticalScroll
@@ -40,12 +45,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,9 +63,9 @@ import com.example.ui.ExploreUiState
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsIconAction
+import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -73,21 +78,22 @@ import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.DsReadingBodyCompact
 import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.variedDomainHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
-import com.example.ui.components.PublisherMediaPage
 import com.example.ui.components.VideoLearningPlayer
 import com.example.audio.rememberHybridC1AudioController
 import com.example.data.resource.ResourceFilters
 import com.example.data.resource.ResourceVerificationState
+import kotlin.math.abs
+import kotlin.math.sin
 
 /** Entdecken tabs: four content categories plus the learner's completed items. */
 internal enum class ExploreTab(val label: String) {
@@ -358,138 +364,106 @@ fun ExploreScreen(
                 }
             }
 
-            // Featured
+            // Front page (29 Nov 2026, redesign directive §3.2): Entdecken is a
+            // publication, not a catalogue. One dominant element — the featured
+            // story, composed as a Dweller-style cover in open space (large
+            // photograph, date line, serif headline, standfirst), never inside
+            // a card — followed by one story per medium, each in the form its
+            // medium demands, then the topic-based stream.
             if (featuredResource != null) {
                 item {
-                    DsHeroCard(mood = DsMood.PRIMARY, contentPadding = 0.dp) {
-                        // Rhythm: the featured story opens full-bleed — photo band
-                        // with the headline on it — before the list returns to cards.
-                        val featuredHero = variedDomainHero(featuredResource.heroDomain, featuredResource.url)
-                        val featuredHasSourcePhoto =
-                            !featuredResource.imageUrl.isNullOrBlank() && !featuredResource.imageCreditDe.isNullOrBlank()
-                        Box(modifier = Modifier.fillMaxWidth()) {
-                            if (featuredHasSourcePhoto) {
-                                TopicImageWithCredit(
-                                    imageUrl = featuredResource.imageUrl,
-                                    creditDe = featuredResource.imageCreditDe,
-                                    creditUrl = featuredResource.url,
-                                    contentDescription = featuredResource.title,
-                                    imageModifier = Modifier.height(210.dp),
-                                    fallback = {
-                                        if (featuredHero != null) {
-                                            DomainHeroBand(hero = featuredHero, title = featuredResource.title, height = 210.dp)
-                                        } else {
-                                            TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
-                                        }
-                                    }
-                                )
-                            } else if (featuredHero != null) {
-                                DomainHeroBand(
-                                    hero = featuredHero,
-                                    title = featuredResource.title,
-                                    height = 210.dp
-                                )
-                            } else {
-                                // G20 (29 Nov 2026, lane C): the last grey
-                                // icon-block fallback is gone — content without
-                                // artwork gets the type-led TypographicCover,
-                                // never an icon block (directive §3.2/§4.2).
-                                TypographicCover(featuredResource, palette, palette.accentFor(DsMood.PRIMARY))
-                            }
-                            ExploreBandAffordance(featuredResource)
-                        }
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                            modifier = Modifier.padding(horizontal = DsSpace.lg)
-                        ) {
-                            DsPill(text = "Top-Thema", mood = DsMood.GOLD)
-                            DsPill(
-                                text = "${featuredResource.sourceName} · ${featuredResource.format.displayLabel()}",
-                                mood = DsMood.NEUTRAL
-                            )
-                        }
-                        if (featuredHero == null || featuredHasSourcePhoto) {
-                        Text(
-                            text = featuredResource.title,
-                            style = DsArticleTitle,
-                            color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        }
-                        if (featuredResource.summaryDe.isNotBlank()) {
-                            Text(
-                                text = featuredResource.summaryDe,
-                                style = DsReadingBodyCompact,
-                                color = palette.textSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = DsSpace.lg)
-                            )
-                        }
-                        DsGlowButton(
-                            // Per-medium action (29 Nov 2026, lane C,
-                            // directive §3.2): video is watched, audio is
-                            // listened to — only text is read.
-                            text = when (featuredResource.format) {
-                                GermanResourceFormat.VIDEO -> "Ansehen"
-                                GermanResourceFormat.PODCAST -> "Anhören"
-                                else -> if (featuredResource.preferOriginal) "Original öffnen" else "Lesen"
-                            },
-                            onClick = { openResource(featuredResource) },
-                            icon = when (featuredResource.format) {
-                                GermanResourceFormat.VIDEO -> AppIcon.PLAY
-                                GermanResourceFormat.PODCAST -> AppIcon.LISTENING
-                                else -> AppIcon.READING
-                            },
-                            modifier = Modifier.padding(horizontal = DsSpace.lg)
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg),
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            DsGhostAction(
-                                text = if (isSaved(featuredResource)) "Gemerkt ✓" else "Merken",
-                                onClick = { onToggleSave(featuredResource) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            DsGhostAction(
-                                text = if (featuredResource.url in completedUrls) "Erledigt ✓" else "Erledigt",
-                                onClick = { onToggleCompleted(featuredResource) },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Editor's picks
-            val editorsPicks = resources.drop(1).take(3)
-            if (editorsPicks.isNotEmpty()) {
-                item {
-                    DsSectionHeader(
-                        title = "Redaktionstipp",
-                        trailing = { DsPill(text = "${editorsPicks.size}", mood = DsMood.NEUTRAL) }
+                    FeaturedStory(
+                        resource = featuredResource,
+                        palette = palette,
+                        saved = isSaved(featuredResource),
+                        onOpen = { openResource(featuredResource) },
+                        onToggleSave = { onToggleSave(featuredResource) },
+                        completed = featuredResource.url in completedUrls,
+                        onToggleCompleted = { onToggleCompleted(featuredResource) }
                     )
                 }
-                editorsPicks.forEach { resource ->
+            }
+
+            // Podcast story: the first podcast that is not the featured story,
+            // with its own editorial identity — square artwork, title, voice,
+            // waveform hint, "Anhören" + "Quelle entdecken" — never a
+            // thumbnail + title row.
+            val podcastStory = resources.firstOrNull {
+                it.format == GermanResourceFormat.PODCAST && it.url != featuredResource?.url
+            }
+            if (podcastStory != null) {
+                item {
+                    PodcastStory(
+                        resource = podcastStory,
+                        palette = palette,
+                        onOpen = { openResource(podcastStory) },
+                        onExploreSource = {
+                            selectedTab = ExploreTab.PODCASTS
+                            selectedSource = podcastStory.sourceName
+                            selectedTopic = null
+                        }
+                    )
+                }
+            }
+
+            // Video story: the first video that is not the featured story, as a
+            // video experience — full-bleed still, on-frame play, headline.
+            val videoStory = resources.firstOrNull {
+                it.format == GermanResourceFormat.VIDEO && it.url != featuredResource?.url
+            }
+            if (videoStory != null) {
+                item {
+                    VideoStory(
+                        resource = videoStory,
+                        palette = palette,
+                        saved = isSaved(videoStory),
+                        onOpen = { openResource(videoStory) },
+                        onToggleSave = { onToggleSave(videoStory) }
+                    )
+                }
+            }
+
+            // Expressions from the content: real German sentences taken verbatim
+            // from the visible resources' own authored text (session use, role,
+            // summary), each shown in its sentence with its source — evidence
+            // of the language, not a vocabulary list.
+            val expressionEntries = resources.mapNotNull { resource ->
+                expressionSentenceFor(resource)?.let { sentence -> resource to sentence }
+            }.take(3)
+            if (expressionEntries.isNotEmpty()) {
+                item {
+                    DsSectionHeader(title = "Aus dem Inhalt")
+                }
+                item {
+                    Text(
+                        text = "Sätze aus den Inhalten dieser Ausgabe — tippe einen Satz an, um zur Quelle zu springen.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                expressionEntries.forEach { (resource, sentence) ->
                     item {
-                        ExploreStoryCard(
+                        ExpressionEntry(
                             resource = resource,
+                            sentence = sentence,
                             palette = palette,
-                            saved = isSaved(resource),
-                            onOpen = { openResource(resource) },
-                            onToggleSave = { onToggleSave(resource) },
-                            completed = resource.url in completedUrls,
-                            onToggleCompleted = { onToggleCompleted(resource) },
-                            isCompact = false
+                            onOpen = { openResource(resource) }
                         )
                     }
                 }
             }
 
-            // Interest matches
-            val interestResources = resources.drop(4).filter { resource ->
+            // Topic-based stream (29 Nov 2026, redesign directive §3.2): one
+            // editorial story list (National Geographic dated-list treatment),
+            // not four identical card sections. The featured story, the podcast
+            // story and the video story above never repeat here. Interest
+            // matches lead; the rest follows. Provenance (Live /
+            // Zwischenspeicher) and the quiet difficulty marker live in the
+            // metadata line, never as a badge louder than the headline.
+            val streamResources = resources.drop(1).filter { resource ->
+                resource.url != podcastStory?.url && resource.url != videoStory?.url
+            }
+            val interestResources = streamResources.filter { resource ->
                 interestTopics.any { topic ->
                     val contentTerms = "${resource.title} ${resource.summaryDe}".lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
                     topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
@@ -499,58 +473,29 @@ fun ExploreScreen(
                 item { DsSectionHeader(title = "Deine Interessen") }
                 interestResources.forEach { resource ->
                     item {
-                        ExploreStoryCard(
+                        ExploreStreamEntry(
                             resource = resource,
                             palette = palette,
                             saved = isSaved(resource),
                             onOpen = { openResource(resource) },
                             onToggleSave = { onToggleSave(resource) },
                             completed = resource.url in completedUrls,
-                            onToggleCompleted = { onToggleCompleted(resource) },
-                            isCompact = true
-                        )
-                    }
-                }
-            }
-
-            // Live feed
-            val liveResources = resources.drop(4).filter { it !in interestResources }.filter { it.origin == ResourceOrigin.LIVE_FEED }
-            if (liveResources.isNotEmpty()) {
-                item {
-                    DsSectionHeader(
-                        title = "Live Radar",
-                        trailing = { DsPill(text = "${liveResources.size} Signale", mood = DsMood.SECONDARY) }
-                    )
-                }
-                liveResources.take(6).forEach { resource ->
-                    item {
-                        ExploreFeedCard(
-                            resource = resource,
-                            palette = palette,
-                            onOpen = { openResource(resource) },
-                            completed = resource.url in completedUrls,
                             onToggleCompleted = { onToggleCompleted(resource) }
                         )
                     }
                 }
             }
-
-            // Cached / offline
-            val cachedResources = resources.filter { it.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED) }
-            if (cachedResources.isNotEmpty()) {
-                item {
-                    DsSectionHeader(
-                        title = "Zuletzt geladen (Zwischenspeicher)",
-                        trailing = { DsPill(text = "${cachedResources.size}", mood = DsMood.GOLD) }
-                    )
-                }
-                cachedResources.take(4).forEach { resource ->
+            val remainingStream = streamResources.filter { it !in interestResources }.take(8)
+            if (remainingStream.isNotEmpty()) {
+                item { DsSectionHeader(title = "Alle Inhalte") }
+                remainingStream.forEach { resource ->
                     item {
-                        ExploreFeedCard(
+                        ExploreStreamEntry(
                             resource = resource,
                             palette = palette,
+                            saved = isSaved(resource),
                             onOpen = { openResource(resource) },
-                            showOfflineBadge = true,
+                            onToggleSave = { onToggleSave(resource) },
                             completed = resource.url in completedUrls,
                             onToggleCompleted = { onToggleCompleted(resource) }
                         )
@@ -790,42 +735,49 @@ private fun ResourceStudyCard(
 }
 
 /** Designed cover for sources without a photograph: the format as a typographic
- *  headline over a tonal wash, with the format glyph. No stock filler, no icon block. */
+ *  headline over a flat tonal field with one accent rule. No stock filler, no
+ *  icon block — and no decorative gradient (directive §4.2): the old
+ *  linear-gradient wash is gone; the field is flat elevated surface. */
 @Composable
 private fun TypographicCover(
     resource: GermanLearningResource,
     palette: VibePalette,
     accent: Color
 ) {
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(132.dp)
-            .background(
-                androidx.compose.ui.graphics.Brush.linearGradient(
-                    listOf(palette.elevatedSurface, accent.copy(alpha = 0.16f))
-                )
-            )
-            .padding(DsSpace.lg)
+            .height(180.dp)
+            .background(palette.elevatedSurface)
+            .padding(DsSpace.lg),
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
-        DsIconChip(
-            icon = iconForFormat(resource.format),
-            mood = moodForFormat(resource.format),
-            size = 44.dp,
-            modifier = Modifier.align(Alignment.TopStart)
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            DsIconChip(
+                icon = iconForFormat(resource.format),
+                mood = moodForFormat(resource.format),
+                size = 44.dp
+            )
+            Box(
+                modifier = Modifier
+                    .width(48.dp)
+                    .height(2.dp)
+                    .background(accent)
+            )
+        }
         Text(
             text = resource.format.displayLabel().uppercase(),
             // No type token (28 Nov 2026): 30.sp/32.sp article title is a single use; no scale step.
             style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 32.sp),
             color = palette.textPrimary.copy(alpha = 0.92f),
-            modifier = Modifier.align(Alignment.BottomStart),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
     }
 }
-
 @Composable
 private fun ExploreFilterPill(
     label: String,
@@ -915,186 +867,350 @@ private fun androidx.compose.foundation.layout.BoxScope.ExploreBandAffordance(
 }
 
 @Composable
-private fun ExploreStoryCard(
+private fun FeaturedStory(
     resource: GermanLearningResource,
     palette: VibePalette,
     saved: Boolean,
     onOpen: () -> Unit,
     onToggleSave: () -> Unit,
-    isCompact: Boolean,
     completed: Boolean = false,
     onToggleCompleted: () -> Unit = {}
 ) {
-    val mood = moodForFormat(resource.format)
-    val accent = palette.accentFor(mood)
-    val hero = variedDomainHero(resource.heroDomain, resource.id)
-    val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
-    // Prefer the source's own credited photograph when it exists. The local
-    // domain hero is the reliable fallback for missing, uncredited or failed
-    // publisher artwork, so a feed-wide subject image cannot mask source art.
-    if (hasSourcePhoto && !isCompact) {
-        DsCard(onClick = onOpen, contentPadding = 0.dp) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                TopicImageWithCredit(
-                    imageUrl = resource.imageUrl,
-                    creditDe = resource.imageCreditDe,
-                    creditUrl = resource.url,
-                    contentDescription = resource.title,
-                    imageModifier = Modifier.height(170.dp),
-                    fallback = {
-                        if (hero != null) {
-                            DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
-                        } else {
-                            TypographicCover(resource = resource, palette = palette, accent = accent)
-                        }
-                    }
-                )
-                ExploreBandAffordance(resource = resource)
-            }
-            Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
-                ExploreCardBody(
-                    resource = resource,
-                    palette = palette,
-                    mood = mood,
-                    saved = saved,
-                    isCompact = isCompact,
-                    withTitle = true,
-                    onToggleSave = onToggleSave,
-                    completed = completed,
-                    onToggleCompleted = onToggleCompleted
-                )
-            }
-        }
-        return
-    }
-    // When no credited source photo is available, retain the curated topic
-    // photography; the typographic cover is the final honest fallback.
-    if (hero != null) {
-        DsCard(onClick = onOpen, contentPadding = 0.dp) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                DomainHeroBand(hero = hero, title = resource.title, height = 170.dp)
-                ExploreBandAffordance(resource = resource)
-            }
-            Column(Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
-                ExploreCardBody(
-                    resource = resource,
-                    palette = palette,
-                    mood = mood,
-                    saved = saved,
-                    isCompact = isCompact,
-                    withTitle = false,
-                    onToggleSave = onToggleSave,
-                    completed = completed,
-                    onToggleCompleted = onToggleCompleted
-                )
-            }
-        }
-        return
-    }
-    DsCard(onClick = onOpen) {
-        if (!isCompact) {
-            // Topic image when the source provides one (with mandatory credit);
-            // otherwise a designed typographic cover — never a bare icon block.
-            Box(modifier = Modifier.fillMaxWidth()) {
-                if (resource.imageUrl.isNullOrBlank()) {
-                    TypographicCover(resource = resource, palette = palette, accent = accent)
-                } else {
-                    TopicImageWithCredit(
-                        imageUrl = resource.imageUrl,
-                        creditDe = resource.imageCreditDe,
-                        creditUrl = resource.url,
-                        contentDescription = resource.title,
-                        imageModifier = Modifier.height(132.dp)
-                    )
-                }
-                ExploreBandAffordance(resource = resource)
-            }
-        }
-        ExploreCardBody(
-            resource = resource,
-            palette = palette,
-            mood = mood,
-            saved = saved,
-            isCompact = isCompact,
-            withTitle = true,
-            onToggleSave = onToggleSave,
-            completed = completed,
-            onToggleCompleted = onToggleCompleted
-        )
-    }
-}
-
-/** The text block under a card's image band: meta row, title, summary, skill
- *  pills, reading time + save, complete action. Shared by the hero-card
- *  layout (full-bleed band, title over photo) and the plain DsCard layout. */
-@Composable
-private fun ExploreCardBody(
-    resource: GermanLearningResource,
-    palette: VibePalette,
-    mood: DsMood,
-    saved: Boolean,
-    isCompact: Boolean,
-    withTitle: Boolean,
-    onToggleSave: () -> Unit,
-    completed: Boolean = false,
-    onToggleCompleted: () -> Unit = {}
-) {
+    val featuredHero = variedDomainHero(resource.heroDomain, resource.url)
+    val featuredHasSourcePhoto =
+        !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 32.dp)
-            Text(
-                text = "${resource.sourceName} · ${resource.format.displayLabel()}",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.accentFor(mood),
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            OriginBadge(resource = resource, palette = palette)
-        }
-        if (withTitle) {
-            Text(
-                text = resource.title,
-                // No type token (28 Nov 2026): 16.sp/21.sp article title is a single use.
-                style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
-                color = palette.textPrimary,
-                maxLines = if (isCompact) 2 else 3,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        if (resource.summaryDe.isNotBlank()) {
-            Text(
-                text = resource.summaryDe,
-                // DsReadingBodySmall (29 Nov 2026, visual pass): the 14.sp card
-                // summary now uses the existing 14.sp/22.sp token instead of
-                // the one-off 14.sp/20.sp copy.
-                style = DsReadingBodySmall,
-                color = palette.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        if (resource.relatedSkills.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                resource.relatedSkills.take(3).forEach { skill ->
-                    DsPill(text = skill.labelDe, mood = DsMood.PRIMARY)
-                }
-            }
-        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "${estimateReadingTime(resource.summaryDe)} min" +
-                    (resource.publishedAt?.let { " · $it" } ?: ""),
+                text = "TITELGESCHICHTE",
+                style = DsKickerStyle,
+                color = palette.accentFor(DsMood.PRIMARY)
+            )
+            resource.publishedAt?.takeIf { it.isNotBlank() }?.let { date ->
+                Text(
+                    text = date,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        // Large photograph (300.dp band): the source's own credited photo when
+        // it exists, else the domain hero as a Dweller-style cover with the
+        // headline set over its legibility scrim, else the type-led cover.
+        // The per-medium band affordance (lane C) rides on the band: video
+        // gets its on-frame play, audio its source strip.
+        Box(modifier = Modifier.fillMaxWidth()) {
+            if (featuredHasSourcePhoto) {
+                TopicImageWithCredit(
+                    imageUrl = resource.imageUrl,
+                    creditDe = resource.imageCreditDe,
+                    creditUrl = resource.url,
+                    contentDescription = resource.title,
+                    imageModifier = Modifier.height(300.dp),
+                    fallback = {
+                        if (featuredHero != null) {
+                            DomainHeroBand(hero = featuredHero, title = resource.title, height = 300.dp)
+                        } else {
+                            TypographicCover(resource, palette, palette.accentFor(DsMood.PRIMARY))
+                        }
+                    }
+                )
+            } else if (featuredHero != null) {
+                DomainHeroBand(
+                    hero = featuredHero,
+                    title = resource.title,
+                    height = 300.dp
+                )
+            } else {
+                // G20 (29 Nov 2026, lane C): the last grey icon-block fallback
+                // is gone — content without artwork gets the type-led
+                // TypographicCover, never an icon block (directive §3.2/§4.2).
+                TypographicCover(resource, palette, palette.accentFor(DsMood.PRIMARY))
+            }
+            ExploreBandAffordance(resource)
+        }
+        // The domain-hero cover already carries the headline on the photo;
+        // the source-photo path sets it below, in the same large serif.
+        if (featuredHero == null || featuredHasSourcePhoto) {
+            Text(
+                text = resource.title,
+                style = DsArticleTitle,
+                color = palette.textPrimary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        if (resource.summaryDe.isNotBlank()) {
+            Text(
+                text = resource.summaryDe,
+                style = DsReadingBodyCompact,
+                color = palette.textSecondary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Text(
+            text = exploreMetaLine(resource, includeReadingTime = true),
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        DsGlowButton(
+            // Per-medium action (29 Nov 2026, lane C, directive §3.2): video
+            // is watched, audio is listened to — only text is read.
+            text = actionLabelFor(resource),
+            onClick = onOpen,
+            icon = actionIconFor(resource)
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            DsGhostAction(
+                text = if (saved) "Gemerkt ✓" else "Merken",
+                onClick = onToggleSave,
+                modifier = Modifier.weight(1f)
+            )
+            DsGhostAction(
+                text = if (completed) "Erledigt ✓" else "Erledigt",
+                onClick = onToggleCompleted,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+/** A podcast story with its own editorial identity (directive §3.2,
+ *  reference audio panel §2.1): square artwork, title, the show's voice,
+ *  a waveform hint, "Anhören" and "Quelle entdecken". Never a thumbnail +
+ *  title row. The square cover is the episode's identity before playback
+ *  starts; the real player — with the real waveform — opens on "Anhören". */
+@Composable
+private fun PodcastStory(
+    resource: GermanLearningResource,
+    palette: VibePalette,
+    onOpen: () -> Unit,
+    onExploreSource: () -> Unit
+) {
+    val hero = variedDomainHero(resource.heroDomain, resource.id)
+    val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        // Square artwork: the source's own credited photograph when it
+        // exists, else the domain hero as a square cover with its credit on
+        // the photo, else the type-led cover.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpen)
+        ) {
+            if (hasSourcePhoto) {
+                TopicImageWithCredit(
+                    imageUrl = resource.imageUrl,
+                    creditDe = resource.imageCreditDe,
+                    creditUrl = resource.url,
+                    contentDescription = resource.title,
+                    imageModifier = Modifier.aspectRatio(1f),
+                    fallback = {
+                        if (hero != null) {
+                            SquareDomainArtwork(hero = hero)
+                        } else {
+                            TypographicCover(resource, palette, palette.accentFor(DsMood.GOLD))
+                        }
+                    }
+                )
+            } else if (hero != null) {
+                SquareDomainArtwork(hero = hero)
+            } else {
+                TypographicCover(resource, palette, palette.accentFor(DsMood.GOLD))
+            }
+        }
+        Text(
+            text = "PODCAST · ${resource.sourceName.uppercase()}",
+            style = DsKickerStyle,
+            color = palette.accentFor(DsMood.GOLD),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = resource.title,
+            style = DsArticleTitle,
+            color = palette.textPrimary,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis
+        )
+        if (resource.summaryDe.isNotBlank()) {
+            Text(
+                text = resource.summaryDe,
+                style = DsReadingBodyCompact,
+                color = palette.textSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        WaveformHint(resource = resource, palette = palette)
+        val podcastMeta = exploreMetaParts(resource, includeReadingTime = false)
+        if (podcastMeta.isNotEmpty()) {
+            Text(
+                text = podcastMeta.joinToString(" · "),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            DsGlowButton(
+                text = "Anhören",
+                onClick = onOpen,
+                icon = AppIcon.LISTENING,
+                modifier = Modifier.weight(1f)
+            )
+            DsGhostAction(
+                text = "Quelle entdecken",
+                onClick = onExploreSource,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+/** Square domain-hero cover for the podcast story: the photograph cropped
+ *  square with its mandatory credit on the photo (DomainHeroBand's
+ *  treatment, at square proportions — the band itself fixes its height
+ *  and cannot be square). */
+@Composable
+private fun SquareDomainArtwork(hero: DomainHero) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(1f)
+    ) {
+        Image(
+            painter = painterResource(hero.resId),
+            // The episode title below names the cover to TalkBack; the
+            // artwork itself carries no information beyond it (same
+            // reasoning as the design system's decorative art band).
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        ImageCredit(
+            credit = hero.credit,
+            compact = true,
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
+        )
+    }
+}
+
+/** Static waveform hint for the podcast story (directive §3.2): bar heights
+ *  derive deterministically from the resource id, so one episode always
+ *  shows the same shape. This is a hint, NOT the episode's real waveform —
+ *  the real waveform lives in the player (PodcastPlayerCard). No animation:
+ *  a hint does not advance. */
+@Composable
+private fun WaveformHint(resource: GermanLearningResource, palette: VibePalette) {
+    val seed = resource.id.hashCode()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(28.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for (index in 0 until 28) {
+            val fraction = 0.25f + 0.75f * abs(sin(index * 1.7f + seed * 0.013f))
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .height((28f * fraction).dp)
+                    .clip(DsShape.pill)
+                    .background(palette.primaryAccent.copy(alpha = 0.35f + 0.4f * fraction))
+            )
+        }
+    }
+}
+
+/** A video story as a video experience (directive §3.2): full-bleed still
+ *  with the on-frame play affordance (lane C), then headline and a quiet
+ *  metadata line. No card, no thumbnail row. */
+@Composable
+private fun VideoStory(
+    resource: GermanLearningResource,
+    palette: VibePalette,
+    saved: Boolean,
+    onOpen: () -> Unit,
+    onToggleSave: () -> Unit
+) {
+    val hero = variedDomainHero(resource.heroDomain, resource.id)
+    val hasSourcePhoto = !resource.imageUrl.isNullOrBlank() && !resource.imageCreditDe.isNullOrBlank()
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpen)
+        ) {
+            if (hasSourcePhoto) {
+                TopicImageWithCredit(
+                    imageUrl = resource.imageUrl,
+                    creditDe = resource.imageCreditDe,
+                    creditUrl = resource.url,
+                    contentDescription = resource.title,
+                    imageModifier = Modifier.height(220.dp),
+                    fallback = {
+                        if (hero != null) {
+                            DomainHeroBand(hero = hero, title = resource.title, height = 220.dp)
+                        } else {
+                            TypographicCover(resource, palette, palette.accentFor(DsMood.SUCCESS))
+                        }
+                    }
+                )
+            } else if (hero != null) {
+                DomainHeroBand(
+                    hero = hero,
+                    title = resource.title,
+                    height = 220.dp
+                )
+            } else {
+                TypographicCover(resource, palette, palette.accentFor(DsMood.SUCCESS))
+            }
+            ExploreBandAffordance(resource)
+        }
+        // The domain-hero still already carries the headline on the photo;
+        // the source-photo path sets it below, in the same serif.
+        if (hero == null || hasSourcePhoto) {
+            Text(
+                text = resource.title,
+                style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
+                color = palette.textPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            val videoMeta = exploreMetaParts(resource, includeReadingTime = false)
+            Text(
+                text = if (videoMeta.isNotEmpty()) {
+                    "${resource.sourceName} · ${resource.format.displayLabel()} · " + videoMeta.joinToString(" · ")
+                } else {
+                    "${resource.sourceName} · ${resource.format.displayLabel()}"
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -1106,21 +1222,157 @@ private fun ExploreCardBody(
                 size = 32.dp
             )
         }
-        DsGhostAction(
-            text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
-            onClick = onToggleCompleted
+    }
+}
+
+/** One expression from the content (directive §3.2): a real German sentence
+ *  from the resource's own authored text, shown with its source — evidence
+ *  of the language, not a vocabulary list. Tapping opens the source. */
+@Composable
+private fun ExpressionEntry(
+    resource: GermanLearningResource,
+    sentence: String,
+    palette: VibePalette,
+    onOpen: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(vertical = DsSpace.sm),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        Box(
+            modifier = Modifier
+                .width(4.dp)
+                .fillMaxHeight()
+                .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            Text(
+                text = "„$sentence“",
+                style = DsReadingBody,
+                color = palette.textPrimary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = "— ${resource.sourceName} · ${resource.format.displayLabel()}",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/** One entry in the topic-based stream (directive §3.2, National Geographic
+ *  dated-list treatment §2.3): source + format kicker, serif title, one
+ *  quiet metadata line, per-medium action + save + complete as text — no
+ *  card, no thumbnail, no repeated card chrome. The medium shows in the
+ *  kicker and the action verb; the front-page features above carry the
+ *  per-medium layouts. */
+@Composable
+private fun ExploreStreamEntry(
+    resource: GermanLearningResource,
+    palette: VibePalette,
+    saved: Boolean,
+    onOpen: () -> Unit,
+    onToggleSave: () -> Unit,
+    completed: Boolean = false,
+    onToggleCompleted: () -> Unit = {}
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(vertical = DsSpace.md)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            verticalAlignment = Alignment.Top
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                Text(
+                    text = "${resource.sourceName.uppercase()} · ${resource.format.displayLabel()}",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.accentFor(moodForFormat(resource.format)),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = resource.title,
+                    style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
+                    color = palette.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                val streamMeta = exploreMetaParts(resource, includeReadingTime = true)
+                if (streamMeta.isNotEmpty()) {
+                    Text(
+                        text = streamMeta.joinToString(" · "),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            DsIconAction(
+                icon = AppIcon.PIN,
+                contentDescription = if (saved) "Gespeichert – nicht mehr merken" else "Für später merken",
+                onClick = onToggleSave,
+                mood = if (saved) DsMood.GOLD else DsMood.NEUTRAL,
+                size = 32.dp
+            )
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "${actionLabelFor(resource)} →",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.primaryAccent,
+                modifier = Modifier.clickable(onClick = onOpen)
+            )
+            Text(
+                text = "·",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textSecondary
+            )
+            Text(
+                text = if (completed) "Erledigt ✓" else "Als abgeschlossen markieren",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = if (completed) palette.primaryAccent else palette.textSecondary,
+                modifier = Modifier.clickable(onClick = onToggleCompleted)
+            )
+        }
+        Spacer(Modifier.height(DsSpace.md))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(palette.textPrimary.copy(alpha = 0.08f))
         )
     }
 }
 
+/** Loading state: an editorial skeleton — photo-band skeleton, then
+ *  headline and metadata lines — not a bare spinner (directive §5.3). */
 @Composable
 private fun ExploreSkeletonCard() {
     val palette = LocalVibePalette.current
-    DsCard {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .height(120.dp)
                 .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
                 .background(palette.elevatedSurface)
         )
@@ -1141,80 +1393,72 @@ private fun ExploreSkeletonCard() {
     }
 }
 
-@Composable
-private fun ExploreFeedCard(
-    resource: GermanLearningResource,
-    palette: VibePalette,
-    onOpen: () -> Unit,
-    showOfflineBadge: Boolean = false,
-    completed: Boolean = false,
-    onToggleCompleted: () -> Unit = {}
-) {
-    val mood = moodForFormat(resource.format)
-    DsCard(onClick = onOpen, contentPadding = DsSpace.md) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
-            DsIconChip(icon = iconForFormat(resource.format), mood = mood, size = 32.dp)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    Text(
-                        text = resource.sourceName.uppercase(),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(mood),
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (showOfflineBadge || resource.origin in setOf(ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED)) {
-                        DsPill(text = "Zwischenspeicher", mood = DsMood.GOLD)
-                    }
-                }
-                Text(
-                    text = resource.title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "${estimateReadingTime(resource.summaryDe)} min · ${resource.format.displayLabel()}" +
-                        if (resource.accessNoteDe.isNotBlank()) " · ${resource.accessNoteDe.take(40)}" else "",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = if (completed) "Abgeschlossen ✓" else "Als abgeschlossen markieren",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = if (completed) palette.primaryAccent else palette.textSecondary,
-                    modifier = Modifier.clickable(onClick = onToggleCompleted).padding(vertical = 4.dp)
-                )
-            }
-        }
-    }
-}
+/** Full metadata line for the featured story: source, format, then the
+ *  quiet parts (reading time for text, date, provenance, difficulty). */
+private fun exploreMetaLine(resource: GermanLearningResource, includeReadingTime: Boolean): String =
+    (listOf(resource.sourceName, resource.format.displayLabel()) +
+        exploreMetaParts(resource, includeReadingTime)).joinToString(" · ")
 
-@Composable
-private fun OriginBadge(resource: GermanLearningResource, palette: VibePalette) {
+/** Quiet metadata parts after the source/format kicker (directive §3.2):
+ *  reading time for text (never for audio/video — the summary's word count
+ *  is not an episode length), date, provenance, and the difficulty marker.
+ *  Difficulty is one quiet word, never louder than the headline — and it
+ *  only exists where the data has it: GermanLearningResource carries no
+ *  CEFR field. practiceTier is a practice tier, not a difficulty level;
+ *  only HARD_MODE is surfaced, as "Anspruchsvoll". No difficulty is
+ *  invented for any other resource. */
+private fun exploreMetaParts(resource: GermanLearningResource, includeReadingTime: Boolean): List<String> {
+    val parts = mutableListOf<String>()
+    if (includeReadingTime && resource.format != GermanResourceFormat.VIDEO &&
+        resource.format != GermanResourceFormat.PODCAST
+    ) {
+        parts += "${estimateReadingTime(resource.summaryDe)} Min Lesezeit"
+    }
+    resource.publishedAt?.takeIf { it.isNotBlank() }?.let { parts += it }
     when (resource.origin) {
-        ResourceOrigin.LIVE_FEED -> DsPill(text = "Live", mood = DsMood.SUCCESS)
-        ResourceOrigin.CACHED_FEED -> DsPill(text = "Cache", mood = DsMood.GOLD)
-        ResourceOrigin.STALE_FEED -> DsPill(text = "Stale", mood = DsMood.DANGER)
+        ResourceOrigin.LIVE_FEED -> parts += "Live"
+        ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED -> parts += "Zwischenspeicher"
         else -> Unit
     }
+    if (resource.practiceTier == "HARD_MODE") parts += "Anspruchsvoll"
+    return parts
 }
 
+/** Per-medium action (lane C, directive §3.2): video is watched, audio is
+ *  listened to — only text is read. Shared by the featured story and the
+ *  stream entries so the wording cannot drift between them. The mapping is
+ *  unchanged from the featured button it replaces. */
+private fun actionLabelFor(resource: GermanLearningResource): String = when (resource.format) {
+    GermanResourceFormat.VIDEO -> "Ansehen"
+    GermanResourceFormat.PODCAST -> "Anhören"
+    else -> if (resource.preferOriginal) "Original öffnen" else "Lesen"
+}
+
+private fun actionIconFor(resource: GermanLearningResource): AppIcon = when (resource.format) {
+    GermanResourceFormat.VIDEO -> AppIcon.PLAY
+    GermanResourceFormat.PODCAST -> AppIcon.LISTENING
+    else -> AppIcon.READING
+}
+
+/** First real German sentence from the resource's own authored text, in
+ *  priority order: how a session should use it, its curriculum role, its
+ *  summary. Nothing is invented: the sentence is taken verbatim from the
+ *  content-bank entry (or the live feed item) and shown with its source.
+ *  The collocation bank (CollocationRegistry) cannot supply this section:
+ *  it needs vocab cards + listening missions, which ExploreScreen never
+ *  receives — wiring a new data flow is outside this screen's files. */
+private fun expressionSentenceFor(resource: GermanLearningResource): String? {
+    for (text in listOf(resource.sessionUseDe, resource.roleDe, resource.summaryDe)) {
+        val clean = text?.trim().orEmpty()
+        if (clean.isBlank()) continue
+        val sentences = Regex(".*?[.!?…](?=\\s|$)", RegexOption.DOT_MATCHES_ALL)
+            .findAll(clean).map { it.value.trim() }.toList()
+        val sentence = sentences.firstOrNull { it.length >= 12 } ?: sentences.firstOrNull() ?: clean
+        val shown = if (sentence.length > 220) sentence.take(220).trimEnd() + "…" else sentence
+        if (shown.isNotBlank()) return shown
+    }
+    return null
+}
 private fun iconForFormat(format: GermanResourceFormat): AppIcon = when (format) {
     GermanResourceFormat.ARTICLE -> AppIcon.READING
     GermanResourceFormat.VISUAL_MAGAZINE -> AppIcon.EXPLORE

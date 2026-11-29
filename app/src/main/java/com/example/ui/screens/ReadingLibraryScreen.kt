@@ -70,7 +70,6 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -79,8 +78,9 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.auroraWash
+import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.edgeVignette
 
 /**
@@ -109,23 +109,6 @@ private fun domainLabel(domain: String): String =
 private fun variedDomainHero(domain: String, contextKey: String): com.example.ui.components.DomainHero? =
     com.example.ui.components.variedDomainHero(domain, contextKey)
 
-/** Entrance animation: cards and sections rise in, staggered by index. */
-@Composable
-private fun EntranceStagger(index: Int, content: @Composable () -> Unit) {
-    var appeared by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { appeared = true }
-    val progress by animateFloatAsState(
-        targetValue = if (appeared) 1f else 0f,
-        animationSpec = tween(durationMillis = 320, delayMillis = (index * 55).coerceAtMost(440),
-            easing = FastOutSlowInEasing),
-        label = "entrance_$index"
-    )
-    Box(modifier = Modifier.graphicsLayer {
-        alpha = progress
-        translationY = (1f - progress) * 28.dp.toPx()
-    }) { content() }
-}
-
 private sealed interface LibraryUiState {
     data object Loading : LibraryUiState
     data object Empty : LibraryUiState
@@ -144,6 +127,9 @@ fun ReadingLibraryScreen(
     passagesOverride: List<C1ReadingPassage>? = null
 ) {
     val palette = LocalVibePalette.current
+    // Reduced motion is read once here (directive §5.3): every animation
+    // in this screen collapses to a jump when it is on.
+    val reducedMotion = LocalReducedMotion.current
     var selectedDomain by remember { mutableStateOf<String?>(null) }
     var openPassageId by remember { mutableStateOf<String?>(null) }
     var retryKey by remember { mutableStateOf(0) }
@@ -193,7 +179,10 @@ fun ReadingLibraryScreen(
             ) {
             when (val state = libraryState) {
                 LibraryUiState.Loading -> LibraryLoadingFrame()
-                LibraryUiState.Empty -> LibraryEmptyFrame()
+                LibraryUiState.Empty -> LibraryEmptyFrame(
+                    actionLabel = "Erneut laden",
+                    onAction = { retryKey++ }
+                )
                 is LibraryUiState.Error -> LibraryErrorFrame(
                     message = state.message,
                     onRetry = { retryKey++ }
@@ -207,20 +196,23 @@ fun ReadingLibraryScreen(
                         targetState = openPassage,
                         transitionSpec = {
                             if (targetState != null) {
-                                // Signature entry: the passage expands from the card into the full page.
-                                (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
-                                    scaleIn(initialScale = 0.94f, animationSpec = tween(320, easing = FastOutSlowInEasing))) togetherWith
-                                    fadeOut(tween(160))
+                                // Signature entry: the passage expands from the card into the full
+                                // page — a state resolving (list → reader), so it is
+                                // interaction-driven motion, and it collapses to a
+                                // jump under reduced motion.
+                                (fadeIn(tween(reducedDuration(reducedMotion, 320), easing = FastOutSlowInEasing)) +
+                                    scaleIn(initialScale = 0.94f, animationSpec = tween(reducedDuration(reducedMotion, 320), easing = FastOutSlowInEasing))) togetherWith
+                                    fadeOut(tween(reducedDuration(reducedMotion, 160)))
                             } else {
-                                fadeIn(tween(280, easing = FastOutSlowInEasing)) togetherWith
-                                    (fadeOut(tween(280)) +
-                                        scaleOut(targetScale = 0.96f, animationSpec = tween(280, easing = FastOutSlowInEasing)))
+                                fadeIn(tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing)) togetherWith
+                                    (fadeOut(tween(reducedDuration(reducedMotion, 280))) +
+                                        scaleOut(targetScale = 0.96f, animationSpec = tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing)))
                             }
                         },
                         label = "passage_entry"
                     ) { targetPassage ->
                         if (targetPassage == null) {
-                        LibraryMasthead()
+                        LibraryMasthead(passageCount = state.passages.size, domainCount = domains.size)
                         if (domains.size > 1) {
                             DomainRail(
                                 domains = domains,
@@ -230,15 +222,15 @@ fun ReadingLibraryScreen(
                         }
                         when {
                             filtered.isEmpty() && selectedDomain != null -> LibraryEmptyFrame(
-                                hint = "Keine Passage in dieser Domäne. Wähle eine andere Spur."
+                                hint = "Keine Passage in dieser Domäne. Wähle eine andere Spur.",
+                                actionLabel = "Alle Domänen zeigen",
+                                onAction = { selectedDomain = null }
                             )
-                            else -> filtered.forEachIndexed { index, passage ->
-                                EntranceStagger(index = index) {
-                                    PassageCard(
-                                        passage = passage,
-                                        onOpen = { openPassageId = passage.id }
-                                    )
-                                }
+                            else -> filtered.forEach { passage ->
+                                PassageCard(
+                                    passage = passage,
+                                    onOpen = { openPassageId = passage.id }
+                                )
                             }
                         }
                     } else {
@@ -263,46 +255,54 @@ fun ReadingLibraryScreen(
     )
 }
 
-/** Masthead: eyebrow, serif headline, the composition's own argument. */
+/** Masthead: eyebrow, serif headline, the composition's own argument — set
+ *  as type in open space. The old full-bleed aurora plinth is gone
+ *  (directive §4.2: a decorative gradient without a purpose); the masthead
+ *  is a kicker, a headline, a standfirst, one accent rule and the quiet
+ *  scope of the catalogue, all from real counts. */
 @Composable
-private fun LibraryMasthead() {
+private fun LibraryMasthead(passageCount: Int, domainCount: Int) {
     val palette = LocalVibePalette.current
-    // Full-bleed aurora plinth: the library opens as a place, not a list.
-    Box(modifier = Modifier.fillMaxWidth()) {
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .clip(MaterialTheme.shapes.large)
-                .auroraWash(base = palette.canvasBg, accent = palette.primaryAccent)
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+    ) {
+        Text(
+            text = "LESEBIBLIOTHEK",
+            style = DsKickerStyle,
+            color = palette.accentFor(DsMood.PRIMARY)
         )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        Text(
+            text = "Der Text ist die Lektion",
+            style = DsArticleTitle,
+            color = palette.textPrimary
+        )
+        Text(
+            text = "Kuratierte Passagen aus $domainCount fortgeschrittenen Domänen — " +
+                "mit Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen " +
+                "direkt im Lesefluss. Kein Dashboard dazwischen.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary
+        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            Text(
-                text = "LESEBIBLIOTHEK",
-                style = DsKickerStyle,
-                color = palette.accentFor(DsMood.PRIMARY)
+            Box(
+                modifier = Modifier
+                    .width(48.dp)
+                    .height(2.dp)
+                    .background(palette.primaryAccent)
             )
             Text(
-                text = "Der Text ist die Lektion",
-                style = DsArticleTitle,
-                color = palette.textPrimary
-            )
-            Text(
-                text = "Acht kuratierte Passagen, eine pro fortgeschrittener Domäne — " +
-                    "mit Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen " +
-                    "direkt im Lesefluss. Kein Dashboard dazwischen.",
-                style = MaterialTheme.typography.bodyMedium,
+                text = "$passageCount Passagen · $domainCount Domänen",
+                style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )
         }
     }
 }
-
-/** Quiet domain filter rail: one lime tick per active lane, annotation-style. */
+/** Quiet domain filter rail: one accent tick per active lane, annotation-style. */
 @Composable
 private fun DomainRail(
     domains: List<String>,
@@ -310,6 +310,7 @@ private fun DomainRail(
     onSelect: (String) -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
     Column(
         Modifier.semantics {
             contentDescription = "Domänen-Spuren: Passagen nach Domäne filtern"
@@ -323,7 +324,7 @@ private fun DomainRail(
                 val isSel = selected == domain
                 val chipAlpha by animateFloatAsState(
                     targetValue = if (isSel) 1f else 0.6f,
-                    animationSpec = tween(180), label = "chip_$domain"
+                    animationSpec = tween(reducedDuration(reducedMotion, 180)), label = "chip_$domain"
                 )
                 Box(
                     modifier = Modifier
@@ -361,12 +362,12 @@ private fun DomainRail(
 @Composable
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
+    val hero = variedDomainHero(passage.domain, passage.id)
     DsCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        if (variedDomainHero(passage.domain, passage.id) != null) {
-            variedDomainHero(passage.domain, passage.id)!!.let { hero ->
+        if (hero != null) {
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -386,7 +387,6 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                 color = palette.textSecondary
             )
             Spacer(Modifier.height(DsSpace.md))
-            }
         } else {
             // No photo for this domain: deterministic generated scene as the hero.
             com.example.ui.components.GeneratedSceneCanvas(
@@ -398,18 +398,14 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
         }
         Row(verticalAlignment = Alignment.Top) {
             // Margin annotation rail — the spine the composition is built on.
-            // Draws in from the top when the card appears.
-            val railProgress by animateFloatAsState(
-                targetValue = 1f,
-                animationSpec = tween(durationMillis = 520, easing = FastOutSlowInEasing),
-                label = "rail_${passage.id}"
-            )
+            // Static accent rail: the spine the composition is built on. The
+            // old draw-in animation was decorative entrance motion
+            // (directive §1.2) and is gone.
             Box(
                 modifier = Modifier
                     .width(4.dp)
                     .height(72.dp)
-                    .graphicsLayer { alpha = railProgress }
-                    .background(palette.primaryAccent.copy(alpha = railProgress), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
             )
             Spacer(Modifier.width(DsSpace.md))
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -459,7 +455,7 @@ private fun PassageReader(
     // Selected option index per question, keyed by task index.
     val marginaleAnswers = remember(passage.id) { mutableStateMapOf<Int, Int>() }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-        // Quiet progress cue: a lime hairline that fills as the page is read.
+        // Quiet progress cue: an amber hairline that fills as the page is read.
         val readFraction = if (scrollState.maxValue > 0) {
             scrollState.value.toFloat() / scrollState.maxValue.toFloat()
         } else 0f
@@ -488,19 +484,9 @@ private fun PassageReader(
             color = palette.textPrimary
         )
         variedDomainHero(passage.domain, passage.id)?.let { hero ->
-            // Hero rises into place with a slow zoom settle — the editorial move.
-            var heroIn by remember { mutableStateOf(false) }
-            LaunchedEffect(Unit) { heroIn = true }
-            val heroScale by animateFloatAsState(
-                targetValue = if (heroIn) 1f else 1.06f,
-                animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
-                label = "hero_${passage.id}"
-            )
-            val heroAlpha by animateFloatAsState(
-                targetValue = if (heroIn) 1f else 0f,
-                animationSpec = tween(durationMillis = 420),
-                label = "heroAlpha_${passage.id}"
-            )
+            // Static hero: the old slow zoom settle was decorative entrance
+            // motion (directive §1.2) and is gone; the photograph itself is
+            // the editorial move.
             Image(
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
@@ -509,11 +495,6 @@ private fun PassageReader(
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
                     .clip(MaterialTheme.shapes.medium)
-                    .graphicsLayer {
-                        scaleX = heroScale
-                        scaleY = heroScale
-                        alpha = heroAlpha
-                    }
             )
             Text(
                 text = hero.credit,
@@ -543,7 +524,7 @@ private fun PassageReader(
         ReadingContext(
             title = passage.title,
             bodyParagraphs = passage.text.split(Regex("\\n\\s*\\n")).filter { it.isNotBlank() },
-            // Saved vocabulary glows with a soft lime wash — visible mastery footprint.
+            // Saved vocabulary is highlighted in accent — visible mastery footprint.
             highlightedWords = savedWordLemmas,
             onWordTapped = { word, sentence ->
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -593,6 +574,7 @@ private fun MarginQuestionCard(
 ) {
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
+    val reducedMotion = LocalReducedMotion.current
     val revealed = selectedOption != null
     val isCorrect = selectedOption == task.correctIndex
     DsCard {
@@ -618,7 +600,7 @@ private fun MarginQuestionCard(
                 }
                 val washAlpha by animateFloatAsState(
                     targetValue = if (revealed && (isAnswer || chosen)) 0.14f else 0.05f,
-                    animationSpec = tween(240, easing = FastOutSlowInEasing),
+                    animationSpec = tween(reducedDuration(reducedMotion, 240), easing = FastOutSlowInEasing),
                     label = "marginale_${index}_$optionIndex"
                 )
                 Row(
@@ -651,7 +633,11 @@ private fun MarginQuestionCard(
                     )
                 }
             }
-            AnimatedVisibility(visible = revealed) {
+            AnimatedVisibility(
+                visible = revealed,
+                enter = fadeIn(animationSpec = tween(reducedDuration(reducedMotion, 240))),
+                exit = fadeOut(animationSpec = tween(reducedDuration(reducedMotion, 160)))
+            ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         text = if (isCorrect) "Richtig." else "Nicht ganz.",
@@ -711,12 +697,20 @@ private fun LibraryLoadingFrame() {
 }
 
 @Composable
-private fun LibraryEmptyFrame(hint: String = "Noch keine Passagen in der Bibliothek.") {
+private fun LibraryEmptyFrame(
+    hint: String = "Noch keine Passagen in der Bibliothek.",
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null
+) {
+    // An invitation, not a dead end (directive §3.4): the empty frame always
+    // offers a next step — reload the library, or clear the domain filter.
     DsCard(modifier = Modifier.testTag("library_empty")) {
         DsStateView(
             kind = DsStateKind.EMPTY,
             title = "Die Bibliothek ist leer",
-            body = hint
+            body = hint,
+            actionLabel = actionLabel,
+            onAction = onAction
         )
     }
 }
