@@ -33,6 +33,7 @@ import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiLiveSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
@@ -163,6 +164,12 @@ class GeminiLiveVoiceController(
 
     var interruptionCount by mutableIntStateOf(0)
         private set
+
+    // D-17 (29 Nov 2026): whether the current partner turn already counted a
+    // barge-in. The mic loop calls triggerUserBargeIn() every 40 ms frame
+    // while the user talks over the partner — without this, interruptionCount
+    // counted frames, not interruptions. Reset at each turnComplete.
+    private var bargeInCountedForCurrentTurn = false
 
     var errorMessage by mutableStateOf<String?>(null)
         private set
@@ -303,10 +310,15 @@ class GeminiLiveVoiceController(
     }
 
     fun triggerUserBargeIn() {
+        // D-17: the audio flush + partner-state reset still run every time
+        // (they are idempotent); only the count is guarded to one per turn.
         flushAudioTrackImmediate()
         isPartnerSpeaking = false
         partnerRmsLevel = 0f
-        interruptionCount++
+        if (!bargeInCountedForCurrentTurn) {
+            bargeInCountedForCurrentTurn = true
+            interruptionCount++
+        }
     }
 
     fun stopSession(clearTranscript: Boolean = false) {
@@ -321,6 +333,8 @@ class GeminiLiveVoiceController(
         cleanupAudioHardware()
         isUserSpeaking = false
         isPartnerSpeaking = false
+        // D-17: a stopped session starts its next turn uncounted.
+        bargeInCountedForCurrentTurn = false
         userRmsLevel = 0f
         partnerRmsLevel = 0f
         if (clearTranscript) {
@@ -349,7 +363,13 @@ class GeminiLiveVoiceController(
                             flushAudioTrackImmediate()
                             isPartnerSpeaking = false
                             partnerRmsLevel = 0f
-                            interruptionCount++
+                            // D-17: the server 'interrupted' event shares the
+                            // per-turn flag, so one interruption (local barge-in
+                            // + server echo) counts once, not twice.
+                            if (!bargeInCountedForCurrentTurn) {
+                                bargeInCountedForCurrentTurn = true
+                                interruptionCount++
+                            }
                         }
                     }
 
@@ -417,6 +437,9 @@ class GeminiLiveVoiceController(
                         withContext(Dispatchers.Main) {
                             isPartnerSpeaking = false
                             partnerRmsLevel = 0f
+                            // D-17: the partner turn ended — the next turn may
+                            // count a barge-in again.
+                            bargeInCountedForCurrentTurn = false
                             if (finalUser.isNotBlank()) {
                                 conversationTurns.add(
                                     LiveTranscriptTurn(
@@ -447,6 +470,17 @@ class GeminiLiveVoiceController(
                 } else if (message.has("error")) {
                     throw IllegalStateException(message.optJSONObject("error")?.optString("message")
                         ?: "Gemini Live returned an error.")
+                }
+            }
+            // D-16 (29 Nov 2026): the stream ended cleanly (the server closed
+            // it) — the old code just returned, leaving connectionState LIVE
+            // on a dead session while the mic loop kept sending into it.
+            // Cancellation still rethrows untouched (see the catch below); a
+            // concurrent stopSession's IDLE is not overwritten.
+            withContext(Dispatchers.Main) {
+                if (connectionState == LiveConnectionState.LIVE) {
+                    connectionState = LiveConnectionState.ERROR
+                    errorMessage = "Die Live-Sitzung wurde vom Server beendet. Tippe auf Neustart, um weiterzusprechen."
                 }
             }
         } catch (e: CancellationException) {
@@ -699,6 +733,18 @@ class GeminiLiveVoiceController(
         try {
             while (scope.isActive && connectionState == LiveConnectionState.LIVE) {
                 val read = record.read(frameBuffer, 0, frameBuffer.size)
+                if (read < 0) {
+                    // D-53 (29 Nov 2026): a negative read is a recorder error
+                    // (dead object / bad state), not "no data" — the old code
+                    // fell through and spun the loop hot on a dead recorder.
+                    Log.e(TAG, "Mic read failed with code $read")
+                    withContext(Dispatchers.Main) {
+                        connectionState = LiveConnectionState.ERROR
+                        errorMessage = "Mikrofon konnte nicht gelesen werden. Tippe auf Neustart, um es erneut zu versuchen."
+                    }
+                    delay(500L)
+                    break
+                }
                 if (read > 0) {
                     val frameCopy = frameBuffer.copyOf(read)
                     val rms = computePcm16Rms(frameCopy)
@@ -731,7 +777,16 @@ class GeminiLiveVoiceController(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            // D-53 (29 Nov 2026): a mic/send failure used to be only logged,
+            // leaving the session LIVE with a dead audio path — a sendAudioRealtime
+            // throw lands here too. Report ERROR like the receive loop does.
             Log.e(TAG, "Mic streaming error", e)
+            withContext(Dispatchers.Main) {
+                if (connectionState == LiveConnectionState.LIVE) {
+                    connectionState = LiveConnectionState.ERROR
+                    errorMessage = "Mikrofon-Übertragung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                }
+            }
         }
     }
 
