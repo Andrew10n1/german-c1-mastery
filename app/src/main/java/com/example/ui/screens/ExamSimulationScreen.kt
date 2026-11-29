@@ -54,7 +54,6 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
-import com.example.ui.theme.auroraWash
 import kotlinx.coroutines.delay
 
 /**
@@ -586,10 +585,18 @@ private fun WritingExamTask(
         }
         feedback?.let { fb ->
             DsCard {
+                // §3.5 (29 Nov 2026, W6a, P6): the % is no longer the headline.
+                // The rubric dimensions below ARE the split the data supports;
+                // the total is a quiet orientation line, not a grade.
                 Text(
-                    text = "Rubrik-Bewertung: ${fb.overallPercent} %",
+                    text = "Bewertung nach Rubrik",
                     style = MaterialTheme.typography.titleSmall,
-                    color = palette.accentFor(DsMood.GOLD)
+                    color = palette.textPrimary
+                )
+                Text(
+                    text = "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
                 )
                 fb.dimensions.forEach { dim ->
                     Row(modifier = Modifier.fillMaxWidth()) {
@@ -669,48 +676,43 @@ private fun ExamReportScreen(
     }
 
     DsScreen(modifier = Modifier) {
-        // Certificate-style header: serif readiness statement on a gold-trimmed plate.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                    .background(palette.cardSurface.copy(alpha = 0.85f))
-                    .border(
-                        width = 1.dp,
-                        color = palette.accentFor(DsMood.GOLD).copy(alpha = 0.45f),
-                        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp)
-                    )
-                    .padding(DsSpace.xxl),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                Text(
-                    text = "BEREITSCHAFTSZEUGNIS",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.GOLD)
-                )
-                Text(
-                    text = "${report.totalScorePercent} %",
-                    style = MaterialTheme.typography.displayMedium,
-                    color = palette.textPrimary,
-                    modifier = Modifier.testTag("exam_total_score")
-                )
-                Text(
-                    text = "Band ${report.band} — ${report.bandDescriptor}",
-                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily, fontStyle = FontStyle.Italic),
-                    color = palette.textSecondary
-                )
-                Text(
-                    text = report.disclaimerDe,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
-        }
+        // §3.5 (29 Nov 2026, W6a, P6): the exam is a formal instrument, and
+        // the report is one too. The total % is demoted from a displayMedium
+        // headline on a gold-trimmed plate to a quiet line; the report leads
+        // with the BAND (the formal verdict, in words) and splits by section
+        // with the weakest dimension first — that is the concept-level
+        // reading the data supports. The full four-concept split (§3.5
+        // Sprechen) is NOT available here: ExamReport carries only
+        // total/band/sections/recommendations, so Sprechen/Hören/Lesen have
+        // no per-concept data and none is invented (open). The one place the
+        // data DOES support a dimension split is Schreiben: the per-task
+        // writing feedback in `answers` carries rubric dimensions, rendered
+        // below under "Schreiben nach Rubrik".
+        Text(
+            text = "PRÜFUNGSBERICHT",
+            style = DsKickerStyle,
+            color = palette.textSecondary
+        )
+        Text(
+            text = "Band ${report.band}",
+            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+            color = palette.textPrimary
+        )
+        Text(
+            text = report.bandDescriptor,
+            style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily, fontStyle = FontStyle.Italic),
+            color = palette.textSecondary
+        )
+        DsMonoValue(
+            text = "Gesamt: ${report.totalScorePercent} % · Orientierung, keine Note",
+            color = palette.textSecondary,
+            modifier = Modifier.testTag("exam_total_score")
+        )
+        Text(
+            text = report.disclaimerDe,
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
 
         DsSectionHeader(title = "Teilbewertungen")
         report.sectionResults.forEach { result ->
@@ -731,17 +733,46 @@ private fun ExamReportScreen(
                         modifier = Modifier.testTag("exam_score_${result.kind.name.lowercase()}")
                     )
                 }
-                Text(
-                    text = result.detailDe,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
                 if (result.weakestDimension != null) {
                     Text(
                         text = "Schwachdimension: ${result.weakestDimension}",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.accentFor(DsMood.DANGER)
                     )
+                }
+                Text(
+                    text = result.detailDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+        }
+
+        if (answers.writingFeedback.isNotEmpty()) {
+            DsSectionHeader(title = "Schreiben nach Rubrik")
+            answers.writingFeedback.forEach { (_, fb) ->
+                DsCard {
+                    Text(
+                        text = "Rubrikdimensionen",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                    fb.dimensions.forEach { dim ->
+                        Row(modifier = Modifier.fillMaxWidth()) {
+                            Text(
+                                text = dim.dimension,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            DsMonoValue(text = "${dim.score}", color = palette.textPrimary)
+                        }
+                    }
                 }
             }
         }

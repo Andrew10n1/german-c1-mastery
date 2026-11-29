@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
 import com.example.ui.ds.DsSpace
+import com.example.ui.theme.SpectralReadingFamily
 
 /**
  * Pre-course placement (master-spec §1). Short adaptive-feeling quiz over the six C1
@@ -27,24 +28,29 @@ fun PlacementScreen(
 
     val r = result
     if (r != null) {
+        // §3.5 (29 Nov 2026, W6a): the result is a STARTING POINT for Heute's
+        // dynamic composition, not a trophy screen. No centred display number:
+        // the headline says what the result IS FOR, the index is a quiet line,
+        // and the per-pillar rows are the detail Heute composes from.
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Spacer(Modifier.height(32.dp))
-            Text("Dein C1-Grammatikprofil", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "${r.overallGrammarMastery.toInt()} / 100",
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.primary
+                "Dein Startpunkt für Heute",
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
             )
             Text(
-                "Orientierungsindex der sechs geprüften Grammatikbereiche. Keine GER-Gesamteinstufung.",
+                "Heute stellt sich nach diesen sechs Bereichen zusammen — was hier schwach ist, steht morgen zuerst auf deiner Route. Die Einstufung ist ein Ausgangspunkt, keine Note.",
                 style = MaterialTheme.typography.bodyMedium
+            )
+            Text(
+                "Orientierungsindex: ${r.overallGrammarMastery.toInt()} / 100 · Keine GER-Gesamteinstufung.",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!r.calibrated) {
                 Text(
@@ -94,7 +100,18 @@ fun PlacementScreen(
             "Einstufung · Aufgabe ${index + 1} von ${items.size}",
             style = MaterialTheme.typography.labelMedium
         )
-        Text(item.promptDe, style = MaterialTheme.typography.titleMedium)
+        // §3.5 (29 Nov 2026, W6a): one question, one focus — the German
+        // question is the centrepiece (Spectral, large); the pillar is a
+        // quiet kicker above it, not a badge beside it.
+        Text(
+            item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            item.promptDe,
+            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily)
+        )
         item.options.forEachIndexed { i, option ->
             OutlinedButton(
                 onClick = {

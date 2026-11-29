@@ -1,15 +1,33 @@
 package com.example.domain.engine
 
 import com.example.data.local.MistakeLedgerEntity
+import com.example.domain.model.AudioDeliverySpec
+import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.C1VocabCard
 import com.example.domain.model.CognitiveLoadLevel
+import com.example.domain.model.ComprehensionProbe
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.ErrorArchetype
+import com.example.domain.model.MediaImmersionMission
+import com.example.domain.model.PersonalizedExercise
+import com.example.domain.model.PrioritizedPersonalizedExercise
+import com.example.domain.model.PrioritizedRepoUnit
+import com.example.domain.model.PrioritizedSrsCard
 import com.example.domain.model.ReadingComprehensionTask
+import com.example.domain.model.RegisterAlternative
+import com.example.domain.model.RepoCurriculumUnit
+import com.example.domain.model.RepoUnitContent
+import com.example.domain.model.SpeakerPersona
+import com.example.domain.model.SpeechReductionPair
+import com.example.domain.model.TranscriptTurn
+import com.example.domain.model.UnderstandableBaseline
 import com.example.domain.model.VisualDiagramType
+import com.example.domain.model.VisualSceneType
+import com.example.domain.model.WritingPromptSpec
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -31,6 +49,12 @@ import org.junit.Test
  * unresolved mistakes, BALANCED_GROWTH unless stated). That fixture family is
  * SPARSE: the candidate pool is only Discover + probe + reading + discussion
  * (4 beats), so the top-N cut (2–7) rarely binds on EVPM alone.
+ * Rich set (G15, this file): goals {15,25,35,45,60} × offsets 0..2 × loads
+ * {OPTIMAL, FATIGUED} = 30 sessions with the full rival pool, so the cut
+ * (4–7) binds on EVPM and the discussion beat ranks below it on base EVPM
+ * in every session; the guaranteed slot is the only way it can be selected,
+ * and whether it survives the downstream budgets is what the println-only
+ * select-rate test measures.
  *
  * Analytic baseline (PRE-RULE, derived from StintSequenceOptimizer source at
  * HEAD a1a4e36c — NOT measured by running code, no JDK/SDK in this workspace;
@@ -44,20 +68,29 @@ import org.junit.Test
  *   candidates, cut >= 4); 0% at 5 min (cut is 2: probe ~22.1 and reading
  *   ~21.3 outrank discussion ~19.1 on adaptive-weighted EVPM, and the
  *   guaranteed Discover slot takes the remaining place).
- * - SELECT rate, RICH (full-content) sessions — PREDICTED, not measured:
- *   ~0%. Base EVPMs (OPTIMAL, mastery 0.75): probe 20.8, reading 20.0,
- *   listening 21.0, writing 22.0, personalised speaking ~26.2, personalised
- *   listening ~28.6, media ~24.1, repo unit ~26.6, precision ~22.9, SRS
- *   ~19–25, tactical/mediation ~15–20, discussion 17.8 (adaptive-weighted
- *   ~19.1 with the +1.25 mastery-gap bonus — the same bonus lifts most
- *   rivals on the same pillar, so the ranking barely moves). Against a 6–7
- *   beat cut the discussion beat ranks ~9th–11th of ~12 and loses. A rich
- *   fixture needs PrioritizedPersonalizedExercise / PrioritizedRepoUnit /
- *   PrioritizedSrsCard / MediaImmersionMission / WritingPromptSpec /
- *   AuthenticListeningMission constructors, which were NOT fetched here
- *   (GitHub API rate-limited the fetch, HTTP 429 — hard stop); extending
- *   this set with rich fixtures is the follow-up that can measure the rich
- *   rate directly.
+ * - SELECT rate, RICH (full-content) sessions — MEASURED by the rich
+ *   fixture below (29 Nov 2026, W6a, G15), NOT asserted: the 30-session
+ *   rich set (goals {15,25,35,45,60} × offsets 0..2 × loads
+ *   {OPTIMAL, FATIGUED}) carries one personalised exercise, one repo unit
+ *   (Pareto, 0 steps done, non-blank controlledPrompt), 3 SRS cards
+ *   (retrievability 75), one media mission, one gate-passing authentic
+ *   listening mission and one writing prompt, on top of the sparse
+ *   fixture's probe + reading. Base EVPMs on availableBeats (OPTIMAL,
+ *   mastery 0.75, from StintSequenceOptimizer source at HEAD a61460ff):
+ *   probe 20.8, reading 20.0, listening 21.0, writing 22.0, personalised
+ *   speaking 26.2, personalised listening 28.6, media 24.1, repo unit
+ *   30.8, precision 25.5, SRS 18.08, discussion 17.8 — ten rivals above
+ *   discussion against a cut of 4–7. Under FATIGUED the load multipliers
+ *   apply at candidate construction (probe ×0.90 → 18.72, the lowest
+ *   rival; reading/listening/writing carry no multiplier), so at least
+ *   nine rivals stay above discussion in both loads. The rank-below-cut
+ *   assertion below is therefore safe in both loads — but the SELECT rate
+ *   itself is NOT asserted: the guaranteed slot can be defeated
+ *   downstream by applyPhaseBudgets / JourneyComposer, so the rate is
+ *   genuinely unknown until CI runs this fixture (see the println-only
+ *   test). Earlier estimates in this comment (repo ~26.6, precision
+ *   ~22.9) were low; the corrected values above leave the rank
+ *   conclusion unchanged.
  * - Offer-rule change (28 Nov 2026, StintSequenceOptimizer): a targeted
  *   guaranteed Discussion slot mirroring the Discover slot — swaps the
  *   discussion beat in for the lowest-EVPM non-urgent selected beat, only in
@@ -77,6 +110,9 @@ import org.junit.Test
  *   keep pure EVPM competition by design)
  * - select rate by completed-topic set (guaranteed tier): none ___% /
  *   first-complete ___% / all-complete ___% (expected equal)
+ * - RICH set (30 sessions): offer rate ___% (expected 100%) / select rate
+ *   ___% (MEASURED, not asserted — see above) / rivals-above-cut per
+ *   session ___ (expected >= cut in every session)
  */
 class DiscussionProducerFiringTest {
 
@@ -147,13 +183,266 @@ class DiscussionProducerFiringTest {
             archetype = ErrorArchetype.MOOD_MODALITY, visualDiagram = VisualDiagramType.KONJUNKTIV_SPECTRUM
         )
 
+        // ---- G15 rich fixtures (29 Nov 2026, W6a) ----
+        // One of each rival type, with values chosen so every rival's base
+        // EVPM is computable from StintSequenceOptimizer source (see the file
+        // header): personalised listening 28.6 / speaking 26.2 (track GENERAL
+        // matches selectedTrack, nothing done yet, mastery 0.75), media 24.1
+        // (fresh, track match), repo unit 30.8 + precision 25.5 (Pareto, 0
+        // steps done, roiScore 50, non-blank controlledPrompt), SRS 18.08
+        // (3 cards, retrievability 75, no lapses, not AI-generated), writing
+        // 22.0, authentic listening 21.0, reading 20.0, probe 20.8.
+        private fun richPersonalized() = PrioritizedPersonalizedExercise(
+            exercise = PersonalizedExercise(
+                id = "rich_pers_1",
+                scenarioFamilyId = "rich_family",
+                title = "Spontan reagieren im Teammeeting",
+                skill = "SPONTANEOUS_SPEAKING",
+                subskill = "Spontane Stellungnahme",
+                context = "GENERAL",
+                subRegister = "neutral",
+                difficulty = "C1",
+                visualSceneType = VisualSceneType.MULTI_SPEAKER_TABLE,
+                learningObjective = "Auf eine unerwartete Frage im Meeting frei und präzise reagieren.",
+                germanInput = "Die Deadline wurde um eine Woche vorgezogen. Was schlagen Sie vor?",
+                audioRequirements = AudioDeliverySpec(
+                    deliveryStyle = "Mehrsprecher-Dialog",
+                    speakerCount = 2,
+                    regionalVariety = "Standarddeutsch",
+                    ttsDisclosure = "KI-Stimmen",
+                    nativeAudioAsset = ""
+                ),
+                speakers = listOf(
+                    SpeakerPersona(
+                        name = "Leiterin", role = "Projektleitung",
+                        personality = "sachlich", variety = "Standarddeutsch"
+                    )
+                ),
+                transcriptTurns = listOf(
+                    TranscriptTurn(
+                        speaker = "Leiterin",
+                        line = "Die Deadline wurde um eine Woche vorgezogen.",
+                        cue = "Ankündigung"
+                    )
+                ),
+                transcript = "Leiterin: Die Deadline wurde um eine Woche vorgezogen.",
+                connectedSpeechReductions = listOf(
+                    SpeechReductionPair(spoken = "hamwer", standard = "haben wir", note = "Reduktion im schnellen Sprechen")
+                ),
+                vocabulary = listOf("die Deadline", "vorziehen"),
+                usefulExpressions = listOf("Wenn ich das richtig verstehe, …"),
+                grammarPatterns = listOf("Konjunktiv II für Vorschläge"),
+                comprehensionTasks = listOf(
+                    ComprehensionProbe(
+                        type = "COMPREHENSION",
+                        question = "Was wurde vorgezogen?",
+                        options = listOf("Die Deadline", "Das Meeting", "Das Budget"),
+                        correctIndex = 0,
+                        acceptableInterpretations = listOf("Die Deadline wurde vorgezogen.")
+                    )
+                ),
+                speakingTask = "Reagiere spontan: Schlage eine Lösung vor und begründe sie in zwei Sätzen.",
+                interactionTask = "Stelle eine Rückfrage zur neuen Deadline.",
+                expectedResponseCharacteristics = listOf("Vorschlag", "Begründung"),
+                understandableBaseline = UnderstandableBaseline(
+                    userPhrase = "Ich denke, wir schaffen das.", verdict = "verständlich"
+                ),
+                acceptableAlternatives = listOf(
+                    RegisterAlternative(
+                        register = "neutral",
+                        text = "Ich schlage vor, wir priorisieren die Kernaufgaben neu."
+                    )
+                ),
+                errorClassifications = listOf("Register"),
+                correctionGuidance = "Formuliere den Vorschlag mit Konjunktiv II.",
+                transferTask = "Übertrage den Vorschlag auf ein anderes Meeting.",
+                delayedRetrievalTarget = "Ich schlage vor, …",
+                reviewSchedule = "SRS"
+            ),
+            familyTitle = "Teammeeting",
+            priorityScore = 80f,
+            blindListeningDone = false,
+            spontaneousSpeakingDone = false,
+            transferDone = false
+        )
+
+        private fun richRepoUnit() = PrioritizedRepoUnit(
+            unit = RepoCurriculumUnit(
+                id = "rich_unit_1",
+                stage = 1,
+                stageTitle = "Stufe 1",
+                title = "Nominalisierung im Bericht",
+                objectives = listOf("Nominalisierungen sicher bilden"),
+                contexts = mapOf(ContextTrack.GENERAL to "Berichtswesen im Team"),
+                prerequisites = emptyList(),
+                mappedPillar = C1Pillar.NOMINALISIERUNG,
+                content = RepoUnitContent(
+                    reading = "Ausführlicher Lesetext zur Nominalisierung im Berichtswesen mit genügend Inhalt für eine C1-Lektüre.",
+                    listening = "Hörtext zur Nominalisierung.",
+                    expressions = listOf("zur Kenntnis nehmen"),
+                    grammar = "Nominalisierung: Verb → Nomen.",
+                    question = "Was ist Nominalisierung?",
+                    options = listOf("Verb → Nomen", "Nomen → Verb", "Adjektiv → Verb", "Keine Umformung"),
+                    correctOption = 0,
+                    explanation = "Nominalisierung bildet aus Verben Nomen.",
+                    controlledPrompt = "Formuliere den Satz mit einer Nominalisierung neu: Man muss den Bericht prüfen.",
+                    controlledModel = "Die Prüfung des Berichts ist erforderlich.",
+                    speaking = "Diskutiere Nominalisierungen im Bericht.",
+                    interaction = "Frage nach der Nominalisierung.",
+                    writing = "Schreibe einen kurzen Bericht mit Nominalisierungen.",
+                    transfer = "Übertrage die Nominalisierung auf eine E-Mail.",
+                    feedback = "Achte auf die korrekte Kasusendung."
+                ),
+                visualDeck = null,
+                bookBridge = null,
+                listeningEpisode = null
+            ),
+            masteryPercent = 40,
+            roiScore = 50f,
+            isParetoVital20 = true,
+            targetDifficultyTier = 2,
+            visualDone = false,
+            puzzleDone = false,
+            bookDone = false,
+            situationDone = false,
+            completedStepsCount = 0,
+            statusBadge = "rich-fixture"
+        )
+
+        private fun richSrsCards(): List<PrioritizedSrsCard> = listOf("a", "b", "c").map { suffix ->
+            PrioritizedSrsCard(
+                card = C1VocabCard(
+                    id = "rich_srs_$suffix",
+                    pillar = C1Pillar.NOMEN_VERB,
+                    expression = "zur Kenntnis nehmen",
+                    grammarTag = "Nomen-Verb-Verbindung",
+                    register = "formal",
+                    meaningEn = "to take note of",
+                    exampleDe = "Ich nehme Ihren Hinweis zur Kenntnis.",
+                    trapWarning = "Nicht mit 'wissen' verwechseln.",
+                    visualHint = "Notiz",
+                    diagramType = VisualDiagramType.KONJUNKTIV_SPECTRUM
+                ),
+                state = null,
+                isDue = true,
+                retrievabilityPercent = 75,
+                roiScore = 50f,
+                priorityScore = 50f,
+                controllerTag = "rich-fixture"
+            )
+        }
+
+        private fun richMediaMission() = MediaImmersionMission(
+            id = "rich_media_1",
+            title = "Tagesschau: KI in der Medizin",
+            sourceName = "Tagesschau",
+            sourceType = "PODCAST_EPISODE",
+            podcastFeedId = "tagesschau_100s",
+            externalUrl = "https://www.tagesschau.de/",
+            contextTrack = ContextTrack.GENERAL,
+            mappedPillar = C1Pillar.SATZGEFUEGE,
+            difficulty = "C1",
+            goetheExamPartTag = "Hören Teil 2",
+            listeningMissionDe = "Höre den Beitrag und notiere die Kernaussagen.",
+            keyCollocationsToCatch = listOf("zur Kenntnis nehmen"),
+            spokenFeaturesNoteDe = "Schnelles Sprechen, Reduktionen.",
+            checkQuestionDe = "Was ist die Kernaussage?",
+            checkOptions = listOf("A", "B", "C"),
+            correctOptionIndex = 0,
+            checkExplanationDe = "Die Kernaussage steht im ersten Satz.",
+            activeReactionPromptDe = "Reagiere spontan auf den Beitrag.",
+            sampleSovereignReactionDe = "Ich finde, …"
+        )
+
+        // Gate-passing by construction (ContentTrustGate): verified source,
+        // audio on an allowlisted publisher host, PUBLISHER transcript that
+        // is non-blank, segment end after start. The listening beat falls
+        // back to the trust-gated pool even when the mission is not
+        // lesson-eligible, so no eligibility assumption is needed here.
+        private fun richListeningMission() = AuthenticListeningMission(
+            id = "rich_listen_1",
+            title = "Deutschlandfunk: KI in der Medizin",
+            sourceName = "Deutschlandfunk",
+            sourceType = "PODCAST_EPISODE",
+            authenticityVerified = true,
+            podcastFeedId = "",
+            externalUrl = "https://www.deutschlandfunk.de/",
+            audioUrl = "https://podcast-mp3.dradio.de/rich-fixture.mp3",
+            segmentStartSec = 0,
+            segmentEndSec = 120,
+            contextTrack = ContextTrack.GENERAL,
+            mappedPillar = C1Pillar.SATZGEFUEGE,
+            difficulty = "C1",
+            goetheExamPartTag = "Hören Teil 2",
+            listeningMissionDe = "Höre den Beitrag und notiere die Kernaussagen.",
+            keyCollocationsToCatch = listOf("zur Kenntnis nehmen"),
+            spokenFeaturesNoteDe = "Schnelles Sprechen.",
+            comprehensionProbes = listOf(quiz("rich_probe_1", C1Pillar.SATZGEFUEGE)),
+            speakingReactionPromptDe = "Reagiere spontan auf den Beitrag.",
+            writingTransferPromptDe = "Fasse den Beitrag schriftlich zusammen.",
+            transcriptDe = "Ausführliches Transkript des Beitrags zur KI in der Medizin.",
+            transcriptEn = "Transcript of the segment on AI in medicine.",
+            transcriptOrigin = "PUBLISHER",
+            publishedAt = 0L
+        )
+
+        private fun richWritingPrompt() = WritingPromptSpec(
+            id = "rich_write_1",
+            goethePart = "Schreiben Teil 1",
+            topic = "KI in der Medizin",
+            promptDe = "Nehmen Sie Stellung zur Frage, ob KI in der Medizin stärker reguliert werden sollte.",
+            requiredRegister = "formal",
+            minWords = 220,
+            targetCollocations = listOf("zur Kenntnis nehmen"),
+            trapCollocations = listOf("falsche Kollokation"),
+            modelResponse = "Modellantwort zur KI in der Medizin.",
+            rubricVersion = "v1",
+            contextTrack = ContextTrack.GENERAL,
+            difficulty = "C1"
+        )
+
+        /** The 30-session rich set (G15): goals × offsets × loads. */
+        private val RICH_SESSION_SET: List<SessionCase> by lazy {
+            val cases = mutableListOf<SessionCase>()
+            for (goal in listOf(15, 25, 35, 45, 60)) {
+                for (offset in 0..2) {
+                    for (load in listOf(CognitiveLoadLevel.OPTIMAL, CognitiveLoadLevel.FATIGUED)) {
+                        cases += SessionCase(
+                            goalMinutes = goal,
+                            stintOffset = offset,
+                            completedTopicIds = emptySet(),
+                            load = load,
+                            plan = buildPlan(
+                                goalMinutes = goal,
+                                stintOffset = offset,
+                                cognitiveLoad = load,
+                                rich = true
+                            )
+                        )
+                    }
+                }
+            }
+            cases
+        }
+
+        /** The optimizer's top-N cut, mirrored here so the test can name it. */
+        private fun targetSectorCount(goalMinutes: Int): Int = when {
+            goalMinutes <= 8 -> 2
+            goalMinutes <= 12 -> 3
+            goalMinutes <= 18 -> 4
+            goalMinutes <= 28 -> 5
+            goalMinutes <= 38 -> 6
+            else -> 7
+        }
+
         private fun buildPlan(
             goalMinutes: Int = 35,
             stintOffset: Int = 0,
             completedDiscussionTopicIds: Set<String> = emptySet(),
             cognitiveLoad: CognitiveLoadLevel = CognitiveLoadLevel.OPTIMAL,
             strategyMode: ControllerStrategyMode = ControllerStrategyMode.BALANCED_GROWTH,
-            mastery: Float = 0.75f
+            mastery: Float = 0.75f,
+            rich: Boolean = false
         ) = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = goalMinutes,
             calibrated = true,
@@ -163,19 +452,20 @@ class DiscussionProducerFiringTest {
             cognitiveLoad = cognitiveLoad,
             translationRiskDetected = false,
             strategyMode = strategyMode,
-            prioritizedPersonalized = emptyList(),
-            prioritizedRepoUnits = emptyList(),
-            orderedSrs = emptyList(),
+            prioritizedPersonalized = if (rich) listOf(richPersonalized()) else emptyList(),
+            prioritizedRepoUnits = if (rich) listOf(richRepoUnit()) else emptyList(),
+            orderedSrs = if (rich) richSrsCards() else emptyList(),
             activeQuizPool = listOf(quiz("q1", C1Pillar.KONJUNKTIV)),
             footballList = emptyList(),
             mediationList = emptyList(),
             selectedTrack = ContextTrack.GENERAL,
             stintOffset = stintOffset,
+            mediaMissions = if (rich) listOf(richMediaMission()) else emptyList(),
             declaredInterestTopics = emptySet(),
             authenticLessonBeats = emptyList(),
             readingPassages = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
-            authenticListeningMissions = emptyList(),
-            writingPrompts = emptyList(),
+            authenticListeningMissions = if (rich) listOf(richListeningMission()) else emptyList(),
+            writingPrompts = if (rich) listOf(richWritingPrompt()) else emptyList(),
             coachAdjustments = CoachAdjustments(),
             completedDiscussionTopicIds = completedDiscussionTopicIds
         )
@@ -327,5 +617,93 @@ class DiscussionProducerFiringTest {
         }
         println("[DiscussionProducerFiring] SELECT rate, EXAM_SPRINT + mastery 0.40: ${rate(selected, total)}")
         assertEquals("Exam sprint / low mastery must not drop the discussion beat", total, selected)
+    }
+
+    // ---- G15 rich set (29 Nov 2026, W6a) ----
+    // The rich set is the case the sparse family cannot make: the cut binds
+    // on EVPM, the discussion beat ranks below it on base EVPM, and only the
+    // guaranteed slot can select it. Offer + rank-below-cut + stamp are
+    // asserted; the SELECT rate is MEASURED via println and deliberately NOT
+    // asserted — the guarantee can be defeated downstream
+    // (applyPhaseBudgets / JourneyComposer), so the rate is genuinely
+    // unknown until CI runs this fixture, and prejudging it would fake the
+    // measurement (same convention as the 5-min test above).
+
+    @Test
+    fun `rich sessions offer the discussion beat in every session`() {
+        val total = RICH_SESSION_SET.size
+        val offered = RICH_SESSION_SET.count { isOffered(it.plan) }
+        println("[DiscussionProducerFiring] RICH OFFER rate over $total sessions: ${rate(offered, total)}")
+        assertEquals(
+            "The producer adds its beat to the candidate pool unconditionally, so it must be offered in every rich session too",
+            total, offered
+        )
+    }
+
+    @Test
+    fun `rich sessions rank the discussion beat below the top-N cut on base EVPM`() {
+        // availableBeats carry the candidate-construction EVPMs (pre-adaptive
+        // bonuses): ten rivals above discussion under OPTIMAL, at least nine
+        // under FATIGUED (lowest rival: probe 20.8 × 0.90 = 18.72), against a
+        // cut of 4–7. If this fails, the rich fixture is not rich — the
+        // discussion beat would make the cut on EVPM alone and the test
+        // below would measure the wrong thing.
+        for (case in RICH_SESSION_SET) {
+            val cut = targetSectorCount(case.goalMinutes)
+            val discussion = case.plan.availableBeats.first { it.discussionTopic != null }
+            val rivalsAbove = case.plan.availableBeats.count { it.evPerMinute > discussion.evPerMinute }
+            println(
+                "[DiscussionProducerFiring] RICH rank, goal=${case.goalMinutes} load=${case.load}: " +
+                    "rivals above discussion=$rivalsAbove cut=$cut discussion=${discussion.evPerMinute}"
+            )
+            assertTrue(
+                "Rich session (goal=${case.goalMinutes}, load=${case.load}) must rank the discussion beat " +
+                    "below the top-$cut cut on base EVPM: $rivalsAbove rivals above it, cut is $cut",
+                rivalsAbove >= cut
+            )
+        }
+    }
+
+    @Test
+    fun `every selected rich discussion beat is stamped DISCUSSION_MAP`() {
+        val selectedBeats = RICH_SESSION_SET.flatMap { it.plan.orderedBeats }.filter { it.discussionTopic != null }
+        val offeredBeats = RICH_SESSION_SET.flatMap { it.plan.availableBeats }.filter { it.discussionTopic != null }
+        assertTrue("The rich set must contain offered discussion beats at all", offeredBeats.isNotEmpty())
+        assertTrue(
+            "An offered-but-unselected rich discussion beat is still stamped DISCUSSION_MAP in the available list",
+            offeredBeats.all { it.visualSupport == VisualSupportKind.DISCUSSION_MAP }
+        )
+        // Selected beats are stamped too — but only if any were selected: an
+        // empty selection is a legitimate measurement outcome here (the
+        // downstream budgets may defeat the guarantee), not a failure, so the
+        // stamp check on selected beats is conditional on a non-empty set.
+        if (selectedBeats.isNotEmpty()) {
+            assertTrue(
+                "A selected rich discussion beat must carry the DISCUSSION_MAP stamp, never the speaking scaffold",
+                selectedBeats.all { it.visualSupport == VisualSupportKind.DISCUSSION_MAP }
+            )
+        }
+        println("[DiscussionProducerFiring] RICH stamped discussion beats: selected=${selectedBeats.size} offered=${offeredBeats.size}, all DISCUSSION_MAP")
+    }
+
+    @Test
+    fun `rich select rate is measured, not asserted`() {
+        val total = RICH_SESSION_SET.size
+        val selected = RICH_SESSION_SET.count { isSelected(it.plan) }
+        println("[DiscussionProducerFiring] RICH SELECT rate over $total sessions: ${rate(selected, total)} (MEASURED — no assertion: the guaranteed slot can be defeated downstream by applyPhaseBudgets / JourneyComposer, so the value is genuinely unknown until CI runs this fixture)")
+        for (goal in listOf(15, 25, 35, 45, 60)) {
+            val atGoal = RICH_SESSION_SET.filter { it.goalMinutes == goal }
+            val atGoalSelected = atGoal.count { isSelected(it.plan) }
+            println("[DiscussionProducerFiring] RICH SELECT rate at $goal min: ${rate(atGoalSelected, atGoal.size)}")
+        }
+        for (load in listOf(CognitiveLoadLevel.OPTIMAL, CognitiveLoadLevel.FATIGUED)) {
+            val atLoad = RICH_SESSION_SET.filter { it.load == load }
+            val atLoadSelected = atLoad.count { isSelected(it.plan) }
+            println("[DiscussionProducerFiring] RICH SELECT rate, load=$load: ${rate(atLoadSelected, atLoad.size)}")
+        }
+        // Deliberately NO assertion on the rich select rate: it is the
+        // measurement this test reports (see println above), and the value
+        // depends on the phase-budget / JourneyComposer path, not on the
+        // offer rule or the rank-below-cut premise asserted above.
     }
 }

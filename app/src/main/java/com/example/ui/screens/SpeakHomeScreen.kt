@@ -117,7 +117,6 @@ fun SpeakHomeScreen(
     )
     val contextHint = listOfNotNull(baseHint, wordReuseHint).joinToString(" ")
     val scrollState = rememberScrollState()
-    val coroutineScope = rememberCoroutineScope()
     val drillSummary = remember(pronunciationDrills) {
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
@@ -148,11 +147,96 @@ fun SpeakHomeScreen(
             title = "Sag es auf Deutsch.",
             subtitle = "Ein Gesprächspartner, der zuhört, nachfragt und dich nicht aus dem Gespräch reißt."
         )
-        DsGlowButton(
-            text = "Zum Live-Gespräch",
-            onClick = { coroutineScope.launch { scrollState.animateScrollTo(scrollState.maxValue) } },
-            modifier = Modifier.fillMaxWidth()
+        // §3.5 (29 Nov 2026, W6a): conversation FIRST, not last. Order is
+        // situation (who you talk to + what about, to what end) → what to
+        // respond to → speech recording as the primary control. The old
+        // "Zum Live-Gespräch" button only scrolled to a deck buried at the
+        // bottom of a card stack; it is deleted, and the conversation unit
+        // (personas + focus + live deck) moves here, directly under the header.
+        Text(
+            text = "LIVE-GESPRÄCH",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
         )
+
+        LiveRoleplayPersona.entries.chunked(2).forEach { personaRow ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+            ) {
+                personaRow.forEach { persona ->
+                    CategoryTile(
+                        persona = persona,
+                        selected = persona == voiceController.activePersona,
+                        onClick = { voiceController.selectPersona(persona) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                if (personaRow.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
+            color = palette.imprintStageBg
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                Icon(
+                    Icons.Rounded.GraphicEq,
+                    contentDescription = null,
+                    tint = palette.secondaryAccent
+                )
+                Text(
+                    text = "Dein Fokus",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.secondaryAccent
+                )
+                Text(
+                    text = objective,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.imprintStageText
+                )
+                Text(
+                    text = task?.evidenceSummaryDe
+                        ?: "Die nächste Übung richtet sich nach deinen bewerteten Ergebnissen.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.imprintStageSubtext
+                )
+            }
+        }
+
+        Text(
+            text = "Sprich — das Mikrofon ist die Steuerung. Antworte auf das, was dein Gegenüber sagt; der Verlauf baut sich von selbst auf, kein Protokoll zum Lesen.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
+            color = palette.cardSurface,
+            border = BorderStroke(1.dp, palette.borderStroke)
+        ) {
+            androidx.compose.foundation.layout.Column {
+            LiveVoiceRoleplayDeck(
+                liveController = voiceController,
+                scenarioContextHint = contextHint,
+                onSpeakWord = { word -> wordAudio.speakPhrase(word, speed = 0.85f) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(DsSpace.sm)
+            )
+                wordAudio.errorMessage?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
+                        modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
+                }
+            }
+        }
 
         Text(
             text = "Szenarien",
@@ -356,58 +440,9 @@ fun SpeakHomeScreen(
             }
         }
 
-        LiveRoleplayPersona.entries.chunked(2).forEach { personaRow ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-            ) {
-                personaRow.forEach { persona ->
-                    CategoryTile(
-                        persona = persona,
-                        selected = persona == voiceController.activePersona,
-                        onClick = { voiceController.selectPersona(persona) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                if (personaRow.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-            }
-        }
-
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.imprintStageBg
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                Icon(
-                    Icons.Rounded.GraphicEq,
-                    contentDescription = null,
-                    tint = palette.secondaryAccent
-                )
-                Text(
-                    text = "Dein Fokus",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.secondaryAccent
-                )
-                Text(
-                    text = objective,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.imprintStageText
-                )
-                Text(
-                    text = task?.evidenceSummaryDe
-                        ?: "Die nächste Übung richtet sich nach deinen bewerteten Ergebnissen.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.imprintStageSubtext
-                )
-            }
-        }
-
+        // §3.5 (29 Nov 2026, W6a): the conversation unit (personas + focus +
+        // live deck) now renders FIRST, directly under the header — it used
+        // to sit here, below every other card.
         RepairDrillCard()
 
         ListeningCard(
@@ -426,27 +461,9 @@ fun SpeakHomeScreen(
             onReset = onResetCoach
         )
 
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
-        ) {
-            androidx.compose.foundation.layout.Column {
-            LiveVoiceRoleplayDeck(
-                liveController = voiceController,
-                scenarioContextHint = contextHint,
-                onSpeakWord = { word -> wordAudio.speakPhrase(word, speed = 0.85f) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(DsSpace.sm)
-            )
-                wordAudio.errorMessage?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
-                        modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
-                }
-            }
-        }
+        // §3.5 (29 Nov 2026, W6a): the live deck used to render last, inside
+        // this Surface at the bottom of the screen. It now renders first,
+        // directly under the header; this Surface is deleted, not moved.
     }
 }
 
@@ -569,7 +586,7 @@ private fun NaturalnessCoachCard(
     DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
-            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach zeigt die wichtigsten 1–2 Punkte. " +
+            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach beurteilt deinen Satz aus vier Blickwinkeln — Grammatik, Natürlichkeit, Präzision, C1-Alternative — getrennt, nicht als eine Note. " +
                 "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation (§16).",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary
@@ -582,13 +599,73 @@ private fun NaturalnessCoachCard(
                     transfer = ""
                     stage = SpeakingReformulationLoop.Stage.FEEDBACK
                 }
-                SpeakingReformulationLoop.prioritize(guidance).forEach { issue ->
-                    Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text("PRIORITÄT · ${issue.labelDe}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                            Text(issue.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                        }
-                    }
+                // §3.5 (29 Nov 2026, W6a): focused correction + four separate
+                // concepts, never collapsed into one score. The learner's
+                // sentence sits beside the more natural formulation, with the
+                // differing element quoted. What the coach's data actually
+                // carries (NaturalnessGuidance): naturalness (unnaturalFormDe
+                // + whyDe) and register alternatives (options). Grammar is
+                // NOT assessed by this coach and precision only as
+                // understood / not understood — each row says so in its own
+                // words instead of inventing a verdict. Feedback comes AFTER
+                // the response: this card only renders once the learner has
+                // submitted a sentence.
+                val chosenOption = selected?.let { guidance.options.getOrNull(it) }
+                    ?: guidance.options.firstOrNull()
+                Text(
+                    "DEIN SATZ",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary
+                )
+                Text(
+                    state.utterance,
+                    style = DsReadingBody,
+                    color = palette.textPrimary
+                )
+                Text(
+                    "NATÜRLICHERE FASSUNG" + (chosenOption?.let { " · ${it.labelDe}" } ?: ""),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
+                Text(
+                    chosenOption?.textDe ?: "Wähle unten eine Fassung.",
+                    style = DsReadingBody,
+                    color = palette.textPrimary
+                )
+                if (guidance.unnaturalFormDe != null) {
+                    Text(
+                        "Der Unterschied: „${guidance.unnaturalFormDe}“ — genau diese Formulierung klingt unnatürlich.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                Text(
+                    "VIER BLICKWINKEL — KEINE NOTE",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.primaryAccent
+                )
+                listOf(
+                    "1 · Grammatisch richtig" to
+                        "Nicht geprüft: Dieser Coach hört, ob der Satz natürlich klingt. Ob er grammatisch richtig ist, sagt er nicht.",
+                    "2 · Natürlichkeit" to
+                        (guidance.unnaturalFormDe?.let { "„$it“ klingt verständlich, aber unnatürlich. ${guidance.whyDe}" } ?: guidance.whyDe),
+                    "3 · Präzision" to
+                        if (guidance.understoodIntent) "Deine Aussage war verständlich — die Absicht kam an."
+                        else "Deine Aussage war nicht eindeutig verständlich — die Absicht kam nicht an.",
+                    "4 · C1-Alternative" to
+                        (chosenOption?.let { "„${it.textDe}“ (${it.labelDe}) — die natürlichere Fassung. Wähle unten die Registerstufe, die zur Situation passt." }
+                            ?: "Wähle unten eine Fassung — jede ist eine natürlichere Alternative zu deinem Satz.")
+                ).forEach { (label, body) ->
+                    Text(
+                        label,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        body,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
                 }
                 guidance.options.forEachIndexed { index, option ->
                     val chosen = selected == index
@@ -700,6 +777,17 @@ private fun DiscussionCard(aiTopic: DiscussionTopic?, onGenerate: () -> Unit) {
             "Mehrere Perspektiven, keine vorgegebene Meinung. Wähle ein Thema und vertrete bewusst auch eine Gegenposition.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
         )
+        // §3.5 (29 Nov 2026, W6a): the SITUATION leads — the topic itself,
+        // large, before the map and the reply. The map (DiscussionMapCard,
+        // owned by DiscussionMap.kt) is what to respond to; the % demotion
+        // of its feedback head lives in that file, not this one (open, P5).
+        topic?.let { situationTopic ->
+            Text(
+                situationTopic.titleDe,
+                style = MaterialTheme.typography.headlineSmall,
+                color = palette.textPrimary
+            )
+        }
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             DiscussionEngine.topics.forEach { t ->
                 Surface(

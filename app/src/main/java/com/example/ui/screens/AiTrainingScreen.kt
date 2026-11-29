@@ -24,6 +24,7 @@ import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.SpectralReadingFamily
 
 /**
  * KI-Training (wired 25 Nov 2026): surfaces the previously unreachable
@@ -36,6 +37,15 @@ import com.example.ui.theme.LocalVibePalette
  * parameter, so the file did not compile at HEAD `a7ac5317` (unresolved
  * reference `:50`). The parameter is now declared (defaulted, so the
  * existing call site is unaffected).
+ *
+ * Redesign 29 Nov 2026 (W6a, directive §3.5): Üben rules — one task, one
+ * focus; feedback as a lesson, not a verdict (correct → WHY it works;
+ * wrong → the linguistic difference). Sprechen rules where the coach is
+ * conversational: the Socratic coach asks ONE question at a time and
+ * waits; it does not lecture in a bubble. [TutorStreamUiState] holds a
+ * single current turn (no turn history exists), so there is no chat wall
+ * to delete — the change is presentational: one focused coach turn as
+ * the centrepiece, the answer field beneath it, waiting.
  */
 @Composable
 fun AiTrainingScreen(
@@ -91,11 +101,18 @@ fun AiTrainingScreen(
                         DsGhostAction(text = "Neue Drills generieren", onClick = onGenerateDrills)
                     } else {
                         Text(
-                            "Aufgabe ${arena.questionNumber}/${arena.totalQuestions} · ${arena.correctInSession} richtig",
+                            "Aufgabe ${arena.questionNumber}/${arena.totalQuestions}",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.accentFor(DsMood.PRIMARY)
                         )
-                        Text(item.promptDe, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        // One task, one focus (§3.5): the German prompt is the
+                        // centrepiece; the session tally is a quiet line, not
+                        // a score to chase.
+                        Text(
+                            item.promptDe,
+                            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
+                            color = palette.textPrimary
+                        )
                         if (item.contextSnippet.isNotBlank()) {
                             Text(item.contextSnippet, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
@@ -121,6 +138,16 @@ fun AiTrainingScreen(
                             }
                         }
                         if (arena.isSubmitted) {
+                            // Feedback is a lesson, not a verdict (§3.5): the
+                            // explanation says WHY the correct form works, in
+                            // the sentence's own terms — the ✓/✗ marking above
+                            // already shows the learner's form against the
+                            // correct one.
+                            Text(
+                                "WARUM DAS STIMMT",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.accentFor(DsMood.PRIMARY)
+                            )
                             Text(item.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             DsGlowButton(text = "Weiter", onClick = onAdvanceArena, mood = DsMood.PRIMARY)
                         } else if (arena.selectedOptionIndex != null) {
@@ -136,17 +163,36 @@ fun AiTrainingScreen(
         }
 
         // ---- Socratic tutor ----
+        // §3.5 (29 Nov 2026, W6a): one question at a time, and the coach
+        // waits. The coach's current turn is the centrepiece — a single
+        // question to answer, not a lecture in a bubble — and the input
+        // beneath it is the learner's answer, not a chat box. The state
+        // holds one turn only, so nothing scrolls away into a history.
         DsCard {
             DsSectionHeader(title = "FRAG DEN COACH")
             when (val t = tutorState) {
                 is TutorStreamUiState.Idle -> Text(
-                    "Frag alles zu deinen Fehlern, Grammatik oder Strategie — der Coach antwortet mit Begründung, nicht nur mit Lösung.",
+                    "Stell eine Frage zu deinen Fehlern, Grammatik oder Strategie — der Coach antwortet mit einer Gegenfrage, nicht mit einem Vortrag. Antworte, dann fragt er weiter.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
                 is TutorStreamUiState.Loading -> Text("Der Coach denkt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                is TutorStreamUiState.Streaming -> Text(t.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                is TutorStreamUiState.Success -> Text(t.text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                is TutorStreamUiState.Streaming -> {
+                    Text(
+                        "DIE FRAGE DES COACHS",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                    Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
+                }
+                is TutorStreamUiState.Success -> {
+                    Text(
+                        "DIE FRAGE DES COACHS",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                    Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
+                }
                 is TutorStreamUiState.Error -> Text(t.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
             }
             var question by remember { mutableStateOf("") }
@@ -154,11 +200,11 @@ fun AiTrainingScreen(
                 value = question,
                 onValueChange = { question = it },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Deine Frage an den Coach …") },
+                placeholder = { Text("Deine Antwort …") },
                 textStyle = MaterialTheme.typography.bodyMedium
             )
             DsGlowButton(
-                text = "Senden",
+                text = "Antworten",
                 onClick = {
                     onAskCoach(question.trim())
                     question = ""
