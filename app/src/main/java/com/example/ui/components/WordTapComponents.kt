@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,6 +85,9 @@ fun TappableGermanText(
     // Tap = single word; long-press = auto-extended collocation (governing
     // phrase around the tapped token, per GermanWordTapTargets.phraseAround).
     val highlightAccent = LocalVibePalette.current.primaryAccent
+    // The pointerInput block restarts only when `text` changes, so the
+    // callback must always read the latest lambda (P2-17).
+    val currentOnWordTapped by rememberUpdatedState(onWordTapped)
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
     val body = remember(text, highlightedWords, highlightAccent) {
         if (highlightedWords.isEmpty()) AnnotatedString(text) else buildAnnotatedString {
@@ -105,7 +111,7 @@ fun TappableGermanText(
             detectWordTapGestures(
                 text = text,
                 layoutResult = { layoutResult },
-                onWordTapped = onWordTapped
+                onWordTapped = { word, sentence -> currentOnWordTapped(word, sentence) }
             )
         }
     )
@@ -231,32 +237,36 @@ private fun fireWordPress(
     onWordTapped: (word: String, sentence: String) -> Unit
 ) {
     val offset = layoutResult()?.getOffsetForPosition(position) ?: return
+    // Parse the token list once per press and reuse it: `at` and
+    // `nearestTapTarget` used to re-parse the whole text on every tap (P2-17).
+    val targets = GermanWordTapTargets.inText(text)
+    val atTarget = targets.firstOrNull { offset >= it.start && offset < it.endExclusive }
     if (phrase) {
         // Long-press: governing phrase when one extends, else the single
         // word itself (GermanWordTapTargets documents this fallback; the
         // old handler stayed silent when nothing extended).
         val found = GermanWordTapTargets.phraseAround(text, offset)
-            ?: GermanWordTapTargets.at(text, offset)?.word
-            ?: nearestTapTarget(text, offset)?.word
+            ?: atTarget?.word
+            ?: nearestTapTarget(targets, offset)?.word
         found?.let { onWordTapped(it, GermanWordTapTargets.sentenceAt(text, offset)) }
         return
     }
-    val target = GermanWordTapTargets.at(text, offset)
-        ?: nearestTapTarget(text, offset)
+    val target = atTarget
+        ?: nearestTapTarget(targets, offset)
     target?.let { onWordTapped(it.word, GermanWordTapTargets.sentenceAt(text, offset)) }
 }
 
 /**
  * Nearest tap target within two characters of [offset], or null when no token
  * is near. `GermanWordTapTargets.at` already covers offsets inside a token;
- * this only rescues the hairline gaps at word edges.
+ * this only rescues the hairline gaps at word edges. Takes the token list
+ * parsed once per press instead of re-parsing the whole text (P2-17).
  */
 private fun nearestTapTarget(
-    text: String,
+    targets: List<WordTapTarget>,
     offset: Int,
     radius: Int = 2
 ): WordTapTarget? {
-    val targets = GermanWordTapTargets.inText(text)
     if (targets.isEmpty()) return null
     return targets.minByOrNull { target ->
         minOf(
@@ -272,8 +282,19 @@ private fun nearestTapTarget(
 }
 
 /**
+ * Display label for a meaning's provenance code: known `AI_*` codes are
+ * model-assisted glosses and say "KI-generiert"; anything else is shown
+ * verbatim, so a future dictionary/verified source is never mislabelled
+ * as AI-generated (P2-18).
+ */
+internal fun wordMeaningProvenanceLabel(provenance: String): String =
+    if (provenance.startsWith("AI_")) "KI-generiert" else provenance
+
+/**
  * Editorial bottom sheet for a tapped word: model-assisted contextual gloss,
  * saved only via the explicit CTA (contract: never auto-save, never guess).
+ * [onRetry] re-runs the lookup for the failed word when provided; without
+ * it the Failed state has no retry action.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -283,12 +304,14 @@ fun WordMeaningSheet(
     onDismiss: () -> Unit,
     sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
     onTranslateSentence: (() -> Unit)? = null,
-    onSpeakWord: ((String) -> Unit)? = null
+    onSpeakWord: ((String) -> Unit)? = null,
+    onRetry: (() -> Unit)? = null
 ) {
     if (state == WordLookupUiState.Idle) return
     val palette = LocalVibePalette.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        dragHandle = { BottomSheetDefaults.DragHandle() },
         containerColor = palette.cardSurface
     ) {
         Column(
@@ -303,17 +326,18 @@ fun WordMeaningSheet(
                 is WordLookupUiState.Loading -> {
                     // Same editorial frame as the ready state, skeleton pulsing
                     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-                    val alpha = if (reducedMotion) {
-                        0.6f
-                    } else {
-                        val pulse = rememberInfiniteTransition(label = "sheet-loading")
-                        pulse.animateFloat(
-                            initialValue = 0.35f,
-                            targetValue = 0.9f,
-                            animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-                            label = "sheet-pulse"
-                        ).value
-                    }
+                    // The transition is created unconditionally and only the
+                    // animated value is gated: a remember below the
+                    // reduced-motion branch would shift slots if the flag
+                    // ever flipped at runtime (P2-5).
+                    val pulse = rememberInfiniteTransition(label = "sheet-loading")
+                    val pulseAlpha by pulse.animateFloat(
+                        initialValue = 0.35f,
+                        targetValue = 0.9f,
+                        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+                        label = "sheet-pulse"
+                    )
+                    val alpha = if (reducedMotion) 0.6f else pulseAlpha
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -369,6 +393,20 @@ fun WordMeaningSheet(
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textSecondary
                     )
+                    // Retry re-runs the lookup for the failed word; the
+                    // call site supplies it (P2-18). Without a retry
+                    // callback the sheet offers none — dismissing and
+                    // re-tapping the word is the only way back.
+                    onRetry?.let { retry ->
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clickable { retry() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
+                        }
+                    }
                 }
                 is WordLookupUiState.Ready -> {
                     val meaning = state.meaning
@@ -402,8 +440,17 @@ fun WordMeaningSheet(
                         if (meaning.registerDe.isNotBlank()) {
                             DsPill(text = meaning.registerDe, mood = DsMood.NEUTRAL)
                         }
+                        // The provenance is a code ("AI_CONTEXTUAL_GLOSS_V1",
+                        // "AI_NATURALNESS_COACH_V1", ...): known AI codes say
+                        // "KI-generiert", anything else is shown verbatim so
+                        // a future dictionary/verified source is never
+                        // mislabelled as AI-generated (P2-18).
                         if (meaning.provenance.isNotBlank()) {
-                            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+                            val aiProvenance = meaning.provenance.startsWith("AI_")
+                            DsPill(
+                                text = wordMeaningProvenanceLabel(meaning.provenance),
+                                mood = if (aiProvenance) DsMood.GOLD else DsMood.NEUTRAL
+                            )
                         }
                     }
                     Text(
@@ -453,9 +500,13 @@ fun WordMeaningSheet(
                             // source sentence, on demand (never auto-fetched).
                             if (sentenceTranslationState != null && onTranslateSentence != null) {
                                 when (val ts = sentenceTranslationState) {
-                                    null -> Unit
                                     is com.example.ui.SentenceTranslationUiState.Hidden -> {
-                                        Box(Modifier.clickable { onTranslateSentence() }) {
+                                        Box(
+                                            modifier = Modifier
+                                                .heightIn(min = 48.dp)
+                                                .clickable { onTranslateSentence() },
+                                            contentAlignment = Alignment.Center
+                                        ) {
                                             DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
                                         }
                                     }
@@ -487,7 +538,12 @@ fun WordMeaningSheet(
                                             style = MaterialTheme.typography.labelMedium,
                                             color = palette.textSecondary
                                         )
-                                        Box(Modifier.clickable { onTranslateSentence() }) {
+                                        Box(
+                                            modifier = Modifier
+                                                .heightIn(min = 48.dp)
+                                                .clickable { onTranslateSentence() },
+                                            contentAlignment = Alignment.Center
+                                        ) {
                                             DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
                                         }
                                     }
@@ -504,7 +560,12 @@ fun WordMeaningSheet(
                     }
                     // Hear the word: German TTS, same controller family as the dialogues
                     if (onSpeakWord != null) {
-                        Box(Modifier.clickable { onSpeakWord(meaning.lemma) }) {
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clickable { onSpeakWord(meaning.lemma) },
+                            contentAlignment = Alignment.Center
+                        ) {
                             DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)
                         }
                     }
