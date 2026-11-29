@@ -142,9 +142,13 @@ fun Modifier.tactilePressScale(
 ): Modifier = composed {
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
+    // Reduced motion (29 Nov 2026, lane E): the press snaps to the pressed
+    // scale instead of springing — feedback, not decoration, so the state
+    // still changes, just without the motion.
+    val reducedMotion = LocalReducedMotion.current
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = spring(
+        animationSpec = if (reducedMotion) tween(0) else spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
         ),
@@ -256,6 +260,9 @@ fun SegmentedPillMenu(
     val haptic = LocalHapticFeedback.current
     val count = options.size.coerceAtLeast(1)
     val safeIndex = selectedIndex.coerceIn(0, count - 1)
+    // Reduced motion (29 Nov 2026, lane E): the indicator and label colours
+    // jump to the selected segment instead of sliding / cross-fading.
+    val reducedMotion = LocalReducedMotion.current
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -273,7 +280,7 @@ fun SegmentedPillMenu(
             val segmentWidth = maxWidth / count
             val indicatorOffset by animateDpAsState(
                 targetValue = segmentWidth * safeIndex,
-                animationSpec = spring(
+                animationSpec = if (reducedMotion) tween(0) else spring(
                     dampingRatio = Spring.DampingRatioNoBouncy,
                     stiffness = Spring.StiffnessMediumLow
                 ),
@@ -294,7 +301,7 @@ fun SegmentedPillMenu(
                     val selected = idx == safeIndex
                     val textColor by animateColorAsState(
                         targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
-                        animationSpec = tween(220, easing = FastOutSlowInEasing),
+                        animationSpec = tween(reducedDuration(reducedMotion, 220), easing = FastOutSlowInEasing),
                         label = "segLabel_$idx"
                     )
                     Box(
@@ -333,7 +340,7 @@ data class DockDestinationSpec(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
     val testTag: String,
-    /** Quiet lime dot for a daily-return signal (e.g. reviews due). */
+    /** Quiet gold dot for a daily-return signal (e.g. reviews due). */
     val badge: Boolean = false
 )
 
@@ -350,6 +357,9 @@ fun FloatingDockNavigationBar(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val activeIdx = destinations.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
+    // Reduced motion (29 Nov 2026, lane E): the active pill and label tints
+    // switch instantly instead of cross-fading over 220–240 ms.
+    val reducedMotion = LocalReducedMotion.current
 
     // Docked editorial bar (26 Nov 2026 redesign, Instinct): edge-to-edge surface,
     // accent hairline on top, icon sits in a pill indicator, label always visible.
@@ -384,17 +394,17 @@ fun FloatingDockNavigationBar(
                 val selected = idx == activeIdx
                 val pillAlpha by animateFloatAsState(
                     targetValue = if (selected) 1f else 0f,
-                    animationSpec = tween(240),
+                    animationSpec = tween(reducedDuration(reducedMotion, 240)),
                     label = "dockPill_$idx"
                 )
                 val itemTint by animateColorAsState(
                     targetValue = if (selected) palette.onPrimaryAccent else palette.textSecondary,
-                    animationSpec = tween(220),
+                    animationSpec = tween(reducedDuration(reducedMotion, 220)),
                     label = "dockTint_$idx"
                 )
                 val labelTint by animateColorAsState(
                     targetValue = if (selected) palette.textPrimary else palette.textSecondary,
-                    animationSpec = tween(220),
+                    animationSpec = tween(reducedDuration(reducedMotion, 220)),
                     label = "dockLabel_$idx"
                 )
                 Column(
