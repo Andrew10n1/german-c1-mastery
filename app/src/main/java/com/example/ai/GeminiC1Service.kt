@@ -879,7 +879,9 @@ class GeminiC1Service(
         }
         Result.success(
             com.example.domain.engine.DiscussionTopic(
-                id = "ai-${System.currentTimeMillis()}",
+                // D-25: a UUID, not the wall clock — two topics generated in the
+                // same millisecond used to get the same id.
+                id = "ai-${UUID.randomUUID()}",
                 titleDe = titleDe,
                 perspectives = perspectives,
             )
@@ -926,7 +928,14 @@ class GeminiC1Service(
         val json = JSONObject(jsonClient(AiTask.COACH_CONVERSATION, simulationTurnSchema).generate(request))
         val line = requiredString(json, "characterLineDe")
         val unexpected = json.optString("unexpectedDevelopmentDe").trim().ifBlank { null }
-        val isFinal = requiredBoolean(json, "isFinal")
+        val modelIsFinal = requiredBoolean(json, "isFinal")
+        // D-26: the contract is "isFinal is true only on turn 4" — the correct
+        // value is known locally, so a model that disagrees is corrected (with a
+        // warning) instead of ending the simulation early or overrunning turn 4.
+        val isFinal = turnNumber == 4
+        if (modelIsFinal != isFinal) {
+            Log.w(TAG, "Simulation turn $turnNumber reported isFinal=$modelIsFinal; using $isFinal.")
+        }
         Result.success(
             com.example.domain.engine.SimulationTurn(
                 turnNumber = turnNumber,
@@ -1003,9 +1012,12 @@ class GeminiC1Service(
         }
 
         val candidatePayload = org.json.JSONArray().apply {
-            items.forEach { item ->
+            // D-04: each candidate carries its index, so the reviewer can name it
+            // back instead of the prompt asking for a field that does not exist.
+            items.forEachIndexed { index, item ->
                 put(
                     JSONObject()
+                        .put("index", index)
                         .put("promptDe", item.promptDe)
                         .put("contextSnippet", item.contextSnippet)
                         .put("options", org.json.JSONArray(item.options))
@@ -1028,7 +1040,7 @@ class GeminiC1Service(
             $readingReview
             Reject ambiguous items, register mismatches, malformed German, and any item with zero or multiple defensible answers.
             Return exactly one review for every input index, preserving the index, with fields
-            grammarCorrect, idiomaticGerman, naturalness, registerAppropriate, c1Relevant,
+            index, grammarCorrect, idiomaticGerman, naturalness, registerAppropriate, c1Relevant,
             plausibleDistractors, explanationQuality, answerSupportedByPassage,
             defensibleAnswerCount, bestAnswerIndex, and issues.
             Judge explanationQuality from the candidate's German and English explanations and trap note.
@@ -1047,7 +1059,9 @@ class GeminiC1Service(
         val gateChecksByIndex = mutableMapOf<Int, String>()
         for (reviewPosition in 0 until reviews.length()) {
             val review = reviews.getJSONObject(reviewPosition)
-            val index = requiredInteger(review, "index", 0, items.lastIndex)
+            // D-04: `index` is now named in the prompt and carried in the payload,
+            // but a review that omits it still parses — the array position is the index.
+            val index = if (review.has("index")) requiredInteger(review, "index", 0, items.lastIndex) else reviewPosition
             if (!seen.add(index)) throw IllegalStateException("Independent reviewer duplicated drill $index.")
             val issues = review.getJSONArray("issues")
             val issueText = (0 until issues.length()).joinToString("; ") {
@@ -1424,8 +1438,12 @@ class GeminiC1Service(
             }
             val obj = JSONObject(pronunciationRaw)
             val flaggedArr = obj.getJSONArray("flaggedWords")
-            if (flaggedArr.length() > 4) throw IllegalStateException("Pronunciation response flagged too many words.")
-            val flagged = (0 until flaggedArr.length()).map { requiredStringFromArray(flaggedArr, it) }
+            // D-28: a response flagging more than 4 words is capped to the first 4
+            // instead of failing the whole evaluation — the extra flags are noise.
+            if (flaggedArr.length() > 4) {
+                Log.w(TAG, "Pronunciation response flagged ${flaggedArr.length()} words; keeping the first 4.")
+            }
+            val flagged = (0 until minOf(flaggedArr.length(), 4)).map { requiredStringFromArray(flaggedArr, it) }
             val alignmentArray = obj.getJSONArray("phonemeAlignments")
             if (alignmentArray.length() == 0) throw IllegalStateException("Pronunciation response has no model-estimated timed phoneme segments.")
             val audioDurationMs = ((wavBytes.size - 44L).coerceAtLeast(0L) * 1000L / (16_000L * 2L)).toInt()
