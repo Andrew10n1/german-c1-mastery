@@ -2,7 +2,8 @@ package com.example.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitPointerEventScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -46,6 +50,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.domain.vocabulary.GermanWordTapTargets
+import com.example.domain.vocabulary.WordTapTarget
+import kotlinx.coroutines.withTimeoutOrNull
 import com.example.domain.vocabulary.ReadingHighlights
 import com.example.ui.WordLookupUiState
 import com.example.ui.ds.DsGlowButton
@@ -96,22 +102,173 @@ fun TappableGermanText(
         style = style.copy(color = color),
         onTextLayout = { layoutResult = it },
         modifier = modifier.pointerInput(text) {
-            detectTapGestures(
-                onTap = { position ->
-                    val offset = layoutResult?.getOffsetForPosition(position) ?: return@detectTapGestures
-                    GermanWordTapTargets.at(text, offset)?.let { target ->
-                        onWordTapped(target.word, GermanWordTapTargets.sentenceAt(text, offset))
-                    }
-                },
-                onLongPress = { position ->
-                    val offset = layoutResult?.getOffsetForPosition(position) ?: return@detectTapGestures
-                    GermanWordTapTargets.phraseAround(text, offset)?.let { phrase ->
-                        onWordTapped(phrase, GermanWordTapTargets.sentenceAt(text, offset))
-                    }
-                }
+            detectWordTapGestures(
+                text = text,
+                layoutResult = { layoutResult },
+                onWordTapped = onWordTapped
             )
         }
     )
+}
+
+/**
+ * Consumption-independent tap/long-press detection for [TappableGermanText].
+ *
+ * The previous implementation used `detectTapGestures`, whose `awaitFirstDown`
+ * ignores down events an ancestor already consumed (`requireUnconsumed = true`)
+ * and whose `waitForUpOrCancellation` drops a tap whose up event was consumed.
+ * A cue [Text] nested in a `LazyColumn` inside the player card's vertically
+ * scrolling root sits under two scroll containers plus the card surface, and
+ * on device the tap never reached `onTap` at all — `onWordTapped` stayed
+ * silent (G1, `PodcastTranscriptPlayerDeviceTest`, both devices; the same
+ * component worked in the flat article-reader layout). This detector observes
+ * the raw stream in the `Initial` pass and ignores consumption, so a tap is a
+ * tap in every container; a drag past touch slop is still a scroll, never a
+ * tap, and a hold past the long-press timeout still opens the governing
+ * phrase, exactly as before. Contract unchanged: tap = single word,
+ * long-press = auto-extended collocation.
+ */
+private suspend fun PointerInputScope.detectWordTapGestures(
+    text: String,
+    layoutResult: () -> TextLayoutResult?,
+    onWordTapped: (word: String, sentence: String) -> Unit
+) {
+    val touchSlop = viewConfiguration.touchSlop
+    val longPressTimeout = viewConfiguration.longPressTimeoutMillis
+    awaitPointerEventScope {
+        while (true) {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            val downId = down.id
+            val downPosition = down.position
+            val deadlineMs = down.uptimeMillis + longPressTimeout
+            var lastEventTimeMs = down.uptimeMillis
+            var upPosition: Offset? = null
+            var longPressFired = false
+            var movedBeyondSlop = false
+            var cancelled = false
+            while (upPosition == null && !cancelled) {
+                val waitMs = if (longPressFired) null
+                    else (deadlineMs - lastEventTimeMs).coerceAtLeast(0L)
+                val event = if (waitMs == null) {
+                    awaitPointerEvent(PointerEventPass.Initial)
+                } else {
+                    withTimeoutOrNull(waitMs) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                    }
+                }
+                if (event == null) {
+                    // Held still past the long-press deadline: open the
+                    // governing phrase at the press position, then keep
+                    // waiting for the lift so no tap fires afterwards.
+                    if (!movedBeyondSlop) {
+                        longPressFired = true
+                        fireWordPress(
+                            text = text,
+                            position = downPosition,
+                            layoutResult = layoutResult,
+                            phrase = true,
+                            onWordTapped = onWordTapped
+                        )
+                    }
+                    continue
+                }
+                val change = event.changes.firstOrNull { it.id == downId } ?: continue
+                lastEventTimeMs = change.uptimeMillis
+                if (change.isCanceled) {
+                    cancelled = true
+                    continue
+                }
+                if ((change.position - downPosition).getDistance() > touchSlop) {
+                    movedBeyondSlop = true
+                }
+                if (change.changedToUp()) {
+                    upPosition = change.position
+                    continue
+                }
+                if (movedBeyondSlop) {
+                    // Drag/scroll: abandon this gesture, never a tap.
+                    cancelled = true
+                    continue
+                }
+                if (!longPressFired && change.uptimeMillis >= deadlineMs) {
+                    longPressFired = true
+                    fireWordPress(
+                        text = text,
+                        position = change.position,
+                        layoutResult = layoutResult,
+                        phrase = true,
+                        onWordTapped = onWordTapped
+                    )
+                }
+            }
+            if (upPosition != null && !longPressFired &&
+                (upPosition - downPosition).getDistance() <= touchSlop
+            ) {
+                fireWordPress(
+                    text = text,
+                    position = upPosition,
+                    layoutResult = layoutResult,
+                    phrase = false,
+                    onWordTapped = onWordTapped
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Resolves one press at [position] to a word (or its governing phrase when
+ * [phrase] is true) and forwards it. A tap that lands a hair off a word —
+ * on the gap between two words or a word edge — resolves to the nearest
+ * token within two characters, so a forgiving tap still opens the word the
+ * reader meant; a tap on blank space resolves to nothing and stays silent.
+ */
+private fun fireWordPress(
+    text: String,
+    position: Offset,
+    layoutResult: () -> TextLayoutResult?,
+    phrase: Boolean,
+    onWordTapped: (word: String, sentence: String) -> Unit
+) {
+    val offset = layoutResult()?.getOffsetForPosition(position) ?: return
+    if (phrase) {
+        // Long-press: governing phrase when one extends, else the single
+        // word itself (GermanWordTapTargets documents this fallback; the
+        // old handler stayed silent when nothing extended).
+        val found = GermanWordTapTargets.phraseAround(text, offset)
+            ?: GermanWordTapTargets.at(text, offset)?.word
+            ?: nearestTapTarget(text, offset)?.word
+        found?.let { onWordTapped(it, GermanWordTapTargets.sentenceAt(text, offset)) }
+        return
+    }
+    val target = GermanWordTapTargets.at(text, offset)
+        ?: nearestTapTarget(text, offset)
+    target?.let { onWordTapped(it.word, GermanWordTapTargets.sentenceAt(text, offset)) }
+}
+
+/**
+ * Nearest tap target within two characters of [offset], or null when no token
+ * is near. `GermanWordTapTargets.at` already covers offsets inside a token;
+ * this only rescues the hairline gaps at word edges.
+ */
+private fun nearestTapTarget(
+    text: String,
+    offset: Int,
+    radius: Int = 2
+): WordTapTarget? {
+    val targets = GermanWordTapTargets.inText(text)
+    if (targets.isEmpty()) return null
+    return targets.minByOrNull { target ->
+        minOf(
+            kotlin.math.abs(offset - target.start),
+            kotlin.math.abs(offset - target.endExclusive)
+        )
+    }?.takeIf { target ->
+        minOf(
+            kotlin.math.abs(offset - target.start),
+            kotlin.math.abs(offset - target.endExclusive)
+        ) <= radius
+    }
 }
 
 /**
