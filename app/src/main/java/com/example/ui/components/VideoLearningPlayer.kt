@@ -74,6 +74,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -207,9 +208,17 @@ fun VideoLearningPlayer(
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     when (playbackState) {
                         Player.STATE_BUFFERING -> playerState = VideoPlayerState.onBuffering(playerState)
-                        Player.STATE_READY -> playerState = VideoPlayerState.withDuration(
-                            playerState, duration.toInt().coerceAtLeast(0)
-                        )
+                        Player.STATE_READY -> {
+                            // D-44 (29 Nov 2026): an unset duration (C.TIME_UNSET)
+                            // truncates to 1 ms via toInt() and would clamp the
+                            // carried seek position to 1 ms. Keep the previous
+                            // duration until the player knows the real one.
+                            if (duration != C.TIME_UNSET) {
+                                playerState = VideoPlayerState.withDuration(
+                                    playerState, duration.toInt().coerceAtLeast(0)
+                                )
+                            }
+                        }
                         Player.STATE_ENDED -> {
                             playerState = VideoPlayerState.onPause(playerState).copy(positionMs = 0)
                             playheadMs.intValue = 0
@@ -264,7 +273,7 @@ fun VideoLearningPlayer(
     DisposableEffect(player, resourceKey, dataStore) {
         onDispose {
             player?.let { active ->
-                persistVideoPosition(dataStore, resourceKey, active.currentPosition)
+                persistVideoPosition(dataStore, resourceKey, resumePositionToPersist(active))
                 active.release()
             }
         }
@@ -278,7 +287,7 @@ fun VideoLearningPlayer(
                     Lifecycle.Event.ON_STOP -> {
                         player?.let { active ->
                             resumeOnStart = active.isPlaying
-                            persistVideoPosition(dataStore, resourceKey, active.currentPosition)
+                            persistVideoPosition(dataStore, resourceKey, resumePositionToPersist(active))
                             active.pause()
                         }
                     }
@@ -1154,6 +1163,20 @@ private fun Context.isOffline(): Boolean {
  * pattern leaked an uncancelled scope per persist.
  */
 private val videoPersistScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+/**
+ * D-12 (29 Nov 2026): the resume position to persist for a player. A finished
+ * video must not resume at its end: when playback ended, or the position is
+ * within one second of the (known) duration, persist 0 so the next open
+ * starts from the beginning.
+ */
+private fun resumePositionToPersist(player: Player): Long {
+    val position = player.currentPosition.coerceAtLeast(0L)
+    if (player.playbackState == Player.STATE_ENDED) return 0L
+    val duration = player.duration
+    if (duration != C.TIME_UNSET && duration > 0 && position >= duration - 1_000L) return 0L
+    return position
+}
 
 private fun persistVideoPosition(
     dataStore: androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>,
