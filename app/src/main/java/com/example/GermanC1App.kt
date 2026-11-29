@@ -2,6 +2,7 @@ package com.example
 
 import android.app.Application
 import android.os.StrictMode
+import com.example.ai.GeminiApiKeyStore
 import com.example.diagnostics.CrashCapture
 import com.example.diagnostics.RemoteDiagnostics
 import dagger.hilt.android.HiltAndroidApp
@@ -12,6 +13,11 @@ import kotlin.concurrent.thread
 class GermanC1App : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Bug-scan fix E-P2-7 (29 Nov 2026): the key store used to be
+        // initialised only in MainActivity.onCreate, so any background entry
+        // point (worker, service, widget) touching Gemini first would throw.
+        // initialize() is idempotent (plain assignment); the Activity call stays.
+        GeminiApiKeyStore.initialize(this)
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(
                 StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build()
