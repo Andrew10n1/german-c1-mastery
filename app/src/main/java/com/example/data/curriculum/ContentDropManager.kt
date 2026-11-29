@@ -60,6 +60,15 @@ object ContentDropManager {
      * Fetches the manifest, downloads every pack, verifies each checksum and
      * installs into [dir]. [fetch] is the transport seam (tests inject a map);
      * the default does a plain HTTPS GET.
+     *
+     * D20 (29 Nov 2026): installing a pack used to replace the working pack
+     * with no backup, and a failed installed-manifest write was silent (the
+     * next sync just re-downloaded everything). Now each replaced pack is
+     * first copied to `<name>.bak`; if the manifest write fails, the fresh
+     * installs are deleted and the backed-up packs are restored, and sync()
+     * returns Error instead of a Success that never landed on disk. Note:
+     * sync() still has no production caller — wiring it to a real call site
+     * is app-level work, not done here.
      */
     fun sync(
         manifestUrl: String,
@@ -75,6 +84,10 @@ object ContentDropManager {
 
         val installed = mutableListOf<String>()
         val skipped = mutableListOf<String>()
+        // Rollback state for this sync: packs replaced (previous file kept
+        // as .bak) and packs freshly installed (no previous file to restore).
+        val replacedBackups = mutableListOf<Pair<File, File>>()
+        val freshlyInstalled = mutableListOf<File>()
         for (pack in manifest.packs) {
             val packUrl = resolveAgainst(manifestUrl, pack.file)
             val body = fetch(packUrl) ?: continue
@@ -86,12 +99,38 @@ object ContentDropManager {
                 continue
             }
             val tmp = File(dir, "${target.name}.tmp")
-            tmp.writeBytes(body)
-            if (!tmp.renameTo(target)) { tmp.delete(); continue }
+            val backup = File(dir, "${target.name}.bak")
+            val hadPrevious = target.exists()
+            val ok = runCatching {
+                if (hadPrevious) target.copyTo(backup, overwrite = true)
+                tmp.writeBytes(body)
+                tmp.renameTo(target)
+            }.getOrDefault(false)
+            if (!ok) {
+                // The target is untouched when the install never completed;
+                // drop the temp file and any partial backup and move on.
+                tmp.delete()
+                backup.delete()
+                continue
+            }
+            if (hadPrevious) replacedBackups += target to backup else freshlyInstalled += target
             installed += pack.id
         }
         if (installed.isNotEmpty()) {
-            writeInstalledManifest(installedManifest, installedBefore, manifest.packs)
+            if (!writeInstalledManifest(installedManifest, installedBefore, manifest.packs)) {
+                // The manifest never landed: roll the directory back to the
+                // state the old manifest describes and say so.
+                freshlyInstalled.forEach { it.delete() }
+                replacedBackups.forEach { (target, backup) ->
+                    if (backup.exists()) {
+                        target.delete()
+                        backup.renameTo(target)
+                    }
+                }
+                return InstallResult.Error("Installiertes Manifest konnte nicht geschrieben werden; installierte Packs zurückgesetzt")
+            }
+            // Manifest durable: the backups have served their purpose.
+            replacedBackups.forEach { (_, backup) -> backup.delete() }
         }
         return InstallResult.Success(installed, skipped)
     }
@@ -113,15 +152,20 @@ object ContentDropManager {
         return if (f.exists()) runCatching { parseInstalled(f.readText()) }.getOrDefault(emptyMap()) else emptyMap()
     }
 
-    private fun writeInstalledManifest(target: File, before: Map<String, String>, packs: List<Pack>) {
+    // D20 (29 Nov 2026): the renameTo result was ignored, so a failed
+    // manifest write silently left the next sync re-downloading everything.
+    // Returns false when the manifest did not land on disk.
+    private fun writeInstalledManifest(target: File, before: Map<String, String>, packs: List<Pack>): Boolean {
         val merged = before + packs.associate { it.id to it.sha256 }
         val json = JSONObject().apply {
             put("version", SUPPORTED_MANIFEST_VERSION)
             put("packs", JSONObject().apply { merged.forEach { (id, sha) -> put(id, sha) } })
         }
         val tmp = File(target.parentFile, "${target.name}.tmp")
-        tmp.writeText(json.toString())
-        tmp.renameTo(target)
+        return runCatching {
+            tmp.writeText(json.toString())
+            tmp.renameTo(target)
+        }.getOrDefault(false).also { if (!it) tmp.delete() }
     }
 
     private fun parseInstalled(json: String): Map<String, String> {

@@ -81,14 +81,37 @@ class C1CurriculumRepository(context: Context? = null) {
     /**
      * Parse the three asset bundles in parallel and build the merged pools, off the main thread,
      * so the first screen never waits on JSON parsing. Safe to call repeatedly (lazy is synchronized).
+     *
+     * D21 (29 Nov 2026): warm-up used to swallow loader failures (runCatching
+     * with the result discarded), so a broken asset looked "handled" and the
+     * first real access re-ran the failing loader — on whatever thread called
+     * it, e.g. Compose on main — and threw there. warmUp() now returns the
+     * names of the loads that failed (empty list = everything loaded), so the
+     * caller can surface or log the failure instead of discovering it on a
+     * screen. Callers that ignore the return value keep working: the only
+     * production caller is DiagnosticController.warmUpCurriculum(), a
+     * statement call. (Since the loaders themselves became fail-safe in Push
+     * 4, a failure here now means something worse than a bad entry — e.g. an
+     * unreadable asset file — and the lazy delegates serve the empty fallback
+     * rather than throwing on first access.)
      */
-    fun warmUp() {
-        val loaders: List<() -> Any> = listOf({ bundle }, { yearExpansion }, { personalizedBundle })
-        val threads = loaders.map { load -> Thread { runCatching { load() } }.apply { isDaemon = true; start() } }
+    fun warmUp(): List<String> {
+        val loaders: List<Pair<String, () -> Any>> = listOf(
+            "repoBundle" to { bundle },
+            "yearExpansion" to { yearExpansion },
+            "personalizedBundle" to { personalizedBundle },
+            "mergedQuiz" to { mergedQuiz },
+            "mergedVocab" to { mergedVocab },
+            "allExercises" to { allExercisesCache },
+        )
+        val failures = arrayOfNulls<String>(loaders.size)
+        val threads = loaders.mapIndexed { index, (name, load) ->
+            Thread {
+                runCatching { load() }.onFailure { failures[index] = "$name: ${it.message}" }
+            }.apply { isDaemon = true; start() }
+        }
         threads.forEach { it.join() }
-        mergedQuiz
-        mergedVocab
-        allExercisesCache
+        return failures.filterNotNull()
     }
 
     fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
@@ -179,9 +202,17 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getModulesForPillar(pillar: C1Pillar): List<VisualLessonModule> =
         C1VisualModulesData.modules.filter { it.pillar == pillar }
 
+    // D21 (29 Nov 2026): the fallback was an unguarded .first() — a pillar
+    // with zero modules threw NoSuchElementException. The preferred module is
+    // still first; otherwise the pillar's first module, otherwise the first
+    // module of any pillar (all 6 pillars have modules today, so the last
+    // fallback is latent insurance). Only a repository with no modules at all
+    // still throws — there is no meaningful module to return.
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
         getModulesForPillar(pillar).firstOrNull { it.id == preferredModuleIdFor(pillar) }
-            ?: getModulesForPillar(pillar).first()
+            ?: getModulesForPillar(pillar).firstOrNull()
+            ?: getAllModules().firstOrNull()
+            ?: error("No visual lesson modules available at all")
 
     /** Deterministic module rotation per pillar so mod_relativsatz / mod_passiv are not permanently shadowed by mod_satzgefuege. */
     private fun preferredModuleIdFor(pillar: C1Pillar): String {

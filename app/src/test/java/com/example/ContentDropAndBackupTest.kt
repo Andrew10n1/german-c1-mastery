@@ -88,6 +88,39 @@ class ContentDropManagerTest {
     }
 
     @Test
+    fun sync_rolls_back_replaced_pack_when_manifest_write_fails() {
+        // D20 (29 Nov 2026): a pack that replaces the working pack must be
+        // restorable when the installed-manifest write fails, and the failure
+        // must be reported instead of a Success that never landed on disk.
+        val dir = tmp.newFolder("drops4")
+        val oldBody = """{"module":"m","lessons":["Alte Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":1}""".toByteArray()
+        val newBody = """{"module":"m","lessons":["Neue Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":2}""".toByteArray()
+        val oldManifest = """{"version":1,"packs":[{"id":"m","file":"m.json","sha256":"${sha(oldBody)}"}]}"""
+        val newManifest = """{"version":1,"packs":[{"id":"m","file":"m.json","sha256":"${sha(newBody)}"}]}"""
+        val firstMap = mapOf(
+            "https://cdn.example/manifest.json" to oldManifest.toByteArray(),
+            "https://cdn.example/m.json" to oldBody
+        )
+        val first = ContentDropManager.sync("https://cdn.example/manifest.json", dir) { firstMap[it] } as ContentDropManager.InstallResult.Success
+        assertEquals(listOf("m"), first.installed)
+        assertEquals(String(oldBody), File(dir, "m.json").readText())
+        // Break the manifest write: replace the manifest file with a
+        // directory, so the temp-file rename cannot land.
+        assertTrue(File(dir, ContentDropManager.INSTALLED_MANIFEST).delete())
+        assertTrue(File(dir, ContentDropManager.INSTALLED_MANIFEST).mkdir())
+        val secondMap = mapOf(
+            "https://cdn.example/manifest.json" to newManifest.toByteArray(),
+            "https://cdn.example/m.json" to newBody
+        )
+        val second = ContentDropManager.sync("https://cdn.example/manifest.json", dir) { secondMap[it] }
+        assertTrue(second is ContentDropManager.InstallResult.Error)
+        // The working pack is back, byte for byte; no backup residue.
+        assertEquals(String(oldBody), File(dir, "m.json").readText())
+        assertFalse(File(dir, "m.json.bak").exists())
+        assertFalse(File(dir, "m.json.tmp").exists())
+    }
+
+    @Test
     fun sanitized_strips_directory_segments() {
         // Traversal attempts resolve to a flat filename inside the drop dir.
         assertEquals("passwd", ContentDropManager.sanitized("../../etc/passwd"))
