@@ -1,5 +1,17 @@
 # Adaptive learning engine and controller
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Discussion producer** (`90e6a314`) + guaranteed discussion slot (`1c913d41`).
+- **Duration calibration** landed (`77d420ba`); controller-split slice (`f3636695`,
+  `SessionPlayerTransitions.kt` — the full split remains TOO-RISKY).
+- **FSRS caveat:** FSRS scheduling (`3f9d18b7`, 0% rollout, saved-vocabulary review only)
+  does not yet reach the diagnostic path — `DiagnosticController` still scores cards with the
+  legacy retrievability curve, so FSRS cards read slightly inconsistently there until that path
+  is scheduler-aware.
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** since this guide was written, the engine gained the
 > ultra-precision calibration batch (`a39b898`): per-item IRT with fitted discriminations,
 > likelihood mastery updates, Fisher-information probe selection, personal RT baseline, CUSUM

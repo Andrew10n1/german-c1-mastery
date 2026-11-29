@@ -1,5 +1,16 @@
 # Learner data flow
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Migrations are now 3 → 25** (Room version 25, `AppDatabase.kt:47`); the latest steps are
+  23→24 (FK, `15f92e0f`) and 24→25 (`discussion_turns`).
+- **FSRS rollout** (`3f9d18b7`): saved-vocabulary review branches to FSRS when the flag is on
+  (0% at landing), results mapped onto existing `SrsCardStateEntity` fields — no schema
+  change. `DiagnosticController` still scores with the legacy retrievability curve, so FSRS
+  cards read slightly inconsistently in the diagnostic path until that path is scheduler-aware.
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** storage layout and backup/deletion behaviour below are
 > unchanged. New: the diagnostics export now includes the crash report text and a
 > `session_screen_shown` checkpoint (`9659fd4`); database migrations 21→23 have a preservation

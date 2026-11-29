@@ -1,5 +1,13 @@
 # Workstream 01 — Full content and curriculum audit (23 Nov 2026)
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **SUPERSEDED 29 Nov 2026 — "no curriculum content changed since this snapshot" (27 Nov).**
+  The 28 Nov LanguageTool corrections changed the bundle (496 corrections, `dfb5f57f` +
+  `8f0751c7`; re-sweep zero fixable real errors remaining). Bundle counts unchanged
+  (46/46/46). This audit remains a valid historical snapshot from 23 Nov 2026.
+
 Status: **AUDIT COMPLETE — historical snapshot from 23 Nov 2026; no curriculum content was generated or modified in this workstream.**
 Last status: 27 Nov 2026 — still true: no curriculum content changed since this snapshot (the
 27 Nov work touched engine calibration, reliability, diagnostics and UI visuals; one added

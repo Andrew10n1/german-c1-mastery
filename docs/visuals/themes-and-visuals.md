@@ -1,5 +1,17 @@
 # Themes, visuals, and motion
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **SUPERSEDED 29 Nov 2026 — Standard accent.** "Standard (acid lime `#D5FF55`)" and
+  "default acid lime" are the spec palette, not the shipped code. What ships is amber
+  `#E8A33D` (ratified in the redesign directive §1.4, `8e8b955b`); Zinnober is `#F0705F`
+  (was `#D64B45`, `886659c3`). The old values are kept in the body as the pre-change record.
+- **Immersion effects:** `auroraWash` is being deleted screen by screen per directive §4.2
+  in the finish lanes (Heute `0e3227c1`, Fortschritt `12639652`); it remains a reusable layer
+  in the design system but its use is being removed.
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** the four dark accent themes and tokens below are unchanged.
 > Added since: app-wide motion tokens (120–400 ms, easings) in `ui/theme/Motion.kt` with
 > `LocalReducedMotion` reading the system animation scale; Focus Stage session visuals

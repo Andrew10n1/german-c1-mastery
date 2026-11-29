@@ -1,5 +1,12 @@
 # Media-Linked Vocabulary Audit
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Synonym/antonym bank wired** at `99b763b1` (28 Nov) — the bank is now wired into the
+  vocabulary surface; it remains AI-curated, editorial review pending. Otherwise unchanged
+  since the 27 Nov status.
+
 **Date:** 26 Nov 2026 (updated from 25 Nov audit). Last status: 27 Nov 2026 — unchanged since
 this audit; no curriculum media or vocabulary content was modified in the 27 Nov engine/visual
 work.

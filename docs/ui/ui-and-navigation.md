@@ -1,5 +1,19 @@
 # UI and navigation
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **Native audio sheet** (`PodcastAudioSheet`, `55154ddc`, 28 Nov) and **native video**
+  (`VideoLearningPlayer`, `4b8f396`, 28 Nov); the WebView remains only as the provider-embed
+  fallback for unresolvable sources (N1, `1d676e71`).
+- **`DsStateView`** now carries SUCCESS + ACHIEVEMENT kinds (`d41435a1`) and is the skeleton
+  surface for the Üben beat (`DsSkeletonLine`, `373cb4f5`).
+- **NavHost reduced-motion** (`04ecf9d9`): transitions route through
+  `reducedDuration(LocalReducedMotion.current, N)`.
+- **`OnboardingIntroScreen` deleted** (`eb905ae3`, G11 — never wired as a first-run gate; no
+  onboarding exists).
+- **NOT verified in this pass:** no compile, no test run, no CI, no device.
+
 > **Last status (27 Nov 2026):** the five-destination navigation below is unchanged. What is new
 > on top of it: the Focus Stage session visuals (scene stages, stage sounds with paired haptics,
 > motion tokens with system reduced-motion support — `ui/theme/Motion.kt`, `ui/components/SceneStage.kt`);

@@ -1,5 +1,13 @@
 # Curriculum content pipeline
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **SUPERSEDED 29 Nov 2026 — "no curriculum content was modified in the 27 Nov work".** That
+  sentence describes 27 Nov only. On 28 Nov the LanguageTool corrections modified the bundle
+  (496 corrections, `dfb5f57f` + `8f0751c7`); the pipeline itself is unchanged and the synonym/
+  antonym bank was wired at `99b763b1` (28 Nov).
+
 > **Last status (27 Nov 2026):** the pipeline below is unchanged — no curriculum content was
 > modified in the 27 Nov work. The §47.7 Coach-hub change adds one new *skill domain*
 > (`C1SkillDomain.COLLOCATIONS`) for UI presentation; the underlying content bundle is the same.

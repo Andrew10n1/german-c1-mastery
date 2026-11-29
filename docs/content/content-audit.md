@@ -1,5 +1,15 @@
 # German C1 content audit
 
+
+## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
+
+- **SUPERSEDED 29 Nov 2026 — "Nothing in the content bundle changed since" (27 Nov note).**
+  Content changed on 28 Nov 2026: the LanguageTool sweep checked 7,847 segments, found 510 real
+  German errors, and 496 corrections landed (`dfb5f57f` + `8f0751c7`); the re-sweep found zero
+  fixable real errors remaining (`docs/qa/automated-content-checks-2026-11-28.md`, HEAD
+  `8f0751c7`). Bundle counts are unchanged (46 units / 46 decks / 46 listening entries).
+- The 21 Nov baseline counts below remain a historical record; do not read them as current.
+
 > **Note (27 Nov 2026):** still historical — the bundle counts below are the 21 Nov baseline.
 > Nothing in the content bundle changed since; the current source-read state is 46 units /
 > 46 decks / 46 listening entries (see `docs/CONTENT_MAP.md`).
