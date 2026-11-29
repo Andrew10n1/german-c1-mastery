@@ -452,8 +452,13 @@ enum class DsStateKind { EMPTY, OFFLINE, ERROR, SUCCESS, ACHIEVEMENT }
 
 /**
  * Quiet Focus-Stage celebration: one amber particle bloom plus a serif verdict
- * line, fired once per debrief. Reduced motion skips the celebration entirely
- * (no bloom, no fade); onFinished still fires.
+ * line, fired once per debrief. Reduced motion keeps the verdict line only:
+ * it renders statically at full opacity, with no bloom and no fade — the
+ * verdict is the only part that teaches, so it must survive reduced motion
+ * (29 Nov 2026, motion rework, recon-opening-motion §B2-19: the old code
+ * animated to progress 1 instantly under reduced motion, which made `visible`
+ * false and the celebration — verdict included — never render at all).
+ * onFinished still fires in both modes.
  */
 @Composable
 fun FocusCelebration(
@@ -463,6 +468,19 @@ fun FocusCelebration(
 ) {
     val palette = LocalVibePalette.current
     val reduced = LocalReducedMotion.current
+    if (reduced) {
+        LaunchedEffect(Unit) { onFinished() }
+        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                text = headline,
+                style = MaterialTheme.typography.headlineSmall,
+                color = palette.textPrimary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(DsSpace.lg)
+            )
+        }
+        return
+    }
     val density = androidx.compose.ui.platform.LocalDensity.current
     val maxDistance = remember(density) { with(density) { 180.dp.toPx() } }
     val progress = remember { androidx.compose.runtime.mutableStateOf(0f) }
