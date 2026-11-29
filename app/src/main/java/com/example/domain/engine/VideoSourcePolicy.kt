@@ -51,7 +51,13 @@ object VideoSourcePolicy {
 
     /** Path segments that mark a publisher page as a video page — D-42. */
     private val VIDEO_PAGE_PATH_MARKERS = listOf(
-        "video", "mediathek", "embed", "watch", "player", "sendung"
+        "video", "mediathek", "embed", "watch", "player", "sendung",
+        // ZDF explainer pages (29 Nov 2026 — device feedback): the curated
+        // ZDF Global Politix video lives at zdf.de/explainer/… — without
+        // this marker decide() returned EXTERNAL_FALLBACK for it and the
+        // player showed a dead end ("Video nicht verfügbar") instead of
+        // the provider embed.
+        "explainer"
     )
 
     private fun parseHttps(raw: String): URI? {

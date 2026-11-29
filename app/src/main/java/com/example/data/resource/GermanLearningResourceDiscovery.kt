@@ -704,7 +704,15 @@ object GermanLearningResourceDiscovery {
                 connectTimeout = 8_000
                 readTimeout = 10_000
                 instanceFollowRedirects = false
-                setRequestProperty("User-Agent", "GermanC1LearningController/1.0")
+                // (Entdecken resources, 29 Nov 2026.) The app's own UA
+                // ("GermanC1LearningController/1.0") is the most likely
+                // publisher-side block: several of these feeds sit behind
+                // bot protection that rejects non-browser clients, and on
+                // the device the refresh returned live items from none of
+                // the 12 feeds. A stock Chrome-on-Android UA removes that
+                // block. Feed liveness still needs a device check — the
+                // sandbox cannot reach most of these hosts either way.
+                setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
                 setRequestProperty("Accept", "application/rss+xml, application/rdf+xml, application/xml, text/xml")
             }
             val code = connection.responseCode

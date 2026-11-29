@@ -62,7 +62,11 @@ object ZdfVideoStreamResolver {
         runCatching {
             val request = Request.Builder()
                 .url(pageUrl)
-                .header("User-Agent", "GermanC1Mastery/1.0 (in-app learning)")
+                // (Entdecken resources, 29 Nov 2026.) Same UA change as the
+                // RSS client: publishers' bot protection rejects non-browser
+                // clients, so the page fetch uses a stock Chrome-on-Android
+                // UA instead of the app's own.
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
                 .build()
             client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("Quelle nicht erreichbar (${response.code}).")

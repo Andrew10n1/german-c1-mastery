@@ -127,6 +127,54 @@ internal fun <T> filterForExploreTab(
     else items.filter { !isCompleted(it) && exploreCategoryFor(format(it)) == tab }
 
 /**
+ * Default tab: the first category tab (Magazin, Artikel, Videos, Podcasts)
+ * that actually has content — never an empty tab. Falls back to Artikel.
+ * (Entdecken resources, 29 Nov 2026 — device feedback: with the feeds down
+ * the curated catalog holds only 2 Artikel, so the hardcoded ARTIKEL
+ * default opened on a near-empty tab while Magazin held 11 items.)
+ */
+internal fun defaultExploreTab(
+    items: List<GermanLearningResource>,
+    completedUrls: Set<String>
+): ExploreTab {
+    val candidates = listOf(ExploreTab.MAGAZIN, ExploreTab.ARTIKEL, ExploreTab.VIDEOS, ExploreTab.PODCASTS)
+    return candidates.firstOrNull { tab ->
+        filterForExploreTab(items, tab, { it.format }, { it.url in completedUrls }).isNotEmpty()
+    } ?: ExploreTab.ARTIKEL
+}
+
+/**
+ * Thema chips show real German labels, never the raw source-tag enum names
+ * (29 Nov 2026 — device feedback: BEFORE_AFTER / CULTURE_IMMERSION leaked
+ * into the UI as visible chips). Filtering still matches the raw tag; only
+ * the display label is translated. Unknown tags fall back to the raw value
+ * so a new tag never vanishes from the filter row.
+ */
+internal fun sourceTagLabelDe(tag: String): String = when (tag) {
+    "ACADEMIC" -> "Wissenschaft"
+    "BEFORE_AFTER" -> "Vorher / Nachher"
+    "CULTURE_IMMERSION" -> "Kultur & Eintauchen"
+    "DATA_LITERACY" -> "Daten & Fakten"
+    "GENERAL_COLLOQUIAL" -> "Alltagssprache"
+    "ILLUSTRATED_LEARNING" -> "Lernen mit Bildern"
+    "ILLUSTRATED_READING" -> "Lesen mit Bildern"
+    "INFOGRAPHIC" -> "Infografik"
+    "LEARNER_ADAPTED" -> "Für Lernende"
+    "NATIVE_GERMAN" -> "Muttersprachlich"
+    "NEWS" -> "Nachrichten"
+    "PHOTO_DOCUMENTS" -> "Fotodokumente"
+    "PROVIDER_ORIGINAL" -> "Original beim Anbieter"
+    "PUBLISHER_MANUSCRIPTS" -> "Manuskripte"
+    "REGIONAL_SWABIAN" -> "Schwäbisch"
+    "SWISS_GERMAN_VARIANTS" -> "Schweizerdeutsch"
+    "VISUAL_EXPLAINER" -> "Visuelle Erklärung"
+    "VISUAL_PROCESS" -> "Prozesse im Bild"
+    "WORKPLACE_TECHNICAL" -> "Beruf & Technik"
+    "WRITING_REFERENCE" -> "Schreibwerkstatt"
+    else -> tag
+}
+
+/**
  * Entdecken — curated authentic German media, rebuilt on the shared design
  * system (com.example.ui.ds). Filtering/sorting logic unchanged.
  */
@@ -149,11 +197,17 @@ fun ExploreScreen(
     sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
     onTranslateSentence: () -> Unit = {},
     onSpeakWord: ((String) -> Unit)? = null,
+    // (Entdecken nav, 29 Nov 2026.) Reports whether a full-screen overlay
+    // (study card, audio sheet, article reader) is open, so the host can
+    // hide the dock over these focus surfaces.
+    onOverlayOpenChange: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
-    var selectedTab by rememberSaveable { mutableStateOf(ExploreTab.ARTIKEL) }
+    var selectedTab by rememberSaveable {
+        mutableStateOf(defaultExploreTab(state.report?.resources.orEmpty(), state.completedUrls))
+    }
     // §47.5 editorial filters backed by real source data: Thema (sourceTags)
     // and Quelle (sourceName). Single-select; null = filter off.
     var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
@@ -162,17 +216,28 @@ fun ExploreScreen(
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
     var audioSheetResource by remember { mutableStateOf<GermanLearningResource?>(null) }
+    // (Entdecken nav, 29 Nov 2026.) The study card / audio sheet / article
+    // reader are full-screen focus surfaces, but the dock stayed visible and
+    // tappable over them — a tap meant for the card could land on Coach.
+    // Report overlay state so the host hides the dock while one is open.
+    val overlayOpen = studyResource != null || audioSheetResource != null ||
+        articleReaderState != com.example.ui.ArticleReaderUiState.Idle
+    LaunchedEffect(overlayOpen) { onOverlayOpenChange(overlayOpen) }
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 
-    // (Bug scan A-06, 29 Nov 2026.) The refresh re-ran on every
-    // recreation (including rotation) while the tab/filters reset to
-    // ARTIKEL/null/null. The tab/filters are rememberSaveable now, and
-    // a refresh only fires when there is nothing to show yet — a
-    // rotation with a loaded report is a no-op (a failed/empty load
-    // still retries once on re-entry).
+    // (Bug scan A-06, 29 Nov 2026, corrected 29 Nov 2026 — Entdecken
+    // resources.) A-06 made the entry refresh conditional on
+    // `state.report == null` — but the initial state always carries the
+    // curated report, so the condition was never true and the feeds were
+    // never fetched on entry: Entdecken showed curated items only until
+    // the user tapped the refresh icon. The condition is now "no live
+    // feed items yet": a rotation with a loaded live report is still a
+    // no-op (A-06's intent, kept), and a failed/empty load still retries
+    // once on re-entry.
     LaunchedEffect(Unit) {
-        if (state.report == null && !state.isLoading) onRefresh()
+        val hasFeedItems = state.report?.resources?.any { it.origin != ResourceOrigin.CURATED } == true
+        if (!hasFeedItems && !state.isLoading) onRefresh()
     }
 
     val allResources = state.report?.resources.orEmpty()
@@ -324,7 +389,7 @@ fun ExploreScreen(
                                 ) { index ->
                                     val topic = topicOptions[index]
                                     ExploreFilterPill(
-                                        label = topic,
+                                        label = sourceTagLabelDe(topic),
                                         selected = selectedTopic == topic,
                                         palette = palette,
                                         onClick = { selectedTopic = if (selectedTopic == topic) null else topic }
@@ -363,9 +428,16 @@ fun ExploreScreen(
                             mood = DsMood.PRIMARY,
                             icon = AppIcon.SEARCH
                         )
-                        state.error?.let {
+                        // (Entdecken resources, 29 Nov 2026.) The feed
+                        // failures used to render here as a 120-char slice
+                        // of the joined per-feed error list — a truncated
+                        // wall of feed names next to the count. Show one
+                        // honest line instead; the full per-feed errors
+                        // still surface in the empty state below when
+                        // nothing loads at all.
+                        if (state.report?.feedFailures?.isNotEmpty() == true) {
                             Text(
-                                text = it.take(120),
+                                text = "Live-Feeds nicht erreichbar — kuratierte Inhalte",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = palette.accentFor(DsMood.DANGER),
                                 maxLines = 1,
@@ -535,11 +607,15 @@ fun ExploreScreen(
                 items(3) { ExploreSkeletonCard() }
             }
 
-            // Sources & licences: content, so they live with the content. Every row opens
-            // the provider (previously the list was static text and nothing could be opened).
-            item {
-                QuellenUndLizenzenCard(onOpen = { target -> uriHandler.openUri(target) })
-            }
+            // (Entdecken resources, 29 Nov 2026 — user order.) The
+            // "Quellen & Lizenzen" card that listed every source attribution
+            // (12 feeds + 40 curated + external listening entries) at the
+            // bottom of every tab is deleted: it duplicated providers
+            // already shown as content cards, and Entdecken is an editorial
+            // front page, not a list. Each story still names its source and
+            // opens the provider; the full attribution list belongs on the
+            // Profil/legal surface (`sourceAttributions()` is kept as the
+            // data API for that move).
         }
         }
     }
@@ -1513,52 +1589,6 @@ private fun GermanResourceFormat.displayLabel(): String = when (this) {
     GermanResourceFormat.NEWS_ANALYSIS -> "ANALYSE"
     GermanResourceFormat.SCIENCE_TALK -> "WISSEN"
     GermanResourceFormat.LEARNING_REFERENCE -> "LERNWISSEN"
-}
-
-/**
- * Sources & licences, moved out of Profil: they are content, so they belong on Entdecken,
- * and each row opens the provider instead of being static text.
- */
-@Composable
-internal fun QuellenUndLizenzenCard(onOpen: (String) -> Unit) {
-    val palette = LocalVibePalette.current
-    val currentContext = LocalContext.current
-    val attributions = remember {
-        com.example.data.resource.GermanLearningResourceDiscovery.sourceAttributions(currentContext)
-    }
-    DsCard {
-        DsSectionHeader(title = "QUELLEN & LIZENZEN")
-        Text(
-            text = "Deine Inhalte kommen direkt von deutschsprachigen Anbietern. Tippe eine Quelle an, um sie beim Anbieter zu öffnen.",
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
-        )
-        attributions.forEach { entry ->
-            val target = entry.url ?: entry.licenceUrl
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = target != null) { target?.let(onOpen) }
-                    .padding(vertical = DsSpace.xs),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    entry.name,
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
-                    color = palette.textPrimary,
-                    modifier = Modifier.testTag("quelle_${entry.name}")
-                )
-                entry.roleDe?.let {
-                    Text(it, style = MaterialTheme.typography.labelSmall, color = palette.primaryAccent)
-                }
-                Text(
-                    entry.accessNoteDe,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
-            }
-        }
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

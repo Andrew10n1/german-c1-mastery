@@ -82,7 +82,7 @@ import com.example.billing.PaywallScreen
 import com.example.billing.rememberPremiumBilling
 import com.example.legal.LegalDocumentScreen
 import com.example.ui.screens.ProfileScreen
-import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsIconAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.icons.AppIcon
 import com.example.ui.icons.VibeIconSet
@@ -265,11 +265,18 @@ fun GermanC1AppRoot(
     // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
     // screens too — the dock must not stay visible (and navigable) mid-exam
     // or mid-purchase.
+    // (Entdecken nav, 29 Nov 2026.) The same rule covers Entdecken's
+    // full-screen overlays (study card, audio sheet, article reader):
+    // they are focus surfaces, but they are not routes, so the route-based
+    // check above never hid the dock over them — a tap meant for the card
+    // could land on Coach. ExploreScreen reports overlay state up.
+    var exploreOverlayOpen by remember { mutableStateOf(false) }
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
         currentRoute == ROUTE_PROFILE ||
         currentRoute == ROUTE_EXAM ||
         currentRoute == ROUTE_PAYWALL ||
-        currentRoute == ROUTE_DEBRIEF
+        currentRoute == ROUTE_DEBRIEF ||
+        exploreOverlayOpen
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -507,6 +514,7 @@ fun GermanC1AppRoot(
                             state = exploreUiState,
                             interestTopics = contentInterests,
                             onRefresh = viewModel::refreshExploreResources,
+                            onOverlayOpenChange = { exploreOverlayOpen = it },
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
                             onToggleCompleted = viewModel::toggleResourceCompleted,
@@ -1005,11 +1013,28 @@ fun GermanC1AppRoot(
                         val storyAppContext = LocalContext.current.applicationContext
                         val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
-                            DsGhostAction(
-                                text = "Zurück",
-                                onClick = { popOrGoHome() },
-                                testTag = "profile_back_btn"
-                            )
+                            // (Profil, 29 Nov 2026 — device feedback.) The
+                            // back control was a bare centred word
+                            // (DsGhostAction is text-only). Proper back
+                            // control: arrow + label, top-left, same
+                            // pattern as the study card.
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                DsIconAction(
+                                    icon = AppIcon.CHEVRON_LEFT,
+                                    contentDescription = "Zurück",
+                                    onClick = { popOrGoHome() },
+                                    size = 44.dp,
+                                    modifier = Modifier.testTag("profile_back_btn")
+                                )
+                                Text(
+                                    text = "Zurück",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = palette.textPrimary
+                                )
+                            }
                             ProfileScreen(
                                 dailyGoalMinutes = state.dailyGoalMinutes,
                                 selectedTrack = state.selectedContextTrack,

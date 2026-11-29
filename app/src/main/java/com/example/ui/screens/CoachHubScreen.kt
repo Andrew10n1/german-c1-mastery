@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -24,6 +25,7 @@ import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMood
@@ -85,6 +87,27 @@ fun CoachHubScreen(
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
     DsScreen(modifier = modifier) {
+        // (Coach, 29 Nov 2026 — device feedback.) The back control was a
+        // bare centred word at the bottom of the screen (DsGhostAction is
+        // text-only). Proper back control: arrow + label, top-left, same
+        // pattern as the study card; the bottom ghost is deleted.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DsIconAction(
+                icon = AppIcon.CHEVRON_LEFT,
+                contentDescription = "Zurück zu Heute",
+                onClick = onBack,
+                size = 44.dp
+            )
+            Text(
+                text = "Zurück zu Heute",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.textPrimary
+            )
+        }
+
         // Redesign 26 Nov 2026 (Instinct): compact header replaces the art hero.
         com.example.ui.ds.DsScreenHeader(
             kicker = "Dein Coach",
@@ -400,8 +423,6 @@ fun CoachHubScreen(
             onClick = onOpenPlacement,
             testTag = "coach_placement_btn"
         )
-
-        DsGhostAction(text = "Zurück zu Heute", onClick = onBack)
     }
 }
 

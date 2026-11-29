@@ -1,10 +1,15 @@
 package com.example
 
+import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.screens.ExploreTab
+import com.example.ui.screens.defaultExploreTab
 import com.example.ui.screens.exploreCategoryFor
 import com.example.ui.screens.filterForExploreTab
+import com.example.ui.screens.sourceTagLabelDe
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExploreTabsTest {
@@ -45,6 +50,59 @@ class ExploreTabsTest {
         assertEquals("coach", com.example.dockRouteFor("fortschritt"))
         assertEquals("uben", com.example.dockRouteFor("speak"))
         assertEquals("hub", com.example.dockRouteFor("hub"))
+    }
+
+    // (Entdecken resources, 29 Nov 2026 — device feedback: with the feeds
+    // down the curated catalog holds only 2 Artikel, so the hardcoded
+    // ARTIKEL default opened on a near-empty tab while Magazin held 11.)
+    private fun resource(id: String, format: GermanResourceFormat) = GermanLearningResource(
+        id = id, title = id, sourceName = "S", url = "https://example.com/$id",
+        format = format, summaryDe = "s", publishedAt = null,
+        relatedSkills = emptySet(), accessNoteDe = ""
+    )
+
+    @Test fun defaultTabUsesFirstTabWithContent() {
+        val curatedOnly = listOf(
+            resource("a1", GermanResourceFormat.ARTICLE),
+            resource("a2", GermanResourceFormat.ARTICLE),
+            resource("m1", GermanResourceFormat.VISUAL_MAGAZINE)
+        )
+        assertEquals(ExploreTab.MAGAZIN, defaultExploreTab(curatedOnly, emptySet()))
+        assertEquals(
+            ExploreTab.ARTIKEL,
+            defaultExploreTab(curatedOnly.filter { it.format == GermanResourceFormat.ARTICLE }, emptySet())
+        )
+        assertEquals(
+            ExploreTab.VIDEOS,
+            defaultExploreTab(listOf(resource("v1", GermanResourceFormat.VIDEO)), emptySet())
+        )
+        assertEquals(ExploreTab.ARTIKEL, defaultExploreTab(emptyList(), emptySet()))
+        // Completed items do not count: a completed magazine leaves Artikel.
+        assertEquals(
+            ExploreTab.ARTIKEL,
+            defaultExploreTab(curatedOnly, setOf("https://example.com/m1"))
+        )
+    }
+
+    @Test fun sourceTagLabelsAreGerman() {
+        // All 20 tags present in app/src/main/assets/c1_content_sources.json.
+        val tags = listOf(
+            "ACADEMIC", "BEFORE_AFTER", "CULTURE_IMMERSION", "DATA_LITERACY",
+            "GENERAL_COLLOQUIAL", "ILLUSTRATED_LEARNING", "ILLUSTRATED_READING",
+            "INFOGRAPHIC", "LEARNER_ADAPTED", "NATIVE_GERMAN", "NEWS",
+            "PHOTO_DOCUMENTS", "PROVIDER_ORIGINAL", "PUBLISHER_MANUSCRIPTS",
+            "REGIONAL_SWABIAN", "SWISS_GERMAN_VARIANTS", "VISUAL_EXPLAINER",
+            "VISUAL_PROCESS", "WORKPLACE_TECHNICAL", "WRITING_REFERENCE"
+        )
+        tags.forEach { tag ->
+            val label = sourceTagLabelDe(tag)
+            assertTrue("tag $tag has no German label", label != tag)
+            assertFalse("label for $tag still looks like an enum name: $label", label.contains('_'))
+        }
+        assertEquals("Vorher / Nachher", sourceTagLabelDe("BEFORE_AFTER"))
+        assertEquals("Kultur & Eintauchen", sourceTagLabelDe("CULTURE_IMMERSION"))
+        // Unknown tags pass through so a new tag never vanishes from the filter row.
+        assertEquals("SOME_NEW_TAG", sourceTagLabelDe("SOME_NEW_TAG"))
     }
 
     private companion object { const val ROUTE_COACH_FOR_TEST = "coach" }
