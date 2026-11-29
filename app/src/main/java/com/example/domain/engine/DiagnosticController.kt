@@ -1735,9 +1735,13 @@ class DiagnosticController(
             )
         }
         if (predictionsToRecord.isNotEmpty()) {
-            kotlinx.coroutines.MainScope().launch {
-                runCatching { dao.insertControllerDecisionRecords(predictionsToRecord) }
-            }
+            // D-37 (29 Nov 2026): the insert runs directly in this suspend function
+            // instead of a fire-and-forget MainScope launch. The old scope was never
+            // cancelled with the controller, so the write could outlive the plan
+            // build; the DAO call is suspend and this function is suspend, so no
+            // extra scope is needed. Still best-effort (runCatching): a failed
+            // prediction write must not fail the plan build.
+            runCatching { dao.insertControllerDecisionRecords(predictionsToRecord) }
         }
 
         val finalPrecisionTelemetry = rawPrecisionTelemetry.copy(
