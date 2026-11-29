@@ -55,6 +55,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +72,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.edgeVignette
 import com.example.ui.theme.MonoTelemetryStyle
+import com.example.ui.theme.Motion
 import com.example.ui.theme.shimmerSheen
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -259,7 +261,8 @@ fun DsScreenHeader(
                 style = MaterialTheme.typography.displaySmall,
                 color = palette.textPrimary,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() }
             )
             if (subtitle != null) {
                 Text(
@@ -297,7 +300,8 @@ fun DsSectionHeader(
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.semantics { heading() }
         )
         Spacer(Modifier.width(DsSpace.md))
         Box(
@@ -339,7 +343,7 @@ fun DsCard(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)
                     .clip(shape)
-                    .clickable(interactionSource = interaction, indication = null) { onClick() }
+                    .clickable(role = Role.Button, interactionSource = interaction, indication = null) { onClick() }
                 else Modifier
             ),
         shape = shape,
@@ -581,13 +585,14 @@ fun DsProgressRing(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val clamped = progress.coerceIn(0f, 1f)
-    // Reduced motion (29 Nov 2026, lane E): the ring renders at its value
-    // immediately instead of sweeping in over 900 ms — same contract as
+    // Reduced motion (29 Nov 2026, lane E): under reduced motion the ring
+    // renders at its value immediately; otherwise it sweeps in over
+    // Motion.DRAMATIC_MS (400 ms, the Motion maximum) — same contract as
     // DsPhaseRibbon / DsDrawOnBars.
     val animated by animateFloatAsState(
         targetValue = clamped,
         animationSpec = tween(
-            reducedDuration(LocalReducedMotion.current, 900),
+            reducedDuration(LocalReducedMotion.current, Motion.DRAMATIC_MS),
             easing = FastOutSlowInEasing
         ),
         label = "dsRing"
@@ -654,12 +659,13 @@ fun DsLinearProgress(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val clamped = progress.coerceIn(0f, 1f)
-    // Reduced motion (29 Nov 2026, lane E): the bar renders at its value
-    // immediately instead of sweeping in over 900 ms.
+    // Reduced motion (29 Nov 2026, lane E): under reduced motion the bar
+    // renders at its value immediately; otherwise it sweeps in over
+    // Motion.DRAMATIC_MS (400 ms, the Motion maximum).
     val animated by animateFloatAsState(
         targetValue = clamped,
         animationSpec = tween(
-            reducedDuration(LocalReducedMotion.current, 900),
+            reducedDuration(LocalReducedMotion.current, Motion.DRAMATIC_MS),
             easing = FastOutSlowInEasing
         ),
         label = "dsLinear"
@@ -786,7 +792,7 @@ fun DsGlowButton(
                 )
             )
             .then(if (enabled) Modifier.shimmerSheen(color = Color.White, alpha = 0.08f) else Modifier)
-            .clickable(enabled = enabled, interactionSource = interaction, indication = null) {
+            .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()
             }
