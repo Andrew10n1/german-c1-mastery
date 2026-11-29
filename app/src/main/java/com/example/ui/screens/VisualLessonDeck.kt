@@ -203,10 +203,13 @@ fun VisualLessonDeck(
             transitionSpec = {
                 val dir = if (forward) 1 else -1
                 val ms = reducedDuration(reducedMotion, Motion.ENTER_MS)
+                // Direction kept (slide), fade on the text dropped: the new
+                // step's text is fully legible from the first frame instead
+                // of fading in over 240 ms (recon-opening-motion §B2-12, §C2).
                 (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 4 * dir } +
-                    fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
+                    fadeIn(animationSpec = tween(durationMillis = 0))) togetherWith
                     (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 4 * dir } +
-                        fadeOut(animationSpec = tween(durationMillis = ms)))
+                        fadeOut(animationSpec = tween(durationMillis = 0)))
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 420.dp),
             label = "deckStep"
@@ -281,6 +284,15 @@ private fun SeeStage(
 @Composable
 private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     val palette = LocalVibePalette.current
+    // Reduced motion, read once per function (29 Nov 2026, motion rework,
+    // recon-opening-motion §B2-13 — the only reduced-motion gap in the
+    // audited flow): the bare default AnimatedVisibility specs ran at full
+    // duration under reduced motion, so the C1 sentence itself expanded
+    // into view. Every spec below routes through reducedDuration, so under
+    // reduced motion the sentence renders instantly in its end state.
+    // The transformation itself stays — it is the best motion in the app.
+    val reducedMotion = LocalReducedMotion.current
+    val ms = reducedDuration(reducedMotion, Motion.ENTER_MS)
     Text(
         if (compressed) "So klingt es auf C1" else "So sagst du es auf B2",
         style = DsArticleTitle,
@@ -290,8 +302,10 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     // compact C1 phrase takes their place, with the rule as the label between.
     AnimatedVisibility(
         visible = !compressed,
-        enter = fadeIn() + expandHorizontally(),
-        exit = fadeOut() + shrinkHorizontally()
+        enter = fadeIn(animationSpec = tween(durationMillis = ms)) +
+            expandHorizontally(animationSpec = tween(durationMillis = ms)),
+        exit = fadeOut(animationSpec = tween(durationMillis = ms)) +
+            shrinkHorizontally(animationSpec = tween(durationMillis = ms))
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             slide.formulaBefore.split(" ").filter { it.isNotBlank() }.forEach { w ->
@@ -299,7 +313,12 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
             }
         }
     }
-    AnimatedVisibility(visible = compressed, enter = fadeIn() + expandHorizontally(), exit = fadeOut()) {
+    AnimatedVisibility(
+        visible = compressed,
+        enter = fadeIn(animationSpec = tween(durationMillis = ms)) +
+            expandHorizontally(animationSpec = tween(durationMillis = ms)),
+        exit = fadeOut(animationSpec = tween(durationMillis = ms))
+    ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             slide.formulaAfter.split(" ").filter { it.isNotBlank() }.forEach { w ->
                 WordTile(w, palette.tertiaryAccent)
