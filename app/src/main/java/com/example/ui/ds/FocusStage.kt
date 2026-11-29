@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,13 +58,24 @@ fun DsPhaseRibbon(
     val palette = LocalVibePalette.current
     val reducedMotion = LocalReducedMotion.current
     val currentIndex = phase?.let { focusStagePhases.indexOf(it) } ?: -1
-    // Sound language (item 2): a quiet tick when the session moves forward.
+    // Sound language (item 2): a quiet tick when the session moves forward —
+    // not on mount (P2-20): the effect used to fire with the initial phase,
+    // and on any phase change, not just a forward move.
+    var previousPhase by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf<SessionPhase?>(null)
+    }
     androidx.compose.runtime.LaunchedEffect(phase) {
-        if (phase != null) {
-            com.example.ui.sound.FocusStageSoundManager.play(
-                com.example.ui.sound.FocusStageSoundManager.Cue.PHASE_TICK
-            )
+        val prev = previousPhase
+        if (phase != null && prev != null) {
+            val prevIndex = focusStagePhases.indexOf(prev)
+            val newIndex = focusStagePhases.indexOf(phase)
+            if (newIndex > prevIndex) {
+                com.example.ui.sound.FocusStageSoundManager.play(
+                    com.example.ui.sound.FocusStageSoundManager.Cue.PHASE_TICK
+                )
+            }
         }
+        previousPhase = phase
     }
     // Item 22: each segment sweeps its fill in, the label crossfades. The
     // animation duration collapses to 0 under reduced motion, which restores
@@ -144,6 +158,7 @@ fun DsAmberAnnotation(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .height(IntrinsicSize.Min)
             .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
             .background(palette.primaryAccent.copy(alpha = 0.10f))
             .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -152,7 +167,11 @@ fun DsAmberAnnotation(
         Box(
             modifier = Modifier
                 .width(2.dp)
-                .height(40.dp)
+                // Spans the annotation (P2-21): was a fixed 40 dp while the
+                // verdict/detail can wrap to several lines. The Row's
+                // IntrinsicSize.Min height makes fillMaxHeight mean the
+                // content height, not the incoming max constraint.
+                .fillMaxHeight()
                 // No radius token (28 Nov 2026): 1.dp is this 40dp bar's near-square edge, not a scale step.
                 .clip(RoundedCornerShape(1.dp))
                 .background(palette.primaryAccent)
