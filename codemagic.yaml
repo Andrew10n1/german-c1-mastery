@@ -12,7 +12,6 @@ workflows:
         - pattern: main
           include: true
           source: true
-      cancel_previous: true
     scripts:
       - name: Set Android SDK location
         script: |
