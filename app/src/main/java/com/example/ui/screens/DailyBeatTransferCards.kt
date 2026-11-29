@@ -182,6 +182,12 @@ internal fun StintCompletedCard(
         }
 
         // §7.15–7.20: dedicated AI Coach Debrief — the core closing experience.
+        // Lane 4 (29 Nov 2026): the debrief button used to appear only once the
+        // async session conclusion had landed, with no loading state — the user
+        // saw the completed card with no path to the debrief and could leave
+        // before it appeared. While the conclusion is still running
+        // (adaptationSummary == null) show the debrief as "being prepared" so
+        // the user waits for it instead of leaving.
         if (adaptationSummary?.coachDebrief != null) {
             DsCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
@@ -201,6 +207,22 @@ internal fun StintCompletedCard(
                 )
                 Spacer(Modifier.height(DsSpace.sm))
                 DsGlowButton(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
+            }
+        } else if (adaptationSummary == null) {
+            DsCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+                Text(
+                    text = "SESSION DEBRIEF",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY)
+                )
+                Text(
+                    text = "Debrief wird vorbereitet…",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                Spacer(Modifier.height(DsSpace.sm))
+                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
+                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
             }
         }
 

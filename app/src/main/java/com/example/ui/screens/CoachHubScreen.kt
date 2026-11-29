@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.ContentAssetPipeline
 import com.example.domain.engine.ControllerDecisionEvent
 import com.example.domain.engine.LearnerEvidenceEngine
@@ -60,6 +61,11 @@ fun CoachHubScreen(
     contentLibrarySummary: ContentAssetPipeline.ContentAssetLibrarySummary? = null,
     decisionFeed: List<ControllerDecisionEvent> = emptyList(),
     adaptation: PostSessionAdaptationSummary? = null,
+    // Lane 4 (29 Nov 2026): the debrief must stay reachable from Coach after a
+    // new session starts. postSessionAdaptation is cleared by
+    // prepareNewSession()/advanceStintCycle(), but lastCoachDebrief persists
+    // (in-memory + DataStore) — so it is the fallback, not a second source.
+    lastCoachDebrief: CoachDebrief? = null,
     currentPriorityDe: String = "",
     onOpenDebrief: () -> Unit = {},
     onOpenProgress: () -> Unit = {},
@@ -125,7 +131,7 @@ fun CoachHubScreen(
                 // Editorial summary of the period: what improved, in words, with
                 // one example — the debrief's strongest observed moment. No
                 // promo card, no numbers table.
-                val debrief = adaptation?.coachDebrief
+                val debrief = adaptation?.coachDebrief ?: lastCoachDebrief
                 val improvements = learnerEvidenceReport?.improvements.orEmpty()
                 if (debrief == null && improvements.isEmpty()) {
                     DsStateView(

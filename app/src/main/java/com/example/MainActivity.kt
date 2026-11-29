@@ -637,6 +637,9 @@ fun GermanC1AppRoot(
                         val skillEvidence = controlState?.skillEvidence.orEmpty()
                         val decisionFeed = controlState?.decisionFeed.orEmpty()
                         val adaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
+                        // Lane 4 (29 Nov 2026): Coach keeps the debrief button after a
+                        // new session starts (postSessionAdaptation is cleared then).
+                        val lastDebrief by viewModel.lastCoachDebrief.collectAsStateWithLifecycle()
                         val priority = controlState?.remediationPlan?.objectiveDe.orEmpty()
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val completedUnitIds = controlState?.prioritizedRepoUnits
@@ -654,6 +657,7 @@ fun GermanC1AppRoot(
                             contentLibrarySummary = controlState?.contentLibrarySummary,
                             decisionFeed = decisionFeed,
                             adaptation = adaptation,
+                            lastCoachDebrief = lastDebrief,
                             currentPriorityDe = priority,
                             onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
                             onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
