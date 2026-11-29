@@ -26,6 +26,18 @@ class AiOutputGuardTest {
         assertTrue(AiOutputGuard.validate("{\"text\":\"Gültige Antwort\"}").isValid)
     }
 
+    @Test
+    fun validateRejectsBareCommonWord() {
+        assertFalse(AiOutputGuard.validate("{\"x\":\"der\"}").isValid)
+        assertFalse(AiOutputGuard.validate("{\"x\":\"gut\"}").isValid)
+        assertFalse(AiOutputGuard.validate("{\"x\":\"ist\"}").isValid)
+    }
+
+    @Test
+    fun validateAcceptsMultiMarkerGermanJson() {
+        assertTrue(AiOutputGuard.validate("{\"text\":\"Die Antwort ist gut und klar.\"}").isValid)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun enforceThrowsOnInvalidOutput() {
         AiOutputGuard.enforce("TODO")

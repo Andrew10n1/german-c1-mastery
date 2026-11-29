@@ -38,11 +38,15 @@ object AiOutputGuard {
             return Result(false, "placeholder text present")
         }
         val hasUmlaut = text.any { it in "äöüÄÖÜß" }
-        val hasGermanWord = Regex(
+        // A single common word ("der", "gut") is not evidence of German output
+        // (29 Nov 2026): require at least two independent German signals, one
+        // of which must be a marker word.
+        val germanMarkerCount = Regex(
             "\\b(der|die|das|und|ist|nicht|mit|für|sich|gut|besser|gültig|antwort)",
             RegexOption.IGNORE_CASE
-        ).containsMatchIn(text)
-        if (!hasUmlaut && !hasGermanWord) {
+        ).findAll(text).count()
+        val germanSignals = germanMarkerCount + if (hasUmlaut) 1 else 0
+        if (germanMarkerCount < 1 || germanSignals < 2) {
             return Result(false, "no German language markers detected")
         }
         if (!text.contains('{') && !text.contains('[')) {
