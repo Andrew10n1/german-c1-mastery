@@ -157,7 +157,17 @@ fun ProfileScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    var learnerProfileDraft by remember(learnerProfile) { mutableStateOf(learnerProfile) }
+    // (Bug scan S-09, 29 Nov 2026.) The draft used to be keyed on the very
+    // value it edits — any upstream re-emission reset the text mid-edit.
+    // The draft is seeded once and only re-seeded when the upstream value
+    // changes while the draft still holds the previous upstream value
+    // (i.e. the user has not edited it); an edited draft is never clobbered.
+    var learnerProfileDraft by remember { mutableStateOf(learnerProfile) }
+    var lastSeenLearnerProfile by remember { mutableStateOf(learnerProfile) }
+    if (learnerProfile != lastSeenLearnerProfile) {
+        if (learnerProfileDraft == lastSeenLearnerProfile) learnerProfileDraft = learnerProfile
+        lastSeenLearnerProfile = learnerProfile
+    }
     var confirmDeleteData by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -171,8 +181,21 @@ fun ProfileScreen(
     var hasGeminiApiKey by remember { mutableStateOf(false) }
     var geminiKeyBusy by remember { mutableStateOf(false) }
     var geminiKeyMessage by remember { mutableStateOf<String?>(null) }
-    var quietHoursStartDraft by remember(quietHoursStart, quietHoursEnd) { mutableStateOf(quietHoursStart) }
-    var quietHoursEndDraft by remember(quietHoursStart, quietHoursEnd) { mutableStateOf(quietHoursEnd) }
+    // S-09, same pattern as the profile draft — and with independent
+    // tracking per field, so changing the start hour no longer resets the
+    // end-hour draft (and vice versa).
+    var quietHoursStartDraft by remember { mutableStateOf(quietHoursStart) }
+    var quietHoursEndDraft by remember { mutableStateOf(quietHoursEnd) }
+    var lastSeenQuietHoursStart by remember { mutableStateOf(quietHoursStart) }
+    var lastSeenQuietHoursEnd by remember { mutableStateOf(quietHoursEnd) }
+    if (quietHoursStart != lastSeenQuietHoursStart) {
+        if (quietHoursStartDraft == lastSeenQuietHoursStart) quietHoursStartDraft = quietHoursStart
+        lastSeenQuietHoursStart = quietHoursStart
+    }
+    if (quietHoursEnd != lastSeenQuietHoursEnd) {
+        if (quietHoursEndDraft == lastSeenQuietHoursEnd) quietHoursEndDraft = quietHoursEnd
+        lastSeenQuietHoursEnd = quietHoursEnd
+    }
 
     LaunchedEffect(context) {
         try {
@@ -358,16 +381,24 @@ fun ProfileScreen(
             DsGhostAction(
                 text = "Verbindung testen",
                 onClick = {
-                    coroutineScope.launch {
-                        geminiKeyBusy = true
-                        geminiKeyMessage = null
-                        try {
-                            GeminiApiClient.testConnection()
-                            geminiKeyMessage = "OK — Gemini API-Verbindung funktioniert."
-                        } catch (error: Exception) {
-                            geminiKeyMessage = error.localizedMessage ?: "Gemini API-Verbindung fehlgeschlagen."
-                        } finally {
-                            geminiKeyBusy = false
+                    // (Bug scan A-16, 29 Nov 2026.) The busy flag was set
+                    // but never guarded the tap: rapid taps launched
+                    // concurrent testConnection() calls racing to write the
+                    // status line. A tap while a test is running is a no-op.
+                    // (Guarded in onClick rather than via an enabled param:
+                    // DsGhostAction's params were not verified in this lane.)
+                    if (!geminiKeyBusy) {
+                        coroutineScope.launch {
+                            geminiKeyBusy = true
+                            geminiKeyMessage = null
+                            try {
+                                GeminiApiClient.testConnection()
+                                geminiKeyMessage = "OK — Gemini API-Verbindung funktioniert."
+                            } catch (error: Exception) {
+                                geminiKeyMessage = error.localizedMessage ?: "Gemini API-Verbindung fehlgeschlagen."
+                            } finally {
+                                geminiKeyBusy = false
+                            }
                         }
                     }
                 }
