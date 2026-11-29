@@ -37,10 +37,11 @@ private fun shapesForVibe(style: VibeVisualStyle) = Shapes(
 private fun animateThemeColor(target: Color, label: String, reducedMotion: Boolean): Color {
     val animated by animateColorAsState(
         targetValue = target,
-        // Reduced motion (29 Nov 2026, lane E): an accent-style swap jumps to
-        // the new colours instead of cross-fading over 480 ms.
+        // Reduced motion (29 Nov 2026, lane E): under reduced motion an
+        // accent-style swap jumps to the new colours instead of cross-fading
+        // over Motion.DRAMATIC_MS (400 ms, the Motion maximum).
         animationSpec = tween(
-            durationMillis = reducedDuration(reducedMotion, 480),
+            durationMillis = reducedDuration(reducedMotion, Motion.DRAMATIC_MS),
             easing = FastOutSlowInEasing
         ),
         label = label
@@ -50,10 +51,12 @@ private fun animateThemeColor(target: Color, label: String, reducedMotion: Boole
 
 @Composable
 fun GermanC1Theme(
-    darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val target = appVibePalette(darkTheme)
+    // Dark-only (P2-6, 29 Nov 2026): the former darkTheme flag was dead —
+    // appVibePalette ignored it and always returned the dark palette — so
+    // the parameter is removed instead of pretending to be a choice.
+    val target = appVibePalette()
 
     // Reduced motion (29 Nov 2026, lane E): read before the animated palette
     // is built, so the colour animation can collapse to 0 ms. It cannot be

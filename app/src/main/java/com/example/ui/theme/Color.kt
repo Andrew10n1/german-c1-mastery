@@ -16,6 +16,7 @@ enum class ThemeMode(val id: String, val labelDe: String) {
         /** "light" (removed theme) migrates to DARK so the app stays dark-only. */
         fun fromId(id: String?): ThemeMode = when (id) {
             "dark" -> DARK
+            "light" -> DARK
             else -> SYSTEM
         }
     }
@@ -92,9 +93,9 @@ data class VibePalette(
     /** Secondary hero signal used for gradients, rails, and supporting metadata. */
     val heroSecondaryAccent: Color = secondaryAccent,
     @DrawableRes val heroDrawableRes: Int,
-    val ambientGlow: Color = primaryAccent.copy(alpha = if (isDark) 0.16f else 0.08f),
-    val surfaceBorderRim: Color = if (isDark) Color.White.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.9f),
-    val dockSurface: Color = if (isDark) imprintStageSurface.copy(alpha = 0.94f) else cardSurface.copy(alpha = 0.96f),
+    val ambientGlow: Color = primaryAccent.copy(alpha = if (isDark) 0.102f else 0.08f),
+    val surfaceBorderRim: Color = if (isDark) Color.White.copy(alpha = 0.078f) else Color.White.copy(alpha = 0.9f),
+    val dockSurface: Color = if (isDark) cardSurface.copy(alpha = 0.949f) else cardSurface.copy(alpha = 0.96f),
     val errorColor: Color = warningRed
 )
 
@@ -104,7 +105,13 @@ data class VibePalette(
  * The stage amber is the single signal color, used with restraint. Dark-only
  * identity (§47.13). Every screen consumes these tokens via LocalVibePalette.
  */
-fun appVibePalette(isDark: Boolean = true): VibePalette = darkVibePalette()
+// Dark-only (P2-6, 29 Nov 2026): the former isDark flag was dead — this
+// always returned the dark palette — so the parameter is removed instead of
+// pretending to be a choice.
+fun appVibePalette(): VibePalette = darkVibePalette()
+
+// Shared silver token (P2-7): one literal for the three fields that share it.
+private val stageSilver = Color(0xFF9BA1A5)
 
 /** Default dark stage palette — kept as the explicit default for tests/previews. */
 fun darkVibePalette(): VibePalette = VibePalette(
@@ -115,17 +122,17 @@ fun darkVibePalette(): VibePalette = VibePalette(
     imprintStageBg = Color(0xFF0C0E10),     // Session stage, near-black
     imprintStageSurface = Color(0xFF171A1D),
     imprintStageText = Color(0xFFF5F2EA),   // Warm stage headline
-    imprintStageSubtext = Color(0xFF9BA1A5),
+    imprintStageSubtext = stageSilver,
     borderStroke = Color(0xFF2E3236),
     primaryAccent = Color(0xFFE8A33D),      // Stage amber - the one signal color, used with restraint
     onPrimaryAccent = Color(0xFF0E1116),    // Dark ink on amber
-    secondaryAccent = Color(0xFF9BA1A5),    // Silver supporting accent
+    secondaryAccent = stageSilver,    // Silver supporting accent
     onSecondaryAccent = Color(0xFF101214),
     tertiaryAccent = Color(0xFF7FB069),     // Muted editorial green (success states)
     goldAccent = Color(0xFFE8C872),         // Warm editorial gold (rare highlights)
     warningRed = Color(0xFFFF5F5F),
     textPrimary = Color(0xFFECEFF3),        // Stage white
-    textSecondary = Color(0xFF9BA1A5),      // Silver
+    textSecondary = stageSilver,      // Silver
     heroTintTop = Color(0x300E1116),
     heroTintBottom = Color(0xEC0E1116),
     heroSecondaryAccent = Color(0xFFF5D9A8),      // Pale amber highlight for gradients

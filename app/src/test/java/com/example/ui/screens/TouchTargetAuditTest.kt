@@ -49,7 +49,7 @@ class TouchTargetAuditTest {
         try {
             val viewModel = MainViewModel(context as android.app.Application, db)
             compose.setContent {
-                GermanC1Theme(darkTheme = true) {
+                GermanC1Theme() {
                     GermanC1AppRoot(viewModel = viewModel)
                 }
             }
