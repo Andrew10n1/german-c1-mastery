@@ -53,6 +53,12 @@ import com.example.ui.theme.LocalVibePalette
  * discussion-specific feedback ([DiscussionFeedback]) scores concession
  * and counter-argument use, not generic production dimensions.
  *
+ * The collapsed move score ([DiscussionFeedback.scorePercent]) is computed
+ * by the evaluator but deliberately NOT rendered: no %, no stars, no ring,
+ * no bar. The feedback section leads with the four real discussion concepts
+ * instead (concession, counter-argument, perspectives, detected moves),
+ * each with the learner's own verbatim evidence (29 Nov 2026).
+ *
  * Data comes only from the engine's curated topics and the learner's own
  * turns. No perspective, claim or move is ever invented: with no turns
  * yet the map still shows the real topic (perspectives + move stems) and
@@ -295,32 +301,104 @@ fun DiscussionMapCard(
             }
         }
         // Discussion-specific feedback (never the generic 5-dimension text).
+        // The collapsed move score (feedback.scorePercent) is computed by the
+        // evaluator but deliberately NOT rendered here — no %, no stars, no
+        // ring, no bar. The section leads with the four real discussion
+        // concepts instead, each with the learner's own verbatim evidence.
         data.feedback?.let { feedback ->
             Column(
                 modifier = Modifier.testTag("discussion_feedback"),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Text(
-                    text = "Diskussions-Rückmeldung · ${feedback.scorePercent} %",
+                    text = "Diskussions-Rückmeldung",
                     style = MaterialTheme.typography.titleMedium,
                     color = palette.textPrimary
                 )
+                // 1 · Zugeständnis — with the verbatim CONCEDE excerpt when present.
+                val concession = feedback.detectedMoves.firstOrNull {
+                    it.move == ArgumentMove.CONCEDE
+                }
                 Text(
                     text = "Zugeständnis: " + if (feedback.concessionUsed) "nachgewiesen" else "fehlt noch",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("discussion_feedback_concession")
                 )
+                if (concession != null) {
+                    Text(
+                        text = "„${concession.replyExcerpt}“",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("discussion_feedback_concession_excerpt")
+                    )
+                }
+                // 2 · Gegenargument — with the verbatim COUNTER excerpt when present.
+                val counter = feedback.detectedMoves.firstOrNull {
+                    it.move == ArgumentMove.COUNTER
+                }
                 Text(
                     text = "Gegenargument: " + if (feedback.counterUsed) "nachgewiesen" else "fehlt noch",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("discussion_feedback_counter")
                 )
+                if (counter != null) {
+                    Text(
+                        text = "„${counter.replyExcerpt}“",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("discussion_feedback_counter_excerpt")
+                    )
+                }
+                // 3 · Perspektiven — count, which are argued, which are still open.
+                val addressed = data.topic.perspectives.filter {
+                    it.id in feedback.perspectivesAddressed
+                }
+                val unargued = data.topic.perspectives.filter {
+                    it.id !in feedback.perspectivesAddressed
+                }
                 Text(
-                    text = "Perspektiven: " + if (feedback.perspectivesAddressed.isEmpty()) "keine gewählt"
-                    else feedback.perspectivesAddressed.joinToString(", "),
+                    text = "Perspektiven: ${addressed.size} von ${data.topic.perspectives.size}" +
+                        if (addressed.isEmpty()) " — keine gewählt"
+                        else " — " + addressed.joinToString(", ") { it.labelDe },
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("discussion_feedback_perspectives")
                 )
+                if (unargued.isNotEmpty()) {
+                    Text(
+                        text = "Fehlt noch: " + unargued.joinToString(", ") { it.labelDe },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textPrimary,
+                        modifier = Modifier.testTag("discussion_feedback_perspectives_missing")
+                    )
+                }
+                // 4 · Nachgewiesene Moves — per move: label + matched phrase + verbatim excerpt.
+                Text(
+                    text = "Moves nachgewiesen: ${feedback.detectedMoves.size}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.testTag("discussion_feedback_moves")
+                )
+                if (feedback.detectedMoves.isEmpty()) {
+                    Text(
+                        text = "Keine Moves nachgewiesen",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                for (evidence in feedback.detectedMoves) {
+                    Text(
+                        text = "${evidence.move.labelDe} — „${evidence.replyExcerpt}“ " +
+                            "(${evidence.matchedPhrase})",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag(
+                            "discussion_feedback_move_${evidence.move.name}"
+                        )
+                    )
+                }
                 Text(
                     text = "Nächster Schritt: ${feedback.nextStepDe}",
                     style = MaterialTheme.typography.bodyMedium,
@@ -330,6 +408,14 @@ fun DiscussionMapCard(
                     text = feedback.limitationDe,
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
+                )
+                // Cross-topic profile: real learner history, already in scope.
+                Text(
+                    text = "Themen diskutiert: ${data.progress.completedTopicCount} " +
+                        "von ${data.progress.discussedTopicCount}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("discussion_feedback_topics")
                 )
             }
         }

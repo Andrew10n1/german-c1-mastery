@@ -2,8 +2,10 @@ package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -104,9 +106,92 @@ class DiscussionMapRenderTest {
         compose.onNodeWithTag("discussion_turn_efficiency_0").assertIsDisplayed()
         compose.onNodeWithTag("discussion_turn_risk_0").assertIsDisplayed()
         compose.onNodeWithTag("discussion_feedback").assertIsDisplayed()
-        compose.onNodeWithText("Diskussions-Rückmeldung · 80 %", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Zugeständnis: nachgewiesen").assertIsDisplayed()
-        compose.onNodeWithText("Gegenargument: nachgewiesen").assertIsDisplayed()
+        // % demotion (29 Nov 2026): the header carries no score any more —
+        // scorePercent stays computed in the evaluator, unrendered.
+        compose.onNodeWithText("Diskussions-Rückmeldung").assertIsDisplayed()
+        compose.onNodeWithText("Diskussions-Rückmeldung · 80 %").assertDoesNotExist()
+        compose.onNodeWithText("80 %").assertDoesNotExist()
+        // 1 · Zugeständnis, with the verbatim CONCEDE excerpt.
+        compose.onNodeWithTag("discussion_feedback_concession")
+            .assertTextContains("Zugeständnis: nachgewiesen")
+        compose.onNodeWithTag("discussion_feedback_concession_excerpt")
+            .assertTextContains("Zugegebenermaßen entlastet KI viele Teams", substring = true)
+        // 2 · Gegenargument, with the verbatim COUNTER excerpt.
+        compose.onNodeWithTag("discussion_feedback_counter")
+            .assertTextContains("Gegenargument: nachgewiesen")
+        compose.onNodeWithTag("discussion_feedback_counter_excerpt")
+            .assertTextContains("Da würde ich widersprechen, weil Verantwortung verlagert wird", substring = true)
+        // 3 · Perspektiven: count + which are argued, which are still open.
+        compose.onNodeWithTag("discussion_feedback_perspectives")
+            .assertTextContains("Perspektiven: 2 von 3", substring = true)
+        compose.onNodeWithTag("discussion_feedback_perspectives")
+            .assertTextContains("Effizienz", substring = true)
+        compose.onNodeWithTag("discussion_feedback_perspectives")
+            .assertTextContains("Skepsis", substring = true)
+        compose.onNodeWithTag("discussion_feedback_perspectives_missing")
+            .assertTextContains("Fehlt noch: Regulierung")
+        // 4 · Nachgewiesene Moves: label + matched phrase + verbatim excerpt.
+        compose.onNodeWithTag("discussion_feedback_moves")
+            .assertTextContains("Moves nachgewiesen: 3")
+        compose.onNodeWithTag("discussion_feedback_move_EXPRESS_OPINION")
+            .assertTextContains("Meinung äußern", substring = true)
+        compose.onNodeWithTag("discussion_feedback_move_EXPRESS_OPINION")
+            .assertTextContains("meiner ansicht nach", substring = true)
+        compose.onNodeWithTag("discussion_feedback_move_EXPRESS_OPINION")
+            .assertTextContains("Meiner Ansicht nach spart KI Zeit", substring = true)
+        compose.onNodeWithTag("discussion_feedback_move_CONCEDE")
+            .assertTextContains("Zugeben", substring = true)
+        compose.onNodeWithTag("discussion_feedback_move_COUNTER")
+            .assertTextContains("Widersprechen", substring = true)
+        // The four concepts lead in order: concession, counter, perspectives, moves.
+        val concessionTop = compose.onNodeWithTag("discussion_feedback_concession")
+            .fetchSemanticsNode().boundsInRoot.top
+        val counterTop = compose.onNodeWithTag("discussion_feedback_counter")
+            .fetchSemanticsNode().boundsInRoot.top
+        val perspectivesTop = compose.onNodeWithTag("discussion_feedback_perspectives")
+            .fetchSemanticsNode().boundsInRoot.top
+        val movesTop = compose.onNodeWithTag("discussion_feedback_moves")
+            .fetchSemanticsNode().boundsInRoot.top
+        assertTrue("concession leads", concessionTop < counterTop)
+        assertTrue("counter before perspectives", counterTop < perspectivesTop)
+        assertTrue("perspectives before moves", perspectivesTop < movesTop)
+        // Next step + limitation stay; cross-topic profile is real history.
+        compose.onNodeWithText("Nutze weitere Moves", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("discussion_feedback_topics")
+            .assertTextContains("Themen diskutiert: 1 von 1")
         compose.onNodeWithText("Thema diskutiert").assertIsDisplayed()
+    }
+
+    @Test
+    fun discussionFeedbackShowsMissingConceptsHonestlyWithoutPercent() {
+        val progress = DiscussionProgress.EMPTY
+            .recordTurn(DiscussionTurn(topic.id, "efficiency", "Meiner Ansicht nach spart KI Zeit."))
+        render {
+            DiscussionMapCard(
+                data = discussionMapFromTopic(topic, progress.turnsFor(topic.id), progress)
+            )
+        }
+        compose.onNodeWithTag("discussion_feedback").assertIsDisplayed()
+        compose.onNodeWithText("Diskussions-Rückmeldung").assertIsDisplayed()
+        // One opinion turn scores 10 in the evaluator — the % never renders.
+        compose.onNodeWithText("10 %").assertDoesNotExist()
+        compose.onNodeWithTag("discussion_feedback_concession")
+            .assertTextContains("Zugeständnis: fehlt noch")
+        compose.onNodeWithTag("discussion_feedback_counter")
+            .assertTextContains("Gegenargument: fehlt noch")
+        compose.onNodeWithTag("discussion_feedback_concession_excerpt").assertDoesNotExist()
+        compose.onNodeWithTag("discussion_feedback_counter_excerpt").assertDoesNotExist()
+        compose.onNodeWithTag("discussion_feedback_perspectives")
+            .assertTextContains("Perspektiven: 1 von 3", substring = true)
+        compose.onNodeWithTag("discussion_feedback_perspectives_missing")
+            .assertTextContains("Fehlt noch: Skepsis, Regulierung")
+        compose.onNodeWithTag("discussion_feedback_moves")
+            .assertTextContains("Moves nachgewiesen: 1")
+        compose.onNodeWithTag("discussion_feedback_move_EXPRESS_OPINION").assertExists()
+        compose.onNodeWithText("Versuche ein Zugeständnis", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("discussion_feedback_topics")
+            .assertTextContains("Themen diskutiert: 0 von 1")
     }
 }
