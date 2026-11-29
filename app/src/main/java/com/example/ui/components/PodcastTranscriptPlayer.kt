@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -151,6 +152,15 @@ internal fun timelineFraction(positionMs: Int, durationMs: Int): Float =
 internal fun seekTargetMs(positionMs: Int, deltaMs: Int, durationMs: Int): Int =
     if (durationMs <= 0) positionMs.coerceAtLeast(0)
     else (positionMs + deltaMs).coerceIn(0, durationMs)
+
+/**
+ * Resolve a seek target against the known duration: null when the duration
+ * is still unknown — the seek must be queued, not clamped (D-45: clamping
+ * to 0 restarted the episode from the beginning). A resolved target is
+ * clamped to [0, durationMs].
+ */
+internal fun resolveSeekTarget(targetMs: Int, durationMs: Int): Int? =
+    if (durationMs <= 0) null else targetMs.coerceIn(0, durationMs)
 
 /**
  * Total length in ms from an RSS `itunes:duration` label, which the feed
@@ -307,6 +317,9 @@ fun PodcastPlayerCard(
 
     var seekPositionMs by remember(episode?.audioUrl) { mutableFloatStateOf(0f) }
     var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
+    // Seek queued while the duration is unknown (D-45); -1 = none. Keyed per
+    // episode so a stale queue never fires into the next episode.
+    var pendingSeekMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
     var segmentLoopEndMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
     var workflowMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
     var mainIdeaDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
@@ -368,7 +381,18 @@ fun PodcastPlayerCard(
     }
 
     fun commitSeek(targetMs: Int) {
-        val clamped = targetMs.coerceIn(0, durationMs.coerceAtLeast(0))
+        val clamped = resolveSeekTarget(targetMs, durationMs)
+        if (clamped == null) {
+            // Duration unknown: queue the seek instead of clamping to 0 and
+            // restarting the episode (D-45). The controller drops seeks
+            // while unprepared, so an unclamped seek would silently vanish;
+            // the duration effect below applies the queued seek once a real
+            // duration arrives. The thumb holds the pending position.
+            pendingSeekMs = targetMs.coerceAtLeast(0)
+            isSeeking = true
+            seekPositionMs = pendingSeekMs.toFloat()
+            return
+        }
         isSeeking = false
         segmentLoopEndMs = -1
         seekPositionMs = clamped.toFloat()
@@ -384,6 +408,14 @@ fun PodcastPlayerCard(
     LaunchedEffect(positionMs, isSeeking) {
         if (!isSeeking) seekPositionMs = positionMs.toFloat()
     }
+    // Apply a seek queued while the duration was unknown (D-45).
+    LaunchedEffect(durationMs) {
+        if (pendingSeekMs >= 0 && durationMs > 0) {
+            val target = pendingSeekMs
+            pendingSeekMs = -1
+            commitSeek(target)
+        }
+    }
     LaunchedEffect(isActive, isPlaying, positionMs, segmentLoopEndMs) {
         if (segmentLoopEndMs > 0 && isActive && positionMs >= segmentLoopEndMs) {
             segmentLoopEndMs = -1
@@ -393,6 +425,17 @@ fun PodcastPlayerCard(
 
     var transcriptState by remember(episode?.audioUrl) { mutableStateOf<TranscriptUi>(TranscriptUi.Loading) }
     var reloadTick by remember { mutableIntStateOf(0) }
+    // Transcript scroll + auto-follow live here, above the transcript `when`
+    // (D-46): declared inside the Ready branch they were recreated on every
+    // reload and the scroll position jumped back to the top. The list state
+    // is keyed per episode (a new episode gets a fresh scroll position) and
+    // saveable (survives process death, like rememberLazyListState);
+    // autoFollow is keyed per mission, as before.
+    val transcriptListState = rememberSaveable(
+        episode?.audioUrl,
+        saver = LazyListState.Saver
+    ) { LazyListState() }
+    var autoFollow by remember(mission.id) { mutableStateOf(true) }
     LaunchedEffect(episode?.audioUrl, reloadTick, showTranscript) {
         if (!showTranscript) return@LaunchedEffect
         val ep = episode ?: return@LaunchedEffect
@@ -1166,8 +1209,6 @@ fun PodcastPlayerCard(
                     // Auto-follow (§13.4): while audio plays, the transcript scrolls
                     // the active cue into view. User-toggleable; manual scrolling in
                     // the list pauses following until re-enabled or replay.
-                    val transcriptListState = androidx.compose.foundation.lazy.rememberLazyListState()
-                    var autoFollow by remember(mission.id) { mutableStateOf(true) }
                     val reducedMotion = LocalReducedMotion.current
                     val isDraggingTranscript by transcriptListState.interactionSource
                         .collectIsDraggedAsState()
