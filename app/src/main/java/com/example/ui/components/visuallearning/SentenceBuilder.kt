@@ -174,6 +174,26 @@ data class SentenceBuilderPuzzle(
 // ---------------------------------------------------------------------------
 
 @OptIn(ExperimentalLayoutApi::class)
+
+/**
+ * Parses a comma-separated list of pool indices saved by a builder
+ * ([SentenceBuilder], [WordFormationBuilder]) back into the selected indices.
+ *
+ * The saved csv can outlive the content it was saved against: the same
+ * puzzle/word key with changed content (or a corrupt restore) can carry
+ * duplicates or more indices than the current target. Duplicates are dropped
+ * and the result is capped at [maxCount], so the selection can never be
+ * longer than the target — a longer selection made the empty-slot
+ * `repeat(target - selected.size)` placeholder loop crash with a negative
+ * count (same class as P0-1 `DsSkeletonLines`; bug-pattern sweep, 29 Nov 2026).
+ */
+internal fun parseSelectedIndices(csv: String, validCount: Int, maxCount: Int = validCount): List<Int> =
+    csv.split(",")
+        .mapNotNull { it.toIntOrNull() }
+        .filter { it in 0 until validCount }
+        .distinct()
+        .take(maxCount.coerceAtLeast(0))
+
 @Composable
 fun SentenceBuilder(
     puzzle: SentenceBuilderPuzzle,
@@ -193,10 +213,7 @@ fun SentenceBuilder(
     var firstWrongReported by rememberSaveable(puzzle.id) { mutableStateOf(false) }
     var secondWrongReported by rememberSaveable(puzzle.id) { mutableStateOf(false) }
 
-    val selected: List<Int> = selectedCsv
-        .split(",")
-        .mapNotNull { it.toIntOrNull() }
-        .filter { it in puzzle.words.indices }
+    val selected: List<Int> = parseSelectedIndices(selectedCsv, puzzle.words.size)
     val remaining: List<Int> = puzzle.words.indices.filter { it !in selected }
     val isFull = selected.size == puzzle.words.size
     val builtSentence = selected.joinToString(" ") { puzzle.words[it].text }
@@ -290,7 +307,7 @@ fun SentenceBuilder(
                     )
                 }
                 // Empty slot placeholders, so the target length stays visible.
-                repeat(puzzle.words.size - selected.size) { emptyIndex ->
+                repeat((puzzle.words.size - selected.size).coerceAtLeast(0)) { emptyIndex ->
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = Color.Transparent,

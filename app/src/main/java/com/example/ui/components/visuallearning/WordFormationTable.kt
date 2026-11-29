@@ -440,12 +440,9 @@ fun WordFormationBuilder(
     var completed by rememberSaveable(data.word) { mutableStateOf(false) }
     var attempts by rememberSaveable(data.word) { mutableStateOf(0) }
 
-    val selected: List<Int> = selectedCsv
-        .split(",")
-        .mapNotNull { it.toIntOrNull() }
-        .filter { it in parts.indices }
-    val remaining: List<Int> = parts.indices.filter { it !in selected }
     val targetCount = data.morphemes.size
+    val selected: List<Int> = parseSelectedIndices(selectedCsv, parts.size, targetCount)
+    val remaining: List<Int> = parts.indices.filter { it !in selected }
     val isFull = selected.size == targetCount
     val assembled = selected.joinToString("") { parts[it].text }
     // Correct only when the chosen parts, in order, ARE the vetted split.
@@ -552,7 +549,7 @@ fun WordFormationBuilder(
                         }
                     }
                 }
-                repeat(targetCount - selected.size) {
+                repeat((targetCount - selected.size).coerceAtLeast(0)) {
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
                         color = Color.Transparent,
