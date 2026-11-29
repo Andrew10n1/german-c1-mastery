@@ -28,6 +28,10 @@ class StreamingAsrClient(context: Context) {
     private var bound = false
     private var closed = false
     private var pendingModel: File? = null
+    // D-54 (29 Nov 2026): transcriptParts is touched from the UI thread
+    // (start/clearTranscript) and from the service's onResult callback —
+    // a plain list is not safe across those threads.
+    private val transcriptPartsLock = Any()
     private val transcriptParts = mutableListOf<String>()
     private val serviceIntent = Intent(appContext, StreamingAsrService::class.java)
 
@@ -71,7 +75,7 @@ class StreamingAsrClient(context: Context) {
         }
 
         closed = false
-        transcriptParts.clear()
+        synchronized(transcriptPartsLock) { transcriptParts.clear() }
         pendingModel = modelFile
         mutableState.value = StreamingAsrState(isRecording = true, hasAttempted = true)
         try {
@@ -107,7 +111,7 @@ class StreamingAsrClient(context: Context) {
     }
 
     fun clearTranscript() {
-        transcriptParts.clear()
+        synchronized(transcriptPartsLock) { transcriptParts.clear() }
         mutableState.value = StreamingAsrState()
     }
 
@@ -138,10 +142,14 @@ class StreamingAsrClient(context: Context) {
             modelFile = model,
             onResult = { result ->
                 if (result.text.isNotBlank()) {
-                    transcriptParts += result.text.trim()
-                    mutableState.value = mutableState.value.copy(
-                        transcript = transcriptParts.joinToString(" ")
-                    )
+                    // D-54: the append and the join run under the same lock —
+                    // a concurrent clear between them used to lose or duplicate text.
+                    synchronized(transcriptPartsLock) {
+                        transcriptParts += result.text.trim()
+                        mutableState.value = mutableState.value.copy(
+                            transcript = transcriptParts.joinToString(" ")
+                        )
+                    }
                 }
             },
             onError = { message ->

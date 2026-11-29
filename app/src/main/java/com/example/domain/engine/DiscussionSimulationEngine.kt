@@ -59,9 +59,17 @@ object DiscussionEngine {
         DiscussionTopic("stadtland", "Großstadt oder Land", listOf(
             Perspective("chance", "Stadtchance", "Ballungsräume bieten Karriere, Kultur und kurze Wege."),
             Perspective("lebenswert", "Landleben", "Fernarbeit macht Wohnungskosten und Lebensqualität neu abwägbar."),
+            // D-55 (29 Nov 2026): the id is misspelled ("aueglich" for "ausgleich")
+            // but intentionally left as-is — perspective ids are stable
+            // identifiers stored in discussion progress; renaming needs a
+            // migration. The label is correct and is what the user sees.
             Perspective("aueglich", "Ausgleich", "Flächendeckender Netzausbau entlastet Metropolen am stärksten."),
         )),
         DiscussionTopic("sprache", "Sprache und Identität", listOf(
+            // D-55 (29 Nov 2026): the id is misspelled ("mehrspachig" for "mehrsprachig")
+            // but intentionally left as-is — perspective ids are stable
+            // identifiers stored in discussion progress; renaming needs a
+            // migration. The label is correct and is what the user sees.
             Perspective("mehrspachig", "Mehrsprachigkeit", "Zwei Sprachen erweitern Denken und Karrierechancen."),
             Perspective("norm", "Norm", "Eine gemeinsame Standardsprache ist Voraussetzung für Bildungsgerechtigkeit."),
             Perspective("wandel", "Wandel", "Anglizismen zeigen Offenheit, solange der Kernwortschatz lebt."),
@@ -326,7 +334,13 @@ object SimulationEngine {
     fun turns(scenario: SimulationScenario): List<SimulationTurn> {
         val c = scenario.character
         return listOf(
-            SimulationTurn(1, "Guten Tag. ${scenario.situationDe} Was führt Sie zu mir?"),
+            // D-56 (29 Nov 2026): turn 1 opens from the character's side —
+            // name, role, and an open question. The old line narrated the
+            // learner's situation back at them ("Guten Tag. <situation> ..."),
+            // which the character cannot know and which reads as narration,
+            // not conversation. The situation/goal stay visible to the learner
+            // in the scenario UI; the character just never says them.
+            SimulationTurn(1, "Guten Tag, ich bin ${c.name}, ${c.roleDe}. Worum geht es?"),
             SimulationTurn(2, c.followUpsDe.getOrNull(0) ?: "Können Sie das genauer erklären?"),
             SimulationTurn(3, c.followUpsDe.getOrNull(1) ?: "Was brauchen Sie von mir?"),
             SimulationTurn(4, c.followUpsDe.getOrNull(2) ?: "Dann sind wir uns einig.",

@@ -373,11 +373,18 @@ object ChangePointDetector {
 
     fun evaluate(answers: List<Boolean>, targetAccuracy: Float = 0.72f): Detection {
         var state = State()
-        for (correct in answers) state = update(state, correct, targetAccuracy)
+        // D-33 (29 Nov 2026): recovery only counts after a drop was actually
+        // detected. The old code reported recovery whenever the cumulative sum
+        // happened to be 0 — including a clean run that never dropped.
+        var dropSeen = false
+        for (correct in answers) {
+            state = update(state, correct, targetAccuracy)
+            if (state.answers >= MIN_ANSWERS && state.cumulative >= THRESHOLD) dropSeen = true
+        }
         return Detection(
             state = state,
             dropDetected = state.answers >= MIN_ANSWERS && state.cumulative >= THRESHOLD,
-            recoveryDetected = state.answers >= MIN_ANSWERS && state.cumulative == 0f
+            recoveryDetected = dropSeen && state.answers >= MIN_ANSWERS && state.cumulative == 0f
         )
     }
 }
@@ -554,7 +561,10 @@ object GapWeightLearner {
         val ratios = evidence.mapNotNull { e ->
             val gap = e.averageScorePercent?.let { (SkillGapPlanner.TARGET_SCORE - it).coerceAtLeast(0f) }
             val gain = e.recentChangePoints ?: return@mapNotNull null
-            if (gap == null || gap < MIN_GAP_POINTS || gain <= 0) return@mapNotNull null
+            // D-34 (29 Nov 2026): non-positive gains are evidence too — a gap
+            // that is not closing (or is getting worse) must pull the learned
+            // weight down, not be silently dropped from the regression.
+            if (gap == null || gap < MIN_GAP_POINTS) return@mapNotNull null
             gain / gap
         }
         if (ratios.isEmpty()) return DEFAULT_GAP_WEIGHT

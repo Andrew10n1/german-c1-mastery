@@ -376,6 +376,21 @@ class PrecisionCalibrationTest {
         assertFalse(short.dropDetected)
     }
 
+    @Test
+    fun `recovery is only reported after a drop was actually detected`() {
+        // D-33: the old code reported recovery whenever the cumulative sum
+        // happened to be 0 — including a clean run that never dropped.
+        val clean = ChangePointDetector.evaluate(List(20) { true })
+        assertFalse(clean.recoveryDetected)
+        val dropped = ChangePointDetector.evaluate(List(20) { true } + List(9) { false })
+        assertTrue(dropped.dropDetected)
+        assertFalse(dropped.recoveryDetected)
+        val recovered = ChangePointDetector.evaluate(
+            List(20) { true } + List(9) { false } + List(20) { true }
+        )
+        assertTrue(recovered.recoveryDetected)
+    }
+
     // ---- D13: threshold replay ----
 
     @Test
@@ -513,6 +528,15 @@ class PrecisionCalibrationTest {
         val extreme = List(30) { evidence(45, changePoints = 20) }
         val w = GapWeightLearner.learn(extreme)
         assertTrue(w in 0.05f..0.30f)
+    }
+
+    @Test
+    fun `negative realized gains count as evidence instead of being dropped`() {
+        // D-34: the old code dropped every non-positive gain from the
+        // regression, so a gap that was getting worse still learned the
+        // default weight.
+        val worsening = List(9) { evidence(40, changePoints = -5) }
+        assertTrue(GapWeightLearner.learn(worsening) < GapWeightLearner.DEFAULT_GAP_WEIGHT)
     }
 
     // ---- Threshold retune sweep -------------------------------------------------

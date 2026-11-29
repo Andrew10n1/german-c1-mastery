@@ -196,7 +196,13 @@ object DiscussionFeedbackEvaluator {
         val moves = detected.map { it.move }.toSet()
         val concessionUsed = ArgumentMove.CONCEDE in moves
         val counterUsed = ArgumentMove.COUNTER in moves
-        val perspectives = topicTurns.mapNotNull { it.perspectiveId }.distinct()
+        // D-57 (29 Nov 2026): only the topic's own perspectives count — the
+        // old code counted any distinct perspectiveId on the turns, so two
+        // foreign ids (from another topic, or a typo) earned the "≥2
+        // perspectives" 10 points.
+        val ownPerspectiveIds = topic.perspectives.map { it.id }.toSet()
+        val perspectives = topicTurns.mapNotNull { it.perspectiveId }
+            .filter { it in ownPerspectiveIds }.distinct()
         val otherMoves = (moves - setOf(ArgumentMove.CONCEDE, ArgumentMove.COUNTER)).size
         val score = (
             (if (concessionUsed) 30 else 0) +

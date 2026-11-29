@@ -91,6 +91,20 @@ class DiscussionFeedbackTest {
     }
 
     @Test
+    fun `foreign perspective ids do not count toward perspective coverage`() {
+        // D-57: the old code counted any distinct perspectiveId on the turns,
+        // including ids from other topics — two foreign ids earned the
+        // "≥2 perspectives" 10 points.
+        val turns = listOf(
+            DiscussionTurn(topic.id, "foreign_a", "Ich finde das gut und wichtig."),
+            DiscussionTurn(topic.id, "foreign_b", "Ich finde das gut und wichtig.")
+        )
+        val feedback = DiscussionFeedbackEvaluator.evaluate(topic, turns)
+        assertEquals(emptyList<String>(), feedback.perspectivesAddressed)
+        assertEquals(0, feedback.scorePercent)
+    }
+
+    @Test
     fun `evaluation with no turns scores zero and asks for a first move`() {
         val feedback = DiscussionFeedbackEvaluator.evaluate(topic, emptyList())
         assertEquals(0, feedback.turnsEvaluated)
