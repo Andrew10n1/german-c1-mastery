@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.example.ui.screens.headingText
+import com.example.ui.screens.isSectionHeading
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -85,6 +87,42 @@ class ReadingStructureLogicTest {
     fun `strip labels use heading text where present`() {
         val data = paragraphsFromText("Lede.\n\n## Methodik\n\nText.")
         assertEquals(listOf("Absatz 1", "Methodik", "Absatz 3"), structureStripLabels(data))
+    }
+
+    @Test
+    fun `heading rule agrees with ArticleReader on the shared corpus`() {
+        // P2-22 (29 Nov 2026): the heading rule is deliberately duplicated
+        // between ReadingStructure and ArticleReader; this test pins the two
+        // implementations to the same verdicts so a threshold drift in either
+        // file fails loudly instead of silently disagreeing about headings.
+        // The lede (paragraph 0) is never a heading in either caller — both
+        // functions are compared here, the drop(1) rule lives in the callers.
+        val corpus = listOf(
+            "## Methodik",
+            "## Methodische Fortschritte",
+            "Key Dimensions and Methodological Advances",
+            "Das Wichtigste in Kürze",
+            "Zentrale Ergebnisse im Überblick",
+            "Erwachsene lernen Sprachen anders als Kinder.",
+            "Das ist ein langer Satz mit Punkt.",
+            "Eine Zwischenüberschrift, die deutlich über sechzig Zeichen lang ist und deshalb abgewiesen wird",
+            "Fazit",
+            "Was nun?",
+            "Erste Zeile\nZweite Zeile",
+            "Kurz."
+        )
+        for (paragraph in corpus) {
+            assertEquals(
+                "heading verdict differs for: $paragraph",
+                isSectionHeading(paragraph),
+                isSectionHeadingParagraph(paragraph)
+            )
+            assertEquals(
+                "heading text differs for: $paragraph",
+                headingText(paragraph),
+                headingTextFor(paragraph)
+            )
+        }
     }
 
     @Test

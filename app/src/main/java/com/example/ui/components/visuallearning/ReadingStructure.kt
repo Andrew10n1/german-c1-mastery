@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -35,6 +36,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsKickerStyle
@@ -45,6 +47,7 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
+import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.sqrt
 
@@ -169,7 +172,13 @@ data class ArgumentMapLayout(
 fun argumentMapLayout(
     nodes: List<ArgumentNode>,
     widthPx: Float,
-    heightPx: Float
+    heightPx: Float,
+    // B-P1-7 (29 Nov 2026): the box size used to be raw pixels (capped at
+    // 44 px, floored at 28 px), so the same canvas drew ~29 dp boxes on a
+    // 3x phone and ~56 dp boxes at 1x. The cap/floor are now dp, converted
+    // with the caller's density; the default keeps the old numbers for
+    // density-1 callers (incl. the unit test).
+    density: Density = Density(1f)
 ): ArgumentMapLayout {
     val columnX = mapOf(
         ArgumentRole.CLAIM to 0.20f,
@@ -178,7 +187,9 @@ fun argumentMapLayout(
         ArgumentRole.CONCLUSION to 0.86f
     )
     val halfW = widthPx * 0.13f
-    val halfH = min(heightPx * 0.10f, 44f).coerceAtLeast(28f)
+    val halfH = with(density) {
+        min(heightPx * 0.10f, 44.dp.toPx()).coerceAtLeast(28.dp.toPx())
+    }
     val grouped = ArgumentRole.entries.associateWith { role ->
         nodes.filter { it.role == role }
     }.filterValues { it.isNotEmpty() }
@@ -239,6 +250,10 @@ fun ArgumentMap(
         val numbers = remember(data.nodes) {
             data.nodes.mapIndexed { index, node -> node.id to index + 1 }.toMap()
         }
+        // P2-13 (29 Nov 2026): the links were recomputed per node in the
+        // accessible layer below and again in the Canvas semantics — now
+        // computed once per node list and shared by both.
+        val links = remember(data.nodes) { argumentLinks(data.nodes) }
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
@@ -249,14 +264,14 @@ fun ArgumentMap(
                         data.nodes.joinToString("; ") { node ->
                             "${numbers.getValue(node.id)} · ${node.role.labelDe}"
                         } + ". " +
-                        argumentLinks(data.nodes).joinToString("; ") { link ->
+                        links.joinToString("; ") { link ->
                             val from = byId.getValue(link.fromId)
                             "${numbers.getValue(link.fromId)} (${from.role.labelDe}) " +
                                 "${link.labelDe} ${numbers.getValue(link.toId)}"
                         }
                 }
         ) {
-            val layout = argumentMapLayout(data.nodes, size.width, size.height)
+            val layout = argumentMapLayout(data.nodes, size.width, size.height, density)
             val placementById = layout.placements.associateBy { it.node.id }
             val labelPaint = Paint().apply {
                 color = palette.textSecondary.toArgb()
@@ -279,32 +294,44 @@ fun ArgumentMap(
             for (link in layout.links) {
                 val from = placementById[link.fromId] ?: continue
                 val to = placementById[link.toId] ?: continue
-                drawLine(
-                    color = palette.textSecondary,
-                    start = from.center,
-                    end = to.center,
-                    strokeWidth = 2f
-                )
                 val dx = to.center.x - from.center.x
                 val dy = to.center.y - from.center.y
                 val len = sqrt(dx * dx + dy * dy).coerceAtLeast(1f)
                 val ux = dx / len
                 val uy = dy / len
-                val tip = Offset(from.center.x + dx * 0.88f, from.center.y + dy * 0.88f)
-                val base = Offset(from.center.x + dx * 0.78f, from.center.y + dy * 0.78f)
+                // P2-13 (29 Nov 2026): the arrow used to stop at 88% of the
+                // centre-to-centre distance — inside the target box, where
+                // the box fill (drawn after the links) hid the head, so links
+                // read as plain lines. The tip now stops at the target box
+                // edge (ray-box intersection), and the line ends at the tip.
+                val edgeDist = minOf(
+                    to.halfWidthPx / abs(ux).coerceAtLeast(0.001f),
+                    to.halfHeightPx / abs(uy).coerceAtLeast(0.001f)
+                )
+                val tipT = ((len - edgeDist) / len).coerceIn(0f, 1f)
+                val baseT = (tipT - 0.10f).coerceAtLeast(0f)
+                val tip = Offset(from.center.x + dx * tipT, from.center.y + dy * tipT)
+                val base = Offset(from.center.x + dx * baseT, from.center.y + dy * baseT)
                 val perp = Offset(-uy, ux)
+                val headHalf = 7.dp.toPx()
+                drawLine(
+                    color = palette.textSecondary,
+                    start = from.center,
+                    end = tip,
+                    strokeWidth = 2.dp.toPx()
+                )
                 drawPath(
                     path = Path().apply {
                         moveTo(tip.x, tip.y)
-                        lineTo(base.x + perp.x * 7f, base.y + perp.y * 7f)
-                        lineTo(base.x - perp.x * 7f, base.y - perp.y * 7f)
+                        lineTo(base.x + perp.x * headHalf, base.y + perp.y * headHalf)
+                        lineTo(base.x - perp.x * headHalf, base.y - perp.y * headHalf)
                         close()
                     },
                     color = palette.primaryAccent
                 )
                 val mid = Offset(
                     (from.center.x + to.center.x) / 2f,
-                    (from.center.y + to.center.y) / 2f - 10f
+                    (from.center.y + to.center.y) / 2f - 10.dp.toPx()
                 )
                 drawIntoCanvas { canvas ->
                     canvas.nativeCanvas.drawText(link.labelDe, mid.x, mid.y, labelPaint)
@@ -319,7 +346,7 @@ fun ArgumentMap(
                         placement.center.y - placement.halfHeightPx
                     ),
                     size = Size(placement.halfWidthPx * 2f, placement.halfHeightPx * 2f),
-                    cornerRadius = CornerRadius(12f)
+                    cornerRadius = CornerRadius(12.dp.toPx())
                 )
                 drawRoundRect(
                     color = palette.borderStroke,
@@ -328,8 +355,8 @@ fun ArgumentMap(
                         placement.center.y - placement.halfHeightPx
                     ),
                     size = Size(placement.halfWidthPx * 2f, placement.halfHeightPx * 2f),
-                    cornerRadius = CornerRadius(12f),
-                    style = Stroke(width = 2f)
+                    cornerRadius = CornerRadius(12.dp.toPx()),
+                    style = Stroke(width = 2.dp.toPx())
                 )
                 drawIntoCanvas { canvas ->
                     canvas.nativeCanvas.drawText(
@@ -367,7 +394,7 @@ fun ArgumentMap(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textPrimary
                 )
-                for (link in argumentLinks(data.nodes).filter { it.fromId == node.id }) {
+                for (link in links.filter { it.fromId == node.id }) {
                     Text(
                         text = "→ ${link.labelDe} ${numbers.getValue(link.toId)} " +
                             "(${byId.getValue(link.toId).role.labelDe})",
@@ -377,7 +404,7 @@ fun ArgumentMap(
                     )
                 }
                 if (node.role == ArgumentRole.CLAIM &&
-                    argumentLinks(data.nodes).none { it.toId == node.id }
+                    links.none { it.toId == node.id }
                 ) {
                     Text(
                         text = "Für diese These ist kein Beleg verknüpft.",
@@ -501,7 +528,7 @@ fun TextStructure(
     onJumpToParagraph: (Int) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    var selectedIndex by remember { mutableIntStateOf(0) }
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
     DsCard(modifier = modifier.testTag("text_structure")) {
         DsSectionHeader(title = data.title?.takeIf { it.isNotBlank() } ?: "Textstruktur")
         if (data.paragraphs.isEmpty()) {
