@@ -125,6 +125,31 @@ class SessionInterruptionTest {
     }
 
     @Test
+    fun freshResumeHonoursInitialBeatIndex() {
+        // D-35: a fresh resume at index 2 (no stored progress) used to
+        // restart from beat-0 — initialBeatIndex was never read.
+        val beats = queue(5)
+        val resumed = SessionController(queue = beats, initialBeatIndex = 2)
+        assertEquals(0, resumed.completedCount)
+        assertEquals("beat-2", resumed.activeBeat?.id)
+        assertEquals(setOf("beat-0", "beat-1"), resumed.skippedBeatIds)
+        assertTrue(resumed.isStintCompleted.not())
+    }
+
+    @Test
+    fun duplicateBeatIdsDoNotBlockCompletion() {
+        // D-36: with a duplicate id the resolved-set size could never
+        // equal the list size, so isStintCompleted stayed false while
+        // activeBeat was already null.
+        val beats = listOf(beat(0), beat(1), beat(1))
+        val controller = SessionController(queue = beats)
+        controller.completeBeat(beats[0])
+        controller.skipBeat()
+        assertNull(controller.activeBeat)
+        assertTrue(controller.isStintCompleted)
+    }
+
+    @Test
     fun restoredIdsOutsideTheQueueAreIgnored() {
         val resumed = SessionController(
             queue = queue(3),
