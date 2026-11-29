@@ -28,6 +28,13 @@ import org.robolectric.annotation.Config
  * already has both columns, and a blind ADD COLUMN would fail those
  * upgrades with "duplicate column name" — so the tests also run the
  * migration twice to prove idempotence.
+ *
+ * SWEEP-C (29 Nov 2026): the fixture deliberately creates NONE of the seven
+ * v3-era tables the prevention sweep flags with no migration reference at
+ * all (error_patterns, diagnostic_session_logs, mistake_ledger,
+ * pruned_content, ai_generated_slides, ai_generated_vocab,
+ * repo_unit_progress), so the new test proves MIGRATION_25_26 creates each
+ * with the exact v25 columns.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -56,6 +63,10 @@ class AppDatabaseMigration25To26Test {
                             "ON controller_decision_records(decisionType, createdAt)"
                     )
                     // Tables the migration adds indices to (v25 entity columns).
+                    // SWEEP-C (29 Nov 2026): diagnostic_session_logs is
+                    // deliberately NOT created here any more — the migration
+                    // itself must create it (see the new test below), which
+                    // also proves the CREATEs run before the D14 index on it.
                     db.execSQL(
                         """CREATE TABLE IF NOT EXISTS content_asset_usages (
                             usageId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -122,17 +133,6 @@ class AppDatabaseMigration25To26Test {
                             scorePercent INTEGER NOT NULL,
                             attemptNumber INTEGER NOT NULL,
                             createdAt INTEGER NOT NULL
-                        )""".trimIndent()
-                    )
-                    db.execSQL(
-                        """CREATE TABLE IF NOT EXISTS diagnostic_session_logs (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                            timestamp INTEGER NOT NULL,
-                            pillarId TEXT NOT NULL,
-                            difficulty INTEGER NOT NULL,
-                            isCorrect INTEGER NOT NULL,
-                            responseTimeMs INTEGER NOT NULL,
-                            archetypeId TEXT NOT NULL
                         )""".trimIndent()
                     )
                     db.execSQL(
@@ -228,6 +228,45 @@ class AppDatabaseMigration25To26Test {
                 ).use { cursor ->
                     assertTrue("Index $indexName must exist after 25->26.", cursor.moveToFirst())
                 }
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun `migration 25 to 26 creates the seven v3-era tables when a dormant database lacks them`() {
+        // SWEEP-C (29 Nov 2026): seven of the sweep-flagged tables have no
+        // reference in any migration at all. A dormant database from the
+        // Nov 20-21 v3->15 sprint that lacks one would pass every migration
+        // and fail Room's final validation. The fixture above creates none
+        // of the seven (not even diagnostic_session_logs), so this test
+        // proves MIGRATION_25_26 creates each with the exact v25 columns.
+        val db = openV25DatabaseWithSevenColumnDecisionTable()
+        try {
+            AppDatabase.migrations.single { it.startVersion == 25 }.migrate(db)
+            val expected = mapOf(
+                "error_patterns" to listOf("archetypeId", "errorCount", "remediationCount", "lastTriggeredAt"),
+                "diagnostic_session_logs" to listOf("id", "timestamp", "pillarId", "difficulty", "isCorrect", "responseTimeMs", "archetypeId"),
+                "mistake_ledger" to listOf("mistakeKey", "sourceItemId", "pillarId", "archetypeId", "contextSnippet", "wrongChoice", "correctForm", "explanationDe", "occurrences", "remediationPasses", "isResolved", "lastSeenAt"),
+                "pruned_content" to listOf("contentId", "contentType", "pillarId", "titleLabel", "reason", "minutesSaved", "prunedAt"),
+                "ai_generated_slides" to listOf("id", "pillarId", "headline", "subheadline", "diagramTypeName", "formulaBefore", "formulaAfter", "highlightRule", "keyInsight", "microExampleDe", "microExampleGloss", "commonTrap", "createdAt"),
+                "ai_generated_vocab" to listOf("id", "pillarId", "expression", "grammarTag", "register", "meaningEn", "exampleDe", "trapWarning", "visualHint", "diagramTypeName", "createdAt"),
+                "repo_unit_progress" to listOf("unitId", "masteryScore", "visualDone", "puzzleDone", "bookDone", "situationDone", "lastPracticedAt")
+            )
+            expected.forEach { (table, columns) ->
+                assertEquals(
+                    "Table $table must be created by 25->26 with the v25 columns.",
+                    columns,
+                    tableColumns(db, table).keys.toList()
+                )
+            }
+            // The D14 index on diagnostic_session_logs must exist too, which
+            // proves the CREATE ran before the index statement.
+            db.query(
+                "SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'index_diagnostic_session_logs_timestamp'"
+            ).use { cursor ->
+                assertTrue("Index index_diagnostic_session_logs_timestamp must exist after 25->26.", cursor.moveToFirst())
             }
         } finally {
             db.close()

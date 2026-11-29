@@ -560,6 +560,53 @@ abstract class AppDatabase : RoomDatabase() {
 
         private val MIGRATION_25_26 = object : Migration(25, 26) {
             override fun migrate(db: SupportSQLiteDatabase) {
+                // SWEEP-C (29 Nov 2026): the prevention sweep flags 11 tables
+                // with no CREATE TABLE in any migration. Seven of them have
+                // NO reference in any migration at all — no CREATE, no ALTER,
+                // no index — so a database that somehow lacks one (e.g. a
+                // dormant pre-v15 install from the Nov 20-21 v3->15 sprint,
+                // created before the table's entity existed) would sail
+                // through every migration and then fail Room's final
+                // validation. The SQL below is verbatim Room's own createSql
+                // from 25.json (verified: the 7 entities at HEAD match the
+                // 25.json columns exactly, and no migration ever altered
+                // them, so the v25 definition IS their definition). CREATE
+                // TABLE IF NOT EXISTS: a normal v25 database already has
+                // them, so this is a no-op there. These CREATEs run FIRST:
+                // the D14 index on diagnostic_session_logs below would fail
+                // on a database that lacks the table.
+                // The other four flagged tables are NOT created here, and
+                // deliberately so: pillar_mastery is ALTERed by MIGRATION_3_4
+                // (so it existed at v3), and ai_generated_quiz (6->7),
+                // srs_card_state (10->11) and controller_config (21->22) are
+                // ALTERed by later migrations — any database reaching v26
+                // necessarily holds them, because the ALTER would have failed
+                // first if it did not. A CREATE for them here could never
+                // execute; the sweep flag on those four is a false positive
+                // (the sweep cannot see history). v26 has not shipped to any
+                // device yet, so amending this unshipped migration is safe:
+                // no device has ever run MIGRATION_25_26.
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `error_patterns` (`archetypeId` TEXT NOT NULL, `errorCount` INTEGER NOT NULL, `remediationCount` INTEGER NOT NULL, `lastTriggeredAt` INTEGER NOT NULL, PRIMARY KEY(`archetypeId`))""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `diagnostic_session_logs` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `pillarId` TEXT NOT NULL, `difficulty` INTEGER NOT NULL, `isCorrect` INTEGER NOT NULL, `responseTimeMs` INTEGER NOT NULL, `archetypeId` TEXT NOT NULL)""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `mistake_ledger` (`mistakeKey` TEXT NOT NULL, `sourceItemId` TEXT NOT NULL, `pillarId` TEXT NOT NULL, `archetypeId` TEXT NOT NULL, `contextSnippet` TEXT NOT NULL, `wrongChoice` TEXT NOT NULL, `correctForm` TEXT NOT NULL, `explanationDe` TEXT NOT NULL, `occurrences` INTEGER NOT NULL, `remediationPasses` INTEGER NOT NULL, `isResolved` INTEGER NOT NULL, `lastSeenAt` INTEGER NOT NULL, PRIMARY KEY(`mistakeKey`))""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `pruned_content` (`contentId` TEXT NOT NULL, `contentType` TEXT NOT NULL, `pillarId` TEXT NOT NULL, `titleLabel` TEXT NOT NULL, `reason` TEXT NOT NULL, `minutesSaved` INTEGER NOT NULL, `prunedAt` INTEGER NOT NULL, PRIMARY KEY(`contentId`))""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `ai_generated_slides` (`id` TEXT NOT NULL, `pillarId` TEXT NOT NULL, `headline` TEXT NOT NULL, `subheadline` TEXT NOT NULL, `diagramTypeName` TEXT NOT NULL, `formulaBefore` TEXT NOT NULL, `formulaAfter` TEXT NOT NULL, `highlightRule` TEXT NOT NULL, `keyInsight` TEXT NOT NULL, `microExampleDe` TEXT NOT NULL, `microExampleGloss` TEXT NOT NULL, `commonTrap` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`id`))""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `ai_generated_vocab` (`id` TEXT NOT NULL, `pillarId` TEXT NOT NULL, `expression` TEXT NOT NULL, `grammarTag` TEXT NOT NULL, `register` TEXT NOT NULL, `meaningEn` TEXT NOT NULL, `exampleDe` TEXT NOT NULL, `trapWarning` TEXT NOT NULL, `visualHint` TEXT NOT NULL, `diagramTypeName` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`id`))""".trimIndent()
+                )
+                db.execSQL(
+                    """CREATE TABLE IF NOT EXISTS `repo_unit_progress` (`unitId` TEXT NOT NULL, `masteryScore` REAL NOT NULL, `visualDone` INTEGER NOT NULL, `puzzleDone` INTEGER NOT NULL, `bookDone` INTEGER NOT NULL, `situationDone` INTEGER NOT NULL, `lastPracticedAt` INTEGER NOT NULL, PRIMARY KEY(`unitId`))""".trimIndent()
+                )
                 // P0-2 / C-D1 (29 Nov 2026): MIGRATION_12_13 created
                 // controller_decision_records with 7 columns, but the entity
                 // (and the exported schemas since 15.json) expects 9:
