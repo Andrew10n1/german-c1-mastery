@@ -448,8 +448,15 @@ interface DiagnosticDao {
     ) {
         rejectGeneratedContentVersion(rejectedVersionId, reason)
         deactivateGeneratedContentVersions(contentKey)
-        deleteAiQuizForContentKey(contentKey)
+        // D13 (29 Nov 2026): the live quiz used to be deleted whenever the
+        // fallback was incomplete, leaving the contentKey with no quiz and
+        // no active version. A partial fallback is real at the only call
+        // site (DiagnosticController passes previous?.payloadJson
+        // ?.toAiGeneratedQuizEntity(), which can be null while previous is
+        // non-null), so it is treated as no fallback: the rejection is still
+        // recorded, but the live content is kept instead of deleted.
         if (fallbackVersion != null && fallbackQuiz != null) {
+            deleteAiQuizForContentKey(contentKey)
             insertAiQuiz(fallbackQuiz)
             activateGeneratedContentVersion(fallbackVersion.versionId)
         }
@@ -469,8 +476,10 @@ interface DiagnosticDao {
     ) {
         rejectGeneratedContentVersion(rejectedVersionId, reason)
         deactivateGeneratedContentVersions(contentKey)
-        deleteAdaptiveTaskPrompt(taskId, stage, cycle, promptIndex)
+        // D13 (29 Nov 2026): same as the quiz variant — a partial fallback
+        // must not delete the live prompt; see above.
         if (fallbackVersion != null && fallbackPrompt != null) {
+            deleteAdaptiveTaskPrompt(taskId, stage, cycle, promptIndex)
             upsertAdaptiveTaskPrompts(listOf(fallbackPrompt))
             activateGeneratedContentVersion(fallbackVersion.versionId)
         }
@@ -584,6 +593,25 @@ interface DiagnosticDao {
     @Query("DELETE FROM saved_word_senses")
     suspend fun clearSavedWordSenses()
 
+    // C-D3 (29 Nov 2026): "delete all learner data" left these tables behind —
+    // authentic lessons + stages, content assets + usage history, and cached
+    // article bodies all survived the wipe and reappeared. (The DataStore /
+    // content-drops half of C-D3 is the ViewModel flow, fixed by Lane E.)
+    @Query("DELETE FROM authentic_lesson_stages")
+    suspend fun clearAuthenticLessonStages()
+
+    @Query("DELETE FROM authentic_lessons")
+    suspend fun clearAuthenticLessons()
+
+    @Query("DELETE FROM content_assets")
+    suspend fun clearContentAssets()
+
+    @Query("DELETE FROM content_asset_usages")
+    suspend fun clearContentAssetUsages()
+
+    @Query("DELETE FROM cached_article_bodies")
+    suspend fun clearCachedArticleBodies()
+
     @Transaction
     suspend fun deleteAllLearnerData() {
         clearPillarMastery()
@@ -613,6 +641,11 @@ interface DiagnosticDao {
         clearOfflineAssessmentQueue()
         clearWritingSubmissions()
         clearSavedWordSenses()
+        clearAuthenticLessonStages()
+        clearAuthenticLessons()
+        clearContentAssets()
+        clearContentAssetUsages()
+        clearCachedArticleBodies()
         clearAllDiscussionTurns()
     }
 

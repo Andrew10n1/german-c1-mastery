@@ -62,7 +62,16 @@ interface AuthenticLessonDao {
     @Transaction
     suspend fun ensureLesson(lesson: AuthenticLessonEntity, stages: List<AuthenticLessonStageEntity>): AuthenticLessonEntity {
         if (insertLesson(lesson) != -1L) insertStages(stages)
-        return requireNotNull(forDay(lesson.epochDay))
+        val existing = requireNotNull(forDay(lesson.epochDay))
+        // D30 (29 Nov 2026): insertLesson IGNORE returns -1L for ANY
+        // conflict — the same lessonId, or a different lesson on the same
+        // epochDay (unique index on authentic_lessons.epochDay). Returning
+        // forDay() unchecked would silently hand the caller another
+        // mission's lesson for the day; fail loudly instead.
+        require(existing.lessonId == lesson.lessonId) {
+            "ensureLesson: epochDay ${lesson.epochDay} already holds lesson ${existing.lessonId}, not ${lesson.lessonId}"
+        }
+        return existing
     }
 
     @Query("UPDATE authentic_lessons SET generationState = 'FAILED', generationError = 'Assembly interrupted; original tasks retained' WHERE generationState = 'RUNNING' AND updatedAt < :before")
@@ -82,7 +91,14 @@ interface AuthenticLessonDao {
     suspend fun publishGenerated(lessonId: String, payload: String, stagePayloads: Map<String, String>, now: Long) {
         if (get(lessonId)?.generationState != "RUNNING") return
         val current = stages(lessonId)
-        require(stagePayloads.keys == current.map { it.stageId }.toSet())
+        // D6 (29 Nov 2026): a stage-set mismatch used to throw
+        // IllegalArgumentException out of this @Transaction function,
+        // crashing the generation path. Fail soft like the neighbouring
+        // branch below: mark the lesson FAILED and keep the original tasks.
+        if (stagePayloads.keys != current.map { it.stageId }.toSet()) {
+            finishGeneration(lessonId, "FAILED", "Generated stages do not match stored stages; keeping original tasks", "{}", now)
+            return
+        }
         // Never change a task after the learner has completed any stage.
         if (current.any { it.status != "PENDING" }) {
             finishGeneration(lessonId, "FAILED", "Lesson already started; keeping original tasks", "{}", now)

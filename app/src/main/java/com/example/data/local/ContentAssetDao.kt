@@ -34,7 +34,16 @@ interface ContentAssetDao {
             "tasksJson = CASE WHEN :stage IN ('MAPPED','VALIDATED','READY') THEN :tasksJson ELSE tasksJson END, " +
             "validationJson = CASE WHEN :stage IN ('VALIDATED','READY') THEN :validationJson ELSE validationJson END, " +
             "qualityScore = :qualityScore, qualityState = :qualityState, updatedAt = :now " +
-            "WHERE sourceUrl = :sourceUrl AND stage != 'READY'"
+            "WHERE sourceUrl = :sourceUrl AND stage != 'READY' " +
+            // D10 (29 Nov 2026): the WHERE clause used to block only updates
+            // once READY, so VALIDATED -> MAPPED (and any other demotion)
+            // still rewrote stage/score/state. Rank the stages
+            // DISCOVERED(0) < EXTRACTED(1) < MAPPED(2) < VALIDATED(3) <
+            // READY(4) and allow only a move to the same or a later rank
+            // (same-rank refresh is re-validation, not a demotion); an
+            // unknown stage string ranks -1 and can never be a target.
+            "AND CASE stage WHEN 'DISCOVERED' THEN 0 WHEN 'EXTRACTED' THEN 1 WHEN 'MAPPED' THEN 2 WHEN 'VALIDATED' THEN 3 WHEN 'READY' THEN 4 ELSE -1 END " +
+            "<= CASE :stage WHEN 'DISCOVERED' THEN 0 WHEN 'EXTRACTED' THEN 1 WHEN 'MAPPED' THEN 2 WHEN 'VALIDATED' THEN 3 WHEN 'READY' THEN 4 ELSE -1 END"
     )
     suspend fun advance(
         sourceUrl: String,
