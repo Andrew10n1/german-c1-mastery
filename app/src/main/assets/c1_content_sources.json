@@ -439,6 +439,365 @@
       "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
       "roleDe": "Wissenschaft für Erwachsene",
       "sessionUseDe": "Eine Folge in Abschnitten hören, Fachbegriffe markieren, Kernthese zusammenfassen."
+    },
+    {
+      "id": "correctiv",
+      "name": "CORRECTIV · Recherche",
+      "feedUrl": "https://correctiv.org/feed/",
+      "allowedHosts": [
+        "correctiv.org"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Gemeinnütziger Recherchejournalismus",
+      "sessionUseDe": "Eine Recherche lesen, Belege und Behauptungen trennen und das Ergebnis in drei Sätzen darlegen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "dlf_politik",
+      "name": "Deutschlandfunk · Politik",
+      "feedUrl": "https://www.deutschlandfunk.de/politikportal-100.rss",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Politik und Hintergrund",
+      "sessionUseDe": "Hintergrundtext lesen, Positionen vergleichen und eine eigene begründete Einschätzung formulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "hr_info",
+      "name": "hessenschau · Nachrichten",
+      "feedUrl": "https://www.hessenschau.de/index.rss",
+      "allowedHosts": [
+        "hessenschau.de",
+        "hr.de",
+        "hr1.de",
+        "www.hessenschau.de",
+        "www.hr.de",
+        "www.hr1.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Regionalnachrichten aus Hessen",
+      "sessionUseDe": "Meldung lesen, Behördensprache und Fachbegriffe sammeln und sachlich zusammenfassen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "kn_amnesty",
+      "name": "Amnesty International Deutschland",
+      "feedUrl": "https://www.amnesty.de/rss.xml",
+      "allowedHosts": [
+        "amnesty.de",
+        "www.amnesty.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Menschenrechte und Gesellschaft",
+      "sessionUseDe": "Argumentation und Appell im Text unterscheiden und die Zielgruppe benennen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "ndr_info",
+      "name": "NDR Info · Nachrichten",
+      "feedUrl": "https://www.ndr.de/nachrichten/info/index-rss.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "tagesschau.de",
+        "www.ndr.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Nachrichten aus dem Norden",
+      "sessionUseDe": "Meldung lesen, Schlüsselwörter markieren und mündlich nacherzählen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "ndr_kultur",
+      "name": "NDR Kultur",
+      "feedUrl": "https://www.ndr.de/kultur/index-rss.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "www.ndr.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Kultur, Literatur, Gesellschaft",
+      "sessionUseDe": "Wertende Sprache erkennen und das Urteil des Textes in eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "netzpolitik",
+      "name": "netzpolitik.org",
+      "feedUrl": "https://netzpolitik.org/feed/",
+      "allowedHosts": [
+        "cdn.netzpolitik.org",
+        "netzpolitik.org"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Digitale Gesellschaft und Recht",
+      "sessionUseDe": "Fachwortschatz zu Technik und Recht sammeln und die Kernaussage erklären.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "rbb24",
+      "name": "rbb24 · Berlin und Brandenburg",
+      "feedUrl": "https://www.rbb24.de/aktuell/index.xml/feed=rss.xml",
+      "allowedHosts": [
+        "rbb24.de",
+        "www.rbb24.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Regionalnachrichten",
+      "sessionUseDe": "Berichte lesen, Orts- und Verwaltungsbegriffe sammeln und knapp zusammenfassen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "srf_news",
+      "name": "SRF News",
+      "feedUrl": "https://www.srf.ch/news/bnf/rss/1646",
+      "allowedHosts": [
+        "srf.ch",
+        "www.srf.ch"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "LISTENING"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Schweizer Nachrichten (Hochdeutsch)",
+      "sessionUseDe": "Helvetismen erkennen und die Meldung in Standarddeutsch zusammenfassen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "taz",
+      "name": "taz · die tageszeitung",
+      "feedUrl": "https://taz.de/rss.xml",
+      "allowedHosts": [
+        "taz.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Meinungsstarke Tageszeitung",
+      "sessionUseDe": "Haltung des Textes erkennen, rhetorische Mittel benennen und kritisch antworten.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "wissenschaft_de",
+      "name": "wissenschaft.de",
+      "feedUrl": "https://www.wissenschaft.de/feed/",
+      "allowedHosts": [
+        "wissenschaft.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Forschungsnachrichten",
+      "sessionUseDe": "Fachtexte lesen, Passiv und Nominalstil markieren und umformulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "br_hoerspiel",
+      "name": "BR Hörspiel Pool",
+      "feedUrl": "https://feeds.br.de/hoerspiel-pool/feed.xml",
+      "allowedHosts": [
+        "br.de",
+        "media.neuland.br.de",
+        "www.br.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Hörspiele und Features",
+      "sessionUseDe": "Eine Szene hören, Figurenabsichten und Stimmungen beschreiben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "dw_langsam",
+      "name": "DW · Langsam gesprochene Nachrichten",
+      "feedUrl": "https://rss.dw.com/xml/DKpodcast_lgn_de",
+      "allowedHosts": [
+        "dw.com",
+        "learngerman.dw.com",
+        "radiodownloaddw-a.akamaihd.net",
+        "www.dw.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Nachrichten in verlangsamtem Tempo",
+      "sessionUseDe": "Zuerst langsam hören, dann gegen die Originalmeldung prüfen und Wortschatz sichern.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "ldn",
+      "name": "Lage der Nation",
+      "feedUrl": "https://feeds.lagedernation.org/feeds/ldn-mp3.xml",
+      "allowedHosts": [
+        "dts.podtrac.com",
+        "lagedernation.org"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "SPEAKING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Politik im Gespräch",
+      "sessionUseDe": "Argumentationsketten mitschreiben und eine Gegenposition mündlich formulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "lnp",
+      "name": "Logbuch Netzpolitik",
+      "feedUrl": "https://feeds.metaebene.me/lnp/mp3",
+      "allowedHosts": [
+        "logbuch-netzpolitik.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Technik, Recht und Gesellschaft im Gespräch",
+      "sessionUseDe": "Fachbegriffe sammeln und die Debatte mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "ts_20",
+      "name": "tagesschau · 20-Uhr-Ausgabe (Audio)",
+      "feedUrl": "https://www.tagesschau.de/multimedia/sendung/tagesschau_20_uhr/podcast-ts2000-audio-100~podcast.xml",
+      "allowedHosts": [
+        "tagesschau-podcast.ard-mcdn.de",
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Nachrichten in Standardsprache",
+      "sessionUseDe": "Meldungen hören, Kernaussagen notieren und einzelne Meldungen nachsprechen.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "zeitzeichen",
+      "name": "WDR Zeitzeichen",
+      "feedUrl": "https://www1.wdr.de/mediathek/audio/zeitzeichen/zeitzeichen-podcast-100.podcast",
+      "allowedHosts": [
+        "wdrmedien-a.akamaihd.net",
+        "www1.wdr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Geschichte in 15 Minuten",
+      "sessionUseDe": "Zeitangaben und Ursache-Wirkung mitschreiben und die Biografie nacherzählen.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
     }
   ],
   "curatedResources": [

@@ -100,6 +100,48 @@ object PodcastRssClient {
             websiteUrl = "https://www.swr.de/swr2/wissen/index.html"
         ),
         PodcastFeedSpec(
+            id = "br_hoerspiel",
+            name = "BR Hörspiel Pool",
+            categoryDe = "Hörspiele und Features",
+            rssUrl = "https://feeds.br.de/hoerspiel-pool/feed.xml",
+            websiteUrl = "https://feeds.br.de/"
+        ),
+        PodcastFeedSpec(
+            id = "dw_langsam",
+            name = "DW · Langsam gesprochene Nachrichten",
+            categoryDe = "Nachrichten in verlangsamtem Tempo",
+            rssUrl = "https://rss.dw.com/xml/DKpodcast_lgn_de",
+            websiteUrl = "https://rss.dw.com/"
+        ),
+        PodcastFeedSpec(
+            id = "ldn",
+            name = "Lage der Nation",
+            categoryDe = "Politik im Gespräch",
+            rssUrl = "https://feeds.lagedernation.org/feeds/ldn-mp3.xml",
+            websiteUrl = "https://feeds.lagedernation.org/"
+        ),
+        PodcastFeedSpec(
+            id = "lnp",
+            name = "Logbuch Netzpolitik",
+            categoryDe = "Technik, Recht und Gesellschaft im Gespräch",
+            rssUrl = "https://feeds.metaebene.me/lnp/mp3",
+            websiteUrl = "https://feeds.metaebene.me/"
+        ),
+        PodcastFeedSpec(
+            id = "ts_20",
+            name = "tagesschau · 20-Uhr-Ausgabe (Audio)",
+            categoryDe = "Nachrichten in Standardsprache",
+            rssUrl = "https://www.tagesschau.de/multimedia/sendung/tagesschau_20_uhr/podcast-ts2000-audio-100~podcast.xml",
+            websiteUrl = "https://www.tagesschau.de/"
+        ),
+        PodcastFeedSpec(
+            id = "zeitzeichen",
+            name = "WDR Zeitzeichen",
+            categoryDe = "Geschichte in 15 Minuten",
+            rssUrl = "https://www1.wdr.de/mediathek/audio/zeitzeichen/zeitzeichen-podcast-100.podcast",
+            websiteUrl = "https://www1.wdr.de/"
+        ),
+        PodcastFeedSpec(
             id = "ams_moove",
             name = "auto motor und sport · Moove",
             categoryDe = "Antrieb, E-Mobilität & Fahrzeugtechnik",
@@ -161,7 +203,13 @@ object PodcastRssClient {
         "dlf_der_tag" to "dlf_der_tag",
         "dlfnova_history" to "dlfnova_history",
         "dlfnova_hielscher" to "dlfnova_hielscher",
-        "swr2_wissen" to "swr2_wissen"
+        "swr2_wissen" to "swr2_wissen",
+        "br_hoerspiel" to "br_hoerspiel",
+        "dw_langsam" to "dw_langsam",
+        "ldn" to "ldn",
+        "lnp" to "lnp",
+        "ts_20" to "ts_20",
+        "zeitzeichen" to "zeitzeichen"
     )
 
     /** Resolve a catalog feed id to a playable spec, following known aliases. */
