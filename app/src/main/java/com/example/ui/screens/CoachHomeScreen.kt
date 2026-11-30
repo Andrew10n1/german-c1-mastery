@@ -186,42 +186,7 @@ fun CoachHomeScreen(
                 meaning = card.meaningEn.takeIf { it.isNotBlank() }
             )
         }
-        // Every-day utility (30 Nov 2026): coach and profile are one quiet
-        // line above the stage — secondary destinations, never dock tabs. The
-        // stage below keeps the one loud action.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Ä",
-                style = MaterialTheme.typography.headlineMedium,
-                color = palette.textPrimary
-            )
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-            Text(
-                text = "Coach",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textSecondary,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
-                        openSubScreen(com.example.ROUTE_COACH)
-                    }
-                    .padding(horizontal = DsSpace.sm, vertical = DsSpace.md)
-            )
-            Text(
-                text = "Profil",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textSecondary,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenProfile)
-                    .padding(horizontal = DsSpace.sm, vertical = DsSpace.md)
-            )
-        }
-
-        ExamStageHero(
+        HeuteCover(
             dateline = dateline,
             greeting = greeting,
             eyebrow = stageLead?.let { "C1 Prüfung · Modul ${it.sectorNumber}" }
@@ -230,31 +195,24 @@ fun CoachHomeScreen(
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Ein Text. Eine Frage. Ein Tag, der zählt.",
             standfirst = if (stageLead != null) {
-                // The engine's own words about today, else the beat's reason.
-                // Never the directive headline here: with an empty queue that
-                // string is already the stage headline, and the stage would
-                // print it twice.
                 focusLine?.takeIf { it != stageLead.title } ?: routeWhyToday(stageLead)
             } else {
                 "Wähle einen Text für heute: lesen, eine Prüfungsfrage beantworten, drei Schlüsselbegriffe mitnehmen."
             },
-            phrase = stagePhrase,
-            minutesToday = controlState.minutesToday,
-            goalMinutes = controlState.dailyGoalMinutes,
             actionLabel = if (stageLead == null) {
                 "Heutigen Text wählen"
             } else {
                 "Session beginnen · $selectedMinutes Min"
             },
-            // With no queue there is nothing to start, so the stage's single
-            // action does what its label says and opens Entdecken instead of
-            // launching an empty session.
             onAction = {
                 if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
-            }
+            },
+            minutesToday = controlState.minutesToday,
+            goalMinutes = controlState.dailyGoalMinutes,
+            onOpenProfile = onOpenProfile,
+            onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) }
         )
 
-        // The backlog, as a line of the issue — never a badge.
         if (dueReviewCards.isNotEmpty()) {
             Text(
                 text = "${dueReviewCards.size} Ausdrücke zur Wiederholung fällig.",
@@ -410,22 +368,6 @@ fun CoachHomeScreen(
         // ("Verb+Adverb", "Funktionsverb") the learner never practised.
         // Experience direction §01: no invented numbers. With no evaluated
         // data the section is gone entirely, not an empty chart.
-        val hasEvaluatedData = controlState.calibrated ||
-            controlState.pillarSnapshots.any { it.attemptsCount > 0 }
-        if (hasEvaluatedData) {
-            DsSectionHeader(title = "Deine Säulen")
-            C1RadarChart(
-                snapshots = controlState.pillarSnapshots,
-                hasMeasuredMastery = controlState.calibrated,
-                modifier = Modifier.testTag("c1RadarChart")
-            )
-        }
-
-        // Quiet foot links replace the 2x2 action grid (29 Nov 2026, W1):
-        // the dock already navigates the five destinations; these three
-        // sub-screens (Sprechen, Prüfung, Lesesaal) have no dock entry, so
-        // they stay reachable as text links — never as cards.
-        // DsGhostAction is fillMaxWidth, so each link gets a weighted third.
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Box(modifier = Modifier.weight(1f)) {
                 DsGhostAction(

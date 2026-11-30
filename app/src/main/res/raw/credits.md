@@ -196,6 +196,12 @@ without visually inspecting the photos; the true fix is a rhetoric
 photograph in the owner-sourced photo set (see §9). The mapping change
 is recorded in the code comment at that line, not as a licence claim.
 
+### 1a. Overhaul photographs from Wikimedia Commons (30 Nov 2026, Instinct)
+
+| File | Source | Photographer | Licence | In-app credit |
+|---|---|---|---|---|
+| `photo_heute_stuttgart.jpg` (crop of the 3840 px rendition) | https://commons.wikimedia.org/wiki/File:Neues_Schloss_Schlossplatz_Stuttgart_2015_02.jpg | Julian Herzog | CC BY 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Julian Herzog · CC BY 4.0` on the Heute cover |
+
 ## 2. Other bundled photographs described as Pixabay-sourced — UNVERIFIED, no photographer recorded
 
 `app/src/main/res/drawable-nodpi/topic_*.jpg`, used by the interest cards
