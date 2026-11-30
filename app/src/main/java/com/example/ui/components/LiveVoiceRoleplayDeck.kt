@@ -40,6 +40,9 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.PanTool
 import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -332,6 +335,9 @@ fun LiveVoiceRoleplayDeck(
                                     isLive -> "Bereit · Sprich einfach"
                                     else -> "Tippe Start"
                                 },
+                                // §7 a11y (30 Nov 2026, Instinct): turn
+                                // changes are announced by TalkBack.
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = when {
                                     liveController.isPartnerSpeaking -> palette.secondaryAccent

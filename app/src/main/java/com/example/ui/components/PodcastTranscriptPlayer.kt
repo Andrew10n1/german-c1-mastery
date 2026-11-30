@@ -65,9 +65,12 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -625,7 +628,11 @@ fun PodcastPlayerCard(
                 DsPill(
                     text = statusText,
                     mood = if (isPlaying) DsMood.PRIMARY else DsMood.NEUTRAL,
-                    modifier = Modifier.testTag("podcast_player_status")
+                    // §7 a11y (30 Nov 2026, Instinct): status changes
+                    // (Puffert/Läuft/Pausiert) are announced by TalkBack.
+                    modifier = Modifier
+                        .testTag("podcast_player_status")
+                        .semantics { liveRegion = LiveRegionMode.Polite }
                 )
             }
 
@@ -780,7 +787,14 @@ fun PodcastPlayerCard(
                         onValueChangeFinished = { commitSeek(seekPositionMs.toInt()) },
                         valueRange = 0f..durationMs.coerceAtLeast(1).toFloat(),
                         enabled = isActive && durationMs > 0,
-                        modifier = Modifier.testTag("podcast_seek")
+                        // §7 a11y (30 Nov 2026, Instinct): the seek slider had
+                        // no label — TalkBack read a bare percentage.
+                        modifier = Modifier
+                            .testTag("podcast_seek")
+                            .semantics {
+                                contentDescription = "Abspielposition"
+                                stateDescription = "${formatMs(shownMs.toInt())} von ${if (durationMs > 0) formatMs(durationMs.toInt()) else "unbekannt"}"
+                            }
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
