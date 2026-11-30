@@ -2,33 +2,42 @@ package com.example.billing
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
 /**
- * Paywall for the premium unlock. Shows the Play offers fetched from the store;
- * restore covers reinstalls. Pricing text comes from Play, never hardcoded.
- *
- * Set like an editorial subscription page (directive §3.7): headline, what you
- * get, price, one action. No auroraWash, no crest, no glow, no urgency theatre
- * (§1.6, §4.2 — the wash and the shimmer crest were deleted 29 Nov 2026).
+ * Sonare Premium unlocks the full Goethe-C1 exam simulation. Offer names and
+ * prices come from Google Play; the interface does not invent billing terms.
  */
 @Composable
 fun PaywallScreen(
@@ -40,114 +49,169 @@ fun PaywallScreen(
 ) {
     val offers by billing.offers.collectAsState()
     val unlocked by billing.premiumUnlocked.collectAsState()
+    val pending by billing.pending.collectAsState()
     val error by billing.connectionError.collectAsState()
     val palette = LocalVibePalette.current
 
-    androidx.compose.runtime.LaunchedEffect(Unit) {
+    LaunchedEffect(Unit) {
         billing.logPaywallShown()
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
-        // Headline + what you get. One offer set below, one action per offer.
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-        ) {
+    var selectedProductId by remember(offers) {
+        mutableStateOf(offers.firstOrNull()?.productId)
+    }
+    val selectedOffer = offers.firstOrNull { it.productId == selectedProductId }
+        ?: offers.firstOrNull()
+
+    DsScreen(modifier = modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            Text("SONARE", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
-                "Premium",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = palette.primaryAccent
-            )
-            Text(
-                "Sonare Premium",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
+                "Die ganze Prüfung.\nEin klarer nächster Schritt.",
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontWeight = FontWeight.Medium
+                ),
                 color = palette.textPrimary
             )
             Text(
-                "Alle Lektionen, Sprechtrainer und Vertiefungen freischalten — einmal kaufen oder im Abo.",
+                "Premium schaltet die vollständige Goethe-C1-Modellprüfung frei. Du bearbeitest Lesen, Hören, Schreiben und Sprechen in einem zusammenhängenden Prüfungsdurchlauf.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )
-        }
 
-        if (unlocked) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
+                    .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
                     .background(palette.cardSurface)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    .padding(DsSpace.lg),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text(
-                    "Premium ist aktiv. Danke!",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.primaryAccent
-                )
-                Text(
-                    "Dein Zugang bleibt dauerhaft in diesem Konto.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                Text("DIE MODELLPRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                listOf("Lesen", "Hören", "Schreiben", "Sprechen").forEachIndexed { index, section ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "0${index + 1}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textSecondary
+                        )
+                        Text(
+                            section,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(start = DsSpace.md),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = palette.textPrimary
+                        )
+                    }
+                }
             }
-        } else {
-            offers.forEach { offer ->
+
+            if (unlocked) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp))
-                        .background(palette.cardSurface.copy(alpha = 0.85f))
+                        .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
                         .border(
                             1.dp,
-                            palette.primaryAccent.copy(alpha = 0.25f),
-                            RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp)
+                            palette.primaryAccent.copy(alpha = 0.65f),
+                            RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp)
                         )
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        .padding(DsSpace.lg),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
+                    Text("PREMIUM AKTIV", style = DsKickerStyle, color = palette.primaryAccent)
                     Text(
-                        offer.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        "Deine Modellprüfung ist freigeschaltet.",
+                        style = MaterialTheme.typography.titleLarge,
                         color = palette.textPrimary
                     )
+                }
+            } else {
+                DsSectionHeader(title = "ZUGANG WÄHLEN")
+                if (offers.isEmpty()) {
                     Text(
-                        if (offer.isSubscription) "Abo · ${offer.price}" else "Einmalkauf · ${offer.price}",
+                        error ?: "Angebote werden über Google Play geladen.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        color = if (error == null) palette.textSecondary else palette.warningRed
                     )
+                } else {
+                    offers.forEach { offer ->
+                        val selected = offer.productId == selectedOffer?.productId
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 68.dp)
+                                .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
+                                .background(if (selected) palette.primaryAccent.copy(alpha = 0.10f) else palette.cardSurface)
+                                .border(
+                                    1.dp,
+                                    if (selected) palette.primaryAccent else palette.borderStroke,
+                                    RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp)
+                                )
+                                .clickable(role = Role.RadioButton) {
+                                    selectedProductId = offer.productId
+                                }
+                                .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                        ) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    offer.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = palette.textPrimary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    if (offer.isSubscription) "ABO" else "EINMALIGER KAUF",
+                                    style = DsKickerStyle,
+                                    color = palette.textSecondary
+                                )
+                            }
+                            Text(
+                                offer.price,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = if (selected) palette.primaryAccent else palette.textPrimary
+                            )
+                        }
+                    }
                     DsGlowButton(
-                        text = if (offer.isSubscription) "Abonnieren" else "Kaufen",
-                        onClick = { onPurchase(offer) }
+                        text = when {
+                            pending -> "Google Play wird geöffnet …"
+                            selectedOffer == null -> "Angebot auswählen"
+                            else -> "Mit Google Play fortfahren"
+                        },
+                        onClick = { selectedOffer?.let(onPurchase) },
+                        enabled = selectedOffer != null && !pending,
+                        mood = DsMood.PRIMARY
                     )
+                    if (pending) {
+                        Text(
+                            "Der Kauf wird verarbeitet. Bitte schließe Google Play nicht.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+
+                TextButton(onClick = onRestore, enabled = !pending) {
+                    Text("Käufe wiederherstellen", color = palette.textSecondary)
                 }
             }
-            if (offers.isEmpty()) {
-                Text(
-                    error ?: "Lade Angebote …",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+
+            TextButton(onClick = onDismiss, enabled = !pending) {
+                Text(if (unlocked) "Schließen" else "Vielleicht später", color = palette.textSecondary)
             }
-            TextButton(onClick = onRestore) {
-                Text("Käufe wiederherstellen", color = palette.textSecondary)
-            }
+            Text(
+                "Zahlung und Aboverwaltung über Google Play. Datenschutz und Impressum findest du im Profil.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
         }
-        TextButton(onClick = onDismiss) {
-            Text("Vielleicht später", color = palette.textSecondary)
-        }
-        Text(
-            "Zahlung über Google Play. Datenschutzerklärung und Impressum sind in Profile → Rechtliches.",
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
-        )
     }
 }
