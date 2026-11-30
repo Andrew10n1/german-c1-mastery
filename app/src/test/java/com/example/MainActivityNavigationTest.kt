@@ -14,7 +14,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -84,9 +83,9 @@ class MainActivityNavigationTest {
         assertEquals(4, routes.size)
         assertEquals(false, routes.contains(ROUTE_PROFILE))
         assertEquals(false, routes.contains(ROUTE_COACH))
-        // Profil takes the whole screen (a focused sub-screen), so the dock is
-        // never visible there; if it ever were, Heute must stay lit rather than
-        // nothing. Coach is reached from the Heute masthead and keeps Heute lit.
+        // Profile and Coach are contextual branches of Heute, not dock roots.
+        // The global dock remains available on Profile and keeps Heute selected;
+        // Coach also belongs to the Heute branch when opened from its masthead.
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
