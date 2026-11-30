@@ -69,7 +69,7 @@ jobs:
           }
 
       - name: Create temporary CI signing key
-        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
         run: |
           KEYSTORE_PATH="$RUNNER_TEMP/ci-upload-key.jks"
           STORE_PASSWORD="$(openssl rand -hex 24)"
@@ -91,11 +91,11 @@ jobs:
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
 
       - name: Test CI diagnostics utility
-        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
         run: python scripts/test_ci_diagnose.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
-        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
       - name: Restore Robolectric jar cache
@@ -107,7 +107,7 @@ jobs:
           restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Assemble release build
-        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
         run: scripts/ci-gradle-retry.sh --no-daemon :app:assembleRelease
@@ -127,7 +127,7 @@ jobs:
 
       - name: Check release APK keeps roadmap art resources
         if: success()
-        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
         run: |
           APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
           SDK_HOME="$(cygpath -u "${ANDROID_HOME:-$ANDROID_SDK_ROOT}")"
