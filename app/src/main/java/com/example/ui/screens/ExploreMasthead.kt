@@ -139,6 +139,7 @@ internal fun ExploreTopicStrip(
                         .padding(top = if (i % 2 == 0) 0.dp else 30.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) { onPick(tag) }
+                        .semantics { selected = on }
                         .testTag("explore_topic_$tag")
                         .background(Color(0xFF282725))
                 ) {
