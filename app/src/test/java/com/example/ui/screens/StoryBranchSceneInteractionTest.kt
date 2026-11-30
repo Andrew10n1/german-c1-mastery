@@ -127,5 +127,21 @@ class StoryBranchSceneInteractionTest {
         assertTrue(recap.id.endsWith("_arc_recap"))
         assertTrue(recap.lines.first().text.contains("Szene 2 von"))
     }
+
+    @Test
+    fun characterColourStaysInThePoolForEveryHash() {
+        // N-A-11: the pool index was abs(hashCode) % size, and abs(Int.MIN_VALUE)
+        // stays negative -> IndexOutOfBoundsException. "polygenelubricants" is the
+        // canonical Java string with hashCode Int.MIN_VALUE.
+        val ids = listOf("polygenelubricants", "anna", "bernd", "", "ẞ")
+        ids.forEach { id ->
+            val colour = stableColorForCharacter(id).value
+            org.junit.Assert.assertEquals(
+                "colour for '${id}' must be stable across calls",
+                colour,
+                stableColorForCharacter(id).value
+            )
+        }
+    }
 }
 
