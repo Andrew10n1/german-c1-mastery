@@ -178,6 +178,8 @@ Content trust requirements:
 - Session player source: stage background and waveform sizing changes.
 - App shell source: dock hide predicate includes Article Reader overlay and immersive routes.
 
+Additional repair/redesign changes made during the 30 Nov follow-up: Heute now exposes Coach and Profile actions in its masthead (stable semantics/test tags) and its hero spacing was tightened to accommodate the controls; Studio’s four disciplines were reframed with a clearer headline/intro and adjusted plate heights; Explore topic plates were reduced from 18dp to 8dp rounding; Bibliothek’s hero framing was changed to square full bleed; Gradle was configured for lower memory pressure (`-Xmx4g`, 1g metaspace, two workers, no parallel project build/tooling). Commits: `3ec807b`, `31ce5aa`, `8c5b0cb`, `468c7c5`, `7baeb476`, `3226ad7`, `a13be74`, `8adeff7`.
+
 These are scoped source changes, not a full app transformation. They have not been Kotlin-compiled, device-rendered or accepted visually. The source checks only prove the relevant text/code exists in the fetched file.
 
 ### Verification status
