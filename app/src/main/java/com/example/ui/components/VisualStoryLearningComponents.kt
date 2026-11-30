@@ -559,16 +559,20 @@ fun InteractiveRegisterSpectrumDial(
                     .height(16.dp)
             ) {
                 val y = size.height / 2f
+                // N-B-04: Canvas draws in pixels; the constants below are dp
+                // so the dial renders at the same physical size on every
+                // density instead of shrinking on high-density screens.
+                val inset = 14.dp.toPx()
                 drawLine(
                     brush = Brush.horizontalGradient(listOf(palette.goldAccent, palette.secondaryAccent, palette.primaryAccent)),
-                    start = Offset(14f, y),
-                    end = Offset(size.width - 14f, y),
-                    strokeWidth = 8f,
+                    start = Offset(inset, y),
+                    end = Offset(size.width - inset, y),
+                    strokeWidth = 8.dp.toPx(),
                     cap = StrokeCap.Round
                 )
-                val knobX = 14f + (size.width - 28f) * progress
-                drawCircle(color = palette.imprintStageBg, radius = 11f, center = Offset(knobX, y))
-                drawCircle(color = palette.primaryAccent, radius = 7f, center = Offset(knobX, y))
+                val knobX = inset + (size.width - 2 * inset) * progress
+                drawCircle(color = palette.imprintStageBg, radius = 11.dp.toPx(), center = Offset(knobX, y))
+                drawCircle(color = palette.primaryAccent, radius = 7.dp.toPx(), center = Offset(knobX, y))
             }
 
             // Interactive Stop Chips
@@ -607,8 +611,12 @@ fun InteractiveRegisterSpectrumDial(
 
             // Animated Spotlight Phrase Card with Highlighted Signal Pills
             AnimatedContent(targetState = selectedStop, label = "registerPhrase") { idx ->
-                val isBase = idx == 0
-                val phrase = if (isBase) baseline.userPhrase else alternatives.getOrElse(idx - 1) { alternatives.first() }.text
+                // N-B-03: `getOrElse(idx - 1) { alternatives.first() }` threw
+                // NoSuchElementException when the list was empty (or shorter
+                // than the restored selection); fall back to the baseline line.
+                val alternative = alternatives.getOrNull(idx - 1)
+                val isBase = idx == 0 || alternative == null
+                val phrase = alternative?.text ?: baseline.userPhrase
                 val subtitle = if (isBase) baseline.verdict else "Antippen zum Anhören · Farbige Wörter = C1-Registeranker"
                 val accent = if (isBase) palette.goldAccent else palette.tertiaryAccent
 
@@ -1189,22 +1197,25 @@ fun InteractiveTacticalPitchCanvas(
             ) {
                 val w = size.width
                 val h = size.height
-                val lineStroke = Stroke(width = 2f)
+                // N-B-04: dp-based so the tactics board keeps its proportions
+                // on every density (Canvas works in raw pixels).
+                val unit = 1.dp.toPx()
+                val lineStroke = Stroke(width = 2 * unit)
                 drawRect(palette.borderStroke.copy(alpha = 0.22f), style = lineStroke)
-                drawLine(palette.borderStroke.copy(alpha = 0.22f), Offset(w * 0.5f, 0f), Offset(w * 0.5f, h), strokeWidth = 2f)
+                drawLine(palette.borderStroke.copy(alpha = 0.22f), Offset(w * 0.5f, 0f), Offset(w * 0.5f, h), strokeWidth = 2 * unit)
                 drawCircle(palette.borderStroke.copy(alpha = 0.22f), radius = h * 0.26f, center = Offset(w * 0.5f, h * 0.5f), style = lineStroke)
                 drawRoundRect(
                     color = palette.primaryAccent.copy(alpha = 0.14f + 0.08f * pulse),
                     topLeft = Offset(w * 0.54f, h * 0.16f),
                     size = Size(w * 0.28f, h * 0.32f),
-                    cornerRadius = CornerRadius(10f, 10f)
+                    cornerRadius = CornerRadius(10 * unit, 10 * unit)
                 )
 
                 val ballCarrier = Offset(w * 0.30f, h * 0.62f)
                 val halfSpaceRunner = Offset(w * 0.68f, h * 0.30f)
-                val presser = Offset(w * 0.44f + 8f * pulse, h * 0.52f)
+                val presser = Offset(w * 0.44f + 8 * unit * pulse, h * 0.52f)
 
-                drawLine(palette.warningRed, presser, ballCarrier, strokeWidth = 4f, cap = StrokeCap.Round)
+                drawLine(palette.warningRed, presser, ballCarrier, strokeWidth = 4 * unit, cap = StrokeCap.Round)
                 val passPath = Path().apply {
                     moveTo(ballCarrier.x, ballCarrier.y)
                     quadraticTo(w * 0.48f, h * 0.22f, halfSpaceRunner.x, halfSpaceRunner.y)
@@ -1212,13 +1223,13 @@ fun InteractiveTacticalPitchCanvas(
                 drawPath(
                     path = passPath,
                     color = if (isSolved) palette.tertiaryAccent else palette.primaryAccent.copy(alpha = 0.72f),
-                    style = Stroke(width = if (isSolved) 6f else 4f, cap = StrokeCap.Round)
+                    style = Stroke(width = (if (isSolved) 6 else 4) * unit, cap = StrokeCap.Round)
                 )
 
-                drawCircle(palette.secondaryAccent, radius = 11f, center = ballCarrier)
-                drawCircle(palette.textPrimary, radius = 5f, center = Offset(ballCarrier.x + 8f, ballCarrier.y - 4f))
-                drawCircle(palette.tertiaryAccent, radius = 11f + 3f * pulse, center = halfSpaceRunner)
-                drawCircle(palette.warningRed, radius = 10f, center = presser)
+                drawCircle(palette.secondaryAccent, radius = 11 * unit, center = ballCarrier)
+                drawCircle(palette.textPrimary, radius = 5 * unit, center = Offset(ballCarrier.x + 8 * unit, ballCarrier.y - 4 * unit))
+                drawCircle(palette.tertiaryAccent, radius = 11 * unit + 3 * unit * pulse, center = halfSpaceRunner)
+                drawCircle(palette.warningRed, radius = 10 * unit, center = presser)
             }
         }
     }
