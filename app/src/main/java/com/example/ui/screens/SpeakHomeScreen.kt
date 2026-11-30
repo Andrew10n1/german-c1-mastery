@@ -18,6 +18,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -162,92 +164,72 @@ fun SpeakHomeScreen(
         DsBackAction(text = "Zurück", onClick = onBack, testTag = "speak_back_btn")
         // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
         // coaching content start in the first viewport.
-        // Phoneme coaching card (item 3): today's weakest word with its tip.
-        if (drillSummary != null) {
-            DsCard {
+        // 30 Nov 2026 overhaul: one dark voice stage. Photo header, a single
+        // strip of partner names, then the live deck. Nothing else above it.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(168.dp)
+                .clip(RoundedCornerShape(20.dp))
+        ) {
+            Image(
+                painter = painterResource(com.example.R.drawable.photo_speak_munich),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier.fillMaxSize().background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        listOf(
+                            androidx.compose.ui.graphics.Color(0x66141210),
+                            androidx.compose.ui.graphics.Color(0xF2141210)
+                        )
+                    )
+                )
+            )
+            Column(
+                modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.lg),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
                 Text(
-                    text = drillSummary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
+                    text = "SPRECHEN",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.primaryAccent
+                )
+                Text(
+                    text = "Sag es auf Deutsch.",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = androidx.compose.ui.graphics.Color(0xFFF2EDE3)
                 )
             }
         }
-        // Redesign 26 Nov 2026 (Instinct): the 240dp artwork hero is replaced by a compact
-        // header + one primary action, so the action is visible without scrolling.
-        com.example.ui.ds.DsScreenHeader(
-            kicker = "Sprechen",
-            title = "Sag es auf Deutsch.",
-            subtitle = "Ein Gesprächspartner, der zuhört, nachfragt und dich nicht aus dem Gespräch reißt."
-        )
-        // §3.5 (29 Nov 2026, W6a): conversation FIRST, not last. Order is
-        // situation (who you talk to + what about, to what end) → what to
-        // respond to → speech recording as the primary control. The old
-        // "Zum Live-Gespräch" button only scrolled to a deck buried at the
-        // bottom of a card stack; it is deleted, and the conversation unit
-        // (personas + focus + live deck) moves here, directly under the header.
-        Text(
-            text = "LIVE-GESPRÄCH",
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent
-        )
-
-        LiveRoleplayPersona.entries.chunked(2).forEach { personaRow ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-            ) {
-                personaRow.forEach { persona ->
-                    CategoryTile(
-                        persona = persona,
-                        selected = persona == voiceController.activePersona,
-                        onClick = { voiceController.selectPersona(persona) },
-                        modifier = Modifier.weight(1f)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            LiveRoleplayPersona.entries.forEach { persona ->
+                val on = persona == voiceController.activePersona
+                Surface(
+                    modifier = Modifier
+                        .clip(DsShape.pill)
+                        .clickable { voiceController.selectPersona(persona) },
+                    shape = DsShape.pill,
+                    color = if (on) palette.primaryAccent.copy(alpha = 0.18f) else palette.cardSurface,
+                    border = BorderStroke(1.dp, if (on) palette.primaryAccent else palette.borderStroke)
+                ) {
+                    Text(
+                        text = persona.badgeDe,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (on) palette.primaryAccent else palette.textPrimary,
+                        maxLines = 1
                     )
                 }
-                if (personaRow.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
             }
         }
-
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.imprintStageBg
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                Icon(
-                    Icons.Rounded.GraphicEq,
-                    contentDescription = null,
-                    tint = palette.secondaryAccent
-                )
-                Text(
-                    text = "Dein Fokus",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.secondaryAccent
-                )
-                Text(
-                    text = objective,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.imprintStageText
-                )
-                Text(
-                    text = task?.evidenceSummaryDe
-                        ?: "Die nächste Übung richtet sich nach deinen bewerteten Ergebnissen.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.imprintStageSubtext
-                )
-            }
-        }
-
-        Text(
-            text = "Sprich — das Mikrofon ist die Steuerung. Antworte auf das, was dein Gegenüber sagt; der Verlauf baut sich von selbst auf, kein Protokoll zum Lesen.",
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
-        )
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
@@ -270,6 +252,17 @@ fun SpeakHomeScreen(
             }
         }
 
+        var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
+        Text(
+            text = if (showMoreSpeak) "Weniger ↑" else "Mehr Übungen ↓",
+            style = MaterialTheme.typography.labelLarge,
+            color = palette.primaryAccent,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clickable { showMoreSpeak = !showMoreSpeak }
+                .testTag("speak_more_btn")
+        )
+        if (showMoreSpeak) {
         Text(
             text = "Szenarien",
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -524,6 +517,7 @@ fun SpeakHomeScreen(
             // The speaking focus is the situation the learner spoke about.
             contextDe = objective
         )
+        }
 
         // §3.5 (29 Nov 2026, W6a): the live deck used to render last, inside
         // this Surface at the bottom of the screen. It now renders first,
