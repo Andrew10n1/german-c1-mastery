@@ -116,19 +116,23 @@ fun MascotTyping(
         mutableIntStateOf(if (reducedMotion) codeSnippet.length else 0)
     }
 
-    // Typing loop — full motion only. Under reduced motion the effect
-    // never launches and the count stays at the full length.
-    if (!reducedMotion) {
-        LaunchedEffect(codeSnippet) {
-            while (true) {
-                for (i in 1..codeSnippet.length) {
-                    typedCount = i
-                    delay(MASCOT_TYPE_DELAY_MS)
-                }
-                delay(MASCOT_TYPE_HOLD_MS)
-                typedCount = 0
-                delay(MASCOT_TYPE_RESET_MS)
+    // Typing loop — full motion only. Under reduced motion the count stays
+    // at the full length. N-B-02: the effect is hoisted out of the `if`, so
+    // turning reduced motion on while the card is open cancels the running
+    // loop and pins the complete code line instead of a half-typed one.
+    LaunchedEffect(codeSnippet, reducedMotion) {
+        if (reducedMotion) {
+            typedCount = codeSnippet.length
+            return@LaunchedEffect
+        }
+        while (true) {
+            for (i in 1..codeSnippet.length) {
+                typedCount = i
+                delay(MASCOT_TYPE_DELAY_MS)
             }
+            delay(MASCOT_TYPE_HOLD_MS)
+            typedCount = 0
+            delay(MASCOT_TYPE_RESET_MS)
         }
     }
 
