@@ -99,6 +99,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.paperVibePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import java.io.IOException
 
@@ -479,18 +480,25 @@ fun ArticleReaderOverlay(
                 it.replace(Regex("\\s+"), " ").lowercase().contains(wanted)
             }
             if (anchorIndex >= 0) {
-                snapshotFlow { paragraphBounds[anchorIndex] }.first { it != null }
-                val bounds = paragraphBounds[anchorIndex]
-                val scrollCoords = scrollColumnCoords
-                val measureCoords = measureColumnCoords
-                if (bounds != null && scrollCoords != null && measureCoords != null) {
-                    val top = measureCoords.positionInRoot().y -
-                        scrollCoords.positionInRoot().y + scrollState.value
-                    val target = (top + bounds.first - 24f).toInt().coerceIn(0, scrollState.maxValue)
-                    scrollState.scrollTo(target)
+                // Bounded wait: a paragraph that never reports its bounds (e.g.
+                // a heading edge case) falls back to the saved reading position.
+                val anchored = withTimeoutOrNull(2500) {
+                    snapshotFlow { paragraphBounds[anchorIndex] }.first { it != null }
+                    val bounds = paragraphBounds[anchorIndex]
+                    val scrollCoords = scrollColumnCoords
+                    val measureCoords = measureColumnCoords
+                    if (bounds != null && scrollCoords != null && measureCoords != null) {
+                        val top = measureCoords.positionInRoot().y -
+                            scrollCoords.positionInRoot().y + scrollState.value
+                        val target = (top + bounds.first - 24f).toInt().coerceIn(0, scrollState.maxValue)
+                        scrollState.scrollTo(target)
+                    }
+                    true
+                } == true
+                if (anchored) {
+                    positionRestored = true
+                    return@LaunchedEffect
                 }
-                positionRestored = true
-                return@LaunchedEffect
             }
         }
         val saved = try {
