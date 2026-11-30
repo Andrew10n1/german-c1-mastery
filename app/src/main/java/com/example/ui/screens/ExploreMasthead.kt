@@ -53,8 +53,8 @@ internal fun ExploreHero(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(380.dp)
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .height(440.dp)
+            .clip(RoundedCornerShape(0.dp))
             .background(obsidian)
     ) {
         Image(
@@ -67,8 +67,9 @@ internal fun ExploreHero(
             modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
                     0f to obsidian.copy(alpha = 0.35f),
-                    0.45f to obsidian.copy(alpha = 0.25f),
-                    1f to obsidian.copy(alpha = 0.94f)
+                    0.38f to obsidian.copy(alpha = 0.18f),
+                    0.68f to obsidian.copy(alpha = 0.58f),
+                    1f to obsidian.copy(alpha = 0.98f)
                 )
             )
         )
@@ -83,16 +84,17 @@ internal fun ExploreHero(
                 .padding(horizontal = 22.dp, vertical = 16.dp)
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 22.dp, vertical = 22.dp),
+            modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 26.dp, vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text("ENTDECKEN", style = DsKickerStyle, color = palette.goldAccent)
+            Text("SONARE  /  EDITION 01", style = DsKickerStyle, color = palette.goldAccent)
+            Text("ENTDECKEN", style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 3.sp), color = palette.imprintStageSubtext)
             Text(
                 text = "Geschichten,\nMenschen, Perspektiven.",
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium,
-                    lineHeight = 40.sp
+                    lineHeight = 44.sp
                 ),
                 color = palette.imprintStageText
             )
