@@ -1,6 +1,16 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import com.example.R
+import com.example.ui.ds.DsKickerStyle
+import com.example.ui.theme.SpectralReadingFamily
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,31 +78,16 @@ fun BibliothekScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Text(
-                text = "BIBLIOTHEK",
-                style = MaterialTheme.typography.labelSmall,
-                letterSpacing = 2.sp,
-                color = palette.primaryAccent
-            )
-            Text(
-                text = "Was du gesammelt hast.",
-                style = MaterialTheme.typography.displaySmall,
-                color = palette.textPrimary,
-                modifier = Modifier.semantics { heading() }
-            )
-            Text(
-                text = when {
-                    isLoading -> "Sammlung wird geladen …"
-                    errorMessage != null -> "Die Sammlung konnte nicht geladen werden."
-                    savedWords.isEmpty() && savedResources.isEmpty() ->
-                        "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
-                    else -> "${savedWords.size} Wörter · ${savedResources.size} gemerkte Quellen"
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-        }
+        BibliothekHero(
+            summary = when {
+                isLoading -> "Sammlung wird geladen …"
+                errorMessage != null -> "Die Sammlung konnte nicht geladen werden."
+                savedWords.isEmpty() && savedResources.isEmpty() ->
+                    "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
+                else -> "${savedWords.size} Wörter · ${savedResources.size} gemerkte Quellen"
+            },
+            onOpenReadingRoom = onOpenReadingRoom
+        )
 
         if (errorMessage != null) {
             Column(
@@ -143,8 +138,6 @@ fun BibliothekScreen(
             EmptyBibliothek(onExploreMore)
             return@DsScreen
         }
-
-        ReadingRoomEntry(onOpenReadingRoom)
 
         if (savedWords.isNotEmpty()) {
             WordsWall(
@@ -267,7 +260,10 @@ private fun WordEntry(
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = word.lemma.ifBlank { word.word },
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontFamily = com.example.ui.theme.SpectralReadingFamily,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
+                ),
                 color = palette.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -414,4 +410,69 @@ private fun Hairline() {
             .height(1.dp)
             .background(palette.borderStroke.copy(alpha = 0.6f))
     )
+}
+
+/**
+ * Bibliothek opening (30 Nov 2026, Instinct; UNVERIFIED until a build
+ * installs): a full-bleed reading-room photograph carrying the title, the
+ * collection count and the one entry into the Lesesaal.
+ */
+@Composable
+private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
+    val palette = LocalVibePalette.current
+    val obsidian = palette.imprintStageBg
+    Box(
+        modifier = Modifier
+            .bleedWidth(18.dp)
+            .height(320.dp)
+            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .background(obsidian)
+    ) {
+        Image(
+            painter = painterResource(R.drawable.photo_read_dnb),
+            contentDescription = "Lesesaal der Deutschen Nationalbibliothek",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            modifier = Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    0f to obsidian.copy(alpha = 0.3f),
+                    0.4f to obsidian.copy(alpha = 0.3f),
+                    1f to obsidian.copy(alpha = 0.95f)
+                )
+            )
+        )
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text("BIBLIOTHEK", style = DsKickerStyle, color = palette.goldAccent)
+            Text(
+                text = "Was du gesammelt hast.",
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontFamily = SpectralReadingFamily,
+                    fontWeight = FontWeight.Medium
+                ),
+                color = palette.imprintStageText,
+                modifier = Modifier.semantics { heading() }
+            )
+            Text(summary, style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageSubtext)
+            Text(
+                text = "LESESAAL ÖFFNEN →",
+                style = DsKickerStyle,
+                color = palette.goldAccent,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Button, onClick = onOpenReadingRoom)
+                    .testTag("library_reading_room")
+                    .padding(top = 12.dp)
+            )
+            Text(
+                text = "Foto: Raimond Spekking · CC BY-SA 4.0",
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                color = palette.imprintStageSubtext
+            )
+        }
+    }
 }
