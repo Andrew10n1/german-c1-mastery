@@ -26,7 +26,7 @@ class ScenarioFamilyGeneratorProvenanceTest {
         difficulty = 3,
         archetype = ErrorArchetype.MOOD_MODALITY,
         promptDe = "Welche Aussage gibt die Position des Beitrags wieder?",
-        contextSnippet = "Beitrag zur öffentlichen Beratung",
+        contextSnippet = "Die Verantwortlichen müssen Verantwortung übernehmen.",
         options = listOf("A", "B", "C", "D"),
         correctIndex = 0,
         visualDiagram = com.example.domain.model.VisualDiagramType.KONJUNKTIV_SPECTRUM,
@@ -104,6 +104,19 @@ class ScenarioFamilyGeneratorProvenanceTest {
         assertTrue(exercise?.transcriptTurns.orEmpty().isEmpty())
         assertTrue(exercise?.vocabulary?.containsAll(listOf("Verantwortung übernehmen", "eine Entscheidung treffen")) == true)
         assertFalse(exercise?.title.orEmpty().contains("fiktiv", ignoreCase = true))
+    }
+
+    @Test
+    fun `generic episode prompt is not accepted as transcript grounded comprehension`() {
+        val genericProbe = probe().copy(
+            contextSnippet = "Höre die aktuelle Folge des Podcasts und beantworte die Frage aus dem Gehörten."
+        )
+        val result = ScenarioFamilyGenerator.generateAllFamiliesAndExercises(
+            listOf(mission("PUBLISHER", sourceTranscript).copy(comprehensionProbes = listOf(genericProbe)))
+        )
+        assertTrue(result.first.none { it.id.endsWith("_comprehension") })
+        assertFalse(result.second.any { it.skill == "LISTENING_COMPREHENSION" })
+        assertTrue("Source-grounded production remains available", result.first.any { it.id.endsWith("_production") })
     }
 
     @Test

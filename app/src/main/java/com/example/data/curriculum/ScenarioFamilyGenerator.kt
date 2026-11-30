@@ -96,17 +96,32 @@ object ScenarioFamilyGenerator {
     private fun hasPublisherTranscriptAndGroundedTargets(mission: AuthenticListeningMission): Boolean {
         if (mission.transcriptOrigin != "PUBLISHER") return false
         if (mission.transcriptDe.trim().split(Regex("\\s+")).count { it.isNotBlank() } < 80) return false
-        if (mission.comprehensionProbes.isEmpty()) return false
+        if (sourceGroundedProbes(mission).isEmpty()) return false
         return collocationsPresentInTranscript(mission).size >= 2
     }
 
+    private fun normalizedSourceText(text: String): String =
+        " " + text.lowercase()
+            .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim() + " "
+
+    /**
+     * A quiz item is source-grounded only when its context snippet is a
+     * substantial verbatim span of the publisher transcript. Generic prompts
+     * about "the current episode" do not establish that the answer is present.
+     */
+    private fun sourceGroundedProbes(mission: AuthenticListeningMission): List<C1QuizItem> {
+        val transcript = normalizedSourceText(mission.transcriptDe)
+        return mission.comprehensionProbes.filter { probe ->
+            val snippet = normalizedSourceText(probe.contextSnippet)
+            snippet.trim().length >= 24 && transcript.contains(snippet)
+        }
+    }
+
     private fun collocationsPresentInTranscript(mission: AuthenticListeningMission): List<String> {
-        val source = " " + mission.transcriptDe.lowercase()
-            .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ") + " "
+        val source = normalizedSourceText(mission.transcriptDe)
         return mission.keyCollocationsToCatch.filter { raw ->
-            val term = " " + raw.lowercase()
-                .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim() + " "
-            term.length > 2 && source.contains(term)
+            val term = normalizedSourceText(raw)
+            term.trim().length > 2 && source.contains(term)
         }.distinct()
     }
 
@@ -137,7 +152,7 @@ object ScenarioFamilyGenerator {
         // split into invented speakers or rewritten as a fictional reading.
         val sourceTerms = collocationsPresentInTranscript(mission)
         if (!hasPublisherTranscriptAndGroundedTargets(mission)) return emptyList()
-        val probes = mission.comprehensionProbes.map { probe ->
+        val probes = sourceGroundedProbes(mission).map { probe ->
             com.example.domain.model.ComprehensionProbe(
                 type = "COMPREHENSION",
                 question = probe.promptDe,
