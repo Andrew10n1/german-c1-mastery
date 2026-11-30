@@ -37,6 +37,12 @@ for tab in HEUTE ENTDECKEN STUDIO BIBLIOTHEK; do
   xy=$(tap_text "$tab")
   if [ -n "$xy" ]; then adb shell input tap $xy; sleep 4; shot "tab_$tab"; else say "SCREENS: no node for $tab"; fi
 done
+xy=$(tap_text "STUDIO"); [ -n "$xy" ] && adb shell input tap $xy && sleep 3
+for room in Sprechen Hören Lesen Schreiben; do
+  xy=$(tap_text "$room"); if [ -n "$xy" ]; then adb shell input tap $xy; sleep 5; shot "room_$room"; adb shell input keyevent KEYCODE_BACK; sleep 2; fi
+done
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml /tmp/shots/last.xml >/dev/null 2>&1
+adb logcat -d -b crash,main -v brief *:E 2>/dev/null | grep -v "^E/\(Surface\|OpenGL\|EGL\|chatty\)" | tail -c 3500 | curl -s -H "Title: LOGCAT errors" -d @- "https://ntfy.sh/$TOPIC" >/dev/null
+adb logcat -d -s AndroidRuntime Room RepoBundleLoader 2>/dev/null | tail -c 3000 | curl -s -H "Title: LOGCAT runtime" -d @- "https://ntfy.sh/$TOPIC" >/dev/null
 say "SCREENS DONE pkg=$PKG"
 exit 0
