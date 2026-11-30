@@ -294,6 +294,19 @@ class ArticleReaderInteractionTest {
     }
 
     @Test
+    fun textSizePreference_survivesClosingAndReopeningTheReader() {
+        render(ready())
+        compose.onNodeWithTag("article_font_increase_btn").performClick()
+        compose.onNodeWithTag("article_font_increase_btn").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
+
+        // Replacing the overlay simulates leaving and reopening the reader.
+        render(ready())
+        compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
+    }
+
+    @Test
     fun bookmarkAndNotes_toggleAndKeepTypedNotes() {
         render(ready())
         compose.onNodeWithTag("article_bookmark_btn").performClick()
