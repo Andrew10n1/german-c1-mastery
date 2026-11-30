@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
@@ -237,6 +238,7 @@ private fun WordsWall(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onReviewWords)
+                    .testTag("library_words_review")
                     .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
         }
@@ -251,6 +253,8 @@ private fun WordsWall(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
+                    .testTag("library_words_expand")
+                    .semantics { stateDescription = if (expanded) "Wortliste vollständig angezeigt" else "Wortliste gekürzt" }
                     .padding(top = DsSpace.md)
             )
         }
@@ -382,6 +386,8 @@ private fun SourcesIndex(
                 color = palette.primaryAccent,
                 modifier = Modifier.heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
+                    .testTag("library_sources_expand")
+                    .semantics { stateDescription = if (expanded) "Quellenliste vollständig angezeigt" else "Quellenliste gekürzt" }
                     .padding(top = DsSpace.md)
             )
         }
