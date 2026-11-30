@@ -39,10 +39,11 @@ fun VocabularyProductionPractice(
     val scope = rememberCoroutineScope()
     val draftKey = remember(card.id, contextIndex, recallMode) { card.id + ":" + if (recallMode) "recall" else "context-$contextIndex" }
     var response by remember(draftKey) { mutableStateOf(if (independentRecall && !targetRevealed) "" else "") }
+    var responseEdited by remember(draftKey) { mutableStateOf(false) }
     var saveError by remember(draftKey) { mutableStateOf(false) }
     LaunchedEffect(draftKey) {
         saveError = false
-        response = try {
+        val savedDraft = try {
             DraftPrefs.readDraft(draftsDataStore, draftKey)
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -50,6 +51,8 @@ fun VocabularyProductionPractice(
             saveError = true
             ""
         }
+        // Never let a slow disk read replace text entered after this key loaded.
+        if (!responseEdited) response = savedDraft
     }
     LaunchedEffect(card.id, recallMode, targetRevealed) {
         if (!recallMode || targetRevealed) {
@@ -82,6 +85,7 @@ fun VocabularyProductionPractice(
         }
         Text(if (recallMode) "Schreibe den passenden deutschen Ausdruck aus dem Gedächtnis. KI-Bewertung benötigt eine eingerichtete Verbindung." else "Formuliere zwei eigene Sätze. Keine Musterlösung wird angezeigt. KI-Bewertung benötigt eine eingerichtete Verbindung; ohne sie bleibt dein Text hier erhalten.", color = palette.textSecondary)
         OutlinedTextField(response, {
+            responseEdited = true
             response = it.take(5000)
             val draft = response
             scope.launch {
