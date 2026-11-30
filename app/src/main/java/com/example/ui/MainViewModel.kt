@@ -884,12 +884,22 @@ class MainViewModel internal constructor(
 
     private val _articleReaderState = MutableStateFlow<ArticleReaderUiState>(ArticleReaderUiState.Idle)
     val articleReaderState: StateFlow<ArticleReaderUiState> = _articleReaderState.asStateFlow()
+    // Ignore late results when the learner opens a different article or dismisses the reader.
+    private var articleRequestId = 0
 
     fun openNativeArticle(resource: GermanLearningResource) {
+        val requestId = ++articleRequestId
         _articleReaderState.value = ArticleReaderUiState.Loading(resource)
         viewModelScope.launch {
-            val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
-            val result = com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao)
+            val result = try {
+                val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+                com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+            if (requestId != articleRequestId) return@launch
             _articleReaderState.value = result.fold(
                 onSuccess = { (article, fromCache) -> ArticleReaderUiState.Ready(article, resource, fromCache) },
                 onFailure = {
@@ -903,6 +913,7 @@ class MainViewModel internal constructor(
     }
 
     fun dismissArticleReader() {
+        articleRequestId++
         _articleReaderState.value = ArticleReaderUiState.Idle
     }
 
@@ -914,11 +925,23 @@ class MainViewModel internal constructor(
         openNativeArticle(resource)
     }
 
+    private var wordLookupRequestId = 0
+
     fun lookupTappedWord(word: String, sentence: String, sourceTitle: String = "", sourceUrl: String? = null) {
         if (word.isBlank() || sentence.isBlank()) return
+        val requestId = ++wordLookupRequestId
+        sentenceTranslationRequestId++
+        _sentenceTranslationState.value = SentenceTranslationUiState.Hidden
         _wordLookupState.value = WordLookupUiState.Loading(word, sentence)
         viewModelScope.launch {
-            val result = personalVocabularyRepository.lookup(word, sentence, sourceTitle, sourceUrl)
+            val result = try {
+                personalVocabularyRepository.lookup(word, sentence, sourceTitle, sourceUrl)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+            if (requestId != wordLookupRequestId) return@launch
             _wordLookupState.value = result.fold(
                 onSuccess = { WordLookupUiState.Ready(word, sentence, it) },
                 onFailure = {
@@ -934,22 +957,35 @@ class MainViewModel internal constructor(
     fun saveTappedWord() {
         val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
         if (current.saved) return
+        val requestId = wordLookupRequestId
         viewModelScope.launch {
             try {
                 personalVocabularyRepository.save(current.meaning)
-                _wordLookupState.value = current.copy(saved = true)
+                if (requestId == wordLookupRequestId) {
+                    val latest = _wordLookupState.value as? WordLookupUiState.Ready
+                    if (latest?.word == current.word && latest.sentence == current.sentence) {
+                        _wordLookupState.value = latest.copy(saved = true)
+                    }
+                }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _wordLookupState.value = WordLookupUiState.Failed(
-                    current.word,
-                    error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
-                )
+                if (requestId == wordLookupRequestId) {
+                    val latest = _wordLookupState.value as? WordLookupUiState.Ready
+                    if (latest?.word == current.word && latest.sentence == current.sentence) {
+                        _wordLookupState.value = WordLookupUiState.Failed(
+                            current.word,
+                            error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                        )
+                    }
+                }
             }
         }
     }
 
     fun dismissWordLookup() {
+        wordLookupRequestId++
+        sentenceTranslationRequestId++
         _wordLookupState.value = WordLookupUiState.Idle
         _sentenceTranslationState.value = SentenceTranslationUiState.Hidden
     }
@@ -967,6 +1003,7 @@ class MainViewModel internal constructor(
 
     /** Sentence under the active word sheet, cached per sentence (deterministic translation). */
     private var lastTranslatedSentence: String? = null
+    private var sentenceTranslationRequestId = 0
 
     private val _sentenceTranslationState =
         MutableStateFlow<SentenceTranslationUiState>(SentenceTranslationUiState.Hidden)
@@ -987,9 +1024,17 @@ class MainViewModel internal constructor(
             val current = _sentenceTranslationState.value
             if (current is SentenceTranslationUiState.Ready && current.sentence == sentence) return
         }
+        val requestId = ++sentenceTranslationRequestId
         _sentenceTranslationState.value = SentenceTranslationUiState.Loading(sentence)
         viewModelScope.launch {
-            val result = sentenceTranslator.translate(sentence)
+            val result = try {
+                sentenceTranslator.translate(sentence)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+            if (requestId != sentenceTranslationRequestId) return@launch
             lastTranslatedSentence = sentence
             _sentenceTranslationState.value = result.fold(
                 onSuccess = { SentenceTranslationUiState.Ready(sentence, it) },
