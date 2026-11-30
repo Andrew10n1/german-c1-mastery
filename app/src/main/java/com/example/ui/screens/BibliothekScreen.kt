@@ -438,7 +438,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
         modifier = Modifier
             .bleedWidth(18.dp)
             .height(320.dp)
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .clip(RoundedCornerShape(0.dp))
             .background(obsidian)
     ) {
         Image(
