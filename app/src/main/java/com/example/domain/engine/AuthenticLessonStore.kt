@@ -6,6 +6,7 @@ import com.example.data.local.AuthenticLessonStageEntity
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
+import com.example.data.resource.GermanLearningResource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -19,6 +20,105 @@ fun interface AuthenticLessonGenerator {
 
 /** Durable lesson/job ownership. Network generation is explicit, never a side effect of reading a queue. */
 class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
+
+    /**
+     * Persist an article-anchored daily journey using the existing durable
+     * lesson/stage tables. The publisher body remains in the native-reader
+     * cache; only source metadata and app-authored task payloads are stored.
+     */
+    suspend fun ensureArticleDay(
+        article: GermanLearningResource,
+        weakPillars: Set<C1Pillar>,
+        epochDay: Long,
+        learnerBrief: String,
+        now: Long,
+        requestedMinutes: Int = 35
+    ): AuthenticLessonEntity? {
+        require(requestedMinutes in 5..60)
+        val existing = dao.forDay(epochDay)
+        if (existing != null) return existing
+        val plan = AuthenticArticleLessonEngine.assemble(
+            article = article,
+            mission = null,
+            weakPillars = weakPillars,
+            epochDay = epochDay,
+            busyDay = false
+        )
+        val lessonId = lessonKey(epochDay, article.id)
+        val objective = "Einen authentischen Beitrag von ${article.sourceName} verstehen, sprachlich erschließen und eigenständig verwenden."
+        val stages = plan.beats.map { beat ->
+            val prompt = beat.adaptiveProductionPrompts.firstOrNull()
+                ?: error("Article stage ${beat.id} has no production prompt")
+            val phase = requireNotNull(beat.sessionPhase)
+            val playableSeconds = SessionActivityDurationEstimator.estimateSeconds(beat)
+            val payload = JSONObject().apply {
+                put("titleDe", prompt.titleDe)
+                put("contextDe", prompt.contextDe)
+                put("instructionDe", prompt.instructionDe)
+                put("objectiveDe", prompt.targetObjectiveDe)
+                put("sourceResourceId", prompt.sourceResourceId ?: article.id)
+                put("sourceResourceAccessNote", prompt.sourceResourceAccessNote ?: article.accessNoteDe)
+                put("provenance", "APP_AUTHORED_TASK_ON_AUTHENTIC_ARTICLE")
+                put("beatType", beat.beatType.name)
+                put("controllerReason", beat.controllerReason)
+                put("targetPillar", beat.targetPillar.id)
+                put("evPerMinute", beat.evPerMinute.toDouble())
+                put("playableDurationSeconds", playableSeconds)
+                put("adaptationBadge", beat.adaptation?.adaptationBadge ?: "AUTHENTISCHE QUELLE")
+                put("modifiedConstraintDe", beat.adaptation?.modifiedConstraintDe ?: prompt.instructionDe)
+                put("targetLatencySeconds", beat.adaptation?.targetLatencySeconds ?: 9)
+                put("recommendedAudioRate", (beat.adaptation?.recommendedAudioRate ?: 1f).toDouble())
+                put("scaffoldingLevel", beat.adaptation?.scaffoldingLevel ?: 1)
+                article.imageUrl?.let { put("anchorImageUrl", it) }
+                article.imageCreditDe?.let { put("anchorImageCreditDe", it) }
+            }.toString()
+            AuthenticLessonStageEntity(
+                stageId = lessonId + "_stage_" + phase.ordinal,
+                lessonId = lessonId,
+                ordinal = phase.ordinal,
+                skillId = prompt.skill.id,
+                estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds),
+                status = "PENDING",
+                payloadJson = payload,
+                evidenceObservationId = null,
+                completedAt = null
+            )
+        }
+        val config = JSONObject()
+            .put("learnerBrief", learnerBrief)
+            .put("requestedMinutes", requestedMinutes)
+            .put("journeyVersion", 1)
+            .put("journeyType", "AUTHENTIC_ARTICLE")
+            .put("objectiveDe", objective)
+            .put("resourceFormat", article.format.name)
+            .put("resourceSummaryDe", article.summaryDe)
+            .put("relatedSkills", org.json.JSONArray(article.relatedSkills.map { it.id }))
+            .put("roleDe", article.roleDe ?: "")
+            .put("accessNoteDe", article.accessNoteDe)
+            .put("sourceTags", org.json.JSONArray(article.sourceTags.toList()))
+            .apply {
+                article.imageUrl?.let { put("imageUrl", it) }
+                article.imageCreditDe?.let { put("imageCreditDe", it) }
+            }.toString()
+        return dao.ensureLesson(
+            AuthenticLessonEntity(
+                lessonId = lessonId,
+                resourceId = article.id,
+                epochDay = epochDay,
+                learnerFingerprint = fingerprint(learnerBrief),
+                sourceTitle = article.title,
+                sourceUrl = article.url,
+                provenance = "AUTHENTIC_ARTICLE",
+                generationState = "NOT_REQUESTED",
+                generationError = null,
+                validatedPayloadJson = config,
+                createdAt = now,
+                updatedAt = now
+            ),
+            stages
+        )
+    }
+
     suspend fun ensureDay(
         missions: List<AuthenticListeningMission>,
         focusSkills: Set<C1SkillDomain>,

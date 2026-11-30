@@ -54,12 +54,13 @@ object AuthenticArticleLessonEngine {
     fun selectArticle(
         resources: List<GermanLearningResource>,
         focusSkills: Set<C1SkillDomain>,
-        epochDay: Long
+        epochDay: Long,
+        declaredInterestTopics: Set<String> = emptySet()
     ): GermanLearningResource? {
         val eligible = eligibleArticles(resources)
         if (eligible.isEmpty()) return null
-        val best = eligible.maxOf { scoreArticle(it, focusSkills) }
-        val tier = eligible.filter { scoreArticle(it, focusSkills) == best }
+        val best = eligible.maxOf { scoreArticle(it, focusSkills, declaredInterestTopics) }
+        val tier = eligible.filter { scoreArticle(it, focusSkills, declaredInterestTopics) == best }
         if (tier.size == 1) return tier.first()
         val week = Math.floorDiv(epochDay, 7L)
         val order = tier.sortedBy { tiebreak(it.id, week) }
@@ -67,11 +68,16 @@ object AuthenticArticleLessonEngine {
         return order[index]
     }
 
-    private fun scoreArticle(article: GermanLearningResource, focusSkills: Set<C1SkillDomain>): Int {
+    private fun scoreArticle(
+        article: GermanLearningResource,
+        focusSkills: Set<C1SkillDomain>,
+        declaredInterestTopics: Set<String>
+    ): Int {
         var s = 0
         if (C1SkillDomain.READING in focusSkills) s += 3
         if (C1SkillDomain.VOCABULARY in focusSkills) s += 1
         s += 2 * article.relatedSkills.count { it in focusSkills }
+        s += SourceLinkage.interestScore(article.title, article.sourceName, declaredInterestTopics) * 2
         return s
     }
 
@@ -152,8 +158,8 @@ object AuthenticArticleLessonEngine {
             ),
             adaptiveProductionPrompts = listOf(prompt),
             authenticLessonId = lessonKey,
-            authenticLessonStageId = "${lessonKey}_stage_$ordinal",
-            authenticLessonStageOrdinal = ordinal,
+            authenticLessonStageId = "${lessonKey}_stage_${phase.ordinal}",
+            authenticLessonStageOrdinal = phase.ordinal,
             sessionPhase = phase,
             // Topic imagery propagates from the anchor resource only when it
             // carries one; the renderer falls back to the icon band and never
@@ -224,7 +230,7 @@ object AuthenticArticleLessonEngine {
 
         val listen = mission?.let { m ->
             DailySessionBeat(
-                id = "beat_${lessonKey}_2",
+                id = "beat_${lessonKey}_${SessionPhase.LISTEN.ordinal}",
                 sectorNumber = 0,
                 beatType = DailyBeatType.NATIVE_MEDIA_IMMERSION,
                 title = "Hören: ${m.title}",
@@ -257,8 +263,8 @@ object AuthenticArticleLessonEngine {
                     )
                 ),
                 authenticLessonId = lessonKey,
-                authenticLessonStageId = "${lessonKey}_stage_2",
-                authenticLessonStageOrdinal = 2,
+                authenticLessonStageId = "${lessonKey}_stage_${SessionPhase.LISTEN.ordinal}",
+                authenticLessonStageOrdinal = SessionPhase.LISTEN.ordinal,
                 sessionPhase = SessionPhase.LISTEN
             )
         }
@@ -267,7 +273,7 @@ object AuthenticArticleLessonEngine {
             (Math.floorMod(epochDay, challengeFollowUpsDe.size.toLong())).toInt()
         ]
         val produce = stageBeat(
-            ordinal = 3,
+            ordinal = SessionPhase.PRODUCE.ordinal,
             phase = SessionPhase.PRODUCE,
             beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
             title = "Produzieren: Position zu ${article.title}",
@@ -286,7 +292,9 @@ object AuthenticArticleLessonEngine {
                     "Argumenten aus eigenem Wissen oder eigener Erfahrung. $challenge",
                 targetObjectiveDe = "Spontan und zusammenhängend argumentieren, ohne zu übersetzen.",
                 sourceResourceTitle = article.title,
-                sourceResourceUrl = article.url
+                sourceResourceUrl = article.url,
+                sourceResourceAccessNote = article.accessNoteDe,
+                sourceResourceId = article.id
             )
         )
 
@@ -300,7 +308,7 @@ object AuthenticArticleLessonEngine {
             append("Deine heute im Artikel gespeicherten Wörter findest du unter „Mein Wortschatz“.")
         }
         val refine = stageBeat(
-            ordinal = 4,
+            ordinal = SessionPhase.REFINE.ordinal,
             phase = SessionPhase.REFINE,
             beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
             title = "Verfeinern: Präzision zu ${article.title}",
@@ -321,7 +329,9 @@ object AuthenticArticleLessonEngine {
                     "Reformuliere dann einen dieser Sätze so, dass er in einer offiziellen E-Mail stehen könnte.",
                 targetObjectiveDe = "Vom Erkennen zum aktiven, präzisen und registergerechten Gebrauch.",
                 sourceResourceTitle = article.title,
-                sourceResourceUrl = article.url
+                sourceResourceUrl = article.url,
+                sourceResourceAccessNote = article.accessNoteDe,
+                sourceResourceId = article.id
             )
         )
 
@@ -353,11 +363,12 @@ object AuthenticArticleLessonEngine {
         focusSkills: Set<C1SkillDomain>,
         weakPillars: Set<C1Pillar>,
         epochDay: Long,
-        busyDay: Boolean = false
+        busyDay: Boolean = false,
+        declaredInterestTopics: Set<String> = emptySet()
     ): ArticleLessonPlan? {
         // Sunday stays the review/adaptive day: no new authentic lesson.
         if (WeeklyRhythm.weekdayIndex(epochDay) == 6) return null
-        val article = selectArticle(resources, focusSkills, epochDay) ?: return null
+        val article = selectArticle(resources, focusSkills, epochDay, declaredInterestTopics) ?: return null
         val mission = selectPairedMission(missions, article, focusSkills, weakPillars, epochDay)
         return assemble(article, mission, weakPillars, epochDay, busyDay)
     }

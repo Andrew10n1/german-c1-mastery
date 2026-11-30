@@ -31,6 +31,9 @@ object LiveResourcePool {
 
     fun find(resourceId: String): GermanLearningResource? = items.firstOrNull { it.id == resourceId }
 
+    /** Snapshot used by daily source selection; the pool remains immutable to callers. */
+    fun snapshot(): List<GermanLearningResource> = items.toList()
+
     /**
      * Deterministic pick for the day: prefers items related to [skill], then
      * rotates by [rotation] so different stints get different sources.
