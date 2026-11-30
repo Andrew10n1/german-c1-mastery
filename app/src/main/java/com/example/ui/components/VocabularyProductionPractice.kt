@@ -13,6 +13,7 @@ import com.example.domain.vocabulary.VocabularyMasteryStage
 import com.example.ui.theme.LocalVibePalette
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** Instinct, 2026-11-23. Independent evidence is separate from reveal/self-rating. */
@@ -49,7 +50,13 @@ fun VocabularyProductionPractice(
     }
     LaunchedEffect(card.id, recallMode, targetRevealed) {
         if (!recallMode || targetRevealed) {
-            DraftPrefs.writeSeen(draftsDataStore, card.id, System.currentTimeMillis())
+            try {
+                DraftPrefs.writeSeen(draftsDataStore, card.id, System.currentTimeMillis())
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                saveError = true
+            }
         }
     }
     var saveError by remember(draftKey) { mutableStateOf(false) }
@@ -96,7 +103,7 @@ fun VocabularyProductionPractice(
         }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null) {
             Text(if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten")
         }
-        if (saveError) Text("Entwurf konnte nicht dauerhaft gespeichert werden. Bitte sichere den Text vor dem Schließen.", color = palette.warningRed)
+        if (saveError) Text("Eine lokale Speicherung ist fehlgeschlagen. Sichere deinen Text vor dem Schließen; ein verzögerter Abruf kann möglicherweise nicht verifiziert werden.", color = palette.warningRed)
         feedback?.let { Text("KI-Bewertung\n$it", color = palette.textPrimary) }
         error?.let { Text(it, color = palette.warningRed) }
         if (!recallMode) TextButton(onClick = { contextIndex = (contextIndex + 1) % contexts.size }, enabled = !loading) { Text("Anderer Transferkontext") }

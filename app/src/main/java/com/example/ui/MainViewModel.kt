@@ -2011,12 +2011,17 @@ class MainViewModel internal constructor(
         if (delayedRecall) {
             val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
             viewModelScope.launch {
-                // N-C-01: an unreadable drafts file used to throw out of the
-                // coroutine and leave onResult uncalled; treat it as unseen.
+                // Delayed recall is independent evidence, so an unreadable
+                // exposure timestamp must fail closed rather than count as unseen.
                 val lastSeen = try {
                     draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
-                } catch (error: IOException) {
-                    0L
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    onResult(Result.failure(
+                        IllegalStateException("Der verzögerte Abruf kann gerade nicht verifiziert werden. Bitte als normale Übung fortsetzen.", error)
+                    ))
+                    return@launch
                 }
                 if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
                         maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
@@ -2084,7 +2089,17 @@ class MainViewModel internal constructor(
                         else -> 1
                     }
                     diagnosticController.recordSrsReview(card, quality)
-                    draftsDataStore.edit { it[DraftPrefs.seen(card.id)] = System.currentTimeMillis() }
+                    // The SRS review timestamp already blocks an immediate
+                    // delayed-recall claim. Failure to refresh the auxiliary
+                    // exposure marker must not turn a saved score into a failed
+                    // assessment or prompt the learner to submit it again.
+                    try {
+                        draftsDataStore.edit { it[DraftPrefs.seen(card.id)] = System.currentTimeMillis() }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        Log.w("MainViewModel", "Could not refresh vocabulary exposure timestamp", error)
+                    }
                 }
                 onResult(Result.success(assessment))
             } catch (error: CancellationException) { throw error }
