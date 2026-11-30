@@ -8,7 +8,7 @@ The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also
 
 ## Baseline and status
 
-- [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
+- [Master specification](MASTER-SPEC.md) — the historical requirements baseline. The owner's 30 Nov 2026 instruction supersedes its five-hub navigation with Heute / Entdecken / Studio / Bibliothek; the app is dark editorial with a warm paper reading surface.
 - [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026, updated 30 Nov 2026; status recount 30 Nov 2026 over all 119 rows: IMPLEMENTED 60 / PARTIAL 43 / NOT ASSESSED 0 / VERIFIED 16 — the earlier 38/62/19 figure in this bullet described an older snapshot and is superseded; the last recorded full-suite baseline is 27 Nov 2026, 929 tests / 0 failures @ `291f323`).
 - [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
 
@@ -38,6 +38,14 @@ The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also
 > suite were started on this 4-CPU / 8 GB workspace and did not complete, so **no Kotlin test
 > result exists for this tree**; there is no device pass and no rendered screenshot at a real size
 > for the new shell or the Exam Stage. CI has not run on these commits.
+
+> **Current implementation note (30 Nov 2026):** the product is Sonare, not Ä. The live shell is
+> Heute / Entdecken / Studio / Bibliothek. The [four-destination change note](changes/2026-11-30-four-destination-studio-bibliothek.md)
+> records the shell and practice/library destinations; the [Sonare experience completion pass](changes/2026-11-30-sonare-experience-completion-pass.md)
+> records the brand-token, launcher, placement, exam-entry, Premium and first-run work completed
+> on 30 Nov. Do not treat it as visually approved: current Android CI failed before Gradle while
+> preparing Android Studio SDK / Java 17 on the self-hosted runner, and the new UI has not yet
+> received a current emulator + physical-device screenshot review.
 
 ## Current state (27 Nov 2026)
 
@@ -105,6 +113,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
 30 Nov 2026:
+- [Sonare experience completion pass](changes/2026-11-30-sonare-experience-completion-pass.md) — aligned the dark brand palette and launcher mark, removed decorative CTA effects and the fake Studio waveform, redesigned placement / exam entry / Premium, and added a one-screen first-run welcome; build and device QA remain open.
 - [Four-destination shell: Studio and Bibliothek](changes/2026-11-30-four-destination-studio-bibliothek.md) — dock reduced to Heute / Entdecken / Studio / Bibliothek; Coach and Profil move to the Heute masthead; new Studio (four skill rooms, distinct compositions) and Bibliothek (saved words with their sentence, saved sources, Lesesaal).
 - [Rights-protected sources keep an in-app route](changes/2026-11-30-prefer-original-in-app-route.md) — `preferOriginal` article-like sources no longer land in the native reader, which refuses them by contract; they open the in-app study card (curated description, word taps, "Original öffnen (extern)"), and the card label reads "Lernkarte". Pinned by a Kotlin routing test and by `check_prefer_original_route` in `scripts/repo_consistency_check.py`; the Kotlin test was not executed here (the Android unit-test compile did not finish within ten minutes on this workspace).
 - [AI quiz validation and CI evidence](changes/2026-11-30-ai-quiz-validation-and-ci-evidence.md) — AI quiz validation uses one named option count shared by the validator and the persisted entity (an earlier "at least two" relaxation was reverted because the gate and the four-column entity require exactly four); PCM sample width, transcript hour parsing and per-tier discrimination bounds are derived from their inputs; `ai-repair` and `device-smoke` no longer hide a failed log capture or a failing smoke test; full compile and tests did not run on the 8 GB workspace.
