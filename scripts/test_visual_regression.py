@@ -1,6 +1,12 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+# The self-hosted runner's portable (embeddable) Python does not add the
+# script's directory to sys.path (30 Nov 2026, Instinct): import the sibling
+# module explicitly, like test_ai_repair.py does via importlib.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from PIL import Image
 
