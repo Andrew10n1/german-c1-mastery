@@ -50,11 +50,10 @@ jobs:
       - name: Install Python 3.12
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
-          # actions/setup-python executes a temporary setup.ps1 file. The
-          # self-hosted machine enforces a Group Policy that blocks that script
-          # even when the action is given a process-scoped bypass. Install the
-          # official Python Windows package directly instead; this invokes an
-          # installer executable, not a PowerShell script.
+          # actions/setup-python downloads Python successfully but its
+          # hosted-toolcache installation step fails on this self-hosted runner.
+          # Keep this installation self-contained under RUNNER_TEMP instead
+          # of depending on the runner's shared toolcache permissions.
           $pythonVersion = "3.12.10"
           $pythonHome = Join-Path $env:RUNNER_TEMP "python-$pythonVersion"
           $installer = Join-Path $env:RUNNER_TEMP "python-$pythonVersion-amd64.exe"
