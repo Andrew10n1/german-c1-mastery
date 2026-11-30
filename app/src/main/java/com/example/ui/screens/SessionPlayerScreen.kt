@@ -174,7 +174,7 @@ fun SessionPlayerScreen(
     // Hero-sentence module, resolved the same way VisualSessionBeat resolves
     // it (orderedModules first, repository fallback) — guarded against an
     // empty module list, which the beat renderer does not guard.
-    val coverModule: VisualLessonModule? = remember(coverBeat?.id) {
+    val coverModule: VisualLessonModule? = remember(coverBeat?.id, controlState.orderedModules) {
         val beat = coverBeat
         if (beat == null || !beat.offersCurriculumModule) {
             null
