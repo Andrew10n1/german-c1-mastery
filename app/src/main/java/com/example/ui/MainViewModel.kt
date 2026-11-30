@@ -1050,6 +1050,8 @@ class MainViewModel internal constructor(
 
     private val _authenticAssessmentState = MutableStateFlow<AuthenticAssessmentUiState>(AuthenticAssessmentUiState.Idle)
     val authenticAssessmentState: StateFlow<AuthenticAssessmentUiState> = _authenticAssessmentState.asStateFlow()
+    // Only the latest stage submission owns the visible assessment state.
+    private var authenticAssessmentRequestId = 0
 
     fun beginAuthenticLessonStage(lessonId: String, stageId: String) {
         viewModelScope.launch {
@@ -1064,9 +1066,21 @@ class MainViewModel internal constructor(
     }
 
     fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String) {
+        if (response.isBlank()) {
+            _authenticAssessmentState.value = AuthenticAssessmentUiState.Error(stageId, "Bitte gib zuerst eine Antwort ein.")
+            return
+        }
+        val requestId = ++authenticAssessmentRequestId
         viewModelScope.launch {
             _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
-            val result = diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
+            val result = try {
+                diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+            if (requestId != authenticAssessmentRequestId) return@launch
             _authenticAssessmentState.value = result.fold(
                 onSuccess = { AuthenticAssessmentUiState.Success(stageId, it) },
                 onFailure = {
@@ -1080,6 +1094,7 @@ class MainViewModel internal constructor(
     }
 
     fun resetAuthenticAssessment() {
+        authenticAssessmentRequestId++
         _authenticAssessmentState.value = AuthenticAssessmentUiState.Idle
     }
 
