@@ -56,6 +56,7 @@ class AuthenticLessonPersistenceTest {
         assertEquals(article.url, first.sourceUrl)
         val stages = dao.stages(first.lessonId)
         assertEquals(listOf(0, 1, 4, 5), stages.map { it.ordinal })
+        assertEquals(28, stages.sumOf { it.estimatedMinutes })
         assertTrue(stages.all { it.status == "PENDING" })
         stages.forEach { stage ->
             val payload = JSONObject(stage.payloadJson)

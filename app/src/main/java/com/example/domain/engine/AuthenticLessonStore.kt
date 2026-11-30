@@ -50,7 +50,7 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
             val prompt = beat.adaptiveProductionPrompts.firstOrNull()
                 ?: error("Article stage ${beat.id} has no production prompt")
             val phase = requireNotNull(beat.sessionPhase)
-            val playableSeconds = SessionActivityDurationEstimator.estimateSeconds(beat)
+            val playableSeconds = beat.estimatedMinutes.coerceAtLeast(1) * 60
             val payload = JSONObject().apply {
                 put("titleDe", prompt.titleDe)
                 put("contextDe", prompt.contextDe)

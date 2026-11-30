@@ -305,7 +305,7 @@ object AuthenticArticleLessonEngine {
                 append(collocations.joinToString(", "))
                 append(". ")
             }
-            append("Deine heute im Artikel gespeicherten Wörter findest du unter „Mein Wortschatz“.")
+            append("Falls du beim Lesen Wörter gespeichert hast, wähle zwei davon aus. Wenn du noch keine gespeichert hast, wähle zwei präzise Ausdrücke direkt aus dem Artikel.")
         }
         val refine = stageBeat(
             ordinal = SessionPhase.REFINE.ordinal,
@@ -325,7 +325,7 @@ object AuthenticArticleLessonEngine {
                 contextDe = refineContext,
                 instructionDe = "Verwende " +
                     (if (collocations.isNotEmpty()) "zwei der Zielkollokationen und " else "") +
-                    "zwei deiner heute gespeicherten Wörter in eigenen Sätzen zum Thema des Artikels. " +
+                    "zwei beim Lesen gespeicherte oder direkt aus dem Artikel ausgewählte Ausdrücke in eigenen Sätzen. " +
                     "Reformuliere dann einen dieser Sätze so, dass er in einer offiziellen E-Mail stehen könnte.",
                 targetObjectiveDe = "Vom Erkennen zum aktiven, präzisen und registergerechten Gebrauch.",
                 sourceResourceTitle = article.title,
