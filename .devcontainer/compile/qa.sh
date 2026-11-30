@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Screenshot QA inside the Codespace (30 Nov 2026, Instinct): runs the
-# BEAT_SCREENSHOTS-gated Robolectric shot suites (no emulator needed) and
-# uploads every PNG to the private ntfy topic as an attachment, where the
-# agent can download and inspect the pixels.
+# BEAT_SCREENSHOTS-gated Robolectric shot suites (no emulator needed).
+# PNGs land in app/build/screenshots/ and are pulled PRIVATELY via
+# `gh codespace cp` (scp over SSH) - never uploaded to any externally
+# accessible notification service. ntfy carries text status lines only.
 # Prerequisite: build.sh has already installed the SDK in this codespace.
 set -u
 TOPIC=sonare-ci-955e0c374a1ad6e6
@@ -18,9 +19,4 @@ BEAT_SCREENSHOTS=1 ./gradlew testDebugUnitTest --no-daemon \
 RC=$?
 COUNT=$(ls app/build/screenshots/*.png 2>/dev/null | wc -l)
 if [ $RC -eq 0 ]; then post "CS QA TESTS OK $SHA ($COUNT png)"; else post "CS QA TESTS FAILED $SHA $(grep -E 'FAILED' /tmp/qa.log | head -10 | head -c 1500)"; fi
-for f in app/build/screenshots/*.png; do
-  [ -f "$f" ] || continue
-  NAME=$(basename "$f")
-  curl -s -T "$f" -H "Filename: ${SHA}_${NAME}" "https://ntfy.sh/$TOPIC" >/dev/null || true
-done
-post "CS QA UPLOADED $SHA $COUNT"
+post "CS QA DONE $SHA $COUNT png in app/build/screenshots (pull via gh codespace cp)"
