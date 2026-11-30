@@ -216,12 +216,26 @@ fun CoachHomeScreen(
                 "${controlState.unresolvedMistakes.size} offene Stolpersteine werden gezielt aufgegriffen"
             else -> null
         }
-        todaySignal?.let { signal ->
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = DsSpace.md),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            todaySignal?.let { signal ->
+                Text(
+                    text = signal.uppercase(),
+                    style = DsKickerStyle,
+                    color = palette.textSecondary,
+                    modifier = Modifier.weight(1f)
+                )
+            } ?: Spacer(Modifier.weight(1f))
             Text(
-                text = signal.uppercase(),
+                text = "COACH ↗",
                 style = DsKickerStyle,
-                color = palette.textSecondary,
-                modifier = Modifier.padding(top = DsSpace.md)
+                color = palette.goldAccent,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable { openSubScreen(com.example.ROUTE_COACH) }
+                    .padding(start = DsSpace.md, vertical = 14.dp)
             )
         }
 
