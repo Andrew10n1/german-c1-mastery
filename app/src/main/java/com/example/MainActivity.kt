@@ -345,9 +345,8 @@ fun GermanC1AppRoot(
      * the selected tab appear not to respond.
      */
     fun selectDockDestination(route: String) {
-        val selectedBranch = dockRouteFor(currentRoute) == route
-        if (selectedBranch) {
-            if (currentRoute == route) return
+        if (currentRoute == route) return
+        if (shouldReturnToDockRoot(currentRoute, route)) {
             if (navController.popBackStack(route, inclusive = false)) return
         }
         navigateTop(route)
