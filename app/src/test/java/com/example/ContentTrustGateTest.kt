@@ -63,6 +63,21 @@ class ContentTrustGateTest {
     }
 
     @Test
+    fun `explicitly AI generated reading passages never enter authentic reading pool`() {
+        val report = ContentTrustGate.gate(
+            listOf(
+                passage(id = "publisher", source = "Deutschlandfunk: Prozess der Woche"),
+                passage(id = "ai", source = "KI-generierter Übungstext"),
+                passage(id = "fiction", source = "Fiktiver C1-Übungskontext")
+            ),
+            emptyList()
+        )
+        assertEquals(listOf("publisher"), report.passedReading.map { it.id })
+        assertEquals(2, report.droppedReading)
+        assertTrue(report.dropReasons.any { it.contains("ai") && it.contains("synthetic source label") })
+    }
+
+    @Test
     fun `unverified or foreign-host audio is dropped`() {
         val report = ContentTrustGate.gate(
             emptyList(),

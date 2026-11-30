@@ -4,6 +4,7 @@
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-11-30.md)** consolidates the live four-destination shell, route ownership, immersive screen expectations, design direction, source-verified work, unverified status and ranked backlog. Read it before relying on older snapshots.
 - **[README](../README.md)** has been rewritten as the current project entry point and status guide.
+- The 30 Nov source-trust correction blocks explicitly synthetic reading-bank labels from the authentic-content gate and prevents non-publisher transcript missions from generating transcript-based comprehension content. See [authentic-content provenance guard](changes/2026-11-30-authentic-content-provenance-guard.md). Source-backed production practice remains available for trusted listen-only missions.
 - The 30 Nov source change `467ff19` updates shell dock visibility for Article Reader overlay and immersive routes. It is source-verified only; compile, regression tests and device screenshots are pending. It is not proof that the original dock bug is device-resolved.
 - The 30 Nov visual redesign commits change several screen compositions but do not constitute a complete app redesign or visual approval. Current status remains unfinished.
 

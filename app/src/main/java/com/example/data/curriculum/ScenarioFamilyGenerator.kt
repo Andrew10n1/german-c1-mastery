@@ -1,5 +1,6 @@
 package com.example.data.curriculum
 
+import com.example.domain.engine.ContentTrustGate
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -58,29 +59,55 @@ object ScenarioFamilyGenerator {
      * Generates 1-2 ScenarioFamilies per mission, each with 3-4 exercises
      */
     fun generateFromMission(mission: AuthenticListeningMission): List<ScenarioFamily> {
+        // Never derive learner-facing content from a mission that did not pass
+        // the same provenance gate used by the daily-session source selector.
+        if (ContentTrustGate.gate(emptyList(), listOf(mission)).passedListening.isEmpty()) {
+            return emptyList()
+        }
         val template = DOMAIN_TEMPLATES[mission.contextTrack] ?: DOMAIN_TEMPLATES[ContextTrack.GENERAL]!!
         val baseId = mission.id.replace("auth_", "fam_gen_")
+        val families = mutableListOf<ScenarioFamily>()
 
-        return listOf(
-            ScenarioFamily(
+        // A comprehension exercise may use only an actual publisher transcript.
+        // AI_GENERATED, UNKNOWN and NONE never become reading/listening text.
+        if (hasPublisherTranscriptAndGroundedTargets(mission)) {
+            families += ScenarioFamily(
                 id = "${baseId}_comprehension",
-                title = "${mission.title} – KI-Lesekontext & Reaktion",
+                title = "${mission.title} – Originaltranskript verstehen",
                 priorityRank = 10,
-                targetWeakness = "Original reading practice & spontaneous production",
+                targetWeakness = "Listening comprehension and source-based interpretation",
                 environment = mission.contextTrack.titleDe,
                 visualTheme = template.visualTheme,
-                description = "KI-generierter Übungskontext mit Themenbezug zu ${mission.sourceName}; keine Abschrift und kein Nachweis gehörten Originalaudios."
-            ),
-            ScenarioFamily(
-                id = "${baseId}_production",
-                title = "${mission.title} – Mündliche & Schriftliche Produktion",
-                priorityRank = 11,
-                targetWeakness = "Goethe Speaking T1/T2 & Writing T1/T2 Transfer",
-                environment = mission.contextTrack.titleDe,
-                visualTheme = template.visualTheme,
-                description = "Transfer der geübten Strukturen in eigene Monologe, Verhandlungen und Texte."
+                description = "Verständnisarbeit am veröffentlichten Transkript von ${mission.sourceName}; das Transkript wird nicht ergänzt oder nacherzählt."
             )
+        }
+        families += ScenarioFamily(
+            id = "${baseId}_production",
+            title = "${mission.title} – Mündliche & Schriftliche Produktion",
+            priorityRank = 11,
+            targetWeakness = "Speaking and writing transfer from an authentic listening source",
+            environment = mission.contextTrack.titleDe,
+            visualTheme = template.visualTheme,
+            description = "Eigenständige Sprech- und Schreibpraxis zum Thema der verifizierten Quelle. Antworten und Beispiele sind Lernübungen, keine Aussagen des Originalbeitrags."
         )
+        return families
+    }
+
+    private fun hasPublisherTranscriptAndGroundedTargets(mission: AuthenticListeningMission): Boolean {
+        if (mission.transcriptOrigin != "PUBLISHER") return false
+        if (mission.transcriptDe.trim().split(Regex("\\s+")).count { it.isNotBlank() } < 80) return false
+        if (mission.comprehensionProbes.isEmpty()) return false
+        return collocationsPresentInTranscript(mission).size >= 2
+    }
+
+    private fun collocationsPresentInTranscript(mission: AuthenticListeningMission): List<String> {
+        val source = " " + mission.transcriptDe.lowercase()
+            .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ") + " "
+        return mission.keyCollocationsToCatch.filter { raw ->
+            val term = " " + raw.lowercase()
+                .replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim() + " "
+            term.length > 2 && source.contains(term)
+        }.distinct()
     }
 
     /**
@@ -91,9 +118,12 @@ object ScenarioFamilyGenerator {
         family: ScenarioFamily,
         template: DomainTemplate
     ): List<PersonalizedExercise> {
+        if (ContentTrustGate.gate(emptyList(), listOf(mission)).passedListening.isEmpty()) return emptyList()
         return when {
-            family.id.endsWith("_comprehension") -> generateComprehensionExercises(mission, family, template)
-            family.id.endsWith("_production") -> generateProductionExercises(mission, family, template)
+            family.id.endsWith("_comprehension") && hasPublisherTranscriptAndGroundedTargets(mission) ->
+                generateComprehensionExercises(mission, family, template)
+            family.id.endsWith("_production") ->
+                generateProductionExercises(mission, family, template)
             else -> emptyList()
         }
     }
@@ -103,179 +133,79 @@ object ScenarioFamilyGenerator {
         family: ScenarioFamily,
         template: DomainTemplate
     ): List<PersonalizedExercise> {
-        val exercises = mutableListOf<PersonalizedExercise>()
-        // Deterministic per mission+family so generated content is stable across app starts.
-        val pillars = template.defaultPillars.shuffled(stableRandom(mission.id, family.id))
-
-        // Exercise 1: Detailed Listening Comprehension (C1.1)
-        exercises.add(PersonalizedExercise(
-            id = "${family.id}_ex01_detail",
+        // The text is copied verbatim from the provider field and is never
+        // split into invented speakers or rewritten as a fictional reading.
+        val sourceTerms = collocationsPresentInTranscript(mission)
+        if (!hasPublisherTranscriptAndGroundedTargets(mission)) return emptyList()
+        val probes = mission.comprehensionProbes.map { probe ->
+            com.example.domain.model.ComprehensionProbe(
+                type = "COMPREHENSION",
+                question = probe.promptDe,
+                options = probe.options,
+                correctIndex = probe.correctIndex,
+                acceptableInterpretations = listOf(probe.explanationDe)
+            )
+        }
+        if (probes.isEmpty()) return emptyList()
+        val exercise = PersonalizedExercise(
+            id = "${family.id}_publisher_transcript",
             scenarioFamilyId = family.id,
-            title = "KI-Lesekontext: Kernaussagen & Positionen",
-            skill = "READING_COMPREHENSION",
-            subskill = "Information und Perspektive aus einem fiktiven Übungstext erschließen",
+            title = "Originaltranskript: Kernaussagen & Haltung",
+            skill = "LISTENING_COMPREHENSION",
+            subskill = "Aussagen, Belege und Sprecherhaltung im veröffentlichten Transkript erschließen",
             context = mission.contextTrack.id,
-            subRegister = "KI-Übung; kein veröffentlichtes Transkript von ${mission.sourceName}",
+            subRegister = "Veröffentlichtes Transkript · ${mission.sourceName}",
             difficulty = mission.difficulty,
             visualSceneType = template.visualTheme,
-            learningObjective = "Kernaussagen aus einem fiktiven Text identifizieren und berichtete Positionen zuordnen",
-            germanInput = "Lies den KI-generierten Übungstext und trenne Aussagen, Quellenzuordnungen und Bewertungen. Er ist kein Transkript der aktuellen Podcastfolge.",
+            learningObjective = "Den Inhalt des echten Beitrags anhand des Anbietertranskripts prüfen und eigenständig zusammenfassen.",
+            germanInput = "Höre zuerst das Originalaudio ohne Transkript. Öffne den Text erst nach deinem Hörversuch. Der folgende Wortlaut stammt unverändert aus dem als PUBLISHER gekennzeichneten Transkript.",
             audioRequirements = com.example.domain.model.AudioDeliverySpec(
-                deliveryStyle = "KI-generierter Lesetext; kein zugeordnetes Originalaudio",
-                speakerCount = 2,
-                regionalVariety = "Standarddeutsch + Fachjargon",
-                ttsDisclosure = "Kein Originalaudio vorhanden. Eine optionale Vorlesestimme wäre synthetisch.",
-                nativeAudioAsset = "MISSING_NATIVE_AUDIO"
-            ),
-            speakers = mission.transcriptDe.split("\n").take(3).mapIndexed { idx, line ->
-                val parts = line.split(": ", limit = 2)
-                com.example.domain.model.SpeakerPersona(
-                    name = if (parts.size > 1) parts[0] else "Sprecher ${idx + 1}",
-                    role = if (mission.contextTrack == ContextTrack.ENGINEERING) "Ingenieur/in" else "Experte/in",
-                    personality = "Fachlich, schnell",
-                    variety = "Standarddeutsch"
-                )
-            },
-            transcriptTurns = mission.transcriptDe.split("\n").mapIndexed { idx, line ->
-                val parts = line.split(": ", limit = 2)
-                com.example.domain.model.TranscriptTurn(
-                    speaker = if (parts.size > 1) parts[0] else "Sprecher ${idx + 1}",
-                    line = if (parts.size > 1) parts[1] else line,
-                    cue = if (idx == 0) "Eröffnung" else "Fortführung"
-                )
-            },
-            transcript = mission.transcriptDe,
-            connectedSpeechReductions = extractReductions(mission.transcriptDe),
-            vocabulary = mission.keyCollocationsToCatch,
-            usefulExpressions = mission.keyCollocationsToCatch.map { "„$it“ – als KI-Übungsziel vorgeschlagen, nicht als tatsächlich gehört bestätigt" },
-            grammarPatterns = listOf(
-                "Konjunktiv I bei Quellenangaben (${mission.goetheExamPartTag})",
-                "Nominalisierte Kausalketten (infolge, angesichts, zwecks + Genitiv)",
-                "Partizipialattribute im Vorfeld (Partizip I/II)"
-            ),
-            comprehensionTasks = mission.comprehensionProbes.map { probe ->
-                com.example.domain.model.ComprehensionProbe(
-                    type = "COMPREHENSION",
-                    question = probe.promptDe,
-                    options = probe.options,
-                    correctIndex = probe.correctIndex,
-                    acceptableInterpretations = listOf(probe.explanationDe)
-                )
-            },
-            speakingTask = mission.speakingReactionPromptDe,
-            interactionTask = "Ein Folgesatz: Stellen Sie eine präzise Nachfrage zum Gehörten (Konjunktiv II höflich).",
-            expectedResponseCharacteristics = listOf(
-                "Kernaussagen korrekt wiedergeben (Indikativ für Fakten, Konjunktiv I für Quellen)",
-                "Mindestens zwei geübte Kollokationen passend einsetzen",
-                "Satzklammer unter Sprechdruck halten (V2)"
-            ),
-            understandableBaseline = com.example.domain.model.UnderstandableBaseline(
-                userPhrase = "Ich habe verstanden, dass… [eigene Worte, aber ohne C1-Strukturen]",
-                verdict = "Verständlich, aber ohne nominalisierten Stil, ohne Konjunktiv-Disziplin, ohne Kollokationen"
-            ),
-            acceptableAlternatives = listOf(
-                com.example.domain.model.RegisterAlternative("C1-Ziel", mission.speakingReactionPromptDe),
-                com.example.domain.model.RegisterAlternative("C1.1", "Die Kernthese lautet: … [nominalisiert]. Laut Quelle sei … [Konj. I]. Ich würde empfehlen … [Konj. II].")
-            ),
-            errorClassifications = listOf(
-                "LISTENING_RECOGNITION: Konjunktiv I nicht als Quellenmarker erkannt",
-                "VOCABULARY: Gehörte Kollokationen nicht aktiv abgerufen",
-                "GRAMMAR_UNDER_PRESSURE: V2-Verstöße bei komplexen Sätzen"
-            ),
-            correctionGuidance = "1. KI-Text genau lesen → 2. Quellenmarker kennzeichnen → 3. Drei Kollokationen in eigenen Sätzen verwenden → 4. Inhalt aus dem Gedächtnis wiedergeben → 5. Mit dem Text abgleichen. Das ist keine bewertete Hörleistung.",
-            transferTask = "Hören Sie eine andere Folge desselben Podcasts. Wenden Sie dieselbe Struktur an: 3 Kernaussagen – Quellen konjunktivisch – eigene Stellungnahme (Konj. II).",
-            delayedRetrievalTarget = "Abruf-Anker: ‚Die Kernthese: [nominalisiert]. Laut [Quelle] sei [Konj. I]. Meine Position: [Konj. II].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
-        ))
-
-        // Exercise 2: Implicit Meaning & Stance Detection (C1.2)
-        exercises.add(PersonalizedExercise(
-            id = "${family.id}_ex02_implicit",
-            scenarioFamilyId = family.id,
-            title = "Implizite Bedeutung & Haltung erkennen",
-            skill = "INTERPRETATION",
-            subskill = "Sprecherabsicht, Ironie, Hedging zwischen den Zeilen lesen",
-            context = mission.contextTrack.id,
-            subRegister = "Fiktiven KI-Text analysieren – zwischen den Zeilen",
-            difficulty = "C1.2",
-            visualSceneType = VisualSceneType.WAVEFORM_RADAR,
-            learningObjective = "Hedging (dürfte, könnte, lässt sich), Konzession (zwar/allerdings), Ironie identifizieren",
-            germanInput = "Analysiere den fiktiven KI-Übungstext auf implizite Bedeutungsebenen. Er ist kein veröffentlichtes Transkript.",
-            audioRequirements = com.example.domain.model.AudioDeliverySpec(
-                deliveryStyle = "Transkript-basierte Analyse (kein Audio nötig)",
-                speakerCount = 1,
-                regionalVariety = "Standarddeutsch",
-                ttsDisclosure = "KI-Textanalyse, kein Originalaudio",
+                deliveryStyle = "Originalaudio des Publishers; Transkript erst nach dem Hörversuch",
+                speakerCount = mission.speakerCount.coerceAtLeast(1),
+                regionalVariety = mission.voiceVariety,
+                ttsDisclosure = "Originalaudio und Anbietertranskript. Keine erfundenen Sprecher oder synthetische Abschrift.",
                 nativeAudioAsset = ""
             ),
-            speakers = listOf(),
-            transcriptTurns = listOf(),
+            speakers = emptyList(),
+            transcriptTurns = emptyList(),
             transcript = mission.transcriptDe,
-            connectedSpeechReductions = emptyList(),
-            vocabulary = listOf("Hedging", "Konzession", "Ironie", "epistemische Modalität"),
-            usefulExpressions = listOf(
-                "Der Sprecher stellt … nicht als Fakt, sondern als Hypothese dar (Konj. II / dürften).",
-                "Zwar räumt er … ein, allerdings wiegt … schwerer (Konzessionsklammer).",
-                "Die Formulierung ‚nicht von der Hand zu weisen‘ signalisiert: ernst nehmen, aber nicht beweisen."
-            ),
-            grammarPatterns = listOf(
-                "Epistemische Modalkonstruktionen: dürfte, könnte, lässt sich, nach derzeitigem Kenntnisstand",
-                "Konzessivklammer: Zwar … allerdings / Zwar … jedoch / Insofern … als",
-                "Distanzierung: nicht von der Hand zu weisen, unter Vorbehalt stehen"
-            ),
-            comprehensionTasks = listOf(
-                com.example.domain.model.ComprehensionProbe(
-                    type = "IMPLICIT_MEANING",
-                    question = "Welche Haltung drückt der Sprecher mit ‚nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass…‘ aus?",
-                    options = listOf(
-                        "Sichere Tatsache",
-                        "Vorsichtige Hypothese mit Evidenzbasis",
-                        "Spekulation ohne Basis",
-                        "Ablehnung der These"
-                    ),
-                    correctIndex = 1,
-                    acceptableInterpretations = listOf("Epistemisches Hedging: Indiz benennen, Nachweis abgrenzen")
-                ),
-                com.example.domain.model.ComprehensionProbe(
-                    type = "INTENTION",
-                    question = "Warum nutzt der Sprecher ‚zwar … allerdings‘ statt ‚aber‘?",
-                    options = listOf(
-                        "Weil ‚aber‘ umgangssprachlich ist",
-                        "Weil ‚zwar… allerdings‘ den Gegenpunkt erst würdigt, dann das eigene Argument stärkt",
-                        "Weil es länger klingt",
-                        "Weil der Prüfer es verlangt"
-                    ),
-                    correctIndex = 1,
-                    acceptableInterpretations = listOf("Rhetorische Konzession: Erst Validierung, dann Gewichtung")
-                )
-            ),
-            speakingTask = "Fassen Sie die implizite Haltung des Sprechers in 2 Sätzen zusammen. Nutzen Sie: ‚Der Sprecher lässt durchblicken, dass…‘ + Konjunktiv II.",
-            interactionTask = "Ein Kollege fragt: ‚Meint der das jetzt ernst oder nicht?‘ Antworten Sie: Hedging auflösen, Haltung klären.",
+            connectedSpeechReductions = extractReductions(mission.transcriptDe),
+            vocabulary = sourceTerms,
+            usefulExpressions = sourceTerms.map { "„$it“ – im veröffentlichten Transkript auffindbar" },
+            grammarPatterns = emptyList(),
+            comprehensionTasks = probes,
+            speakingTask = mission.speakingReactionPromptDe,
+            interactionTask = "Gib die zentrale Aussage wieder und trenne ausdrücklich zwischen belegter Information und deiner eigenen Schlussfolgerung.",
             expectedResponseCharacteristics = listOf(
-                "Hedging-Marker (dürfte, könnte, lässt sich) identifizieren und wiedergeben",
-                "Konzessionsklammer als rhetorisches Mittel benennen",
-                "Eigene Position mit Konjunktiv II formulieren"
+                "Die Hauptaussage ohne zusätzliche Behauptungen wiedergeben",
+                "Mindestens zwei konkrete Informationen aus dem Beitrag nennen",
+                "Quellenangaben und eigene Bewertung sprachlich unterscheiden"
             ),
             understandableBaseline = com.example.domain.model.UnderstandableBaseline(
-                userPhrase = "Der meint wohl, dass… aber sicher ist er nicht.",
-                verdict = "Inhaltlich richtig, aber ‚wohl‘ als einziges Hedging, keine Struktur, kein Konjunktiv II"
+                userPhrase = "Der Beitrag sagt, dass …",
+                verdict = "Verständlich; die Zusammenfassung braucht konkrete Belege und eine klare Trennung zwischen Quelle und eigener Position."
             ),
             acceptableAlternatives = listOf(
-                com.example.domain.model.RegisterAlternative("C1-Ziel", "Der Sprecher lässt durchblicken, dass er die These für plausibel hält, den Nachweis jedoch noch aussteht. Zwar räumt er Gegenargumente ein, allerdings wiegt das Pro-Argument schwerer."),
-                com.example.domain.model.RegisterAlternative("C1.1", "Nach aktuellem Stand deutet vieles auf [These] hin; abschließend bestätigen lässt sich dies erst nach [Schritt].")
+                com.example.domain.model.RegisterAlternative(
+                    "Präzise Quellenwiedergabe",
+                    "Laut dem Beitrag …; als Beleg wird … genannt. Daraus lässt sich ableiten, dass …"
+                ),
+                com.example.domain.model.RegisterAlternative(
+                    "Abgewogene Einordnung",
+                    "Zwar spricht … für …, allerdings bleibt offen, ob …"
+                )
             ),
             errorClassifications = listOf(
-                "INTERPRETATION: Hedging als Unsicherheit statt als wissenschaftliche Precision missverstanden",
-                "REGISTER: ‚wohl/vermutlich‘ statt ‚nach derzeitigem Kenntnisstand/deuten darauf hin‘",
-                "SENTENCE_FORMULATION: Keine Konzessionsklammer, eigenes Argument ungewichtet"
+                "LISTENING_COMPREHENSION: Hauptaussage oder Beleg verwechselt",
+                "SOURCE_ATTRIBUTION: Aussage der Quelle und eigene Schlussfolgerung vermischt",
+                "PRECISION: Aussage ohne ausreichenden Beleg verallgemeinert"
             ),
-            correctionGuidance = "Transkript auf Hedging-Marker scannen (dürfte, könnte, lässt sich, deutet darauf hin). Jeden Marker in eigene Struktur übersetzen: ‚Evidenz: X. Schlussfolgerung: Y (Hedging).‘",
-            transferTask = "Lesen Sie einen Fachartikel (SWR Wissen, DLF Forschung). Markieren Sie 5 Hedging-Stellen. Formulieren Sie diese in eigener C1-Sprache um.",
-            delayedRetrievalTarget = "Abruf-Anker: ‚Evidenz: [X]. Hypothese: [Y, Hedging]. Konzession: [Zwar… Allerdings…].‘",
-            reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage"
-        ))
-
-        return exercises
+            correctionGuidance = "Vergleiche deine Notizen mit dem Anbietertranskript. Markiere nur Informationen, die tatsächlich im Beitrag stehen. Formuliere anschließend eine präzisere Zusammenfassung.",
+            transferTask = "Höre einen weiteren Beitrag desselben Publishers. Notiere Hauptaussage, zwei Belege und einen offenen Punkt, bevor du ein Transkript öffnest.",
+            delayedRetrievalTarget = "Abruf-Anker: „Laut dem Beitrag …; belegt wird dies durch …; offen bleibt …“",
+            reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
+        )
+        return listOf(exercise)
     }
 
     private fun generateProductionExercises(

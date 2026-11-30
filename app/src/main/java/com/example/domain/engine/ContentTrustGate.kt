@@ -45,12 +45,17 @@ object ContentTrustGate {
         val reasons = mutableListOf<String>()
 
         val passedReading = readingPassages.filter { passage ->
+            val syntheticLabel = hasSyntheticSourceLabel(passage.source)
             val ok = passage.source.isNotBlank() &&
                 !passage.source.startsWith("http", ignoreCase = true) &&
+                !syntheticLabel &&
                 passage.text.isNotBlank() &&
                 passage.comprehensionTasks.isNotEmpty() &&
                 passage.cefrLevel in setOf("B2", "C1", "B2+", "C1+")
-            if (!ok) reasons += "reading:" + passage.id
+            if (!ok) {
+                val reason = if (syntheticLabel) " (synthetic source label)" else ""
+                reasons += "reading:" + passage.id + reason
+            }
             ok
         }
 
@@ -97,6 +102,21 @@ object ContentTrustGate {
             droppedListening = listeningMissions.size - passedListening.size,
             dropReasons = reasons
         )
+    }
+
+    /**
+     * Bundled practice banks explicitly identify synthetic passages in the
+     * source label. They may remain available as labelled practice elsewhere,
+     * but must never enter a pool advertised as authentic publisher material.
+     * This is intentionally a narrow marker check: it does not pretend that a
+     * publisher name alone proves a URL or licence.
+     */
+    private fun hasSyntheticSourceLabel(source: String): Boolean {
+        val normalized = source.lowercase(Locale.ROOT)
+        return listOf(
+            "ki-generiert", "ki generiert", "ki-übung", "ki-uebung",
+            "fiktiv", "synthetic", "ai-generated", "ai generated", "fictional"
+        ).any(normalized::contains)
     }
 
     /**
