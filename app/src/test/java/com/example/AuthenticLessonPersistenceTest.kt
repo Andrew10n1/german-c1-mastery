@@ -5,6 +5,9 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.AppDatabase
 import com.example.data.curriculum.C1CurriculumRepository
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.engine.AuthenticLessonGenerator
 import com.example.domain.engine.AuthenticLessonEngine
 import com.example.domain.engine.AuthenticLessonStore
@@ -31,6 +34,41 @@ class AuthenticLessonPersistenceTest {
     @After fun close() = db.close()
 
     private suspend fun lesson() = requireNotNull(store.ensureDay(missions, emptySet(), emptySet(), 20780L, "baseline", 10L))
+
+    @Test fun articleJourneyPersistsItsActualPhaseOrdinalsAndSurvivesAudioPreparation() = runBlocking {
+        val article = GermanLearningResource(
+            id = "publisher-article-test",
+            title = "Arbeit und Gesellschaft",
+            sourceName = "Deutschlandfunk",
+            url = "https://www.deutschlandfunk.de/arbeit-gesellschaft-100.html",
+            format = GermanResourceFormat.ARTICLE,
+            summaryDe = "Ein authentischer Beitrag über Arbeit und Gesellschaft.",
+            publishedAt = null,
+            relatedSkills = setOf(C1SkillDomain.READING, C1SkillDomain.VOCABULARY),
+            accessNoteDe = "Öffentlicher Publisher-Artikel",
+            roleDe = "Hintergrundbericht"
+        )
+        val first = requireNotNull(
+            store.ensureArticleDay(article, emptySet(), 20787L, "reading:baseline", 100L, 35)
+        )
+        assertEquals("AUTHENTIC_ARTICLE", first.provenance)
+        assertEquals(article.id, first.resourceId)
+        assertEquals(article.url, first.sourceUrl)
+        val stages = dao.stages(first.lessonId)
+        assertEquals(listOf(0, 1, 4, 5), stages.map { it.ordinal })
+        assertTrue(stages.all { it.status == "PENDING" })
+        stages.forEach { stage ->
+            val payload = JSONObject(stage.payloadJson)
+            assertEquals(article.id, payload.getString("sourceResourceId"))
+            assertEquals("APP_AUTHORED_TASK_ON_AUTHENTIC_ARTICLE", payload.getString("provenance"))
+            assertTrue(payload.getString("instructionDe").isNotBlank())
+        }
+        val laterAudioPreparation = store.ensureDay(
+            missions, emptySet(), emptySet(), 20787L, "changed", 200L, 35
+        )
+        assertEquals(first, laterAudioPreparation)
+        assertEquals(listOf(0, 1, 4, 5), dao.stages(first.lessonId).map { it.ordinal })
+    }
 
     @Test fun sameDayKeepsResourceAndFingerprintAfterLearnerChanges() = runBlocking {
         val first = lesson()

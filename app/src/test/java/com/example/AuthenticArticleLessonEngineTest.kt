@@ -142,7 +142,7 @@ class AuthenticArticleLessonEngineTest {
     fun `assembled lesson carries the five-beat cycle`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
         assertEquals(5, plan.beats.size)
-        assertEquals((0..4).toList(), plan.beats.map { it.authenticLessonStageOrdinal })
+        assertEquals(listOf(0, 1, 3, 4, 5), plan.beats.map { it.authenticLessonStageOrdinal })
         assertEquals(5, plan.beats.map { it.authenticLessonStageId }.toSet().size)
         assertEquals(36, plan.beats.sumOf { it.estimatedMinutes })
         assertTrue(plan.beats.all { it.authenticLessonId == plan.beats.first().authenticLessonId })
@@ -191,6 +191,7 @@ class AuthenticArticleLessonEngineTest {
         val instruction = produce.adaptiveProductionPrompts.first().instructionDe
         assertTrue(instruction.contains("Gegenfrage"))
         assertTrue(instruction.contains("ohne Vorbereitung"))
+        assertEquals(articles.first().id, produce.adaptiveProductionPrompts.first().sourceResourceId)
     }
 
     @Test
@@ -201,6 +202,7 @@ class AuthenticArticleLessonEngineTest {
         assertTrue(prompt.contextDe.contains("in Betracht ziehen"))
         assertTrue(prompt.contextDe.contains("Mein Wortschatz"))
         assertTrue(prompt.instructionDe.contains("offiziellen E-Mail"))
+        assertEquals(articles.first().id, prompt.sourceResourceId)
     }
 
     @Test
@@ -210,6 +212,22 @@ class AuthenticArticleLessonEngineTest {
         assertNull(plan.pairedMissionId)
         val refine = plan.beats.last()
         assertFalse(refine.adaptiveProductionPrompts.first().contextDe.contains("Zielkollokationen aus dem Hörbeitrag"))
+    }
+
+    @Test
+    fun `article-only journey uses phase ordinals and one source across every stage`() {
+        val article = articles.first()
+        val plan = AuthenticArticleLessonEngine.assemble(article, null, emptySet(), 20780L)
+        assertEquals(listOf(0, 1, 4, 5), plan.beats.map { it.authenticLessonStageOrdinal })
+        assertEquals(
+            listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.PRODUCE, SessionPhase.REFINE),
+            plan.beats.map { it.sessionPhase }
+        )
+        assertTrue(plan.beats.all {
+            it.adaptiveProductionPrompts.first().sourceResourceId == article.id
+        })
+        assertTrue(plan.beats.all { it.authenticLessonId == plan.beats.first().authenticLessonId })
+        assertEquals(28, plan.beats.sumOf { it.estimatedMinutes })
     }
 
     @Test
@@ -274,7 +292,7 @@ class AuthenticArticleLessonEngineTest {
             assertTrue(it.controllerReason.startsWith("Kurztag-Version"))
         }
         // Stage ordinals stay stable so renderer and store keys do not shift.
-        assertEquals(listOf(2, 3, 4), plan.beats.map { it.authenticLessonStageOrdinal })
+        assertEquals(listOf(3, 4, 5), plan.beats.map { it.authenticLessonStageOrdinal })
     }
 
     @Test
