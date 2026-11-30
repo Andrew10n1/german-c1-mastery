@@ -1,6 +1,7 @@
 package com.example.domain.engine
 
 import android.content.Context
+import android.util.Log
 import com.example.ai.GeminiC1Service
 import com.example.data.local.AppDatabase
 import com.example.data.curriculum.C1CurriculumRepository
@@ -295,7 +296,13 @@ class DiagnosticController(
         val asset = try {
             store.ingest(resource, body, WeeklyRhythm.focusSkillsForEpochDay(epochDay))
         } catch (_: Exception) { null } ?: return
-        try { store.recordUsage(asset, epochDay, sessionKind) } catch (_: Exception) { }
+        // N-D-04: a swallowed exception here hid a broken usage counter (and
+        // with it the weekly rhythm's recommendations) from every diagnosis.
+        try {
+            store.recordUsage(asset, epochDay, sessionKind)
+        } catch (error: Exception) {
+            Log.w("DiagnosticController", "Content usage recording failed for ${resource.url}", error)
+        }
     }
 
     /** Mission sources enter the same reusable library through their external URL. */
