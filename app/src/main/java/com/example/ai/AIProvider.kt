@@ -154,11 +154,3 @@ object AIProviderRegistry {
     fun get(id: String): AIProvider? = providers[id]
     fun ids(): Set<String> = providers.keys.toSet()
 }
-
-/** Adapts an [AIProvider] to the narrow JSON-client seam used by [GeminiC1Service]. */
-class ProviderGeminiJsonClient(
-    private val provider: AIProvider = GeminiAIProvider(),
-) : AdaptiveGeminiJsonClient {
-    override suspend fun generate(prompt: String): String =
-        provider.generate(AIRequest(prompt = prompt)).text
-}
