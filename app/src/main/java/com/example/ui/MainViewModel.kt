@@ -1149,6 +1149,7 @@ class MainViewModel internal constructor(
     private var discussionTopicRequestId = 0
     private var simulationTurnRequestId = 0
     private var drillGenerationRequestId = 0
+    private var arenaSessionRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -2178,67 +2179,81 @@ class MainViewModel internal constructor(
         customAiItems: List<C1QuizItem> = emptyList()
     ) {
         val state = controlState.value ?: return
+        val requestId = ++arenaSessionRequestId
         FunnelLog.log(
             File(getApplication<Application>().filesDir, "diagnostics"),
             FunnelLog.Events.SESSION_STARTED,
             mapOf("pillar" to pinnedPillar?.id, "mode" to mode.name)
         )
-        if (customAiItems.isNotEmpty()) {
-            activeAiDrills = customAiItems
-        }
+        if (customAiItems.isNotEmpty()) activeAiDrills = customAiItems
         viewModelScope.launch {
-            val activePool = diagnosticController.getActiveQuizPool()
-            val activeTask = state.activeAdaptiveTask
-            val taskPool = activeTask?.let { task ->
-                val completedItemIds = diagnosticController.getAdaptiveTaskEvidence(
-                    task.taskId,
-                    task.stage,
-                    task.cycleNumber
-                ).map { it.itemId }.toSet()
-                activePool.filter {
-                    it.remediationTaskId == task.taskId &&
-                        it.remediationStage == task.stage &&
-                        it.remediationCycle == task.cycleNumber &&
-                        it.id !in completedItemIds
+            try {
+                val activePool = diagnosticController.getActiveQuizPool()
+                val activeTask = state.activeAdaptiveTask
+                val taskPool = activeTask?.let { task ->
+                    val completedItemIds = diagnosticController.getAdaptiveTaskEvidence(
+                        task.taskId, task.stage, task.cycleNumber
+                    ).map { it.itemId }.toSet()
+                    activePool.filter {
+                        it.remediationTaskId == task.taskId &&
+                            it.remediationStage == task.stage &&
+                            it.remediationCycle == task.cycleNumber &&
+                            it.id !in completedItemIds
+                    }
+                }.orEmpty()
+                val taskSession = mode == ArenaMode.ADAPTIVE_CAT && taskPool.isNotEmpty()
+                val pool = if (mode == ArenaMode.AI_CUSTOM_DRILLS && activeAiDrills.isNotEmpty()) {
+                    activeAiDrills
+                } else if (taskSession) {
+                    taskPool
+                } else {
+                    activePool
                 }
-            }.orEmpty()
-            val taskSession = mode == ArenaMode.ADAPTIVE_CAT && taskPool.isNotEmpty()
-            val pool = if (mode == ArenaMode.AI_CUSTOM_DRILLS && activeAiDrills.isNotEmpty()) {
-                activeAiDrills
-            } else if (taskSession) {
-                taskPool
-            } else {
-                activePool
+                val total = when (mode) {
+                    ArenaMode.CALIBRATION_SWEEP -> 8
+                    ArenaMode.MISTAKE_REPAIR -> state.unresolvedMistakes.size.coerceIn(4, 6)
+                    ArenaMode.AI_CUSTOM_DRILLS -> pool.size.coerceAtMost(6)
+                    ArenaMode.ADAPTIVE_CAT -> if (taskSession) taskPool.size else 6
+                    else -> 6
+                }
+                val firstItem = diagnosticController.selectNextAdaptiveItem(
+                    pool = pool,
+                    state = state,
+                    alreadyAskedIds = emptySet(),
+                    recentConsecutiveErrors = 0,
+                    calibrationMode = mode == ArenaMode.CALIBRATION_SWEEP,
+                    coveredPillarsInSession = emptySet(),
+                    pinnedPillar = pinnedPillar,
+                    mistakeRepairMode = mode == ArenaMode.MISTAKE_REPAIR
+                )
+                if (requestId != arenaSessionRequestId) return@launch
+                _arenaState.value = ArenaUiState(
+                    mode = mode,
+                    currentItem = firstItem,
+                    totalQuestions = if (firstItem == null) 0 else total,
+                    questionNumber = 1,
+                    pinnedPillar = pinnedPillar,
+                    adaptiveTaskSession = taskSession,
+                    sessionFinished = firstItem == null,
+                    questionStartMs = System.currentTimeMillis()
+                )
+                if (firstItem == null && mode == ArenaMode.AI_CUSTOM_DRILLS) {
+                    _drillGenState.value = DrillGenUiState.Error(
+                        "Es wurden keine verfügbaren Übungsfragen gefunden. Bitte erstelle neue Drills."
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == arenaSessionRequestId && mode == ArenaMode.AI_CUSTOM_DRILLS) {
+                    _arenaState.value = ArenaUiState(mode = mode, totalQuestions = 0, sessionFinished = true)
+                    _drillGenState.value = DrillGenUiState.Error(
+                        error.localizedMessage ?: "Die Übungen konnten nicht geladen werden. Bitte erneut versuchen."
+                    )
+                }
             }
-            val total = when (mode) {
-                ArenaMode.CALIBRATION_SWEEP -> 8
-                ArenaMode.MISTAKE_REPAIR -> state.unresolvedMistakes.size.coerceIn(4, 6)
-                ArenaMode.AI_CUSTOM_DRILLS -> pool.size.coerceAtMost(6)
-                ArenaMode.ADAPTIVE_CAT -> if (taskSession) taskPool.size else 6
-                else -> 6
-            }
-            val firstItem = diagnosticController.selectNextAdaptiveItem(
-                pool = pool,
-                state = state,
-                alreadyAskedIds = emptySet(),
-                recentConsecutiveErrors = 0,
-                calibrationMode = mode == ArenaMode.CALIBRATION_SWEEP,
-                coveredPillarsInSession = emptySet(),
-                pinnedPillar = pinnedPillar,
-                mistakeRepairMode = mode == ArenaMode.MISTAKE_REPAIR
-            )
-            _arenaState.value = ArenaUiState(
-                mode = mode,
-                currentItem = firstItem,
-                totalQuestions = total,
-                questionNumber = 1,
-                pinnedPillar = pinnedPillar,
-                adaptiveTaskSession = taskSession,
-                questionStartMs = System.currentTimeMillis()
-            )
         }
     }
-
     fun selectArenaOption(index: Int) {
         if (_arenaState.value.isSubmitted) return
         _arenaState.update { it.copy(selectedOptionIndex = index) }
