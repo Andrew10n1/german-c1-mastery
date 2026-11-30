@@ -223,6 +223,28 @@ object PodcastMomentPrefs {
             .joinToString("") { byte -> "%02x".format(byte) }
 }
 
+/** Last listening position per episode (30 Nov 2026, Instinct): reopening an
+ *  episode resumes where the learner stopped, across restarts. Keys share the
+ *  corruption-safe sha256 scheme of PodcastMomentPrefs. */
+object PodcastPlaybackPrefs {
+    internal fun positionKey(audioUrl: String) =
+        longPreferencesKey("pod_resume_pos_sha256_${audioUrl.sha256Hex()}")
+
+    suspend fun read(dataStore: DataStore<Preferences>, audioUrl: String): Long {
+        val values = dataStore.data.catch { emit(emptyPreferences()) }.first()
+        return values[positionKey(audioUrl)] ?: 0L
+    }
+
+    suspend fun write(dataStore: DataStore<Preferences>, audioUrl: String, positionMs: Long) {
+        dataStore.edit { it[positionKey(audioUrl)] = positionMs.coerceAtLeast(0L) }
+    }
+
+    private fun String.sha256Hex(): String =
+        java.security.MessageDigest.getInstance("SHA-256")
+            .digest(toByteArray(Charsets.UTF_8))
+            .joinToString("") { byte -> "%02x".format(byte) }
+}
+
 object DraftPrefs {
     fun seen(cardId: String) = longPreferencesKey("seen:$cardId")
 

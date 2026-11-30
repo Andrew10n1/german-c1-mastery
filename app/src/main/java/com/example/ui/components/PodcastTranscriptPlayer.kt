@@ -81,6 +81,7 @@ import com.example.audio.PublishedTranscriptCue
 import com.example.audio.WhisperRecognizer
 import com.example.data.resource.ConnectivityMonitor
 import com.example.data.settings.PodcastMomentPrefs
+import com.example.data.settings.PodcastPlaybackPrefs
 import com.example.data.settings.PodcastSavedMoment
 import com.example.data.settings.podcastDataStore
 import com.example.domain.model.MediaImmersionMission
@@ -382,6 +383,27 @@ fun PodcastPlayerCard(
     val lastPositions = remember(mission.id) { mutableStateMapOf<String, Int>() }
     LaunchedEffect(episode?.audioUrl, positionMs) {
         episode?.let { ep -> if (isActive && positionMs > 0) lastPositions[ep.audioUrl] = positionMs }
+    }
+    // Resume across restarts (30 Nov 2026, Instinct): the in-memory map above
+    // covers episode switches on this screen; DataStore covers process death
+    // and re-entry days later. Load once per episode, write back every few
+    // seconds while a newer position exists.
+    LaunchedEffect(episode?.audioUrl) {
+        val url = episode?.audioUrl ?: return@LaunchedEffect
+        val stored = PodcastPlaybackPrefs.read(context.podcastDataStore, url).toInt()
+        if (stored > 0 && (lastPositions[url] ?: 0) <= 0) lastPositions[url] = stored
+    }
+    LaunchedEffect(episode?.audioUrl) {
+        val url = episode?.audioUrl ?: return@LaunchedEffect
+        var lastWritten = -1
+        while (true) {
+            delay(3000)
+            val value = lastPositions[url] ?: 0
+            if (value > 0 && value != lastWritten) {
+                lastWritten = value
+                PodcastPlaybackPrefs.write(context.podcastDataStore, url, value.toLong())
+            }
+        }
     }
     val restoredPositionMs = episode?.let { lastPositions[it.audioUrl] }?.takeIf { it > 0 && !isActive } ?: 0
 

@@ -2,7 +2,11 @@ package com.example.audio
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.media.PlaybackParams
 import android.util.Log
 import androidx.compose.runtime.Composable
@@ -75,6 +79,59 @@ class HybridC1AudioController(
     // D-14/D-51 (29 Nov 2026): the activeKey a queued seek belongs to. A seek
     // queued for one episode must never be applied to another.
     private var pendingSeekKey: String? = null
+
+    // Interruptions (30 Nov 2026, Instinct): hold the audio focus while audio
+    // plays, so a call, alarm or another app pauses the lesson instead of
+    // talking over it. A permanent loss stops playback; a transient loss
+    // pauses and resumes when focus returns; ducking lowers the volume.
+    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private var focusRequest: AudioFocusRequest? = null
+    private var resumeAfterFocusGain = false
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -> {
+                resumeAfterFocusGain = false
+                stop()
+            }
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
+                if (isPlaying) {
+                    resumeAfterFocusGain = true
+                    pause()
+                }
+            }
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                runCatching { mediaPlayer?.setVolume(0.3f, 0.3f) }
+            }
+            AudioManager.AUDIOFOCUS_GAIN -> {
+                runCatching { mediaPlayer?.setVolume(1f, 1f) }
+                if (resumeAfterFocusGain) {
+                    resumeAfterFocusGain = false
+                    resume()
+                }
+            }
+        }
+    }
+
+    private fun ensureAudioFocus(): Boolean {
+        abandonAudioFocus()
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(attrs)
+            .setOnAudioFocusChangeListener(focusListener, Handler(Looper.getMainLooper()))
+            .build()
+        val granted = audioManager.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        if (granted) focusRequest = request
+        return granted
+    }
+
+    private fun abandonAudioFocus() {
+        focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
+        focusRequest = null
+        resumeAfterFocusGain = false
+    }
 
     private val cacheDir: File by lazy {
         File(context.cacheDir, "gemini_studio_wav").apply { mkdirs() }
@@ -443,6 +500,7 @@ class HybridC1AudioController(
         isLoading = false
         positionMs = 0
         durationMs = 0
+        abandonAudioFocus()
     }
 
     fun release() {
@@ -519,6 +577,11 @@ class HybridC1AudioController(
 
     private fun playLocalWavFile(file: File, speed: Float) {
         cleanupPlayerOnly()
+        if (!ensureAudioFocus()) {
+            isLoading = false
+            errorMessage = "Wiedergabe derzeit nicht möglich (Audiofokus belegt, z. B. durch einen Anruf)."
+            return
+        }
         val player = MediaPlayer().apply {
             setAudioAttributes(
                 AudioAttributes.Builder()
@@ -567,6 +630,11 @@ class HybridC1AudioController(
 
     private fun streamRemoteMp3(url: String, speed: Float) {
         cleanupPlayerOnly()
+        if (!ensureAudioFocus()) {
+            isLoading = false
+            errorMessage = "Stream derzeit nicht möglich (Audiofokus belegt, z. B. durch einen Anruf)."
+            return
+        }
         val player = MediaPlayer().apply {
             setAudioAttributes(
                 AudioAttributes.Builder()

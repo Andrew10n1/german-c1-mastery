@@ -37,6 +37,7 @@
             android:name=".MainActivity"
             android:exported="false"
             android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:theme="@style/Theme.MyApplication" />
 
         <receiver
