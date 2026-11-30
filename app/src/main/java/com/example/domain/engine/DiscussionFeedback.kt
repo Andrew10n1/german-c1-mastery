@@ -148,12 +148,25 @@ object DiscussionFeedbackEvaluator {
     )
 
     private fun excerptAround(text: String, matchStart: Int, matchEnd: Int): String {
-        val collapsed = text.replace(Regex("\\s+"), " ").trim()
+        val spaces = Regex("\\s+")
+        val flattened = text.replace(spaces, " ")
+        val collapsed = flattened.trim()
         if (collapsed.isEmpty()) return ""
+        // N-D-01: matchStart/matchEnd index the ORIGINAL text, not the
+        // whitespace-collapsed copy. Using them directly read the wrong
+        // sentence and could run past the end of `collapsed`
+        // (IndexOutOfBoundsException). Translate the offsets first.
+        val leadingTrim = flattened.length - flattened.trimStart().length
+        val matchStartC = (
+            text.take(matchStart.coerceIn(0, text.length)).replace(spaces, " ").length - leadingTrim
+            ).coerceIn(0, collapsed.length)
+        val matchEndC = (
+            text.take(matchEnd.coerceIn(0, text.length)).replace(spaces, " ").length - leadingTrim
+            ).coerceIn(matchStartC, collapsed.length)
         // The sentence containing the match (verbatim, truncated at 140 chars).
-        val sentenceStart = collapsed.lastIndexOfAny(charArrayOf('.', '!', '?'), matchStart - 1)
+        val sentenceStart = collapsed.lastIndexOfAny(charArrayOf('.', '!', '?'), matchStartC - 1)
             .let { if (it < 0) 0 else it + 1 }
-        val sentenceEnd = collapsed.indexOfAny(charArrayOf('.', '!', '?'), matchEnd)
+        val sentenceEnd = collapsed.indexOfAny(charArrayOf('.', '!', '?'), matchEndC)
             .let { if (it < 0) collapsed.length else it + 1 }
         val sentence = collapsed.substring(sentenceStart, sentenceEnd).trim()
         return if (sentence.length <= 140) sentence else sentence.take(139).trimEnd() + "…"
