@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberSaveable
@@ -219,6 +220,15 @@ private fun WordsWall(
 ) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
+    var wordQuery by rememberSaveable { mutableStateOf("") }
+    val filteredWords = remember(words, wordQuery) {
+        val query = wordQuery.trim().lowercase()
+        if (query.isBlank()) words else words.filter { item ->
+            val word = item.word
+            listOf(word.lemma, word.word, word.meaningDe, word.translation, word.contextSentence, word.sourceTitle)
+                .any { it.orEmpty().lowercase().contains(query) }
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -242,10 +252,23 @@ private fun WordsWall(
                     .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
         }
-        (if (expanded) words else words.take(12)).forEach { item ->
+        if (words.size > 5) {
+            OutlinedTextField(
+                value = wordQuery,
+                onValueChange = { wordQuery = it },
+                modifier = Modifier.fillMaxWidth().testTag("library_words_search"),
+                singleLine = true,
+                label = { Text("Wörter und Kontext durchsuchen") },
+                supportingText = { Text("${filteredWords.size} von ${words.size}") }
+            )
+        }
+        (if (expanded || wordQuery.isNotBlank()) filteredWords else filteredWords.take(12)).forEach { item ->
             WordEntry(item = item, onClick = onOpenWord)
         }
-        if (words.size > 12) {
+        if (filteredWords.isEmpty() && wordQuery.isNotBlank()) {
+            Text("Keine passenden Wörter gefunden.", color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+        }
+        if (words.size > 12 && wordQuery.isBlank()) {
             Text(
                 text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
@@ -332,6 +355,14 @@ private fun SourcesIndex(
 ) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
+    var sourceQuery by rememberSaveable { mutableStateOf("") }
+    val filteredResources = remember(resources, sourceQuery) {
+        val query = sourceQuery.trim().lowercase()
+        if (query.isBlank()) resources else resources.filter { resource ->
+            listOf(resource.title, resource.sourceName, libraryFormatLabel(resource.format))
+                .any { it.lowercase().contains(query) }
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
             text = heading,
@@ -340,7 +371,17 @@ private fun SourcesIndex(
             color = palette.primaryAccent,
             modifier = Modifier.padding(top = DsSpace.md)
         )
-        (if (expanded) resources else resources.take(10)).forEachIndexed { index, resource ->
+        if (resources.size > 5) {
+            OutlinedTextField(
+                value = sourceQuery,
+                onValueChange = { sourceQuery = it },
+                modifier = Modifier.fillMaxWidth().testTag("library_sources_search"),
+                singleLine = true,
+                label = { Text("Quellen durchsuchen") },
+                supportingText = { Text("${filteredResources.size} von ${resources.size}") }
+            )
+        }
+        (if (expanded || sourceQuery.isNotBlank()) filteredResources else filteredResources.take(10)).forEachIndexed { index, resource ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -379,7 +420,10 @@ private fun SourcesIndex(
             }
             Hairline()
         }
-        if (resources.size > 10) {
+        if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
+            Text("Keine passenden Quellen gefunden.", color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+        }
+        if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
                 text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
