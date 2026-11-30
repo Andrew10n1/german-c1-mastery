@@ -1,0 +1,60 @@
+name: Compile check (GitHub-hosted)
+# 30 Nov 2026, Instinct. Free GitHub-hosted runner (private repos include 2,000
+# minutes a month on the Free plan; Linux 2-core = 1x). Used because CircleCI
+# builds started failing instantly at 17:45 UTC and the self-hosted runner is
+# offline. NOT verified until a run is green. Failure tail goes to the private
+# ntfy topic, like the CircleCI job did.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**']
+concurrency:
+  group: compile-check-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  assemble-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Android SDK packages
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKM" ] || SDKM="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+      - name: whisper.cpp sources and debug keystore
+        run: |
+          git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+          [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - name: assembleDebug
+        run: |
+          free -g; nproc
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon -Dorg.gradle.workers.max=2 \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m" \
+            -Pkotlin.compiler.execution.strategy=in-process -Pkotlin.incremental=false 2>&1 | tee /tmp/build.log
+      - name: Report result
+        if: always()
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "GH BUILD OK $SHA" | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
+          else
+            { echo "GH BUILD FAILED $SHA"; grep -E '^e: |FAILURE|What went wrong' -A2 /tmp/build.log | head -c 3500; } | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 3
