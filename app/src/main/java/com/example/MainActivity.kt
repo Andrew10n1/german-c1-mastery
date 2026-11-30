@@ -877,6 +877,7 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_FORTSCHRITT) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
+                        val progressionReport by viewModel.progressionReport.collectAsStateWithLifecycle()
                         val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val weeklyProgressReport by viewModel.weeklyProgressReport.collectAsStateWithLifecycle()
@@ -888,6 +889,7 @@ fun GermanC1AppRoot(
                             learningObservations = learningObservations,
                             weeklyProgressReport = weeklyProgressReport,
                             learningInsights = learningInsights,
+                            progressionReport = progressionReport,
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
                         )
@@ -1220,7 +1222,6 @@ fun GermanC1AppRoot(
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
-                        val progressionReport by viewModel.progressionReport.collectAsStateWithLifecycle()
                         val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
                         val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
                         val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
@@ -1258,7 +1259,6 @@ fun GermanC1AppRoot(
                                 isAutoRotateTrack = state.isAutoRotateTrack,
                                 selectedInterests = contentInterests,
                                 learnerProfile = learnerProfile,
-                                progressionReport = progressionReport,
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,
@@ -1284,6 +1284,7 @@ fun GermanC1AppRoot(
                                         else -> openSubScreen(ROUTE_EXPLORE)
                                     }
                                 },
+                                onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
                                 onToggleInterest = viewModel::toggleContentInterest,
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
