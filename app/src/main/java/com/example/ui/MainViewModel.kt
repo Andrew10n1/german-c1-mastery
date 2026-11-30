@@ -910,7 +910,15 @@ class MainViewModel internal constructor(
             }
             if (requestId != articleRequestId) return@launch
             _articleReaderState.value = result.fold(
-                onSuccess = { (article, fromCache) -> ArticleReaderUiState.Ready(article, resource, fromCache, highlightSentence) },
+                onSuccess = { (article, fromCache) ->
+                    // Only a successfully loaded publisher article is ingested.
+                    // The ContentAssetStore reads the cached body; metadata-only
+                    // feed entries never get a fabricated word count or context.
+                    viewModelScope.launch(Dispatchers.IO) {
+                        runCatching { diagnosticController.recordArticleResourceOpened(resource) }
+                    }
+                    ArticleReaderUiState.Ready(article, resource, fromCache, highlightSentence)
+                },
                 onFailure = {
                     ArticleReaderUiState.Failed(
                         it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
@@ -1181,13 +1189,27 @@ class MainViewModel internal constructor(
     }
 
     private fun launchStartupJobs() {
-        // 30 Nov 2026: warm the live resource pool (cached feeds first) so the
-        // daily plan can draw a fresh article or podcast; failure keeps the
-        // local reading bank as the fallback.
+        // Warm the live publisher pool BEFORE choosing today's source. These
+        // jobs are deliberately sequenced: otherwise the audio lesson could
+        // claim the unique day row before a ready article is considered.
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
                 GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, emptySet(), false)
                     .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
+            }
+            val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
+                ?: return@launch
+            try {
+                diagnosticController.prepareAuthenticLesson(
+                    state,
+                    generate = true,
+                    declaredInterestTopics = _contentInterests.value
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // When live discovery fails, the existing listening path remains
+                // the honest fallback. No synthetic reading is substituted.
             }
         }
         viewModelScope.launch(Dispatchers.IO) {
@@ -1195,23 +1217,6 @@ class MainViewModel internal constructor(
         }
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
-        }
-        // Authentic lesson: prepare once after learner state is available,
-        // outside Compose. generate=true fires the durable once-per-day
-        // assembly job; the job claim keeps repeat calls cheap.
-        viewModelScope.launch {
-            // Bug-scan fix E-P2-13 (29 Nov 2026): first() waited forever if
-            // pillars never emitted; bound it so a stuck init cannot leak
-            // this job for the ViewModel's lifetime.
-            val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
-                ?: return@launch
-            try {
-                diagnosticController.prepareAuthenticLesson(state, generate = true)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                // Fallback projection still renders deterministic beats.
-            }
         }
         viewModelScope.launch {
             controlState.filterNotNull().collect { state ->
