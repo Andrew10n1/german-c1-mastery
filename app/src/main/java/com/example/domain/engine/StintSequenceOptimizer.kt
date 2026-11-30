@@ -1190,7 +1190,7 @@ object StintSequenceOptimizer {
             journey.size == ordered.size &&
             journey.all { it.authenticLessonId == journeyId && it.sessionPhase != null } &&
             journeyOrdinals.size == journey.size &&
-            journeyOrdinals.zipWithNext().all { (a, b) -> b == a + 1 } &&
+            journeyOrdinals.zipWithNext().all { (a, b) -> b > a } &&
             journey.all { beat ->
                 val ordinal = beat.authenticLessonStageOrdinal ?: -1
                 SessionPhase.LOOP.getOrNull(ordinal) == beat.sessionPhase
