@@ -136,7 +136,7 @@ internal fun ExploreTopicStrip(
                         .width(if (i % 2 == 0) 170.dp else 140.dp)
                         .height(if (i % 2 == 0) 220.dp else 190.dp)
                         .padding(top = if (i % 2 == 0) 0.dp else 30.dp)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) { onPick(tag) }
                         .testTag("explore_topic_$tag")
                 ) {
