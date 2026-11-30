@@ -637,8 +637,8 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
-                            isLoading = exploreUiState.isLoading,
-                            errorMessage = exploreUiState.error
+                            isLoading = false,
+                            errorMessage = null
                         )
                         WordMeaningSheet(
                             state = wordLookupState,

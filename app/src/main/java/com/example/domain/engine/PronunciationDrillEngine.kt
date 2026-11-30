@@ -68,7 +68,7 @@ object PronunciationDrillEngine {
     fun coachingSummary(active: List<PronunciationDrillItem>): String? {
         if (active.isEmpty()) return null
         val top = active.first()
-        return "Fokuswort: „${top.word}“ [${top.ipaSymbol}] — ${top.tipDe}"
+        return "Fokuswort: „${top.word}“ [${top.ipaSymbol.trim().removePrefix("[").removeSuffix("]")}] — ${top.tipDe}"
     }
 
     /** Lightweight carrier so the engine stays testable without android deps beyond enums. */

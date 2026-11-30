@@ -709,7 +709,9 @@ fun ArticleReaderOverlay(
                                 DsStateView(
                                     kind = DsStateKind.ERROR,
                                     title = "Nicht als Volltext verfügbar",
-                                    body = state.message
+                                    body = state.resource.summaryDe.ifBlank {
+                                        "Die Quelle erlaubt keinen Abruf in der App."
+                                    }.take(220)
                                 )
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
