@@ -44,13 +44,10 @@ workflows:
           # 21 min): force K1 (-language-version 1.9) through an init script so
           # normal builds and build files stay untouched. Expected to either use far
           # less memory or fail fast; either result is informative.
-          cat > /tmp/k1.init.gradle <<'INIT'
-allprojects {
-  tasks.matching { it.class.name.contains('KotlinCompile') }.configureEach { t ->
-    t.compilerOptions.freeCompilerArgs.addAll('-language-version', '1.9')
-  }
-}
-INIT
+          printf '%s\n' "allprojects {" \
+            "  tasks.matching { it.class.name.contains('KotlinCompile') }.configureEach { t ->" \
+            "    t.compilerOptions.freeCompilerArgs.addAll('-language-version', '1.9')" \
+            "  }" "}" > /tmp/k1.init.gradle
           ./gradlew --no-daemon assembleDebug -I /tmp/k1.init.gradle \
             -Dorg.gradle.jvmargs="-Xmx1g -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" \
             -Pkotlin.compiler.execution.strategy=daemon \
