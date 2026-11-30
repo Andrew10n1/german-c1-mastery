@@ -137,6 +137,8 @@ object ReaderPrefs {
     val immersive = booleanPreferencesKey("reader_immersive")
     /** Paper mode (29 Nov 2026): light reading for the article reader only, persisted across articles. */
     val paperMode = booleanPreferencesKey("reader_paper_mode")
+    /** User-selected article text scale, shared across reading sessions. */
+    val textScale = floatPreferencesKey("reader_text_scale")
 }
 
 /** Playback positions are keyed by a collision-resistant digest of resource identity. */
