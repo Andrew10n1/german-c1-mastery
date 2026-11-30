@@ -19,7 +19,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -43,6 +45,8 @@ import com.example.ui.WritingEvalUiState
 import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * GAP-2 option C (29 Nov 2026, owner decision): dedicated Hören + Schreiben
@@ -76,10 +80,20 @@ fun ListeningRouteScreen(
     val repository = remember(context) {
         C1CurriculumRepository.getInstance(context.applicationContext)
     }
-    val authenticMissions = remember(repository) { repository.getAuthenticListeningMissions() }
-    val mediaMissions = remember(repository) { repository.getMediaImmersionMissions() }
-    var selectedAuthentic by remember { mutableStateOf<AuthenticListeningMission?>(null) }
-    var selectedMedia by remember { mutableStateOf<MediaImmersionMission?>(null) }
+    // N-A-02: the curriculum bundle parses JSON from assets on first access, so
+    // the read runs off the composition thread; null means "still loading".
+    val authenticMissions by produceState<List<AuthenticListeningMission>?>(null, repository) {
+        value = withContext(Dispatchers.IO) { repository.getAuthenticListeningMissions() }
+    }
+    val mediaMissions by produceState<List<MediaImmersionMission>?>(null, repository) {
+        value = withContext(Dispatchers.IO) { repository.getMediaImmersionMissions() }
+    }
+    // N-A-03: the mission models are not Parcelable, so the selection survives
+    // configuration changes and process death as an id instead of an object.
+    var selectedAuthenticId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedMediaId by rememberSaveable { mutableStateOf<String?>(null) }
+    val authenticMission = authenticMissions?.firstOrNull { it.id == selectedAuthenticId }
+    val mediaMission = mediaMissions?.firstOrNull { it.id == selectedMediaId }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
@@ -88,16 +102,18 @@ fun ListeningRouteScreen(
             text = "Zurück",
             onClick = {
                 when {
-                    selectedAuthentic != null -> selectedAuthentic = null
-                    selectedMedia != null -> selectedMedia = null
+                    selectedAuthenticId != null -> selectedAuthenticId = null
+                    selectedMediaId != null -> selectedMediaId = null
                     else -> onBack()
                 }
             },
             testTag = "listening_back_btn"
         )
         when {
-            selectedAuthentic != null -> {
-                val mission = selectedAuthentic!!
+            // N-A-15: resolve the selection once into a local val, so the null
+            // check and the render read the same state.
+            authenticMission != null -> {
+                val mission = authenticMission
                 // Same beat the session engine builds for an authentic
                 // listening candidate (StintSequenceOptimizer, candidate H).
                 val beat = remember(mission.id) {
@@ -121,11 +137,12 @@ fun ListeningRouteScreen(
                     onWordTapped = onWordTapped,
                     audioController = audioController,
                     savedVocabularyWords = savedVocabularyWords,
-                    onComplete = { selectedAuthentic = null }
+                    onComplete = { selectedAuthenticId = null }
                 )
             }
-            selectedMedia != null -> {
-                val mission = selectedMedia!!
+            // N-A-15: the same one-read rule as above for the media mission.
+            mediaMission != null -> {
+                val mission = mediaMission
                 // Same beat the session engine builds for a native-media
                 // candidate (StintSequenceOptimizer, media candidate).
                 val beat = remember(mission.id) {
@@ -149,7 +166,7 @@ fun ListeningRouteScreen(
                     onWordTapped = onWordTapped,
                     audioController = audioController,
                     savedVocabularyWords = savedVocabularyWords,
-                    onComplete = { selectedMedia = null }
+                    onComplete = { selectedMediaId = null }
                 )
             }
             else -> {
@@ -172,7 +189,16 @@ fun ListeningRouteScreen(
                         color = palette.textSecondary
                     )
                     Spacer(Modifier.height(DsSpace.lg))
-                    if (authenticMissions.isEmpty() && mediaMissions.isEmpty()) {
+                    val loadedAuthentic = authenticMissions
+                    val loadedMedia = mediaMissions
+                    if (loadedAuthentic == null || loadedMedia == null) {
+                        Text(
+                            "Hörmissionen werden geladen …",
+                            modifier = Modifier.testTag("listening_loading"),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary
+                        )
+                    } else if (loadedAuthentic.isEmpty() && loadedMedia.isEmpty()) {
                         Text(
                             "Keine Hörmissionen verfügbar.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -180,19 +206,19 @@ fun ListeningRouteScreen(
                         )
                     } else {
                         Column(modifier = Modifier.testTag("listening_mission_list")) {
-                            authenticMissions.forEach { mission ->
+                            loadedAuthentic.forEach { mission ->
                                 SkillPickerRow(
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
-                                    onClick = { selectedAuthentic = mission }
+                                    onClick = { selectedAuthenticId = mission.id }
                                 )
                                 Spacer(Modifier.height(DsSpace.sm))
                             }
-                            mediaMissions.forEach { mission ->
+                            loadedMedia.forEach { mission ->
                                 SkillPickerRow(
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
-                                    onClick = { selectedMedia = mission }
+                                    onClick = { selectedMediaId = mission.id }
                                 )
                                 Spacer(Modifier.height(DsSpace.sm))
                             }
@@ -221,8 +247,12 @@ fun WritingRouteScreen(
     val repository = remember(context) {
         C1CurriculumRepository.getInstance(context.applicationContext)
     }
-    val prompts = remember(repository) { repository.getWritingPrompts() }
-    var selected by remember { mutableStateOf<WritingPromptSpec?>(null) }
+    val prompts by produceState<List<WritingPromptSpec>?>(null, repository) {
+        value = withContext(Dispatchers.IO) { repository.getWritingPrompts() }
+    }
+    // N-A-03: save the id, not the model — the prompt survives recreation.
+    var selectedPromptId by rememberSaveable { mutableStateOf<String?>(null) }
+    val selected = prompts?.firstOrNull { it.id == selectedPromptId }
 
     // The writing eval state is shared with the session: clear it when a
     // prompt is picked, so no stale feedback from the previous prompt leaks
@@ -237,7 +267,7 @@ fun WritingRouteScreen(
         DsBackAction(
             text = "Zurück",
             onClick = {
-                if (selected != null) selected = null else onBack()
+                if (selectedPromptId != null) selectedPromptId = null else onBack()
             },
             testTag = "writing_back_btn"
         )
@@ -267,7 +297,7 @@ fun WritingRouteScreen(
                 onEvaluate = onEvaluate,
                 onReset = onReset,
                 // "Schreibzyklus abschließen" returns to the prompt picker.
-                onComplete = { selected = null },
+                onComplete = { selectedPromptId = null },
                 writingEvalState = writingEvalState,
                 onEvaluateWriting = onEvaluateWriting,
                 onRetryWriting = onRetryWriting,
@@ -293,7 +323,15 @@ fun WritingRouteScreen(
                     color = palette.textSecondary
                 )
                 Spacer(Modifier.height(DsSpace.lg))
-                if (prompts.isEmpty()) {
+                val loadedPrompts = prompts
+                if (loadedPrompts == null) {
+                    Text(
+                        "Schreibaufgaben werden geladen …",
+                        modifier = Modifier.testTag("writing_loading"),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary
+                    )
+                } else if (loadedPrompts.isEmpty()) {
                     Text(
                         "Keine Schreibaufgaben verfügbar.",
                         style = MaterialTheme.typography.bodyMedium,
@@ -301,11 +339,11 @@ fun WritingRouteScreen(
                     )
                 } else {
                     Column(modifier = Modifier.testTag("writing_prompt_list")) {
-                        prompts.forEach { writingPrompt ->
+                        loadedPrompts.forEach { writingPrompt ->
                             SkillPickerRow(
                                 title = writingPrompt.topic,
                                 meta = "${writingPrompt.requiredRegister} · mindestens ${writingPrompt.minWords} Wörter",
-                                onClick = { selected = writingPrompt }
+                                onClick = { selectedPromptId = writingPrompt.id }
                             )
                             Spacer(Modifier.height(DsSpace.sm))
                         }
