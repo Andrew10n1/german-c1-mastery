@@ -1,6 +1,32 @@
 # UI and navigation
 
 
+## Update — 30 Nov 2026 (four-destination shell)
+
+The shell the owner asked for on 30 Nov 2026 retires the five-tab dock: the dock is
+**Heute · Entdecken · Studio · Bibliothek**, and Coach/Profil left it.
+
+| Destination | Route | Screen | Role |
+|---|---|---|---|
+| Heute | `hub` | `CoachHomeScreen` | Daily home; the one loud action is starting today's session. A quiet line above the stage opens Coach and Profil. |
+| Entdecken | `explore` | `ExploreScreen` | Authentic sources, filters, in-app reader/player sheets. |
+| Studio | `studio` | `StudioScreen` (new) | Four practice rooms — speaking (photo stage), listening (waveform band), reading (curriculum pull-quote), writing (ruled sheet) — plus a tools rail: Wiederholung (live due count), Prüfung, Lehrwerk. |
+| Bibliothek | `bibliothek` | `BibliothekScreen` (new) | Saved words with the sentence they were met in and their source, saved sources as a numbered index, Lesesaal entry. |
+
+- `MainActivity.topDestinationsFor` returns these four; `dockRouteFor` keeps
+  practice sub-screens on Studio (`uben`, `exam`, `speak`, `lesesaal`, `listening`,
+  `writing`, `werkstatt`) and Coach/Profil/Roadmap/Fortschritt/KI-Training on Heute.
+- `ROUTE_UBEN` still exists as the curriculum/quiz workshop behind Studio's tools
+  rail, so the reminder deep link (`DEST_REVIEWS = "uben"`) is unchanged.
+- This deviates from `docs/MASTER-SPEC.md` §05/§47.1 as written (five destinations
+  including Üben and Coach). The deviation is an owner order of 30 Nov 2026; the spec text
+  itself is not rewritten, and reconciling §05/§47.1 is an open item recorded in
+  [`../qa/master-spec-traceability.md`](../qa/master-spec-traceability.md).
+- Change note: [`../changes/2026-11-30-four-destination-studio-bibliothek.md`](../changes/2026-11-30-four-destination-studio-bibliothek.md).
+- **NOT verified in this pass:** no device pass, no rendered screenshot of the new
+  shell at a real size; the Kotlin compile and unit suite were attempted on the
+  8 GB workspace and are reported with their real result in the change note.
+
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 
 - **Native audio sheet** (`PodcastAudioSheet`, `55154ddc`, 28 Nov) and **native video**
@@ -37,15 +63,25 @@ Source paths below are relative to `app/src/main/java/com/example/`.
 
 `MainActivity` hosts `GermanC1AppRoot`, applies the selected theme, collects `MainViewModel` state with lifecycle awareness, and defines the Compose navigation graph.
 
-Five primary destinations (`MainActivity.topDestinationsFor`):
+Four dock destinations (`MainActivity.topDestinationsFor`, since 30 Nov 2026):
 
-- **Heute** (`CoachHomeScreen`) — personalized daily home: featured session, adaptive focus, due-review preview, weakness, quick-speaking, prominent resume.
-- **Entdecken** (`ExploreScreen`) — authentic content, saved resources, native article reader, Thema/Quelle filters (§47.5).
-- **Üben** (`UebenHubScreen`) — skill hub: spontaneous speaking, listening, reading (Lesesaal), writing, grammar (Roadmap), dialogues, and embedded curriculum modules/quizzes.
-- **Coach** (`CoachHubScreen`) — adaptive intelligence center: skill evidence, decision feed, post-session adaptation, mini-paths, finish-date estimate; opens the Coach Debrief.
-- **Profil** (`ProfileScreen`) — appearance ("Dein Stil", accent), learner settings, reminders/quiet hours, privacy, and data controls. Daily goal is a rotary `DsGoalKnob` (drag/tap/±, screen-reader custom actions); content interests are selectable image cards (`DsTopicInterestCard` gallery, accent check chip, count line).
+- **Heute** (`CoachHomeScreen`, `hub`) — personalized daily home: featured session, adaptive
+  focus, due-review preview, weakness, quick-speaking, prominent resume. The quiet masthead
+  line opens **Coach** (`CoachHubScreen` — skill evidence, decision feed, post-session
+  adaptation, mini-paths, finish-date estimate, Coach Debrief) and **Profil**
+  (`ProfileScreen` — appearance "Dein Stil", accent, learner settings, reminders/quiet hours,
+  privacy, data controls; daily goal is a rotary `DsGoalKnob`; interests are image cards).
+- **Entdecken** (`ExploreScreen`, `explore`) — authentic content, saved resources, in-app
+  article reader and audio/video sheets, Thema/Quelle filters (§47.5).
+- **Studio** (`StudioScreen`, `studio`) — four practice rooms (speaking, listening, reading,
+  writing) and a tools rail into **Üben** (`UebenHubScreen`, `uben`: skill hub with
+  spontaneous speaking, listening, Lesesaal, writing, Roadmap, dialogues, curriculum
+  modules/quizzes — the Lehrwerk tile opens this too), Prüfung
+  (`ExamSimulationScreen`).
+- **Bibliothek** (`BibliothekScreen`, `bibliothek`) — saved words with their sentence and
+  source, saved sources, Lesesaal entry.
 
-Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Üben and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach, including the LearningInsightEngine pattern card "Was dein Lernmuster zeigt"), **KI-Training** (`AiTrainingScreen` — opened from Coach: AI custom drills played through the arena flow and the Socratic coach Q&A), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
+Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Studio and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach, including the LearningInsightEngine pattern card "Was dein Lernmuster zeigt"), **KI-Training** (`AiTrainingScreen` — opened from Coach: AI custom drills played through the arena flow and the Socratic coach Q&A), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`), **Placement** (`ROUTE_PLACEMENT`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
 
 ## State and actions
 
