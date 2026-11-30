@@ -647,15 +647,22 @@ object GermanLearningResourceDiscovery {
                     val output = ByteArrayOutputStream()
                     val buffer = ByteArray(8_192)
                     var total = 0
+                    var oversize = false
                     while (true) {
                         val count = input.read(buffer)
                         if (count < 0) break
                         total += count
-                        if (total > MAX_FEED_HARD_BYTES) error("RSS-Feed überschreitet das Größenlimit.")
+                        // Oversized feeds (e.g. a 13 MB archive feed) are cut at the hard
+                        // limit and trimmed to the last whole item instead of failing.
+                        if (total > MAX_FEED_HARD_BYTES) { oversize = true; break }
                         output.write(buffer, 0, count)
                     }
                     val raw = output.toString(Charsets.UTF_8.name())
-                    if (total > MAX_FEED_BYTES) truncateFeedAtItemBoundary(raw) else raw
+                    if (oversize) {
+                        val last = raw.lastIndexOf("</item>", ignoreCase = true)
+                        if (last < 0) error("RSS-Feed überschreitet das Größenlimit.")
+                        truncateFeedAtItemBoundary(raw.substring(0, last + "</item>".length) + "</channel></rss>")
+                    } else if (total > MAX_FEED_BYTES) truncateFeedAtItemBoundary(raw) else raw
                 }
                 val parsed = parseFeed(body, feed)
                 if (parsed.isEmpty()) error("RSS-Feed von ${feed.name} enthält keine nutzbaren Einträge.")
