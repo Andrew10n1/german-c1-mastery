@@ -226,8 +226,20 @@ private fun WordsWall(
                     .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
         }
-        words.take(12).forEach { item ->
-            WordEntry(item = item, onClick = onOpenWord)
+        // Compact editorial word wall, keeping every word's context and action.
+        words.take(12).chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                WordEntry(item = pair[0], onClick = onOpenWord, modifier = Modifier.weight(1f))
+                if (pair.size > 1) {
+                    WordEntry(item = pair[1], onClick = onOpenWord, modifier = Modifier.weight(1f))
+                } else {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
         }
         if (words.size > 12) {
             Text(
@@ -246,41 +258,40 @@ private fun WordsWall(
 @Composable
 private fun WordEntry(
     item: SavedWordReviewItem,
-    onClick: (String, String?, String?, String?) -> Unit
+    onClick: (String, String?, String?, String?) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     val word = item.word
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(palette.cardSurface.copy(alpha = 0.72f))
             .testTag("library_word_${word.id}")
             .clickable(role = Role.Button) {
                 onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(vertical = DsSpace.md),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(
-                text = word.lemma.ifBlank { word.word },
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontFamily = com.example.ui.theme.SpectralReadingFamily,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
-                ),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
-            )
-            Spacer(Modifier.width(DsSpace.sm))
-            Text(
-                text = word.meaningDe.ifBlank { word.translation },
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        Text(
+            text = word.lemma.ifBlank { word.word },
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontFamily = com.example.ui.theme.SpectralReadingFamily,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
+            ),
+            color = palette.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = word.meaningDe.ifBlank { word.translation },
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.primaryAccent,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
         val sentence = word.contextSentence.trim()
         if (sentence.isNotEmpty()) {
             Text(
@@ -288,7 +299,7 @@ private fun WordEntry(
                 style = DsReadingBodySmall,
                 fontStyle = FontStyle.Italic,
                 color = palette.textSecondary,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -302,7 +313,6 @@ private fun WordEntry(
             )
         }
     }
-    Hairline()
 }
 
 @Composable
