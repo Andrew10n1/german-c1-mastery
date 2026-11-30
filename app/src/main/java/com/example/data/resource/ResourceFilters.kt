@@ -7,7 +7,15 @@ import java.time.format.DateTimeFormatter
 
 /**
  * §12.2 Entdecken content filters. A single value object keeps the filter set
- * explicit and testable; ExploreScreen composes pills from these options.
+ * explicit and testable; the labels below are what a filter surface renders.
+ *
+ * N-C-02 (30 Nov 2026): no production screen filters through matches().
+ * Entdecken builds its chips from the catalog's `sourceTags` (topic) and exact
+ * `sourceName` (source), and this object models both differently — topic as a
+ * title/summary substring, source as a case-insensitive `sourceName.contains`.
+ * Routing Entdecken through it would widen results (a "DW" chip would also
+ * match "DWDS"), so it stays the tested filter model rather than being bolted
+ * onto Entdecken.
  *
  * D7 (29 Nov 2026): matches() used to ignore 5 of the 11 fields (difficulty,
  * duration, freshness, seenOnly, recommendedOnly). It now applies every field
