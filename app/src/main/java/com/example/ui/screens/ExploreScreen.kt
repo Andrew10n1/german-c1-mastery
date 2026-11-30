@@ -1556,7 +1556,12 @@ internal enum class ExploreOpenRoute { AUDIO_SHEET, STUDY_CARD, READER, EXTERNAL
  */
 internal fun exploreOpenRoute(resource: GermanLearningResource): ExploreOpenRoute =
     when (resource.format) {
-        GermanResourceFormat.PODCAST -> ExploreOpenRoute.AUDIO_SHEET
+        GermanResourceFormat.PODCAST ->
+            if (resource.podcastFeedId.isNullOrBlank()) {
+                ExploreOpenRoute.STUDY_CARD
+            } else {
+                ExploreOpenRoute.AUDIO_SHEET
+            }
         GermanResourceFormat.VIDEO,
         GermanResourceFormat.NEWS_BRIEF,
         GermanResourceFormat.NEWS_ANALYSIS,
@@ -1575,7 +1580,8 @@ internal fun exploreOpenRoute(resource: GermanLearningResource): ExploreOpenRout
  *  says so. */
 private fun actionLabelFor(resource: GermanLearningResource): String = when (resource.format) {
     GermanResourceFormat.VIDEO -> "Ansehen"
-    GermanResourceFormat.PODCAST -> "Anhören"
+    GermanResourceFormat.PODCAST ->
+        if (resource.podcastFeedId.isNullOrBlank()) "Quelle öffnen" else "Anhören"
     GermanResourceFormat.ARTICLE,
     GermanResourceFormat.VISUAL_MAGAZINE ->
         if (resource.preferOriginal) "Lernkarte" else "Lesen"

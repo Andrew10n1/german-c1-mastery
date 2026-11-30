@@ -357,7 +357,12 @@ object GermanLearningResourceDiscovery {
                 practiceTier = c.optString("practiceTier").ifBlank { null },
                 preferOriginal = c.optBoolean("preferOriginal", false),
                 licenceUrl = c.optString("licenceUrl").ifBlank { null },
-                companionUrl = c.optString("companionUrl").ifBlank { null }
+                companionUrl = c.optString("companionUrl").ifBlank { null },
+                // Curated podcast sources may omit an RSS URL in the content
+                // catalog while still having a separately verified playable
+                // feed in PodcastRssClient. Resolve by the stable catalog id.
+                podcastFeedId = com.example.audio.PodcastRssClient
+                    .feedForConfigId(c.getString("id"))?.id
             )
         }
         return parsedFeeds to (parsedCurated + externalListeningResources(context))
@@ -389,7 +394,9 @@ object GermanLearningResourceDiscovery {
                     C1SkillDomain.PRAGMATICS
                 ),
                 accessNoteDe = s.optString("transcriptNote")
-                    .ifBlank { "Externes Angebot; Verfügbarkeit beim Anbieter prüfen." }
+                    .ifBlank { "Externes Angebot; Verfügbarkeit beim Anbieter prüfen." },
+                podcastFeedId = com.example.audio.PodcastRssClient
+                    .feedForConfigId(s.getString("id"))?.id
             )
         }
     }.getOrDefault(emptyList())

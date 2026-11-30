@@ -3,6 +3,8 @@ package com.example
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.screens.ExploreTab
+import com.example.ui.screens.ExploreOpenRoute
+import com.example.ui.screens.exploreOpenRoute
 import com.example.ui.screens.defaultExploreTab
 import com.example.ui.screens.exploreCategoryFor
 import com.example.ui.screens.filterForExploreTab
@@ -37,6 +39,14 @@ class ExploreTabsTest {
 
     @Test fun completedTabShowsOnlyCompletedAcrossFormats() {
         assertEquals(listOf("b", "p"), names(ExploreTab.ABGESCHLOSSEN))
+    }
+
+    @Test fun podcastUsesPlayerOnlyWhenAPlayableFeedIsMapped() {
+        val noFeed = resource("unmapped", GermanResourceFormat.PODCAST)
+        val playable = noFeed.copy(podcastFeedId = "ldn")
+
+        assertEquals(ExploreOpenRoute.STUDY_CARD, exploreOpenRoute(noFeed))
+        assertEquals(ExploreOpenRoute.AUDIO_SHEET, exploreOpenRoute(playable))
     }
 
     @Test fun everyFormatHasACategoryTab() {
