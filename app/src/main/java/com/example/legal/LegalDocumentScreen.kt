@@ -89,7 +89,7 @@ Einzelkäufe und Abonnements werden über Google Play abgerechnet. Abonnements l
 Die App ist ein Lernmittel. Ein Erfolg bei einer staatlichen Prüfung (z. B. Goethe-Zertifikat C1) wird nicht garantiert.
 
 4. Haftung
-Die Inhalte werden mit Sorgfalt erstellt, Fehler bleiben gleichwohl möglich. Die Haftung richtet sich nach den gesetzlichen Vorschriften; für eine lekale Haftungserweiterung bestehen keine Vereinbarungen.
+Die Inhalte werden mit Sorgfalt erstellt, Fehler bleiben gleichwohl möglich. Die Haftung richtet sich nach den gesetzlichen Vorschriften; für eine legale Haftungserweiterung bestehen keine Vereinbarungen.
 
 5. Änderungen
 Diese Bedingungen können bei funktionalen Änderungen der App aktualisiert werden; auf Änderungen wird in der App hingewiesen.
