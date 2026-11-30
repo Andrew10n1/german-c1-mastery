@@ -341,8 +341,27 @@ fun ArticleReaderOverlay(
             heroDomain = ready.resource.heroDomain
         )
     }
-    // §13.1: adjustable reading text size (persisted for the reader session).
+    // §13.1: adjustable reading text size, persisted across reader entries.
+    // The load gate prevents the initial 100% default from overwriting a saved
+    // preference before DataStore has returned it.
     var textScale by remember { mutableStateOf(1f) }
+    var textScaleLoaded by remember(articleKey) { mutableStateOf(false) }
+    LaunchedEffect(articleKey) {
+        val prefs = try {
+            readerDataStore.data.first()
+        } catch (error: IOException) {
+            emptyPreferences()
+        }
+        textScale = (prefs[ReaderPrefs.textScale] ?: 1f).coerceIn(0.8f, 1.6f)
+        textScaleLoaded = true
+    }
+    LaunchedEffect(textScale, textScaleLoaded) {
+        if (textScaleLoaded) {
+            readerDataStore.edit {
+                it[ReaderPrefs.textScale] = textScale.coerceIn(0.8f, 1.6f)
+            }
+        }
+    }
     // Contextual drawer (§3.4): analysis beside the text, pulled out when
     // wanted and dismissed when not. The drawer never moves the article —
     // scroll state is untouched — so the reader returns to the same line.
