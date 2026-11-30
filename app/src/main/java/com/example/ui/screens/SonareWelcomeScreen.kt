@@ -100,7 +100,8 @@ fun SonareWelcomeScreen(
             DsGlowButton(
                 text = "Sonare öffnen",
                 onClick = onStart,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                testTag = "sonare_welcome_start"
             )
             Text(
                 text = "Ein Schritt genügt. Dein Lernweg entwickelt sich mit dir.",
