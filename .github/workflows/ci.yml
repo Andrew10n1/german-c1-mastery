@@ -40,6 +40,13 @@ jobs:
         run: |
           Add-Content $env:GITHUB_PATH "C:\Program Files\Git\bin"
           Add-Content $env:GITHUB_PATH "C:\Program Files\Git\usr\bin"
+      - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          $totalGB = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1)
+          $freeGB = [math]::Round($os.FreePhysicalMemory / 1MB, 1)
+          Write-Host "RUNNER MEMORY: total=${totalGB}GB free=${freeGB}GB"
 
       - name: Set up Java 17
         uses: actions/setup-java@v6
