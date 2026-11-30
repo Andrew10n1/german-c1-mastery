@@ -67,6 +67,18 @@ class MainActivityNavigationTest {
     }
 
     @Test
+    fun reselectingAnActiveDockBranchReturnsToItsRoot() {
+        listOf(ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_LESESAAL, ROUTE_WRITING, ROUTE_UBEN, ROUTE_EXAM)
+            .forEach { route ->
+                assertEquals(ROUTE_STUDIO, dockRouteFor(route))
+                assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
+            }
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
+        assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
+        assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
+    }
+
+    @Test
     fun coachAndProfileAreNotDockDestinations() {
         val routes = topDestinationsFor(appIconSet()).map { it.route }
         assertEquals(4, routes.size)

@@ -174,6 +174,9 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
 )
 
 /** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
+internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String): Boolean =
+    currentRoute != null && currentRoute != selectedRoute && dockRouteFor(currentRoute) == selectedRoute
+
 internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
@@ -337,6 +340,21 @@ fun GermanC1AppRoot(
         }
     }
 
+    /**
+     * Selecting the already-active dock destination from one of its child
+     * routes returns to that destination's root. Do not route through
+     * navigateTop here: save/restore can resurrect the child route and make
+     * the selected tab appear not to respond.
+     */
+    fun selectDockDestination(route: String) {
+        val selectedBranch = dockRouteFor(currentRoute) == route
+        if (selectedBranch) {
+            if (currentRoute == route) return
+            if (navController.popBackStack(route, inclusive = false)) return
+        }
+        navigateTop(route)
+    }
+
     fun popOrGoHome() {
         if (!navController.popBackStack()) {
             navigateTop(ROUTE_HUB)
@@ -381,7 +399,7 @@ fun GermanC1AppRoot(
                     FloatingDockNavigationBar(
                         destinations = topDestinations,
                         currentRoute = dockRouteFor(currentRoute),
-                        onSelect = { route -> navigateTop(route) }
+                        onSelect = { route -> selectDockDestination(route) }
                     )
                 }
             }
