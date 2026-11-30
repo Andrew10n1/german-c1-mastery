@@ -117,7 +117,9 @@ private val CHARACTER_COLOR_POOL = listOf(0xFFE8A33D, 0xFF7FB8C9, 0xFFC9A0DC, 0x
 
 /** Deterministic avatar color per character; real art replaces this later. */
 fun stableColorForCharacter(speakerId: String): Color =
-    Color(CHARACTER_COLOR_POOL[kotlin.math.abs(speakerId.hashCode()) % CHARACTER_COLOR_POOL.size])
+    // N-A-11: abs(Int.MIN_VALUE) is still negative, which produced a negative
+    // index here; floorMod keeps the mapping in range for every hash.
+    Color(CHARACTER_COLOR_POOL[Math.floorMod(speakerId.hashCode(), CHARACTER_COLOR_POOL.size)])
 
 /**
  * Karaoke approximation: the TTS stream carries no word timestamps, so the
