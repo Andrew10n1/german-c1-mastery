@@ -644,6 +644,7 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
+                            onRetry = viewModel::refreshExploreResources,
                             isLoading = exploreUiState.isLoading,
                             errorMessage = exploreUiState.error
                         )
