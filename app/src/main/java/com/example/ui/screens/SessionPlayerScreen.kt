@@ -356,8 +356,8 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(palette.primaryAccent.copy(alpha = 0.05f), RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp))
-                    .padding(DsSpace.md)
+                    .background(palette.imprintStageBg)
+                    .padding(horizontal = 18.dp)
             ) {
                 Column(
                     modifier = Modifier
@@ -459,7 +459,7 @@ fun SessionPlayerScreen(
                             metering = WaveformMeter.active,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(56.dp)
+                                .height(72.dp)
                         )
                         if (session.showHint) {
                             DsCard {
