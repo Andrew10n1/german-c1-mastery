@@ -212,8 +212,13 @@ fun ReadingLibraryScreen(
                         label = "passage_entry"
                     ) { targetPassage ->
                         if (targetPassage == null) {
-                        LibraryMasthead(passageCount = state.passages.size, domainCount = domains.size)
-                        if (domains.size > 1) {
+                        com.example.ui.ds.PhotoHeader(
+                            photo = com.example.R.drawable.photo_read_dnb,
+                            kicker = "LESEN",
+                            title = "Lies, was Menschen schreiben."
+                        )
+                        // 30 Nov 2026: the domain chip rail is gone (flat navigation).
+                        if (false && domains.size > 1) {
                             DomainRail(
                                 domains = domains,
                                 selected = selectedDomain,
