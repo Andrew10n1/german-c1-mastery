@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,23 +35,24 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.SpectralReadingFamily
 
 /**
- * Studio (30 Nov 2026 overhaul): the practice hub as four rooms, not a
- * catalogue. Speaking is the lit stage (photography, one primary action);
- * listening, reading and writing follow with their own compositions so no
- * two entries read as the same card. Grammar, exam, review and curriculum
- * live in a quiet tools rail instead of competing with the four skills.
- *
- * Every destination is wired to the existing routes; nothing here fakes a
- * learning activity.
+ * Studio, rebuilt from the overhaul brief (30 Nov 2026, Instinct; UNVERIFIED
+ * until a build installs): four rooms, each a photograph with its own
+ * composition: Sprechen full-width and tall with a round start control,
+ * Hören a low cinematic band with the waveform, Lesen and Schreiben two
+ * staggered tall plates. Tools (review, exam, curriculum) are three ruled
+ * lines at the foot. Signature and callbacks are unchanged. Photo credits
+ * are shown on each plate and recorded in res/raw/credits.md §1a.
  */
 @Composable
 fun StudioScreen(
@@ -68,24 +71,165 @@ fun StudioScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        StudioMasthead(palette)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(text = "STUDIO", style = DsKickerStyle, color = palette.goldAccent)
+            Text(
+                text = "Vier Räume.\nEin Ziel.",
+                style = MaterialTheme.typography.displayMedium.copy(
+                    fontFamily = SpectralReadingFamily,
+                    fontWeight = FontWeight.Medium
+                ),
+                color = palette.textPrimary
+            )
+        }
 
-        SpeakingStage(onStartSpeaking)
-        ListeningBand(onStartListening)
-        ReadingChapter(
-            passageTitle = readingPassageTitle,
-            wordCount = readingPassageWordCount,
-            onOpen = onStartReading
-        )
-        WritingSheet(onStartWriting)
+        // 01 Sprechen: tall, full bleed, round start control.
+        Plate(
+            photo = R.drawable.photo_speak_munich,
+            credit = "Foto: Bahnfrend · CC BY-SA 4.0",
+            height = 420.dp,
+            bleed = true,
+            description = "Sprechen: Café in München",
+            onClick = onStartSpeaking,
+            testTag = "studio_start_speaking"
+        ) {
+            Column(
+                modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text("01", style = DsKickerStyle, color = palette.goldAccent)
+                Text(
+                    "Sprechen",
+                    style = MaterialTheme.typography.displayMedium.copy(
+                        fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
+                    ),
+                    color = Color(0xFFF7F1E6)
+                )
+                Text(
+                    "Am Tisch, im Café. Ein echtes Gespräch.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFFD8CCB6)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(22.dp)
+                    .width(64.dp).height(64.dp)
+                    .clip(CircleShape)
+                    .background(palette.goldAccent),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("●", style = MaterialTheme.typography.titleLarge, color = Color(0xFF121010))
+            }
+        }
 
-        Text(
-            text = "WERKZEUGE",
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.8.sp,
-            color = palette.primaryAccent
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+        // 02 Hören: low cinematic band, waveform over the water.
+        Plate(
+            photo = R.drawable.photo_listen_speicherstadt,
+            credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
+            height = 210.dp,
+            bleed = false,
+            description = "Hören: Speicherstadt Hamburg bei Nacht",
+            onClick = onStartListening,
+            testTag = "studio_start_listening"
+        ) {
+            Column(
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 20.dp).width(210.dp),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text("02", style = DsKickerStyle, color = palette.goldAccent)
+                Text(
+                    "Hören",
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
+                    ),
+                    color = Color(0xFFF7F1E6)
+                )
+                Waveform(color = palette.goldAccent)
+                Text(
+                    "Erst die Stimme, dann der Text.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFD8CCB6)
+                )
+            }
+        }
+
+        // 03 Lesen and 04 Schreiben: two staggered tall plates.
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            Plate(
+                photo = R.drawable.photo_read_dnb,
+                credit = "Foto: Raimond Spekking · CC BY-SA 4.0",
+                height = 330.dp,
+                bleed = false,
+                description = "Lesen: Lesesaal der Nationalbibliothek",
+                onClick = onStartReading,
+                testTag = "studio_start_reading",
+                modifier = Modifier.weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text("03", style = DsKickerStyle, color = palette.goldAccent)
+                    Text(
+                        "Lesen",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
+                        ),
+                        color = Color(0xFFF7F1E6)
+                    )
+                    Text(
+                        text = readingPassageTitle ?: "Der Text, der heute zählt",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFD8CCB6),
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (readingPassageWordCount != null) {
+                        Text(
+                            "$readingPassageWordCount Wörter",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFFB5A893)
+                        )
+                    }
+                }
+            }
+            Plate(
+                photo = R.drawable.photo_write_hall,
+                credit = "Foto: Roman Eisele · CC BY-SA 4.0",
+                height = 330.dp,
+                bleed = false,
+                description = "Schreiben: Fachwerkfassade in Schwäbisch Hall",
+                onClick = onStartWriting,
+                testTag = "studio_start_writing",
+                modifier = Modifier.weight(1f).padding(top = 36.dp)
+            ) {
+                Column(
+                    modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text("04", style = DsKickerStyle, color = palette.goldAccent)
+                    Text(
+                        "Schreiben",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
+                        ),
+                        color = Color(0xFFF7F1E6)
+                    )
+                    Text(
+                        "Ein Entwurf. Eine Korrektur.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFD8CCB6)
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Text(text = "WERKZEUGE", style = DsKickerStyle, color = palette.textSecondary)
+        Column {
             ToolRow(
                 title = "Wiederholung",
                 detail = if (dueReviews > 0) {
@@ -112,133 +256,56 @@ fun StudioScreen(
     }
 }
 
+/** One photographic room: image, dark scrim, credit, content slot. */
 @Composable
-private fun StudioMasthead(palette: com.example.ui.theme.VibePalette) {
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        Text(
-            text = "STUDIO",
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 2.sp,
-            color = palette.primaryAccent
+private fun Plate(
+    photo: Int,
+    credit: String,
+    height: Dp,
+    bleed: Boolean,
+    description: String,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit
+) {
+    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(20.dp)
+    Box(
+        modifier = modifier
+            .then(if (bleed) Modifier.bleedWidth(18.dp) else Modifier.fillMaxWidth())
+            .height(height)
+            .clip(shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .testTag(testTag)
+            .semantics { contentDescription = description }
+    ) {
+        Image(
+            painter = painterResource(photo),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
         )
-        Text(
-            text = "Üben, bis es sitzt.",
-            style = MaterialTheme.typography.displaySmall,
-            color = palette.textPrimary
-        )
-        Text(
-            text = "Vier Räume. Jeder mit einer Aufgabe, die heute zählt — kein Katalog.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
-        )
-    }
-}
-
-@Composable
-private fun SpeakingStage(onStart: () -> Unit) {
-    val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(232.dp)
-                .clip(MaterialTheme.shapes.extraLarge)
-                .semantics { contentDescription = "Sprechen: Szene am Schalter, 8 Minuten" }
-        ) {
-            Image(
-                painter = painterResource(R.drawable.img_visual_kasse_alltag),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            0f to Color(0x331B1815),
-                            0.45f to Color(0x8C1B1815),
-                            1f to Color(0xF21B1815)
-                        )
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color(0x33121010),
+                        0.5f to Color(0x66121010),
+                        1f to Color(0xEB121010)
                     )
-            )
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(DsSpace.xl),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-            ) {
-                Text(
-                    text = "01 · SPRECHEN",
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 1.8.sp,
-                    color = palette.goldAccent
                 )
-                Text(
-                    text = "Am Schalter",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = palette.textPrimary
-                )
-                Text(
-                    text = "Bäckerei, 8 Minuten, ein echtes Gespräch.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textSecondary
-                )
-            }
-        }
-        DsGlowButton(
-            text = "Szene beginnen",
-            onClick = onStart,
-            testTag = "studio_start_speaking"
+        )
+        content()
+        Text(
+            text = credit,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+            color = Color(0xB3F7F1E6),
+            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
         )
     }
 }
 
-@Composable
-private fun ListeningBand(onOpen: () -> Unit) {
-    val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(palette.elevatedSurface)
-            .clickable(role = Role.Button, onClick = onOpen)
-            .padding(DsSpace.xl),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-    ) {
-        Text(
-            text = "02 · HÖREN",
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.8.sp,
-            color = palette.primaryAccent
-        )
-        Text(
-            text = "Erst die Stimme, dann der Text.",
-            style = MaterialTheme.typography.headlineLarge,
-            color = palette.textPrimary
-        )
-        Waveform(color = palette.secondaryAccent)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Nachrichten und Gespräche, Transkript Satz für Satz.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                modifier = Modifier.weight(1f)
-            )
-            Spacer(Modifier.width(DsSpace.md))
-            Text(
-                text = "Hören →",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent
-            )
-        }
-    }
-}
-
-/** Static, deterministic waveform: a quiet signal mark, not an animation. */
 @Composable
 private fun Waveform(color: Color) {
     val pattern = listOf(
@@ -263,107 +330,6 @@ private fun Waveform(color: Color) {
     }
 }
 
-@Composable
-private fun ReadingChapter(
-    passageTitle: String?,
-    wordCount: Int?,
-    onOpen: () -> Unit
-) {
-    val palette = LocalVibePalette.current
-    val title = passageTitle ?: "Der Text, der heute zählt"
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onOpen)
-            .padding(vertical = DsSpace.xs),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-    ) {
-        Text(
-            text = "03 · LESEN",
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.8.sp,
-            color = palette.primaryAccent
-        )
-        Text(
-            text = "„$title“",
-            style = MaterialTheme.typography.headlineLarge,
-            color = palette.textPrimary,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = if (wordCount != null) {
-                    "$wordCount Wörter · Randglossar · eine Prüfungsfrage"
-                } else {
-                    "Originaltext mit Randglossar"
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = "Lesen →",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent
-            )
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(palette.borderStroke)
-        )
-    }
-}
-
-@Composable
-private fun WritingSheet(onOpen: () -> Unit) {
-    val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(palette.cardSurface)
-            .clickable(role = Role.Button, onClick = onOpen)
-            .padding(DsSpace.xl),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
-        Text(
-            text = "04 · SCHREIBEN",
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.8.sp,
-            color = palette.primaryAccent
-        )
-        Text(
-            text = "Ein Entwurf. Eine Korrektur.",
-            style = MaterialTheme.typography.headlineLarge,
-            color = palette.textPrimary
-        )
-        // Ruled paper: three hairlines, then the prompt line.
-        repeat(3) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)
-                    .background(palette.borderStroke.copy(alpha = 0.55f))
-            )
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "Schreibauftrag mit Rückmeldung",
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = "Schreiben →",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent
-            )
-        }
-    }
-}
 
 @Composable
 private fun ToolRow(
@@ -410,3 +376,4 @@ private fun ToolRow(
         )
     }
 }
+

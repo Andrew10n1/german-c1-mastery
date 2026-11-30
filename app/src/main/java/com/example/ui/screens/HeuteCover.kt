@@ -200,7 +200,7 @@ internal fun HeuteCover(
 }
 
 /** Lets a child ignore its parent's horizontal padding (full-bleed). */
-private fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, constraints ->
+internal fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, constraints ->
     val extra = pad.roundToPx() * 2
     val wide = constraints.copy(
         minWidth = constraints.maxWidth + extra,
