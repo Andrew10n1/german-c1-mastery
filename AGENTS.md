@@ -19,6 +19,12 @@ These instructions are mandatory for every coding agent, IDE assistant, automati
 - **Review the whole product, not just the touched screen.** Before major milestones/releases, inspect coherence across navigation and learning journeys, identify the weakest experience, and fix it. Favor a few complete exceptional experiences over feature quantity.
 
 
+## Quality Standard and Role Strategy
+- **Read `docs/quality/AGENT-STANDARD.md` before your first change.** It states the full bar: the evidence ladder for this repository (what `npm` checks, `:app:kspDebugKotlin`, a compile and a unit run each prove, and the 8 GB workspace limits), the commit and handoff discipline, and the strategy for each role below.
+- **Act in a stated role.** AI/LLM engineering (model calls, prompts, retrieval, evals), Compose UI (screens, tokens, states, motion), learning engine (controller, model, scheduling, Coach), data and persistence (Room, DataStore, backup), CI and release (workflows, evidence), docs and QA (guides, traceability, change notes). Say which role a cross-cutting change is made in, and follow that role's "done when" and "avoid" rules in `AGENT-STANDARD.md`.
+- **Same bar for every agent.** A plan, a roadmap, a mockup or an audit is not a deliverable; the deliverable is working, visually accepted, evidence-backed behaviour in the codebase. Do not lower the bar because a check is slow or a screen is hard to render — report the limit instead.
+- **Report per the handoff format** in `AGENT-STANDARD.md` §4: HEAD, what is done, what is open, what is blocked and on whom, the next command.
+
 ## Mandatory Workflow
 1. **Inspect:** Read this file, relevant specs and subsystem instructions, current Git state/branch/HEAD, recent history, target files, and existing tests. Check for concurrent edits.
 2. **Trace:** Follow the feature from user entry point through state, logic, callbacks, data, persistence, errors, and final outcome. Search for existing implementation before adding another.
