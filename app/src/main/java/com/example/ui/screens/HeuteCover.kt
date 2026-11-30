@@ -134,7 +134,7 @@ internal fun HeuteCover(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(112.dp))
+            Spacer(modifier = Modifier.height(72.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
