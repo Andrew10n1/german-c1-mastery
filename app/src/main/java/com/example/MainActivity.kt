@@ -80,6 +80,7 @@ import com.example.ui.screens.ExploreOpenRoute
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ReadingLibraryScreen
 import com.example.ui.screens.StudioScreen
+import com.example.ui.screens.SonareWelcomeScreen
 import com.example.ui.screens.BibliothekScreen
 import com.example.ui.screens.exploreOpenRoute
 import com.example.ui.components.WordMeaningSheet
@@ -266,9 +267,42 @@ fun GermanC1AppRoot(
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val adaptiveProductionPreparation by viewModel.adaptiveProductionPreparation.collectAsStateWithLifecycle()
-    // Onboarding gate removed (owner, 22.11.): the app opens straight into
-    // Heute. Defaults (15-min goal, auto world rotation) come from the
-    // controller config; both stay editable in Einstellungen.
+
+    // Sonare's welcome is a single, skippable introduction, not a setup wizard.
+    // Reminder deep links go straight to their destination and count as entry.
+    val appContext = LocalContext.current.applicationContext
+    val welcomePreferences = remember(appContext) {
+        appContext.getSharedPreferences("sonare_first_run", android.content.Context.MODE_PRIVATE)
+    }
+    var hasCompletedWelcome by remember(appContext, openDestination) {
+        mutableStateOf(
+            openDestination != null ||
+                welcomePreferences.getBoolean("welcome_completed", false)
+        )
+    }
+    LaunchedEffect(openDestination) {
+        if (openDestination != null && !welcomePreferences.getBoolean("welcome_completed", false)) {
+            welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
+        }
+    }
+
+    val state = controlState
+    if (state == null) {
+        Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
+            com.example.ui.screens.AppStartupSkeleton(modifier = Modifier.padding(innerPadding))
+        }
+        return
+    }
+
+    if (!hasCompletedWelcome) {
+        SonareWelcomeScreen(
+            onStart = {
+                welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
+                hasCompletedWelcome = true
+            }
+        )
+        return
+    }
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -358,14 +392,6 @@ fun GermanC1AppRoot(
         }
     }
 
-    val state = controlState
-    if (state == null) {
-        Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
-            com.example.ui.screens.AppStartupSkeleton(modifier = Modifier.padding(innerPadding))
-        }
-        return
-    }
-
     val palette = LocalVibePalette.current
     // Redesign directive §5.3: route transitions collapse to instant state
     // changes under reduced motion. Read once per function from the
@@ -382,7 +408,6 @@ fun GermanC1AppRoot(
         }
     }
     // §37: non-blocking global offline banner.
-    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val online by remember(appContext) { ConnectivityMonitor.onlineFlow(appContext) }
         .collectAsStateWithLifecycle(initialValue = ConnectivityMonitor.isOnline(appContext))
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
