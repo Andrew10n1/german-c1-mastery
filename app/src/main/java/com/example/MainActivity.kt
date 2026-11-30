@@ -76,8 +76,13 @@ import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.screens.ExamSimulationScreen
 import com.example.ui.screens.RoadmapPathScreen
 import com.example.ui.screens.CoachHomeScreen
+import com.example.ui.screens.ExploreOpenRoute
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.ReadingLibraryScreen
+import com.example.ui.screens.StudioScreen
+import com.example.ui.screens.BibliothekScreen
+import com.example.ui.screens.exploreOpenRoute
+import com.example.ui.components.WordMeaningSheet
 import com.example.ui.screens.FortschrittScreen
 import com.example.billing.PaywallScreen
 import com.example.billing.rememberPremiumBilling
@@ -107,6 +112,13 @@ object NavRoutes {
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
+// Four-destination shell (30 Nov 2026 redesign): the personal library is a
+// top-level destination, and the old Üben hub (curriculum modules + embedded
+// quiz) moved to a workshop sub-screen under Studio.
+const val ROUTE_BIBLIOTHEK = "bibliothek"
+const val ROUTE_WERKSTATT = "werkstatt"
+/** Four-room practice surface; ROUTE_UBEN below stays the curriculum workshop. */
+const val ROUTE_STUDIO = "studio"
 // GAP-2 option C (29 Nov 2026, owner decision): dedicated Hören + Schreiben
 // routes — the hub tiles promise "Szenen und Podcasts" / "Entwurf und
 // Korrektur" and now open their own route instead of the generic session.
@@ -143,40 +155,38 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
-        route = ROUTE_UBEN,
-        // §10 (29 Nov 2026): Üben → Trainieren, user-facing only.
-        // ROUTE_UBEN / "uben" and UebenHubScreen stay as-is (internal).
-        label = "Trainieren",
+        route = ROUTE_STUDIO,
+        // Four-destination shell (30 Nov 2026): the practice hub is now
+        // "Studio" — four skill stages, not a catalogue of exercises.
+        // ROUTE_UBEN / "uben" stays the curriculum workshop behind it.
+        label = "Studio",
         selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         testTag = "nav_speak"
     ),
     DockDestinationSpec(
-        route = ROUTE_COACH,
-        label = "Coach",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.PROGRESS, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.PROGRESS, EqGlyphs.learn),
-        testTag = "nav_fortschritt"
-    ),
-    DockDestinationSpec(
-        route = ROUTE_PROFILE,
-        label = "Profil",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.PROFILE, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.PROFILE, EqGlyphs.learn),
-        testTag = "nav_profile"
+        route = ROUTE_BIBLIOTHEK,
+        label = "Bibliothek",
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
+        testTag = "nav_library"
     )
 )
 
 /** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
 internal fun dockRouteFor(route: String?): String? = when (route) {
-    ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_COACH
-    ROUTE_SPEAK, ROUTE_LESESAAL, ROUTE_LISTENING, ROUTE_WRITING -> ROUTE_UBEN
+    // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
+    // coach answers "what should I do next", so Heute stays lit under it.
+    ROUTE_COACH, ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING, ROUTE_PROFILE -> ROUTE_HUB
+    ROUTE_SPEAK, ROUTE_LESESAAL, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
 }
 
 private val TopLevelRouteSet = setOf(
     ROUTE_HUB,
     ROUTE_EXPLORE,
+    ROUTE_STUDIO,
+    ROUTE_BIBLIOTHEK,
     ROUTE_UBEN,
     ROUTE_COACH,
     ROUTE_PROFILE,
@@ -571,6 +581,81 @@ fun GermanC1AppRoot(
                                 viewModel.lookupTappedWord(word, sentence)
                             },
                             savedWordLemmas = savedWords.map { it.word.lemma }
+                        )
+                    }
+
+                    // Four-destination shell (30 Nov 2026): Studio is the
+                    // practice surface — four skill stages, one action each.
+                    composable(ROUTE_STUDIO) {
+                        val context = androidx.compose.ui.platform.LocalContext.current
+                        val passage = remember(context) {
+                            com.example.data.curriculum.C1CurriculumRepository
+                                .getInstance(context)
+                                .getReadingPassages()
+                                .firstOrNull()
+                        }
+                        StudioScreen(
+                            dueReviews = controlState?.reviewDueSrsCount ?: 0,
+                            savedWords = controlState?.savedVocabularyWords?.size ?: 0,
+                            readingPassageTitle = passage?.title,
+                            readingPassageWordCount = passage?.wordCount,
+                            onStartSpeaking = { openSubScreen(ROUTE_SPEAK) },
+                            onStartListening = { openSubScreen(ROUTE_LISTENING) },
+                            onStartReading = { openSubScreen(ROUTE_LESESAAL) },
+                            onStartWriting = { openSubScreen(ROUTE_WRITING) },
+                            onReviewDue = { openSubScreen(ROUTE_UBEN) },
+                            onOpenExam = { openSubScreen(ROUTE_EXAM) },
+                            onOpenCurriculum = { openSubScreen(ROUTE_UBEN) }
+                        )
+                    }
+
+                    // Four-destination shell (30 Nov 2026): the personal
+                    // library — saved words with their sentence, saved sources,
+                    // and the reading room. Reads the Room-backed repositories.
+                    composable(ROUTE_BIBLIOTHEK) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        BibliothekScreen(
+                            savedWords = savedWords,
+                            savedResources = exploreUiState.savedResources,
+                            dueReviewCount = controlState?.reviewDueSrsCount ?: 0,
+                            onOpenWord = { word, sentence, _, _ ->
+                                viewModel.lookupTappedWord(word, sentence.orEmpty())
+                            },
+                            onReviewWords = { openSubScreen(ROUTE_UBEN) },
+                            onOpenResource = { resource ->
+                                if (exploreOpenRoute(resource) == ExploreOpenRoute.READER) {
+                                    viewModel.openNativeArticle(resource)
+                                } else {
+                                    navigateTop(ROUTE_EXPLORE)
+                                }
+                            },
+                            onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
+                            onExploreMore = { navigateTop(ROUTE_EXPLORE) },
+                            isLoading = exploreUiState.isLoading,
+                            errorMessage = exploreUiState.error
+                        )
+                        WordMeaningSheet(
+                            state = wordLookupState,
+                            onSave = viewModel::saveTappedWord,
+                            onDismiss = viewModel::dismissWordLookup,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord
+                        )
+                        com.example.ui.screens.ArticleReaderOverlay(
+                            state = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord,
+                            onClose = viewModel::dismissArticleReader,
+                            onOpenOriginal = { url -> uriHandler.openUri(url) }
                         )
                     }
 

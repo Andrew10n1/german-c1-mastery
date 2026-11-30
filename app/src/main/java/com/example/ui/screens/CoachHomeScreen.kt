@@ -1,9 +1,13 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -181,6 +185,41 @@ fun CoachHomeScreen(
                 meaning = card.meaningEn.takeIf { it.isNotBlank() }
             )
         }
+        // Every-day utility (30 Nov 2026): coach and profile are one quiet
+        // line above the stage — secondary destinations, never dock tabs. The
+        // stage below keeps the one loud action.
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Ä",
+                style = MaterialTheme.typography.headlineMedium,
+                color = palette.textPrimary
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+            Text(
+                text = "Coach",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.textSecondary,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                        openSubScreen(com.example.ROUTE_COACH)
+                    }
+                    .padding(horizontal = DsSpace.sm, vertical = DsSpace.md)
+            )
+            Text(
+                text = "Profil",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.textSecondary,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenProfile)
+                    .padding(horizontal = DsSpace.sm, vertical = DsSpace.md)
+            )
+        }
+
         ExamStageHero(
             dateline = dateline,
             greeting = greeting,

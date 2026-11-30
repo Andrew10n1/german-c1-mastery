@@ -43,7 +43,7 @@ class HomeAndDockShotTest : BeatShotTestBase() {
         shot("home_score_no_evidence")
     }
 
-    @Test fun dockKeepsCoachSelectedOnRoadmap() {
+    @Test fun dockKeepsHeuteSelectedOnRoadmap() {
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg), contentAlignment = Alignment.BottomCenter) {
@@ -56,7 +56,9 @@ class HomeAndDockShotTest : BeatShotTestBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Coach").assertIsDisplayed()
-        shot("dock_roadmap_selects_coach")
+        // 30 Nov 2026: Coach is a Heute branch, so Roadmap keeps Heute lit.
+        compose.onNodeWithText("Heute").assertIsDisplayed()
+        compose.onNodeWithText("Bibliothek").assertIsDisplayed()
+        shot("dock_roadmap_selects_heute")
     }
 }

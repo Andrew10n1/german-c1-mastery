@@ -128,9 +128,8 @@ class TouchTargetAuditTest {
     private companion object {
         val DESTINATIONS = listOf(
             "nav_explore" to "Entdecken",
-            "nav_speak" to "Üben",
-            "nav_fortschritt" to "Coach",
-            "nav_profile" to "Profil"
+            "nav_speak" to "Studio",
+            "nav_library" to "Bibliothek"
         )
 
         /** WCAG 2.5.8 inline exception: text links that flow inside a paragraph. */

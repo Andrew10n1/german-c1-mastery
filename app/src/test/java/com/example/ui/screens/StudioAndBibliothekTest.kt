@@ -1,0 +1,207 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.example.data.local.SavedWordReviewItem
+import com.example.data.local.SavedWordSenseEntity
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Four-destination overhaul (30 Nov 2026): Studio and Bibliothek are the two
+ * new surfaces. These tests pin the behaviour the request demands — four skill
+ * rooms with one action each, saved words shown with the sentence they were met
+ * in, and every tap carrying real data back to the caller.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class StudioAndBibliothekTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private fun word(
+        id: String,
+        lemma: String,
+        meaning: String,
+        sentence: String,
+        source: String
+    ) = SavedWordReviewItem(
+        word = SavedWordSenseEntity(
+            id = id,
+            senseKey = "sense-$id",
+            word = lemma,
+            lemma = lemma,
+            meaningDe = meaning,
+            translation = meaning,
+            targetLanguage = "de",
+            registerDe = "neutral",
+            exampleDe = sentence,
+            contextSentence = sentence,
+            sourceTitle = source,
+            sourceUrl = null,
+            provenance = "test",
+            createdAt = 0L
+        ),
+        nextReviewAt = null
+    )
+
+    private val resource = GermanLearningResource(
+        id = "res-1",
+        title = "Mietpreise in Berlin",
+        sourceName = "Deutschlandfunk",
+        url = "https://example.org/mieten",
+        format = GermanResourceFormat.PODCAST,
+        summaryDe = "Eine Reportage über Mieten.",
+        publishedAt = null,
+        relatedSkills = emptySet(),
+        accessNoteDe = "Frei zugänglich"
+    )
+
+    @Test
+    fun studioShowsFourSkillRoomsAndTheRealPassage() {
+        var speakingStarts = 0
+        var reviewOpens = 0
+
+        compose.setContent {
+            GermanC1Theme {
+                StudioScreen(
+                    dueReviews = 7,
+                    savedWords = 24,
+                    readingPassageTitle = "Mietpreise in Berlin",
+                    readingPassageWordCount = 320,
+                    onStartSpeaking = { speakingStarts++ },
+                    onStartListening = {},
+                    onStartReading = {},
+                    onStartWriting = {},
+                    onReviewDue = { reviewOpens++ },
+                    onOpenExam = {},
+                    onOpenCurriculum = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText("SPRECHEN", substring = true).assertExists()
+        compose.onNodeWithText("HÖREN", substring = true).assertExists()
+        compose.onNodeWithText("LESEN", substring = true).assertExists()
+        compose.onNodeWithText("SCHREIBEN", substring = true).assertExists()
+        compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
+        compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
+
+        compose.onNodeWithTag("studio_start_speaking").performClick()
+        assertEquals(1, speakingStarts)
+
+        compose.onNodeWithTag("studio_tool_review").performClick()
+        assertEquals(1, reviewOpens)
+    }
+
+    @Test
+    fun bibliothekPrintsSavedWordsWithTheirSentenceAndSource() {
+        var openedWord: String? = null
+        var openedSentence: String? = null
+        var openedSource: String? = null
+
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = listOf(
+                        word(
+                            id = "w1",
+                            lemma = "die Miete",
+                            meaning = "monatliche Zahlung fürs Wohnen",
+                            sentence = "Die Mieten in Berlin steigen schneller als die Löhne.",
+                            source = "Mietpreise in Berlin"
+                        )
+                    ),
+                    savedResources = listOf(resource),
+                    dueReviewCount = 3,
+                    onOpenWord = { word, sentence, source, _ ->
+                        openedWord = word
+                        openedSentence = sentence
+                        openedSource = source
+                    },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("library_word_w1").assertExists()
+        compose.onNodeWithText("die Miete").assertExists()
+        compose.onNodeWithText("Die Mieten in Berlin steigen schneller als die Löhne.", substring = true)
+            .assertExists()
+        compose.onNodeWithTag("library_source_res-1").assertExists()
+
+        compose.onNodeWithTag("library_word_w1").performClick()
+        assertEquals("die Miete", openedWord)
+        assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
+        assertEquals("Mietpreise in Berlin", openedSource)
+    }
+
+    @Test
+    fun bibliothekEmptyStateOffersTheFirstStep() {
+        var exploreOpened = 0
+
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = emptyList(),
+                    savedResources = emptyList(),
+                    dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = { exploreOpened++ }
+                )
+            }
+        }
+
+        compose.onNodeWithText("Der erste Satz zählt.").assertExists()
+        compose.onNodeWithText("Entdecken öffnen →").performClick()
+        assertEquals(1, exploreOpened)
+    }
+
+    @Test
+    fun bibliothekErrorStateKeepsARetryPath() {
+        var retried = 0
+
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = emptyList(),
+                    savedResources = emptyList(),
+                    dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = { retried++ },
+                    errorMessage = "Datenbank nicht erreichbar"
+                )
+            }
+        }
+
+        compose.onNodeWithText("Kein Zugriff auf die Sammlung").assertExists()
+        compose.onNodeWithText("Erneut versuchen →").performClick()
+        assertEquals(1, retried)
+    }
+
+    @Test
+    fun formatLabelsStayGermanAndShort() {
+        assertEquals("Podcast", libraryFormatLabel(GermanResourceFormat.PODCAST))
+        assertEquals("Video", libraryFormatLabel(GermanResourceFormat.VIDEO))
+        assertEquals("Text", libraryFormatLabel(GermanResourceFormat.ARTICLE))
+    }
+}

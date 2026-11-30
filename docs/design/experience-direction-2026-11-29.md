@@ -325,19 +325,18 @@ The layout is calm, organized and progressively revealed.
 
 ## **10. Navigation**
 
-I would redesign the navigation as a minimal five-destination system:
+The shell is a four-destination system (revised 30 Nov 2026 — the owner
+retired the five-tab dock; Coach and Profil became contextual entries):
 
 Heute
 
 Entdecken
 
-Trainieren
+Studio
 
-Coach
+Bibliothek
 
-Profil
-
-The navigation itself remains quiet. When the user enters a reading, listening, speaking or writing experience, it disappears. The activity owns the screen.
+The navigation itself remains quiet. When the user enters a reading, listening, speaking or writing experience, it disappears. The activity owns the screen. Coach opens from the Heute masthead and keeps Heute lit underneath; Profil opens from the same line and takes the whole screen.
 
 # **The actual premium design system**
 
@@ -381,5 +380,5 @@ Concrete calls already made from this direction (29 Nov 2026):
 - Speaking loses the text field and the Antwort button — it becomes a real conversation.
 - Writing feedback moves into the text itself instead of a giant correction box.
 - The word tap becomes the contextual SPRACHENTDECKUNG layer — meaning in context, level, collocations, save to vocabulary.
-- The nav goes quiet and disappears inside reading, listening, speaking and writing. Üben becomes Trainieren.
+- The nav goes quiet and disappears inside reading, listening, speaking and writing. Üben becomes Trainieren (retired 30 Nov 2026: Üben is now Studio, four skill rooms; the curriculum workshop sits behind its tools rail).
 - Colours are exact: Obsidian #111214, Editorial Paper #EEE9DF, Graphite #252528, Antique Gold #D2A452.

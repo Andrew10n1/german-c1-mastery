@@ -3,6 +3,7 @@ package com.example
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -28,10 +29,11 @@ class ThemeSwitchDeviceTest {
 
     @Test
     fun accentSwitchRecomposesOnDevice() {
+        // 30 Nov 2026: Profil left the dock; it is reached from Heute.
         composeRule.waitUntil(timeoutMillis = 30_000) {
-            composeRule.onAllNodesWithTag("nav_profile").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Profil").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("nav_profile").performClick()
+        composeRule.onNodeWithText("Profil").performClick()
         composeRule.onNodeWithTag("style_pill_lagune").performClick()
         val start = System.nanoTime()
         composeRule.waitForIdle()
