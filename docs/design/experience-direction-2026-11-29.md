@@ -1,5 +1,12 @@
 # German C1 Mastery — The Experience Design
 
+## Current implementation reality — 30 Nov 2026
+
+This direction remains the visual target, not a declaration of completed redesign. The app shell is now Heute / Entdecken / Studio / Bibliothek. Studio owns skill entry points; Bibliothek owns saved items. The current source changes are incremental: Heute cover framing/spacing, Entdecken masthead composition, Studio photographic sizing/copy, Bibliothek copy, Article Reader label, Session Player stage/waveform sizing, and app-shell dock visibility. These have not received a full Kotlin build or fresh physical-device screenshot review.
+
+The dock must not cover immersive experiences. The shell visibility logic now checks Article Reader overlay state in addition to focused routes (`467ff19`), but source confirmation is not device confirmation. Acceptance remains: build, screenshot every experience, compare with the reference, inspect route/back behavior, touch targets, accessibility and system insets. Until that evidence exists, mark the visual redesign as **in progress / unverified**, not accepted.
+
+
 **Status: THE GOAL.** This is the governing experience direction for German C1 Mastery (Sonare). Written by Andrew, pasted 29 Nov 2026, adopted as the goal the same day with his instruction: *improve that even further*. The implementation goes considerably further than the mockups below.
 
 **Acceptance:** nothing counts as done until it is seen on a real build next to the reference images. Device screenshots of each experience, compared against this direction.
