@@ -182,7 +182,8 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
     ROUTE_COACH, ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING, ROUTE_PROFILE -> ROUTE_HUB
-    ROUTE_SPEAK, ROUTE_LESESAAL, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
+    ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
 }
 
@@ -617,8 +618,13 @@ fun GermanC1AppRoot(
                             wordLookupState = wordLookupState,
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
-                            onWordTapped = { word, sentence, _, _ ->
-                                viewModel.lookupTappedWord(word, sentence)
+                            onWordTapped = { word, sentence, sourceTitle, sourceUrl ->
+                                viewModel.lookupTappedWord(
+                                    word = word,
+                                    sentence = sentence,
+                                    sourceTitle = sourceTitle,
+                                    sourceUrl = sourceUrl
+                                )
                             },
                             savedWordLemmas = savedWords.map { it.word.lemma }
                         )
