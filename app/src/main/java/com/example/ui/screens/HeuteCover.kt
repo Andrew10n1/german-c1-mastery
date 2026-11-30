@@ -228,6 +228,7 @@ private fun HeaderAction(
             .clip(RoundedCornerShape(4.dp))
             .background(textColor.copy(alpha = 0.08f))
             .clickable(role = Role.Button, onClick = onClick)
+            .testTag("heute_action_${label.lowercase()}")
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
