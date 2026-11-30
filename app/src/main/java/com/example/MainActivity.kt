@@ -339,18 +339,10 @@ fun GermanC1AppRoot(
     // Immersive reading, listening and practice routes own the viewport.
     // The dock must never overlay their controls or content. The article reader
     // is an overlay rather than a route, so its state also participates here.
-    val isImmersiveArticle = articleReaderState !is ArticleReaderUiState.Idle
-    val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
-        currentRoute == ROUTE_EXAM ||
-        currentRoute == ROUTE_PLACEMENT ||
-        currentRoute == ROUTE_PAYWALL ||
-        currentRoute == ROUTE_DEBRIEF ||
-        currentRoute?.startsWith("story/") == true ||
-        currentRoute == ROUTE_LESESAAL ||
-        currentRoute == ROUTE_LISTENING ||
-        currentRoute == ROUTE_WRITING ||
-        currentRoute == ROUTE_SPEAK ||
-        isImmersiveArticle
+    val isFocusedSubScreen = shouldHidePrimaryNavigation(
+        route = currentRoute,
+        articleReaderActive = articleReaderState !is ArticleReaderUiState.Idle
+    )
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -1331,3 +1323,15 @@ fun GermanC1AppRoot(
         }
     }
 }
+/** True when an immersive flow owns the viewport and primary navigation must not overlay it. */
+internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Boolean): Boolean =
+    articleReaderActive || route?.startsWith("session") == true ||
+        route == ROUTE_EXAM ||
+        route == ROUTE_PLACEMENT ||
+        route == ROUTE_PAYWALL ||
+        route == ROUTE_DEBRIEF ||
+        route?.startsWith("story/") == true ||
+        route == ROUTE_LESESAAL ||
+        route == ROUTE_LISTENING ||
+        route == ROUTE_WRITING ||
+        route == ROUTE_SPEAK
