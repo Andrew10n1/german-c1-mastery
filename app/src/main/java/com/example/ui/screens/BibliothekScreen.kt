@@ -25,6 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -213,6 +217,7 @@ private fun WordsWall(
     onReviewWords: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    var expanded by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -235,12 +240,12 @@ private fun WordsWall(
                     .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
         }
-        words.take(12).forEach { item ->
+        (if (expanded) words else words.take(12)).forEach { item ->
             WordEntry(item = item, onClick = onOpenWord)
         }
         if (words.size > 12) {
             Text(
-                text = "${words.size - 12} weitere Wörter üben →",
+                text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
                 color = palette.primaryAccent,
                 modifier = Modifier
@@ -322,6 +327,7 @@ private fun SourcesIndex(
     onExploreMore: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    var expanded by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
             text = heading,
@@ -330,7 +336,7 @@ private fun SourcesIndex(
             color = palette.primaryAccent,
             modifier = Modifier.padding(top = DsSpace.md)
         )
-        resources.take(10).forEachIndexed { index, resource ->
+        (if (expanded) resources else resources.take(10)).forEachIndexed { index, resource ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -368,6 +374,16 @@ private fun SourcesIndex(
                 )
             }
             Hairline()
+        }
+        if (resources.size > 10) {
+            Text(
+                text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.primaryAccent,
+                modifier = Modifier.heightIn(min = 48.dp)
+                    .clickable(role = Role.Button) { expanded = !expanded }
+                    .padding(top = DsSpace.md)
+            )
         }
         Text(
             text = "Mehr entdecken →",
