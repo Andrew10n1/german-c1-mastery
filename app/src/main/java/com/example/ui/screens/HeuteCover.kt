@@ -114,22 +114,9 @@ internal fun HeuteCover(
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = "COACH",
+                    text = "LANGUAGES FOR REAL LIFE",
                     style = DsKickerStyle,
-                    color = ivory.copy(alpha = 0.9f),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onOpenCoach)
-                        .padding(horizontal = 10.dp, vertical = 14.dp)
-                )
-                Text(
-                    text = "PROFIL",
-                    style = DsKickerStyle,
-                    color = ivory.copy(alpha = 0.9f),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onOpenProfile)
-                        .padding(start = 10.dp, top = 14.dp, bottom = 14.dp)
+                    color = ivory.copy(alpha = 0.72f)
                 )
             }
             Text(
@@ -139,7 +126,7 @@ internal fun HeuteCover(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(188.dp))
+            Spacer(modifier = Modifier.height(148.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
@@ -171,11 +158,11 @@ internal fun HeuteCover(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(50))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(brass)
                     .clickable(role = Role.Button, onClick = onAction)
                     .testTag("start_session_btn")
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
