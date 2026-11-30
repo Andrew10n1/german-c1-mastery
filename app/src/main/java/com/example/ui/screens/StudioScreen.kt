@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,10 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -103,12 +100,12 @@ fun StudioScreen(
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                     ),
-                    color = Color(0xFFF7F1E6)
+                    color = palette.imprintStageText
                 )
                 Text(
                     "Am Tisch, im Café. Ein echtes Gespräch.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFFD8CCB6)
+                    color = palette.imprintStageSubtext
                 )
             }
             Row(
@@ -130,7 +127,7 @@ fun StudioScreen(
                         .background(palette.goldAccent),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("→", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF121010))
+                    Text("→", style = MaterialTheme.typography.headlineSmall, color = palette.onPrimaryAccent)
                 }
             }
         }
@@ -158,7 +155,7 @@ fun StudioScreen(
                     ),
                     color = Color(0xFFF7F1E6)
                 )
-                Waveform(color = palette.goldAccent)
+                Text("ORIGINALTON · TRANSKRIPT", style = DsKickerStyle, color = palette.goldAccent)
                 Text(
                     "Erst die Stimme, dann der Text.",
                     style = MaterialTheme.typography.bodySmall,
@@ -280,6 +277,7 @@ private fun Plate(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit
 ) {
+    val palette = LocalVibePalette.current
     val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(20.dp)
     Box(
         modifier = modifier
@@ -301,9 +299,9 @@ private fun Plate(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color(0x33121010),
-                        0.5f to Color(0x66121010),
-                        1f to Color(0xEB121010)
+                        0f to palette.imprintStageBg.copy(alpha = 0.20f),
+                        0.5f to palette.imprintStageBg.copy(alpha = 0.50f),
+                        1f to palette.imprintStageBg.copy(alpha = 0.94f)
                     )
                 )
         )
@@ -311,36 +309,11 @@ private fun Plate(
         Text(
             text = credit,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-            color = Color(0xB3F7F1E6),
+            color = palette.imprintStageText.copy(alpha = 0.72f),
             modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
         )
     }
 }
-
-@Composable
-private fun Waveform(color: Color) {
-    val pattern = listOf(
-        0.28f, 0.55f, 0.82f, 0.44f, 0.66f, 0.96f, 0.38f, 0.74f, 0.52f, 0.88f,
-        0.34f, 0.62f, 0.9f, 0.46f, 0.7f, 0.56f, 0.84f, 0.4f, 0.6f, 0.94f,
-        0.32f, 0.72f, 0.5f, 0.86f, 0.42f, 0.64f, 0.92f, 0.36f, 0.58f, 0.78f
-    )
-    Canvas(modifier = Modifier.fillMaxWidth().height(38.dp)) {
-        val step = size.width / pattern.size
-        val stroke = (step * 0.42f).coerceAtLeast(2f)
-        pattern.forEachIndexed { index, value ->
-            val barHeight = value * size.height
-            val x = index * step + step / 2f
-            drawLine(
-                color = color.copy(alpha = 0.35f + value * 0.45f),
-                start = Offset(x, (size.height - barHeight) / 2f),
-                end = Offset(x, (size.height + barHeight) / 2f),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round
-            )
-        }
-    }
-}
-
 
 @Composable
 private fun ToolRow(
