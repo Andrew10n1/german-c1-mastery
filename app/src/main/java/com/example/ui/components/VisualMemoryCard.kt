@@ -90,6 +90,13 @@ fun VisualMemoryCard(
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.imprintStageText
             )
+            card.sourceTitle?.takeIf { it.isNotBlank() }?.let { source ->
+                Text(
+                    text = "GESPEICHERT AUS · $source",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
             // Drawn scene anchor: a deterministic mini-visual per word, so the recall
             // cue is a picture, not just typography.
             androidx.compose.foundation.Canvas(

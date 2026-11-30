@@ -68,8 +68,8 @@ class SavedWordSessionInjectionTest {
         registerDe = "gehoben",
         exampleDe = "Der Erhalt der Waelder ist wichtig.",
         contextSentence = "Der Erhalt der Waelder ist wichtig.",
-        sourceTitle = "Testquelle",
-        sourceUrl = null,
+        sourceTitle = "Deutschlandfunk",
+        sourceUrl = "https://www.deutschlandfunk.de/article",
         provenance = "AI_CONTEXTUAL_GLOSS_V1",
         createdAt = 1L
     )

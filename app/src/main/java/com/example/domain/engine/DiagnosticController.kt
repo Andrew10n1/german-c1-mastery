@@ -1023,7 +1023,8 @@ class DiagnosticController(
     private fun projectAuthenticArticleLesson(
         lesson: com.example.data.local.AuthenticLessonEntity,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
-        learningObservations: List<LearningObservationEntity>
+        learningObservations: List<LearningObservationEntity>,
+        orderedSrs: List<PrioritizedSrsCard>
     ): List<DailySessionBeat> {
         val config = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull() ?: return emptyList()
         val produceStageId = lesson.lessonId + "_stage_" + SessionPhase.PRODUCE.ordinal
@@ -1115,6 +1116,49 @@ class DiagnosticController(
                     anchorImageCreditDe = payload.optString("anchorImageCreditDe").ifBlank { null }
                 )
             }.toList()
+
+        // Saved words keep the source title/URL from the native article reader.
+        // Only reviews tied to this exact article enter its Retain phase.
+        val articleUrl = lesson.sourceUrl.trimEnd('/')
+        val sourceLinkedCards = orderedSrs.filter { entry ->
+            entry.card.sourceUrl?.trimEnd('/') == articleUrl
+        }.take(3)
+        val retainBeat = if (sourceLinkedCards.isEmpty()) {
+            emptyList()
+        } else {
+            val averageRetrievability = sourceLinkedCards.map { it.retrievabilityPercent }.average().toFloat()
+            val lapseCount = sourceLinkedCards.sumOf { it.state?.lapses ?: 0 }
+            listOf(
+                DailySessionBeat(
+                    id = "beat_${lesson.lessonId}_source_srs",
+                    sectorNumber = SessionPhase.RETAIN.ordinal + 1,
+                    beatType = DailyBeatType.SRS_VOCAB_BURST,
+                    title = "Wortschatz aus deinem Artikel",
+                    controllerReason = "${sourceLinkedCards.size} gespeicherte Ausdrücke aus ${lesson.sourceTitle} · fällige Wiederholung",
+                    estimatedMinutes = 3,
+                    targetPillar = sourceLinkedCards.first().card.pillar,
+                    evPerMinute = 14f + ((92f - averageRetrievability).coerceAtLeast(0f) * 0.24f) + lapseCount * 3.4f,
+                    adaptation = BeatAdaptationSpec(
+                        adaptationBadge = "RETENTION · DEINE QUELLE",
+                        modifiedConstraintDe = "Rufe zuerst Bedeutung und Verwendung aus dem Gedächtnis ab. Bilde danach einen neuen Satz, bevor du die Karte bewertest.",
+                        targetLatencySeconds = 5,
+                        recommendedAudioRate = 1f,
+                        scaffoldingLevel = 1
+                    ),
+                    srsCards = sourceLinkedCards,
+                    authenticLessonId = lesson.lessonId,
+                    authenticLessonStageOrdinal = SessionPhase.RETAIN.ordinal,
+                    sessionPhase = SessionPhase.RETAIN,
+                    sessionProfileId = SessionProfile.READING.id,
+                    sessionObjectiveDe = objective,
+                    sessionAnchorId = sourceId,
+                    sourceLinkedAnchorId = sourceId,
+                    sourceProvenanceDe = "Gespeicherter Wortschatz aus ${lesson.sourceTitle}",
+                    playableDurationSeconds = 180
+                )
+            )
+        }
+        return articleStages + retainBeat
     }
 
     private fun projectAuthenticLesson(
@@ -1123,10 +1167,11 @@ class DiagnosticController(
         weakPillars: Set<C1Pillar>,
         day: Long,
         requestedMinutes: Int,
-        learningObservations: List<LearningObservationEntity>
+        learningObservations: List<LearningObservationEntity>,
+        orderedSrs: List<PrioritizedSrsCard>
     ): List<DailySessionBeat> {
         if (lesson?.provenance == "AUTHENTIC_ARTICLE") {
-            return projectAuthenticArticleLesson(lesson, stages, learningObservations)
+            return projectAuthenticArticleLesson(lesson, stages, learningObservations, orderedSrs)
         }
         val mission = lesson?.let { stored ->
             curriculum.getAuthenticListeningMissions().firstOrNull { it.id == stored.resourceId }
@@ -1895,7 +1940,7 @@ class DiagnosticController(
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
-                config.dailyGoalMinutes, learningObservations
+                config.dailyGoalMinutes, learningObservations, orderedSrs
             ),
             evpmMultipliers = evpmCalibration.multipliersByBeatType,
             completedDiscussionTopicIds = completedDiscussionTopicIds

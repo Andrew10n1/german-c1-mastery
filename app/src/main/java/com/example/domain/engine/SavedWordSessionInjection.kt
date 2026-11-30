@@ -41,7 +41,9 @@ object SavedWordSessionInjection {
         trapWarning = "",
         visualHint = word.meaningDe,
         diagramType = VisualDiagramType.COLLOCATION_NETWORK,
-        isAiGenerated = false
+        isAiGenerated = false,
+        sourceTitle = word.sourceTitle.takeIf { it.isNotBlank() },
+        sourceUrl = word.sourceUrl
     )
 
     fun practiceCards(words: List<SavedWordSenseEntity>): List<C1VocabCard> =

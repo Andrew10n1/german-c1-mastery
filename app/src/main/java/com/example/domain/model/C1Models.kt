@@ -251,7 +251,10 @@ data class C1VocabCard(
     val trapWarning: String,
     val visualHint: String,
     val diagramType: VisualDiagramType,
-    val isAiGenerated: Boolean = false
+    val isAiGenerated: Boolean = false,
+    /** Origin retained when this card comes from learner-saved vocabulary. */
+    val sourceTitle: String? = null,
+    val sourceUrl: String? = null
 )
 
 data class WritingTransformation(
