@@ -61,13 +61,6 @@ jobs:
               -Pkotlin.incremental=false \
               -Dorg.gradle.caching=false -Dorg.gradle.configuration-cache=false
       - run:
-          name: Emulator screenshots
-          no_output_timeout: 20m
-          command: bash scripts/ci-screens.sh sonare-ci-955e0c374a1ad6e6 || true
-      - store_artifacts:
-          path: /tmp/shots
-          destination: shots
-      - run:
           name: Report failure tail
           when: on_fail
           command: |
@@ -79,8 +72,43 @@ jobs:
       - store_artifacts:
           path: app/build/outputs/apk/debug
           destination: apk
+      - persist_to_workspace:
+          root: .
+          paths:
+            - app/build/outputs/apk/debug
+
+  emulator-shots:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      - run:
+          name: JDK and SDK tools
+          command: |
+            sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless unzip
+            export ANDROID_HOME=$HOME/android-sdk
+            mkdir -p $ANDROID_HOME/cmdline-tools
+            curl -sL -o /tmp/cmd.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q /tmp/cmd.zip -d $ANDROID_HOME/cmdline-tools
+            mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
+            echo "export ANDROID_HOME=$ANDROID_HOME" >> $BASH_ENV
+            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+            $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;36.0.0'
+      - run:
+          name: Emulator screenshots
+          no_output_timeout: 25m
+          command: bash scripts/ci-screens.sh sonare-ci-955e0c374a1ad6e6 || true
+      - store_artifacts:
+          path: /tmp/shots
+          destination: shots
 
 workflows:
   debug-apk:
     jobs:
       - build-debug-apk
+      - emulator-shots:
+          requires:
+            - build-debug-apk
