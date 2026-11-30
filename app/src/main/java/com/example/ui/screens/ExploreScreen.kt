@@ -196,10 +196,6 @@ fun ExploreScreen(
     sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
     onTranslateSentence: () -> Unit = {},
     onSpeakWord: ((String) -> Unit)? = null,
-    // (Entdecken nav, 29 Nov 2026.) Reports whether a full-screen overlay
-    // (study card, audio sheet, article reader) is open, so the host can
-    // hide the dock over these focus surfaces.
-    onOverlayOpenChange: (Boolean) -> Unit = {},
     /** Resource selected in Bibliothek; opened once after Entdecken is composed. */
     resourceToOpen: GermanLearningResource? = null,
     onResourceOpenConsumed: () -> Unit = {},
@@ -218,13 +214,6 @@ fun ExploreScreen(
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
     var audioSheetResource by remember { mutableStateOf<GermanLearningResource?>(null) }
-    // (Entdecken nav, 29 Nov 2026.) The study card / audio sheet / article
-    // reader are full-screen focus surfaces, but the dock stayed visible and
-    // tappable over them — a tap meant for the card could land on Coach.
-    // Report overlay state so the host hides the dock while one is open.
-    val overlayOpen = studyResource != null || audioSheetResource != null ||
-        articleReaderState != com.example.ui.ArticleReaderUiState.Idle
-    LaunchedEffect(overlayOpen) { onOverlayOpenChange(overlayOpen) }
     val completedUrls = state.completedUrls
     val lazyListState = rememberLazyListState()
 

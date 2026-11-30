@@ -286,12 +286,6 @@ fun GermanC1AppRoot(
     // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
     // screens too — the dock must not stay visible (and navigable) mid-exam
     // or mid-purchase.
-    // (Entdecken nav, 29 Nov 2026.) The same rule covers Entdecken's
-    // full-screen overlays (study card, audio sheet, article reader):
-    // they are focus surfaces, but they are not routes, so the route-based
-    // check above never hid the dock over them — a tap meant for the card
-    // could land on Coach. ExploreScreen reports overlay state up.
-    var exploreOverlayOpen by remember { mutableStateOf(false) }
     // One-shot handoff when a saved source is opened from Bibliothek.
     var pendingExploreResource by remember {
         mutableStateOf<com.example.data.resource.GermanLearningResource?>(null)
@@ -572,7 +566,6 @@ fun GermanC1AppRoot(
                             state = exploreUiState,
                             interestTopics = contentInterests,
                             onRefresh = viewModel::refreshExploreResources,
-                            onOverlayOpenChange = { exploreOverlayOpen = it },
                             resourceToOpen = pendingExploreResource,
                             onResourceOpenConsumed = { pendingExploreResource = null },
                             onToggleSave = viewModel::toggleSaveResource,
