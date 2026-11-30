@@ -89,4 +89,25 @@ class MascotTypingTest {
         compose.onNodeWithText("fun main() { }").assertIsDisplayed()
         compose.onNodeWithTag("mascot_typing").assertIsDisplayed()
     }
+
+    @Test
+    fun mascotTyping_completesTheLineWhenReducedMotionTurnsOnMidType() {
+        // N-B-02: the typing effect lived inside an `if (!reducedMotion)`, so
+        // turning reduced motion on cancelled the loop and froze the line
+        // half-typed. The effect is hoisted now and pins the full line.
+        val reducedMotion = androidx.compose.runtime.mutableStateOf(false)
+        compose.setContent {
+            CompositionLocalProvider(LocalReducedMotion provides reducedMotion.value) {
+                GermanC1Theme { MascotTyping() }
+            }
+        }
+
+        compose.mainClock.advanceTimeBy(300)
+        compose.onNodeWithText("fun main() { }", substring = false).assertDoesNotExist()
+
+        compose.runOnUiThread { reducedMotion.value = true }
+        compose.mainClock.advanceTimeBy(32)
+
+        compose.onNodeWithText("fun main() { }").assertIsDisplayed()
+    }
 }
