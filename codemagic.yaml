@@ -40,15 +40,7 @@ workflows:
           # (Gradle + Kotlin FIR sharing one JVM on an 8-12 GB M2). Split the heaps:
           # small Gradle JVM, separate Kotlin daemon with its own 5g heap and the
           # throughput GC, no parallel workers, no incremental/caching overhead.
-          # Experiment (30 Nov 2026, build #4 OOM'd in K2 FirDataFlowAnalyzer after
-          # 21 min): force K1 (-language-version 1.9) through an init script so
-          # normal builds and build files stay untouched. Expected to either use far
-          # less memory or fail fast; either result is informative.
-          printf '%s\n' "allprojects {" \
-            "  tasks.matching { it.class.name.contains('KotlinCompile') }.configureEach { t ->" \
-            "    t.compilerOptions.freeCompilerArgs.addAll('-language-version', '1.9')" \
-            "  }" "}" > /tmp/k1.init.gradle
-          ./gradlew --no-daemon assembleDebug -I /tmp/k1.init.gradle \
+          ./gradlew --no-daemon assembleDebug \
             -Dorg.gradle.jvmargs="-Xmx1g -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" \
             -Pkotlin.compiler.execution.strategy=daemon \
             -Pkotlin.daemon.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" \
