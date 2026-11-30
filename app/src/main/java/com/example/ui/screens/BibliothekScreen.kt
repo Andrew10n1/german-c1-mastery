@@ -250,7 +250,7 @@ private fun WordsWall(
                 color = palette.primaryAccent,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClick = onReviewWords)
+                    .clickable(role = Role.Button) { expanded = !expanded }
                     .padding(top = DsSpace.md)
             )
         }
