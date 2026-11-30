@@ -50,8 +50,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
@@ -2062,8 +2064,12 @@ internal fun renderVisualProductionBeat(
                     // corrected text (result.upgradedText) is deliberately
                     // never shown: the AI teaches revision, not replacement.
                     // An open Column, not a card: no chrome around feedback.
+                    // §7 a11y (30 Nov 2026, Instinct): TalkBack announces the
+                    // arrived feedback.
                     Column(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics { liveRegion = LiveRegionMode.Polite },
                         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                     ) {
                         // Delegated (remember) properties can't be smart-cast; capture values into locals.
