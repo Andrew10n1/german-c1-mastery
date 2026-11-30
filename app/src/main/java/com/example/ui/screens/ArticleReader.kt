@@ -633,7 +633,7 @@ fun ArticleReaderOverlay(
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                         ) {
                             Text(
-                                text = "LESEFORTSCHRITT",
+                                text = "IM TEXT",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.textSecondary,
                                 maxLines = 1,
