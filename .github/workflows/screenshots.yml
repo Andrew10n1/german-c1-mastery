@@ -74,7 +74,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Make Gradle wrapper executable
-        shell: bash
+        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
         run: chmod +x gradlew
 
       - name: Restore Robolectric jar cache
@@ -91,7 +91,7 @@ jobs:
 
       - name: Run pilot stage screenshot tests
         id: pilot
-        shell: bash
+        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
         env:
           BEAT_SCREENSHOTS: "1"
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
@@ -103,7 +103,7 @@ jobs:
       - name: Run legacy beat card screenshot tests
         id: legacy
         if: always()
-        shell: bash
+        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
         env:
           BEAT_SCREENSHOTS: "1"
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
@@ -154,7 +154,7 @@ jobs:
 
       - name: Enforce test outcomes
         if: always()
-        shell: bash
+        shell: C:\Program Files\Git\bin\bash.exe --noprofile --norc -eo pipefail {0}
         run: |
           echo "pilot=${{ steps.pilot.outcome }} legacy=${{ steps.legacy.outcome }} visual=${{ steps.visual_regression.outcome }}"
           if [ "${{ steps.pilot.outcome }}" != "success" ] || [ "${{ steps.legacy.outcome }}" != "success" ] || [ "${{ steps.visual_regression.outcome }}" != "success" ]; then
