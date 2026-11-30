@@ -335,12 +335,21 @@ fun GermanC1AppRoot(
     // sub-screen): only true focus flows (session, exam, placement, debrief,
     // paywall, story) hide the dock; Sprechen, Hören, Schreiben, Profil,
     // the article reader and Entdecken overlays keep the four tabs.
+    // Immersive reading, listening and practice routes own the viewport.
+    // The dock must never overlay their controls or content. The article reader
+    // is an overlay rather than a route, so its state also participates here.
+    val isImmersiveArticle = articleReaderState !is ArticleReaderUiState.Idle
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
         currentRoute == ROUTE_EXAM ||
         currentRoute == ROUTE_PLACEMENT ||
         currentRoute == ROUTE_PAYWALL ||
         currentRoute == ROUTE_DEBRIEF ||
-        currentRoute?.startsWith("story/") == true
+        currentRoute?.startsWith("story/") == true ||
+        currentRoute == ROUTE_LESESAAL ||
+        currentRoute == ROUTE_LISTENING ||
+        currentRoute == ROUTE_WRITING ||
+        currentRoute == ROUTE_SPEAK ||
+        isImmersiveArticle
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
