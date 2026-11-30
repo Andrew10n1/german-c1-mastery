@@ -646,7 +646,7 @@ fun GermanC1AppRoot(
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
                             onRetry = viewModel::refreshExploreResources,
                             isLoading = exploreUiState.isLoading,
-                            errorMessage = exploreUiState.error
+                            errorMessage = exploreUiState.error.takeIf { exploreUiState.report == null }
                         )
                         WordMeaningSheet(
                             state = wordLookupState,
