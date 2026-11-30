@@ -58,7 +58,7 @@ class MainActivityNavigationTest {
 
     @Test
     fun practiceSubScreensKeepStudioSelected() {
-        listOf(ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_LESESAAL, ROUTE_WRITING, ROUTE_UBEN, ROUTE_EXAM)
+        listOf(ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_UBEN, ROUTE_EXAM)
             .forEach { route ->
                 assertEquals(route, ROUTE_STUDIO, dockRouteFor(route))
             }
@@ -67,7 +67,7 @@ class MainActivityNavigationTest {
 
     @Test
     fun reselectingAnActiveDockBranchReturnsToItsRoot() {
-        listOf(ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_LESESAAL, ROUTE_WRITING, ROUTE_UBEN, ROUTE_EXAM)
+        listOf(ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_UBEN, ROUTE_EXAM)
             .forEach { route ->
                 assertEquals(ROUTE_STUDIO, dockRouteFor(route))
                 assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
@@ -75,6 +75,12 @@ class MainActivityNavigationTest {
         assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
+    }
+
+    @Test
+    fun lesesaalBelongsToBibliothekAndReturnsToItsRoot() {
+        assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_LESESAAL, ROUTE_BIBLIOTHEK))
     }
 
     @Test
