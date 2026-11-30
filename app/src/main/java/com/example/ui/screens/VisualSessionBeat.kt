@@ -1249,10 +1249,37 @@ internal fun renderVisualLessonBeat(
             }
         }
         val glosses = unit?.content?.readingGlosses.orEmpty()
+        // Authentic-content-first (owner directive, 1 Dec 2026): the unit's verified
+        // authentic source leads; the AI passage below becomes labeled support.
+        val anchor = remember(unit?.id) {
+            unit?.id?.let {
+                C1CurriculumRepository.getInstance(
+                    androidx.compose.ui.platform.LocalContext.current.applicationContext
+                ).getAuthenticAnchor(it)
+            }
+        }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
+            if (anchor != null) {
+                com.example.ui.components.AuthenticAnchorCard(
+                    anchor = anchor,
+                    accent = pillarColor,
+                    onOpenOriginal = {
+                        onOpenLessonArticle(
+                            com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId)
+                        )
+                    }
+                )
+                com.example.ui.components.SourceVocabularySection(anchor = anchor, accent = pillarColor)
+                Text(
+                    com.example.ui.components.AI_LERNTEXT_LABEL,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("ai_lerntext_label")
+                )
+            }
             if (retrievalMode && showText) questionBlock()
             ReadingContext(
                 kicker = "LESEN · ${passage.wordCount} WÖRTER · ≈${((passage.wordCount + 119) / 120).coerceAtLeast(1)} MIN · ${passage.textType}",
@@ -1318,6 +1345,20 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             )
+            if (anchor != null && anchor.comprehension.isNotEmpty()) {
+                com.example.ui.components.SourceComprehensionSection(
+                    anchor = anchor,
+                    accent = pillarColor,
+                    onFinished = { firstChoice, total ->
+                        onRecordReadingResult(
+                            "unit_anchor_quiz_${anchor.unitId}",
+                            beat.targetPillar,
+                            firstChoice,
+                            total
+                        )
+                    }
+                )
+            }
             // Visual support (28 Nov 2026, completion run): the argument map
             // and text structure for the passage on stage, derived at runtime
             // from the passage text itself (DiscourseMarkers, 47-entry

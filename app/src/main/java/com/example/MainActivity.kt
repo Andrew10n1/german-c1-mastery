@@ -629,7 +629,10 @@ fun GermanC1AppRoot(
                                     sourceUrl = sourceUrl
                                 )
                             },
-                            savedWordLemmas = savedWords.map { it.word.lemma }
+                            savedWordLemmas = savedWords.map { it.word.lemma },
+                            // Authentic unit anchors open in the native reader
+                            // overlay rendered just below this route.
+                            onOpenAnchor = { resourceId -> viewModel.openLessonArticle(resourceId) }
                         )
                     }
 

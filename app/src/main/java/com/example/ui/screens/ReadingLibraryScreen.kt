@@ -113,7 +113,12 @@ private sealed interface LibraryUiState {
     data object Loading : LibraryUiState
     data object Empty : LibraryUiState
     data class Error(val message: String) : LibraryUiState
-    data class Ready(val passages: List<C1ReadingPassage>) : LibraryUiState
+    data class Ready(
+        val passages: List<C1ReadingPassage>,
+        // Authentic-content-first (1 Dec 2026): verified unit anchors lead the
+        // library; the AI practice texts stay listed below, explicitly labeled.
+        val anchors: List<com.example.domain.model.AuthenticReadingAnchor> = emptyList()
+    ) : LibraryUiState
 }
 
 @Composable
@@ -124,7 +129,9 @@ fun ReadingLibraryScreen(
     onWordTapped: (word: String, sentence: String, sourceTitle: String, sourceUrl: String?) -> Unit,
     savedWordLemmas: List<String> = emptyList(),
     modifier: Modifier = Modifier,
-    passagesOverride: List<C1ReadingPassage>? = null
+    passagesOverride: List<C1ReadingPassage>? = null,
+    // Opens a unit's authentic anchor in the native article reader overlay.
+    onOpenAnchor: (resourceId: String) -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
     // Reduced motion is read once here (directive §5.3): every animation
@@ -143,9 +150,13 @@ fun ReadingLibraryScreen(
         initialValue = LibraryUiState.Loading, retryKey
     ) {
         try {
-            val passages = passagesOverride
-                ?: C1CurriculumRepository.getInstance(libraryAppContext).getReadingPassages()
-            value = if (passages.isEmpty()) LibraryUiState.Empty else LibraryUiState.Ready(passages)
+            val repo = C1CurriculumRepository.getInstance(libraryAppContext)
+            val passages = passagesOverride ?: repo.getReadingPassages()
+            val anchors = if (passagesOverride == null) repo.getAllAuthenticAnchors()
+                .filter { it.availability != com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED }
+            else emptyList()
+            value = if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty
+            else LibraryUiState.Ready(passages, anchors)
         } catch (error: Exception) {
             value = LibraryUiState.Error(error.localizedMessage ?: "Bibliothek konnte nicht geladen werden.")
         }
@@ -231,11 +242,37 @@ fun ReadingLibraryScreen(
                                 actionLabel = "Alle Domänen zeigen",
                                 onAction = { selectedDomain = null }
                             )
-                            else -> filtered.forEach { passage ->
-                                PassageCard(
-                                    passage = passage,
-                                    onOpen = { openPassageId = passage.id }
-                                )
+                            else -> {
+                                if (state.anchors.isNotEmpty() && selectedDomain == null) {
+                                    Text(
+                                        "AUTHENTISCHE QUELLEN · VERLAGSTEXTE DER EINHEITEN",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.primaryAccent,
+                                        modifier = Modifier.testTag("lesesaal_anchor_header")
+                                    )
+                                    state.anchors.forEach { anchor ->
+                                        AnchorListCard(
+                                            anchor = anchor,
+                                            onOpen = {
+                                                onOpenAnchor(
+                                                    com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId)
+                                                )
+                                            }
+                                        )
+                                    }
+                                    Text(
+                                        com.example.ui.components.AI_LERNTEXT_LABEL + " · ÜBUNGSMATERIAL",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = palette.textSecondary,
+                                        modifier = Modifier.testTag("lesesaal_ai_header")
+                                    )
+                                }
+                                filtered.forEach { passage ->
+                                    PassageCard(
+                                        passage = passage,
+                                        onOpen = { openPassageId = passage.id }
+                                    )
+                                }
                             }
                         }
                     } else {
@@ -762,5 +799,66 @@ private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
             actionLabel = "Erneut versuchen",
             onAction = onRetry
         )
+    }
+}
+
+/** Compact list row for a unit's verified authentic source (1 Dec 2026 directive). */
+@Composable
+private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnchor, onOpen: () -> Unit) {
+    val palette = LocalVibePalette.current
+    DsCard(
+        onClick = onOpen,
+        modifier = Modifier.testTag("anchor_card_${anchor.unitId}")
+    ) {
+        Row(verticalAlignment = Alignment.Top) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(72.dp)
+                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+            )
+            Spacer(Modifier.width(DsSpace.md))
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Text(
+                    text = "AUTHENTISCH · ${anchor.primary.publisher.uppercase()}",
+                    style = DsKickerStyle,
+                    color = palette.accentFor(DsMood.PRIMARY),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = anchor.primary.title,
+                    style = DsArticleTitle,
+                    color = palette.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = buildString {
+                        anchor.primary.publishedAt?.let { append(it).append(" · ") }
+                        if (anchor.primary.wordCount > 0) append("≈${anchor.primary.wordCount} Wörter · ")
+                        append(
+                            when (anchor.availability) {
+                                com.example.domain.model.AuthenticAnchorAvailability.VERIFIED -> "In der App lesbar"
+                                com.example.domain.model.AuthenticAnchorAvailability.PARTIAL -> "Auszug in der App"
+                                com.example.domain.model.AuthenticAnchorAvailability.PAYWALLED -> "Beim Anbieter"
+                                com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED -> "In Kuratierung"
+                            }
+                        )
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+                if (anchor.summaryDe.isNotBlank()) {
+                    Text(
+                        text = anchor.summaryDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
     }
 }
