@@ -17,6 +17,7 @@ import com.example.R
 import com.example.data.local.AppDatabase
 import com.example.data.settings.contentDataStore
 import kotlinx.coroutines.flow.first
+import java.io.IOException
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
@@ -26,7 +27,13 @@ class LearningReminderWorker(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
-        val prefs = appContext.contentDataStore.data.first()
+        // N-C-01: a corrupt preferences file throws here and turned the whole
+        // reminder run into a failure; retry instead of giving up.
+        val prefs = try {
+            appContext.contentDataStore.data.first()
+        } catch (error: IOException) {
+            return Result.retry()
+        }
         val config = NotificationPreferences(
             remindersEnabled = prefs[com.example.data.settings.ContentPrefs.REMINDERS_ENABLED] ?: true,
             reminderHour = prefs[com.example.data.settings.ContentPrefs.REMINDER_HOUR] ?: 19,
@@ -83,14 +90,16 @@ class LearningReminderWorker(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val bodyText = if (dueReviews > 0) {
+        val bodyText = if (dueReviews > 1) {
             "$dueReviews Wiederholungen sind fällig — heute ein Impuls, kein Druck."
+        } else if (dueReviews == 1) {
+            "1 Wiederholung ist fällig — heute ein Impuls, kein Druck."
         } else {
             "Dein täglicher Sprachfokus steht bereit. Ohne Druck, in deinem Tempo."
         }
         val notification = NotificationCompat.Builder(appContext, channelId)
             .setSmallIcon(R.drawable.ic_reminder_mask)
-            .setContentTitle(if (dueReviews > 0) "Ä · $dueReviews Wiederholungen warten" else "Ä · Dein Tag auf der Bühne")
+            .setContentTitle(if (dueReviews > 1) "Ä · $dueReviews Wiederholungen warten" else if (dueReviews == 1) "Ä · 1 Wiederholung wartet" else "Ä · Dein Tag auf der Bühne")
             .setContentText(bodyText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
             .setContentIntent(pendingIntent)
