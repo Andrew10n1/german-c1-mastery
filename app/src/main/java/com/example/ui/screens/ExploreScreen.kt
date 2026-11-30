@@ -315,11 +315,15 @@ fun ExploreScreen(
                         selected = selectedTopic,
                         onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
                     )
+                    // Quiet editorial index, not a row of nested category controls.
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        item {
+                            Text(text = "AUSGABE 01", style = DsKickerStyle, color = palette.goldAccent)
+                        }
                         items(
                             count = ExploreTab.entries.size,
                             key = { index -> "tab:${ExploreTab.entries[index].name}" }
