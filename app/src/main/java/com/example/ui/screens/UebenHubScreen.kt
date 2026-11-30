@@ -1,7 +1,10 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +27,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.R
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
@@ -200,30 +210,70 @@ fun UebenHubScreen(
             HorizontalDivider(color = palette.borderStroke)
         }
 
-        // Spontaneous speaking is the conversation entry, not a second hero:
-        // a quiet text-led row — the review sentence above stays dominant.
-        Row(
+        // Featured speaking scene: the training hub's one immersive entry point.
+        // Other exercises remain quiet rows so this action has a clear hierarchy.
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .height(248.dp)
+                .clip(RoundedCornerShape(24.dp))
                 .clickable(onClick = onSpontaneousSpeaking)
                 .testTag("uben_spontaneous_speaking")
-                .padding(vertical = DsSpace.xs),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-            verticalAlignment = Alignment.CenterVertically
         ) {
-            DsIconChip(icon = AppIcon.CONVERSATION, mood = DsMood.PRIMARY, size = 48.dp)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Image(
+                painter = painterResource(R.drawable.photo_speak_munich),
+                contentDescription = "Gesprächsszene in einem Münchner Café",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(248.dp)
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(248.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, Color(0xB8000000), Color(0xED111214))
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    "DEIN TRAINING · 01",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.goldAccent
+                )
                 Text(
                     "Spontan sprechen",
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.SemiBold
+                    ),
+                    color = Color(0xFFF7F1E6)
                 )
                 Text(
                     "Ohne Vorbereitung · C1",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFFD8CCB6)
                 )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Szene beginnen",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = Color(0xFFF7F1E6),
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text("↗", style = MaterialTheme.typography.headlineSmall, color = palette.goldAccent)
+                }
             }
         }
 
