@@ -79,6 +79,7 @@ fun FortschrittScreen(
     learningObservations: List<LearningObservationEntity> = emptyList(),
     weeklyProgressReport: WeeklyProgressReport? = null,
     learningInsights: LearningInsightEngine.WeeklyReport? = null,
+    progressionReport: com.example.domain.engine.ProgressionReportEngine.Report? = null,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -97,6 +98,10 @@ fun FortschrittScreen(
             else "Dein echtes Niveau aus bewerteten Antworten.",
             trailing = { StyleCrest(style = accentStyle) }
         )
+
+        // One canonical multi-week progression report. Profile links here
+        // rather than rendering a second, competing progress summary.
+        ProgressionReportSection(progressionReport)
 
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
