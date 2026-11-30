@@ -676,8 +676,16 @@ fun GermanC1AppRoot(
                                 emptyList()
                             },
                             dueReviewCount = controlState?.reviewDueSrsCount ?: 0,
-                            onOpenWord = { word, sentence, _, _ ->
-                                viewModel.lookupTappedWord(word, sentence.orEmpty())
+                            onOpenWord = { word, sentence, sourceTitle, sourceUrl ->
+                                // Preserve the origin metadata from saved vocabulary. It is
+                                // needed by the lookup repository to reconnect a word to
+                                // the article and context where it was collected.
+                                viewModel.lookupTappedWord(
+                                    word = word,
+                                    sentence = sentence.orEmpty(),
+                                    sourceTitle = sourceTitle.orEmpty(),
+                                    sourceUrl = sourceUrl
+                                )
                             },
                             onReviewWords = { openSubScreen(ROUTE_UBEN) },
                             onOpenResource = { resource ->
