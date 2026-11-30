@@ -145,7 +145,7 @@ fun LiveMicrophoneWaveformCanvas(
             color = accentColor.copy(alpha = 0.12f),
             start = Offset(0f, centerY),
             end = Offset(size.width, centerY),
-            strokeWidth = 1f
+            strokeWidth = 1.dp.toPx()
         )
     }
 }
