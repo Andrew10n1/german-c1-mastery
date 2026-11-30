@@ -49,6 +49,12 @@ jobs:
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v6
+        env:
+          # The self-hosted Windows service runs under a restrictive PowerShell
+          # policy. Scope the bypass to this action's child PowerShell process so
+          # setup-python can execute its temporary installer without changing the
+          # machine-wide execution policy.
+          PSExecutionPolicyPreference: Bypass
         with:
           python-version: '3.12'
 
