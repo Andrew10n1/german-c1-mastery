@@ -112,13 +112,13 @@ internal fun HeuteCover(
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = "Ä",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontFamily = SpectralReadingFamily,
-                        fontWeight = FontWeight.SemiBold
-                    ),
-                    color = brass,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp)
+                    text = "PROFIL",
+                    style = DsKickerStyle,
+                    color = ivory.copy(alpha = 0.82f),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button, onClick = onOpenProfile)
+                        .padding(horizontal = 12.dp, vertical = 14.dp)
                 )
             }
             Spacer(modifier = Modifier.height(250.dp))
