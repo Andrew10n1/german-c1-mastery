@@ -614,6 +614,15 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        // Library was permanently empty on fresh installs: its starter
+                        // shelf depends on Explore discovery, but entering Library never
+                        // triggered that discovery. Fetch once on entry, then let the
+                        // StateFlow update this screen. Saved bookmarks remain local.
+                        LaunchedEffect(Unit) {
+                            if (exploreUiState.report == null && !exploreUiState.isLoading) {
+                                viewModel.refreshExploreResources()
+                            }
+                        }
                         BibliothekScreen(
                             savedWords = savedWords,
                             savedResources = exploreUiState.savedResources.ifEmpty {
@@ -635,8 +644,8 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
-                            isLoading = false,
-                            errorMessage = null
+                            isLoading = exploreUiState.isLoading,
+                            errorMessage = exploreUiState.error
                         )
                         WordMeaningSheet(
                             state = wordLookupState,
