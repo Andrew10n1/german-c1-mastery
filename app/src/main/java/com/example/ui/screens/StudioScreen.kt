@@ -67,10 +67,10 @@ fun StudioScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = "STUDIO", style = DsKickerStyle, color = palette.goldAccent)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = "DIE VIER DISZIPLINEN", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Vier Wege.\nDeutsch zu leben.",
+                text = "Sprache entsteht\nim echten Leben.",
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium
@@ -79,11 +79,18 @@ fun StudioScreen(
             )
         }
 
-        // 01 Sprechen: tall, full bleed, round start control.
+        Text(
+            "Wähle eine Disziplin. Jede führt dich in eine andere Art, Deutsch zu erleben.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary,
+            modifier = Modifier.padding(bottom = 4.dp)
+        )
+
+        // Speaking is the studio's lead experience, not a generic menu tile.
         Plate(
             photo = R.drawable.photo_speak_munich,
             credit = "Foto: Bahnfrend · CC BY-SA 4.0",
-            height = 370.dp,
+            height = 390.dp,
             bleed = true,
             description = "Sprechen: Café in München. Szene beginnen",
             onClick = onStartSpeaking,
@@ -131,11 +138,11 @@ fun StudioScreen(
             }
         }
 
-        // 02 Hören: low cinematic band, audio visualization over the water.
+        // Listening uses a wide, lower composition as a contrast to speaking.
         Plate(
             photo = R.drawable.photo_listen_speicherstadt,
             credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
-            height = 190.dp,
+            height = 210.dp,
             bleed = false,
             description = "Hören: Speicherstadt Hamburg bei Nacht",
             onClick = onStartListening,
@@ -163,12 +170,12 @@ fun StudioScreen(
             }
         }
 
-        // 03 Lesen and 04 Schreiben: two staggered tall plates.
+        // Reading and writing are presented as contrasting editorial plates.
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
             Plate(
                 photo = R.drawable.photo_read_dnb,
                 credit = "Foto: Raimond Spekking · CC BY-SA 4.0",
-                height = 300.dp,
+                height = 320.dp,
                 bleed = false,
                 description = "Lesen: Lesesaal der Nationalbibliothek",
                 onClick = onStartReading,
@@ -211,7 +218,7 @@ fun StudioScreen(
                 description = "Schreiben: Fachwerkfassade in Schwäbisch Hall",
                 onClick = onStartWriting,
                 testTag = "studio_start_writing",
-                modifier = Modifier.weight(1f).padding(top = 36.dp)
+                modifier = Modifier.weight(1f).padding(top = 44.dp)
             ) {
                 Column(
                     modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
@@ -235,7 +242,8 @@ fun StudioScreen(
         }
 
         Spacer(Modifier.height(8.dp))
-        Text(text = "WERKZEUGE", style = DsKickerStyle, color = palette.textSecondary)
+        Spacer(Modifier.height(8.dp))
+        Text(text = "DEIN LERNWERKZEUG", style = DsKickerStyle, color = palette.goldAccent)
         Column {
             ToolRow(
                 title = "Wiederholung",
