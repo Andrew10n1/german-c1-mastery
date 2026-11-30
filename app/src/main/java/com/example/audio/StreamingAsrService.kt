@@ -32,6 +32,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.sqrt
 
@@ -458,11 +459,15 @@ class StreamingAsrService : Service() {
             }
 
             // Wait until cancelled initialization/transcription has left JNI
-            // before releasing its native recognizer context.
+            // before releasing its native recognizer context. N-D-03: the joins
+            // are bounded — an unresponsive recognizer used to block this
+            // teardown thread forever and leak the service.
             runCatching {
                 runBlocking {
-                    initialization?.join()
-                    processing?.join()
+                    withTimeoutOrNull(2_000L) {
+                        initialization?.join()
+                        processing?.join()
+                    }
                 }
             }
             runCatching { recognizer?.release() }
