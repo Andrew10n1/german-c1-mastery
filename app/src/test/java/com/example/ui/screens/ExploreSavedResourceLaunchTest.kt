@@ -1,15 +1,16 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
 import com.example.ui.ExploreUiState
 import com.example.ui.theme.GermanC1Theme
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,7 +37,6 @@ class ExploreSavedResourceLaunchTest {
             accessNoteDe = ""
         )
         val consumed = AtomicInteger(0)
-        val overlayOpen = AtomicBoolean(false)
 
         compose.setContent {
             GermanC1Theme {
@@ -52,16 +52,16 @@ class ExploreSavedResourceLaunchTest {
                     onToggleSave = {},
                     isSaved = { false },
                     resourceToOpen = resource,
-                    onResourceOpenConsumed = { consumed.incrementAndGet() },
-                    onOverlayOpenChange = { overlayOpen.set(it) }
+                    onResourceOpenConsumed = { consumed.incrementAndGet() }
                 )
             }
         }
 
         compose.waitUntil(5_000) {
-            consumed.get() == 1 && overlayOpen.get()
+            consumed.get() == 1 &&
+                compose.onAllNodesWithTag("podcast_hero").fetchSemanticsNodes().isNotEmpty()
         }
         assertEquals(1, consumed.get())
-        assertTrue("The saved podcast did not open an in-app overlay", overlayOpen.get())
+        compose.onNodeWithTag("podcast_hero").assertExists()
     }
 }
