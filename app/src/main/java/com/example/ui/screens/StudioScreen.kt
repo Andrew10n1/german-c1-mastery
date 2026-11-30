@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -46,7 +45,7 @@ import com.example.ui.theme.SpectralReadingFamily
  * Studio, rebuilt from the overhaul brief (30 Nov 2026, Instinct; UNVERIFIED
  * until a build installs): four rooms, each a photograph with its own
  * composition: Sprechen full-width and tall with a round start control,
- * Hören a low cinematic band with the waveform, Lesen and Schreiben two
+ * Hören a low cinematic band with the audio visualization, Lesen and Schreiben two
  * staggered tall plates. Tools (review, exam, curriculum) are three ruled
  * lines at the foot. Signature and callbacks are unchanged. Photo credits
  * are shown on each plate and recorded in res/raw/credits.md §1a.
@@ -118,7 +117,7 @@ fun StudioScreen(
                 Text(
                     "Szene beginnen",
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = Color(0xFFF7F1E6)
+                    color = palette.imprintStageText
                 )
                 Box(
                     modifier = Modifier
@@ -132,7 +131,7 @@ fun StudioScreen(
             }
         }
 
-        // 02 Hören: low cinematic band, waveform over the water.
+        // 02 Hören: low cinematic band, audio visualization over the water.
         Plate(
             photo = R.drawable.photo_listen_speicherstadt,
             credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
@@ -153,13 +152,13 @@ fun StudioScreen(
                     style = MaterialTheme.typography.displaySmall.copy(
                         fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                     ),
-                    color = Color(0xFFF7F1E6)
+                    color = palette.imprintStageText
                 )
                 Text("ORIGINALTON · TRANSKRIPT", style = DsKickerStyle, color = palette.goldAccent)
                 Text(
                     "Erst die Stimme, dann der Text.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFD8CCB6)
+                    color = palette.imprintStageSubtext
                 )
             }
         }
@@ -186,12 +185,12 @@ fun StudioScreen(
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                         ),
-                        color = Color(0xFFF7F1E6)
+                        color = palette.imprintStageText
                     )
                     Text(
                         text = readingPassageTitle ?: "Der Text, der heute zählt",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFD8CCB6),
+                        color = palette.imprintStageSubtext,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -199,7 +198,7 @@ fun StudioScreen(
                         Text(
                             "$readingPassageWordCount Wörter",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFB5A893)
+                            color = palette.imprintStageSubtext
                         )
                     }
                 }
@@ -224,12 +223,12 @@ fun StudioScreen(
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                         ),
-                        color = Color(0xFFF7F1E6)
+                        color = palette.imprintStageText
                     )
                     Text(
                         "Ein Entwurf. Eine Korrektur.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFD8CCB6)
+                        color = palette.imprintStageSubtext
                     )
                 }
             }
