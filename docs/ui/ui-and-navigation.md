@@ -1,6 +1,14 @@
 # UI and navigation
 
 
+## Update — 30 Nov 2026 (Sonare first-run introduction)
+
+- `SonareWelcomeScreen` is now the one-time first-run entry for a normal launch. It is a single cinematic brand introduction with one action, not a questionnaire or account setup wizard; pressing it records only a local `welcome_completed` preference.
+- A cold-start reminder deep link bypasses the introduction so the requested destination is not hidden behind onboarding.
+- After the introduction, the app opens Heute. The previous note that onboarding was deleted is historical and is superseded by this lightweight entry.
+- The welcome visual uses the Sonare wordmark and custom sound mark; it does not change placement, curriculum or learner data.
+- **Not visually verified yet:** the current first-run screen has a Compose interaction test, but Android CI has not reached Gradle on the self-hosted runner and no current device screenshot has been reviewed.
+
 ## Update — 30 Nov 2026 (four-destination shell)
 
 The shell the owner asked for on 30 Nov 2026 retires the five-tab dock: the dock is
@@ -81,7 +89,7 @@ Four dock destinations (`MainActivity.topDestinationsFor`, since 30 Nov 2026):
 - **Bibliothek** (`BibliothekScreen`, `bibliothek`) — saved words with their sentence and
   source, saved sources, Lesesaal entry.
 
-Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Studio and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach, including the LearningInsightEngine pattern card "Was dein Lernmuster zeigt"), **KI-Training** (`AiTrainingScreen` — opened from Coach: AI custom drills played through the arena flow and the Socratic coach Q&A), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`), **Placement** (`ROUTE_PLACEMENT`). Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
+Contextual sub-screens, not tabs: **Sprechen** (`SpeakHomeScreen` — opened from Studio and Coach: roleplay, naturalness coach, discussion/simulation), **Fortschritt** (`FortschrittScreen` — progress detail under Coach, including the LearningInsightEngine pattern card "Was dein Lernmuster zeigt"), **KI-Training** (`AiTrainingScreen` — opened from Coach: AI custom drills played through the arena flow and the Socratic coach Q&A), **Session** (`SessionPlayerScreen` — pause/skip/hint/ETA, activity-owned beats), **Story** (`StoryRoute`), **Roadmap** (`RoadmapPathScreen`), **Placement** (`ROUTE_PLACEMENT`). The mandatory onboarding wizard remains removed by the 22 Nov owner decision. A one-time, skippable Sonare introduction now precedes Heute on a normal first launch; a reminder deep link bypasses it. Check `MainActivity.kt` for the live route wiring; `ui/screens/` contains screen implementations.
 
 ## State and actions
 
