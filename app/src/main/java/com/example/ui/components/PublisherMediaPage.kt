@@ -18,7 +18,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -105,6 +108,9 @@ fun PublisherMediaPage(
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
+        // N-B-06: a failed ACTION_VIEW used to vanish inside runCatching; say
+        // so instead of leaving the tap with no visible effect.
+        var openFailed by remember { mutableStateOf(false) }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -118,12 +124,19 @@ fun PublisherMediaPage(
             DsGhostAction(
                 text = "Im Browser öffnen",
                 onClick = {
-                    runCatching {
+                    openFailed = !runCatching {
                         context.startActivity(
                             android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
                         )
-                    }
+                    }.isSuccess
                 }
+            )
+        }
+        if (openFailed) {
+            Text(
+                "Keine App zum Öffnen gefunden. Bitte den Link kopieren.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error
             )
         }
         Box(
