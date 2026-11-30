@@ -15,7 +15,7 @@ class DevicePassTest(unittest.TestCase):
             repo_root = Path(tmp)
             sdk = repo_root / "fake-android-sdk"
             (repo_root / "local.properties").write_text(
-                f"sdk.dir={sdk}" + "\\n", encoding="utf-8"
+                f"sdk.dir={sdk}" + "\n", encoding="utf-8"
             )
             with patch.object(device_pass, "ROOT", repo_root), patch.dict(
                 os.environ, {"ANDROID_HOME": "", "ANDROID_SDK_ROOT": ""}
