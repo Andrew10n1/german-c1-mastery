@@ -1334,4 +1334,6 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_LESESAAL ||
         route == ROUTE_LISTENING ||
         route == ROUTE_WRITING ||
-        route == ROUTE_SPEAK
+        route == ROUTE_SPEAK ||
+        route == ROUTE_UBEN ||
+        route == ROUTE_WERKSTATT
