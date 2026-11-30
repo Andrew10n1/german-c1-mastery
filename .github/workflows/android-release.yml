@@ -19,6 +19,10 @@ permissions:
 jobs:
   build-release:
     runs-on: self-hosted
+    # The job waits up to 50 minutes for each of two release gates before it
+    # starts building; without a cap a stuck Gradle run would hold the runner
+    # all night.
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -161,6 +165,30 @@ jobs:
           $apk = 'app/build/outputs/apk/personal/app-personal.apk'
           if (-not (Test-Path $apk) -or (Get-Item $apk).Length -eq 0) { throw "Missing or empty APK: $apk" }
 
+      - name: Build Play Store bundle (AAB)
+        shell: powershell
+        env:
+          # The release signing config reads its two passwords from these
+          # variables (see the signing gate in app/build.gradle.kts). The
+          # bundle uses the same stable project key that signs the APK, so it
+          # installs/updates over it; a Play upload needs the owner's upload key.
+          STORE_PASSWORD: android
+          KEY_PASSWORD: android
+        run: |
+          $key = "$env:GITHUB_WORKSPACE\debug.keystore"
+          if (-not (Test-Path $key)) { throw "Stable keystore missing; cannot build the bundle." }
+          .\gradlew.bat --no-daemon bundleRelease `
+            "-Pandroid.injected.signing.store.file=$key" `
+            "-Pandroid.injected.signing.store.password=android" `
+            "-Pandroid.injected.signing.key.alias=androiddebugkey" `
+            "-Pandroid.injected.signing.key.password=android"
+
+      - name: Verify bundle exists
+        shell: powershell
+        run: |
+          $aab = 'app/build/outputs/bundle/release/app-release.aab'
+          if (-not (Test-Path $aab) -or (Get-Item $aab).Length -eq 0) { throw "Missing or empty AAB: $aab" }
+
       - name: Create GitHub Release and attach APK
         uses: softprops/action-gh-release@v2
         with:
@@ -168,7 +196,11 @@ jobs:
           name: German C1 Mastery ${{ github.ref_name }}
           body: |
             Installable Android APK (R8-optimised, arm64) for German C1 Mastery.
+            Also attached: the App Bundle (app-release.aab) built by `bundleRelease`
+            from the same tree, signed with the stable project key.
 
             Build: GitHub Actions / Android Gradle
             Signing: stable project key (kept as a repository secret), so future releases update over this one. The first install over an older build signed with a different key needs an uninstall, which erases local app data.
-          files: app/build/outputs/apk/personal/app-personal.apk
+          files: |
+            app/build/outputs/apk/personal/app-personal.apk
+            app/build/outputs/bundle/release/app-release.aab
