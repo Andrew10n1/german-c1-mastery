@@ -2,6 +2,7 @@ package com.example
 
 import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
+import com.example.domain.engine.DiscussionFeedbackEvaluator
 import com.example.domain.engine.SimulationEngine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -49,5 +50,20 @@ class DiscussionSimulationEngineTest {
         assertEquals(4, turns.size)
         assertTrue(turns.last().isFinal)
         assertNotNull(turns.last().unexpectedDevelopmentDe)
+    }
+
+    @Test
+    fun `move excerpt names the matched sentence when the reply is irregularly spaced`() {
+        // N-D-01: the excerpt looked up match offsets from the original reply
+        // in the whitespace-collapsed copy, so a reply with wide spacing pushed
+        // the window past the end and quoted the whole reply instead of the
+        // sentence that carries the move.
+        val sentence = "Ich  habe  lange  über  die  Frage  nachgedacht."
+        val reply = List(3) { sentence }.joinToString("  ") +
+            "  Zugegeben,  das   ist  ein  starkes  Argument."
+        val excerpt = DiscussionFeedbackEvaluator.detectMoves(reply)
+            .first { it.move == ArgumentMove.CONCEDE }
+            .replyExcerpt
+        assertEquals("Zugegeben, das ist ein starkes Argument.", excerpt)
     }
 }
