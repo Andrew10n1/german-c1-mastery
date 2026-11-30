@@ -139,6 +139,9 @@ object ReaderPrefs {
     val paperMode = booleanPreferencesKey("reader_paper_mode")
     /** User-selected article text scale, shared across reading sessions. */
     val textScale = floatPreferencesKey("reader_text_scale")
+    /** Last scroll offset per article (30 Nov 2026, Instinct): re-opening an
+     *  article returns the learner to the line where they stopped reading. */
+    fun scrollPosition(articleKey: String) = intPreferencesKey("scrollpos_$articleKey")
 }
 
 /** Playback positions are keyed by a collision-resistant digest of resource identity. */
