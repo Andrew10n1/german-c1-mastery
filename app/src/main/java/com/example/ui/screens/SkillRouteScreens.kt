@@ -297,20 +297,10 @@ fun WritingRouteScreen(
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)
             ) {
-                Text(
-                    "SCHREIBEN",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
-                )
-                Text(
-                    "Schreiben",
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-                Text(
-                    "Entwurf und Korrektur",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textSecondary
+                com.example.ui.ds.PhotoHeader(
+                    photo = com.example.R.drawable.photo_write_hall,
+                    kicker = "SCHREIBEN",
+                    title = "Entwurf, Korrektur, Feinschliff."
                 )
                 Spacer(Modifier.height(DsSpace.lg))
                 val loadedPrompts = prompts
