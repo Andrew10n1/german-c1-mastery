@@ -114,11 +114,9 @@ jobs:
           python scripts/test_benchmark_normalize.py
           python scripts/test_ai_evaluation_golden.py
           python scripts/test_visual_regression.py
-          # The runner launches Git Bash by absolute path, but does not add the
-          # containing directory to PATH. Export the active shell's directory
-          # so nested bash calls and /usr/bin/env bash shebangs resolve.
-          bash_directory="$(dirname "$BASH")"
-          export PATH="$bash_directory:$PATH"
+          # This self-hosted runner starts Git Bash by absolute path and
+          # does not provide a nested "bash" command on PATH. Invoke the active
+          # executable explicitly; the retry scripts use BASH for child shells.
           "$BASH" -n scripts/ci-gradle-retry.sh
           "$BASH" scripts/test_ci_gradle_retry.sh
 
