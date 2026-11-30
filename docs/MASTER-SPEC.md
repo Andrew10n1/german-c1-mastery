@@ -1,5 +1,9 @@
 # Ä German C1 Mastery — Master Specification (requirements baseline)
 
+> **Current product correction (30 Nov 2026):** this document is a long-lived requirements baseline containing historical and superseded decisions. The current primary navigation is **Heute · Entdecken · Studio · Bibliothek**. The five-destination shell in older sections (Heute · Entdecken · Üben · Coach · Profil) is historical and does not describe the live shell. Studio is the practice surface; reading, listening, speaking and writing are experiences launched from it. Coach/Profile/progress/settings are contextual surfaces. Current consolidated truth, screen responsibilities, immersive navigation rules, source verification and open QA are in [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md). Do not silently use older navigation or historical build/test figures as current. This note does not claim the redesign is complete or device-verified.
+
+
+
 > **Last status (27 Nov 2026):** this file is the requirements baseline and is not edited per
 > commit. Implementation status against it is tracked in
 > [qa/master-spec-traceability.md](qa/master-spec-traceability.md) (reconciled 26 Nov, updated
