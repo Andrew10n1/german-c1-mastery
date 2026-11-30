@@ -71,7 +71,7 @@ class StudioBibliothekShotTest : BeatShotTestBase() {
                 }
             }
         }
-        compose.onNodeWithText("Sprechen").assertExists()
+        compose.onNodeWithText("Szene beginnen").assertExists()
         shot("studio_phone")
     }
 

@@ -89,7 +89,7 @@ fun StudioScreen(
             credit = "Foto: Bahnfrend · CC BY-SA 4.0",
             height = 420.dp,
             bleed = true,
-            description = "Sprechen: Café in München",
+            description = "Sprechen: Café in München. Szene beginnen",
             onClick = onStartSpeaking,
             testTag = "studio_start_speaking"
         ) {
@@ -111,16 +111,27 @@ fun StudioScreen(
                     color = Color(0xFFD8CCB6)
                 )
             }
-            Box(
+            Row(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(22.dp)
-                    .width(64.dp).height(64.dp)
-                    .clip(CircleShape)
-                    .background(palette.goldAccent),
-                contentAlignment = Alignment.Center
+                    .padding(22.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("●", style = MaterialTheme.typography.titleLarge, color = Color(0xFF121010))
+                Text(
+                    "Szene beginnen",
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                    color = Color(0xFFF7F1E6)
+                )
+                Box(
+                    modifier = Modifier
+                        .width(52.dp).height(52.dp)
+                        .clip(CircleShape)
+                        .background(palette.goldAccent),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("→", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF121010))
+                }
             }
         }
 
