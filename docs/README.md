@@ -124,6 +124,9 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
+1 Dec 2026:
+- [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
+
 30 Nov 2026:
 - [Sonare experience completion pass](changes/2026-11-30-sonare-experience-completion-pass.md) — aligned the dark brand palette and launcher mark, removed decorative CTA effects and the fake Studio waveform, redesigned placement / exam entry / Premium, and added a one-screen first-run welcome; build and device QA remain open.
 - [Four-destination shell: Studio and Bibliothek](changes/2026-11-30-four-destination-studio-bibliothek.md) — dock reduced to Heute / Entdecken / Studio / Bibliothek; Coach and Profil move to the Heute masthead; new Studio (four skill rooms, distinct compositions) and Bibliothek (saved words with their sentence, saved sources, Lesesaal).
