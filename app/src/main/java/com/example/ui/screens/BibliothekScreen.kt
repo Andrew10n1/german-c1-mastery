@@ -109,6 +109,11 @@ fun BibliothekScreen(
         collections = updated
         collectionsStore.save(updated)
     }
+    // The active collection filters words AND saved sources alike (30 Nov
+    // 2026): it is one archive view, not two parallel filters.
+    var activeCollectionId by rememberSaveable { mutableStateOf<String?>(null) }
+    val activeCollection = collections.firstOrNull { it.id == activeCollectionId }
+    var showCreateCollectionDialog by remember { mutableStateOf(false) }
     DsScreen(modifier = modifier) {
         BibliothekHero(
             summary = when {
@@ -181,7 +186,10 @@ fun BibliothekScreen(
                 onReviewWords = onReviewWords,
                 collections = collections,
                 onCollectionsChange = updateCollections,
-                onOpenWordSource = onOpenWordSource
+                onOpenWordSource = onOpenWordSource,
+                activeCollection = activeCollection,
+                onActiveCollectionChange = { activeCollectionId = it },
+                onCreateCollection = { showCreateCollectionDialog = true }
             )
         }
 
@@ -190,7 +198,13 @@ fun BibliothekScreen(
                 resources = savedResources,
                 heading = "GEMERKTE QUELLEN",
                 onOpenResource = onOpenResource,
-                onExploreMore = onExploreMore
+                onExploreMore = onExploreMore,
+                collections = collections,
+                activeCollection = activeCollection,
+                onToggleResourceCollection = { collectionId, url ->
+                    updateCollections(LibraryCollectionOps.toggleResource(collections, collectionId, url))
+                },
+                onCreateCollection = { showCreateCollectionDialog = true }
             )
         } else if (starterResources.isNotEmpty()) {
             SourcesIndex(
@@ -200,6 +214,22 @@ fun BibliothekScreen(
                 onExploreMore = onExploreMore
             )
         }
+    }
+    if (showCreateCollectionDialog) {
+        CollectionNameDialog(
+            title = "Neue Sammlung",
+            initial = "",
+            existing = collections,
+            ignoreId = null,
+            onDismiss = { showCreateCollectionDialog = false },
+            onConfirm = { name ->
+                val id = "col_" + System.currentTimeMillis().toString(36)
+                val updated = LibraryCollectionOps.create(collections, name, id)
+                updateCollections(updated)
+                if (updated.any { it.id == id }) activeCollectionId = id
+                showCreateCollectionDialog = false
+            }
+        )
     }
 }
 
@@ -246,19 +276,19 @@ private fun WordsWall(
     onReviewWords: () -> Unit,
     collections: List<LibraryCollection>,
     onCollectionsChange: (List<LibraryCollection>) -> Unit,
-    onOpenWordSource: (String, String) -> Unit
+    onOpenWordSource: (String, String) -> Unit,
+    activeCollection: LibraryCollection?,
+    onActiveCollectionChange: (String?) -> Unit,
+    onCreateCollection: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     var wordQuery by rememberSaveable { mutableStateOf("") }
     var sortName by rememberSaveable { mutableStateOf(LibraryWordSort.NEWEST.name) }
-    var activeCollectionId by rememberSaveable { mutableStateOf<String?>(null) }
     var activeSource by rememberSaveable { mutableStateOf<String?>(null) }
-    var showCreateDialog by remember { mutableStateOf(false) }
     var renameCollectionId by remember { mutableStateOf<String?>(null) }
     val sort = LibraryWordSort.entries.firstOrNull { it.name == sortName } ?: LibraryWordSort.NEWEST
     val liveIds = remember(words) { words.map { it.word.id }.toSet() }
-    val activeCollection = collections.firstOrNull { it.id == activeCollectionId }
     val sources = remember(words) { LibraryWordOrdering.sourcesWithCounts(words) }
     val filteredWords = remember(words, wordQuery, sort, activeCollection, activeSource) {
         val query = wordQuery.trim().lowercase()
@@ -305,22 +335,22 @@ private fun WordsWall(
         ) {
             FilterChip(
                 selected = activeCollection == null,
-                onClick = { activeCollectionId = null },
+                onClick = { onActiveCollectionChange(null) },
                 label = { Text("Alle · ${words.size}") },
                 modifier = Modifier.testTag("library_collection_all")
             )
             collections.forEach { collection ->
                 FilterChip(
-                    selected = collection.id == activeCollectionId,
+                    selected = collection.id == activeCollection?.id,
                     onClick = {
-                        activeCollectionId = if (collection.id == activeCollectionId) null else collection.id
+                        onActiveCollectionChange(if (collection.id == activeCollection?.id) null else collection.id)
                     },
                     label = { Text("${collection.name} · ${collection.wordIds.count { it in liveIds }}") },
                     modifier = Modifier.testTag("library_collection_${collection.id}")
                 )
             }
             TextButton(
-                onClick = { showCreateDialog = true },
+                onClick = onCreateCollection,
                 modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_new")
             ) { Text("Neue Sammlung") }
         }
@@ -333,7 +363,7 @@ private fun WordsWall(
                 TextButton(
                     onClick = {
                         onCollectionsChange(LibraryCollectionOps.delete(collections, activeCollection.id))
-                        activeCollectionId = null
+                        onActiveCollectionChange(null)
                     },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_delete")
                 ) { Text("Sammlung löschen") }
@@ -386,7 +416,7 @@ private fun WordsWall(
                 onToggleCollection = { collectionId ->
                     onCollectionsChange(LibraryCollectionOps.toggleWord(collections, collectionId, item.word.id))
                 },
-                onCreateCollection = { showCreateDialog = true },
+                onCreateCollection = onCreateCollection,
                 onOpenSource = onOpenWordSource
             )
         }
@@ -412,22 +442,6 @@ private fun WordsWall(
                     .padding(top = DsSpace.md)
             )
         }
-    }
-    if (showCreateDialog) {
-        CollectionNameDialog(
-            title = "Neue Sammlung",
-            initial = "",
-            existing = collections,
-            ignoreId = null,
-            onDismiss = { showCreateDialog = false },
-            onConfirm = { name ->
-                val id = "col_" + System.currentTimeMillis().toString(36)
-                val updated = LibraryCollectionOps.create(collections, name, id)
-                onCollectionsChange(updated)
-                if (updated.any { it.id == id }) activeCollectionId = id
-                showCreateDialog = false
-            }
-        )
     }
     val renaming = collections.firstOrNull { it.id == renameCollectionId }
     if (renaming != null) {
@@ -594,18 +608,27 @@ private fun SourcesIndex(
     resources: List<GermanLearningResource>,
     heading: String,
     onOpenResource: (GermanLearningResource) -> Unit,
-    onExploreMore: () -> Unit
+    onExploreMore: () -> Unit,
+    collections: List<LibraryCollection> = emptyList(),
+    activeCollection: LibraryCollection? = null,
+    onToggleResourceCollection: (collectionId: String, url: String) -> Unit = { _, _ -> },
+    onCreateCollection: () -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     var sourceQuery by rememberSaveable { mutableStateOf("") }
-    val filteredResources = remember(resources, sourceQuery) {
+    val filteredResources = remember(resources, sourceQuery, activeCollection) {
+        val inCollection = if (activeCollection == null) resources
+            else resources.filter { it.url in activeCollection.resourceUrls }
         val query = sourceQuery.trim().lowercase()
-        if (query.isBlank()) resources else resources.filter { resource ->
+        if (query.isBlank()) inCollection else inCollection.filter { resource ->
             listOf(resource.title, resource.sourceName, libraryFormatLabel(resource.format))
                 .any { it.lowercase().contains(query) }
         }
     }
+    // Collection controls belong to the learner's own archive, not to
+    // recommendations: only the saved-sources call opts in via collections.
+    val collectionControls = collections.isNotEmpty() || activeCollection != null
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
             text = heading,
@@ -624,7 +647,14 @@ private fun SourcesIndex(
                 supportingText = { Text("${filteredResources.size} von ${resources.size}") }
             )
         }
-        (if (expanded || sourceQuery.isNotBlank()) filteredResources else filteredResources.take(10)).forEachIndexed { index, resource ->
+        if (filteredResources.isEmpty() && activeCollection != null) {
+            Text(
+                text = "Diese Sammlung enthält noch keine Quellen. Füge Quellen über „Sammlung“ hinzu.",
+                color = palette.textSecondary,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+        (if (expanded || sourceQuery.isNotBlank() || activeCollection != null) filteredResources else filteredResources.take(10)).forEachIndexed { index, resource ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -654,6 +684,37 @@ private fun SourcesIndex(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
+                    if (collectionControls) {
+                        var menuOpen by remember { mutableStateOf(false) }
+                        Box {
+                            TextButton(
+                                onClick = { menuOpen = true },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("library_source_${resource.id}_collections")
+                            ) {
+                                Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                            }
+                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                                collections.forEach { collection ->
+                                    val member = resource.url in collection.resourceUrls
+                                    DropdownMenuItem(
+                                        text = { Text(if (member) "✓ ${collection.name}" else collection.name) },
+                                        onClick = {
+                                            onToggleResourceCollection(collection.id, resource.url)
+                                            menuOpen = false
+                                        }
+                                    )
+                                }
+                                if (collections.isNotEmpty()) HorizontalDivider()
+                                DropdownMenuItem(
+                                    text = { Text("Neue Sammlung…") },
+                                    onClick = {
+                                        menuOpen = false
+                                        onCreateCollection()
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
                 Text(
                     text = "→",
