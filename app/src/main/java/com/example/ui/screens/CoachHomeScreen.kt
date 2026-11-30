@@ -189,20 +189,20 @@ fun CoachHomeScreen(
         HeuteCover(
             dateline = dateline,
             greeting = greeting,
-            eyebrow = stageLead?.let { "C1 Prüfung · Modul ${it.sectorNumber}" }
-                ?: "C1 Prüfung · Dein Tag",
+            eyebrow = stageLead?.let { "DEIN HEUTIGER FOKUS · ${it.sectorNumber}" }
+                ?: "DEIN LERNMOMENT",
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
-                ?: "Ein Text. Eine Frage. Ein Tag, der zählt.",
+                ?: "Deutsch. Mit Haltung.",
             standfirst = if (stageLead != null) {
                 focusLine?.takeIf { it != stageLead.title } ?: routeWhyToday(stageLead)
             } else {
-                "Wähle einen Text für heute: lesen, eine Prüfungsfrage beantworten, drei Schlüsselbegriffe mitnehmen."
+                "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
             },
             actionLabel = if (stageLead == null) {
-                "Heutigen Text wählen"
+                "Geschichte entdecken"
             } else {
-                "Session beginnen · $selectedMinutes Min"
+                "Jetzt eintauchen · $selectedMinutes Min"
             },
             onAction = {
                 if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
