@@ -141,39 +141,36 @@ fun appVibePalette(): VibePalette = darkVibePalette()
 // Shared silver token (P2-7): one literal for the three fields that share it.
 private val stageSilver = Color(0xFF9BA1A5)
 
-/** Default dark stage palette — kept as the explicit default for tests/previews. */
-// 30 Nov 2026, Exam Stage direction (owner selection `pruefungsbuehne`):
-// warm ink replaces cool graphite — #1B1815 canvas, #F7F1E6 paper text,
-// #E0A94E brass signal, stage pool #121010. Every pair was recomputed with
-// the ThemeContrastTest math before the edit: body text 6.47–16.87:1, accents
-// as text 5.17–12.60:1, ink on brass 8.67:1, tinted pills 4.55–7.66:1,
-// border 1.41:1. Paper (light) mode is untouched.
+/** Sonare's default dark editorial palette. Keep these values aligned with the brand system. */
+// Sonare identity: Obsidian #111214, Graphite #252528, Editorial Paper #EEE9DF,
+// Antique Gold #D2A452. Warmth comes from the paper and photography, not a brown
+// application canvas. The single gold accent is restrained to meaningful emphasis.
 fun darkVibePalette(): VibePalette = VibePalette(
     isDark = true,
-    canvasBg = Color(0xFF1B1815),           // Warm ink — main immersive canvas (§10)
-    cardSurface = Color(0xFF241F19),        // Warm espresso card
-    elevatedSurface = Color(0xFF2C251D),    // Lit shelf
-    imprintStageBg = Color(0xFF121010),     // Session stage, the lit pool
-    imprintStageSurface = Color(0xFF201B16),
-    imprintStageText = Color(0xFFF7F1E6),   // Paper headline
-    imprintStageSubtext = Color(0xFFB5A893),
-    borderStroke = Color(0xFF3A322A),
-    primaryAccent = Color(0xFFE0A94E),      // Brass — the one signal colour (Exam Stage direction)
-    onPrimaryAccent = Color(0xFF1A1409),    // Ink on brass
-    secondaryAccent = Color(0xFFA99C88),    // Warm stone supporting accent
-    onSecondaryAccent = Color(0xFF1B1815),
-    tertiaryAccent = Color(0xFF8FBF7A),     // Warm editorial green (success states)
-    goldAccent = Color(0xFFF2CE86),         // Warm editorial gold (rare highlights)
-    warningRed = Color(0xFFFF6B5A),
-    textPrimary = Color(0xFFF7F1E6),        // Paper white
-    textSecondary = Color(0xFFB5A893),      // Warm stone
-    heroTintTop = Color(0x30130F0A),
-    heroTintBottom = Color(0xEC130F0A),
-    heroSecondaryAccent = Color(0xFFF3D59B),      // Pale brass highlight for gradients
+    canvasBg = Color(0xFF111214),            // Obsidian
+    cardSurface = Color(0xFF252528),         // Graphite
+    elevatedSurface = Color(0xFF2B2C2F),     // Lifted graphite
+    imprintStageBg = Color(0xFF0B0C0D),      // Immersive media stage
+    imprintStageSurface = Color(0xFF17191C),
+    imprintStageText = Color(0xFFEEE9DF),    // Editorial Paper
+    imprintStageSubtext = Color(0xFFB6AFA2),
+    borderStroke = Color(0xFF3C3D40),
+    primaryAccent = Color(0xFFD2A452),       // Antique Gold
+    onPrimaryAccent = Color(0xFF111214),
+    secondaryAccent = Color(0xFFB6AFA2),     // Warm stone, not a competing brand color
+    onSecondaryAccent = Color(0xFF111214),
+    tertiaryAccent = Color(0xFF9BAF85),      // Muted sage for positive learning feedback
+    goldAccent = Color(0xFFD2A452),          // One gold signal; no second gold system
+    warningRed = Color(0xFFF47D6D),
+    textPrimary = Color(0xFFEEE9DF),
+    textSecondary = Color(0xFFB6AFA2),
+    heroTintTop = Color(0x30111214),
+    heroTintBottom = Color(0xEC111214),
+    heroSecondaryAccent = Color(0xFFE5C17E),
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x1AE0A94E),        // Brass glow, dialed low - restraint
+    ambientGlow = Color(0x1AD2A452),         // Subtle, non-decorative ambient tint
     surfaceBorderRim = Color(0x14FFFFFF),
-    dockSurface = Color(0xF2231E18)        // Warm espresso at 0.95 alpha — tracks cardSurface
+    dockSurface = Color(0xF2242427)
 )
 
 /**
