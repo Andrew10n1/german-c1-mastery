@@ -1966,6 +1966,54 @@ class MainViewModel internal constructor(
         _recordingActionError.value = null
     }
 
+    // §4 Speaking review/playback (30 Nov 2026, Instinct): consented
+    // recordings were written to disk + DB but had NO playback path — the
+    // learner could never hear themselves. A dedicated small MediaPlayer
+    // (not the podcast controller, whose isPlaying state the player UI
+    // owns) plays the saved wav; only one recording plays at a time.
+    private var speakingRecordingPlayer: android.media.MediaPlayer? = null
+    private val _playingSpeakingRecordingId = MutableStateFlow<String?>(null)
+    val playingSpeakingRecordingId: StateFlow<String?> = _playingSpeakingRecordingId.asStateFlow()
+
+    fun toggleSpeakingRecordingPlayback(recording: SpeakingRecordingEntity) {
+        val uri = recording.audioUri ?: return
+        if (_playingSpeakingRecordingId.value == recording.recordingId) {
+            stopSpeakingRecordingPlayback()
+            return
+        }
+        stopSpeakingRecordingPlayback()
+        runCatching {
+            val player = android.media.MediaPlayer()
+            speakingRecordingPlayer = player
+            player.setDataSource(uri)
+            player.setOnPreparedListener { mp ->
+                if (speakingRecordingPlayer !== mp) {
+                    runCatching { mp.release() }
+                    return@setOnPreparedListener
+                }
+                _playingSpeakingRecordingId.value = recording.recordingId
+                mp.start()
+            }
+            player.setOnCompletionListener { stopSpeakingRecordingPlayback() }
+            player.setOnErrorListener { _, _, _ ->
+                stopSpeakingRecordingPlayback()
+                true
+            }
+            player.prepareAsync()
+        }.onFailure {
+            runCatching { speakingRecordingPlayer?.release() }
+            speakingRecordingPlayer = null
+            _playingSpeakingRecordingId.value = null
+        }
+    }
+
+    fun stopSpeakingRecordingPlayback() {
+        runCatching { speakingRecordingPlayer?.stop() }
+        runCatching { speakingRecordingPlayer?.release() }
+        speakingRecordingPlayer = null
+        _playingSpeakingRecordingId.value = null
+    }
+
     fun deleteSpeakingRecording(recordingId: String) {        viewModelScope.launch(Dispatchers.IO) {
             _recordingActionError.value = null
             try {
@@ -3263,6 +3311,7 @@ class MainViewModel internal constructor(
     }
 
     override fun onCleared() {
+        stopSpeakingRecordingPlayback()
         super.onCleared()
     }
 

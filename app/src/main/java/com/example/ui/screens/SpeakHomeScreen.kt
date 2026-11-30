@@ -22,15 +22,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -103,6 +109,14 @@ fun SpeakHomeScreen(
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
     onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
     pronunciationDrills: List<com.example.domain.engine.PronunciationDrillItem> = emptyList(),
+    // §4 Speaking review (30 Nov 2026, Instinct): consented recordings
+    // listed with playback + delete below the live deck. Defaults keep
+    // other call sites and tests compiling.
+    speakingRecordings: List<com.example.data.local.SpeakingRecordingEntity> = emptyList(),
+    playingRecordingId: String? = null,
+    onToggleRecordingPlayback: (com.example.data.local.SpeakingRecordingEntity) -> Unit = {},
+    onDeleteRecording: (String) -> Unit = {},
+    onStopRecordingPlayback: () -> Unit = {},
     // §06 / nav-design handoff (29 Nov 2026): the dock hides on ROUTE_SPEAK,
     // so the speaking experience needs its own quiet way back. The nav lane
     // wires this to popOrGoHome() at the ROUTE_SPEAK call site in
@@ -249,6 +263,79 @@ fun SpeakHomeScreen(
                 wordAudio.errorMessage?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
                         modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
+                }
+            }
+        }
+
+        // §4 Speaking review/playback (30 Nov 2026, Instinct): the learner's
+        // own consented recordings with play/stop + delete. Only recordings
+        // with an audio file are playable; entries without one (consent was
+        // off) still show for deletion.
+        if (speakingRecordings.isNotEmpty()) {
+            // Recording playback stops when the learner leaves the screen
+            // (§4 lifecycle, 30 Nov 2026, Instinct).
+            DisposableEffect(Unit) {
+                onDispose { onStopRecordingPlayback() }
+            }
+            val context = LocalContext.current
+            val dateFormat = remember { android.text.format.DateFormat.getDateFormat(context) }
+            Column(modifier = Modifier.fillMaxWidth().testTag("speak_recordings_section")) {
+                Text(
+                    text = "Deine Aufnahmen",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
+                )
+                Spacer(Modifier.height(DsSpace.sm))
+                speakingRecordings.take(10).forEach { recording ->
+                    val isPlayingThis = playingRecordingId == recording.recordingId
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = dateFormat.format(java.util.Date(recording.createdAt)),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
+                            if (recording.transcript.isNotBlank()) {
+                                Text(
+                                    text = recording.transcript.take(120),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textPrimary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        if (recording.audioUri != null) {
+                            IconButton(
+                                onClick = { onToggleRecordingPlayback(recording) },
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .testTag("speak_recording_play_${recording.recordingId}")
+                            ) {
+                                Icon(
+                                    imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
+                                    contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
+                                    tint = palette.primaryAccent
+                                )
+                            }
+                        }
+                        IconButton(
+                            onClick = { onDeleteRecording(recording.recordingId) },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("speak_recording_delete_${recording.recordingId}")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Delete,
+                                contentDescription = "Aufnahme löschen",
+                                tint = palette.textSecondary
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(DsSpace.xs))
                 }
             }
         }

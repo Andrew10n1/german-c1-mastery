@@ -884,6 +884,8 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_SPEAK) {
                         val pronunciationDrills by viewModel.pronunciationDrills.collectAsStateWithLifecycle()
+                        val speakingRecordings by viewModel.speakingRecordings.collectAsStateWithLifecycle()
+                        val playingSpeakingRecordingId by viewModel.playingSpeakingRecordingId.collectAsStateWithLifecycle()
                         val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
                         val aiDiscussionTopic by viewModel.aiDiscussionTopic.collectAsStateWithLifecycle()
                         val aiSimulationTurn by viewModel.aiSimulationTurn.collectAsStateWithLifecycle()
@@ -907,6 +909,13 @@ fun GermanC1AppRoot(
                                 onGenerateSimulationTurn = { situation, personality, goal, turn, reply ->
                                     viewModel.generateSimulationTurn(situation, personality, goal, turn, reply)
                                 },
+                                // §4 Speaking review (30 Nov 2026, Instinct):
+                                // consented recordings with playback + delete.
+                                speakingRecordings = speakingRecordings,
+                                playingRecordingId = playingSpeakingRecordingId,
+                                onToggleRecordingPlayback = viewModel::toggleSpeakingRecordingPlayback,
+                                onDeleteRecording = viewModel::deleteSpeakingRecording,
+                                onStopRecordingPlayback = viewModel::stopSpeakingRecordingPlayback,
                                 // SPEAK back (29 Nov 2026, experience direction §06/§10): the
                                 // screen's DsBackAction ("Zurück", speak_back_btn) needs this
                                 // wiring — DsBackAction + SPEAK + onBack land together.
