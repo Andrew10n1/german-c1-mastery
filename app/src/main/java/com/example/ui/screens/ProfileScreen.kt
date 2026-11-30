@@ -126,6 +126,7 @@ fun ProfileScreen(
     onOpenStory: (String) -> Unit = {},
     /** §47.10: library areas — Wortschatz, Lesezeichen, Verlauf, Notizen, Wiederholung. */
     onOpenLibraryArea: (String) -> Unit = {},
+    onOpenProgress: () -> Unit = {},
     onToggleInterest: (String) -> Unit,
     onSaveLearnerProfile: (String) -> Unit,
     onRetryOfflineAssessments: () -> Unit,
@@ -163,7 +164,6 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit = {},
     premiumUnlocked: Boolean = false,
     onOpenPaywall: () -> Unit = {},
-    progressionReport: com.example.domain.engine.ProgressionReportEngine.Report? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -238,7 +238,11 @@ fun ProfileScreen(
             trailing = { StyleCrest(style = accentStyle) }
         )
 
-        ProgressionCard(progressionReport)
+        DsGhostAction(
+            text = "Fortschritt ansehen",
+            onClick = onOpenProgress,
+            modifier = Modifier.fillMaxWidth().testTag("profile_open_progress_btn")
+        )
 
         // Mein Wortschatz: personal saved senses. A separate list — these
         // words do NOT join the automatic lesson queue, saving creates no
@@ -1345,12 +1349,12 @@ private fun SelectablePill(
 }
 
 /**
- * §23.4 evidence-of-progression: "Fortschritt" card. Shows the per-skill trend,
+ * §23.4 evidence-of-progression: the shared progress report. Shows the per-skill trend,
  * the "was hält dich auf?" pick and an honest caveat when the evidence is thin —
  * it never shows a fabricated number.
  */
 @Composable
-private fun ProgressionCard(report: com.example.domain.engine.ProgressionReportEngine.Report?) {
+internal fun ProgressionReportSection(report: com.example.domain.engine.ProgressionReportEngine.Report?) {
     if (report == null) return
     val palette = LocalVibePalette.current
     // 29 Nov 2026 (visual-first de-text): no card chrome — a quiet editorial
