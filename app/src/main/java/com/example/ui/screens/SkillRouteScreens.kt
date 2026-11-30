@@ -342,23 +342,42 @@ private fun SkillPickerRow(
     onClick: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Surface(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-        color = palette.elevatedSurface,
-        border = BorderStroke(1.dp, palette.borderStroke)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag("skill_picker_entry")
+            .padding(vertical = DsSpace.md)
     ) {
-        Column(modifier = Modifier.padding(DsSpace.lg)) {
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = com.example.ui.theme.SpectralReadingFamily
+                    ),
+                    color = palette.textPrimary
+                )
+                Text(
+                    meta,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
             Text(
-                title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
-            Text(
-                meta,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+                "↗",
+                style = MaterialTheme.typography.titleLarge,
+                color = palette.goldAccent
             )
         }
+        Spacer(Modifier.height(DsSpace.md))
+        androidx.compose.foundation.layout.Box(
+            modifier = Modifier.fillMaxWidth().height(1.dp)
+                .background(palette.borderStroke.copy(alpha = 0.65f))
+        )
     }
 }
