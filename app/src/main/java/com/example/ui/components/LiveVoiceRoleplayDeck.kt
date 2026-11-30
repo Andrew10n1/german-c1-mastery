@@ -16,7 +16,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +28,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -77,7 +75,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.audio.GeminiLiveVoiceController
 import com.example.audio.LiveConnectionState
-import com.example.audio.LiveRoleplayPersona
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -272,42 +269,6 @@ fun LiveVoiceRoleplayDeck(
                         checked = liveController.keepSpeakingRecordings,
                         onCheckedChange = liveController::updateSpeakingRecordingConsent
                     )
-                }
-
-                // Clean horizontal persona selector pills
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    LiveRoleplayPersona.entries.forEach { persona ->
-                        val selected = persona == liveController.activePersona
-                        Surface(
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .clip(DsShape.pill)
-                                .clickable { liveController.selectPersona(persona) }
-                                .testTag("live_persona_${persona.id}"),
-                            shape = DsShape.pill,
-                            color = if (selected) palette.primaryAccent else palette.elevatedSurface,
-                            border = BorderStroke(
-                                1.dp,
-                                if (selected) palette.primaryAccent else palette.borderStroke
-                            )
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
-                            ) {
-                                Text(
-                                    text = persona.badgeDe,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.imprintStageText
-                                )
-                            }
-                        }
-                    }
                 }
 
                 // Active Persona Hook + Live Dual-Waveform Visualizer

@@ -215,7 +215,8 @@ fun SpeakHomeScreen(
                 Surface(
                     modifier = Modifier
                         .clip(DsShape.pill)
-                        .clickable { voiceController.selectPersona(persona) },
+                        .clickable { voiceController.selectPersona(persona) }
+                        .testTag("live_persona_${persona.id}"),
                     shape = DsShape.pill,
                     color = if (on) palette.primaryAccent.copy(alpha = 0.18f) else palette.cardSurface,
                     border = BorderStroke(1.dp, if (on) palette.primaryAccent else palette.borderStroke)
