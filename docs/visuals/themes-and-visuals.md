@@ -1,5 +1,13 @@
 # Themes, visuals, and motion
 
+## Update — 30 Nov 2026 (Sonare brand tokens)
+
+- Current dark canvas: Obsidian `#111214`; card surface: Graphite `#252528`; raised surface: `#2B2C2F`; primary signal: Antique Gold `#D2A452`; text: Editorial Paper `#EEE9DF`.
+- Supporting text uses warm stone `#B6AFA2`; positive learning feedback uses muted sage `#9BAF85`; Zinnober is recalibrated to `#F47D6D` for the new Graphite surface.
+- The paper palette remains a reading-only surface. The four accent choices remain a profile preference over the shared base; they do not create separate layouts or full themes.
+- The shared primary action now uses a solid accent surface with tactile press feedback. Decorative gradient, shimmer and colored shadow were removed from that primary button. Other media/hero treatments remain screen-specific and must still pass visual review.
+- Historical lime, amber and warm-brown palette notes below describe earlier snapshots, not the current default.
+
 
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 
