@@ -150,7 +150,9 @@ sealed interface NaturalnessCoachUiState {
         val guidance: com.example.domain.engine.NaturalnessGuidance,
         val utterance: String,
         val contextDe: String,
-        val saved: Boolean = false
+        val saved: Boolean = false,
+        val saving: Boolean = false,
+        val saveError: String? = null
     ) : NaturalnessCoachUiState
     data class Error(val message: String) : NaturalnessCoachUiState
 }
@@ -1138,6 +1140,10 @@ class MainViewModel internal constructor(
     private var spontaneousEvalRequestId = 0
     private var adaptiveProductionEvalRequestId = 0
     private var writingEvalRequestId = 0
+    private var writingFeedbackRequestId = 0
+    private var examWritingRequestId = 0
+    private var naturalnessCoachRequestId = 0
+    private var naturalnessSaveRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -2838,6 +2844,7 @@ class MainViewModel internal constructor(
         onFeedback: (com.example.domain.engine.WritingFeedbackEngine.WritingFeedback) -> Unit
     ) {
         if (essay.isBlank()) return
+        val requestId = ++examWritingRequestId
         viewModelScope.launch {
             val feedback = try {
                 com.example.domain.engine.WritingFeedbackEngine.evaluate(
@@ -2845,66 +2852,103 @@ class MainViewModel internal constructor(
                     taskPrompt = taskPrompt,
                     essay = essay
                 )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Exception) {
                 com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
             }
-            onFeedback(feedback)
+            if (requestId == examWritingRequestId) onFeedback(feedback)
         }
     }
 
     fun evaluateWriting(taskPrompt: String, essay: String) {
-        if (essay.isBlank()) return
+        if (essay.isBlank()) {
+            writingFeedbackRequestId++
+            _writingFeedbackLoading.value = false
+            return
+        }
+        val requestId = ++writingFeedbackRequestId
         viewModelScope.launch {
             _writingFeedbackLoading.value = true
-            val feedback = try {
-                com.example.domain.engine.WritingFeedbackEngine.evaluate(
-                    provider = com.example.ai.GeminiAIProvider(),
-                    taskPrompt = taskPrompt,
-                    essay = essay
-                )
-            } catch (_: Exception) {
-                // No key, no network, malformed output: honest local heuristic instead.
-                com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
-            }
-            _writingFeedbackState.value = feedback
-            _writingFeedbackLoading.value = false
-            // Feed machine-readable error labels into the error-pattern engine so weak
-            // structures recycle like quiz mistakes.
-            feedback.errorLabels.forEach { label ->
-                runCatching {
-                    diagnosticController.logEssayErrorLabel(label)
+            try {
+                val feedback = try {
+                    com.example.domain.engine.WritingFeedbackEngine.evaluate(
+                        provider = com.example.ai.GeminiAIProvider(),
+                        taskPrompt = taskPrompt,
+                        essay = essay
+                    )
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
                 }
+                if (requestId != writingFeedbackRequestId) return@launch
+                _writingFeedbackState.value = feedback
+                feedback.errorLabels.forEach { label ->
+                    try {
+                        diagnosticController.logEssayErrorLabel(label)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        // Feedback remains usable when optional error-pattern logging fails.
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } finally {
+                if (requestId == writingFeedbackRequestId) _writingFeedbackLoading.value = false
             }
         }
     }
 
     fun coachNaturalness(utterance: String, contextDe: String) {
-        val state = controlState.value ?: return
         if (utterance.isBlank()) {
+            naturalnessCoachRequestId++
+            naturalnessSaveRequestId++
             _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
             return
         }
+        val requestId = ++naturalnessCoachRequestId
+        naturalnessSaveRequestId++
+        val normalizedUtterance = utterance.trim()
+        val normalizedContext = contextDe.trim()
+        val state = controlState.value ?: return
         viewModelScope.launch {
             _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
-            val result = geminiService.coachNaturalness(
-                utterance = utterance.trim(),
-                contextDe = contextDe.trim(),
-                diagnosticBriefing = state.aiDiagnosticBriefing
-            )
-            result.fold(
-                onSuccess = { guidance ->
-                    _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
-                        guidance = guidance,
-                        utterance = utterance.trim(),
-                        contextDe = contextDe.trim()
-                    )
-                },
-                onFailure = { err ->
+            try {
+                val result = geminiService.coachNaturalness(
+                    utterance = normalizedUtterance,
+                    contextDe = normalizedContext,
+                    diagnosticBriefing = state.aiDiagnosticBriefing
+                )
+                result.fold(
+                    onSuccess = { guidance ->
+                        if (requestId == naturalnessCoachRequestId) {
+                            _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
+                                guidance = guidance,
+                                utterance = normalizedUtterance,
+                                contextDe = normalizedContext
+                            )
+                        }
+                    },
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
+                        if (requestId == naturalnessCoachRequestId) {
+                            _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
+                                error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                            )
+                        }
+                    }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == naturalnessCoachRequestId) {
                     _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                        err.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                        error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
                     )
                 }
-            )
+            }
         }
     }
 
@@ -2940,24 +2984,50 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun saveNaturalnessCorrection(chosen: com.example.domain.engine.RegisterOption) {
+    fun saveNaturalnessCorrection(
+        chosen: com.example.domain.engine.RegisterOption,
+        originalUtterance: String
+    ) {
         val current = _naturalnessCoachState.value as? NaturalnessCoachUiState.Success ?: return
-        if (current.saved) return
+        if (current.saved || current.saving || originalUtterance.isBlank()) return
+        val requestId = ++naturalnessSaveRequestId
+        _naturalnessCoachState.value = current.copy(saving = true, saveError = null)
         viewModelScope.launch {
-            runCatching {
+            try {
                 personalVocabularyRepository.saveCorrectiveExpression(
                     guidance = current.guidance,
                     chosen = chosen,
-                    originalUtterance = current.utterance,
+                    originalUtterance = originalUtterance.trim(),
                     situationDe = current.contextDe
                 )
-            }.onSuccess {
-                _naturalnessCoachState.value = current.copy(saved = true)
+                if (requestId == naturalnessSaveRequestId &&
+                    (_naturalnessCoachState.value as? NaturalnessCoachUiState.Success)?.utterance == current.utterance
+                ) {
+                    _naturalnessCoachState.value = current.copy(saved = true, saving = false, saveError = null)
+                }
+            } catch (cancelled: CancellationException) {
+                if (requestId == naturalnessSaveRequestId) {
+                    val active = _naturalnessCoachState.value as? NaturalnessCoachUiState.Success
+                    if (active?.utterance == current.utterance) _naturalnessCoachState.value = active.copy(saving = false)
+                }
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == naturalnessSaveRequestId) {
+                    val active = _naturalnessCoachState.value as? NaturalnessCoachUiState.Success
+                    if (active?.utterance == current.utterance) {
+                        _naturalnessCoachState.value = active.copy(
+                            saving = false,
+                            saveError = error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                        )
+                    }
+                }
             }
         }
     }
 
     fun resetNaturalnessCoach() {
+        naturalnessCoachRequestId++
+        naturalnessSaveRequestId++
         _naturalnessCoachState.value = NaturalnessCoachUiState.Idle
     }
 

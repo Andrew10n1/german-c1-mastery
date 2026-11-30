@@ -92,7 +92,7 @@ fun SpeakHomeScreen(
     controlState: MasterControlState,
     naturalnessState: NaturalnessCoachUiState,
     onCoachNaturalness: (String, String) -> Unit,
-    onSaveCorrection: (RegisterOption) -> Unit,
+    onSaveCorrection: (RegisterOption, String) -> Unit,
     onResetCoach: () -> Unit,
     aiDiscussionTopic: DiscussionTopic? = null,
     aiSimulationTurn: SimulationTurn? = null,
@@ -632,7 +632,7 @@ private fun RepairDrillCard() {
 private fun NaturalnessCoachCard(
     state: NaturalnessCoachUiState,
     onCoach: (String, String) -> Unit,
-    onSave: (RegisterOption) -> Unit,
+    onSave: (RegisterOption, String) -> Unit,
     onReset: () -> Unit,
     // §06 (29 Nov 2026): the coach's input is spoken, not typed — the last
     // completed user turn from the live conversation above, with the
@@ -647,6 +647,7 @@ private fun NaturalnessCoachCard(
     // A spoken turn already used as a reformulation / transfer is consumed.
     var consumedReformulation by remember { mutableStateOf<String?>(null) }
     var consumedTransfer by remember { mutableStateOf<String?>(null) }
+    var pendingTransferToSave by remember { mutableStateOf<String?>(null) }
     DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
@@ -661,7 +662,14 @@ private fun NaturalnessCoachCard(
                 LaunchedEffect(guidance) {
                     consumedReformulation = null
                     consumedTransfer = null
+                    pendingTransferToSave = null
                     stage = SpeakingReformulationLoop.Stage.FEEDBACK
+                }
+                LaunchedEffect(state.saved) {
+                    if (state.saved) {
+                        pendingTransferToSave?.let { consumedTransfer = it }
+                        pendingTransferToSave = null
+                    }
                 }
                 // §06 five-part feedback, built from the existing evaluation
                 // data (NaturalnessGuidance) — only parts with real data
@@ -820,10 +828,20 @@ private fun NaturalnessCoachCard(
                         if (state.saved) {
                             Text("Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.", style = MaterialTheme.typography.labelMedium, color = palette.tertiaryAccent)
                         } else {
+                            state.saveError?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                            }
                             DsGlowButton(
-                                text = "Zum Wiederholen speichern",
-                                onClick = { consumedTransfer = draft; selected?.let { onSave(guidance.options[it]) } },
-                                enabled = draft != null && selected != null,
+                                text = if (state.saving) "Wird gespeichert …" else "Zum Wiederholen speichern",
+                                onClick = {
+                                    val source = draft
+                                    val option = selected?.let { guidance.options.getOrNull(it) }
+                                    if (source != null && option != null && !state.saving) {
+                                        pendingTransferToSave = source
+                                        onSave(option, source)
+                                    }
+                                },
+                                enabled = draft != null && selected != null && !state.saving,
                                 modifier = Modifier.testTag("speak_transfer_save")
                             )
                         }
@@ -835,7 +853,7 @@ private fun NaturalnessCoachCard(
                     onClick = {
                         onReset()
                         selected = null; stage = SpeakingReformulationLoop.Stage.FEEDBACK
-                        consumedReformulation = null; consumedTransfer = null
+                        consumedReformulation = null; consumedTransfer = null; pendingTransferToSave = null
                     }
                 )
             }

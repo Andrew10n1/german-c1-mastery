@@ -817,7 +817,9 @@ fun GermanC1AppRoot(
                                 controlState = state,
                                 naturalnessState = naturalnessCoachState,
                                 onCoachNaturalness = viewModel::coachNaturalness,
-                                onSaveCorrection = viewModel::saveNaturalnessCorrection,
+                                onSaveCorrection = { option, originalUtterance ->
+                                    viewModel.saveNaturalnessCorrection(option, originalUtterance)
+                                },
                                 onResetCoach = viewModel::resetNaturalnessCoach,
                                 onPronunciationResult = viewModel::recordPronunciationResult,
                                 onWordFeedback = viewModel::recordWordFeedback,
