@@ -83,14 +83,14 @@ fun StudioScreen(
         Plate(
             photo = R.drawable.photo_speak_munich,
             credit = "Foto: Bahnfrend · CC BY-SA 4.0",
-            height = 420.dp,
+            height = 370.dp,
             bleed = true,
             description = "Sprechen: Café in München. Szene beginnen",
             onClick = onStartSpeaking,
             testTag = "studio_start_speaking"
         ) {
             Column(
-                modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text("01", style = DsKickerStyle, color = palette.goldAccent)
@@ -135,7 +135,7 @@ fun StudioScreen(
         Plate(
             photo = R.drawable.photo_listen_speicherstadt,
             credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
-            height = 210.dp,
+            height = 190.dp,
             bleed = false,
             description = "Hören: Speicherstadt Hamburg bei Nacht",
             onClick = onStartListening,
@@ -168,7 +168,7 @@ fun StudioScreen(
             Plate(
                 photo = R.drawable.photo_read_dnb,
                 credit = "Foto: Raimond Spekking · CC BY-SA 4.0",
-                height = 330.dp,
+                height = 300.dp,
                 bleed = false,
                 description = "Lesen: Lesesaal der Nationalbibliothek",
                 onClick = onStartReading,
@@ -206,7 +206,7 @@ fun StudioScreen(
             Plate(
                 photo = R.drawable.photo_write_hall,
                 credit = "Foto: Roman Eisele · CC BY-SA 4.0",
-                height = 330.dp,
+                height = 300.dp,
                 bleed = false,
                 description = "Schreiben: Fachwerkfassade in Schwäbisch Hall",
                 onClick = onStartWriting,
@@ -277,7 +277,7 @@ private fun Plate(
     content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit
 ) {
     val palette = LocalVibePalette.current
-    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(20.dp)
+    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(8.dp)
     Box(
         modifier = modifier
             .then(if (bleed) Modifier.bleedWidth(18.dp) else Modifier.fillMaxWidth())
