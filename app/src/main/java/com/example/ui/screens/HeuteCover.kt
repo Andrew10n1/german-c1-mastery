@@ -119,6 +119,14 @@ internal fun HeuteCover(
                     color = ivory.copy(alpha = 0.72f)
                 )
             }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                HeaderAction("COACH", onOpenCoach, ivory, muted)
+                HeaderAction("PROFIL", onOpenProfile, ivory, muted)
+            }
             Text(
                 text = dateline.uppercase(),
                 style = DsKickerStyle,
@@ -204,4 +212,31 @@ internal fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, 
     )
     val p = measurable.measure(wide)
     layout(constraints.maxWidth, p.height) { p.place(-pad.roundToPx(), 0) }
+}
+
+
+@Composable
+private fun HeaderAction(
+    label: String,
+    onClick: () -> Unit,
+    textColor: Color,
+    muted: Color
+) {
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(textColor.copy(alpha = 0.08f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = DsKickerStyle,
+            color = textColor.copy(alpha = 0.88f)
+        )
+        Spacer(Modifier.width(6.dp))
+        Text("↗", color = muted.copy(alpha = 0.9f), style = MaterialTheme.typography.labelLarge)
+    }
 }
