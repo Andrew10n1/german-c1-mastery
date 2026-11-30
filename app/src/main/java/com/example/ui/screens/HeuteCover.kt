@@ -69,8 +69,8 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .heightIn(min = 600.dp)
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .heightIn(min = 620.dp)
+            .clip(RoundedCornerShape(0.dp))
             .background(obsidian)
     ) {
         Image(
@@ -95,8 +95,8 @@ internal fun HeuteCover(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 22.dp)
-                .padding(top = 20.dp, bottom = 22.dp),
+                .padding(horizontal = 24.dp)
+                .padding(top = 24.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(11.dp)
         ) {
             Row(
@@ -126,7 +126,7 @@ internal fun HeuteCover(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(150.dp))
+            Spacer(modifier = Modifier.height(112.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
@@ -138,7 +138,7 @@ internal fun HeuteCover(
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium,
-                    lineHeight = 42.sp
+                    lineHeight = 44.sp
                 ),
                 color = ivory,
                 maxLines = 4,
