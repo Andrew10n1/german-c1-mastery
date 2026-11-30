@@ -107,11 +107,12 @@ internal fun ExploreHero(
     }
 }
 
-private val TopicPhotos = listOf(
-    R.drawable.photo_disc_quedlinburg to "Jörg Blobelt · CC BY-SA 4.0",
-    R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0",
-    R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0",
-    R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0"
+// Only use a photograph where its subject has a defensible relation to the tag.
+// Other tags deliberately use a typographic tile rather than a random image/credit.
+private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
+    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0"),
+    "NEWS" to (R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0"),
+    "NATIVE_GERMAN" to (R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0")
 )
 
 /** Photographic topic worlds. [topics] are (tag, German label) pairs from the feed. */
@@ -128,8 +129,8 @@ internal fun ExploreTopicStrip(
         Text("THEMENWELTEN", style = DsKickerStyle, color = palette.textSecondary)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(topics.take(8)) { (tag, label) ->
-                val i = (topics.indexOf(tag to label)).coerceAtLeast(0) % TopicPhotos.size
-                val (photo, credit) = TopicPhotos[i]
+                val i = topics.indexOf(tag to label).coerceAtLeast(0)
+                val photo = TopicPhotos[tag]
                 val on = selected == tag
                 Box(
                     modifier = Modifier
@@ -139,22 +140,31 @@ internal fun ExploreTopicStrip(
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) { onPick(tag) }
                         .testTag("explore_topic_$tag")
+                        .background(Color(0xFF282725))
                 ) {
-                    Image(
-                        painter = painterResource(photo),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    if (photo != null) {
+                        Image(
+                            painter = painterResource(photo.first),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                     Box(
                         modifier = Modifier.fillMaxSize().background(
                             Brush.verticalGradient(
                                 0f to Color(0x22121010),
+                                0.48f to Color(if (on) 0x66705A2C else 0x22302F2B),
                                 1f to Color(if (on) 0xF2705A2C else 0xE6121010)
                             )
                         )
                     )
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+                        Text(
+                            text = "THEMA  /  ${(i + 1).toString().padStart(2, '0')}",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                            color = Color(0xFFD2A452)
+                        )
                         Text(
                             text = label,
                             style = MaterialTheme.typography.titleMedium.copy(
@@ -165,12 +175,14 @@ internal fun ExploreTopicStrip(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Text(
-                            text = credit,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
-                            color = Color(0xB3F7F1E6),
-                            maxLines = 1
-                        )
+                        if (photo != null) {
+                            Text(
+                                text = photo.second,
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                                color = Color(0xB3F7F1E6),
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
