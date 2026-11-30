@@ -250,66 +250,99 @@ private fun ExamIntro(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = Modifier) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                
-        ) {
-            DsScreenHeader(
-                kicker = "PRÜFUSSIMULATION · GOETHE C1",
-                title = "Eine volle Probeprüfung.",
-                subtitle = "Lesen, Hören, Schreiben, Sprechen — unter echter Zeitnahme, bewertet nach der Prüfungsrubrik der App.",
-                trailing = null
-            )
-        }
-
-        DsCard {
-            DsSectionHeader(title = "Ablauf")
-            paper.sections.forEach { section ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = section.kind.labelDe,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = palette.textPrimary,
-                        modifier = Modifier.weight(1f)
-                    )
-                    DsMonoValue(
-                        text = "${section.taskCount} Aufgabe(n) · ${section.kind.budgetMinutes} Min",
-                        color = palette.textSecondary
-                    )
-                }
-            }
-            Row(modifier = Modifier.fillMaxWidth()) {
-                DsMonoValue(
-                    text = "Gesamt: ${paper.totalBudgetMinutes} Minuten",
-                    color = palette.accentFor(DsMood.GOLD)
-                )
-            }
-        }
-
-        DsCard {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            Text("SONARE · PRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
-                text = "Ehrlichkeit zuerst",
-                style = MaterialTheme.typography.titleSmall,
+                "Vier Teile.\nEin vollständiger Durchlauf.",
+                style = MaterialTheme.typography.displaySmall.copy(
+                    fontFamily = SpectralReadingFamily,
+                    fontWeight = FontWeight.Medium
+                ),
                 color = palette.textPrimary
             )
             Text(
-                text = "Diese Probeprüfung wird aus den Trainingsinhalten der App zusammengesetzt und mit derselben Rubrik bewertet wie Ihr übliches Feedback. Sie ersetzt kein offizielles Goethe-Zertifikat — sie sagt Ihnen ehrlich, wie nah Sie ihm sind.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
+                style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )
-        }
 
-        DsGlowButton(
-            text = "Prüfung starten",
-            onClick = onStart,
-            mood = DsMood.GOLD,
-            testTag = "exam_start"
-        )
-        DsGhostAction(text = "Zurück", onClick = onBack)
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                paper.sections.forEachIndexed { index, section ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = DsSpace.xs),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "0" + (index + 1),
+                            style = DsKickerStyle,
+                            color = palette.primaryAccent
+                        )
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(start = DsSpace.md),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                section.kind.labelDe,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                "${section.taskCount} Aufgaben",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                        DsMonoValue(
+                            text = "${section.kind.budgetMinutes} MIN",
+                            color = palette.textSecondary
+                        )
+                    }
+                    if (index < paper.sections.lastIndex) {
+                        HorizontalDivider(color = palette.borderStroke.copy(alpha = 0.75f))
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "GESAMTDAUER",
+                    modifier = Modifier.weight(1f),
+                    style = DsKickerStyle,
+                    color = palette.textSecondary
+                )
+                Text(
+                    "${paper.totalBudgetMinutes} MINUTEN",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.primaryAccent
+                )
+            }
+
+            Text(
+                "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = SpectralReadingFamily),
+                color = palette.textSecondary
+            )
+
+            DsGlowButton(
+                text = "Prüfung starten",
+                onClick = onStart,
+                mood = DsMood.PRIMARY,
+                testTag = "exam_start"
+            )
+            DsGhostAction(text = "Zurück", onClick = onBack)
+        }
     }
 }
 
