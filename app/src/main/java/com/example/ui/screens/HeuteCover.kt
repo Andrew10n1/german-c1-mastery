@@ -97,7 +97,7 @@ internal fun HeuteCover(
                 .fillMaxWidth()
                 .padding(horizontal = 22.dp)
                 .padding(top = 20.dp, bottom = 22.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(11.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -130,7 +130,7 @@ internal fun HeuteCover(
                         .padding(start = 10.dp, top = 14.dp, bottom = 14.dp)
                 )
             }
-            Spacer(modifier = Modifier.height(250.dp))
+            Spacer(modifier = Modifier.height(188.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
