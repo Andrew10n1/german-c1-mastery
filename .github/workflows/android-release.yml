@@ -44,7 +44,7 @@ jobs:
           echo "Release tag $GITHUB_REF_NAME matches versionName $gradle_version."
 
       - name: Require GitHub CLI and jq (release gate)
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           foreach ($cmd in 'gh', 'jq') {
             if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
@@ -96,7 +96,7 @@ jobs:
           done
 
       - name: Use Android Studio SDK and Java 17
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           # Standard locations only: the per-user Android Studio SDK and the JBR
           # bundled with Android Studio. The runner currently runs interactively
@@ -120,7 +120,7 @@ jobs:
           "$sdk\platform-tools" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Install Android SDK packages
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           $sdkManager = "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat"
           if (Test-Path $sdkManager) {
@@ -133,7 +133,7 @@ jobs:
           }
 
       - name: Fetch whisper.cpp sources
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
 
       - name: Set up Gradle
@@ -156,17 +156,17 @@ jobs:
           keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android | grep -i "sha-256\|androiddebugkey"
 
       - name: Build APK
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: .\gradlew.bat --no-daemon assemblePersonal
 
       - name: Verify APK exists
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           $apk = 'app/build/outputs/apk/personal/app-personal.apk'
           if (-not (Test-Path $apk) -or (Get-Item $apk).Length -eq 0) { throw "Missing or empty APK: $apk" }
 
       - name: Build Play Store bundle (AAB)
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         env:
           # The release signing config reads its two passwords from these
           # variables (see the signing gate in app/build.gradle.kts). The
@@ -184,7 +184,7 @@ jobs:
             "-Pandroid.injected.signing.key.password=android"
 
       - name: Verify bundle exists
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           $aab = 'app/build/outputs/bundle/release/app-release.aab'
           if (-not (Test-Path $aab) -or (Get-Item $aab).Length -eq 0) { throw "Missing or empty AAB: $aab" }

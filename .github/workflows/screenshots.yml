@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Use Android Studio SDK and Java 17
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           # Standard locations only: the per-user Android Studio SDK and the JBR
           # bundled with Android Studio. The runner currently runs interactively
@@ -56,7 +56,7 @@ jobs:
           "$sdk\platform-tools" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Install Android SDK packages
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           $sdkManager = "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat"
           if (Test-Path $sdkManager) {
@@ -86,7 +86,7 @@ jobs:
           restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Prepare diagnostics directory
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: New-Item -ItemType Directory -Force -Path build/ci-diagnostics | Out-Null
 
       - name: Run pilot stage screenshot tests
@@ -115,7 +115,7 @@ jobs:
       - name: Compare rendered screenshots with approved visual baselines
         id: visual_regression
         if: always()
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
           python -m pip install --disable-pip-version-check "Pillow>=12.1"
           python scripts/visual_regression.py --baseline-dir docs/qa/visual-baselines --actual-dir app/build/screenshots --output build/visual-regression/report.json
@@ -141,7 +141,7 @@ jobs:
 
       - name: Generate failure diagnosis
         if: always()
-        shell: powershell
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: python scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
 
       - name: Upload CI diagnostics
