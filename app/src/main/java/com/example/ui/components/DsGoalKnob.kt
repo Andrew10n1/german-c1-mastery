@@ -70,8 +70,12 @@ fun DsGoalKnob(
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
     var dragSteps by remember { mutableStateOf(0f) }
+    // N-B-05: with an empty list the coerceIn threw and options[safeIndex]
+    // crashed; a single option divided by zero (NaN). Both are guarded here.
+    if (options.isEmpty()) return
     val safeIndex = selectedIndex.coerceIn(options.indices)
-    val fraction = safeIndex / (options.size - 1).toFloat()
+    val stepCount = (options.size - 1).coerceAtLeast(1)
+    val fraction = safeIndex / stepCount.toFloat()
     val animatedFraction by animateFloatAsState(
         targetValue = fraction,
         animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
@@ -185,7 +189,7 @@ fun DsGoalKnob(
 
                 // One tick per option on the arc.
                 options.indices.forEach { i ->
-                    val tickAngle = startAngle + sweep * (i / (options.size - 1).toFloat())
+                    val tickAngle = startAngle + sweep * (i / stepCount.toFloat())
                     rotate(degrees = tickAngle, pivot = center) {
                         val active = i <= safeIndex
                         drawLine(
