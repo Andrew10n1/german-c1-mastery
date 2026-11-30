@@ -9,11 +9,6 @@ name: Android CI
 # (shipped with Git for Windows, a runner prerequisite); everything else runs
 # in PowerShell.
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '**/*.md'
   pull_request:
     branches:
       - main

@@ -9,11 +9,6 @@ name: Beat card screenshots
 # (shipped with Git for Windows, a runner prerequisite); everything else runs
 # in PowerShell.
 on:
-  push:
-    branches:
-      - 'release/**'
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 concurrency:
