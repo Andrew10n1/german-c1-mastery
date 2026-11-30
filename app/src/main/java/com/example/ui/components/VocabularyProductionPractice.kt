@@ -39,6 +39,7 @@ fun VocabularyProductionPractice(
     val scope = rememberCoroutineScope()
     val draftKey = remember(card.id, contextIndex, recallMode) { card.id + ":" + if (recallMode) "recall" else "context-$contextIndex" }
     var response by remember(draftKey) { mutableStateOf(if (independentRecall && !targetRevealed) "" else "") }
+    var saveError by remember(draftKey) { mutableStateOf(false) }
     LaunchedEffect(draftKey) {
         saveError = false
         response = try {
@@ -59,7 +60,6 @@ fun VocabularyProductionPractice(
             }
         }
     }
-    var saveError by remember(draftKey) { mutableStateOf(false) }
     var loading by remember(card.id) { mutableStateOf(false) }
     var feedback by remember(draftKey) { mutableStateOf<String?>(null) }
     var error by remember(draftKey) { mutableStateOf<String?>(null) }
