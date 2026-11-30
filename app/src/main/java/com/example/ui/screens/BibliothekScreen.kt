@@ -393,7 +393,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         Text(
-            text = "Der erste Satz zählt.",
+            text = "Was bleibt, wenn du weiterliest.",
             style = MaterialTheme.typography.headlineLarge,
             color = palette.textPrimary
         )
@@ -462,7 +462,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
         ) {
             Text("BIBLIOTHEK", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Was du gesammelt hast.",
+                text = "Deine Fundstücke.",
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium
