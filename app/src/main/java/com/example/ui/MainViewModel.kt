@@ -1146,6 +1146,9 @@ class MainViewModel internal constructor(
     private var examWritingRequestId = 0
     private var naturalnessCoachRequestId = 0
     private var naturalnessSaveRequestId = 0
+    private var discussionTopicRequestId = 0
+    private var simulationTurnRequestId = 0
+    private var drillGenerationRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -2983,10 +2986,16 @@ class MainViewModel internal constructor(
     /** Generate a fresh AI discussion topic; null state signals "use curated fallback". */
     fun generateDiscussionTopic(domainHintDe: String = "") {
         val state = controlState.value ?: return
+        val requestId = ++discussionTopicRequestId
         viewModelScope.launch {
-            geminiService.generateDiscussionTopic(domainHintDe, state.aiDiagnosticBriefing)
-                .onSuccess { _aiDiscussionTopic.value = it }
-                .onFailure { _aiDiscussionTopic.value = null }
+            try {
+                val result = geminiService.generateDiscussionTopic(domainHintDe, state.aiDiagnosticBriefing)
+                if (requestId == discussionTopicRequestId) _aiDiscussionTopic.value = result.getOrNull()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (requestId == discussionTopicRequestId) _aiDiscussionTopic.value = null
+            }
         }
     }
 
@@ -2999,19 +3008,25 @@ class MainViewModel internal constructor(
         learnerReplyDe: String
     ) {
         val state = controlState.value ?: return
+        val requestId = ++simulationTurnRequestId
         viewModelScope.launch {
-            geminiService.generateSimulationTurn(
-                scenarioSituationDe = situationDe,
-                characterPersonalityDe = personalityDe,
-                characterGoalDe = goalDe,
-                turnNumber = turnNumber,
-                learnerReplyDe = learnerReplyDe,
-                diagnosticBriefing = state.aiDiagnosticBriefing
-            ).onSuccess { _aiSimulationTurn.value = it }
-                .onFailure { _aiSimulationTurn.value = null }
+            try {
+                val result = geminiService.generateSimulationTurn(
+                    scenarioSituationDe = situationDe,
+                    characterPersonalityDe = personalityDe,
+                    characterGoalDe = goalDe,
+                    turnNumber = turnNumber,
+                    learnerReplyDe = learnerReplyDe,
+                    diagnosticBriefing = state.aiDiagnosticBriefing
+                )
+                if (requestId == simulationTurnRequestId) _aiSimulationTurn.value = result.getOrNull()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (requestId == simulationTurnRequestId) _aiSimulationTurn.value = null
+            }
         }
     }
-
     fun saveNaturalnessCorrection(
         chosen: com.example.domain.engine.RegisterOption,
         originalUtterance: String
@@ -3079,117 +3094,48 @@ class MainViewModel internal constructor(
 
     fun generateAdaptiveAiDrills(targetPillar: C1Pillar? = null) {
         val state = controlState.value ?: return
-        // Bug-scan fix E-P1-6 (29 Nov 2026): pillarSnapshots can be empty
-        // (other screens guard the same list); first() crashed the app.
         val pillar = targetPillar
             ?: state.pillarSnapshots.firstOrNull()?.pillar
             ?: state.remediationPlan?.targetPillar
         if (pillar == null) {
+            drillGenerationRequestId++
             _drillGenState.value = DrillGenUiState.Error(
                 "Noch kein Lernprofil vorhanden – starte zuerst eine Session."
             )
             return
         }
         val archetype = state.dominantErrorArchetype
+        val requestId = ++drillGenerationRequestId
         viewModelScope.launch {
             _drillGenState.value = DrillGenUiState.Loading
-            val result = geminiService.generateAdaptiveDrills(
-                diagnosticBriefing = state.aiDiagnosticBriefing,
-                targetPillar = state.remediationPlan?.targetPillar ?: pillar,
-                targetArchetype = archetype,
-                remediationPlan = state.remediationPlan
-            )
-            result.fold(
-                onSuccess = { items ->
-                    activeAiDrills = items
-                    _drillGenState.value = DrillGenUiState.Success(items)
-                    startArenaSession(
-                        mode = ArenaMode.AI_CUSTOM_DRILLS,
-                        customAiItems = items
-                    )
-                },
-                // 29 Nov 2026 (experience direction §08, G-1): the raw
-                // exception message used to pass through verbatim here
-                // ("AI unavailable for task …" on the device). Only the
-                // repo's existing German line is shown now; the retry path
-                // ("Erneut versuchen" → onGenerateDrills) is unchanged.
-                onFailure = {
-                    _drillGenState.value = DrillGenUiState.Error(
-                        "Die Übungen konnten gerade nicht erstellt werden."
-                    )
-                }
-            )
-        }
-    }
-
-    fun askSocraticCoach(question: String) {
-        val state = controlState.value ?: return
-        if (question.isBlank()) return
-        viewModelScope.launch {
-            _tutorState.value = TutorStreamUiState.Loading
-            val buffer = StringBuilder()
             try {
-                geminiService.streamSocraticCoach(question.trim(), state.aiDiagnosticBriefing)
-                    .collect { chunk ->
-                        buffer.append(chunk)
-                        _tutorState.value = TutorStreamUiState.Streaming(buffer.toString())
-                    }
-                if (buffer.isNotBlank()) {
-                    _tutorState.value = TutorStreamUiState.Success(buffer.toString())
-                } else {
-                    // 29 Nov 2026 (§08, G-1): was the hard-coded English
-                    // "Coach returned an empty response." Reuses verbatim the
-                    // repo's existing German coach-failure line (same line
-                    // the naturalness coach already falls back to).
-                    _tutorState.value = TutorStreamUiState.Error("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // 29 Nov 2026 (§08, G-1): was e.localizedMessage verbatim
-                // with the hard-coded English fallback "Streaming coach
-                // request failed." Same German line as above; the re-ask
-                // path (input + "Antworten" stay live) is unchanged.
-                _tutorState.value = TutorStreamUiState.Error(
-                    "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                val result = geminiService.generateAdaptiveDrills(
+                    diagnosticBriefing = state.aiDiagnosticBriefing,
+                    targetPillar = state.remediationPlan?.targetPillar ?: pillar,
+                    targetArchetype = archetype,
+                    remediationPlan = state.remediationPlan
                 )
+                if (requestId != drillGenerationRequestId) return@launch
+                result.fold(
+                    onSuccess = { items ->
+                        activeAiDrills = items
+                        _drillGenState.value = DrillGenUiState.Success(items)
+                        startArenaSession(mode = ArenaMode.AI_CUSTOM_DRILLS, customAiItems = items)
+                    },
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
+                        _drillGenState.value = DrillGenUiState.Error("Die Übungen konnten gerade nicht erstellt werden.")
+                    }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (requestId == drillGenerationRequestId) {
+                    _drillGenState.value = DrillGenUiState.Error("Die Übungen konnten gerade nicht erstellt werden.")
+                }
             }
         }
     }
-
-    fun submitEmbeddedQuizProbe(
-        item: C1QuizItem,
-        selectedIndex: Int,
-        responseTimeMs: Long,
-        markCalibrated: Boolean = false
-    ) {
-        val correct = selectedIndex == item.correctIndex
-        com.example.ui.sound.FocusStageSoundManager.play(
-            if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
-            else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
-        )
-        viewModelScope.launch {
-            val shouldMutate = diagnosticController.recordQuizAnswer(
-                item = item,
-                selectedIndex = selectedIndex,
-                isCorrect = correct,
-                responseTimeMs = responseTimeMs.coerceIn(500L, 60_000L),
-                markCalibrated = markCalibrated
-            )
-            if (shouldMutate) {
-                maybeTriggerAutonomousAiMutation()
-            }
-        }
-    }
-
-    private fun maybeTriggerAutonomousAiMutation() {
-        val now = System.currentTimeMillis()
-        if (now - lastAutoAiMutationMs < 180_000L) return
-        if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return
-        lastAutoAiMutationMs = now
-        runAiCurriculumOptimizer()
-    }
-
     fun recordMediaMissionCompleted(missionId: String, quizCorrect: Boolean) {
         viewModelScope.launch {
             diagnosticController.recordMediaMissionCompleted(missionId, quizCorrect)
