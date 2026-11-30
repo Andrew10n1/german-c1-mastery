@@ -22,7 +22,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import com.example.data.library.LibraryCollection
+import com.example.data.library.LibraryCollectionOps
+import com.example.data.library.LibraryCollectionsStore
+import com.example.domain.vocabulary.LibraryWordOrdering
+import com.example.domain.vocabulary.LibraryWordSort
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,11 +95,20 @@ fun BibliothekScreen(
     onExploreMore: () -> Unit,
     onRetry: () -> Unit = onExploreMore,
     modifier: Modifier = Modifier,
+    /** Opens the article/podcast a word was collected from (reader or player, in-app). */
+    onOpenWordSource: (sourceTitle: String, sourceUrl: String) -> Unit = { _, _ -> },
     starterResources: List<GermanLearningResource> = emptyList(),
     isLoading: Boolean = false,
     errorMessage: String? = null
 ) {
     val palette = LocalVibePalette.current
+    val context = LocalContext.current
+    val collectionsStore = remember { LibraryCollectionsStore(context) }
+    var collections by remember { mutableStateOf(collectionsStore.load()) }
+    val updateCollections: (List<LibraryCollection>) -> Unit = { updated ->
+        collections = updated
+        collectionsStore.save(updated)
+    }
     DsScreen(modifier = modifier) {
         BibliothekHero(
             summary = when {
@@ -155,7 +178,10 @@ fun BibliothekScreen(
                 words = savedWords,
                 dueReviewCount = dueReviewCount,
                 onOpenWord = onOpenWord,
-                onReviewWords = onReviewWords
+                onReviewWords = onReviewWords,
+                collections = collections,
+                onCollectionsChange = updateCollections,
+                onOpenWordSource = onOpenWordSource
             )
         }
 
@@ -217,19 +243,37 @@ private fun WordsWall(
     words: List<SavedWordReviewItem>,
     dueReviewCount: Int,
     onOpenWord: (String, String?, String?, String?) -> Unit,
-    onReviewWords: () -> Unit
+    onReviewWords: () -> Unit,
+    collections: List<LibraryCollection>,
+    onCollectionsChange: (List<LibraryCollection>) -> Unit,
+    onOpenWordSource: (String, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     var wordQuery by rememberSaveable { mutableStateOf("") }
-    val filteredWords = remember(words, wordQuery) {
+    var sortName by rememberSaveable { mutableStateOf(LibraryWordSort.NEWEST.name) }
+    var activeCollectionId by rememberSaveable { mutableStateOf<String?>(null) }
+    var activeSource by rememberSaveable { mutableStateOf<String?>(null) }
+    var showCreateDialog by remember { mutableStateOf(false) }
+    var renameCollectionId by remember { mutableStateOf<String?>(null) }
+    val sort = LibraryWordSort.entries.firstOrNull { it.name == sortName } ?: LibraryWordSort.NEWEST
+    val liveIds = remember(words) { words.map { it.word.id }.toSet() }
+    val activeCollection = collections.firstOrNull { it.id == activeCollectionId }
+    val sources = remember(words) { LibraryWordOrdering.sourcesWithCounts(words) }
+    val filteredWords = remember(words, wordQuery, sort, activeCollection, activeSource) {
         val query = wordQuery.trim().lowercase()
-        if (query.isBlank()) words else words.filter { item ->
+        val base = words.filter { item ->
+            (activeCollection == null || item.word.id in activeCollection.wordIds) &&
+                (activeSource == null || item.word.sourceTitle.trim() == activeSource)
+        }
+        val searched = if (query.isBlank()) base else base.filter { item ->
             val word = item.word
             listOf(word.lemma, word.word, word.meaningDe, word.translation, word.contextSentence, word.sourceTitle)
                 .any { it.orEmpty().lowercase().contains(query) }
         }
+        LibraryWordOrdering.sorted(searched, sort)
     }
+    val narrowed = wordQuery.isNotBlank() || activeCollection != null || activeSource != null
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -253,6 +297,77 @@ private fun WordsWall(
                     .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
         }
+        // Collections: the learner's own groupings. "Alle" clears the filter.
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            FilterChip(
+                selected = activeCollection == null,
+                onClick = { activeCollectionId = null },
+                label = { Text("Alle · ${words.size}") },
+                modifier = Modifier.testTag("library_collection_all")
+            )
+            collections.forEach { collection ->
+                FilterChip(
+                    selected = collection.id == activeCollectionId,
+                    onClick = {
+                        activeCollectionId = if (collection.id == activeCollectionId) null else collection.id
+                    },
+                    label = { Text("${collection.name} · ${collection.wordIds.count { it in liveIds }}") },
+                    modifier = Modifier.testTag("library_collection_${collection.id}")
+                )
+            }
+            TextButton(
+                onClick = { showCreateDialog = true },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_new")
+            ) { Text("Neue Sammlung") }
+        }
+        if (activeCollection != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                TextButton(
+                    onClick = { renameCollectionId = activeCollection.id },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) { Text("Umbenennen") }
+                TextButton(
+                    onClick = {
+                        onCollectionsChange(LibraryCollectionOps.delete(collections, activeCollection.id))
+                        activeCollectionId = null
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_delete")
+                ) { Text("Sammlung löschen") }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            LibraryWordSort.entries.forEach { option ->
+                FilterChip(
+                    selected = option == sort,
+                    onClick = { sortName = option.name },
+                    label = { Text(option.label) },
+                    modifier = Modifier.testTag("library_sort_${option.name.lowercase()}")
+                )
+            }
+        }
+        if (sources.size > 1) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                sources.take(12).forEach { (title, count) ->
+                    FilterChip(
+                        selected = title == activeSource,
+                        onClick = { activeSource = if (title == activeSource) null else title },
+                        label = { Text("${title.take(28)} · $count") }
+                    )
+                }
+            }
+        }
         if (words.size > 5) {
             OutlinedTextField(
                 value = wordQuery,
@@ -263,13 +378,28 @@ private fun WordsWall(
                 supportingText = { Text("${filteredWords.size} von ${words.size}") }
             )
         }
-        (if (expanded || wordQuery.isNotBlank()) filteredWords else filteredWords.take(12)).forEach { item ->
-            WordEntry(item = item, onClick = onOpenWord)
+        (if (expanded || narrowed) filteredWords else filteredWords.take(12)).forEach { item ->
+            WordEntry(
+                item = item,
+                onClick = onOpenWord,
+                collections = collections,
+                onToggleCollection = { collectionId ->
+                    onCollectionsChange(LibraryCollectionOps.toggleWord(collections, collectionId, item.word.id))
+                },
+                onCreateCollection = { showCreateDialog = true },
+                onOpenSource = onOpenWordSource
+            )
         }
-        if (filteredWords.isEmpty() && wordQuery.isNotBlank()) {
-            Text("Keine passenden Wörter gefunden.", color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+        if (filteredWords.isEmpty() && narrowed) {
+            Text(
+                text = if (activeCollection != null && wordQuery.isBlank() && activeSource == null)
+                    "Diese Sammlung ist noch leer. Füge Wörter über „Sammlung“ hinzu."
+                else "Keine passenden Wörter gefunden.",
+                color = palette.textSecondary,
+                style = MaterialTheme.typography.bodySmall
+            )
         }
-        if (words.size > 12 && wordQuery.isBlank()) {
+        if (words.size > 12 && !narrowed) {
             Text(
                 text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
@@ -283,15 +413,86 @@ private fun WordsWall(
             )
         }
     }
+    if (showCreateDialog) {
+        CollectionNameDialog(
+            title = "Neue Sammlung",
+            initial = "",
+            existing = collections,
+            ignoreId = null,
+            onDismiss = { showCreateDialog = false },
+            onConfirm = { name ->
+                val id = "col_" + System.currentTimeMillis().toString(36)
+                val updated = LibraryCollectionOps.create(collections, name, id)
+                onCollectionsChange(updated)
+                if (updated.any { it.id == id }) activeCollectionId = id
+                showCreateDialog = false
+            }
+        )
+    }
+    val renaming = collections.firstOrNull { it.id == renameCollectionId }
+    if (renaming != null) {
+        CollectionNameDialog(
+            title = "Sammlung umbenennen",
+            initial = renaming.name,
+            existing = collections,
+            ignoreId = renaming.id,
+            onDismiss = { renameCollectionId = null },
+            onConfirm = { name ->
+                onCollectionsChange(LibraryCollectionOps.rename(collections, renaming.id, name))
+                renameCollectionId = null
+            }
+        )
+    }
+}
+
+@Composable
+private fun CollectionNameDialog(
+    title: String,
+    initial: String,
+    existing: List<LibraryCollection>,
+    ignoreId: String?,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit
+) {
+    var name by remember { mutableStateOf(initial) }
+    val error = if (name.isBlank()) null else LibraryCollectionOps.nameError(name, existing, ignoreId)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it.take(LibraryCollectionOps.MAX_NAME_LENGTH) },
+                singleLine = true,
+                isError = error != null,
+                label = { Text("Name") },
+                supportingText = { if (error != null) Text(error) },
+                modifier = Modifier.fillMaxWidth().testTag("library_collection_name")
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(name) },
+                enabled = name.isNotBlank() && error == null,
+                modifier = Modifier.testTag("library_collection_confirm")
+            ) { Text("Speichern") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Abbrechen") } }
+    )
 }
 
 @Composable
 private fun WordEntry(
     item: SavedWordReviewItem,
-    onClick: (String, String?, String?, String?) -> Unit
+    onClick: (String, String?, String?, String?) -> Unit,
+    collections: List<LibraryCollection>,
+    onToggleCollection: (String) -> Unit,
+    onCreateCollection: () -> Unit,
+    onOpenSource: (String, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
     val word = item.word
+    var menuOpen by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -342,6 +543,47 @@ private fun WordEntry(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box {
+                TextButton(
+                    onClick = { menuOpen = true },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_collections")
+                ) {
+                    Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    collections.forEach { collection ->
+                        val member = word.id in collection.wordIds
+                        DropdownMenuItem(
+                            text = { Text(if (member) "✓ ${collection.name}" else collection.name) },
+                            onClick = {
+                                onToggleCollection(collection.id)
+                                menuOpen = false
+                            }
+                        )
+                    }
+                    if (collections.isNotEmpty()) HorizontalDivider()
+                    DropdownMenuItem(
+                        text = { Text("Neue Sammlung…") },
+                        onClick = {
+                            menuOpen = false
+                            onCreateCollection()
+                        }
+                    )
+                }
+            }
+            if (word.sourceUrl.isNotBlank()) {
+                TextButton(
+                    onClick = { onOpenSource(word.sourceTitle, word.sourceUrl) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
+                ) {
+                    Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                }
+            }
         }
     }
     Hairline()

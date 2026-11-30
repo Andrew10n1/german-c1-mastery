@@ -59,6 +59,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.resource.ConnectivityMonitor
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -704,6 +706,37 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
+                            onOpenWordSource = { sourceTitle, sourceUrl ->
+                                // Return the learner to the exact source context a word was
+                                // collected from. Prefer the live resource when the URL still
+                                // matches one (it carries format, feed id and playback routing);
+                                // otherwise rebuild a minimal article resource from the saved
+                                // metadata so old words stay openable after feeds rotate.
+                                val live = (exploreUiState.report?.resources.orEmpty() + exploreUiState.savedResources)
+                                    .firstOrNull { it.url == sourceUrl }
+                                if (live != null) {
+                                    if (exploreOpenRoute(live) == ExploreOpenRoute.READER) {
+                                        viewModel.openNativeArticle(live)
+                                    } else {
+                                        pendingExploreResource = live
+                                        navigateTop(ROUTE_EXPLORE)
+                                    }
+                                } else {
+                                    viewModel.openNativeArticle(
+                                        GermanLearningResource(
+                                            id = "library-source-" + sourceUrl.hashCode(),
+                                            title = sourceTitle.ifBlank { sourceUrl },
+                                            sourceName = sourceTitle.ifBlank { "Bibliothek" },
+                                            url = sourceUrl,
+                                            format = GermanResourceFormat.ARTICLE,
+                                            summaryDe = "",
+                                            publishedAt = null,
+                                            relatedSkills = emptySet(),
+                                            accessNoteDe = ""
+                                        )
+                                    )
+                                }
+                            },
                             onRetry = viewModel::refreshExploreResources,
                             isLoading = exploreUiState.isLoading,
                             errorMessage = exploreUiState.error.takeIf { exploreUiState.report == null }
