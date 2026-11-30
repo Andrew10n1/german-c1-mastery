@@ -242,24 +242,29 @@ object BackupManager {
         }
 
         // ── Phase 2: apply ──────────────────────────────────────────────────
+        // N-C-03: the writes ran as six independent statements, so a failure
+        // halfway left a half-restored learner state (words without their SRS
+        // cards). One transaction makes the restore all-or-nothing.
         var applied = 0
-        // D25 (29 Nov 2026): `applied` used to count every word row the loop
-        // visited, including ones Room IGNOREd as duplicates. Count only
-        // rows that actually landed (insert returns -1L on IGNORE).
-        for (word in wordsToInsert) if (vocabDao.insert(word) != -1L) applied++
-        for (state in srsToUpsert) { dao.upsertSrsState(state); applied++ }
-        if (pillarsToUpsert.isNotEmpty()) {
-            dao.upsertAllPillarMastery(pillarsToUpsert)
-            applied += pillarsToUpsert.size
-        }
-        if (errorsToUpsert.isNotEmpty()) {
-            dao.upsertAllErrorPatterns(errorsToUpsert)
-            applied += errorsToUpsert.size
-        }
-        for (day in dailyToUpsert) { dao.upsertDailyActivity(day); applied++ }
-        if (configToUpsert != null) {
-            dao.upsertControllerConfig(configToUpsert)
-            applied++
+        db.runInTransaction {
+            // D25 (29 Nov 2026): `applied` used to count every word row the loop
+            // visited, including ones Room IGNOREd as duplicates. Count only
+            // rows that actually landed (insert returns -1L on IGNORE).
+            for (word in wordsToInsert) if (vocabDao.insert(word) != -1L) applied++
+            for (state in srsToUpsert) { dao.upsertSrsState(state); applied++ }
+            if (pillarsToUpsert.isNotEmpty()) {
+                dao.upsertAllPillarMastery(pillarsToUpsert)
+                applied += pillarsToUpsert.size
+            }
+            if (errorsToUpsert.isNotEmpty()) {
+                dao.upsertAllErrorPatterns(errorsToUpsert)
+                applied += errorsToUpsert.size
+            }
+            for (day in dailyToUpsert) { dao.upsertDailyActivity(day); applied++ }
+            if (configToUpsert != null) {
+                dao.upsertControllerConfig(configToUpsert)
+                applied++
+            }
         }
         applied
     }
