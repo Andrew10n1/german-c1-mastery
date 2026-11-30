@@ -74,3 +74,15 @@ app as explicitly labeled learning support.
 - Speaking/writing beats read the anchor transfer prompts (wired when the
   addendum data lands).
 - Device/visual verification of the new beat and Lesesaal sections.
+
+## Update 1 Dez 2026, ~00:22: Asset v2 — Inhalte vollständig
+
+Alle 46 Einheiten haben jetzt die kuratierten Inhalte (Zusammenfassung,
+Wortschatz mit Originalzitaten, Verständnisfragen mit Evidenz,
+Grammatikmuster, Sprech- und Schreibprompts); `version: 2` aktiviert die
+Inhalts-Assertions im Mapping-Test. Vier Primärquellen wurden durch die
+überarbeitete Quellenkarte ersetzt (Audio-only-Seiten ohne Fließtext).
+Bekannte Fit-Hinweise der Recherche (s0-retrieve, s0-diagnose,
+c1x-explain-participles indirekt) sind in den Quell-Records vermerkt; die
+c1x-exp-Inhalte folgen dem Textthema und wurden gegen die Einheitsziele
+geprüft. Uncompiled; CI entscheidet.

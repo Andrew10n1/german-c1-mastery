@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "generated": "2026-12-01",
  "units": [
   {
@@ -3638,13 +3638,106 @@
     "publishedAt": "2018-01-02",
     "wordCount": 3809
    },
-   "summaryDe": "",
+   "summaryDe": "Das Feature zum Triage-Dilemma erklärt, warum Ärzte in der Pandemie vor einer Pflichtenkollision standen. Juristische und ethische Positionen werden abgewogen, der Autor hält ein Vorgehen für tragisch, aber unausweichlich.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "schier unlösbar",
+     "contextSentenceDe": "Ein schier unlösbares Dilemma",
+     "meaningDe": "gehoben: geradezu",
+     "registerDe": ""
+    },
+    {
+     "expression": "ringen um",
+     "contextSentenceDe": "alle Ringen um Einschätzungen",
+     "meaningDe": "gehoben, bildlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich strafbar machen",
+     "contextSentenceDe": "sich strafbar machen wegen eines Totschlages durch Unterlassen",
+     "meaningDe": "juristisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "einen Vorwurf machen",
+     "contextSentenceDe": "Das Recht kann mir keinen Vorwurf machen",
+     "meaningDe": "formell",
+     "registerDe": ""
+    },
+    {
+     "expression": "aussortieren",
+     "contextSentenceDe": "Man muss wählen, aussortieren, ablehnen.",
+     "meaningDe": "starke, nüchterne Wortwahl",
+     "registerDe": ""
+    },
+    {
+     "expression": "unausweichlich",
+     "contextSentenceDe": "tragisch, aber unausweichlich",
+     "meaningDe": "gehoben: nicht vermeidbar",
+     "registerDe": ""
+    },
+    {
+     "expression": "nicht neutral sein",
+     "contextSentenceDe": "Der Autor dieser Sendung ist nicht neutral",
+     "meaningDe": "Position offenlegen",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv II (irrealer Vergleich)",
+     "exampleDe": "Wäre diese Sendung ein Buch, sie trüge auf ihrem Vorsatzblatt zwei Mottos"
+    },
+    {
+     "pattern": "Konjunktiv I (indirekt)",
+     "exampleDe": "Niemand ist verpflichtet, über sein Können hinaus zu handeln"
+    },
+    {
+     "pattern": "Partizipialkonstruktion",
+     "exampleDe": "Abstrahiert: Material"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was ist Triage laut Text?",
+     "options": [
+      "Die Entscheidung, wer bei zu knappen Ressourcen Hilfe bekommt",
+      "Ein Gesetz zur Impfung",
+      "Eine Operationsmethode",
+      "Ein Medikament"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Einleitung definiert den Begriff."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wann ist ein Arzt bei einer Pflichtenkollision nicht strafbar?",
+     "options": [
+      "Wenn er nur eine von zwei Pflichten erfüllen kann und diese erfüllt",
+      "Wenn er nichts tut",
+      "Wenn er schneller arbeitet",
+      "Immer"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Juristin nennt die rechtfertigende Pflichtenkollision."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Woher stammt das Triage-Verfahren?",
+     "options": [
+      "Aus der Kriegsmedizin",
+      "Aus der Pharmaindustrie",
+      "Aus dem Sport",
+      "Aus dem Strafrecht"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Napoleon."
+    }
+   ],
+   "speakingPromptDe": "Nimm Stellung zu einer ethischen Frage: Nenne zwei Argumente dafür, zwei dagegen, und begründe dann deine Position in einem Satz.",
+   "writingPromptDe": "Schreibe 150 Wörter: Argumentiere, ob Ärzte bei Knappheit nach Dringlichkeit oder nach Überlebenschance entscheiden sollten.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3665,13 +3758,106 @@
     "publishedAt": "2024-10-11",
     "wordCount": 2572
    },
-   "summaryDe": "",
+   "summaryDe": "Der Beitrag erklärt, was Bürgerräte sind, wie Teilnehmende ausgelost werden und wie ein Bürgerrat abläuft. Eine neue Datenbank soll ihre Arbeit erfassen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Empfehlungen erarbeiten",
+     "contextSentenceDe": "Empfehlungen für die Politik",
+     "meaningDe": "Verwaltungssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "abbilden",
+     "contextSentenceDe": "Vielfalt der Gesellschaft abbilden",
+     "meaningDe": "gehoben: repräsentieren",
+     "registerDe": ""
+    },
+    {
+     "expression": "praxisnah",
+     "contextSentenceDe": "praxisnahe Ratschläge",
+     "meaningDe": "Beratungssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "setzen auf",
+     "contextSentenceDe": "immer öfter auf losbasierte Bürgerräte",
+     "meaningDe": "journalistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "unterrepräsentiert",
+     "contextSentenceDe": "in politischen Debatten unterrepräsentiert sind",
+     "meaningDe": "Politikwissenschaft",
+     "registerDe": ""
+    },
+    {
+     "expression": "ergebnisoffen",
+     "contextSentenceDe": "ergebnisoffene Beratung",
+     "meaningDe": "Moderationssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "jenseits von",
+     "contextSentenceDe": "jenseits von Lobbyismus",
+     "meaningDe": "gehoben, präpositional",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Passiv mit Modalverb",
+     "exampleDe": "Ihre Arbeit soll nun besser erfasst werden"
+    },
+    {
+     "pattern": "Finalsatz mit um...zu",
+     "exampleDe": "um ein bestimmtes Thema zu diskutieren"
+    },
+    {
+     "pattern": "Futur als Präsens",
+     "exampleDe": "Das ändert sich nun."
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie werden die Mitglieder eines Bürgerrats ausgewählt?",
+     "options": [
+      "Per Losverfahren aus den Melderegistern",
+      "Per Wahl",
+      "Per Bewerbung ohne Auswahl",
+      "Durch den Bundestag"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text beschreibt die Zufallsauswahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Verfahren gab es seit 1972?",
+     "options": [
+      "298",
+      "30",
+      "35.500",
+      "10"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt eine Zahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wer entscheidet über die Empfehlungen?",
+     "options": [
+      "Die Politik",
+      "Die Teilnehmenden",
+      "Die Medien",
+      "Die Gerichte"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das Bürgergutachten wird übergeben und geprüft."
+    }
+   ],
+   "speakingPromptDe": "Moderiere ein kurzes Gespräch: Eröffne, bitte eine Person um ihre Sicht, fasse zusammen und leite zur nächsten Frage über.",
+   "writingPromptDe": "Schreibe 120 Wörter: Eine Moderationsanleitung für ein Bürgergespräch mit vier Schritten.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3692,13 +3878,106 @@
     "publishedAt": "2025-01-13",
     "wordCount": 489
    },
-   "summaryDe": "",
+   "summaryDe": "Zwei Fachleute diskutieren, ob Ziffernnoten oder schriftliche Bewertungen Schüler besser beurteilen. Hoffmann kritisiert Noten als Vergleich, Meidinger lobt ihre Eindeutigkeit.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "benoten",
+     "contextSentenceDe": "klassisch per Ziffer zu benoten",
+     "meaningDe": "Schulsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "die Wahl haben",
+     "contextSentenceDe": "die Wahl haben",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "differenziert",
+     "contextSentenceDe": "differenzierter zu formulieren",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "sprechen mit",
+     "contextSentenceDe": "Darüber sprachen wir mit",
+     "meaningDe": "Interviewsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "potentiell",
+     "contextSentenceDe": "der potentiell verletzend ist",
+     "meaningDe": "Fremdwort",
+     "registerDe": ""
+    },
+    {
+     "expression": "resignieren",
+     "contextSentenceDe": "resignieren schon in der Grundschulzeit",
+     "meaningDe": "gehoben: aufgeben",
+     "registerDe": ""
+    },
+    {
+     "expression": "auffangen",
+     "contextSentenceDe": "pädagogisch auffangen",
+     "meaningDe": "Pädagogik",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konzessiv/Kontrast",
+     "exampleDe": "Während die Noten beanspruchen, den Leistungsstand des einzelnen Schülers eindeutig zu dokumentieren"
+    },
+    {
+     "pattern": "Konditionalsatz",
+     "exampleDe": "Sind die Kinder auf diese Gesellschaft nicht vorbereitet"
+    },
+    {
+     "pattern": "Indirekte Frage",
+     "exampleDe": "Welche Vorteile, welche Nachteile haben die beiden Systeme?"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was bemängelt Ilka Hoffmann an Ziffernnoten?",
+     "options": [
+      "Sie sagen nichts über Kompetenzen und drücken nur den Rang aus",
+      "Sie sind zu teuer",
+      "Sie sind zu ausführlich",
+      "Sie sind verboten"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie nennt zwei Kritikpunkte."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welchen Vorteil nennt Meidinger?",
+     "options": [
+      "Die Eindeutigkeit der Ziffernnote",
+      "Die Kosten",
+      "Die Länge",
+      "Die Kreativität"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er nennt den Vorteil direkt."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was schlägt Hoffmann als Alternative vor?",
+     "options": [
+      "Bewertung nach Kompetenzstufen",
+      "Prüfungen abschaffen",
+      "Mehr Hausaufgaben",
+      "Noten für Eltern"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie erklärt es mit einem Rechenbeispiel."
+    }
+   ],
+   "speakingPromptDe": "Gib einen Zwischenstand: Was hast du in den letzten Wochen gelernt, was fällt dir noch schwer, und was änderst du jetzt?",
+   "writingPromptDe": "Schreibe 150 Wörter: Bewerte dein eigenes Lernen mit Kriterien statt mit einer Note. Nenne Stärken, Lücken und nächste Schritte.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3719,13 +3998,106 @@
     "publishedAt": "2025-09-22",
     "wordCount": 539
    },
-   "summaryDe": "",
+   "summaryDe": "Der Beitrag fragt, ob New Work mit flachen Hierarchien und transparenten Gehältern wirklich funktioniert. Ein Unternehmen berichtet von Erfolgen und von Grenzen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "vor eine Wand laufen",
+     "contextSentenceDe": "vor eine Wand gelaufen",
+     "meaningDe": "Redewendung: scheitern",
+     "registerDe": ""
+    },
+    {
+     "expression": "umkrempeln",
+     "contextSentenceDe": "alles umzukrempeln",
+     "meaningDe": "umgangssprachlich: radikal ändern",
+     "registerDe": ""
+    },
+    {
+     "expression": "beim Geld hört der Spaß auf",
+     "contextSentenceDe": "Hört beim Geld der Spaß auf?",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "auf Augenhöhe",
+     "contextSentenceDe": "mehr auf Augenhöhe",
+     "meaningDe": "Redewendung: gleichberechtigt",
+     "registerDe": ""
+    },
+    {
+     "expression": "es geht um was",
+     "contextSentenceDe": "Beim Thema Gehalt, da geht es um was",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "auskungeln",
+     "contextSentenceDe": "in Hinterzimmern geheimnisvoll ausgekungelt",
+     "meaningDe": "abwertend",
+     "registerDe": ""
+    },
+    {
+     "expression": "Fortschreibung",
+     "contextSentenceDe": "die konsequente Fortschreibung von",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "Themen rund ums Verhandeln seien noch sehr stark in unserer Kultur verankert"
+    },
+    {
+     "pattern": "Konditionalsatz",
+     "exampleDe": "Verändern sie sich branchenweit nach oben, zahlt auch Tim Mois mehr"
+    },
+    {
+     "pattern": "Passiv mit sollten",
+     "exampleDe": "sollten Gehälter nicht in Hinterzimmern geheimnisvoll ausgekungelt"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was geschah beim Unternehmen Sipgate laut Eingangszitat?",
+     "options": [
+      "Die Idee aus der Start-up-Zeit scheiterte organisatorisch",
+      "Es wurde verkauft",
+      "Es wurde geschlossen",
+      "Es verdoppelte sich"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das Zitat am Anfang beschreibt das Problem."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welches Prinzip gilt für Gehälter bei Sipgate?",
+     "options": [
+      "Gleiches Geld für vergleichbare Arbeit",
+      "Jeder verhandelt",
+      "Der Chef entscheidet",
+      "Nur Boni"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt die Regel."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie nennt man transparente Gehaltsstrukturen laut Text?",
+     "options": [
+      "New Pay",
+      "Old Pay",
+      "Open Mail",
+      "Hot Desk"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Begriff steht im Text."
+    }
+   ],
+   "speakingPromptDe": "Stelle ein Modell wie New Work oder New Pay in einem Kurzvortrag vor: These, zwei Argumente, ein Beispiel, Fazit.",
+   "writingPromptDe": "Schreibe 150 Wörter: Prüfe, ob transparente Gehälter in deinem Fachbereich funktionieren würden, und begründe deine Antwort.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3746,13 +4118,106 @@
     "publishedAt": "2022-01-05",
     "wordCount": 295
    },
-   "summaryDe": "",
+   "summaryDe": "Eine Studie aus Magdeburg zeigt, dass Pausen für das Lernen wichtig sind, aber nicht besser machen. Entscheidend sei aktives Üben.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Wunschvorstellung",
+     "contextSentenceDe": "eine Wunschvorstellung",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "Wunderwaffe",
+     "contextSentenceDe": "keine Wunderwaffe",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "dämpfen",
+     "contextSentenceDe": "hat eine neue Studie aus Magdeburg gedämpft",
+     "meaningDe": "bildlich: abschwächen",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich einbrennen",
+     "contextSentenceDe": "sich damit in unseren Cortex brennt",
+     "meaningDe": "bildlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "Resümee ziehen",
+     "contextSentenceDe": "zieht Stenner Resümee",
+     "meaningDe": "gehoben: Fazit",
+     "registerDe": ""
+    },
+    {
+     "expression": "besser abschneiden",
+     "contextSentenceDe": "zunächst besser ab",
+     "meaningDe": "Prüfungssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "pauken",
+     "contextSentenceDe": "Pauken, Wiederholen, Trainieren",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "hänge vielmehr von einer gewissen Planungssicherheit ab"
+    },
+    {
+     "pattern": "Modalverb wollen (Behauptung)",
+     "exampleDe": "In mehreren Experimenten wollen die Forschenden herausgefunden haben"
+    },
+    {
+     "pattern": "Passiv Perfekt",
+     "exampleDe": "die in einer Studie im renommierten Journal PNAS veröffentlicht wurden"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was fand die Magdeburger Studie heraus?",
+     "options": [
+      "Pausen sind wichtig, aber wir lernen in Pausen nicht besser",
+      "Pausen schaden",
+      "Lernen passiert nur in Pausen",
+      "Training ist unnötig"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Aussage steht im Teaser."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wofür nutzt das Gehirn laut Azañón die Pausen?",
+     "options": [
+      "Zum Erholen und Vorbereiten",
+      "Zum Schlafen",
+      "Zum Vergessen",
+      "Zum Wiederholen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie erklärt den kurzfristigen Effekt."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was zeigte sich am Ende des Trainings?",
+     "options": [
+      "Beide Gruppen waren gleich gut",
+      "Die Pausengruppe war besser",
+      "Die andere Gruppe war besser",
+      "Niemand lernte"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Vorteil der Pausen hielt nicht an."
+    }
+   ],
+   "speakingPromptDe": "Erkläre deinen Lernplan für die nächsten Wochen: Was übst du aktiv, wann machst du Pausen und woran merkst du Fortschritt?",
+   "writingPromptDe": "Schreibe 150 Wörter: Wie nutzt du Pausen sinnvoll beim Sprachenlernen? Beziehe die Studie ein.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3773,13 +4238,106 @@
     "publishedAt": "2026-07-31",
     "wordCount": 1359
    },
-   "summaryDe": "",
+   "summaryDe": "Eine neue PIK-Studie zeigt, dass sich die Erde seit 2015 deutlich schneller erwärmt. Der Beitrag nennt Zahlen, Methode und Grenzen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "mit großen Schritten voranschreiten",
+     "contextSentenceDe": "schreitet mit großen Schritten voran",
+     "meaningDe": "journalistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "statistisch signifikant",
+     "contextSentenceDe": "statistisch signifikante Beschleunigung",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "herausrechnen",
+     "contextSentenceDe": "Bestimmt natürliche Einflüsse herausgerechnet",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "hervortreten",
+     "contextSentenceDe": "das langfristige Erwärmungssignal klarer hervor",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "eine Prognose abgeben",
+     "contextSentenceDe": "eine düstere Prognose",
+     "meaningDe": "Wissenschaft und Medien",
+     "registerDe": ""
+    },
+    {
+     "expression": "kippen",
+     "contextSentenceDe": "endgültig zu kippen",
+     "meaningDe": "bildlich: Kipppunkt",
+     "registerDe": ""
+    },
+    {
+     "expression": "paradox",
+     "contextSentenceDe": "Das klingt erst einmal paradox",
+     "meaningDe": "Fremdwort",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konditionalsatz (Konjunktiv II)",
+     "exampleDe": "Setzt sich die Erwärmungsrate der vergangenen zehn Jahre fort"
+    },
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "Jedes Zehntel Grad verschlimmere die Auswirkungen"
+    },
+    {
+     "pattern": "Passiv im Perfekt",
+     "exampleDe": "Im Rahmen des Pariser Abkommens wurde eine Begrenzung der Erderwärmung"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie stark stieg die Temperatur in den letzten zehn Jahren?",
+     "options": [
+      "Um rund 0,35 Grad Celsius",
+      "Um 2 Grad",
+      "Gar nicht",
+      "Um 0,02 Grad"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt die Zahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was haben die Forscher mit den Datensätzen gemacht?",
+     "options": [
+      "Natürliche Einflüsse herausgerechnet",
+      "Sie ignoriert",
+      "Neue Messstationen gebaut",
+      "Nur Satelliten genutzt"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Methode steht im Absatz zur Bereinigung."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was zeigt die Studie nicht?",
+     "options": [
+      "Die Gründe für die Beschleunigung",
+      "Die Temperaturzahlen",
+      "Das Jahr 2024",
+      "Die Datensätze"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text sagt es ausdrücklich."
+    }
+   ],
+   "speakingPromptDe": "Berichte über eine Fachstudie in genau 90 Sekunden: Befund, Methode, Grenze und Bedeutung.",
+   "writingPromptDe": "Schreibe 150 Wörter: Fasse die Studie fachlich vor, nenne Methode und mindestens eine Einschränkung.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3800,13 +4358,106 @@
     "publishedAt": "2021-02-10",
     "wordCount": 1204
    },
-   "summaryDe": "",
+   "summaryDe": "Trotz hoher Hürden und wenig Kapital steigt die Zahl der Firmengründungen in Deutschland wieder. Der Beitrag nennt KfW-Zahlen und die Sicht eines Gründers.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "viel Bürokratie, wenig Kapital",
+     "contextSentenceDe": "Viel Bürokratie und wenig Kapital",
+     "meaningDe": "knappe Gegenüberstellung",
+     "registerDe": ""
+    },
+    {
+     "expression": "es schwer haben",
+     "contextSentenceDe": "Gründer haben es hierzulande schwer",
+     "meaningDe": "journalistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "zäher Kampf",
+     "contextSentenceDe": "ein zäher Kampf",
+     "meaningDe": "Metapher",
+     "registerDe": ""
+    },
+    {
+     "expression": "aus der Not heraus",
+     "contextSentenceDe": "aus der Not heraus",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "nicht mitspielen",
+     "contextSentenceDe": "weil der Arbeitsmarkt gerade nicht mitspielt",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "wie passt das zusammen",
+     "contextSentenceDe": "Wie passt das zusammen?",
+     "meaningDe": "rhetorische Frage",
+     "registerDe": ""
+    },
+    {
+     "expression": "nach wie vor",
+     "contextSentenceDe": "nach wie vor hoch",
+     "meaningDe": "Adverb: weiterhin",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I (indirekt)",
+     "exampleDe": "Zwar müsse man feststellen, dass das Niveau immer noch gering sei"
+    },
+    {
+     "pattern": "Konzessivsatz",
+     "exampleDe": "Und doch gründen laut des Global Entrepreneurship Monitors so viele Menschen"
+    },
+    {
+     "pattern": "Genitiv-Präposition",
+     "exampleDe": "laut des Global Entrepreneurship Monitors"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Gründungen zählte die KfW 2024?",
+     "options": [
+      "Über 580.000",
+      "Fast 1,4 Millionen",
+      "Über 800.000",
+      "Knapp 17.000"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zahl steht im Einstieg."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was hält Lukas Zörner für wichtig?",
+     "options": [
+      "Kultur, Risikobereitschaft und Kapitalbasis",
+      "Mehr Formulare",
+      "Weniger Gründer",
+      "Höhere Steuern"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er betont die Kultur."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie lange dauert der Weg von der Idee zur Gründung im Schnitt?",
+     "options": [
+      "Knapp acht Monate",
+      "Zwei Wochen",
+      "Drei Jahre",
+      "Ein Tag"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text zitiert die KfW."
+    }
+   ],
+   "speakingPromptDe": "Beschreibe in 60 Sekunden einen scheinbaren Widerspruch (hohe Hürden, trotzdem steigende Zahlen) und erkläre mit drei Gründen, wie er zustande kommt.",
+   "writingPromptDe": "Schreibe 150 Wörter: Warum gründen Menschen trotz Bürokratie? Nutze mindestens vier Ausdrücke aus dem Text.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3827,13 +4478,106 @@
     "publishedAt": "2025-07-30",
     "wordCount": 392
    },
-   "summaryDe": "",
+   "summaryDe": "Forschende der TU München berechnen die Kühlleistung von Bäumen. Der Beitrag zeigt, dass große Bäume viel Hitze mindern, aber in Städten oft Tiefgaragen und Parkplätzen weichen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "es wird heiß",
+     "contextSentenceDe": "kann es schnell sehr heiß werden",
+     "meaningDe": "Alltagssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "beitragen zu",
+     "contextSentenceDe": "tragen so zusätzlich zur Abkühlung bei",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "kommen auf",
+     "contextSentenceDe": "auf eine Kühlleistung von bis zu",
+     "meaningDe": "Messwert",
+     "registerDe": ""
+    },
+    {
+     "expression": "Versiegelung",
+     "contextSentenceDe": "Starke Versiegelung bedeutet mehr Hitze",
+     "meaningDe": "Fachwort: Boden bebaut",
+     "registerDe": ""
+    },
+    {
+     "expression": "fällen",
+     "contextSentenceDe": "werden in München mehr Bäume gefällt als neu gepflanzt",
+     "meaningDe": "Passiv",
+     "registerDe": ""
+    },
+    {
+     "expression": "Nachverdichtung",
+     "contextSentenceDe": "Nachverdichtung",
+     "meaningDe": "Stadtplanung",
+     "registerDe": ""
+    },
+    {
+     "expression": "Fläche beanspruchen",
+     "contextSentenceDe": "Fläche, die zur Bepflanzung",
+     "meaningDe": "Stadtplanung",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv II im Konditionalsatz",
+     "exampleDe": "wenn dafür Klimaanlagen eingesetzt würden"
+    },
+    {
+     "pattern": "Passiv mit Modalverb",
+     "exampleDe": "Hier sollen bis zu 800 neue Wohnungen gebaut werden"
+    },
+    {
+     "pattern": "Doppelkonjunktion",
+     "exampleDe": "Bäume liefern nicht nur Schatten, sie verdunsten auch Feuchtigkeit"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was berechnen die Wissenschaftler der TU München?",
+     "options": [
+      "Die Kühlleistung eines Baumes",
+      "Den Holzpreis",
+      "Die Zahl der Vögel",
+      "Den Regen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der erste Absatz nennt es."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Warum werden in München Bäume gefällt?",
+     "options": [
+      "Für Tiefgaragen und Nachverdichtung",
+      "Wegen Krankheit",
+      "Für Straßenfeste",
+      "Wegen Lärm"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Nachverdichtung."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie alt müssen Bäume für ausreichende Kühlung werden?",
+     "options": [
+      "30 oder 40 Jahre",
+      "Zwei Jahre",
+      "Fünf Jahre",
+      "100 Jahre"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text sagt, nur große Bäume kühlen genug."
+    }
+   ],
+   "speakingPromptDe": "Argumentiere in einer Minute für oder gegen Bäume statt Parkplätze. Nenne einen Beleg aus dem Text und einen eigenen.",
+   "writingPromptDe": "Schreibe 150 Wörter: Ein Leserbrief an die Stadt zur Frage Bäume oder Tiefgaragen.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3854,13 +4598,106 @@
     "publishedAt": "2013-04-11",
     "wordCount": 882
    },
-   "summaryDe": "",
+   "summaryDe": "Der Essay über Martin Heideggers Sprache zeigt, wie nahe Tiefsinn und Kitsch liegen. Der Autor rät zum Sich-Einlassen auf diese Sprache.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Tiefsinn und Plattitüde",
+     "contextSentenceDe": "Tiefsinn und Plattitüde, Erhabenheit und Kitsch",
+     "meaningDe": "Gegensatzpaare, essayistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "ins Schwarze treffen",
+     "contextSentenceDe": "das trifft ins Schwarze",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "geschwollen",
+     "contextSentenceDe": "geschwollen, pathetisch und nahezu lächerlich",
+     "meaningDe": "abwertend: hochtrabend",
+     "registerDe": ""
+    },
+    {
+     "expression": "kreisen um",
+     "contextSentenceDe": "Heidegger kreist immer um dasselbe Thema",
+     "meaningDe": "bildlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "sinnigerweise",
+     "contextSentenceDe": "sinnigerweise",
+     "meaningDe": "ironisch: passenderweise",
+     "registerDe": ""
+    },
+    {
+     "expression": "passioniert",
+     "contextSentenceDe": "ein passionierter Wanderer",
+     "meaningDe": "gehoben: leidenschaftlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "Münzen in Händen halten",
+     "contextSentenceDe": "nur wertlose Münzen in Händen",
+     "meaningDe": "Bild",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Partizipialkonstruktion/Infinitivsatz",
+     "exampleDe": "Heidegger zu erfassen oder zu verstehen hängt"
+    },
+    {
+     "pattern": "Vergleichssatz mit wie",
+     "exampleDe": "wie beim Lesen von Gedichten"
+    },
+    {
+     "pattern": "Konjunktion denn",
+     "exampleDe": "Denn andererseits eröffnen etliche dieser Sätze auch etwas"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Womit vergleicht der Text Heidegger?",
+     "options": [
+      "Mit Wagner",
+      "Mit Goethe",
+      "Mit Kant",
+      "Mit Bach"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Vergleich steht im zweiten Absatz."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was gelingt laut Text nicht bei Heideggers Gedanken?",
+     "options": [
+      "Sie in einfache Sprache zu übersetzen",
+      "Sie zu zitieren",
+      "Sie zu drucken",
+      "Sie zu datieren"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Jeder Übersetzungsversuch scheitere."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was ist laut Text beim Lesen Heideggers gefragt?",
+     "options": [
+      "Sich einlassen und Mitgehen",
+      "Schnelles Lesen",
+      "Auswendiglernen",
+      "Kritik vor dem Lesen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Autor vergleicht es mit Gedichten."
+    }
+   ],
+   "speakingPromptDe": "Beschreibe einen schwierigen Text oder Autor: Was macht ihn schwer, was gefällt dir trotzdem? Nutze Gegensatzpaare.",
+   "writingPromptDe": "Schreibe 150 Wörter: Eine kurze Rezension eines anspruchsvollen Textes mit mindestens drei Bildern oder Redewendungen.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3881,13 +4718,106 @@
     "publishedAt": "2026-09-09",
     "wordCount": 857
    },
-   "summaryDe": "",
+   "summaryDe": "Ein Mathematiker eines KI-Unternehmens behauptet, die Riemannsche Vermutung mit Hilfe einer KI bewiesen zu haben. Unabhängig bestätigt ist das noch nicht. Der Beitrag ordnet das Problem ein.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "in Aufruhr sein",
+     "contextSentenceDe": "Die Mathematik-Welt ist in Aufruhr",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "Heiliger Gral",
+     "contextSentenceDe": "als \"Heiliger Gral\" der Mathematik bezeichnet",
+     "meaningDe": "Metapher",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich erstrecken auf",
+     "contextSentenceDe": "erstreckten sich auf die gesamte Mathematik",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "einen Schritt weitergehen",
+     "contextSentenceDe": "geht sogar noch einen Schritt weiter",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "monumental",
+     "contextSentenceDe": "monumentaler Moment",
+     "meaningDe": "Steigerung",
+     "registerDe": ""
+    },
+    {
+     "expression": "ausloben",
+     "contextSentenceDe": "als Preisgeld ausgelobt",
+     "meaningDe": "formell",
+     "registerDe": ""
+    },
+    {
+     "expression": "derzeit",
+     "contextSentenceDe": "wird derzeit noch geprüft",
+     "meaningDe": "Amtssprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv II der Möglichkeit",
+     "exampleDe": "weil eines ihrer berühmtesten Probleme gelöst worden sein könnte"
+    },
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "die Auswirkungen der möglichen Lösung erstreckten sich auf die gesamte Mathematik"
+    },
+    {
+     "pattern": "Relativsatz mit Apposition",
+     "exampleDe": "der für das US-Unternehmen Anthropic arbeitet"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie ist der Stand der behaupteten Lösung?",
+     "options": [
+      "Unabhängig noch nicht bestätigt",
+      "Offiziell bestätigt",
+      "Widerlegt",
+      "Veröffentlicht und geprüft"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text betont die fehlende Bestätigung."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wann wurde die Vermutung formuliert?",
+     "options": [
+      "1859",
+      "1959",
+      "2000",
+      "1759"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Bernhard Riemann."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was setzte das Clay Mathematics Institute aus?",
+     "options": [
+      "Je eine Million US-Dollar Preisgeld",
+      "Eine Medaille",
+      "Eine Professur",
+      "Ein Stipendium"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Es geht um die Millennium-Probleme."
+    }
+   ],
+   "speakingPromptDe": "Berichte über eine unbestätigte Meldung: Was wird behauptet, wer behauptet es, was ist nicht belegt?",
+   "writingPromptDe": "Schreibe 150 Wörter: Eine vorsichtige Nachricht über eine unbestätigte Entdeckung. Nutze Konjunktiv I und II.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3908,13 +4838,106 @@
     "publishedAt": "2024-04-02",
     "wordCount": 207
    },
-   "summaryDe": "",
+   "summaryDe": "Eine Zürcher Studie zeigt, dass Live-Musik in der Amygdala stärkere Emotionen auslöst als Aufnahmen. Eine Neurofeedback-Schleife zwischen Pianist und Publikum spielt eine Rolle.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "aus der Dose",
+     "contextSentenceDe": "Musik aus der Dose",
+     "meaningDe": "umgangssprachlich: Konserve",
+     "registerDe": ""
+    },
+    {
+     "expression": "nachweisen",
+     "contextSentenceDe": "wissenschaftlich nachgewiesen",
+     "meaningDe": "Wissenschaft",
+     "registerDe": ""
+    },
+    {
+     "expression": "aufwändig",
+     "contextSentenceDe": "ein aufwändiges Experiment",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "beflügeln",
+     "contextSentenceDe": "beflügelten sich sozusagen gegenseitig",
+     "meaningDe": "bildlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "Rausch",
+     "contextSentenceDe": "diesen Rausch auf einem Konzert",
+     "meaningDe": "gehoben, emotional",
+     "registerDe": ""
+    },
+    {
+     "expression": "gleichmäßig",
+     "contextSentenceDe": "eine viel höhere und gleichmäßigere Aktivität",
+     "meaningDe": "Steigerung",
+     "registerDe": ""
+    },
+    {
+     "expression": "Wurzel",
+     "contextSentenceDe": "evolutionäre Wurzel der Musik",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Passiv Präteritum",
+     "exampleDe": "wurde den Zuhörern eine Aufnahme"
+    },
+    {
+     "pattern": "Finalsatz mit um...zu",
+     "exampleDe": "Um die Reaktionen zu vergleichen"
+    },
+    {
+     "pattern": "Relativsatz",
+     "exampleDe": "bei dem ein Pianist die von ihm gespielte Live-Musik veränderte"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was hat die Studie nachgewiesen?",
+     "options": [
+      "Live-Konzerte lösen stärkere emotionale Reaktionen aus",
+      "Aufnahmen sind besser",
+      "Musik hat keine Wirkung",
+      "Nur Pianisten fühlen etwas"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Einstieg fasst den Befund."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Zuhörer nahmen teil?",
+     "options": [
+      "27",
+      "270",
+      "7",
+      "2.700"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zahl steht im Experimentabsatz."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie wurde die Vergleichsbedingung gestaltet?",
+     "options": [
+      "Aufnahme der gleichen Musik ohne Neurofeedback-Schleife",
+      "Anderes Stück",
+      "Anderer Raum",
+      "Keine Musik"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text beschreibt die Aufnahme."
+    }
+   ],
+   "speakingPromptDe": "Erkläre ein Experiment in 60 Sekunden: Frage, Aufbau, Ergebnis, Grenzen.",
+   "writingPromptDe": "Schreibe 150 Wörter: Fasse die Studie zusammen und diskutiere, ob ihr Befund auch für dich gilt.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3935,13 +4958,106 @@
     "publishedAt": "2019-08-05",
     "wordCount": 1552
    },
-   "summaryDe": "",
+   "summaryDe": "Im WDR-Interview erklärt Katrin Neukamm, was Unternehmenskultur im WDR bedeutet. Ihr Thema als Kulturpatin ist psychologisch sichere Zusammenarbeit in Teams.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "einzahlen auf",
+     "contextSentenceDe": "auf die Unternehmenskultur einzahlt",
+     "meaningDe": "Businesssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "bereichsübergreifend",
+     "contextSentenceDe": "bereichsübergreifende und wertschätzende Zusammenarbeit",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "ineinandergreifen",
+     "contextSentenceDe": "perfekt ineinandergreifen",
+     "meaningDe": "Bild: passen zusammen",
+     "registerDe": ""
+    },
+    {
+     "expression": "zusammenbinden",
+     "contextSentenceDe": "im Idealfall alles zusammenbinden kann",
+     "meaningDe": "bildlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "Anspruch auf Perfektion",
+     "contextSentenceDe": "unseren Anspruch auf Perfektion",
+     "meaningDe": "formell",
+     "registerDe": ""
+    },
+    {
+     "expression": "Fehlerkultur",
+     "contextSentenceDe": "Welche Fehlerkultur haben wir in der Direktion?",
+     "meaningDe": "Fachwort Organisation",
+     "registerDe": ""
+    },
+    {
+     "expression": "einen Rahmen setzen",
+     "contextSentenceDe": "einen guten Rahmen setzen",
+     "meaningDe": "Führungssprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konzessivsatz",
+     "exampleDe": "Das sind alles Elemente, die zwar aus unterschiedlichen Prozessen stammen"
+    },
+    {
+     "pattern": "Passiv",
+     "exampleDe": "dass ich jetzt mit der Kulturpatenschaft im Idealfall alles zusammenbinden kann"
+    },
+    {
+     "pattern": "Bedeutungsdefinition mit bedeutet, dass",
+     "exampleDe": "Psychologische Sicherheit bedeutet, dass sich Menschen in einem Team wohlfühlen"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Welches Thema hat Neukamm als Kulturpatin?",
+     "options": [
+      "Psychologisch sichere Zusammenarbeit in Teams",
+      "Digitalisierung",
+      "Programmplanung",
+      "Finanzen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Interviewfrage nennt es."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was bedeutet psychologische Sicherheit laut Neukamm?",
+     "options": [
+      "Man spricht offen auch über Fehler, ohne kritische Konsequenzen",
+      "Man arbeitet allein",
+      "Man vermeidet Kritik",
+      "Man hat feste Regeln"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie erklärt es in ihrer Antwort."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welche zwei Schwerpunktfelder ergab die Befragung?",
+     "options": [
+      "Arbeitsbelastung und der WDR als lernende Organisation",
+      "Gehalt und Urlaub",
+      "Technik und Recht",
+      "Quote und Reichweite"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Kulturkompass-Befragung wird genannt."
+    }
+   ],
+   "speakingPromptDe": "Erkläre einem neuen Teammitglied in 60 Sekunden, was psychologische Sicherheit bedeutet, und gib ein Beispiel für den Umgang mit Fehlern.",
+   "writingPromptDe": "Schreibe 150 Wörter: Ein Beitrag fürs Intranet über offene Fehlerkultur im Team.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3962,13 +5078,106 @@
     "publishedAt": "2015-08-30",
     "wordCount": 3386
    },
-   "summaryDe": "",
+   "summaryDe": "Spitzensportlerinnen und eine Sportpsychologin erklären, was das olympische Mindset ausmacht. Mentale Stärke, Resilienz und der Umgang mit Rückschlägen stehen im Mittelpunkt.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "gegen Widrigkeiten ankämpfen",
+     "contextSentenceDe": "gegen alle Widrigkeiten und alles angekämpft",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "geradliniger Weg",
+     "contextSentenceDe": "nie ein geradliniger Weg",
+     "meaningDe": "Bild",
+     "registerDe": ""
+    },
+    {
+     "expression": "Durchhaltevermögen",
+     "contextSentenceDe": "Absolutes Durchhaltevermögen",
+     "meaningDe": "Nomen für Ausdauer",
+     "registerDe": ""
+    },
+    {
+     "expression": "gepflastert von",
+     "contextSentenceDe": "Weg zu Olympia häufig gepflastert von Rückschlägen",
+     "meaningDe": "Bild",
+     "registerDe": ""
+    },
+    {
+     "expression": "einen Einfluss haben auf",
+     "contextSentenceDe": "Selbst die Genetik scheint darauf einen Einfluss zu haben",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "bis zu einem gewissen Grad",
+     "contextSentenceDe": "bis zu einem gewissen Grad",
+     "meaningDe": "Einschränkung",
+     "registerDe": ""
+    },
+    {
+     "expression": "Finale",
+     "contextSentenceDe": "In so einem 100-Meter-Finale",
+     "meaningDe": "Sport",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "Deswegen sei es auch schwierig zu beantworten"
+    },
+    {
+     "pattern": "Doppelkonjunktion",
+     "exampleDe": "sie treffen nicht nur schnellere, sondern gleichzeitig auch bessere Entscheidungen"
+    },
+    {
+     "pattern": "Relativsatz",
+     "exampleDe": "die Spitzensportler:innen von Hobbyathlet:innen unterscheiden"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was macht für Elisabeth Seitz das olympische Mindset aus?",
+     "options": [
+      "Sich durch die Höhen und Tiefen des Sports durchkämpfen",
+      "Ein hohes Gehalt",
+      "Viel Schlaf",
+      "Glück"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text fasst ihre Aussage zusammen."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wer gewinnt laut Lisa Mayer ein 100-Meter-Finale?",
+     "options": [
+      "Wer Nerven und Kopf am besten unter Kontrolle hat",
+      "Der Schnellste",
+      "Der Größte",
+      "Der Jüngste"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie betont mentale Stärke."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welche Faktoren nennt die Sportpsychologin?",
+     "options": [
+      "Motivation, Zielstrebigkeit und Resilienz",
+      "Alter und Größe",
+      "Wetter und Ausrüstung",
+      "Preisgeld und Ruhm"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zwischenüberschrift nennt sie."
+    }
+   ],
+   "speakingPromptDe": "Beschreibe in 60 Sekunden, welche mentalen Eigenschaften für ein langfristiges Ziel wichtig sind, mit einem Beispiel aus deinem Leben.",
+   "writingPromptDe": "Schreibe 150 Wörter: Was bedeutet Resilienz für dich? Nutze mindestens vier Ausdrücke aus dem Text.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -3989,13 +5198,106 @@
     "publishedAt": "2017-11-17",
     "wordCount": 231
    },
-   "summaryDe": "",
+   "summaryDe": "Der Beitrag würdigt die Pause als Grundprinzip des Lebens. Er zeigt, warum Pausen in der Arbeitswelt an Wert verloren haben und wie wichtig Erholung ist.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Ode an",
+     "contextSentenceDe": "Eine Ode an die kleine Unterbrechung",
+     "meaningDe": "gehoben: Lobrede",
+     "registerDe": ""
+    },
+    {
+     "expression": "gelten als",
+     "contextSentenceDe": "Pausen gelten als Luxus",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "Bruch mit",
+     "contextSentenceDe": "einen kurzen Bruch mit dem Rhythmus des Alltags",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "widerspiegeln",
+     "contextSentenceDe": "Diese Bilder spiegeln eine Sehnsucht wider",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "nachwirken",
+     "contextSentenceDe": "Diese Vorstellung wirkt bis heute nach",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "aus dem System fallen",
+     "contextSentenceDe": "fällt damit aus dem System",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich etwas gönnen",
+     "contextSentenceDe": "Wer sich Ruhe gönnen wollte",
+     "meaningDe": "Alltagssprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konditionalsatz mit wer",
+     "exampleDe": "Wer den ganzen Tag am Schreibtisch sitzt, empfindet Gartenarbeit als Befreiung"
+    },
+    {
+     "pattern": "Kontrast mit nicht...sondern",
+     "exampleDe": "Nicht, weil sie unbedingt leichter ist"
+    },
+    {
+     "pattern": "Präteritum für historische Aussage",
+     "exampleDe": "Früher war die Muße ein Wert an sich"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie nennt der Zeitforscher Jonas Geissler die Pause?",
+     "options": [
+      "Das Dazwischen",
+      "Das Davor",
+      "Den Luxus",
+      "Die Schwäche"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Einstieg zitiert ihn."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie galt Muße in der Antike?",
+     "options": [
+      "Als Voraussetzung für Denken und Erkenntnis",
+      "Als Schwäche",
+      "Als Strafe",
+      "Als Beruf"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Abschnitt zur Arbeitswelt erklärt es."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wann wird die Pause heute oft toleriert?",
+     "options": [
+      "Wenn sie erzwungen ist, etwa durch Krankheit",
+      "Immer",
+      "Nur im Urlaub",
+      "Nie"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Krankheit."
+    }
+   ],
+   "speakingPromptDe": "Plädiere in 60 Sekunden für mehr Pausen im Alltag. Nutze ein Bild und ein Gegenargument.",
+   "writingPromptDe": "Schreibe 150 Wörter: Ein kurzer Essay über den Wert der Pause, mit mindestens drei gehobenen Ausdrücken.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -4016,13 +5318,106 @@
     "publishedAt": "2024-06-21",
     "wordCount": 287
    },
-   "summaryDe": "",
+   "summaryDe": "Der Beitrag erklärt die Debatte um die Rückkehr ins Büro. Er zeigt Zahlen zum Homeoffice und mögliche Gründe für den Wunsch nach Präsenz.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "zur Normalität werden",
+     "contextSentenceDe": "zur Normalität geworden",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "ein Fremdwort sein",
+     "contextSentenceDe": "Homeoffice für die meisten Menschen ein Fremdwort",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "missen",
+     "contextSentenceDe": "wollen es nicht mehr missen",
+     "meaningDe": "gehoben: entbehren",
+     "registerDe": ""
+    },
+    {
+     "expression": "infrage kommen",
+     "contextSentenceDe": "kommt nicht für alle Berufe und Branchen infrage",
+     "meaningDe": "Alltagssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "verankert sein",
+     "contextSentenceDe": "stark verankert",
+     "meaningDe": "Fachsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "gefühlter Kontrollverlust",
+     "contextSentenceDe": "ein Ausdruck eines gefühlten Kontrollverlusts",
+     "meaningDe": "Zusammensetzung",
+     "registerDe": ""
+    },
+    {
+     "expression": "Präsenztage",
+     "contextSentenceDe": "fordern mehr Präsenztage",
+     "meaningDe": "Businesssprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I",
+     "exampleDe": "sei die Gleichsetzung von Präsenz mit Produktivität stark verankert"
+    },
+    {
+     "pattern": "Passiv",
+     "exampleDe": "wird Homeoffice in der IT-Branche und für Fremdsprachenlehrer angeboten"
+    },
+    {
+     "pattern": "Partizipialattribut",
+     "exampleDe": "eines gefühlten Kontrollverlusts"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viel Prozent arbeiteten vor 2020 im Homeoffice?",
+     "options": [
+      "Zwölf Prozent",
+      "Zwanzig Prozent",
+      "Fünf Prozent",
+      "Fast ein Viertel"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Vergleichszahlen."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie hat sich der Anteil an Stellenangeboten mit Homeoffice entwickelt?",
+     "options": [
+      "Er hat sich fast verfünffacht",
+      "Er ist gleich geblieben",
+      "Er hat sich halbiert",
+      "Er ist verschwunden"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Studie der Bertelsmann-Stiftung wird zitiert."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was steckt laut Kunze oft hinter dem Wunsch nach Präsenz?",
+     "options": [
+      "Ein gefühlter Kontrollverlust auf Führungsebene",
+      "Kosten",
+      "Technikprobleme",
+      "Mietverträge"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er nennt einen Ausdruck von Kontrollverlust."
+    }
+   ],
+   "speakingPromptDe": "Nenne drei Argumente für und drei gegen Präsenzpflicht, und gib dann eine begründete Empfehlung.",
+   "writingPromptDe": "Schreibe 150 Wörter: Eine E-Mail an die Teamleitung mit deiner Position zu Homeoffice-Tagen.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -4043,13 +5438,106 @@
     "publishedAt": "2026-03-04",
     "wordCount": 490
    },
-   "summaryDe": "",
+   "summaryDe": "Der Beitrag erklärt, warum es in Deutschland gleichzeitig Fachkräftemangel und Stellenabbau gibt. Ursachen sind Konjunktur, Umbrüche und fehlende Passung zwischen Profilen und Anforderungen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "im Umbruch sein",
+     "contextSentenceDe": "Der deutsche Arbeitsmarkt ist im Umbruch",
+     "meaningDe": "journalistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "warnen vor",
+     "contextSentenceDe": "Seit Jahren warnen Experten vor Fachkräftemangel",
+     "meaningDe": "Wirtschaftssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "Stellen abbauen",
+     "contextSentenceDe": "bauen zahlreiche Unternehmen Arbeitsplätze ab",
+     "meaningDe": "Wirtschaftssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "Einbußen erleiden",
+     "contextSentenceDe": "hat an Wettbewerbsfähigkeit eingebüßt",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "in Frage stellen",
+     "contextSentenceDe": "in Frage gestellt",
+     "meaningDe": "neutral",
+     "registerDe": ""
+    },
+    {
+     "expression": "kompensieren",
+     "contextSentenceDe": "zu kompensieren",
+     "meaningDe": "Fremdwort",
+     "registerDe": ""
+    },
+    {
+     "expression": "Flaute",
+     "contextSentenceDe": "Wen trifft die Flaute am Arbeitsmarkt besonders hart?",
+     "meaningDe": "Metapher",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konzessivsatz",
+     "exampleDe": "Während die Arbeitslosenquote in Deutschland insgesamt bei 6,3 Prozent liegt"
+    },
+    {
+     "pattern": "Passiv",
+     "exampleDe": "Geschäftsmodelle werden durch die Klimakrise"
+    },
+    {
+     "pattern": "Doppelkonjunktion",
+     "exampleDe": "Die Wirtschaft stagniert nicht nur, sie steht auch vor tiefgreifenden Umbrüchen"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Fachkräfte fehlen laut Text aktuell?",
+     "options": [
+      "Fast 400.000",
+      "700.000",
+      "Fast drei Millionen",
+      "6,3 Prozent"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Einstieg nennt die Zahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Warum reicht der Stellenzuwachs nicht aus?",
+     "options": [
+      "Er gleicht den Wegfall in anderen Branchen nicht aus",
+      "Es gibt keine Bewerber",
+      "Die Gehälter sind zu hoch",
+      "Es gibt zu viele Branchen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Enzo Weber wird zitiert."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie hoch ist die Arbeitslosenquote unter Akademikern?",
+     "options": [
+      "Drei Prozent",
+      "6,3 Prozent",
+      "Zehn Prozent",
+      "Ein Fünftel"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text vergleicht mit der Gesamtquote."
+    }
+   ],
+   "speakingPromptDe": "Erkläre in 90 Sekunden einen scheinbaren Widerspruch (Mangel und Abbau gleichzeitig) mit drei Ursachen.",
+   "writingPromptDe": "Schreibe 150 Wörter: Analysiere, wie man den Widerspruch zwischen Fachkräftemangel und Stellenabbau erklären kann.",
    "verifiedAt": "2026-12-01"
   }
  ]
