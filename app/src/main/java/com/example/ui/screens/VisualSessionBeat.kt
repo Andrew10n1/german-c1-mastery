@@ -1272,7 +1272,14 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                com.example.ui.components.SourceVocabularySection(anchor = anchor, accent = pillarColor)
+                com.example.ui.components.SourceVocabularySection(
+                    anchor = anchor,
+                    accent = pillarColor,
+                    // Same lookup -> save -> SRS flow as a tapped word in the reader.
+                    onTermTapped = { expression, contextSentence ->
+                        onWordTapped(expression, contextSentence, anchor.primary.title, anchor.primary.url)
+                    }
+                )
                 Text(
                     com.example.ui.components.AI_LERNTEXT_LABEL,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -170,12 +171,18 @@ fun SourceComprehensionSection(
     }
 }
 
-/** Target C1 expressions from the source, each with its short verbatim context. */
+/**
+ * Target C1 expressions from the source, each with its short verbatim context.
+ * Tapping one runs the same lookup -> meaning sheet -> save flow as tapping a
+ * word in the reader, so source vocabulary enters the real SRS with its
+ * original context, source title and URL preserved.
+ */
 @Composable
 fun SourceVocabularySection(
     anchor: AuthenticReadingAnchor,
     accent: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTermTapped: (expression: String, contextSentence: String) -> Unit = { _, _ -> }
 ) {
     if (anchor.vocabulary.isEmpty()) return
     val palette = LocalVibePalette.current
@@ -185,12 +192,18 @@ fun SourceVocabularySection(
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             Text(
-                "WORTSCHATZ AUS DEM ORIGINALTEXT",
+                "WORTSCHATZ AUS DEM ORIGINALTEXT · TIPPEN ZUM SPEICHERN",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = accent
             )
-            anchor.vocabulary.forEach { item ->
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            anchor.vocabulary.forEachIndexed { index, item ->
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onTermTapped(item.expression, item.contextSentenceDe) }
+                        .testTag("source_vocab_$index")
+                ) {
                     Text(
                         item.expression,
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
