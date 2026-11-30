@@ -33,12 +33,12 @@ object VideoSourcePolicy {
     )
 
     private val APPROVED_EMBED_HOSTS = setOf(
-        "deutschlandfunkkultur.de", "swr.de", "dw.com", "zdf.de",
+        "deutschlandfunkkultur.de", "swr.de", "dw.com", "zdf.de", "zdfheute.de",
         "podigee.io", "youtube-nocookie.com", "ardmediathek.de", "srf.ch"
     )
 
     private val APPROVED_DIRECT_MEDIA_HOSTS = setOf(
-        "zdf.de", "utstreaming.zdf.de", "zdfvod.akamaized.net",
+        "zdf.de", "zdfheute.de", "utstreaming.zdf.de", "zdfvod.akamaized.net",
         "zdfvod-rwrtr.akamaized.net", "ard-mcdn.de", "swr.de",
         "dw.com", "podigee-cdn.net", "deutschlandfunk.de"
     )
