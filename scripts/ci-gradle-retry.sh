@@ -12,7 +12,7 @@ for attempt in 1 2 3; do
   attempt_log=$(mktemp)
   echo "===== Gradle attempt $attempt/3: $* =====" | tee -a "$log"
   started=$(date +%s)
-  ./gradlew "$@" 2>&1 | tee -a "$log" "$attempt_log"
+  "${BASH:-bash}" ./gradlew "$@" 2>&1 | tee -a "$log" "$attempt_log"
   status=${PIPESTATUS[0]}
   elapsed=$(( $(date +%s) - started ))
   echo "Gradle attempt $attempt completed in ${elapsed}s (exit ${status})" | tee -a "$log"
