@@ -70,6 +70,11 @@ ENTITY_OPTION_RE = re.compile(r"\boption(\d+)\s*:")
 SOURCES_CATALOG = Path("app/src/main/assets/c1_content_sources.json")
 EXPLORE_SCREEN = Path("app/src/main/java/com/example/ui/screens/ExploreScreen.kt")
 ROUTED_FORMAT_RE = re.compile(r"GermanResourceFormat\.([A-Z_]+)")
+NATIVE_ARTICLE_REPOSITORY = Path("app/src/main/java/com/example/data/resource/NativeArticleRepository.kt")
+PREFER_ORIGINAL_GUARD_RE = re.compile(r"require\(\s*!resource\.preferOriginal\s*\)")
+PREFER_ORIGINAL_ROUTE_RE = re.compile(
+    r"if\s*\(\s*resource\.preferOriginal\s*\)\s*\{?\s*ExploreOpenRoute\.STUDY_CARD\s*\}?\s*else\s*\{?\s*ExploreOpenRoute\.READER"
+)
 
 
 @dataclass
@@ -399,6 +404,56 @@ def check_source_internal_route(root: Path, warnings: list[Warning]) -> tuple[in
     return len(items), 0
 
 
+def check_prefer_original_route(root: Path, warnings: list[Warning]) -> tuple[int, int]:
+    """preferOriginal sources need an in-app route that can actually open.
+
+    NativeArticleRepository.load() refuses a text-reduced copy of resources
+    flagged preferOriginal (graphics, interactions or rights notes), and the
+    content audit records that rule. Explore therefore routes those article-like
+    sources to the in-app study card, whose curated German description, word
+    taps and provider link need no copy of the text. If the article route loses
+    that branch, every tap on such a card ends in the reader's failure state
+    while the routing comment still promises in-app reading — the drift this
+    check exists to catch. A removed repository guard is the other half: it
+    would let a rights-protected source be shown as a text-reduced copy.
+    """
+    routing = root / EXPLORE_SCREEN
+    reader = root / NATIVE_ARTICLE_REPOSITORY
+    if not routing.is_file() or not reader.is_file():
+        return 0, 0
+    routed_text = routing.read_text(encoding="utf-8", errors="replace")
+    reader_text = reader.read_text(encoding="utf-8", errors="replace")
+    failures = 0
+    if PREFER_ORIGINAL_GUARD_RE.search(reader_text) is None:
+        warnings.append(
+            Warning(
+                section="source-rights",
+                message=(
+                    "NativeArticleRepository.load no longer refuses preferOriginal "
+                    "resources; a rights-protected source could then be shown as a "
+                    "text-reduced copy instead of at its provider."
+                ),
+                files=[str(NATIVE_ARTICLE_REPOSITORY)],
+            )
+        )
+        failures += 1
+    if PREFER_ORIGINAL_ROUTE_RE.search(routed_text) is None:
+        warnings.append(
+            Warning(
+                section="source-routing",
+                message=(
+                    "ExploreScreen has no preferOriginal branch sending article-like "
+                    "sources to the study card. The native reader refuses those "
+                    "resources (NativeArticleRepository.load), so each tap would end "
+                    "in its failure state instead of in-app learning."
+                ),
+                files=[str(EXPLORE_SCREEN), str(NATIVE_ARTICLE_REPOSITORY)],
+            )
+        )
+        failures += 1
+    return 1, failures
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check repo consistency (LICENSE citations, raw files, drawables).")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repo root (default: parent of scripts/).")
@@ -423,6 +478,7 @@ def main(argv: list[str] | None = None) -> int:
     names_checked, names_warned = check_resource_names(root, warnings)
     quiz_checked, quiz_warned = check_quiz_option_contract(root, warnings)
     route_checked, route_warned = check_source_internal_route(root, warnings)
+    prefer_checked, prefer_warned = check_prefer_original_route(root, warnings)
 
     print(f"Repo root: {root}")
     print(f"Scanned {len(scanned)} text files under app/src/main.")
@@ -432,6 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Resource names checked: {names_checked} ({names_warned} warning(s)).")
     print(f"Quiz option contract: {quiz_checked} ({quiz_warned} warning(s)).")
     print(f"Source internal routing: {route_checked} ({route_warned} warning(s)).")
+    print(f"preferOriginal route: {prefer_checked} ({prefer_warned} warning(s)).")
     if warnings:
         print(f"\nWARNINGS ({len(warnings)}): pre-existing conditions, exit code stays 0.")
         for warning in warnings:

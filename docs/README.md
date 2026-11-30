@@ -88,6 +88,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
 30 Nov 2026:
+- [Rights-protected sources keep an in-app route](changes/2026-11-30-prefer-original-in-app-route.md) — `preferOriginal` article-like sources no longer land in the native reader, which refuses them by contract; they open the in-app study card (curated description, word taps, "Original öffnen (extern)"), and the card label reads "Lernkarte". Pinned by a Kotlin routing test and by `check_prefer_original_route` in `scripts/repo_consistency_check.py`; the Kotlin test was not executed here (the Android unit-test compile did not finish within ten minutes on this workspace).
 - [AI quiz validation and CI evidence](changes/2026-11-30-ai-quiz-validation-and-ci-evidence.md) — AI quiz validation uses one named option count shared by the validator and the persisted entity (an earlier "at least two" relaxation was reverted because the gate and the four-column entity require exactly four); PCM sample width, transcript hour parsing and per-tier discrimination bounds are derived from their inputs; `ai-repair` and `device-smoke` no longer hide a failed log capture or a failing smoke test; full compile and tests did not run on the 8 GB workspace.
 
 26 Nov 2026:

@@ -4,7 +4,10 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.PodcastRssClient
 import com.example.data.resource.GermanLearningResourceDiscovery
+import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.NativeArticleRepository
+import com.example.ui.screens.ExploreOpenRoute
+import com.example.ui.screens.exploreOpenRoute
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -67,6 +70,29 @@ class VisualSourceBatchWiringTest {
         assertTrue(feed.companionUrl!!.contains("manuskripte"))
         assertTrue(feed.accessNoteDe!!.contains("nichtkommerziell"))
         assertEquals("ams_moove", PodcastRssClient.feeds.first().id)
+    }
+    /** §47.19 keeps every article-like source in-app, but the reader refuses a
+     *  text-reduced copy of preferOriginal sources (NativeArticleRepository
+     *  .load). Sending those to the reader would answer every tap with its
+     *  failure state, so they must open the study card instead. */
+    @Test fun rightsProtectedArticlesOpenTheStudyCardNeverTheRefusingReader() {
+        val curated = GermanLearningResourceDiscovery.curatedForExplore(context)
+        val visual = curated.single { it.id == "bpb-zahlen-fakten" }
+        assertEquals(ExploreOpenRoute.STUDY_CARD, exploreOpenRoute(visual))
+        assertEquals(
+            ExploreOpenRoute.STUDY_CARD,
+            exploreOpenRoute(visual.copy(format = GermanResourceFormat.ARTICLE)),
+        )
+        assertEquals(ExploreOpenRoute.READER, exploreOpenRoute(visual.copy(preferOriginal = false)))
+        assertTrue(runBlocking { NativeArticleRepository.load(visual) }.isFailure)
+        assertEquals(
+            ExploreOpenRoute.AUDIO_SHEET,
+            exploreOpenRoute(curated.single { it.id == "br-radiowissen" }),
+        )
+        assertEquals(
+            ExploreOpenRoute.STUDY_CARD,
+            exploreOpenRoute(curated.single { it.id == "swr-handwerkskunst" }),
+        )
     }
     @Test fun podcastParserStopsAfterEightCompleteEntriesWithoutReadingHugeTail() {
         val feed = PodcastRssClient.feeds.single { it.id == "br_radiowissen" }

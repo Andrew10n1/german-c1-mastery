@@ -123,6 +123,8 @@ This is the **single weakest media surface.**
 
 **Gap:** Many high-value C1 sources (ZEIT, ZEITmagazin, bpb infografiken, Destatis, DLRmagazin, SRF Einstein, etc.) are `preferOriginal: true` — they open in a browser, not in the app's internal reader. The app cannot deliver an internal reading experience for these. Discovery is honest about this, but the immersive reading experience is not available for a large portion of the catalog.
 
+**Status update (30 Nov 2026, after `44b2f4a3` and the routing fix in this change):** `preferOriginal` article-like sources no longer open a browser from Entdecken. `NativeArticleRepository.load()` still refuses a text-reduced copy on rights grounds, so `ExploreScreen.exploreOpenRoute` sends them to the in-app study card instead — curated German description with word taps, access note, and a primary "Original öffnen (extern)" button. The reader is reserved for sources whose text may be reproduced; its failure state keeps the provider link for paywalled or fetch-failed reads. This narrows P1-2 from "no in-app experience" to "no in-app full text, by design": the rights limit stands, but the card is a real learning surface rather than a link-out.
+
 ### 3.5 Visual layer mixes genuine teaching with ambient decoration
 
 **Files:**
@@ -157,7 +159,7 @@ This is the **single weakest media surface.**
 | # | Finding | Evidence | Spec reference |
 |---|---|---|---|
 | P1-1 | **Video transcripts exist for only 3 videos**, not integrated into viewing/session flow. | `c1_video_transcripts.json` (3 ZDF Global Politix entries); `VideoTranscriptRepository.kt` | §11.3, §47.20.E |
-| P1-2 | **Large portion of catalog is `preferOriginal`** — opens externally, no internal reading experience. | `c1_content_sources.json` (~20 curated + feed entries with `preferOriginal: true`) | §47.19.B |
+| P1-2 | **Large portion of catalog is `preferOriginal`** — opens externally, no internal reading experience. **30 Nov 2026:** opens the in-app study card instead; no full text by design — see the status update in §3.4. | `c1_content_sources.json` (~20 curated + feed entries with `preferOriginal: true`) | §47.19.B |
 | P1-3 | **Article extraction is regex-based** (ld+json / `<article>`), brittle against publisher markup changes; paywalled/short articles honestly fail but no retry/alternative source. | `NativeArticleRepository.kt` parse() | §47.19.A |
 | P1-4 | **Visual layer is inconsistent** — genuine teaching (UnitVisualLearningExperience) mixed with ambient decoration (particleDrift, theater glow, backdrops). | `VisualSessionBeat.kt` SessionAmbientBackdrop/particleDrift; `UnitVisualLearningExperience.kt` | §21.2, §47.16.A |
 | P1-5 | **No video-derived vocabulary capture** — can't tap words in video captions and save to vocab. | `ResourceStudyCard` renders transcript cues as read-only `TappableGermanText` but no save integration into video flow | §47.19.C |
@@ -299,7 +301,7 @@ This is the **single weakest media surface.**
 
 1. **Video is second-class.** Users tap a video and either get a publisher-controlled WebView embed (no app-level controls, no fullscreen, no captions sync) or are sent to an external browser. There is no immersive video learning surface. This directly contradicts the product vision's "video" pillar.
 2. **Some listening questions are about fictional text.** A user listens to a real Tagesschau episode but answers comprehension questions based on AI-generated fictional context ("KI-generiertes, fiktives Sprachbeispiel. Kein Zitat aus der aktuellen Folge."). They cannot verify their answer against what they actually heard.
-3. **Many catalog items open externally.** ZEIT, ZEITmagazin, bpb infografiken, Destatis, DLRmagazin, SRF Einstein, and others are `preferOriginal: true` — the app honestly says "open at the provider," but the user never gets the immersive in-app reading experience the vision promises.
+3. **Many catalog items open externally.** ZEIT, ZEITmagazin, bpb infografiken, Destatis, DLRmagazin, SRF Einstein, and others are `preferOriginal: true` — the app honestly says "open at the provider," but the user never gets the immersive in-app reading experience the vision promises. **30 Nov 2026:** these open the in-app study card (curated description, word taps, provider one tap away) — see §3.4.
 4. **The seven-phase connected loop is not guaranteed.** A user may start a session expecting Discover→Input→Language→Listen→Produce→Refine→Retain around one anchor, but the optimizer may omit phases. The experience feels like a playlist, not a connected journey.
 5. **Visuals are inconsistent.** Some screens teach through genuine diagrams and transformations; others use particle effects and glow backdrops that are decorative, not pedagogical. This erodes the "visual-first" premium identity.
 
@@ -349,6 +351,8 @@ Each fix is bounded (no architecture rewrite, no new subsystem) and includes an 
 **Acceptance test:**
 - Given a non-`preferOriginal` article resource, when opened from Explore, then `ArticleReaderUiState.Ready` is emitted (not an external link).
 - Given a `preferOriginal` resource, when opened, then an external URL is opened with a clear notice, never an in-app text copy.
+
+**Dated correction (30 Nov 2026):** the routing half of this fix landed differently, and closer to §47.19, which rules out a bare link-out: a `preferOriginal` resource now opens the in-app study card with its curated German description, word taps and access note; the provider page stays one tap away inside that card and remains the only way to the full text. `NativeArticleRepository` keeps the rights guard unchanged. Pinned by `VisualSourceBatchWiringTest.rightsProtectedArticlesOpenTheStudyCardNeverTheRefusingReader` and, for the drift between routing and the reader contract, `scripts/repo_consistency_check.py:check_prefer_original_route` with its tests in `scripts/test_repo_consistency_check.py`.
 
 ### Fix 5: Separate pedagogical visuals from decoration (P1)
 

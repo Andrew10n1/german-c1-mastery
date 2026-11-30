@@ -376,6 +376,60 @@ class RepoConsistencyCheckTest(unittest.TestCase):
         self.assertGreater(checked, 0)
         self.assertEqual((checked, warned), (checked, 0), [w.message for w in warnings])
 
+    def test_prefer_original_route_kept_is_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.NATIVE_ARTICLE_REPOSITORY):
+                    'require(!resource.preferOriginal) { "keine textreduzierte Kopie" }\n',
+                str(repo_consistency_check.EXPLORE_SCREEN): (
+                    "GermanResourceFormat.ARTICLE, GermanResourceFormat.VISUAL_MAGAZINE ->\n"
+                    "    if (resource.preferOriginal) ExploreOpenRoute.STUDY_CARD else ExploreOpenRoute.READER\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_prefer_original_route(root, warnings)
+            self.assertEqual((checked, warned), (1, 0))
+            self.assertEqual(warnings, [])
+
+    def test_article_route_without_prefer_original_branch_is_a_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.NATIVE_ARTICLE_REPOSITORY):
+                    'require(!resource.preferOriginal) { "keine textreduzierte Kopie" }\n',
+                # The routing before the fix: every article-like source went to
+                # the reader, including the ones the repository refuses.
+                str(repo_consistency_check.EXPLORE_SCREEN): (
+                    "GermanResourceFormat.ARTICLE, GermanResourceFormat.VISUAL_MAGAZINE ->\n"
+                    "    onOpenArticle(resource)\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_prefer_original_route(root, warnings)
+            self.assertEqual((checked, warned), (1, 1))
+            self.assertIn("study card", warnings[0].message)
+            self.assertIn("failure state", warnings[0].message)
+
+    def test_missing_prefer_original_guard_is_a_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.NATIVE_ARTICLE_REPOSITORY):
+                    "suspend fun load(resource: GermanLearningResource) = Unit\n",
+                str(repo_consistency_check.EXPLORE_SCREEN): (
+                    "if (resource.preferOriginal) ExploreOpenRoute.STUDY_CARD else ExploreOpenRoute.READER\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_prefer_original_route(root, warnings)
+            self.assertEqual((checked, warned), (1, 1))
+            self.assertIn("text-reduced copy", warnings[0].message)
+
+    def test_real_repo_prefer_original_route_is_intact(self):
+        warnings: list = []
+        checked, warned = repo_consistency_check.check_prefer_original_route(
+            repo_consistency_check.ROOT, warnings
+        )
+        self.assertEqual((checked, warned), (1, 0), [w.message for w in warnings])
+
 
 if __name__ == "__main__":
     unittest.main()

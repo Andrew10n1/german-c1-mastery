@@ -270,35 +270,21 @@ fun ExploreScreen(
 
     val featuredResource = resources.firstOrNull()
 
-    // Native reader for article formats. preferOriginal cards (graphics /
-    // rights) also read in-app; the reader suppresses provider image
-    // enrichment for them and keeps "Original öffnen" as the fallback.
-    // Video/podcast/reference sources open an in-app study card with the
-    // curated German description (tappable for translation + vocab), and the
-    // original source stays one tap away. No transcript is invented.
+    // §47.19: every catalogued format keeps an in-app route. Article-like
+    // sources whose text may be reproduced open the native reader; a paywalled
+    // or fetch-failed read lands on the reader's own failure state with
+    // "Original im Browser öffnen", never a silent browser switch.
+    // preferOriginal cards (graphics, interactions, rights notes) get no
+    // text-reduced copy at all — NativeArticleRepository.load refuses them —
+    // so they open the study card with the curated German description,
+    // tappable words and the provider one tap away. Video/podcast/reference
+    // sources use the same in-app surfaces; no transcript is invented.
     val openResource: (GermanLearningResource) -> Unit = { resource ->
-        when {
-            resource.format == GermanResourceFormat.PODCAST -> {
-                audioSheetResource = resource
-            }
-            resource.format == GermanResourceFormat.VIDEO ||
-                resource.format == GermanResourceFormat.NEWS_BRIEF ||
-                resource.format == GermanResourceFormat.NEWS_ANALYSIS ||
-                resource.format == GermanResourceFormat.SCIENCE_TALK ||
-                resource.format == GermanResourceFormat.LEARNING_REFERENCE -> {
-                studyResource = resource
-            }
-            resource.format == GermanResourceFormat.ARTICLE ||
-                resource.format == GermanResourceFormat.VISUAL_MAGAZINE -> {
-                // §47.19: every article-like source reads in the app's own
-                // reader — paywalled or fetch-failed sources surface the
-                // reader's "Original im Browser öffnen" fallback rather than
-                // bypassing it here. preferOriginal only suppresses image
-                // enrichment and learner adaptation (ArticleImageEnricher),
-                // never the internal route.
-                onOpenArticle(resource)
-            }
-            else -> uriHandler.openUri(resource.url)
+        when (exploreOpenRoute(resource)) {
+            ExploreOpenRoute.AUDIO_SHEET -> audioSheetResource = resource
+            ExploreOpenRoute.STUDY_CARD -> studyResource = resource
+            ExploreOpenRoute.READER -> onOpenArticle(resource)
+            ExploreOpenRoute.EXTERNAL -> uriHandler.openUri(resource.url)
         }
     }
 
@@ -826,7 +812,10 @@ private fun ResourceStudyCard(
             if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(
-                "Die folgende kuratierte Beschreibung ist kein Video-Transkript – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz.",
+                if (resource.format == GermanResourceFormat.VIDEO)
+                    "Die folgende kuratierte Beschreibung ist kein Video-Transkript – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz."
+                else
+                    "Die folgende kuratierte Beschreibung ist kein Volltext der Quelle – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -1570,19 +1559,52 @@ private fun exploreMetaParts(resource: GermanLearningResource, includeReadingTim
     return parts
 }
 
+/** Where an Entdecken card opens its source. In-app surfaces come first; the
+ *  browser is the last resort (§47.19). */
+internal enum class ExploreOpenRoute { AUDIO_SHEET, STUDY_CARD, READER, EXTERNAL }
+
+/**
+ * Routing contract for every catalogued format (see
+ * [com.example.data.resource.NativeArticleRepository.load] for the rights rule
+ * behind it). `preferOriginal` article-like sources carry graphics,
+ * interactions or rights notes; the repository refuses a text-reduced copy of
+ * them, so they open the in-app study card instead. Routing them to the reader
+ * could only ever produce its failure state.
+ */
+internal fun exploreOpenRoute(resource: GermanLearningResource): ExploreOpenRoute =
+    when (resource.format) {
+        GermanResourceFormat.PODCAST -> ExploreOpenRoute.AUDIO_SHEET
+        GermanResourceFormat.VIDEO,
+        GermanResourceFormat.NEWS_BRIEF,
+        GermanResourceFormat.NEWS_ANALYSIS,
+        GermanResourceFormat.SCIENCE_TALK,
+        GermanResourceFormat.LEARNING_REFERENCE -> ExploreOpenRoute.STUDY_CARD
+        GermanResourceFormat.ARTICLE,
+        GermanResourceFormat.VISUAL_MAGAZINE ->
+            if (resource.preferOriginal) ExploreOpenRoute.STUDY_CARD else ExploreOpenRoute.READER
+        else -> ExploreOpenRoute.EXTERNAL
+    }
+
 /** Per-medium action (lane C, directive §3.2): video is watched, audio is
  *  listened to — only text is read. Shared by the featured story and the
- *  stream entries so the wording cannot drift between them. The mapping is
- *  unchanged from the featured button it replaces. */
+ *  stream entries so the wording cannot drift between them. A rights-protected
+ *  article-like source is not read in-app but studied as a card, so its label
+ *  says so. */
 private fun actionLabelFor(resource: GermanLearningResource): String = when (resource.format) {
     GermanResourceFormat.VIDEO -> "Ansehen"
     GermanResourceFormat.PODCAST -> "Anhören"
+    GermanResourceFormat.ARTICLE,
+    GermanResourceFormat.VISUAL_MAGAZINE ->
+        if (resource.preferOriginal) "Lernkarte" else "Lesen"
     else -> "Lesen"
 }
 
 private fun actionIconFor(resource: GermanLearningResource): AppIcon = when (resource.format) {
     GermanResourceFormat.VIDEO -> AppIcon.PLAY
     GermanResourceFormat.PODCAST -> AppIcon.LISTENING
+    GermanResourceFormat.ARTICLE,
+    GermanResourceFormat.VISUAL_MAGAZINE ->
+        if (resource.preferOriginal) AppIcon.LEARN else AppIcon.READING
     else -> AppIcon.READING
 }
 
