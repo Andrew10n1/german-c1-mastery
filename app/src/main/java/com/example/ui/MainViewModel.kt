@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.util.Log
 import java.io.File
+import java.io.IOException
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -1507,6 +1508,12 @@ class MainViewModel internal constructor(
                     }
                 }
                 contentDataStore.edit { it.clear() }
+                // N-E-04: REMINDERS_ENABLED lived in contentDataStore, so the
+                // wipe cleared it on disk while the in-memory toggle kept
+                // reading true and the periodic reminder worker kept firing.
+                // Reset the flag and cancel/reschedule the work off.
+                _remindersEnabled.value = false
+                updateReminderSchedule()
                 // 29 Nov 2026 (PARTIAL-hunter, L810): the voice-recording
                 // consent key lives in contentDataStore, so the wipe above
                 // deletes it on disk — but the in-memory StateFlow would stay
@@ -1899,7 +1906,13 @@ class MainViewModel internal constructor(
         if (delayedRecall) {
             val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
             viewModelScope.launch {
-                val lastSeen = draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
+                // N-C-01: an unreadable drafts file used to throw out of the
+                // coroutine and leave onResult uncalled; treat it as unseen.
+                val lastSeen = try {
+                    draftsDataStore.data.first()[DraftPrefs.seen(card.id)] ?: 0L
+                } catch (error: IOException) {
+                    0L
+                }
                 if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
                         maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
                     onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
