@@ -309,42 +309,8 @@ fun ExploreScreen(
                     // the section index below already names the categories,
                     // so the masthead is kicker + title only.
                     ExploreHero(isLoading = state.isLoading, onRefresh = onRefresh)
-                    ExploreTopicStrip(
-                        topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
-                            .map { it to sourceTagLabelDe(it) },
-                        selected = selectedTopic,
-                        onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
-                    )
-                    // Quiet editorial index, not a row of nested category controls.
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        item {
-                            Text(text = "AUSGABE 01", style = DsKickerStyle, color = palette.goldAccent)
-                        }
-                        items(
-                            count = ExploreTab.entries.size,
-                            key = { index -> "tab:${ExploreTab.entries[index].name}" }
-                        ) { index ->
-                            val tab = ExploreTab.entries[index]
-                            ExploreSectionIndexItem(
-                                label = tab.label,
-                                selected = selectedTab == tab,
-                                palette = palette,
-                                onClick = { selectedTab = tab }
-                            )
-                        }
-                    }
-                    // Hairline under the section index: navigation ends here,
-                    // content begins below.
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(1.dp)
-                            .background(palette.textPrimary.copy(alpha = 0.08f))
-                    )
+
+
                     // §47.5 second filter row: Thema and Quelle, from real
                     // source metadata. Shown only when there is something to
                     // filter by, so curated minimums never show empty chips.
@@ -461,6 +427,42 @@ fun ExploreScreen(
                 // front page breathes before the next story begins.
                 item { Spacer(Modifier.height(DsSpace.xxl)) }
             }
+
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                        ExploreTopicStrip(
+                            topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
+                                .map { it to sourceTagLabelDe(it) },
+                            selected = selectedTopic,
+                            onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
+                        )
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            item {
+                                Text(text = "AUSGABE 01", style = DsKickerStyle, color = palette.goldAccent)
+                            }
+                            items(
+                                count = ExploreTab.entries.size,
+                                key = { index -> "tab:${ExploreTab.entries[index].name}" }
+                            ) { index ->
+                                val tab = ExploreTab.entries[index]
+                                ExploreSectionIndexItem(
+                                    label = tab.label,
+                                    selected = selectedTab == tab,
+                                    palette = palette,
+                                    onClick = { selectedTab = tab }
+                                )
+                            }
+                        }
+                    }
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(1.dp)
+                            .background(palette.textPrimary.copy(alpha = 0.08f))
+                    )
+                }
 
             // Podcast story: the first podcast that is not the featured story,
             // with its own editorial identity — square artwork, title, voice,
