@@ -1,5 +1,15 @@
 # Build, R8 and device verification record — 29 Nov 2026
 
+## Current status addendum — 30 Nov 2026
+
+The records above are dated evidence and do not verify the subsequent Sonare redesign commits.
+
+- Dock visibility fix: `467ff19` in `MainActivity.kt` handles Article Reader overlay state and additional immersive routes. The file was re-fetched after the update to confirm the source. **No build or device run after this change is recorded.**
+- Current shell and screens have changed from older five-tab snapshots to Heute / Entdecken / Studio / Bibliothek. Older route screenshots and test snapshots are not automatically representative of the current UI.
+- Current UI acceptance is still blocked on a fresh successful Android build and device screenshot pass. A setup failure before Gradle starts is not evidence that the source compiles or fails to compile.
+- Required next verification: compile current `main`; run relevant unit tests; test article overlay state transitions (Idle → Loading → Ready/Failed → Idle) and immersive route dock hiding; navigate/back from Reader and Session; capture screenshots on a physical device.
+
+
 
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 
