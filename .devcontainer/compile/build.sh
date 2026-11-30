@@ -3,10 +3,11 @@
 # Posts a result line to the private ntfy topic. Unverified until it reports.
 set -u
 TOPIC=sonare-ci-955e0c374a1ad6e6
-SHA=$(git rev-parse --short HEAD)
+SHA=$(git rev-parse --short HEAD 2>/dev/null || echo nosha)
 LOG=/tmp/gradle.log
 post() { curl -s -d "$1" "https://ntfy.sh/$TOPIC" >/dev/null || true; }
-post "CS START $SHA $(nproc) cpu $(free -g | awk '/Mem/{print $2}')GB"
+trap 'post "CS SCRIPT EXIT $SHA rc=$?"' EXIT
+post "CS START $SHA $(pwd) $(whoami) $(nproc) cpu $(free -g | awk '/Mem/{print $2}')GB"
 export ANDROID_HOME=$HOME/android-sdk ANDROID_SDK_ROOT=$HOME/android-sdk
 mkdir -p "$ANDROID_HOME/cmdline-tools"
 curl -sL -o /tmp/cmd.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
