@@ -308,44 +308,13 @@ fun ExploreScreen(
                     // (Experience direction §02, 29 Nov 2026.) No subtitle:
                     // the section index below already names the categories,
                     // so the masthead is kicker + title only.
-                    DsScreenHeader(
-                        kicker = "Entdecken",
-                        title = "Entdecken.",
-                        subtitle = "Die Sprache. Die Kultur. Die Gegenwart.",
-                        trailing = {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .semantics {
-                                        role = Role.Button
-                                        contentDescription = if (state.isLoading) {
-                                            "Quellen werden aktualisiert"
-                                        } else {
-                                            "Quellen aktualisieren"
-                                        }
-                                    }
-                                    .clickable(enabled = !state.isLoading, onClick = onRefresh)
-                            ) {
-                                // Legacy spinner removed (29 Nov 2026, lane C,
-                                // directive §3.2/§4.2): loading states use the
-                                // skeleton cards / DsStateView only. While a
-                                // refresh is running the button is disabled
-                                // and its icon goes muted; the refresh state
-                                // is announced by the content description.
-                                DsIconChip(
-                                    icon = AppIcon.SWAP_VERTICAL,
-                                    mood = DsMood.NEUTRAL,
-                                    size = 48.dp,
-                                    modifier = if (state.isLoading) Modifier.alpha(0.45f) else Modifier
-                                )
-                            }
-                        }
+                    ExploreHero(isLoading = state.isLoading, onRefresh = onRefresh)
+                    ExploreTopicStrip(
+                        topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
+                            .map { it to sourceTagLabelDe(it) },
+                        selected = selectedTopic,
+                        onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
                     )
-                    // (Experience direction §02, 29 Nov 2026.) Categories
-                    // are navigation, not a wall of filter pills: a minimal
-                    // section index — plain text labels, a short accent rule
-                    // under the selected one. Order, labels and selection
-                    // behaviour are unchanged; only the rendering changed.
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
