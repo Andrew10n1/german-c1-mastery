@@ -1,23 +1,50 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
+import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DsScreen
+import com.example.ui.ds.DsSectionHeader
+import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsSpace
+import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
 
 /**
- * Pre-course placement (master-spec §1). Short adaptive-feeling quiz over the six C1
- * pillars; the result seeds real starting mastery and sets diagnosticCalibrated, so
- * the session composer adapts from a measurement instead of fixed priors.
+ * Sonare placement: a short editorial assessment, not a generic quiz form.
+ * It remains an orientation signal for the six assessed grammar pillars only.
+ * Answers still flow through PlacementEngine and the existing diagnostic model.
  */
 @Composable
 fun PlacementScreen(
@@ -26,152 +53,268 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsState()
     val result by viewModel.placementResult.collectAsState()
+    val palette = LocalVibePalette.current
 
     val r = result
     if (r != null) {
-        // §3.5 (29 Nov 2026, W6a): the result is a STARTING POINT for Heute's
-        // dynamic composition, not a trophy screen. No centred display number:
-        // the headline says what the result IS FOR, the index is a quiet line,
-        // and the per-pillar rows are the detail Heute composes from.
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                "Dein Startpunkt für Heute",
-                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
-            )
-            Text(
-                "Heute stellt sich nach diesen sechs Bereichen zusammen — was hier schwach ist, steht morgen zuerst auf deiner Route. Die Einstufung ist ein Ausgangspunkt, keine Note.",
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                "Orientierungsindex: ${r.overallGrammarMastery.toInt()} / 100 · Keine GER-Gesamteinstufung.",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            if (!r.calibrated) {
+        DsScreen {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                Text("DEIN STARTPUNKT", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
-                    "Das Profil ist vorläufig. Jeder der sechs Grammatikbereiche braucht mindestens zwei beantwortete Aufgaben. Hören, Lesen, Sprechen und Schreiben werden dadurch nicht eingestuft.",
-                    style = MaterialTheme.typography.bodyMedium
+                    "Ab hier wird dein Weg persönlicher.",
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontFamily = SpectralReadingFamily,
+                        fontWeight = FontWeight.Medium
+                    ),
+                    color = palette.textPrimary
                 )
-            }
-            r.placedPillars.forEach { p ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                Text(
+                    "Die Einstufung hilft Sonare, deine ersten Grammatik-Schwerpunkte zu setzen. Sie ist eine Orientierung, keine Note und keine vollständige GER-Einstufung.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
+                        .background(palette.cardSurface)
+                        .padding(DsSpace.lg),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    Text(p.pillar.name.lowercase().replaceFirstChar { it.uppercase() })
-                    Text("${p.masteryScore.toInt()} / 100")
+                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DsKickerStyle, color = palette.textSecondary)
+                    Text(
+                        "${r.overallGrammarMastery.toInt()} / 100",
+                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        if (r.calibrated) {
+                            "Ausreichend beantwortete Aufgaben für einen ersten Grammatik-Ausgangspunkt."
+                        } else {
+                            "Vorläufig. Für eine belastbarere Kalibrierung braucht jeder der sechs Grammatikbereiche mindestens zwei beantwortete Aufgaben."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
                 }
-            }
-            Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) {
-                Text("Lernen beginnen")
+
+                DsSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
+                r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                pillar.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                "${pillar.masteryScore.toInt()} / 100",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = palette.textSecondary
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(3.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(palette.elevatedSurface)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth((pillar.masteryScore / 100f).coerceIn(0f, 1f))
+                                    .fillMaxHeight()
+                                    .background(if (index == 0) palette.primaryAccent else palette.secondaryAccent)
+                            )
+                        }
+                    }
+                }
+
+                Text(
+                    "Hören, Lesen, Schreiben und Sprechen werden durch diese Kurzeinstufung nicht bewertet.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGlowButton(
+                    text = "Weiter zu Heute",
+                    onClick = onFinished,
+                    testTag = "placement_continue"
+                )
             }
         }
         return
     }
 
-    // (Bug scan S-10, 29 Nov 2026.) Progress was remember-only, so process
-    // death restarted the quiz from question 1 with all answers gone, and
-    // items[index] was unguarded if the list ever re-emitted shorter.
-    // The index and the chosen option per item id survive process death;
-    // full PlacementAnswer values are rebuilt from the items at submit time
-    // (pillar / difficulty tier come from the item itself).
+    // Index and answers survive process death. Answers are rebuilt from the
+    // current item bank at submission time, preserving its pillar and tier data.
     var index by rememberSaveable { mutableStateOf(0) }
     var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
 
     if (items.isEmpty()) {
-        Box(Modifier.fillMaxSize().padding(DsSpace.xxl), contentAlignment = Alignment.Center) {
-            com.example.ui.ds.DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+        DsScreen {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text(
+                    "Dein Ausgangspunkt.",
+                    style = MaterialTheme.typography.displaySmall.copy(fontFamily = SpectralReadingFamily),
+                    color = palette.textPrimary
+                )
+                DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+            }
         }
         return
     }
 
     val item = items.getOrNull(index)
     if (item == null) {
-        // The list shrank below the restored index mid-quiz: offer a clean
-        // restart instead of crashing on items[index].
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                "Die Einstufung hat sich geändert — bitte von vorn beginnen.",
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Button(
-                onClick = {
-                    chosenOptions = emptyMap()
-                    index = 0
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Von vorn beginnen") }
+        DsScreen {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                Text("EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text(
+                    "Die Aufgaben haben sich geändert.",
+                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+                    color = palette.textPrimary
+                )
+                Text(
+                    "Deine bisherigen Antworten wurden nicht in eine neue Aufgabenfolge übertragen. Starte die kurze Einstufung erneut.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+                DsGlowButton(
+                    text = "Von vorn beginnen",
+                    onClick = {
+                        chosenOptions = emptyMap()
+                        index = 0
+                    }
+                )
+            }
         }
         return
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        LinearProgressIndicator(
-            progress = { (index + 1f) / items.size },
-            modifier = Modifier.fillMaxWidth()
-        )
-        Text(
-            "Einstufung · Aufgabe ${index + 1} von ${items.size}",
-            style = MaterialTheme.typography.labelMedium
-        )
-        // §3.5 (29 Nov 2026, W6a): one question, one focus — the German
-        // question is the centrepiece (Spectral, large); the pillar is a
-        // quiet kicker above it, not a badge beside it.
-        Text(
-            item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            item.promptDe,
-            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily)
-        )
-        item.options.forEachIndexed { i, option ->
-            OutlinedButton(
-                onClick = {
-                    val updated = chosenOptions + (item.id to i)
-                    chosenOptions = updated
-                    if (index + 1 < items.size) {
-                        index++
-                    } else {
-                        viewModel.submitPlacement(
-                            items.mapNotNull { entry ->
-                                updated[entry.id]?.let { chosen ->
-                                    PlacementEngine.PlacementAnswer(
-                                        itemId = entry.id,
-                                        pillar = entry.pillar,
-                                        difficultyTier = entry.difficultyTier,
-                                        correct = chosen == entry.correctIndex
+
+    val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
+    DsScreen {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                    Text(
+                        "Aufgabe ${index + 1} von ${items.size}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = palette.textSecondary
+                    )
+                }
+                Text(
+                    "${(progress * 100).toInt()} %",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = palette.textSecondary
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(palette.elevatedSurface)
+                    .testTag("placement_progress")
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(progress)
+                        .fillMaxHeight()
+                        .background(palette.primaryAccent)
+                )
+            }
+
+            Text(
+                item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+                style = DsKickerStyle,
+                color = palette.textSecondary
+            )
+            Text(
+                item.promptDe,
+                modifier = Modifier.testTag("placement_prompt"),
+                style = MaterialTheme.typography.headlineSmall.copy(
+                    fontFamily = SpectralReadingFamily,
+                    fontWeight = FontWeight.Medium
+                ),
+                color = palette.textPrimary
+            )
+            Text(
+                "Wähle die sprachlich passende Antwort.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+
+            item.options.forEachIndexed { optionIndex, option ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 60.dp)
+                        .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
+                        .background(palette.cardSurface)
+                        .border(
+                            width = 1.dp,
+                            color = palette.borderStroke,
+                            shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp)
+                        )
+                        .clickable(
+                            role = Role.Button,
+                            onClick = {
+                                val updated = chosenOptions + (item.id to optionIndex)
+                                chosenOptions = updated
+                                if (index + 1 < items.size) {
+                                    index += 1
+                                } else {
+                                    viewModel.submitPlacement(
+                                        items.mapNotNull { entry ->
+                                            updated[entry.id]?.let { chosen ->
+                                                PlacementEngine.PlacementAnswer(
+                                                    itemId = entry.id,
+                                                    pillar = entry.pillar,
+                                                    difficultyTier = entry.difficultyTier,
+                                                    correct = chosen == entry.correctIndex
+                                                )
+                                            }
+                                        }
                                     )
                                 }
                             }
                         )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) { Text(option) }
+                        .testTag("placement_option_$optionIndex")
+                        .padding(horizontal = DsSpace.md, vertical = DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    Text(
+                        ('A'.code + optionIndex).toChar().toString(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = palette.primaryAccent
+                    )
+                    Text(
+                        option,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = palette.textPrimary,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Text(
+                "Diese kurze Einstufung erfasst sechs Grammatikbereiche. Sie bewertet keine produktiven Sprachfertigkeiten.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
         }
-        Text(
-            "Diese Kurzeinstufung prüft sechs deutsche C1-Grammatikbereiche im Multiple-Choice-Format. Sie misst keine produktive Grammatik und bewertet Hören, Lesen, Sprechen oder Schreiben nicht.",
-            style = MaterialTheme.typography.bodySmall
-        )
     }
 }
