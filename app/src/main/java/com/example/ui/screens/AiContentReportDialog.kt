@@ -4,10 +4,12 @@ import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -64,6 +67,10 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
     var note by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf<AiContentReport?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    // Busy guard (N-A-01): the save is an async DataStore transaction, so a
+    // double tap used to append the same report twice. Disable "Melden" while
+    // the write is in flight.
+    var saving by remember { mutableStateOf(false) }
 
     AlertDialog(
         modifier = Modifier.testTag("ai_report_dialog"),
@@ -136,21 +143,28 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             if (submitted == null) {
-                TextButton(onClick = {
-                    val report = AiContentReport.create(kind, reason, note.trim())
-                    scope.launch {
-                        try {
-                            context.applicationContext.contentDataStore.edit { prefs ->
-                                val current = AiContentReport.decodeAll(prefs[ContentPrefs.AI_CONTENT_REPORTS])
-                                prefs[ContentPrefs.AI_CONTENT_REPORTS] = AiContentReport.encodeAll(current + report)
+                TextButton(
+                    enabled = !saving,
+                    onClick = {
+                        if (saving) return@TextButton
+                        saving = true
+                        val report = AiContentReport.create(kind, reason, note.trim())
+                        scope.launch {
+                            try {
+                                context.applicationContext.contentDataStore.edit { prefs ->
+                                    val current = AiContentReport.decodeAll(prefs[ContentPrefs.AI_CONTENT_REPORTS])
+                                    prefs[ContentPrefs.AI_CONTENT_REPORTS] = AiContentReport.encodeAll(current + report)
+                                }
+                                submitted = report
+                                errorMessage = null
+                            } catch (e: Exception) {
+                                errorMessage = "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                            } finally {
+                                saving = false
                             }
-                            submitted = report
-                            errorMessage = null
-                        } catch (e: Exception) {
-                            errorMessage = "Speichern fehlgeschlagen. Bitte erneut versuchen."
                         }
                     }
-                }) { Text("Melden") }
+                ) { Text(if (saving) "Speichert…" else "Melden") }
             } else {
                 val report = submitted
                 TextButton(
@@ -180,18 +194,26 @@ private fun ReportChip(label: String, selected: Boolean, palette: VibePalette, o
     Surface(
         modifier = Modifier
             .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .defaultMinSize(minHeight = 48.dp),
         shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
         color = if (selected) palette.primaryAccent else palette.elevatedSurface,
         border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
     ) {
-        Text(
-            text = label,
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Box(
+            // N-A-09: the chip was ~36 dp tall, below the 48 dp touch target.
+            modifier = Modifier
+                .defaultMinSize(minHeight = 48.dp)
+                .padding(horizontal = 13.dp),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
