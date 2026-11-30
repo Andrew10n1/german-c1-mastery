@@ -1039,7 +1039,7 @@ class DiagnosticController(
         }
         val sourceId = lesson.resourceId
 
-        return stages.asSequence()
+        val articleStages = stages.asSequence()
             .filter { it.lessonId == lesson.lessonId && it.status != "COMPLETED" }
             .sortedBy { it.ordinal }
             .mapNotNull { stage ->
