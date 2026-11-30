@@ -95,8 +95,6 @@ import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.VideoLearningPlayer
 import com.example.audio.rememberHybridC1AudioController
-import com.example.data.resource.ResourceFilters
-import com.example.data.resource.ResourceVerificationState
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -337,7 +335,7 @@ fun ExploreScreen(
                                 DsIconChip(
                                     icon = AppIcon.SWAP_VERTICAL,
                                     mood = DsMood.NEUTRAL,
-                                    size = 44.dp,
+                                    size = 48.dp,
                                     modifier = if (state.isLoading) Modifier.alpha(0.45f) else Modifier
                                 )
                             }
