@@ -90,7 +90,8 @@ object StintSequenceOptimizer {
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         evpmMultipliers: Map<String, Float> = emptyMap(),
-        completedDiscussionTopicIds: Set<String> = emptySet()
+        completedDiscussionTopicIds: Set<String> = emptySet(),
+        liveDiscoverPick: com.example.data.resource.LiveResourcePool.Pick? = null
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -160,6 +161,14 @@ object StintSequenceOptimizer {
         val discoverId: String?
         val discoverUrl: String?
         when {
+            // 30 Nov 2026: a fresh, verified live source (in-app reader/player)
+            // leads the Discover beat; the local bank is the offline fallback.
+            liveDiscoverPick != null -> {
+                discoverId = liveDiscoverPick.id
+                discoverTitle = liveDiscoverPick.title
+                discoverSource = liveDiscoverPick.sourceName
+                discoverUrl = liveDiscoverPick.url
+            }
             selectedPassage != null -> {
                 discoverId = selectedPassage.id
                 discoverTitle = selectedPassage.title

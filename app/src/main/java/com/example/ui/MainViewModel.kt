@@ -909,7 +909,8 @@ class MainViewModel internal constructor(
     /** Opens the catalog resource behind a lesson prompt (e.g. today's authentic article). */
     fun openLessonArticle(resourceId: String) {
         val resource = GermanLearningResourceDiscovery.curatedForExplore(getApplication())
-            .firstOrNull { it.id == resourceId } ?: return
+            .firstOrNull { it.id == resourceId }
+            ?: com.example.data.resource.LiveResourcePool.find(resourceId) ?: return
         openNativeArticle(resource)
     }
 
@@ -1096,6 +1097,15 @@ class MainViewModel internal constructor(
     }
 
     private fun launchStartupJobs() {
+        // 30 Nov 2026: warm the live resource pool (cached feeds first) so the
+        // daily plan can draw a fresh article or podcast; failure keeps the
+        // local reading bank as the fallback.
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, emptySet(), false)
+                    .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
+            }
+        }
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
@@ -1591,6 +1601,7 @@ class MainViewModel internal constructor(
                             error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · "),
                             savedResources = currentSaved
                         )
+                        com.example.data.resource.LiveResourcePool.update(report.resources)
                         enrichExploreImages()
                     },
                     onFailure = { error ->

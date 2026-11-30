@@ -1725,6 +1725,10 @@ class DiagnosticController(
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             declaredInterestTopics = declaredInterestTopics,
+            liveDiscoverPick = com.example.data.resource.LiveResourcePool.pick(
+                remediationPlan?.skill,
+                stintOffset
+            ),
             speakingPrompts = curriculum.getSpeakingPrompts(),
             skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(
