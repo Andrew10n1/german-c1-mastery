@@ -165,7 +165,7 @@ fun NativeShadowingCard(
                 icon = com.example.ui.icons.AppIcon.LISTENING
             )
             if (loadError != null) {
-                Text(loadError!!, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                Text(loadError.orEmpty(), style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             if (cue != null && !transcriptRevealed) {
                 // Stage 1 — blind listen: no transcript, only the native audio and a
