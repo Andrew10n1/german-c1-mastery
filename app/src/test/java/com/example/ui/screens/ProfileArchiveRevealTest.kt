@@ -72,9 +72,8 @@ class ProfileArchiveRevealTest {
     fun archive_opensWithSavedWords_libraryAndSettingsCollapsed() {
         setProfile()
 
-        // The archive opens with the journey + the saved words: the
-        // Wortschatz section is composed, and Fux keeps the empty list
-        // company (mascot lane's placement, merged here).
+        // The archive opens with saved vocabulary. Progress reporting has
+        // its own destination; Fux keeps the empty list company.
         compose.onNodeWithText("Mein Wortschatz").assertExists()
         compose.onNodeWithTag("mascot_typing").assertExists()
         // The collection and the settings start closed: their rows and
