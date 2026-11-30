@@ -1324,7 +1324,7 @@ private fun VideoStory(
         if (hero == null || hasSourcePhoto) {
             Text(
                 text = resource.title,
-                style = DsArticleTitle.copy(fontSize = 16.sp, lineHeight = 21.sp),
+                style = DsArticleTitle.copy(fontSize = 18.sp, lineHeight = 24.sp),
                 color = palette.textPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
