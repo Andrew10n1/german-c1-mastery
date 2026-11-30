@@ -2312,13 +2312,106 @@
     "publishedAt": "2020-08-23",
     "wordCount": 615
    },
-   "summaryDe": "",
+   "summaryDe": "Der Kommentar argumentiert, dass Meinungsstreit nicht durch Fakten allein zu lösen ist, weil Meinungen Hoffnungen und Ängste enthalten. Er plädiert für Verständnis statt Etikettierung.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "an etwas führt kein Weg vorbei",
+     "contextSentenceDe": "Am Streit führt kein Weg vorbei",
+     "meaningDe": "Redewendung: unvermeidlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "vorprogrammiert",
+     "contextSentenceDe": "Missverständnisse sind oft vorprogrammiert",
+     "meaningDe": "Sachlich-kritisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "aufeinanderprallen",
+     "contextSentenceDe": "Meinungen prallen aufeinander",
+     "meaningDe": "bildlich: heftiger Gegensatz",
+     "registerDe": ""
+    },
+    {
+     "expression": "jemandem/etwas beikommen",
+     "contextSentenceDe": "einer Meinung nicht mit bloßen Fakten beizukommen",
+     "meaningDe": "gehoben: erreichen",
+     "registerDe": ""
+    },
+    {
+     "expression": "müßig",
+     "contextSentenceDe": "Ist der Meinungsstreit deshalb müßig",
+     "meaningDe": "gehoben: sinnlos",
+     "registerDe": ""
+    },
+    {
+     "expression": "und dennoch",
+     "contextSentenceDe": "und dennoch eine einzelne Politikerin hoch schätzen",
+     "meaningDe": "Konzession mit dennoch",
+     "registerDe": ""
+    },
+    {
+     "expression": "Denunziation",
+     "contextSentenceDe": "Meinungen nicht als Denunziation",
+     "meaningDe": "Wertung: Anschwärzung",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konzession mit dennoch",
+     "exampleDe": "und dennoch eine einzelne Politikerin hoch schätzen"
+    },
+    {
+     "pattern": "Konjunktiv II (Folge)",
+     "exampleDe": "dann würde es keinen Grund mehr zum Streiten geben"
+    },
+    {
+     "pattern": "Passiv mit Modalverb",
+     "exampleDe": "müssen nicht kalt analysiert, sondern als Hinweise"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wodurch unterscheiden sich Meinungen laut Text vom Wissen?",
+     "options": [
+      "Sie enthalten immer Hoffnungen, Ängste, Sorgen und Erwartungen",
+      "Sie sind immer falsch",
+      "Sie sind unbegründet",
+      "Sie stammen aus Statistiken"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt diesen Unterschied ausdrücklich."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Ist der Meinungsstreit nach dem Text müßig?",
+     "options": [
+      "Nein, aber er braucht eine neue Logik des Streitens",
+      "Ja, man sollte aufhören",
+      "Nur in der Familie",
+      "Nur im Internet"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Autor antwortet mit Keineswegs."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie deutet der Text Vorwürfe wie 'Corona-Leugner'?",
+     "options": [
+      "Als hilflose Versuche, eigene Sorgen zu formulieren",
+      "Als Fakten",
+      "Als Höflichkeit",
+      "Als Humor"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text interpretiert sie als Ausdruck von Sorge."
+    }
+   ],
+   "speakingPromptDe": "Nimm eine Gegenposition ernst: Fasse ein Gegenargument fair zusammen, räume etwas ein ('zwar ... aber'), und halte dann an deiner Position fest.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter zu einer strittigen Frage. Baue mindestens eine Konzession (zwar, obwohl, dennoch) und ein Gegenargument ein.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2339,13 +2432,106 @@
     "publishedAt": "2017-11-23",
     "wordCount": 2061
    },
-   "summaryDe": "",
+   "summaryDe": "Im Interview erklärt der Germanist Karl-Heinz Göttert, wie Dialekt, Hochdeutsch und Register nebeneinander existieren. Er zeigt, dass heutiges Hochdeutsch gesprochen erst rund 100 Jahre alt ist.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "von etwas geplagt sein",
+     "contextSentenceDe": "von Ängsten geplagt",
+     "meaningDe": "gehoben: belastet",
+     "registerDe": ""
+    },
+    {
+     "expression": "vertraut machen mit",
+     "contextSentenceDe": "mit einer Eigensprache vertraut gemacht",
+     "meaningDe": "gehoben",
+     "registerDe": ""
+    },
+    {
+     "expression": "ein Stück Wohlfühlen",
+     "contextSentenceDe": "so ein Stück Wohlfühlen",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "verfügen über",
+     "contextSentenceDe": "nicht jeder verfügt über so eine Sprachsouveränität",
+     "meaningDe": "gehoben: besitzen",
+     "registerDe": ""
+    },
+    {
+     "expression": "ins Mündliche übertragen",
+     "contextSentenceDe": "Schriftsprache ins Mündliche zu transportieren",
+     "meaningDe": "Sprachwissenschaft",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich durchsetzen",
+     "contextSentenceDe": "hat sich nie durchgesetzt",
+     "meaningDe": "feste Wendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "ein Schuss",
+     "contextSentenceDe": "ein Schuss Preußisch",
+     "meaningDe": "umgangssprachlich: eine kleine Menge",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Passiv",
+     "exampleDe": "dann werden sie mit einer Eigensprache vertraut gemacht"
+    },
+    {
+     "pattern": "Modalpartikel ja",
+     "exampleDe": "Aber wir verfügen ja alle über mehrere Sprachen"
+    },
+    {
+     "pattern": "Konjunktiv II",
+     "exampleDe": "müsste das eigentlich herumliegen"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie bezeichnet Göttert unterschiedliche Sprechweisen eines Menschen?",
+     "options": [
+      "Als Register",
+      "Als Dialekte",
+      "Als Fremdsprachen",
+      "Als Akzente"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er spricht von Registern statt Sprachen."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wann ist das heutige gesprochene Hochdeutsch laut Göttert so gewachsen?",
+     "options": [
+      "Am Ende des 19. Jahrhunderts",
+      "Zu Luthers Zeiten",
+      "Im 15. Jahrhundert",
+      "Nach 1950"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das steht im Interview."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie sprach Goethe laut Göttert?",
+     "options": [
+      "Reines Frankfurterisch",
+      "Reines Hochdeutsch",
+      "Berlinerisch",
+      "Meißnisch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Göttert betont den Unterschied zwischen Schreiben und Sprechen."
+    }
+   ],
+   "speakingPromptDe": "Gib dieselbe Botschaft zweimal wieder: einmal informell an einen Freund, einmal formell an eine Vorgesetzte. Erkläre, welche Wörter du gewechselt hast.",
+   "writingPromptDe": "Schreibe dieselbe Nachricht (Terminabsage) einmal als lockere Chatnachricht und einmal als formelle E-Mail, je etwa 60 Wörter.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2366,13 +2552,106 @@
     "publishedAt": "2026-11-26",
     "wordCount": 338
    },
-   "summaryDe": "",
+   "summaryDe": "Nach langen Verhandlungen übernehmen IG Metall Bayern und Arbeitgeber einen Pilotabschluss. Der Text nennt genau, wer was bis wann bekommt und welche Zusagen Unternehmen machen müssen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Eckpunkte übernehmen",
+     "contextSentenceDe": "die Eckpunkte für den Freistaat übernommen",
+     "meaningDe": "Verhandlungssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich auf etwas verständigen",
+     "contextSentenceDe": "einen Pilotabschluss verständigt",
+     "meaningDe": "gehoben: einigen",
+     "registerDe": ""
+    },
+    {
+     "expression": "abweichen von",
+     "contextSentenceDe": "von Tarifstandards abweichen können",
+     "meaningDe": "Rechtssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "schmerzhaft",
+     "contextSentenceDe": "hoch und schmerzhaft",
+     "meaningDe": "wertend, aus der Verhandlungspraxis",
+     "registerDe": ""
+    },
+    {
+     "expression": "Planungssicherheit",
+     "contextSentenceDe": "Planungssicherheit verschaffe",
+     "meaningDe": "Wirtschaftssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "im Gegenzug",
+     "contextSentenceDe": "Im Gegenzug",
+     "meaningDe": "Austausch von Zusagen",
+     "registerDe": ""
+    },
+    {
+     "expression": "verbindliche Zusage",
+     "contextSentenceDe": "verbindliche Zusagen",
+     "meaningDe": "Verpflichtungssprache",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konditional ohne wenn (Passiv)",
+     "exampleDe": "Werden zugesagte Investitionen nicht umgesetzt, bekommen Beschäftigte ihre Beiträge zurück"
+    },
+    {
+     "pattern": "Konjunktiv I (indirekte Rede)",
+     "exampleDe": "die lange Laufzeit, die den Betrieben Planungssicherheit verschaffe"
+    },
+    {
+     "pattern": "Partizip II als Attribut",
+     "exampleDe": "zugesagte Investitionen"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Um wie viel steigen die Tabellenentgelte zum 1. Mai 2027?",
+     "options": [
+      "Um zwei Prozent",
+      "Um 4,3 Prozent",
+      "Um 8 Prozent",
+      "Gar nicht"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt zwei Stufen."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wovon hängt die Höhe der Einmalzahlung ab?",
+     "options": [
+      "Von der wirtschaftlichen Lage des Unternehmens",
+      "Vom Alter",
+      "Von der Betriebszugehörigkeit",
+      "Von der Branche"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt Staffelung nach Rendite."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was müssen Arbeitgeber im Gegenzug für Abweichungen vom Tarif tun?",
+     "options": [
+      "Verbindliche Zusagen für Investitionen machen",
+      "Mehr Urlaub geben",
+      "Neue Mitarbeiter einstellen",
+      "Die 35-Stunden-Woche abschaffen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text beschreibt den Vertrag für Investition und Beschäftigung."
+    }
+   ],
+   "speakingPromptDe": "Fasse eine Absprache zusammen (zum Beispiel für ein Projekt): Wer macht was bis wann, und woran erkennt man den Erfolg?",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Formuliere eine verbindliche Vereinbarung für ein Teamprojekt mit Zuständigkeit, Termin und Erfolgskriterium.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2393,13 +2672,106 @@
     "publishedAt": "2024-08-26",
     "wordCount": 694
    },
-   "summaryDe": "",
+   "summaryDe": "Das Radiofeature fragt, warum Menschen streiten und wie Konflikte konstruktiv gelöst werden können. Es nennt Studienzahlen zu Streit in Paarbeziehungen und im Alltag.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "sich zoffen",
+     "contextSentenceDe": "zoffen sich",
+     "meaningDe": "umgangssprachlich: streiten",
+     "registerDe": ""
+    },
+    {
+     "expression": "an die Decke gehen",
+     "contextSentenceDe": "an die Decke geht",
+     "meaningDe": "Redewendung: wütend werden",
+     "registerDe": ""
+    },
+    {
+     "expression": "die Fetzen fliegen",
+     "contextSentenceDe": "fliegen die Fetzen",
+     "meaningDe": "Redewendung: heftiger Streit",
+     "registerDe": ""
+    },
+    {
+     "expression": "zutage treten",
+     "contextSentenceDe": "heftige Differenzen zutage treten lassen",
+     "meaningDe": "gehoben: sichtbar werden",
+     "registerDe": ""
+    },
+    {
+     "expression": "Ecken und Kanten haben",
+     "contextSentenceDe": "Ecken und Kanten",
+     "meaningDe": "Redewendung: Persönlichkeit mit Schwächen",
+     "registerDe": ""
+    },
+    {
+     "expression": "zickig",
+     "contextSentenceDe": "ein bisschen zickiger",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "das Natürlichste der Welt",
+     "contextSentenceDe": "das natürlichste der Welt",
+     "meaningDe": "Betonung: ganz normal",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv II",
+     "exampleDe": "wir könnten ein bisschen seltener streiten"
+    },
+    {
+     "pattern": "Relativer wer-Satz",
+     "exampleDe": "Auch wer innige Beziehungen eingeht"
+    },
+    {
+     "pattern": "Passiv Modal",
+     "exampleDe": "wie können Konflikte konstruktiv gelöst werden"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Menschen streiten laut der Onlinestudie regelmäßig mit zwei Gegenspielern?",
+     "options": [
+      "Zwei Drittel",
+      "Ein Viertel",
+      "Sechs Prozent",
+      "Niemand"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Studie nennt drei Gruppen."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie oft streiten 42 Prozent der Paare laut Parship-Studie?",
+     "options": [
+      "Ein- bis zweimal im Monat",
+      "Mehrmals täglich",
+      "Nie",
+      "Einmal im Jahr"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zahl steht im Zitat."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Warum kommt es laut Text zu Konflikten?",
+     "options": [
+      "Menschen haben unterschiedliche Perspektiven, Werte und Biografien",
+      "Weil Streit gelernt werden muss",
+      "Weil Kommunikation verboten ist",
+      "Weil Konflikte Spaß machen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text erklärt den Ursprung."
+    }
+   ],
+   "speakingPromptDe": "Beschreibe, wie du einen Streit im Team beruhigen würdest. Erkenne zuerst Gefühle und Anliegen an, ohne einen Vorwurf als Tatsache zu übernehmen.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Eine Kollegin wirft dir vor, 'immer' Termine zu vergessen. Formuliere eine deeskalierende Antwort.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2420,13 +2792,112 @@
     "publishedAt": "2017-10-01",
     "wordCount": 1743
    },
-   "summaryDe": "",
+   "summaryDe": "Der Philosoph Christian Seidel erklärt, warum moralische Kritik schnell als Moralismus abgewehrt wird. Er zeigt, wo berechtigte Kritik endet und Anmaßung beginnt.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Moralapostel",
+     "contextSentenceDe": "Moralapostel",
+     "meaningDe": "wertend: belehrender Mensch",
+     "registerDe": ""
+    },
+    {
+     "expression": "an den Pranger stellen",
+     "contextSentenceDe": "an den Pranger stellen",
+     "meaningDe": "öffentlich beschuldigen",
+     "registerDe": ""
+    },
+    {
+     "expression": "mundtot machen",
+     "contextSentenceDe": "mundtot gemacht",
+     "meaningDe": "gehoben: zum Schweigen bringen",
+     "registerDe": ""
+    },
+    {
+     "expression": "im Vorfeld",
+     "contextSentenceDe": "schon im Vorfeld abgeblockt",
+     "meaningDe": "vorher, Journalistensprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "Prinzipienreiter",
+     "contextSentenceDe": "Prinzipienreiterei",
+     "meaningDe": "abwertend: starr an Regeln festhalten",
+     "registerDe": ""
+    },
+    {
+     "expression": "Nabelschau",
+     "contextSentenceDe": "moralische Nabelschau",
+     "meaningDe": "abwertend: Selbstbezogenheit",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich überhöhen",
+     "contextSentenceDe": "sich selbst zu überhöhen",
+     "meaningDe": "gehoben: sich besser darstellen",
+     "registerDe": ""
+    },
+    {
+     "expression": "zur Schau tragen",
+     "contextSentenceDe": "öffentlich zur Schau getragen",
+     "meaningDe": "gehoben: zeigen",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I (indirekte Rede)",
+     "exampleDe": "wolle bloß selbst besser dastehen"
+    },
+    {
+     "pattern": "Konjunktiv II (indirekt)",
+     "exampleDe": "würde sich zum Moralapostel aufschwingen"
+    },
+    {
+     "pattern": "Passiv Konjunktiv I",
+     "exampleDe": "werde jede Auseinandersetzung mit dem eigentlichen Thema schon im Vorfeld abgeblockt"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wem gegenüber sieht sich moralische Kritik oft dem Vorwurf des Moralismus ausgesetzt?",
+     "options": [
+      "Wer in solchen Fragen moralisch begründete Kritik äußert",
+      "Nur Politikern",
+      "Nur Philosophen",
+      "Nur Kindern"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text beschreibt, wer den Vorwurf bekommt."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie schwierig ist die Grenze zwischen Moral und Moralismus laut Seidel?",
+     "options": [
+      "Eine klare Grenze lässt sich nicht ziehen",
+      "Sie ist einfach",
+      "Sie ist gesetzlich geregelt",
+      "Sie wird nie diskutiert"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Seidel verneint eine klare Grenze."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was ist laut Text ein Treiber für Moralismus?",
+     "options": [
+      "Online-Kommunikation in sozialen Medien",
+      "Weniger Informationen",
+      "Mehr Religion",
+      "Weniger Medien"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Seidel nennt sie Katalysator."
+    }
+   ],
+   "speakingPromptDe": "Widersprich einer Aussage in der Sache, aber respektvoll gegenüber der Person. Nenne erst, was du zustimmst, dann deinen Einwand mit Begründung.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Wie widerspricht man differenziert, ohne zu moralisieren? Nenne drei sprachliche Mittel.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2447,13 +2918,106 @@
     "publishedAt": "2003-08-15",
     "wordCount": 673
    },
-   "summaryDe": "",
+   "summaryDe": "Der Verhandlungsberater Matthias Schranner erklärt, warum Gefühle in Verhandlungen schaden und wie man Ruhe bewahrt. Er schöpft aus Erfahrungen bei Polizei, Geiselnahmen und Tarifverhandlungen.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "ans Ziel kommen",
+     "contextSentenceDe": "in Verhandlungen am besten ans Ziel kommen",
+     "meaningDe": "Alltags- und Berufssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "hinter die Kulissen blicken",
+     "contextSentenceDe": "hinter die Kulissen geblickt",
+     "meaningDe": "Redewendung: Einblick bekommen",
+     "registerDe": ""
+    },
+    {
+     "expression": "das Schlimmste verhindern",
+     "contextSentenceDe": "gerade noch das Schlimmste verhindert",
+     "meaningDe": "journalistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "aus der Ruhe bringen",
+     "contextSentenceDe": "sich bei Verhandlungen nicht aus der Ruhe bringen zu lassen",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "es kommt auf etwas an",
+     "contextSentenceDe": "auf das Verhandlungsgeschick ankommt",
+     "meaningDe": "Betonung der Bedeutung",
+     "registerDe": ""
+    },
+    {
+     "expression": "nichts verloren haben",
+     "contextSentenceDe": "Das hat in den Verhandlungen nichts verloren",
+     "meaningDe": "umgangssprachlich: unpassend sein",
+     "registerDe": ""
+    },
+    {
+     "expression": "Ruhe reinbringen",
+     "contextSentenceDe": "eine gewisse Ruhe reinzubringen",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I (Absicht)",
+     "exampleDe": "Damit niemand denke, man habe sich nicht genügend eingesetzt"
+    },
+    {
+     "pattern": "Konjunktiv II der Vergangenheit",
+     "exampleDe": "die hätte man auch abends um 20 Uhr genau so schliessen können"
+    },
+    {
+     "pattern": "Konditionalsatz mit wenn/dann",
+     "exampleDe": "Wenn wir nicht sofort den Raum verlassen, dann erschießt er die Frau"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wofür ist Schranner bekannt?",
+     "options": [
+      "Für sein Verhandlungsgeschick als Berater von Managern und Politikern",
+      "Für Bücher über Jura",
+      "Für Sportcoaching",
+      "Für Journalismus"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Einstieg beschreibt seinen Werdegang."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Warum hat Sympathie laut Schranner in Verhandlungen nichts verloren?",
+     "options": [
+      "Wer jemanden unsympathisch findet, gibt Verhandlungsmacht ab und macht Fehler",
+      "Weil Sympathie Zeit kostet",
+      "Weil sie verboten ist",
+      "Weil sie zu teuer ist"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er beschreibt den Ärger als Schwäche."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie beurteilt er Einigungen nachts um drei?",
+     "options": [
+      "Als Theater",
+      "Als notwendig",
+      "Als besonders gründlich",
+      "Als gesetzlich vorgeschrieben"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er nennt sie eine Inszenierung."
+    }
+   ],
+   "speakingPromptDe": "Spiele ein Verhandlungsgespräch: Frage zuerst nach den Interessen der anderen Seite und benenne dann deine eigenen. Trenne Position und Interesse.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Wie bereitest du eine schwierige Verhandlung vor? Nenne Ziel, Interessen und Plan B.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2474,13 +3038,106 @@
     "publishedAt": "2004-07-22",
     "wordCount": 508
    },
-   "summaryDe": "",
+   "summaryDe": "Eine Schlagfertigkeitstrainerin gibt Tipps, wie man auf unerwartete Bemerkungen schnell und gelassen reagiert. Kurze Antworten und der richtige Ton sind zentral.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "fies",
+     "contextSentenceDe": "Sprachlos nach der fiesen Bemerkung",
+     "meaningDe": "umgangssprachlich: gemein",
+     "registerDe": ""
+    },
+    {
+     "expression": "Sprüche klopfen",
+     "contextSentenceDe": "lockere Sprüche klopfen",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich einen Schuh anziehen",
+     "contextSentenceDe": "sich nicht jeden Schuh anzuziehen",
+     "meaningDe": "Redewendung: sich angesprochen fühlen",
+     "registerDe": ""
+    },
+    {
+     "expression": "locker flockig",
+     "contextSentenceDe": "locker flockig durch die Hose atmen",
+     "meaningDe": "umgangssprachlich, humorvoll",
+     "registerDe": ""
+    },
+    {
+     "expression": "im Nachgang",
+     "contextSentenceDe": "im Nachgang zu ärgern",
+     "meaningDe": "gehoben/verwaltungsnah: nachher",
+     "registerDe": ""
+    },
+    {
+     "expression": "der Ton macht die Musik",
+     "contextSentenceDe": "Der Ton macht die Musik",
+     "meaningDe": "Redewendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "verbrannte Erde hinterlassen",
+     "contextSentenceDe": "verbrannte Erde",
+     "meaningDe": "Redewendung: Beziehungen zerstören",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv II (Inversion)",
+     "exampleDe": "Sähen wir beim Gegenüber ein Schmunzeln, sei alles okay"
+    },
+    {
+     "pattern": "Konditionalsatz ohne wenn",
+     "exampleDe": "Reagieren wir erst danach, rechnet der andere nicht mehr mit einer Antwort"
+    },
+    {
+     "pattern": "Imperativ/Infinitiv als Aufforderung",
+     "exampleDe": "Keine Zeit verlieren und schnell antworten"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viel Zeit hat man laut Text für eine Reaktion?",
+     "options": [
+      "Genau drei Sekunden",
+      "Eine Minute",
+      "Zehn Sekunden",
+      "So lange man möchte"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt eine feste Zeitspanne."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welche Technik empfiehlt Nicole Staudinger?",
+     "options": [
+      "Eine Zwei-Silben-Antwort",
+      "Langes Schweigen",
+      "Sofort widersprechen",
+      "Den Raum verlassen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie nennt Beispiele wie Ach was oder Sieh an."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was ist bei allen Antworten wichtig?",
+     "options": [
+      "Ein gelassener, freundlicher Grundton",
+      "Laut sprechen",
+      "Viele Fachwörter",
+      "Humor ohne Grenzen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Ton wird ausdrücklich betont."
+    }
+   ],
+   "speakingPromptDe": "Beantworte spontan drei unerwartete Fragen (zum Beispiel: Wo siehst du dich in fünf Jahren?). Nutze das Gerüst Kernaussage, Grund, Beispiel.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Wie reagierst du schlagfertig, aber freundlich auf eine unhöfliche Bemerkung im Job? Gib drei Beispielsätze.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2501,13 +3158,106 @@
     "publishedAt": "2019-02-09",
     "wordCount": 349
    },
-   "summaryDe": "",
+   "summaryDe": "Neue RKI-Daten zeigen, dass vier von fünf Erwachsenen in Deutschland geringe Gesundheitskompetenz haben. Der Beitrag verknüpft das mit sozialer Ungleichheit bei Gesundheit.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Sorge tragen für",
+     "contextSentenceDe": "für ihre eigene Gesundheit Sorge zu tragen",
+     "meaningDe": "gehoben: sich kümmern",
+     "registerDe": ""
+    },
+    {
+     "expression": "die Schere klafft auf",
+     "contextSentenceDe": "klafft die soziale Schere immer weiter auf",
+     "meaningDe": "Metapher: Ungleichheit wächst",
+     "registerDe": ""
+    },
+    {
+     "expression": "einordnen",
+     "contextSentenceDe": "Gesundheitsinformationen aus Sozialen Medien einordnen",
+     "meaningDe": "Medien- und Gesundheitssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "gezielt",
+     "contextSentenceDe": "gezielte Falschinformationen",
+     "meaningDe": "absichtlich, Faktencheck",
+     "registerDe": ""
+    },
+    {
+     "expression": "im Hinterkopf behalten",
+     "contextSentenceDe": "im Hinterkopf behalten",
+     "meaningDe": "umgangssprachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "gravierend",
+     "contextSentenceDe": "Die Erkenntnisse sind besonders gravierend",
+     "meaningDe": "gehoben: schwerwiegend",
+     "registerDe": ""
+    },
+    {
+     "expression": "eine Investition sein",
+     "contextSentenceDe": "Ein großer Korb frisches Gemüse ist mittlerweile durchaus eine Investition",
+     "meaningDe": "umgangssprachlich-ironisch",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Perfekt Passiv",
+     "exampleDe": "wurde in der niedrigen Bildungsgruppe doppelt so häufig Diabetes festgestellt"
+    },
+    {
+     "pattern": "wer-Satz",
+     "exampleDe": "Wer wenig verdient, in einem insgesamt schlechteren Wohnumfeld lebt"
+    },
+    {
+     "pattern": "Objekt im Vorfeld",
+     "exampleDe": "Das zeigen die Befragungsdaten aus dem ersten Jahr"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viele Erwachsene haben laut RKI eine geringe allgemeine Gesundheitskompetenz?",
+     "options": [
+      "Vier von fünf",
+      "Eine von fünf",
+      "Die Hälfte",
+      "Fast niemand"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Studie nennt diese Zahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Was sagt der Befund zur sozialen Ungleichheit?",
+     "options": [
+      "Wer wenig verdient, leidet häufiger unter schlechter Gesundheit",
+      "Alle sind gleich gesund",
+      "Reiche sind kränker",
+      "Es gibt keinen Zusammenhang"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text beschreibt den Zusammenhang."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welchen Unterschied bei Diabetes nennt der Text?",
+     "options": [
+      "Doppelt so häufig in der niedrigen Bildungsgruppe",
+      "Halb so häufig",
+      "Gleich häufig",
+      "Nur bei Frauen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt eine Zahl als Beispiel."
+    }
+   ],
+   "speakingPromptDe": "Erkläre einer Person mit wenig Deutsch, was die wichtigste Information aus diesem Befund für sie ist. Lass Zahlen und Fachwörter weg und mache keine Versprechen.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Sprachmittlung für eine ältere Nachbarin, die wissen will, was Gesundheitskompetenz bedeutet. Ohne Fachwörter, ohne Heilversprechen.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2528,13 +3278,106 @@
     "publishedAt": "2023-03-27",
     "wordCount": 633
    },
-   "summaryDe": "",
+   "summaryDe": "Im Gespräch erklärt der Historiker Valentin Groebner, warum Wissenschaftssprache oft ungenau und wolkig ist. Er fordert, dass klar wird, wer was über welchen Sachverhalt sagt.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "Hiatus",
+     "contextSentenceDe": "den Hiatus zwischen dem Eigenen und dem Fremden",
+     "meaningDe": "akademisch: Kluft, hier ironisch gebraucht",
+     "registerDe": ""
+    },
+    {
+     "expression": "hinreichend präzise",
+     "contextSentenceDe": "nur mit Fachjargon könne man hinreichend präzise formulieren",
+     "meaningDe": "wissenschaftliche Wendung",
+     "registerDe": ""
+    },
+    {
+     "expression": "Fachjargon",
+     "contextSentenceDe": "Fachjargon",
+     "meaningDe": "wertend: Spezialsprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "Blasen machen",
+     "contextSentenceDe": "solche, die Blasen macht",
+     "meaningDe": "bildlich: aufgeblasene Sprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "wolkig",
+     "contextSentenceDe": "die wolkigen, die flauschigen, die ungenauen",
+     "meaningDe": "bildlich: vage",
+     "registerDe": ""
+    },
+    {
+     "expression": "gut daran tun",
+     "contextSentenceDe": "gut dran tun",
+     "meaningDe": "umgangssprachlich: es ist ratsam",
+     "registerDe": ""
+    },
+    {
+     "expression": "Hausarbeiten-Deutsch",
+     "contextSentenceDe": "Hausarbeiten-Deutsch",
+     "meaningDe": "Zusammensetzung, ironisch",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I (indirekte Rede)",
+     "exampleDe": "nur mit Fachjargon könne man hinreichend präzise formulieren"
+    },
+    {
+     "pattern": "Partizipialattribut",
+     "exampleDe": "ein abstraktes, zum Hauptwort gemachtes Verb"
+    },
+    {
+     "pattern": "Nominalisierung",
+     "exampleDe": "wie plötzlich ein Diskurs etwas tut"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Was kritisiert Groebner an schlechter Wissenschaftssprache?",
+     "options": [
+      "Dass nicht klar ist, wer über welchen Sachverhalt welche Aussage macht",
+      "Dass sie zu kurz ist",
+      "Dass sie keine Fremdwörter nutzt",
+      "Dass sie zu schön klingt"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er nennt Ungenauigkeit als Kernproblem."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welches Beispiel nennt er für sprachliche Unklarheit?",
+     "options": [
+      "Abstrakte Hauptwörter, die scheinbar selbst etwas tun",
+      "Zu viele Adjektive",
+      "Dialektwörter",
+      "Kurze Sätze"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er spricht von Verben, die zu Hauptwörtern gemacht werden."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Worüber sollten wissenschaftliche Autoren laut Groebner nachdenken?",
+     "options": [
+      "An welches Publikum sie sich richten und wie viel Zeit sie vom Leser verlangen",
+      "Wie viele Quellen sie zitieren",
+      "Ob sie Passiv vermeiden",
+      "Wie lang das Buch ist"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er nennt zwei Zeitfaktoren."
+    }
+   ],
+   "speakingPromptDe": "Nimm zwei Sätze mit unklaren Pronomen oder Bezügen und kläre mündlich, wer oder was mit 'er', 'es' oder 'dies' gemeint ist.",
+   "writingPromptDe": "Überarbeite einen unklaren Absatz (100 Wörter): Ersetze mehrdeutige Pronomen durch klare Bezüge und mache Handelnde sichtbar.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2555,13 +3398,106 @@
     "publishedAt": "2025-06-24",
     "wordCount": 269
    },
-   "summaryDe": "",
+   "summaryDe": "Der Essay von Jürgen Kaube prüft, ob die Rede von der gespaltenen Gesellschaft stimmt. Er unterscheidet zwischen Unterschieden und echter Spaltung.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "die Gemüter erhitzen",
+     "contextSentenceDe": "die Gemüter zu erhitzen",
+     "meaningDe": "Redewendung: Emotionen anheizen",
+     "registerDe": ""
+    },
+    {
+     "expression": "den Finger am Puls der Zeit haben",
+     "contextSentenceDe": "den Finger am Puls der Zeit zu haben",
+     "meaningDe": "Redewendung: aktuell informiert sein",
+     "registerDe": ""
+    },
+    {
+     "expression": "das Unbehagen an",
+     "contextSentenceDe": "Unbehagens an der innerdeutschen Grenzziehung",
+     "meaningDe": "gehoben, essayistisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich verorten",
+     "contextSentenceDe": "sich irgendwo dazwischen verorten",
+     "meaningDe": "gehoben: einordnen",
+     "registerDe": ""
+    },
+    {
+     "expression": "prekäre Verhältnisse",
+     "contextSentenceDe": "in prekäre Verhältnisse absteigen",
+     "meaningDe": "Sozialwissenschaft",
+     "registerDe": ""
+    },
+    {
+     "expression": "ermüdend",
+     "contextSentenceDe": "ermüdenden Talkshows",
+     "meaningDe": "wertend, ironisch",
+     "registerDe": ""
+    },
+    {
+     "expression": "weit entfernt sein von",
+     "contextSentenceDe": "von einer Gesellschaft ökonomischer Spaltung sind wir weit entfernt",
+     "meaningDe": "Distanzierung von einer These",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Konjunktiv I (indirekte Rede)",
+     "exampleDe": "Die Republik, wird gesagt, sei in Alte und Mitglieder"
+    },
+    {
+     "pattern": "Konjunktiv II (hypothetisch)",
+     "exampleDe": "die FDP käme auch mit allen Stimmen der Reichen nicht"
+    },
+    {
+     "pattern": "Konzession mit ja, aber",
+     "exampleDe": "ja, aber was ist mit denen, die sich weder den Armen"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Welche Frage stellt der Text zu Beginn?",
+     "options": [
+      "Ob die Spaltung von Ost und West belegbar ist",
+      "Wie viele Landtage es gibt",
+      "Wer die Wahl gewonnen hat",
+      "Wie hoch die Löhne sind"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Teaser formuliert die Frage."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie argumentiert Kaube zu Arm und Reich?",
+     "options": [
+      "Es gibt weder eine Partei der Armen noch eine der Reichen",
+      "Armut ist nicht real",
+      "Die Reichen wählen nicht",
+      "Alle verdienen gleich"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Er bestreitet eine klare Spaltung zwischen zwei Lagern."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welche Unterscheidung betont die Überschrift?",
+     "options": [
+      "Spaltung ist nicht dasselbe wie Unterschied",
+      "Ost ist anders als West",
+      "Alt ist anders als jung",
+      "Stadt ist anders als Land"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zwischenüberschrift fasst die Grundidee zusammen."
+    }
+   ],
+   "speakingPromptDe": "Gib zwei gegensätzliche Positionen zu Ost und West neutral wieder, so dass sich beide Seiten fair dargestellt fühlen.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Fasse die Positionen 'Gesellschaft ist gespalten' und 'Es gibt nur Unterschiede' neutral zusammen.",
    "verifiedAt": "2026-12-01"
   },
   {
@@ -2582,13 +3518,106 @@
     "publishedAt": "2023-01-19",
     "wordCount": 658
    },
-   "summaryDe": "",
+   "summaryDe": "Der bpb-Text ordnet die Volkswirtschaftslehre in drei Grundströmungen und vergleicht ihre Methoden. Er unterscheidet Neoklassik, Neoliberalismus und Keynesianismus.",
    "objectives": [],
-   "vocabulary": [],
-   "grammarPatterns": [],
-   "comprehension": [],
-   "speakingPromptDe": "",
-   "writingPromptDe": "",
+   "vocabulary": [
+    {
+     "expression": "keine Wissenschaft sein",
+     "contextSentenceDe": "Wirtschaftspolitik ist keine Wissenschaft",
+     "meaningDe": "Abgrenzung, sachlich",
+     "registerDe": ""
+    },
+    {
+     "expression": "sich orientieren an",
+     "contextSentenceDe": "orientiert sich aber an dem einen oder anderen Paradigma",
+     "meaningDe": "Wissenschaftssprache",
+     "registerDe": ""
+    },
+    {
+     "expression": "synthetisieren",
+     "contextSentenceDe": "vermischt oder synthetisiert",
+     "meaningDe": "wissenschaftlich: verbinden",
+     "registerDe": ""
+    },
+    {
+     "expression": "vereinfachende Modelle",
+     "contextSentenceDe": "vereinfachende Modelle",
+     "meaningDe": "Fachsprache Ökonomie",
+     "registerDe": ""
+    },
+    {
+     "expression": "Werturteile einfließen lassen",
+     "contextSentenceDe": "Werturteile einfließen",
+     "meaningDe": "Sozialwissenschaft",
+     "registerDe": ""
+    },
+    {
+     "expression": "vermeintlich",
+     "contextSentenceDe": "dem vermeintlichen Verhalten",
+     "meaningDe": "Distanz zur Annahme",
+     "registerDe": ""
+    },
+    {
+     "expression": "Aggregation",
+     "contextSentenceDe": "aus der Aggregation der mikroökonomischen Aussagen",
+     "meaningDe": "Fachwort: Zusammenfassung",
+     "registerDe": ""
+    }
+   ],
+   "grammarPatterns": [
+    {
+     "pattern": "Passiv",
+     "exampleDe": "werden diese auch Paradigmen genannt"
+    },
+    {
+     "pattern": "Partizipialattribut",
+     "exampleDe": "ihrer zugrunde liegenden Forschungsmethodik"
+    },
+    {
+     "pattern": "Konsekutivsatz",
+     "exampleDe": "sodass sie nicht mehr so leicht zu erkennen sind"
+    }
+   ],
+   "comprehension": [
+    {
+     "type": "Verständnis",
+     "question": "Wie viele theoretische Grundströmungen nennt der Text?",
+     "options": [
+      "Drei",
+      "Zwei",
+      "Fünf",
+      "Eine"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der erste Satz nennt die Zahl."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Welches Paradigma ist dominant?",
+     "options": [
+      "Die neue neoklassische Synthese",
+      "Der Keynesianismus",
+      "Der Neoliberalismus",
+      "Keines"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt sie Mainstream."
+    },
+    {
+     "type": "Verständnis",
+     "question": "Wie geht der Keynesianismus laut Text methodisch vor?",
+     "options": [
+      "Empirisch-induktiv",
+      "Axiomatisch-deduktiv",
+      "Rein normativ",
+      "Ohne Modelle"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text vergleicht die Methodik."
+    }
+   ],
+   "speakingPromptDe": "Vergleiche zwei Quellen zu einem Thema: Nenne gemeinsame Aussagen, Unterschiede und offene Punkte in drei getrennten Teilen.",
+   "writingPromptDe": "Schreibe 120 bis 150 Wörter: Fasse die drei Paradigmen in je einem Satz zusammen und nenne einen offenen Punkt.",
    "verifiedAt": "2026-12-01"
   },
   {
