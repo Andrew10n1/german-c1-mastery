@@ -771,22 +771,11 @@ fun DsGlowButton(
         modifier = modifier
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .shadow(
-                elevation = if (enabled) 12.dp else 0.dp,
-                shape = shape,
-                clip = false,
-                ambientColor = accent.copy(alpha = if (palette.isDark) 0.28f else 0.20f),
-                spotColor = accent.copy(alpha = if (palette.isDark) 0.28f else 0.20f)
-            )
             .tactilePressScale(interactionSource = interaction)
             .clip(shape)
-            .background(
-                if (enabled) dsAccentBrush(mood)
-                else Brush.horizontalGradient(
-                    listOf(palette.elevatedSurface, palette.elevatedSurface)
-                )
-            )
-            .then(if (enabled) Modifier.shimmerSheen(color = Color.White, alpha = 0.08f) else Modifier)
+            // Sonare uses a solid, quiet signal surface. Motion comes from the
+            // press response, not a decorative gradient, glow or shimmer.
+            .background(if (enabled) accent else palette.elevatedSurface)
             .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()
