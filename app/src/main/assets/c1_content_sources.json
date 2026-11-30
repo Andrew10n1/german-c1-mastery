@@ -1067,7 +1067,7 @@
       "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
       "title": "Rasenfunk",
       "format": "PODCAST",
-      "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+      "summaryDe": "RSS-Feed der Schlusskonferenz ist in der App hinterlegt. Taktikanalysen und lange Gesprächsfolgen; aktuelle Episoden werden im Player geladen."
     },
     {
       "id": "ams_moove",
@@ -1079,7 +1079,7 @@
       "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
       "title": "auto motor und sport Podcast",
       "format": "PODCAST",
-      "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+      "summaryDe": "Der Moove-RSS-Feed ist in der App hinterlegt. Gespräche über Antrieb, E-Mobilität und Fahrzeugtechnik."
     },
     {
       "id": "dwds-wortlexikon",
