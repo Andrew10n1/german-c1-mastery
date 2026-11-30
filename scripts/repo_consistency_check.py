@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -66,6 +67,9 @@ QUIZ_ENTITY = Path("app/src/main/java/com/example/data/local/DiagnosticEntities.
 QUIZ_COUNT_RE = re.compile(r"QUIZ_OPTION_COUNT\s*=\s*(\d+)")
 QUIZ_GUARD_RE = re.compile(r"options\.size\s*(!=|>=|>|<=|<)\s*QUIZ_OPTION_COUNT")
 ENTITY_OPTION_RE = re.compile(r"\boption(\d+)\s*:")
+SOURCES_CATALOG = Path("app/src/main/assets/c1_content_sources.json")
+EXPLORE_SCREEN = Path("app/src/main/java/com/example/ui/screens/ExploreScreen.kt")
+ROUTED_FORMAT_RE = re.compile(r"GermanResourceFormat\.([A-Z_]+)")
 
 
 @dataclass
@@ -354,6 +358,47 @@ def check_quiz_option_contract(root: Path, warnings: list[Warning]) -> tuple[int
     return 1, 0
 
 
+def check_source_internal_route(root: Path, warnings: list[Warning]) -> tuple[int, int]:
+    """Every source in the content-source catalog must have an in-app route.
+
+    §47.19: catalogued resources become in-app learning, not link-outs. The
+    routing in ExploreScreen is format-based (PODCAST -> audio sheet, VIDEO /
+    NEWS_BRIEF / NEWS_ANALYSIS / SCIENCE_TALK / LEARNING_REFERENCE -> study
+    card, ARTICLE / VISUAL_MAGAZINE -> native reader), so a future source with
+    an unknown format would fall through to the external browser. This check
+    fails the catalog the moment such a format appears, instead of shipping a
+    silent link-out.
+    """
+    catalog = root / SOURCES_CATALOG
+    routing = root / EXPLORE_SCREEN
+    if not catalog.is_file() or not routing.is_file():
+        return 0, 0
+    try:
+        data = json.loads(catalog.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        warnings.append(Warning(section="source-routing", message=f"Cannot parse {SOURCES_CATALOG}: {exc}", files=[str(SOURCES_CATALOG)]))
+        return 1, 1
+    items = data if isinstance(data, list) else list(data.values())
+    items = [it for sub in items for it in (sub if isinstance(sub, list) else [sub])]
+    routed_text = routing.read_text(encoding="utf-8", errors="replace")
+    routed = set(ROUTED_FORMAT_RE.findall(routed_text))
+    unknown = sorted({str(it.get("format")) for it in items if isinstance(it, dict)} - routed - {"None"})
+    if unknown:
+        warnings.append(
+            Warning(
+                section="source-routing",
+                message=(
+                    "Content-source catalog has format(s) with no in-app route in "
+                    f"ExploreScreen: {', '.join(unknown)}. They would fall through to the "
+                    "external browser instead of opening in-app."
+                ),
+                files=[str(SOURCES_CATALOG), str(EXPLORE_SCREEN)],
+            )
+        )
+        return 1, 1
+    return len(items), 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check repo consistency (LICENSE citations, raw files, drawables).")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repo root (default: parent of scripts/).")
@@ -377,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     draw_checked, draw_warned, draw_known = check_drawables(root, scanned, warnings)
     names_checked, names_warned = check_resource_names(root, warnings)
     quiz_checked, quiz_warned = check_quiz_option_contract(root, warnings)
+    route_checked, route_warned = check_source_internal_route(root, warnings)
 
     print(f"Repo root: {root}")
     print(f"Scanned {len(scanned)} text files under app/src/main.")
@@ -385,6 +431,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Drawables checked: {draw_checked} ({draw_warned} warning(s), {draw_known} known-unused).")
     print(f"Resource names checked: {names_checked} ({names_warned} warning(s)).")
     print(f"Quiz option contract: {quiz_checked} ({quiz_warned} warning(s)).")
+    print(f"Source internal routing: {route_checked} ({route_warned} warning(s)).")
     if warnings:
         print(f"\nWARNINGS ({len(warnings)}): pre-existing conditions, exit code stays 0.")
         for warning in warnings:

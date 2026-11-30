@@ -322,6 +322,60 @@ class RepoConsistencyCheckTest(unittest.TestCase):
         )
         self.assertEqual((checked, warned), (1, 0), [w.message for w in warnings])
 
+    def test_source_internal_route_accepts_catalogued_formats(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.SOURCES_CATALOG): (
+                    '[{"id":"quarks","format":"VISUAL_MAGAZINE","feedUrl":"https://x/feed"},'
+                    '{"id":"dw","format":"ARTICLE","feedUrl":"https://x/rss"}]'
+                ),
+                str(repo_consistency_check.EXPLORE_SCREEN): (
+                    "resource.format == GermanResourceFormat.ARTICLE -> onOpenArticle(resource)\n"
+                    "resource.format == GermanResourceFormat.VISUAL_MAGAZINE -> onOpenArticle(resource)\n"
+                    "resource.format == GermanResourceFormat.PODCAST -> {}\n"
+                    "resource.format == GermanResourceFormat.VIDEO -> {}\n"
+                    "resource.format == GermanResourceFormat.NEWS_BRIEF -> {}\n"
+                    "resource.format == GermanResourceFormat.NEWS_ANALYSIS -> {}\n"
+                    "resource.format == GermanResourceFormat.SCIENCE_TALK -> {}\n"
+                    "resource.format == GermanResourceFormat.LEARNING_REFERENCE -> {}\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_source_internal_route(root, warnings)
+            self.assertEqual((checked, warned), (2, 0))
+            self.assertEqual(warnings, [])
+
+    def test_source_internal_route_flags_an_unrouted_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.SOURCES_CATALOG): (
+                    '[{"id":"future","format":"AUDIO_DRAMA","feedUrl":"https://x/feed"}]'
+                ),
+                str(repo_consistency_check.EXPLORE_SCREEN): (
+                    "resource.format == GermanResourceFormat.ARTICLE -> onOpenArticle(resource)\n"
+                    "resource.format == GermanResourceFormat.VISUAL_MAGAZINE -> onOpenArticle(resource)\n"
+                    "resource.format == GermanResourceFormat.PODCAST -> {}\n"
+                    "resource.format == GermanResourceFormat.VIDEO -> {}\n"
+                    "resource.format == GermanResourceFormat.NEWS_BRIEF -> {}\n"
+                    "resource.format == GermanResourceFormat.NEWS_ANALYSIS -> {}\n"
+                    "resource.format == GermanResourceFormat.SCIENCE_TALK -> {}\n"
+                    "resource.format == GermanResourceFormat.LEARNING_REFERENCE -> {}\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_source_internal_route(root, warnings)
+            self.assertEqual((checked, warned), (1, 1))
+            self.assertIn("AUDIO_DRAMA", warnings[0].message)
+            self.assertIn("external browser", warnings[0].message)
+
+    def test_real_repo_source_routing_has_no_gaps(self):
+        warnings: list = []
+        checked, warned = repo_consistency_check.check_source_internal_route(
+            repo_consistency_check.ROOT, warnings
+        )
+        self.assertGreater(checked, 0)
+        self.assertEqual((checked, warned), (checked, 0), [w.message for w in warnings])
+
 
 if __name__ == "__main__":
     unittest.main()

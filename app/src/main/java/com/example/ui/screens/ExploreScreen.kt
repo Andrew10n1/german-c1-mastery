@@ -270,8 +270,9 @@ fun ExploreScreen(
 
     val featuredResource = resources.firstOrNull()
 
-    // Native reader for article formats — but never for preferOriginal
-    // cards (graphics/rights): those always open the original source.
+    // Native reader for article formats. preferOriginal cards (graphics /
+    // rights) also read in-app; the reader suppresses provider image
+    // enrichment for them and keeps "Original öffnen" as the fallback.
     // Video/podcast/reference sources open an in-app study card with the
     // curated German description (tappable for translation + vocab), and the
     // original source stays one tap away. No transcript is invented.
@@ -287,9 +288,14 @@ fun ExploreScreen(
                 resource.format == GermanResourceFormat.LEARNING_REFERENCE -> {
                 studyResource = resource
             }
-            !resource.preferOriginal &&
-                (resource.format == GermanResourceFormat.ARTICLE ||
-                    resource.format == GermanResourceFormat.VISUAL_MAGAZINE) -> {
+            resource.format == GermanResourceFormat.ARTICLE ||
+                resource.format == GermanResourceFormat.VISUAL_MAGAZINE -> {
+                // §47.19: every article-like source reads in the app's own
+                // reader — paywalled or fetch-failed sources surface the
+                // reader's "Original im Browser öffnen" fallback rather than
+                // bypassing it here. preferOriginal only suppresses image
+                // enrichment and learner adaptation (ArticleImageEnricher),
+                // never the internal route.
                 onOpenArticle(resource)
             }
             else -> uriHandler.openUri(resource.url)
@@ -1571,7 +1577,7 @@ private fun exploreMetaParts(resource: GermanLearningResource, includeReadingTim
 private fun actionLabelFor(resource: GermanLearningResource): String = when (resource.format) {
     GermanResourceFormat.VIDEO -> "Ansehen"
     GermanResourceFormat.PODCAST -> "Anhören"
-    else -> if (resource.preferOriginal) "Original öffnen" else "Lesen"
+    else -> "Lesen"
 }
 
 private fun actionIconFor(resource: GermanLearningResource): AppIcon = when (resource.format) {
