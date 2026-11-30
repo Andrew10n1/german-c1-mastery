@@ -1,5 +1,25 @@
 # Gap-closure plan — German C1 Mastery (29 Nov 2026)
 
+## Current reconciliation — 30 Nov 2026
+
+This plan is a historical work-order snapshot and must not be used as the current navigation or implementation summary. The shell is now Heute / Entdecken / Studio / Bibliothek. See [current product truth](../CURRENT-STATE-2026-11-30.md) for current responsibilities and acceptance criteria.
+
+### 30 Nov source work and limits
+
+- Source edits on `main` were made to Heute cover, Explore masthead, Studio, Bibliothek, Article Reader, Session Player and the app-shell dock predicate.
+- The dock fix `467ff19` adds Article Reader overlay-state detection and immersive route checks in `MainActivity.kt`. The updated file was fetched after commit and the expected conditions were confirmed. This is source verification, not compile, test or device verification.
+- The current visual work is incremental and **not a complete redesign**. Copy/layout adjustments do not satisfy the premium editorial experience acceptance criteria by themselves.
+- No Kotlin compile, current Android unit/instrumented run or current device screenshot review is recorded for these commits. Earlier test counts are historical only.
+
+### Immediate exit criteria
+
+1. Run Kotlin compile and unit tests against current `main` on a functioning Android toolchain; report exact commit and results.
+2. Add route/overlay regression coverage for dock hidden/visible states and back-stack restoration.
+3. Device verify Article Reader and player dock behavior; confirm no overlap with system bars, gesture navigation, dialogs or keyboard.
+4. Capture current screenshots for Heute, Entdecken, Studio, Bibliothek, Reader, Listening and Session; compare with the governing references.
+5. Continue full experience redesign only after the actual rendered baseline is visible. Do not mark visual work complete from source diffs.
+
+
 Built from the gap report the user sent 29 Nov 2026 14:14 CET (inventory + traceability + code audits) and the phased finish analysis that came with it. This is the tracked plan: owner, exit criteria and status per item. Nothing here is verified on a device unless it says so.
 
 ## Updates since 14:14 CET (29 Nov 2026, ~14:30 CET, HEAD `c3ea05e6`)
