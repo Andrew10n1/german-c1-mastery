@@ -69,7 +69,7 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .heightIn(min = 620.dp)
+            .heightIn(min = 700.dp)
             .clip(RoundedCornerShape(0.dp))
             .background(obsidian)
     ) {
@@ -96,7 +96,7 @@ internal fun HeuteCover(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
-                .padding(top = 24.dp, bottom = 24.dp),
+                .padding(top = 30.dp, bottom = 30.dp),
             verticalArrangement = Arrangement.spacedBy(11.dp)
         ) {
             Row(
@@ -134,7 +134,7 @@ internal fun HeuteCover(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(72.dp))
+            Spacer(modifier = Modifier.height(112.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
@@ -146,10 +146,10 @@ internal fun HeuteCover(
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium,
-                    lineHeight = 44.sp
+                    lineHeight = 48.sp
                 ),
                 color = ivory,
-                maxLines = 4,
+                maxLines = 5,
                 overflow = TextOverflow.Ellipsis
             )
             if (!standfirst.isNullOrBlank()) {
@@ -166,7 +166,7 @@ internal fun HeuteCover(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(3.dp))
                     .background(brass)
                     .clickable(role = Role.Button, onClick = onAction)
                     .testTag("start_session_btn")

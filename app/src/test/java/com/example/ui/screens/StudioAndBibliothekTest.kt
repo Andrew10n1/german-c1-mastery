@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SavedWordSenseEntity
 import com.example.data.resource.GermanLearningResource
@@ -188,6 +189,36 @@ class StudioAndBibliothekTest {
 
         compose.onNodeWithTag("library_sources_expand").performClick()
         compose.onNodeWithTag("library_source_res-11").assertExists()
+    }
+
+    @Test
+    fun bibliothekSearchFiltersWordsByContext() {
+        val words = (1..6).map { index ->
+            word(
+                id = "search-$index",
+                lemma = "Wort $index",
+                meaning = "Bedeutung $index",
+                sentence = if (index == 4) "Die Löhne steigen." else "Ein neutraler Beispielsatz $index.",
+                source = "Quelle $index"
+            )
+        }
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = words,
+                    savedResources = emptyList(),
+                    dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = {}
+                )
+            }
+        }
+        compose.onNodeWithTag("library_words_search").performTextInput("Löhne")
+        compose.onNodeWithTag("library_word_search-4").assertExists()
+        compose.onNodeWithTag("library_word_search-1").assertDoesNotExist()
     }
 
     @Test
