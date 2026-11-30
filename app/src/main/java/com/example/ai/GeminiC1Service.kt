@@ -1303,9 +1303,12 @@ class GeminiC1Service(
     }
 
     fun streamSocraticCoach(question: String, diagnosticBriefing: String): Flow<String> {
+        // N-D-02: the learner's question is untrusted text; interpolating it raw
+        // let embedded newlines act as prompt instructions. Both fields now go
+        // through the delimited, JSON-quoted treatment used for feed text.
         val prompt = """
-            [Diagnostic Context: $diagnosticBriefing]
-            Learner Question: $question
+            [Diagnostic Context: ${delimitedFeedText("Briefing", diagnosticBriefing)}]
+            ${delimitedFeedText("Learner Question", question)}
 
             Answer using visual Before -> After German examples, pinpoint high-ROI C1 patterns (80/20 rule), and give 1 mini check question at the end.
         """.trimIndent()
