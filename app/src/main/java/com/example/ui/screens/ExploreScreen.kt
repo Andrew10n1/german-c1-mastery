@@ -354,7 +354,8 @@ fun ExploreScreen(
                     val sourceOptions = remember(allResources) {
                         allResources.map { it.sourceName }.distinct().sorted()
                     }
-                    if (topicOptions.isNotEmpty() || sourceOptions.isNotEmpty()) {
+                    // 30 Nov 2026: second chip row removed (one level of navigation only).
+                    if (false && (topicOptions.isNotEmpty() || sourceOptions.isNotEmpty())) {
                         LazyRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),

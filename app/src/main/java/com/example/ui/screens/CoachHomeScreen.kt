@@ -368,29 +368,7 @@ fun CoachHomeScreen(
         // ("Verb+Adverb", "Funktionsverb") the learner never practised.
         // Experience direction §01: no invented numbers. With no evaluated
         // data the section is gone entirely, not an empty chart.
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Box(modifier = Modifier.weight(1f)) {
-                DsGhostAction(
-                    text = "Sprechen",
-                    onClick = { openSubScreen("speak") },
-                    testTag = "quick_speak_btn"
-                )
-            }
-            Box(modifier = Modifier.weight(1f)) {
-                DsGhostAction(
-                    text = "Prüfung",
-                    onClick = { openSubScreen("exam") },
-                    testTag = "exam_simulation_btn"
-                )
-            }
-            Box(modifier = Modifier.weight(1f)) {
-                DsGhostAction(
-                    text = "Lesesaal",
-                    onClick = { openSubScreen("lesesaal") },
-                    testTag = "home_lesesaal_btn"
-                )
-            }
-        }
+        // 30 Nov 2026: Sprechen/Prüfung/Lesesaal links removed; Studio and Bibliothek own them.
 
     }
 }
