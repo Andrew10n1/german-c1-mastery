@@ -341,15 +341,24 @@ fun UebenHubScreen(
             DsGhostAction(text = "Check beenden", onClick = { checkModule = null })
         } else if (modules.isNotEmpty()) {
             // Quiet list, not a card: the module check is one row per module.
+            var showAllModules by remember { mutableStateOf(false) }
             Column(modifier = Modifier.testTag("uben_module_check_list")) {
                 DsSectionHeader(title = "Modul-Check")
                 Text("Kurze Aufgaben aus deinem Modul – echtes Können, kein Prüfungsergebnis.",
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                modules.take(4).forEach { module ->
+                val visibleModules = if (showAllModules) modules else modules.take(4)
+                visibleModules.forEach { module ->
                     DsGhostAction(
                         text = module.title,
                         onClick = { checkModule = module },
                         testTag = "uben_module_${module.id}"
+                    )
+                }
+                if (modules.size > 4) {
+                    DsGhostAction(
+                        text = if (showAllModules) "Weniger Module anzeigen" else "Alle ${modules.size} Module anzeigen",
+                        onClick = { showAllModules = !showAllModules },
+                        testTag = "uben_module_show_all"
                     )
                 }
             }
