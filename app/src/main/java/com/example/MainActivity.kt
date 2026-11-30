@@ -325,8 +325,15 @@ fun GermanC1AppRoot(
     }
 
     fun openSubScreen(route: String) {
+        // Keep sub-screen navigation shallow: moving from one menu to another
+        // replaces the current branch instead of stacking menus indefinitely.
+        val parentRoute = dockRouteFor(currentRoute) ?: ROUTE_HUB
         navController.navigate(route) {
+            if (currentRoute != parentRoute) {
+                popUpTo(parentRoute) { saveState = true }
+            }
             launchSingleTop = true
+            restoreState = true
         }
     }
 
