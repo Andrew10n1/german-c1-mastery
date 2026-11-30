@@ -296,29 +296,16 @@ fun GermanC1AppRoot(
     // Ready / Failed) means the reading experience owns the screen. The
     // local collections in those two composables read this hoisted value.
     val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
+    // 30 Nov 2026 (device feedback: the tab bar vanished inside every
+    // sub-screen): only true focus flows (session, exam, placement, debrief,
+    // paywall, story) hide the dock; Sprechen, Hören, Schreiben, Profil,
+    // the article reader and Entdecken overlays keep the four tabs.
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
-        currentRoute == ROUTE_PROFILE ||
         currentRoute == ROUTE_EXAM ||
-        // N-E-02: the placement quiz ran with the dock visible, so a tap could
-        // abandon a half-finished assessment; it is a focus screen too.
         currentRoute == ROUTE_PLACEMENT ||
         currentRoute == ROUTE_PAYWALL ||
         currentRoute == ROUTE_DEBRIEF ||
-        // Speaking experience (§06): the conversation owns the screen.
-        // GAP (named, 29 Nov 2026): SpeakHomeScreen has no in-app back
-        // control and takes no onBack — the SPEAK lane must add a
-        // DsBackAction wired to popOrGoHome(); until then the system back
-        // gesture/button is the only way back from ROUTE_SPEAK.
-        currentRoute == ROUTE_SPEAK ||
-        // GAP-2 option C (29 Nov 2026): the dedicated listening/writing
-        // routes are focus screens too — the dock vanishes inside them.
-        currentRoute == ROUTE_LISTENING ||
-        currentRoute == ROUTE_WRITING ||
-        // Roleplay story (§06 conversation): dialogue scenes with audio;
-        // StoryRoute wires onClose through to StoryPlayerScreen.
-        currentRoute?.startsWith("story/") == true ||
-        articleReaderState != ArticleReaderUiState.Idle ||
-        exploreOverlayOpen
+        currentRoute?.startsWith("story/") == true
     val activePreparation = when (val preparation = adaptiveProductionPreparation) {
         is AdaptiveProductionPreparationState.Loading ->
             preparation.takeIf { it.taskId == controlState?.activeAdaptiveTask?.taskId }
@@ -622,7 +609,11 @@ fun GermanC1AppRoot(
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         BibliothekScreen(
                             savedWords = savedWords,
-                            savedResources = exploreUiState.savedResources,
+                            savedResources = exploreUiState.savedResources.ifEmpty {
+                                // Fresh install: a starter shelf of the curated sources.
+                                exploreUiState.report?.resources.orEmpty().take(6)
+                            },
+                            starterCollection = exploreUiState.savedResources.isEmpty(),
                             dueReviewCount = controlState?.reviewDueSrsCount ?: 0,
                             onOpenWord = { word, sentence, _, _ ->
                                 viewModel.lookupTappedWord(word, sentence.orEmpty())

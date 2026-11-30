@@ -73,6 +73,7 @@ fun BibliothekScreen(
     onOpenReadingRoom: () -> Unit,
     onExploreMore: () -> Unit,
     modifier: Modifier = Modifier,
+    starterCollection: Boolean = false,
     isLoading: Boolean = false,
     errorMessage: String? = null
 ) {
@@ -82,6 +83,8 @@ fun BibliothekScreen(
             summary = when {
                 isLoading -> "Sammlung wird geladen …"
                 errorMessage != null -> "Die Sammlung konnte nicht geladen werden."
+                starterCollection && savedWords.isEmpty() && savedResources.isNotEmpty() ->
+                    "Deine Startsammlung. Markierte Wörter und gemerkte Quellen kommen dazu."
                 savedWords.isEmpty() && savedResources.isEmpty() ->
                     "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
                 else -> "${savedWords.size} Wörter · ${savedResources.size} gemerkte Quellen"
