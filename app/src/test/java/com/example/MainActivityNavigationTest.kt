@@ -90,4 +90,38 @@ class MainActivityNavigationTest {
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
     }
+    @Test
+    fun immersiveRoutesHidePrimaryNavigation() {
+        listOf(
+            ROUTE_EXAM,
+            ROUTE_PLACEMENT,
+            ROUTE_PAYWALL,
+            ROUTE_DEBRIEF,
+            ROUTE_LESESAAL,
+            ROUTE_LISTENING,
+            ROUTE_WRITING,
+            ROUTE_SPEAK,
+            "session/active",
+            "story/active"
+        ).forEach { route ->
+            assertEquals("Dock should be hidden for $route", true, shouldHidePrimaryNavigation(route, false))
+        }
+    }
+
+    @Test
+    fun articleReaderOverlayHidesNavigationRegardlessOfUnderlyingRoute() {
+        listOf(ROUTE_HUB, ROUTE_EXPLORE, ROUTE_STUDIO, ROUTE_BIBLIOTHEK).forEach { route ->
+            assertEquals("Reader overlay on $route", true, shouldHidePrimaryNavigation(route, true))
+        }
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_EXPLORE, false))
+    }
+
+    @Test
+    fun navigationReturnsAfterImmersiveFlowEnds() {
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_HUB, false))
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_EXPLORE, false))
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_STUDIO, false))
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_BIBLIOTHEK, false))
+    }
+
 }
