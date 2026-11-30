@@ -39,7 +39,13 @@ fun VocabularyProductionPractice(
     val draftKey = remember(card.id, contextIndex, recallMode) { card.id + ":" + if (recallMode) "recall" else "context-$contextIndex" }
     var response by remember(draftKey) { mutableStateOf(if (independentRecall && !targetRevealed) "" else "") }
     LaunchedEffect(draftKey) {
-        response = DraftPrefs.readDraft(draftsDataStore, draftKey)
+        saveError = false
+        response = try {
+            DraftPrefs.readDraft(draftsDataStore, draftKey)
+        } catch (_: Exception) {
+            saveError = true
+            ""
+        }
     }
     LaunchedEffect(card.id, recallMode, targetRevealed) {
         if (!recallMode || targetRevealed) {
@@ -68,7 +74,15 @@ fun VocabularyProductionPractice(
         Text(if (recallMode) "Schreibe den passenden deutschen Ausdruck aus dem Gedächtnis. KI-Bewertung benötigt eine eingerichtete Verbindung." else "Formuliere zwei eigene Sätze. Keine Musterlösung wird angezeigt. KI-Bewertung benötigt eine eingerichtete Verbindung; ohne sie bleibt dein Text hier erhalten.", color = palette.textSecondary)
         OutlinedTextField(response, {
             response = it.take(5000)
-            scope.launch { DraftPrefs.writeDraft(draftsDataStore, draftKey, response) }
+            val draft = response
+            scope.launch {
+                try {
+                    DraftPrefs.writeDraft(draftsDataStore, draftKey, draft)
+                    saveError = false
+                } catch (_: Exception) {
+                    saveError = true
+                }
+            }
             feedback = null
             error = null
         }, label = { Text("Deine eigene Formulierung") }, modifier = Modifier.fillMaxWidth(), minLines = 3, enabled = !loading)
