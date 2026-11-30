@@ -50,7 +50,24 @@ Keep presentation decisions in the UI, learning policy and evidence rules in the
 
 ## Navigation
 
-The navigation graph is defined in `MainActivity.kt`. Its five primary destinations are **Heute** (`CoachHomeScreen`), **Entdecken** (`ExploreScreen`), **Üben** (`UebenHubScreen`), **Coach** (`CoachHubScreen`), and **Profil** (`ProfileScreen`) — per MASTER-SPEC §47.1 and `MainActivity.topDestinationsFor` on current HEAD. **Sprechen** (`SpeakHomeScreen`) and **Fortschritt** (`FortschrittScreen`) are contextual sub-screens, not tabs: Sprechen opens from Üben and Coach, Fortschritt sits under Coach (`MainActivity.dockRouteFor`). Session, Story and Roadmap are contextual routes opened from those destinations — not extra tabs. Onboarding was removed by owner decision (22 Nov 2026); the app opens straight into Heute. Route names and actual screen wiring are authoritative in that file; update this summary when the graph changes.
+The navigation graph is defined in `MainActivity.kt`. Since the owner's 30 Nov 2026
+order its dock has **four** destinations — **Heute** (`CoachHomeScreen`),
+**Entdecken** (`ExploreScreen`), **Studio** (`StudioScreen`) and **Bibliothek**
+(`BibliothekScreen`) — from `MainActivity.topDestinationsFor`. **Coach**
+(`CoachHubScreen`) and **Profil** (`ProfileScreen`) are no longer dock tabs: both open
+from the masthead line on Heute. **Üben** (`UebenHubScreen`), Sprechen
+(`SpeakHomeScreen`), Prüfung (`ExamSimulationScreen`), Lesesaal
+(`ReadingLibraryScreen`) and Fortschritt (`FortschrittScreen`) are sub-screens of
+Studio or Coach (`MainActivity.dockRouteFor`). Session, Story and Roadmap are
+contextual routes opened from those destinations — not extra tabs. Onboarding was
+removed by owner decision (22 Nov 2026); the app opens straight into Heute.
+
+This four-destination shell supersedes MASTER-SPEC §47.1's five destinations as
+written; reconciling the spec text is an open item, and the deviation and its
+evidence are recorded in [`../ui/ui-and-navigation.md`](../ui/ui-and-navigation.md)
+and [`../qa/master-spec-traceability.md`](../qa/master-spec-traceability.md). Route
+names and actual screen wiring are authoritative in `MainActivity.kt`; update this
+summary when the graph changes.
 
 ## Source of truth
 
