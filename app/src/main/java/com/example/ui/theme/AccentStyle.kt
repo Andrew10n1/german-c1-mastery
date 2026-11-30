@@ -31,7 +31,7 @@ enum class AccentStyle(val id: String, val labelDe: String, val accent: Color?) 
     // Python with the ThemeContrastTest luminance math; see the worker-A
     // manifest). The old value also appears as a hard-coded comparison in
     // VisualSessionBeat.kt, now replaced by AccentStyle references.
-    ZINNOBER("zinnober", "Zinnober", Color(0xFFF0705F)), // vermilion red
+    ZINNOBER("zinnober", "Zinnober", Color(0xFFF47D6D)), // vermilion red; recalibrated for Sonare graphite
     LAGUNE("lagune", "Lagune", Color(0xFF00D2BE)),    // lagoon cyan
     SAFRAN("safran", "Safran", Color(0xFFEFC93D));    // saffron yellow
 
