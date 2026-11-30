@@ -53,7 +53,7 @@ internal fun ExploreHero(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(440.dp)
+            .height(520.dp)
             .clip(RoundedCornerShape(0.dp))
             .background(obsidian)
     ) {
