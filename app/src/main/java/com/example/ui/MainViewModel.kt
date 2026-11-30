@@ -938,7 +938,16 @@ class MainViewModel internal constructor(
     fun openLessonArticle(resourceId: String) {
         val resource = GermanLearningResourceDiscovery.curatedForExplore(getApplication())
             .firstOrNull { it.id == resourceId }
-            ?: com.example.data.resource.LiveResourcePool.find(resourceId) ?: return
+            ?: com.example.data.resource.LiveResourcePool.find(resourceId)
+            // Unit-anchored authentic reading (1 Dec 2026 directive): the unit's
+            // verified source resolves through the same native-reader pipeline.
+            ?: resourceId.removePrefix("unit_anchor_").takeIf { resourceId.startsWith("unit_anchor_") }
+                ?.let { unitId ->
+                    C1CurriculumRepository.getInstance(getApplication()).getAuthenticAnchor(unitId)
+                        ?.takeIf { it.availability != com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED }
+                        ?.let(com.example.data.curriculum.AuthenticReadingLoader::toLearningResource)
+                }
+            ?: return
         openNativeArticle(resource)
     }
 

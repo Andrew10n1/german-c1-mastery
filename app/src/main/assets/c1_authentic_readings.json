@@ -1,0 +1,1248 @@
+{
+ "version": 1,
+ "generated": "2026-12-01",
+ "units": [
+  {
+   "unitId": "s0-diagnose",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Warum wir uns oft selbst überschätzen",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/gesellschaft/psychologie/warum-wir-uns-oft-selbst-ueberschaetzen/",
+    "publishedAt": "2021-09-28",
+    "wordCount": 1232
+   },
+   "fallback": {
+    "title": "Reihe: Deutsch lernen - Motivation, Sprachgefühl und ein gutes Gedächtnis",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/reihe-deutsch-lernen-motivation-sprachgefuehl-und-ein-gutes-100.html",
+    "publishedAt": "2017-10-04",
+    "wordCount": 641
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s0-profile",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Reihe: Deutsch lernen - Sprache ist der Schlüssel zur beruflichen Integration",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/reihe-deutsch-lernen-sprache-ist-der-schluessel-zur-100.html",
+    "publishedAt": "2017-10-05",
+    "wordCount": 693
+   },
+   "fallback": {
+    "title": "Herausforderungen für zugewanderte Pflegekräfte | Deutschland | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/themen/migration-integration/regionalprofile/deutschland/543561/herausforderungen-fuer-zugewanderte-pflegekraefte/",
+    "publishedAt": "2023-12-13",
+    "wordCount": 1862
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-explain-passive",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "So soll das geplante \"Recht auf Reparatur\" aussehen",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wirtschaft/verbraucher/reparatur-recht-gesetz-100.html",
+    "publishedAt": "2026-01-15",
+    "wordCount": 568
+   },
+   "fallback": {
+    "title": "Baden-Württemberg: Digitale Kassenbons sollen Pflicht werden: Was die Umstellung für Einzelhändler bedeutet",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/inland/regional/badenwuerttemberg/swr-digitale-kassenbons-sollen-pflicht-werden-was-die-umstellung-fuer-einzelhaendler-bedeutet-100.html",
+    "publishedAt": "2026-11-19",
+    "wordCount": 455
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s0-repair",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Kommunikationsforschung - Zuhören lernen - wie geht das?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/aktives-zuhoeren-lernen-kommunikation-100.html",
+    "publishedAt": "2023-09-06",
+    "wordCount": 1351
+   },
+   "fallback": {
+    "title": "Wie bitte? - Die Welt der Missverständnisse",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/wie-bitte-die-welt-der-missverstaendnisse-100.html",
+    "publishedAt": "2021-01-09",
+    "wordCount": 269
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s0-retrieve",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Labor: Vorbereitungsstrategien für Prüfungen - Lernen will geplant sein",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/labor-vorbereitungsstrategien-fuer-pruefungen-lernen-will-100.html",
+    "publishedAt": "2017-06-06",
+    "wordCount": 705
+   },
+   "fallback": {
+    "title": "Wann es sinnvoll ist, mit der Hand zu schreiben",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/gesellschaft/bildung/warum-es-sinnvoll-ist-mit-der-hand-zu-schreiben/",
+    "publishedAt": "2019-12-13",
+    "wordCount": 1267
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s1-explain",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Hat Kernfusion eine Zukunft?",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/technik/energie/hat-kernfusion-eine-zukunft/",
+    "publishedAt": "2025-07-08",
+    "wordCount": 1458
+   },
+   "fallback": {
+    "title": "So funktioniert ein Quantencomputer",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/technik/faq-so-funktioniert-ein-quantencomputer/",
+    "publishedAt": "2019-12-20",
+    "wordCount": 1640
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s1-feedback",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Arbeitswelt - Wir brauchen eine neue Feedbackkultur",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/arbeitswelt-wir-brauchen-eine-neue-feedbackkultur-102.html",
+    "publishedAt": "2019-08-05",
+    "wordCount": 4063
+   },
+   "fallback": {
+    "title": "Konstruktives Feedback: Kritisieren Sie andere ruhig öfter",
+    "publisher": "MDR",
+    "url": "https://www.mdr.de/wissen/konstruktives-feedback-studie-100.html",
+    "publishedAt": "2022-03-25",
+    "wordCount": 405
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s1-justify",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Keine Angst vor falschen Entscheidungen – so triffst du selbstsicher gute",
+    "publisher": "WDR",
+    "url": "https://www1.wdr.de/kugelzwei/gedankenspiele/entscheidung-psychologie-102.html",
+    "publishedAt": "2024-08-22",
+    "wordCount": 971
+   },
+   "fallback": {
+    "title": "5. Pro-Contra-Debatte | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/lernen/methoden/46892/5-pro-contra-debatte/",
+    "publishedAt": "2004-05-14",
+    "wordCount": 1156
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s1-uncertainty",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "\"Pseudo-Transparenz\": Drosten hält Debatte um RKI-Files für Missverständnis",
+    "publisher": "NDR",
+    "url": "https://www.ndr.de/ratgeber/gesundheit/Aus-Corona-Fehlern-lernen-Kommunikation-in-Pandemien-,coronavirusupdate290.html",
+    "publishedAt": "2025-03-11",
+    "wordCount": 1328
+   },
+   "fallback": {
+    "title": "Von der Wissenschaftskommunikation zur evidenzbasierten Information | Wissenschaft, Öffentlichkeit, Demokratie | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/shop/zeitschriften/apuz/wissenschaft-oeffentlichkeit-demokratie-2022/509592/von-der-wissenschaftskommunikation-zur-evidenzbasierten-information/",
+    "publishedAt": "2022-06-24",
+    "wordCount": 3097
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-data-evidence",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "So durchschaust du jede Statistik",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/gesellschaft/statistik/",
+    "publishedAt": "2025-05-05",
+    "wordCount": 3693
+   },
+   "fallback": {
+    "title": "Ursache oder Zusammenhang? Verwirrung um Korrelation und Kausalität",
+    "publisher": "SWR",
+    "url": "https://www.swr.de/swrkultur/wissen/ursache-oder-zusammenhang-verwirrung-um-korrelation-und-kausalitaet-100.html",
+    "publishedAt": "2026-03-26",
+    "wordCount": 53
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-data-percent",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Bundestagswahl - Warum bei Wahlumfragen Vorsicht geboten ist",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/bundestagswahl-umfragen-100.html",
+    "publishedAt": "2025-02-13",
+    "wordCount": 1125
+   },
+   "fallback": {
+    "title": "Was Wahlumfragen aussagen – und was nicht",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/gesellschaft/wahlumfragen/",
+    "publishedAt": "2024-05-17",
+    "wordCount": 3449
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-explain-participles",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Behördendeutsch - Ein Satz mit 81 Wörtern",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/behoerdendeutsch-ein-satz-mit-81-woertern-100.html",
+    "publishedAt": "2022-08-22",
+    "wordCount": 4113
+   },
+   "fallback": {
+    "title": "Behördendeutsch in der Finanzverwaltung - Wie man Steuerbescheide verständlicher formulieren könnte",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/behoerdendeutsch-in-der-finanzverwaltung-wie-man-100.html",
+    "publishedAt": "2021-07-15",
+    "wordCount": 1898
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-summarise-attribution",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "#Faktenfuchs: Aiwanger-Zitat zu Geflüchteten ist verkürzt",
+    "publisher": "BR24 / Bayerischer Rundfunk",
+    "url": "https://www.br.de/nachrichten/wissen/faktenfuchs-hubert-aiwanger-zitat-zu-gefluechteten-ist-verkuerzt,Tp4kml8",
+    "publishedAt": "2023-09-06",
+    "wordCount": 871
+   },
+   "fallback": {
+    "title": "Faktencheck: Wie erkenne ich Fake News?",
+    "publisher": "Deutsche Welle",
+    "url": "https://www.dw.com/de/faktencheck-wie-erkenne-ich-fake-news/a-60240636",
+    "publishedAt": "2022-01-03",
+    "wordCount": 1420
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s2-psy-attention",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Aufmerksamkeit: Mit diesen zehn Methoden verbessern Sie Ihre Konzentration",
+    "publisher": "MDR",
+    "url": "https://www.mdr.de/wissen/psychologie-sozialwissenschaften/konzentration-verbessern-ablenkung-vermeiden-100.html",
+    "publishedAt": "2024-06-03",
+    "wordCount": 848
+   },
+   "fallback": {
+    "title": "So beeinflusst das Smartphone unsere Produktivität",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/technik/digitalisierung/so-beeinflusst-das-smartphone-unsere-produktivitaet/",
+    "publishedAt": "2019-01-17",
+    "wordCount": 372
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s4-challenge",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Verzerrte Weltsicht: Die Macht der Bestätigung - und was hilft, die eigene Brille abzusetzen",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/verzerrte-wahrnehmung-confirmation-bias-bestaetigungsfehler-fake-news-algorithmen-100.html",
+    "publishedAt": "2026-02-16",
+    "wordCount": 916
+   },
+   "fallback": {
+    "title": "Warum es so wichtig ist, auch andere Meinungen zu hören",
+    "publisher": "Quarks (WDR)",
+    "url": "https://www.quarks.de/gesellschaft/dunning-kruger-confirmation-bias/",
+    "publishedAt": "2023-02-02",
+    "wordCount": 1252
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s5-nuance",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Philologe Roland Kaehlbrandt - \"Deutsch ist keine barsche Sprache\"",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/philologe-roland-kaehlbrandt-deutsch-ist-keine-barsche-100.html",
+    "publishedAt": "2016-09-10",
+    "wordCount": 1523
+   },
+   "fallback": {
+    "title": "\"Wir merken gar nicht mehr, dass Ironie alles durchdringt\"",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/wir-merken-gar-nicht-mehr-dass-ironie-alles-durchdringt-100.html",
+    "publishedAt": "2012-12-11",
+    "wordCount": 1163
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s4-argument",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Diskussionskultur - Gefühle ersetzen keine Argumente",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/diskussionskultur-gefuehle-ersetzen-keine-argumente-100.html",
+    "publishedAt": "2021-08-16",
+    "wordCount": 663
+   },
+   "fallback": {
+    "title": "Sprachkritik - Zerstört die Political Correctness die Debattenkultur?",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/sprachkritik-zerstoert-die-political-correctness-die-100.html",
+    "publishedAt": "2020-02-05",
+    "wordCount": 579
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s4-present",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Forum Wissen: \"Was hat Wissenschaft mit mir zu tun?\"",
+    "publisher": "NDR",
+    "url": "https://www.ndr.de/kultur/Forum-Wissen-Was-hat-Wissenschaft-mit-mir-zu-tun,forumwissen122.html",
+    "publishedAt": "2025-08-11",
+    "wordCount": 1087
+   },
+   "fallback": {
+    "title": "Science Slams - Banale oder clevere Wissenschaftskommunikation?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/science-slams-banale-oder-clevere-wissenschaftskommunikation-100.html",
+    "publishedAt": "2015-07-14",
+    "wordCount": 628
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s5-revise",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Verwaltungssprache: Bürokratenspeak oder Bürgerdeutsch | Sprache und Politik | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/themen/parteien/sprache-und-politik/42703/verwaltungssprache-buerokratenspeak-oder-buergerdeutsch/",
+    "publishedAt": "2010-11-12",
+    "wordCount": 3223
+   },
+   "fallback": {
+    "title": "Parolen, Phrasen, Plattitüden",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/parolen-phrasen-plattitueden-100.html",
+    "publishedAt": "2009-08-31",
+    "wordCount": 231
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-argument-concession",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Richtig streiten - Dringend gesucht: das Verständnis füreinander",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/richtig-streiten-politik-meinung-kommentar-100.html",
+    "publishedAt": "2024-09-16",
+    "wordCount": 607
+   },
+   "fallback": {
+    "title": "Philosophischer Kommentar zur Cancel-Culture-Debatte - Vom falschen Umgang mit Kritik",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/philosophischer-kommentar-zur-cancel-culture-debatte-vom-100.html",
+    "publishedAt": "2020-08-23",
+    "wordCount": 615
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s2-register",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Dialekt vs. Hochdeutsch - \"Wir können viel mehr aushalten an Sprachen\"",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/dialekt-vs-hochdeutsch-wir-koennen-viel-mehr-aushalten-an-100.html",
+    "publishedAt": "2017-12-03",
+    "wordCount": 1986
+   },
+   "fallback": {
+    "title": "Zur Lage der deutschen Sprache - Dialekte, Jugendsprache, Hochdeutsch",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/zur-lage-der-deutschen-sprache-dialekte-jugendsprache-100.html",
+    "publishedAt": "2017-11-23",
+    "wordCount": 2061
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s3-agree",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Flache Hierarchien: Arbeitszeit, Urlaub etc. im Team aushandeln",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/flache-hierarchien-arbeitszeit-urlaub-etc-im-team-aushandeln-dlf-02698760-100.html",
+    "publishedAt": "2024-10-22",
+    "wordCount": 415
+   },
+   "fallback": {
+    "title": "Büroarbeit von zu Hause - Die Tücken der Teamarbeit im Homeoffice",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/bueroarbeit-von-zu-hause-die-tuecken-der-teamarbeit-im-100.html",
+    "publishedAt": "2021-09-15",
+    "wordCount": 674
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s3-deescalate",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Mediation statt Eskalation: Wie Konflikte im Job gelöst werden können",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/mediation-statt-eskalation-wie-konflikte-im-job-geloest-werden-koennen-dlf-37887f2c-100.html",
+    "publishedAt": "2024-08-17",
+    "wordCount": 417
+   },
+   "fallback": {
+    "title": "Konflikte - Wie wir richtig streiten",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/konflikte-wie-wir-richtig-streiten-100.html",
+    "publishedAt": "2021-07-15",
+    "wordCount": 4052
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s3-disagree",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Wege aus der Moralismus-Falle - Kritik mit Fingerspitzengefühl",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/wege-aus-der-moralismus-falle-kritik-mit-100.html",
+    "publishedAt": "2021-02-14",
+    "wordCount": 1033
+   },
+   "fallback": {
+    "title": "Verbalattacken und Entgleisungen - \"Politiker sollten sehr vorsichtig mit ihrer Sprache umgehen\"",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/verbalattacken-und-entgleisungen-politiker-sollten-sehr-100.html",
+    "publishedAt": "2017-10-01",
+    "wordCount": 1743
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s3-negotiate",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Berater Matthias Schranner - \"Man kann jeden Konflikt lösen\"",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/berater-matthias-schranner-man-kann-jeden-konflikt-loesen-100.html",
+    "publishedAt": "2016-11-24",
+    "wordCount": 440
+   },
+   "fallback": {
+    "title": "Das Harvard-Konzept auf dem Prüfstand",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/das-harvard-konzept-auf-dem-pruefstand-100.html",
+    "publishedAt": "2003-08-15",
+    "wordCount": 673
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s5-spontaneous",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Wie werde ich schlagfertig: Schlagfertige Antworten kann man üben | BR.de",
+    "publisher": "BR24 / Bayerischer Rundfunk",
+    "url": "https://www.br.de/radio/bayern1/wie-werde-ich-schlagfertig-100.html",
+    "publishedAt": "2025-01-08",
+    "wordCount": 919
+   },
+   "fallback": {
+    "title": "Wo sollte man schlagfertig sein, wo besser nicht?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/wo-sollte-man-schlagfertig-sein-wo-besser-nicht-100.html",
+    "publishedAt": "2004-07-22",
+    "wordCount": 508
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-mediate-health",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "RKI-Daten: Deutsche haben wenig Gesundheitskompetenz",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wissen/gesundheit/rki-gesundheitspanel-100.html",
+    "publishedAt": "2025-12-05",
+    "wordCount": 862
+   },
+   "fallback": {
+    "title": "Medizin und Kommunikation - Wie können Ärzte und Patienten besser miteinander reden?",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/medizin-und-kommunikation-wie-koennen-aerzte-und-patienten-100.html",
+    "publishedAt": "2019-02-09",
+    "wordCount": 349
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-revise-cohesion",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Wider die wolkige Wissenschaftssprache",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/wider-die-wolkige-wissenschaftssprache-100.html",
+    "publishedAt": "2012-07-11",
+    "wordCount": 976
+   },
+   "fallback": {
+    "title": "Die Sprache der Politik - Verständlichkeit im Bundestag",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/verstaendlichkeit-im-bundestag-100.html",
+    "publishedAt": "2023-03-27",
+    "wordCount": 633
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s2-mediate",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Innerdeutsche Grenzziehung - Analyse eines neuen Unbehagens",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/deutsche-einheit-wiedervereinigung-ost-west-100.html",
+    "publishedAt": "2024-10-02",
+    "wordCount": 3791
+   },
+   "fallback": {
+    "title": "Ost. West. Wandel. – Nachwendezeiten | bpb.de",
+    "publisher": "bpb",
+    "url": "https://werkstatt.bpb.de/pift2025/563362/ost-west-wandel-nachwendezeiten/",
+    "publishedAt": "2025-06-24",
+    "wordCount": 269
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s2-summarise",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Zwei Ökonomen – drei Meinungen? | Wirtschaftspolitik | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/559775/zwei-oekonomen-drei-meinungen/",
+    "publishedAt": "2025-12-10",
+    "wordCount": 3120
+   },
+   "fallback": {
+    "title": "Weniger wissenschaftliche Innovationen?",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wissen/forschung/studie-innovationen-101.html",
+    "publishedAt": "2023-01-19",
+    "wordCount": 658
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s4-ethics",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Das Triage-Dilemma - Die Ärzte als tragische Helden",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/das-triage-dilemma-die-aerzte-als-tragische-helden-100.html",
+    "publishedAt": "2020-04-16",
+    "wordCount": 4106
+   },
+   "fallback": {
+    "title": "Ethik des Alltags - \"Ohne Freiheit können wir uns nicht entscheiden\"",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/ethik-des-alltags-ohne-freiheit-koennen-wir-uns-nicht-100.html",
+    "publishedAt": "2018-01-02",
+    "wordCount": 3809
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s5-facilitate",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Welche Rolle spielen Bürgerräte in Deutschland?",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/inland/gesellschaft/buergerraete-bericht-100.html",
+    "publishedAt": "2024-10-30",
+    "wordCount": 802
+   },
+   "fallback": {
+    "title": "Bürgerräte in Theorie und Praxis | Demokratie jenseits von Wahlen | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/shop/zeitschriften/apuz/demokratie-jenseits-von-wahlen-2024/552910/buergerraete-in-theorie-und-praxis/",
+    "publishedAt": "2024-10-11",
+    "wordCount": 2572
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s6-checkpoint",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Noten: Wie bewertet man Schüler sinnvoll?",
+    "publisher": "Deutsche Welle",
+    "url": "https://www.dw.com/de/noten-wie-bewertet-man-sch%C3%BCler-sinnvoll/a-47330307",
+    "publishedAt": "2019-02-03",
+    "wordCount": 990
+   },
+   "fallback": {
+    "title": "Kompetenzen | Bildung | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/themen/bildung/dossier-bildung/558350/kompetenzen/",
+    "publishedAt": "2025-01-13",
+    "wordCount": 489
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s6-general",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Transparentes Gehalt und flache Hierarchien - Kann \"New Work\" wirklich funktionieren?",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/new-work-arbeit-gehalt-transparenz-100.html",
+    "publishedAt": "2022-03-29",
+    "wordCount": 971
+   },
+   "fallback": {
+    "title": "Heike Geißler – Arbeiten",
+    "publisher": "SWR",
+    "url": "https://www.swr.de/kultur/literatur/heike-geissler-arbeiten-100.html",
+    "publishedAt": "2025-09-22",
+    "wordCount": 539
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s6-retention",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Lernen im Schlaf: Wie Denk-Pausen helfen",
+    "publisher": "MDR",
+    "url": "https://www.mdr.de/wissen/psychologie-sozialwissenschaften/lernen-im-schlaf-wissen-wunderwaffe-pause-100.html",
+    "publishedAt": "2025-11-05",
+    "wordCount": 377
+   },
+   "fallback": {
+    "title": "Wie funktioniert Lernen? | Bildung | bpb.de",
+    "publisher": "bpb (Bundeszentrale für politische Bildung)",
+    "url": "https://www.bpb.de/themen/bildung/dossier-bildung/503728/wie-funktioniert-lernen/",
+    "publishedAt": "2022-01-05",
+    "wordCount": 295
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "s6-specialist",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Studie: Erderwärmung geht seit 2015 wirklich schneller voran",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wissen/klima/klimawandek-erderwaermung-folgen-100.html",
+    "publishedAt": "2026-03-06",
+    "wordCount": 514
+   },
+   "fallback": {
+    "title": "Studie belegt den Einfluss des Klimawandels auf Feuerwetter",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wissen/klima/klimawandel-waldbraende-100.html",
+    "publishedAt": "2026-07-31",
+    "wordCount": 1359
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-01",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Start-ups: Hohe Hürden - aber trotzdem wird gegründet",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wirtschaft/unternehmen/startups-unternehmensgruendungen-100.html",
+    "publishedAt": "2025-07-22",
+    "wordCount": 718
+   },
+   "fallback": {
+    "title": "Forschung und Wirtschaft - \"Gute Unternehmensgründer sind für die Hochschulen ein Gewinn\"",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/forschung-und-wirtschaft-gute-unternehmensgruender-sind-100.html",
+    "publishedAt": "2021-02-10",
+    "wordCount": 1204
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-02",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Klimaanpassung: Stadtbäume kühlen auch bei extremer Hitze",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/klimaanpassung-stadtbaeume-kuehlen-auch-bei-extremer-hitze-100.html",
+    "publishedAt": "2025-06-25",
+    "wordCount": 382
+   },
+   "fallback": {
+    "title": "Gegen Hitze: Wissenschaftler berechnen Kühlleistung eines Baumes",
+    "publisher": "BR24 / Bayerischer Rundfunk",
+    "url": "https://www.br.de/nachrichten/wissen/klimawandel-bringt-mehr-hitze-die-stadt-braucht-mehr-baeume,UPOPKW8",
+    "publishedAt": "2024-09-28",
+    "wordCount": 524
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-03",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Martin Heidegger - Über Denkwege und Sprachgirlanden",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/ueber-denkwege-und-sprachgirlanden-100.html",
+    "publishedAt": "2022-07-10",
+    "wordCount": 2438
+   },
+   "fallback": {
+    "title": "Das Wesen des Technischen",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/das-wesen-des-technischen-100.html",
+    "publishedAt": "2013-04-11",
+    "wordCount": 882
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-04",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "250.000 Seiten KI-Beweis zur Riemannschen Vermutung - Mathematiker rätseln über möglichen Durchbruch",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wissen/forschung/anthropic-riemannsche-vermutung-loesung-100.html",
+    "publishedAt": "2026-11-23",
+    "wordCount": 614
+   },
+   "fallback": {
+    "title": "Kontroverse um KI-Durchbruch: Wer hat Navier-Stokes gelöst?",
+    "publisher": "BR24 / Bayerischer Rundfunk",
+    "url": "https://www.br.de/nachrichten/netzwelt/kontroverse-um-ki-durchbruch-wer-hat-navier-stokes-geloest,VUiqtB3",
+    "publishedAt": "2026-09-09",
+    "wordCount": 857
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-05",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Live-Musik berührt uns emotional vierl stärker als Musik aus der Dose",
+    "publisher": "MDR",
+    "url": "https://www.mdr.de/wissen/medizin-gesundheit/musik-live-emotionen-staerker-aufgezeichnete-musik-mdr-100.html",
+    "publishedAt": "2024-03-21",
+    "wordCount": 514
+   },
+   "fallback": {
+    "title": "Digitale und hybride Veranstaltungsformate - Ist das klassische Konzert ein Auslaufmodell?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/konzertforschung-100.html",
+    "publishedAt": "2024-04-02",
+    "wordCount": 207
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-06",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Schafft Innovation: Psychologische Sicherheit in Unternehmen",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/schafft-innovation-psychologische-sicherheit-in-unternehmen-dlf-78a186d7-100.html",
+    "publishedAt": "2024-01-29",
+    "wordCount": 413
+   },
+   "fallback": {
+    "title": "Studie zu Führungskräften - Chefs trauen sich nicht, mutige Entscheidungen zu treffen",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/studie-zu-fuehrungskraeften-chefs-trauen-sich-nicht-mutige-100.html",
+    "publishedAt": "2019-08-05",
+    "wordCount": 1552
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-07",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Olympia 2024 - Welche Rolle mentale Stärke im Hochleistungssport spielt",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/olympia-2024-mindset-olympioniken-100.html",
+    "publishedAt": "2024-08-04",
+    "wordCount": 999
+   },
+   "fallback": {
+    "title": "Der zweite Gegner - Wenn der Kopf beim Sport im Wege steht",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/der-zweite-gegner-wenn-der-kopf-beim-sport-im-wege-steht-100.html",
+    "publishedAt": "2015-08-30",
+    "wordCount": 3386
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-08",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Pause - Eine Ode an die kleine Unterbrechung",
+    "publisher": "Deutschlandfunk Kultur",
+    "url": "https://www.deutschlandfunkkultur.de/pause-unterbrechung-arbeit-erholung-gesundheit-100.html",
+    "publishedAt": "2025-04-17",
+    "wordCount": 832
+   },
+   "fallback": {
+    "title": "Raus aus der Stressfalle - Wie kann Erholung im Arbeitsalltag gelingen?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/raus-aus-der-stressfalle-wie-kann-erholung-im-arbeitsalltag-100.html",
+    "publishedAt": "2017-11-17",
+    "wordCount": 231
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-09",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Homeoffice vs. Büro - Wie sinnvoll ist die Präsenzpflicht?",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/homeoffice-praesenzpflicht-buero-mobiles-arbeiten-vorteile-nachteile-100.html",
+    "publishedAt": "2024-08-08",
+    "wordCount": 1394
+   },
+   "fallback": {
+    "title": "Studienergebnis: Hybrides Arbeiten hat nicht nur positive Auswirkungen",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wirtschaft/hybrides-arbeiten-effekte-100.html",
+    "publishedAt": "2024-06-21",
+    "wordCount": 287
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  },
+  {
+   "unitId": "c1x-exp-10",
+   "anchorType": "article",
+   "availability": "verified",
+   "primary": {
+    "title": "Wirtschaftsflaute und Stellenabbau - Trotz Stagnation: Fachkräfte werden weiterhin gesucht",
+    "publisher": "Deutschlandfunk",
+    "url": "https://www.deutschlandfunk.de/fachkraeftemangel-deutschland-wirtschaft-demografie-rezession-100.html",
+    "publishedAt": "2025-10-02",
+    "wordCount": 712
+   },
+   "fallback": {
+    "title": "Handwerker dringend gesucht",
+    "publisher": "tagesschau.de (ARD)",
+    "url": "https://www.tagesschau.de/wirtschaft/konjunktur/handwerk-ausbildungsplaetze-100.html",
+    "publishedAt": "2026-03-04",
+    "wordCount": 490
+   },
+   "summaryDe": "",
+   "objectives": [],
+   "vocabulary": [],
+   "grammarPatterns": [],
+   "comprehension": [],
+   "speakingPromptDe": "",
+   "writingPromptDe": "",
+   "verifiedAt": "2026-12-01"
+  }
+ ]
+}

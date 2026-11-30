@@ -39,6 +39,13 @@ class C1CurriculumRepository(context: Context? = null) {
     private val yearExpansion: LoadedYearExpansion by lazy { YearExpansionLoader.load(context) }
     private val personalizedBundle: PersonalizedLibraryBundle by lazy { PersonalizedLibraryLoader.load(context) }
 
+    // Authentic-content-first migration (owner directive, 1 Dec 2026): per-unit
+    // verified authentic reading anchors. Empty until the curated mapping asset ships;
+    // loaders fail closed, so this never breaks the existing curriculum.
+    private val authenticReadings: AuthenticReadingLoader.LoadReport by lazy {
+        AuthenticReadingLoader.load(context)
+    }
+
     // Generate families & exercises from authentic missions
     private val generatedContent: Pair<List<ScenarioFamily>, List<PersonalizedExercise>> by lazy {
         ScenarioFamilyGenerator.generateAllFamiliesAndExercises(yearExpansion.authenticListeningMissions)
@@ -166,6 +173,17 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getReadingPassageById(id: String): C1ReadingPassage? =
         getReadingPassages().find { it.id == id }
+
+    /** The unit's verified authentic reading anchor, or null when none exists yet. */
+    fun getAuthenticAnchor(unitId: String): com.example.domain.model.AuthenticReadingAnchor? =
+        authenticReadings.anchors[unitId]
+
+    /** All loaded anchors (only units with a curated mapping entry). */
+    fun getAllAuthenticAnchors(): List<com.example.domain.model.AuthenticReadingAnchor> =
+        bundle.units.mapNotNull { authenticReadings.anchors[it.id] }
+
+    /** Validation issues from the anchor mapping load; empty = clean or not present. */
+    fun getAuthenticAnchorIssues(): List<String> = authenticReadings.issues
 
     fun getWritingPromptById(id: String): WritingPromptSpec? =
         yearExpansion.writingPrompts.find { it.id == id }
