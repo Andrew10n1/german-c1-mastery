@@ -47,17 +47,38 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v6
-        env:
-          # The self-hosted Windows service runs under a restrictive PowerShell
-          # policy. Scope the bypass to this action's child PowerShell process so
-          # setup-python can execute its temporary installer without changing the
-          # machine-wide execution policy.
-          PSExecutionPolicyPreference: Bypass
-        with:
-          python-version: '3.12'
-
+      - name: Install Python 3.12
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
+        run: |
+          # actions/setup-python executes a temporary setup.ps1 file. The
+          # self-hosted machine enforces a Group Policy that blocks that script
+          # even when the action is given a process-scoped bypass. Install the
+          # official Python Windows package directly instead; this invokes an
+          # installer executable, not a PowerShell script.
+          $pythonVersion = "3.12.10"
+          $pythonHome = Join-Path $env:RUNNER_TEMP "python-$pythonVersion"
+          $installer = Join-Path $env:RUNNER_TEMP "python-$pythonVersion-amd64.exe"
+          $pythonExe = Join-Path $pythonHome "python.exe"
+          if (-not (Test-Path $pythonExe)) {
+            Invoke-WebRequest -Uri "https://www.python.org/ftp/python/$pythonVersion/python-$pythonVersion-amd64.exe" -OutFile $installer
+            $arguments = @(
+              "/quiet",
+              "InstallAllUsers=0",
+              "Include_launcher=0",
+              "Include_test=0",
+              "Include_doc=0",
+              "Include_tcltk=0",
+              "Include_pip=1",
+              "PrependPath=0",
+              "Shortcuts=0",
+              "TargetDir=$pythonHome"
+            )
+            $process = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
+            if ($process.ExitCode -ne 0) { throw "Python installer exited with code $($process.ExitCode)." }
+          }
+          if (-not (Test-Path $pythonExe)) { throw "Python installation completed without python.exe at $pythonExe." }
+          & $pythonExe --version
+          Add-Content -Path $env:GITHUB_PATH -Value $pythonHome
       - name: Install Android SDK packages
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
