@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -674,7 +675,7 @@ private fun VideoStage(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (state.isFullscreen) 520.dp else 240.dp)
+            .then(if (state.isFullscreen) Modifier.height(520.dp) else Modifier.aspectRatio(16f / 9f))
             .clip(MaterialTheme.shapes.medium)
             .background(Color.Black)
             .testTag("video_stage")
