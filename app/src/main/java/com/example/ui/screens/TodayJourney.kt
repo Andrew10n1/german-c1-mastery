@@ -171,6 +171,10 @@ internal fun TodayRoute(
     emptyHeadline: String,
     emptyBadgeText: String,
     onExplore: () -> Unit,
+    /** True when the caller already renders the lead beat on the Exam Stage
+     *  hero: this list then only indexes what comes after it, and renders
+     *  nothing at all for an empty queue (the stage owns that moment). */
+    leadInHero: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -183,7 +187,7 @@ internal fun TodayRoute(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        if (queue.isEmpty()) {
+        if (queue.isEmpty() && !leadInHero) {
             // Typographic cover, no card: the badge is a kicker, the
             // headline is the largest thing on the screen, Entdecken is
             // the one next step. (Visual-first de-text, 29 Nov 2026:
@@ -211,33 +215,40 @@ internal fun TodayRoute(
                 testTag = "empty_explore_btn"
             )
         } else if (lead != null) {
-            Text(
-                text = "TODAY'S ROUTE · $routeMinutes MIN",
-                style = DsKickerStyle,
-                color = palette.textSecondary
-            )
-            // The cover story in type: number · sector · minutes, the
-            // German title as the focal element, the engine's reason as
-            // a one-line standfirst, then the start action.
-            Text(
-                text = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
-                style = DsKickerStyle,
-                color = palette.goldAccent
-            )
-            Text(
-                text = lead.title,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = routeWhyToday(lead),
-                style = MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            val indexHeader = if (leadInHero) "DANACH" else "TODAY'S ROUTE · $routeMinutes MIN"
+            // A one-beat queue has nothing to index after the stage, so the
+            // "DANACH" header would head an empty list.
+            if (!leadInHero || shown.size > 1 || hidden > 0) {
+                Text(
+                    text = indexHeader,
+                    style = DsKickerStyle,
+                    color = palette.textSecondary
+                )
+            }
+            if (!leadInHero) {
+                // The cover story in type: number · sector · minutes, the
+                // German title as the focal element, the engine's reason as
+                // a one-line standfirst, then the start action.
+                Text(
+                    text = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
+                    style = DsKickerStyle,
+                    color = palette.goldAccent
+                )
+                Text(
+                    text = lead.title,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = routeWhyToday(lead),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             if (onStart != null && startLabel != null) {
                 DsGlowButton(
                     text = startLabel,

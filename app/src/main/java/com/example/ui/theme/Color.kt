@@ -58,10 +58,15 @@ enum class VibeVisualStyle(
     val glowAlphaScale: Float
 ) {
     /** The one app design: dark stage canvas, warm Antique Gold signal, quiet rounded surfaces. */
+    // 30 Nov 2026, Exam Stage direction (owner selection `pruefungsbuehne`,
+    // canonical corner 2dp): radii halved across the scale. An exam paper has
+    // cut corners, not pillows — every surface now sits at 1–12dp, so the
+    // brass bars read as printed rules instead of pills. Contrast tokens are
+    // unchanged by this edit (ThemeContrastTest covers the palette only).
     SIGNATURE(
-        smallRadiusDp = 8, mediumRadiusDp = 12, largeRadiusDp = 16, heroRadiusDp = 22,
-        trackRadiusDp = 2, tinyRadiusDp = 3, miniRadiusDp = 6, tileRadiusDp = 10,
-        chipRadiusDp = 14, optionRadiusDp = 18, cardRadiusDp = 20, stageRadiusDp = 24,
+        smallRadiusDp = 3, mediumRadiusDp = 5, largeRadiusDp = 7, heroRadiusDp = 9,
+        trackRadiusDp = 1, tinyRadiusDp = 1, miniRadiusDp = 3, tileRadiusDp = 5,
+        chipRadiusDp = 6, optionRadiusDp = 8, cardRadiusDp = 10, stageRadiusDp = 12,
         glowAlphaScale = 1.2f
     )
 }
@@ -137,32 +142,38 @@ fun appVibePalette(): VibePalette = darkVibePalette()
 private val stageSilver = Color(0xFF9BA1A5)
 
 /** Default dark stage palette — kept as the explicit default for tests/previews. */
+// 30 Nov 2026, Exam Stage direction (owner selection `pruefungsbuehne`):
+// warm ink replaces cool graphite — #1B1815 canvas, #F7F1E6 paper text,
+// #E0A94E brass signal, stage pool #121010. Every pair was recomputed with
+// the ThemeContrastTest math before the edit: body text 6.47–16.87:1, accents
+// as text 5.17–12.60:1, ink on brass 8.67:1, tinted pills 4.55–7.66:1,
+// border 1.41:1. Paper (light) mode is untouched.
 fun darkVibePalette(): VibePalette = VibePalette(
     isDark = true,
-    canvasBg = Color(0xFF111214),           // Obsidian — main immersive canvas (§10)
-    cardSurface = Color(0xFF252528),        // Graphite — secondary surfaces (§10)
-    elevatedSurface = Color(0xFF262A2E),    // Slate elevated container
-    imprintStageBg = Color(0xFF0C0E10),     // Session stage, near-black
-    imprintStageSurface = Color(0xFF171A1D),
-    imprintStageText = Color(0xFFF5F2EA),   // Warm stage headline
-    imprintStageSubtext = stageSilver,
-    borderStroke = Color(0xFF2E3236),
-    primaryAccent = Color(0xFFD2A452),      // Antique Gold - the one signal color, used with restraint (owner decision 29 Nov 2026, superseding Stage amber #E8A33D)
-    onPrimaryAccent = Color(0xFF0E1116),    // Dark ink on Antique Gold
-    secondaryAccent = stageSilver,    // Silver supporting accent
-    onSecondaryAccent = Color(0xFF101214),
-    tertiaryAccent = Color(0xFF7FB069),     // Muted editorial green (success states)
-    goldAccent = Color(0xFFE8C872),         // Warm editorial gold (rare highlights)
-    warningRed = Color(0xFFFF5F5F),
-    textPrimary = Color(0xFFECEFF3),        // Stage white
-    textSecondary = stageSilver,      // Silver
-    heroTintTop = Color(0x300E1116),
-    heroTintBottom = Color(0xEC0E1116),
-    heroSecondaryAccent = Color(0xFFF5D9A8),      // Pale amber highlight for gradients
+    canvasBg = Color(0xFF1B1815),           // Warm ink — main immersive canvas (§10)
+    cardSurface = Color(0xFF241F19),        // Warm espresso card
+    elevatedSurface = Color(0xFF2C251D),    // Lit shelf
+    imprintStageBg = Color(0xFF121010),     // Session stage, the lit pool
+    imprintStageSurface = Color(0xFF201B16),
+    imprintStageText = Color(0xFFF7F1E6),   // Paper headline
+    imprintStageSubtext = Color(0xFFB5A893),
+    borderStroke = Color(0xFF3A322A),
+    primaryAccent = Color(0xFFE0A94E),      // Brass — the one signal colour (Exam Stage direction)
+    onPrimaryAccent = Color(0xFF1A1409),    // Ink on brass
+    secondaryAccent = Color(0xFFA99C88),    // Warm stone supporting accent
+    onSecondaryAccent = Color(0xFF1B1815),
+    tertiaryAccent = Color(0xFF8FBF7A),     // Warm editorial green (success states)
+    goldAccent = Color(0xFFF2CE86),         // Warm editorial gold (rare highlights)
+    warningRed = Color(0xFFFF6B5A),
+    textPrimary = Color(0xFFF7F1E6),        // Paper white
+    textSecondary = Color(0xFFB5A893),      // Warm stone
+    heroTintTop = Color(0x30130F0A),
+    heroTintBottom = Color(0xEC130F0A),
+    heroSecondaryAccent = Color(0xFFF3D59B),      // Pale brass highlight for gradients
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x1AD2A452),        // Antique Gold glow, dialed low - restraint
+    ambientGlow = Color(0x1AE0A94E),        // Brass glow, dialed low - restraint
     surfaceBorderRim = Color(0x14FFFFFF),
-    dockSurface = Color(0xF2252528)        // Graphite at 0.95 alpha — tracks cardSurface
+    dockSurface = Color(0xF2231E18)        // Warm espresso at 0.95 alpha — tracks cardSurface
 )
 
 /**

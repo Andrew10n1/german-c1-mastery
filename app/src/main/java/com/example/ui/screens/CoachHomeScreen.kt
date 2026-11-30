@@ -171,12 +171,47 @@ fun CoachHomeScreen(
     }
 
     DsScreen(modifier = modifier) {
-        HomeMasthead(
+        // Exam Stage (30 Nov 2026): the lead beat is the day's subject, so it
+        // is promoted out of the route list into the lit stage. The route
+        // below keeps the remaining beats as an index.
+        val stageLead = queue.firstOrNull()
+        val stagePhrase = stageLead?.srsCards?.firstOrNull()?.card?.let { card ->
+            ExamStagePhrase(
+                german = card.expression,
+                meaning = card.meaningEn.takeIf { it.isNotBlank() }
+            )
+        }
+        ExamStageHero(
             dateline = dateline,
             greeting = greeting,
-            focusLine = focusLine,
+            eyebrow = stageLead?.let { "C1 Prüfung · Modul ${it.sectorNumber}" }
+                ?: "C1 Prüfung · Dein Tag",
+            headline = stageLead?.title?.takeIf { it.isNotBlank() }
+                ?: directive.headline.takeIf { it.isNotBlank() }
+                ?: "Ein Text. Eine Frage. Ein Tag, der zählt.",
+            standfirst = if (stageLead != null) {
+                // The engine's own words about today, else the beat's reason.
+                // Never the directive headline here: with an empty queue that
+                // string is already the stage headline, and the stage would
+                // print it twice.
+                focusLine?.takeIf { it != stageLead.title } ?: routeWhyToday(stageLead)
+            } else {
+                "Wähle einen Text für heute: lesen, eine Prüfungsfrage beantworten, drei Schlüsselbegriffe mitnehmen."
+            },
+            phrase = stagePhrase,
             minutesToday = controlState.minutesToday,
-            goalMinutes = controlState.dailyGoalMinutes
+            goalMinutes = controlState.dailyGoalMinutes,
+            actionLabel = if (stageLead == null) {
+                "Heutigen Text wählen"
+            } else {
+                "Session beginnen · $selectedMinutes Min"
+            },
+            // With no queue there is nothing to start, so the stage's single
+            // action does what its label says and opens Entdecken instead of
+            // launching an empty session.
+            onAction = {
+                if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
+            }
         )
 
         // The backlog, as a line of the issue — never a badge.
@@ -260,16 +295,16 @@ fun CoachHomeScreen(
             }
         }
 
-        // The route: lead item + two more, each timed and with its reason.
+        // The route: the lead now lives on the stage above, so this list is
+        // the index of what comes after it.
         TodayRoute(
             queue = queue,
-            onStart = if (queue.isNotEmpty()) {
-                { onStartSession(selectedMinutes) }
-            } else null,
-            startLabel = "Session beginnen · $selectedMinutes Min",
+            onStart = null,
+            startLabel = null,
             emptyHeadline = directive.headline,
             emptyBadgeText = directive.badgeText,
-            onExplore = { openSubScreen("explore") }
+            onExplore = { openSubScreen("explore") },
+            leadInHero = true
         )
 
         // Session length is the route's decision: how long today's issue runs.

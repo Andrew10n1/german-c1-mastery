@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.ui.ds.DsShape
 
 /**
@@ -468,7 +469,7 @@ private fun RowScope.DockItem(
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
-        targetValue = if (selected) palette.onPrimaryAccent else palette.textSecondary,
+        targetValue = if (selected) palette.primaryAccent else palette.textSecondary,
         animationSpec = tween(reducedDuration(reducedMotion, 220)),
         label = "dockTint"
     )
@@ -501,9 +502,7 @@ private fun RowScope.DockItem(
         Box(
             modifier = Modifier
                 .width(52.dp)
-                .height(30.dp)
-                .clip(CircleShape)
-                .background(palette.primaryAccent.copy(alpha = pillAlpha)),
+                .height(30.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -526,12 +525,23 @@ private fun RowScope.DockItem(
         Text(
             text = dest.label,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                letterSpacing = 0.5.sp
             ),
             color = labelTint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 3.dp)
+        )
+        // Exam Stage (30 Nov 2026): the active destination is marked by a
+        // printed brass rule under its label, not a filled pill. A stage
+        // programme underlines the act you are in.
+        Box(
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .width(20.dp)
+                .height(2.dp)
+                .background(palette.primaryAccent.copy(alpha = pillAlpha))
         )
     }
 }
