@@ -42,7 +42,7 @@ The signature design ("Dark Editorial Intelligence"): a premium German learning 
 - Clean cards with a fine hero hairline, generous corner radii (14/18/24/30 dp via `VibeVisualStyle.SIGNATURE`), one restrained glowing primary CTA per screen.
 - Home is one featured daily session, not a metric grid; secondary routes use compact icon-led actions and coach rationale stays collapsed until requested. Practice uses an icon-first activity grid; discovery leads with source imagery and keeps filters in horizontal rails.
 - Progress reads as a competence dashboard (Sprachgefühl / Hörverstehen / Sprechen / Grammatik).
-- Navigation has five primary destinations — Heute / Entdecken / Üben / Coach / Profil — matching master spec §47; Sprechen and Fortschritt are contextual sub-screens (opened from Üben/Coach).
+- Navigation has four dock destinations — Heute / Entdecken / Studio / Bibliothek — by owner order of 30 Nov 2026 (master spec §47 names five; the spec text is not yet reconciled). Coach and Profil open from Heute's masthead; Üben, Sprechen, Lesesaal, Prüfung and Fortschritt are sub-screens of Studio or Coach.
 - Thin-line icon glyph set (`EqGlyphs`, served via `appIconSet()`).
 
 `GermanC1Theme` provides Material colors, typography, shapes and a `LocalVibePalette` built from `appVibePalette()` in `ui/theme/Color.kt`. All tokens (colors, surfaces, radii, glow) live there; `ui/theme/Theme.kt` provides the theme to Compose. Typography is the single `Typography` in `ui/theme/Type.kt`.
