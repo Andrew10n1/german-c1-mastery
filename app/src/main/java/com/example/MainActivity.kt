@@ -331,10 +331,11 @@ fun GermanC1AppRoot(
     // Ready / Failed) means the reading experience owns the screen. The
     // local collections in those two composables read this hoisted value.
     val articleReaderState by viewModel.articleReaderState.collectAsStateWithLifecycle()
-    // 30 Nov 2026 (device feedback: the tab bar vanished inside every
-    // sub-screen): only true focus flows (session, exam, placement, debrief,
-    // paywall, story) hide the dock; Sprechen, Hören, Schreiben, Profil,
-    // the article reader and Entdecken overlays keep the four tabs.
+    // 30 Nov 2026: focus flows own the viewport. The dock (or rail on
+    // wide layouts) is hidden during immersive reading, listening, speaking,
+    // writing, sessions, exams, placement, story, debrief and paywall flows.
+    // The Article Reader is an overlay rather than a route, so its state must
+    // be included explicitly to prevent the dock from drawing over the reader.
     // Immersive reading, listening and practice routes own the viewport.
     // The dock must never overlay their controls or content. The article reader
     // is an overlay rather than a route, so its state also participates here.
