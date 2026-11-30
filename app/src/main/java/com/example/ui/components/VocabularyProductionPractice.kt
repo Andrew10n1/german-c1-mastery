@@ -44,6 +44,8 @@ fun VocabularyProductionPractice(
         saveError = false
         response = try {
             DraftPrefs.readDraft(draftsDataStore, draftKey)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (_: Exception) {
             saveError = true
             ""
@@ -86,6 +88,8 @@ fun VocabularyProductionPractice(
                 try {
                     DraftPrefs.writeDraft(draftsDataStore, draftKey, draft)
                     saveError = false
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (_: Exception) {
                     saveError = true
                 }
