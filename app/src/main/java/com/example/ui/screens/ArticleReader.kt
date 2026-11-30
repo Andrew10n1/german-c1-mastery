@@ -713,6 +713,8 @@ fun ArticleReaderOverlay(
                                         "Die Quelle erlaubt keinen Abruf in der App."
                                     }.take(220)
                                 )
+                                // 30 Nov 2026: blocked sources still open inside the app.
+                                com.example.ui.components.InAppWebArticle(url = state.resource.url)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
