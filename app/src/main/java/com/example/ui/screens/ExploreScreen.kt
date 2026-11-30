@@ -542,8 +542,8 @@ fun ExploreScreen(
                     val contentTerms = "${resource.title} ${resource.summaryDe}".lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
                     topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
                 }
-            }.take(4)
-            val remainingStream = streamResources.filter { it !in interestResources }.take(8)
+            }
+            val remainingStream = streamResources.filter { it !in interestResources }
             // One editorial index (experience direction §02, 29 Nov 2026):
             // interest matches lead, the rest follows, under a single
             // heading — the direction's "Dein nächster Lesestoff" list.
