@@ -4,6 +4,9 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.TrackCharacter
 import com.example.domain.model.TrackRoleplayScenario
 import com.example.domain.model.TrackStoryArc
+import com.example.domain.model.TrackBranchQuality
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.NativeArticle
 
 /**
  * Adapter from the content lane's coaching-track scenarios to the story
@@ -84,6 +87,86 @@ fun trackScenarioToStoryScenes(
         }
     }
     return scenes
+}
+
+/**
+ * Source-led Story Mode. Only the opening excerpt is publisher text; every
+ * later character, question and response is an explicitly marked simulation.
+ */
+fun publisherArticleToStoryScenes(resource: GermanLearningResource, article: NativeArticle): List<StoryScene> {
+    require(article.sourceUrl == resource.url) { "Publisher article URL does not match the selected resource." }
+    val excerpt = publisherArticleExcerpt(article.text) ?: return emptyList()
+    val publisher = resource.sourceName.ifBlank { "Originalquelle" }
+    return listOf(
+        StoryScene.Narration(
+            id = "${resource.id}_publisher_excerpt",
+            imageUrl = null,
+            lines = listOf(
+                StoryLine("ORIGINALAUSZUG · $publisher", excerpt),
+                StoryLine("QUELLENANGABE", "Beitrag: ${article.title}. Quelle: $publisher. Der Auszug stammt aus dem veröffentlichten Artikeltext.")
+            )
+        ),
+        StoryScene.Narration(
+            id = "${resource.id}_simulation_setup",
+            imageUrl = null,
+            lines = listOf(
+                StoryLine("SIMULATION", "Ab hier beginnt eine Lernsimulation. Gesprächsfiguren, Fragen und Reaktionen sind von Sonare formuliert und keine Zitate aus dem Artikel."),
+                StoryLine("GESPRÄCHSPARTNER · SIMULATION", "Du hast den Beitrag gelesen. Welche Aussage kannst du tatsächlich belegen, und wo beginnt deine eigene Einordnung?")
+            )
+        ),
+        StoryScene.BranchPrompt(
+            id = "${resource.id}_source_branch",
+            imageUrl = null,
+            promptDe = "Du ordnest den Beitrag in einem Gespräch ein. Wie formulierst du deine erste Reaktion?",
+            interlocutorName = "Gesprächspartner · Simulation",
+            formalRegister = true,
+            options = listOf(
+                StoryBranchOption(
+                    id = "${resource.id}_source_branch_overclaim",
+                    textDe = "Der Beitrag beweist eindeutig, dass meine gesamte Einschätzung richtig ist.",
+                    quality = TrackBranchQuality.DEFENSIVE,
+                    reactionDe = "SIMULATION: Dein Gegenüber fragt, welche konkrete Textstelle diese weitreichende Aussage belegt.",
+                    rationaleDe = "Die Antwort behauptet mehr, als ein einzelner Auszug belegen kann."
+                ),
+                StoryBranchOption(
+                    id = "${resource.id}_source_branch_c1",
+                    textDe = "Der Auszug belegt …; daraus lässt sich vorsichtig … ableiten. Offen bleibt jedoch …",
+                    quality = TrackBranchQuality.EXECUTIVE_C1,
+                    reactionDe = "SIMULATION: Dein Gegenüber bittet dich, den belegten Punkt und die offene Frage genauer zu erläutern.",
+                    rationaleDe = "Beleg, Schlussfolgerung und verbleibende Unsicherheit werden getrennt."
+                ),
+                StoryBranchOption(
+                    id = "${resource.id}_source_branch_vague",
+                    textDe = "Das Thema ist kompliziert. Dazu kann man eigentlich nichts sagen.",
+                    quality = TrackBranchQuality.INFORMAL_WEAK,
+                    reactionDe = "SIMULATION: Dein Gegenüber fragt nach einer konkreten Aussage, die du trotzdem aus dem Text entnehmen kannst.",
+                    rationaleDe = "Die Antwort vermeidet eine begründete Position, obwohl der Auszug ausgewertet werden kann."
+                )
+            )
+        ),
+        StoryScene.SpeakPrompt(
+            id = "${resource.id}_source_speak",
+            imageUrl = null,
+            targetSentence = "Der Auszug belegt …; daraus lässt sich … ableiten, offen bleibt jedoch …",
+            verdict = null,
+            verdictSummaryDe = null
+        )
+    )
+}
+
+private fun publisherArticleExcerpt(articleText: String): String? {
+    val paragraph = articleText.split(Regex("\\n\\s*\\n"))
+        .asSequence()
+        .map { it.trim().removePrefix("## ").trim() }
+        .firstOrNull { it.length >= 180 }
+        ?: articleText.lineSequence().map { it.trim().removePrefix("## ").trim() }
+            .firstOrNull { it.length >= 180 }
+        ?: return null
+    if (paragraph.length <= 620) return paragraph
+    val bounded = paragraph.take(620)
+    val boundary = maxOf(bounded.lastIndexOf(". "), bounded.lastIndexOf("? "), bounded.lastIndexOf("! "))
+    return if (boundary >= 280) paragraph.substring(0, boundary + 1)
+    else paragraph.substring(0, bounded.lastIndexOf(' ').takeIf { it >= 280 } ?: 520).trimEnd() + " …"
 }
 
 /**

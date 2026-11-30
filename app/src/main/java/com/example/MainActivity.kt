@@ -137,6 +137,7 @@ const val ROUTE_AI_TRAINING = "ai_training" // sub-screen: AI drills + Socratic 
 const val ROUTE_PLACEMENT = "placement"   // sub-screen: pre-course placement quiz
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"
+const val ROUTE_SOURCE_STORY = "story/source/{resourceId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 const val ROUTE_DEBRIEF = "debrief"
 const val ROUTE_PAYWALL = "paywall"
@@ -760,7 +761,10 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord,
                             onClose = viewModel::dismissArticleReader,
-                            onOpenOriginal = { url -> uriHandler.openUri(url) }
+                            onOpenOriginal = { url -> uriHandler.openUri(url) },
+                            onOpenSourceStory = { resourceId ->
+                                navController.navigate("story/source/${android.net.Uri.encode(resourceId)}")
+                            }
                         )
                     }
 
@@ -1086,7 +1090,10 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord,
                             onClose = viewModel::dismissArticleReader,
-                            onOpenOriginal = { url -> uriHandler.openUri(url) }
+                            onOpenOriginal = { url -> uriHandler.openUri(url) },
+                            onOpenSourceStory = { resourceId ->
+                                navController.navigate("story/source/${android.net.Uri.encode(resourceId)}")
+                            }
                         )
                         }
                     }
@@ -1110,6 +1117,23 @@ fun GermanC1AppRoot(
                             // No debrief evidence yet: return home honestly.
                             LaunchedEffect(Unit) { popOrGoHome() }
                         }
+                    }
+
+                    composable(
+                        route = ROUTE_SOURCE_STORY,
+                        arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
+                    ) { backStack ->
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.PublisherSourceStoryRoute(
+                            resourceId = backStack.arguments?.getString("resourceId").orEmpty(),
+                            wordLookupState = wordLookupState,
+                            onWordTapped = { word, sentence, sourceTitle, sourceUrl ->
+                                viewModel.lookupTappedWord(word, sentence, sourceTitle, sourceUrl)
+                            },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = { popOrGoHome() }
+                        )
                     }
 
                     composable(

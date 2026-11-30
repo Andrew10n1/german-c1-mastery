@@ -291,7 +291,8 @@ fun ArticleReaderOverlay(
     onClose: () -> Unit,
     onOpenOriginal: (String) -> Unit,
     /** Optional host-supplied article reload. Never rendered as a dead button. */
-    onRetry: (() -> Unit)? = null
+    onRetry: (() -> Unit)? = null,
+    onOpenSourceStory: ((String) -> Unit)? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
     // Paper mode (29 Nov 2026): light reading for the article only — the
@@ -718,6 +719,14 @@ fun ArticleReaderOverlay(
                                 testTag = "article_open_original_btn"
                             )
                         }
+                    }
+                    if (readyState != null && onOpenSourceStory != null) {
+                        DsGhostAction(
+                            text = "Story aus diesem Artikel erleben",
+                            onClick = { onOpenSourceStory(readyState.resource.id) },
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX).heightIn(min = 48.dp),
+                            testTag = "article_source_story_btn"
+                        )
                     }
                     Box(
                         modifier = Modifier
