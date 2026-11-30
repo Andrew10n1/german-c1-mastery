@@ -26,7 +26,7 @@ set +e
 (
   cd "$root"
   FAKE_GRADLE_COUNT_FILE="$count_file" CI_DIAGNOSTIC_LOG="$diagnostic" CI_RETRY_BASE_DELAY_SECONDS=0 \
-    ./ci-gradle-retry.sh testDebugUnitTest
+    "${BASH:-bash}" ./ci-gradle-retry.sh testDebugUnitTest
 )
 status=$?
 set -e
