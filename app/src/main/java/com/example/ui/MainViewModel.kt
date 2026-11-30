@@ -1133,6 +1133,11 @@ class MainViewModel internal constructor(
 
     private val _spontaneousEvalState = MutableStateFlow<SpontaneousEvalUiState>(SpontaneousEvalUiState.Idle)
     val spontaneousEvalState: StateFlow<SpontaneousEvalUiState> = _spontaneousEvalState.asStateFlow()
+    // Request ownership prevents late responses from replacing the active exercise result.
+    private var situationEvalRequestId = 0
+    private var spontaneousEvalRequestId = 0
+    private var adaptiveProductionEvalRequestId = 0
+    private var writingEvalRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -1769,45 +1774,66 @@ class MainViewModel internal constructor(
         userReply: String,
         pillar: C1Pillar
     ) {
-        if (userReply.isBlank()) return
+        if (userReply.isBlank()) {
+            _situationEvalState.value = SituationEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
+            return
+        }
+        val requestId = ++situationEvalRequestId
+        val normalizedReply = userReply.trim()
         val trackLabel = controlState.value?.selectedContextTrack?.titleDe ?: ContextTrack.GENERAL.titleDe
         viewModelScope.launch {
             _situationEvalState.value = SituationEvalUiState.Loading
-            val res = geminiService.evaluateSituationTurn(
-                scenarioTitle = scenarioTitle,
-                partnerPrompt = partnerPrompt,
-                objective = objective,
-                userReply = userReply.trim(),
-                contextTrackLabel = trackLabel
-            )
-            res.fold(
-                onSuccess = { feedback ->
-                    diagnosticController.recordSituationEvaluation(
-                        scenarioTitle = scenarioTitle,
-                        userReply = userReply.trim(),
-                        feedback = feedback,
-                        pillar = pillar
-                    )
-                    _situationEvalState.value = SituationEvalUiState.Success(feedback)
-                },
-                onFailure = { err ->
-                    diagnosticController.recordInvalidEvaluation(
-                        observationId = "situation_failure_${scenarioTitle.hashCode()}_${System.currentTimeMillis()}",
-                        taskType = "SITUATION_SPEAKING",
-                        itemVersion = scenarioTitle,
-                        pillar = pillar,
-                        promptId = scenarioTitle,
-                        rawFailure = err.localizedMessage ?: "AI assessment failed"
-                    )
+            try {
+                val result = geminiService.evaluateSituationTurn(
+                    scenarioTitle = scenarioTitle,
+                    partnerPrompt = partnerPrompt,
+                    objective = objective,
+                    userReply = normalizedReply,
+                    contextTrackLabel = trackLabel
+                )
+                result.fold(
+                    onSuccess = { feedback ->
+                        diagnosticController.recordSituationEvaluation(
+                            scenarioTitle = scenarioTitle,
+                            userReply = normalizedReply,
+                            feedback = feedback,
+                            pillar = pillar
+                        )
+                        if (requestId == situationEvalRequestId) {
+                            _situationEvalState.value = SituationEvalUiState.Success(feedback)
+                        }
+                    },
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
+                        diagnosticController.recordInvalidEvaluation(
+                            observationId = "situation_failure_${scenarioTitle.hashCode()}_${System.currentTimeMillis()}",
+                            taskType = "SITUATION_SPEAKING",
+                            itemVersion = scenarioTitle,
+                            pillar = pillar,
+                            promptId = scenarioTitle,
+                            rawFailure = error.localizedMessage ?: "AI assessment failed"
+                        )
+                        if (requestId == situationEvalRequestId) {
+                            _situationEvalState.value = SituationEvalUiState.Error(
+                                error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
+                            )
+                        }
+                    }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == situationEvalRequestId) {
                     _situationEvalState.value = SituationEvalUiState.Error(
-                        err.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
+                        error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
                     )
                 }
-            )
+            }
         }
     }
 
     fun resetSituationEval() {
+        situationEvalRequestId++
         _situationEvalState.value = SituationEvalUiState.Idle
     }
 
@@ -2059,43 +2085,64 @@ class MainViewModel internal constructor(
     }
 
     fun evaluateSpontaneousExercise(exercise: PersonalizedExercise, userReply: String) {
-        if (userReply.isBlank()) return
+        if (userReply.isBlank()) {
+            _spontaneousEvalState.value = SpontaneousEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
+            return
+        }
+        val requestId = ++spontaneousEvalRequestId
+        val normalizedReply = userReply.trim()
         viewModelScope.launch {
             _spontaneousEvalState.value = SpontaneousEvalUiState.Loading
-            val res = geminiService.evaluateSpontaneousCounterpart(
-                exerciseTitle = exercise.title,
-                subRegister = exercise.subRegister,
-                speakingPrompt = exercise.speakingTask,
-                interactionTwist = exercise.interactionTask,
-                userReply = userReply.trim()
-            )
-            res.fold(
-                onSuccess = { evaluation ->
-                    diagnosticController.recordSpontaneousCoachingEval(
-                        exercise = exercise,
-                        userReply = userReply.trim(),
-                        eval = evaluation
-                    )
-                    _spontaneousEvalState.value = SpontaneousEvalUiState.Success(evaluation)
-                },
-                onFailure = { err ->
-                    diagnosticController.recordInvalidEvaluation(
-                        observationId = "spontaneous_failure_${exercise.id}_${System.currentTimeMillis()}",
-                        taskType = "SPONTANEOUS_SPEAKING",
-                        itemVersion = exercise.id,
-                        pillar = exercise.mappedPillar,
-                        promptId = exercise.id,
-                        rawFailure = err.localizedMessage ?: "AI assessment failed"
-                    )
+            try {
+                val result = geminiService.evaluateSpontaneousCounterpart(
+                    exerciseTitle = exercise.title,
+                    subRegister = exercise.subRegister,
+                    speakingPrompt = exercise.speakingTask,
+                    interactionTwist = exercise.interactionTask,
+                    userReply = normalizedReply
+                )
+                result.fold(
+                    onSuccess = { evaluation ->
+                        diagnosticController.recordSpontaneousCoachingEval(
+                            exercise = exercise,
+                            userReply = normalizedReply,
+                            eval = evaluation
+                        )
+                        if (requestId == spontaneousEvalRequestId) {
+                            _spontaneousEvalState.value = SpontaneousEvalUiState.Success(evaluation)
+                        }
+                    },
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
+                        diagnosticController.recordInvalidEvaluation(
+                            observationId = "spontaneous_failure_${exercise.id}_${System.currentTimeMillis()}",
+                            taskType = "SPONTANEOUS_SPEAKING",
+                            itemVersion = exercise.id,
+                            pillar = exercise.mappedPillar,
+                            promptId = exercise.id,
+                            rawFailure = error.localizedMessage ?: "AI assessment failed"
+                        )
+                        if (requestId == spontaneousEvalRequestId) {
+                            _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
+                                error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
+                            )
+                        }
+                    }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == spontaneousEvalRequestId) {
                     _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                        err.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
+                        error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
                     )
                 }
-            )
+            }
         }
     }
 
     fun resetSpontaneousEval() {
+        spontaneousEvalRequestId++
         _spontaneousEvalState.value = SpontaneousEvalUiState.Idle
     }
 
@@ -2429,6 +2476,7 @@ class MainViewModel internal constructor(
         response: String
     ) {
         if (response.isBlank()) {
+            adaptiveProductionEvalRequestId++
             _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
                 prompt.promptId,
                 "Bitte gib zuerst eine bewertbare Antwort ab."
@@ -2438,65 +2486,64 @@ class MainViewModel internal constructor(
         val state = controlState.value ?: return
         val plan = AdaptiveRemediationPlanner.toPlan(task)
             ?: run {
+                adaptiveProductionEvalRequestId++
                 _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
                     prompt.promptId,
                     "Die adaptive Aufgabe ist nicht mehr verfügbar."
                 )
                 return
             }
+        val requestId = ++adaptiveProductionEvalRequestId
+        val normalizedResponse = response.trim()
         viewModelScope.launch {
             _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Loading(prompt.promptId)
-            geminiService.evaluateAdaptiveProductionResponse(
-                plan = plan,
-                prompt = prompt,
-                response = response.trim(),
-                diagnosticBriefing = state.aiDiagnosticBriefing
-            ).fold(
-                onSuccess = { assessment ->
-                    try {
+            try {
+                val result = geminiService.evaluateAdaptiveProductionResponse(
+                    plan = plan,
+                    prompt = prompt,
+                    response = normalizedResponse,
+                    diagnosticBriefing = state.aiDiagnosticBriefing
+                )
+                result.fold(
+                    onSuccess = { assessment ->
                         diagnosticController.recordAdaptiveProductionAssessment(
                             task = task,
                             prompt = prompt,
-                            response = response.trim(),
+                            response = normalizedResponse,
                             assessment = assessment
                         )
-                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Success(
-                            prompt.promptId,
-                            assessment
-                        )
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (error: Exception) {
-                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                            prompt.promptId,
-                            error.localizedMessage ?: "Die Bewertung konnte nicht gespeichert werden."
-                        )
-                    }
-                },
-                onFailure = { error ->
-                    if (error is CancellationException) throw error
-                    try {
+                        if (requestId == adaptiveProductionEvalRequestId) {
+                            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Success(
+                                prompt.promptId,
+                                assessment
+                            )
+                        }
+                    },
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
                         diagnosticController.enqueueOfflineProductionResponse(
                             task = task,
                             prompt = prompt,
-                            response = response.trim()
+                            response = normalizedResponse
                         )
-                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                            prompt.promptId,
-                            "Lokal gespeichert. Du kannst die KI-Bewertung später im Profil erneut versuchen."
-                        )
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (queueError: Exception) {
-                        _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                            prompt.promptId,
-                            queueError.localizedMessage
-                                ?: error.localizedMessage
-                                ?: "Die Antwort konnte weder bewertet noch lokal gespeichert werden."
-                        )
+                        if (requestId == adaptiveProductionEvalRequestId) {
+                            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                                prompt.promptId,
+                                "Lokal gespeichert. Du kannst die KI-Bewertung später im Profil erneut versuchen."
+                            )
+                        }
                     }
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == adaptiveProductionEvalRequestId) {
+                    _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
+                        prompt.promptId,
+                        error.localizedMessage ?: "Die Antwort konnte nicht bewertet oder lokal gespeichert werden."
+                    )
                 }
-            )
+            }
         }
     }
 
@@ -2525,6 +2572,7 @@ class MainViewModel internal constructor(
     }
 
     fun resetAdaptiveProductionEval() {
+        adaptiveProductionEvalRequestId++
         _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Idle
     }
 
@@ -2533,6 +2581,7 @@ class MainViewModel internal constructor(
     // no stale feedback leaks across prompts (evaluateWriting only resets
     // per-prompt round state, not the eval result itself).
     fun resetWritingEval() {
+        writingEvalRequestId++
         _writingState.value = WritingEvalUiState.Idle
     }
 
@@ -2586,124 +2635,142 @@ class MainViewModel internal constructor(
     }
 
     fun evaluateWriting(userText: String, topic: String, isRevision: Boolean = false, previousDraft: String? = null) {
-        val state = controlState.value ?: return
         if (userText.isBlank()) {
+            writingEvalRequestId++
             _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
             return
         }
-        // Reset per-prompt state when a new topic arrives, so no stale round leaks across prompts.
+        val requestId = ++writingEvalRequestId
         if (currentWritingPromptId != topic) {
             currentWritingPromptId = topic
             currentWritingRevisionRound = null
         }
         lastWritingDraft = userText.trim() to topic
+        val normalizedDraft = userText.trim()
         viewModelScope.launch {
             _writingState.value = WritingEvalUiState.Loading
-            val adaptivePrompt = com.example.domain.model.AdaptiveProductionPrompt(
-                promptId = "writing-${topic.hashCode()}",
-                promptIndex = 0,
-                skill = com.example.domain.model.C1SkillDomain.WRITING,
-                titleDe = topic,
-                contextDe = topic,
-                instructionDe = "Schreibe einen C1-Text zum Thema.",
-                targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
-            )
-            if (isRevision && previousDraft != null) {
-                // WS05: revision-aware path — rewrite goes through submitWritingRevision so the
-                // previous round, its scores and the addressedPreviousFeedback check are used (§17).
-                val previousRound = currentWritingRevisionRound
-                    ?: com.example.domain.engine.WritingRevisionRound(
-                        roundNumber = 1,
-                        draft = previousDraft,
-                        assessment = com.example.domain.model.AdaptiveProductionAssessment(
-                            scorePercent = 0,
-                            dimensionScores = emptyMap(), feedbackDe = "", nextStepDe = "",
-                            evaluatorVersion = "previous-session", confidence = 0f
-                        ),
-                        addressedPreviousFeedback = null,
-                        dimensionDeltas = emptyMap(),
-                        overallDelta = null
+            try {
+                val adaptivePrompt = AdaptiveProductionPrompt(
+                    promptId = "writing-${topic.hashCode()}",
+                    promptIndex = 0,
+                    skill = C1SkillDomain.WRITING,
+                    titleDe = topic,
+                    contextDe = topic,
+                    instructionDe = "Schreibe einen C1-Text zum Thema.",
+                    targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
+                )
+                if (isRevision && previousDraft != null) {
+                    val previousRound = currentWritingRevisionRound
+                        ?: com.example.domain.engine.WritingRevisionRound(
+                            roundNumber = 1,
+                            draft = previousDraft,
+                            assessment = com.example.domain.model.AdaptiveProductionAssessment(
+                                scorePercent = 0,
+                                dimensionScores = emptyMap(),
+                                feedbackDe = "",
+                                nextStepDe = "",
+                                evaluatorVersion = "previous-session",
+                                confidence = 0f
+                            ),
+                            addressedPreviousFeedback = null,
+                            dimensionDeltas = emptyMap(),
+                            overallDelta = null
+                        )
+                    val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, normalizedDraft)
+                    if (requestId != writingEvalRequestId) return@launch
+                    result.fold(
+                        onSuccess = { step ->
+                            currentWritingRevisionRound = step.round
+                            val assessment = step.round.assessment
+                            _writingState.value = WritingEvalUiState.Success(
+                                result = WritingDiagnosticResult(
+                                    estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
+                                    c1Score = assessment.scorePercent,
+                                    upgradedText = step.round.draft,
+                                    diagnosticFeedback = assessment.feedbackDe,
+                                    detectedArchetypes = emptyList(),
+                                    transformations = emptyList(),
+                                    dimensionScores = assessment.dimensionScores,
+                                    confidence = assessment.confidence
+                                ),
+                                roundNumber = step.round.roundNumber,
+                                isRevision = true
+                            )
+                        },
+                        onFailure = { error ->
+                            if (error is CancellationException) throw error
+                            diagnosticController.recordInvalidEvaluation(
+                                observationId = "writing_revision_failure_${System.currentTimeMillis()}",
+                                taskType = "WRITING_REVISION",
+                                itemVersion = "writing-c1-v1",
+                                pillar = C1Pillar.RHETORIK,
+                                promptId = topic,
+                                rawFailure = error.localizedMessage ?: "AI revision assessment failed"
+                            )
+                            _writingState.value = WritingEvalUiState.Error(
+                                error.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
+                                canRetry = true,
+                                retryTopic = topic
+                            )
+                        }
                     )
-                val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, userText.trim())
+                    return@launch
+                }
+
+                val result = diagnosticController.submitWritingDraft(adaptivePrompt, normalizedDraft)
+                if (requestId != writingEvalRequestId) return@launch
                 result.fold(
                     onSuccess = { step ->
                         currentWritingRevisionRound = step.round
-                        val a = step.round.assessment
+                        val assessment = step.round.assessment
+                        val diagnostic = WritingDiagnosticResult(
+                            estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
+                            c1Score = assessment.scorePercent,
+                            upgradedText = assessment.feedbackDe.takeIf { it.isNotBlank() } ?: normalizedDraft,
+                            diagnosticFeedback = assessment.feedbackDe,
+                            detectedArchetypes = emptyList(),
+                            transformations = emptyList(),
+                            dimensionScores = assessment.dimensionScores,
+                            confidence = assessment.confidence
+                        )
+                        diagnosticController.recordWritingDiagnostic(diagnostic)
                         _writingState.value = WritingEvalUiState.Success(
-                            result = WritingDiagnosticResult(
-                                estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
-                                c1Score = a.scorePercent,
-                                upgradedText = step.round.draft,
-                                diagnosticFeedback = a.feedbackDe,
-                                detectedArchetypes = emptyList(),
-                                transformations = emptyList(),
-                                dimensionScores = a.dimensionScores,
-                                confidence = a.confidence
-                            ),
+                            result = diagnostic,
                             roundNumber = step.round.roundNumber,
-                            isRevision = true
+                            isRevision = false
                         )
                     },
-                    onFailure = { err ->
+                    onFailure = { error ->
+                        if (error is CancellationException) throw error
                         diagnosticController.recordInvalidEvaluation(
-                            observationId = "writing_revision_failure_${System.currentTimeMillis()}",
-                            taskType = "WRITING_REVISION",
+                            observationId = "writing_failure_${System.currentTimeMillis()}",
+                            taskType = "WRITING",
                             itemVersion = "writing-c1-v1",
                             pillar = C1Pillar.RHETORIK,
                             promptId = topic,
-                            rawFailure = err.localizedMessage ?: "AI revision assessment failed"
+                            rawFailure = error.localizedMessage ?: "AI assessment failed"
                         )
                         _writingState.value = WritingEvalUiState.Error(
-                            err.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
+                            error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
                             canRetry = true,
                             retryTopic = topic
                         )
                     }
                 )
-                return@launch
-            }
-            // First round: go through submitWritingDraft so WritingRevisionLoop.firstRound()
-            // creates a proper WritingRevisionRound for the revision step to reference.
-            val result = diagnosticController.submitWritingDraft(adaptivePrompt, userText.trim())
-            result.fold(
-                onSuccess = { step ->
-                    currentWritingRevisionRound = step.round
-                    val a = step.round.assessment
-                    val diag = WritingDiagnosticResult(
-                        estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
-                        c1Score = a.scorePercent,
-                        upgradedText = a.feedbackDe.takeIf { it.isNotBlank() } ?: userText,
-                        diagnosticFeedback = a.feedbackDe,
-                        detectedArchetypes = emptyList(),
-                        transformations = emptyList(),
-                        dimensionScores = a.dimensionScores,
-                        confidence = a.confidence
-                    )
-                    diagnosticController.recordWritingDiagnostic(diag)
-                    _writingState.value = WritingEvalUiState.Success(
-                        result = diag,
-                        roundNumber = step.round.roundNumber,
-                        isRevision = false
-                    )
-                },
-                onFailure = { err ->
-                    diagnosticController.recordInvalidEvaluation(
-                        observationId = "writing_failure_${System.currentTimeMillis()}",
-                        taskType = "WRITING",
-                        itemVersion = "writing-c1-v1",
-                        pillar = C1Pillar.RHETORIK,
-                        promptId = topic,
-                        rawFailure = err.localizedMessage ?: "AI assessment failed"
-                    )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == writingEvalRequestId) {
                     _writingState.value = WritingEvalUiState.Error(
-                        err.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                        error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
                         canRetry = true,
                         retryTopic = topic
                     )
                 }
-            )
+            }
         }
     }
+
 
     /**
      * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
