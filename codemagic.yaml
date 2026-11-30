@@ -41,9 +41,9 @@ workflows:
           # small Gradle JVM, separate Kotlin daemon with its own 5g heap and the
           # throughput GC, no parallel workers, no incremental/caching overhead.
           ./gradlew --no-daemon assembleDebug \
-            -Dorg.gradle.jvmargs="-Xmx1g -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" \
+            -Dorg.gradle.jvmargs=-Xmx768m -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC" \
             -Pkotlin.compiler.execution.strategy=daemon \
-            -Pkotlin.daemon.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" \
+            -Pkotlin.daemon.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC" \
             -Pkotlin.incremental=false \
             -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false \
             -Dorg.gradle.caching=false -Dorg.gradle.configuration-cache=false
