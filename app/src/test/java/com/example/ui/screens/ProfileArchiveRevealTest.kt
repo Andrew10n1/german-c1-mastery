@@ -14,6 +14,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalReducedMotion
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
@@ -40,6 +41,7 @@ class ProfileArchiveRevealTest {
     private fun setProfile(
         pendingOfflineAssessmentCount: Int = 0,
         offlineAssessmentQueueError: String? = null,
+        onOpenProgress: () -> Unit = {},
     ) {
         compose.setContent {
             CompositionLocalProvider(LocalReducedMotion provides true) {
@@ -50,6 +52,7 @@ class ProfileArchiveRevealTest {
                         isAutoRotateTrack = true,
                         selectedInterests = emptySet(),
                         learnerProfile = "",
+                        onOpenProgress = onOpenProgress,
                         learnerDataDeletionError = null,
                         pendingOfflineAssessmentCount = pendingOfflineAssessmentCount,
                         offlineAssessmentQueueError = offlineAssessmentQueueError,
@@ -81,6 +84,17 @@ class ProfileArchiveRevealTest {
         compose.onNodeWithText("Einstellungen").assertExists()
         compose.onNodeWithText("Gemini API").assertDoesNotExist()
         compose.onNodeWithText("Dein Stil").assertDoesNotExist()
+    }
+
+    @Test
+    fun profileProgressLinkOpensTheCentralProgressSurface() {
+        var opened = false
+        setProfile(onOpenProgress = { opened = true })
+
+        compose.onNodeWithTag("profile_open_progress_btn")
+            .performScrollTo()
+            .performClick()
+        compose.runOnIdle { assertTrue(opened) }
     }
 
     @Test
