@@ -208,7 +208,7 @@ fun AiTrainingScreen(
                             if (mood == DsMood.NEUTRAL) {
                                 DsGhostAction(
                                     text = option,
-                                    onClick = { if (!revealed) onSelectArenaOption(index) }
+                                    onClick = { if (!revealed && !arena.isRecording && !arena.isAdvancing) onSelectArenaOption(index) }
                                 )
                             } else {
                                 Text(
@@ -244,7 +244,12 @@ fun AiTrainingScreen(
                             if (item.trapNote.isNotBlank()) {
                                 Text(item.trapNote, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
-                            DsGlowButton(text = "Weiter", onClick = onAdvanceArena, mood = DsMood.PRIMARY)
+                            DsGlowButton(
+                                text = if (arena.isAdvancing) "Nächste Aufgabe wird geladen …" else "Weiter",
+                                onClick = onAdvanceArena,
+                                mood = DsMood.PRIMARY,
+                                enabled = !arena.isAdvancing
+                            )
                         } else if (arena.isRecording) {
                             Text("Antwort wird gespeichert …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         } else if (arena.selectedOptionIndex != null) {
