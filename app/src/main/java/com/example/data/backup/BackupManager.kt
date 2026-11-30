@@ -1,5 +1,6 @@
 package com.example.data.backup
 
+import androidx.room.withTransaction
 import com.example.data.local.AppDatabase
 import com.example.data.local.ControllerConfigEntity
 import com.example.data.local.DailyActivityEntity
@@ -246,7 +247,7 @@ object BackupManager {
         // halfway left a half-restored learner state (words without their SRS
         // cards). One transaction makes the restore all-or-nothing.
         var applied = 0
-        db.runInTransaction {
+        db.withTransaction {
             // D25 (29 Nov 2026): `applied` used to count every word row the loop
             // visited, including ones Room IGNOREd as duplicates. Count only
             // rows that actually landed (insert returns -1L on IGNORE).
