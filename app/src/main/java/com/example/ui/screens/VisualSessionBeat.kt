@@ -589,7 +589,10 @@ private fun VisualBeatTopBar(
                 }
 
                 DsLinearProgress(
-                    progress = (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
+                    // N-A-10: a goal of 0 made this NaN (0/0), and a NaN
+                    // progress is not drawable; treat "no goal" as 0 %.
+                    progress = if (controlState.dailyGoalMinutes <= 0) 0f else
+                        (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
                     mood = pillarMood(beat.targetPillar),
                     modifier = Modifier.weight(1f).testTag("session_progress_bar")
                 )
@@ -2941,7 +2944,7 @@ private fun PilotMediaQuizCard(
                 lockAfterSelection = false,
                 showLetterPrefixes = true,
                 correctMessagePrefix = "Warum das stimmt · ",
-                wrongMessagePrefix = "Nicht ganz · Richtig ist: „${question.options[question.correctIndex]}“ · ",
+                wrongMessagePrefix = "Nicht ganz · Richtig ist: „${question.options.getOrNull(question.correctIndex) ?: ""}“ · ",
                 optionTestTagPrefix = "pilot_media_quiz_${questionIndex}_",
                 onSelect = { optionIndex ->
                     selected[questionIndex] = optionIndex
