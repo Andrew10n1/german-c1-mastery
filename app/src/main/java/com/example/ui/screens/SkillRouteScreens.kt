@@ -173,20 +173,10 @@ fun ListeningRouteScreen(
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)
                 ) {
-                    Text(
-                        "HÖREN",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
-                    )
-                    Text(
-                        "Hören",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        "Szenen und Podcasts",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textSecondary
+                    com.example.ui.ds.PhotoHeader(
+                        photo = com.example.R.drawable.photo_listen_speicherstadt,
+                        kicker = "HÖREN",
+                        title = "Echtes Deutsch, Ohr zuerst."
                     )
                     Spacer(Modifier.height(DsSpace.lg))
                     val loadedAuthentic = authenticMissions
