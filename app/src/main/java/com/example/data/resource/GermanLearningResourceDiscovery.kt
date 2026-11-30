@@ -441,11 +441,22 @@ object GermanLearningResourceDiscovery {
             it.preferOriginal && ("NATIVE_GERMAN" in it.sourceTags || "LEARNER_ADAPTED" in it.sourceTags) &&
                 (skillFocus == null || skillFocus in it.relatedSkills)
         }
-        val ranked = (live + curated).distinctBy { it.url }.sortedByDescending { resource ->
+        // 30 Nov 2026: interleave live items round-robin by source so one prolific
+        // feed (e.g. five tagesschau sections) cannot crowd out the rest; the
+        // stable sort below then only reorders by skill/interest score.
+        val bySource = live.groupBy { it.sourceName }.values.map { it.iterator() }
+        val interleaved = buildList {
+            var more = true
+            while (more) {
+                more = false
+                for (iter in bySource) if (iter.hasNext()) { add(iter.next()); more = true }
+            }
+        }
+        val ranked = (interleaved + curated).distinctBy { it.url }.sortedByDescending { resource ->
             val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
             skillScore + interestScore(resource, interestTopics, interestProfile)
         }
-        return (providerCards + ranked).distinctBy { it.url }.take(30)
+        return (providerCards + ranked).distinctBy { it.url }.take(90)
     }
 
     suspend fun discover(
