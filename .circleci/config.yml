@@ -109,6 +109,9 @@ workflows:
   debug-apk:
     jobs:
       - build-debug-apk
-      - emulator-shots:
-          requires:
-            - build-debug-apk
+      # emulator-shots is paused (30 Nov 2026, Instinct): it never completed and
+      # its hangs blocked the single free-plan queue, so compile checks stalled.
+      # Re-enable by restoring the two lines below once the job is reliable.
+      # - emulator-shots:
+      #     requires:
+      #       - build-debug-apk
