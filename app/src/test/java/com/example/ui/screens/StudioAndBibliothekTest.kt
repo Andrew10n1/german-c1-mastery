@@ -90,10 +90,10 @@ class StudioAndBibliothekTest {
             }
         }
 
-        compose.onNodeWithText("SPRECHEN", substring = true).assertExists()
-        compose.onNodeWithText("HÖREN", substring = true).assertExists()
-        compose.onNodeWithText("LESEN", substring = true).assertExists()
-        compose.onNodeWithText("SCHREIBEN", substring = true).assertExists()
+        compose.onNodeWithText("Sprechen", substring = true).assertExists()
+        compose.onNodeWithText("Hören", substring = true).assertExists()
+        compose.onNodeWithText("Lesen", substring = true).assertExists()
+        compose.onNodeWithText("Schreiben", substring = true).assertExists()
         compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
