@@ -475,14 +475,22 @@ fun ProfileScreen(
                 DsGhostAction(
                     text = "Gespeicherten API-Key löschen",
                     onClick = {
-                        coroutineScope.launch {
-                            try {
-                                withContext(Dispatchers.IO) { GeminiApiKeyStore.clearApiKey() }
-                                hasGeminiApiKey = false
-                                geminiApiKeyDraft = ""
-                                geminiKeyMessage = "OK — API-Key von diesem Gerät entfernt."
-                            } catch (error: Exception) {
-                                geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht entfernt werden."
+                        // N-A-12: the clear is an async DataStore write; without
+                        // this guard a double tap started a second coroutine and
+                        // both reset the key state / messages.
+                        if (!geminiKeyBusy) {
+                            geminiKeyBusy = true
+                            coroutineScope.launch {
+                                try {
+                                    withContext(Dispatchers.IO) { GeminiApiKeyStore.clearApiKey() }
+                                    hasGeminiApiKey = false
+                                    geminiApiKeyDraft = ""
+                                    geminiKeyMessage = "OK — API-Key von diesem Gerät entfernt."
+                                } catch (error: Exception) {
+                                    geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht entfernt werden."
+                                } finally {
+                                    geminiKeyBusy = false
+                                }
                             }
                         }
                     }
