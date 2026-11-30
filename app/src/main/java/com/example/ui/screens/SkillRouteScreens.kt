@@ -96,6 +96,15 @@ fun ListeningRouteScreen(
     val authenticMission = authenticMissions?.firstOrNull { it.id == selectedAuthenticId }
     val mediaMission = mediaMissions?.firstOrNull { it.id == selectedMediaId }
 
+    // The player is removed from composition when a mission completes or the
+    // learner returns to the picker, but the route itself remains mounted.
+    // Stop playback at that transition, not only when the whole route exits.
+    LaunchedEffect(selectedAuthenticId, selectedMediaId) {
+        if (selectedAuthenticId == null && selectedMediaId == null) {
+            audioController.stop()
+        }
+    }
+
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
     ) {
