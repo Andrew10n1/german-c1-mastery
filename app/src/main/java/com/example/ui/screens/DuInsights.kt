@@ -14,7 +14,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +35,7 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -75,7 +80,20 @@ fun StreakCalendarCard(
     }
     // API-24-safe date math (no java.time/desugaring): local-midnight
     // "epoch days" are used consistently for today and activity keys.
-    val todayEpochDay = remember { zeroedLocalCalendar().timeInMillis / DAY_MS }
+    // N-A-05: a keyless remember froze this value for the whole process, so a
+    // screen left open past midnight kept yesterday's "today" dot. The ticker
+    // wakes at the next local midnight and refreshes the anchor.
+    var todayMidnightMillis by remember { mutableLongStateOf(zeroedLocalCalendar().timeInMillis) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            val nextMidnight = zeroedLocalCalendar()
+                .apply { add(Calendar.DAY_OF_YEAR, 1) }
+                .timeInMillis
+            delay((nextMidnight - System.currentTimeMillis()).coerceAtLeast(60_000L))
+            todayMidnightMillis = zeroedLocalCalendar().timeInMillis
+        }
+    }
+    val todayEpochDay = remember(todayMidnightMillis) { todayMidnightMillis / DAY_MS }
     // Last 7 days, oldest first; today is the last dot. A streak count is a
     // subordinate fact here, never a headline number (29 Nov 2026, W1).
     val activeLast7 = remember(activeDays, todayEpochDay) {
