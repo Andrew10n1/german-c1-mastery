@@ -125,7 +125,9 @@ data class ArenaUiState(
     val sessionFinished: Boolean = false,
     val adaptiveTaskSession: Boolean = false,
     val pinnedPillar: C1Pillar? = null,
-    val questionStartMs: Long = System.currentTimeMillis()
+    val questionStartMs: Long = System.currentTimeMillis(),
+    val isRecording: Boolean = false,
+    val submissionError: String? = null
 )
 
 sealed interface WritingEvalUiState {
@@ -1150,6 +1152,7 @@ class MainViewModel internal constructor(
     private var simulationTurnRequestId = 0
     private var drillGenerationRequestId = 0
     private var arenaSessionRequestId = 0
+    private var arenaAnswerRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -2180,6 +2183,7 @@ class MainViewModel internal constructor(
     ) {
         val state = controlState.value ?: return
         val requestId = ++arenaSessionRequestId
+        arenaAnswerRequestId++
         FunnelLog.log(
             File(getApplication<Application>().filesDir, "diagnostics"),
             FunnelLog.Events.SESSION_STARTED,
@@ -2263,53 +2267,75 @@ class MainViewModel internal constructor(
         val current = _arenaState.value
         val item = current.currentItem ?: return
         val selected = current.selectedOptionIndex ?: return
-        if (current.isSubmitted) return
+        if (current.isSubmitted || current.isRecording) return
 
         val isCorrect = selected == item.correctIndex
         val elapsedMs = (System.currentTimeMillis() - current.questionStartMs).coerceIn(500L, 60_000L)
         val newConsecutiveErrors = if (isCorrect) 0 else current.consecutiveErrors + 1
-
         val enrichedModule = controlState.value?.orderedModules
             ?.firstOrNull { it.module.pillar == item.pillar }?.module
             ?: diagnosticController.getModuleForPillar(item.pillar)
-
         val intervention = if (!isCorrect && newConsecutiveErrors >= 2) {
             enrichedModule.slides.lastOrNull { it.isAiSynthesized } ?: enrichedModule.slides.firstOrNull()
-        } else {
-            null
-        }
+        } else null
 
-        _arenaState.update {
-            it.copy(
-                isSubmitted = true,
-                correctInSession = it.correctInSession + if (isCorrect) 1 else 0,
-                consecutiveErrors = newConsecutiveErrors,
-                askedIds = it.askedIds + item.id,
-                coveredPillars = it.coveredPillars + item.pillar,
-                interventionSlide = intervention
-            )
+        val requestId = ++arenaAnswerRequestId
+        _arenaState.update { state ->
+            if (state.currentItem?.id == item.id && !state.isSubmitted) {
+                state.copy(isRecording = true, submissionError = null)
+            } else state
         }
 
         viewModelScope.launch {
-            val isLastCalibration = current.mode == ArenaMode.CALIBRATION_SWEEP &&
-                current.questionNumber >= current.totalQuestions
-            val shouldMutate = diagnosticController.recordQuizAnswer(
-                item = item,
-                selectedIndex = selected,
-                isCorrect = isCorrect,
-                responseTimeMs = elapsedMs,
-                markCalibrated = isLastCalibration || current.coveredPillars.size >= 4,
-                isLastInBurst = current.adaptiveTaskSession &&
+            try {
+                val isLastCalibration = current.mode == ArenaMode.CALIBRATION_SWEEP &&
                     current.questionNumber >= current.totalQuestions
-            )
-            if (shouldMutate) {
-                maybeTriggerAutonomousAiMutation()
+                val shouldMutate = diagnosticController.recordQuizAnswer(
+                    item = item,
+                    selectedIndex = selected,
+                    isCorrect = isCorrect,
+                    responseTimeMs = elapsedMs,
+                    markCalibrated = isLastCalibration || current.coveredPillars.size >= 4,
+                    isLastInBurst = current.adaptiveTaskSession &&
+                        current.questionNumber >= current.totalQuestions
+                )
+                if (requestId != arenaAnswerRequestId) return@launch
+                _arenaState.update { state ->
+                    if (state.currentItem?.id != item.id || !state.isRecording) state
+                    else state.copy(
+                        isSubmitted = true,
+                        isRecording = false,
+                        submissionError = null,
+                        correctInSession = state.correctInSession + if (isCorrect) 1 else 0,
+                        consecutiveErrors = newConsecutiveErrors,
+                        askedIds = state.askedIds + item.id,
+                        coveredPillars = state.coveredPillars + item.pillar,
+                        interventionSlide = intervention
+                    )
+                }
+                if (shouldMutate) maybeTriggerAutonomousAiMutation()
+            } catch (cancelled: CancellationException) {
+                if (requestId == arenaAnswerRequestId) {
+                    _arenaState.update { state ->
+                        if (state.currentItem?.id == item.id) state.copy(isRecording = false) else state
+                    }
+                }
+                throw cancelled
+            } catch (error: Exception) {
+                if (requestId == arenaAnswerRequestId) {
+                    _arenaState.update { state ->
+                        if (state.currentItem?.id == item.id && state.isRecording) {
+                            // Keep the response visible and prevent accidental duplicate evidence.
+                            state.copy(
+                                isSubmitted = true,
+                                isRecording = false,
+                                submissionError = "Die Antwort wurde angezeigt, aber der Lernfortschritt konnte nicht sicher gespeichert werden. Diese Antwort wird nicht erneut gewertet."
+                            )
+                        } else state
+                    }
+                }
             }
         }
-    }
-
-    fun dismissIntervention() {
-        _arenaState.update { it.copy(interventionSlide = null) }
     }
 
     fun advanceArenaQuestion() {

@@ -219,6 +219,13 @@ fun AiTrainingScreen(
                             }
                         }
                         if (arena.isSubmitted) {
+                            arena.submissionError?.let {
+                                Text(
+                                    it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.warningRed
+                                )
+                            }
                             // Feedback is a lesson, not a verdict (§3.5): the
                             // explanation says WHY the correct form works, in
                             // the sentence's own terms — the ✓/✗ marking above
@@ -238,8 +245,10 @@ fun AiTrainingScreen(
                                 Text(item.trapNote, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
                             DsGlowButton(text = "Weiter", onClick = onAdvanceArena, mood = DsMood.PRIMARY)
+                        } else if (arena.isRecording) {
+                            Text("Antwort wird gespeichert …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         } else if (arena.selectedOptionIndex != null) {
-                            DsGlowButton(text = "Antwort prüfen", onClick = onSubmitArenaAnswer, mood = DsMood.PRIMARY)
+                            DsGlowButton(text = "Antwort prüfen", onClick = onSubmitArenaAnswer, mood = DsMood.PRIMARY, enabled = !arena.isRecording)
                         }
                     }
                 }
