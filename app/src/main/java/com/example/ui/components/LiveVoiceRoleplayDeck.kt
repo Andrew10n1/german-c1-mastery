@@ -1,7 +1,10 @@
 package com.example.ui.components
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -50,6 +53,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +76,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.example.audio.GeminiLiveVoiceController
 import com.example.audio.LiveConnectionState
 import com.example.ui.theme.LocalVibePalette
@@ -118,10 +124,32 @@ fun LiveVoiceRoleplayDeck(
         }
     }
 
+    // Denial handling (30 Nov 2026, Instinct): after a denial the request
+    // button alone is a dead end — Android stops showing the dialog once the
+    // learner picks „Nicht erneut fragen“. Track the denial and offer an
+    // honest way out: retry, or open the app's system settings.
+    var micPermDenied by remember { mutableStateOf(false) }
+    // Returning from the system settings does not re-run the launcher: re-read
+    // the grant on resume so a permission enabled there unlocks the deck.
+    val lifecycleOwner: androidx.lifecycle.LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                val granted = ContextCompat.checkSelfPermission(
+                    context, Manifest.permission.RECORD_AUDIO
+                ) == PackageManager.PERMISSION_GRANTED
+                hasMicPerm = granted
+                if (granted) micPermDenied = false
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val permLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasMicPerm = granted
+        micPermDenied = !granted
         if (granted) {
             liveController.startLiveRoleplay(
                 persona = liveController.activePersona,
@@ -385,6 +413,45 @@ fun LiveVoiceRoleplayDeck(
                             color = palette.warningRed,
                             modifier = Modifier.fillMaxWidth().padding(10.dp)
                         )
+                    }
+                }
+
+                if (micPermDenied && !hasMicPerm) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "Mikrofon-Zugriff abgelehnt. Sprechübungen brauchen das Mikrofon. " +
+                                    "Erlaube den Zugriff erneut oder in den Android-Einstellungen.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.warningRed,
+                                modifier = Modifier.testTag("live_mic_denied_text")
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(
+                                    onClick = {
+                                        permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                    },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_retry_btn")
+                                ) { Text("Erneut versuchen") }
+                                TextButton(
+                                    onClick = {
+                                        val intent = Intent(
+                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            Uri.fromParts("package", context.packageName, null)
+                                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                        runCatching { context.startActivity(intent) }
+                                    },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_settings_btn")
+                                ) { Text("Einstellungen öffnen") }
+                            }
+                        }
                     }
                 }
 
