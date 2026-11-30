@@ -70,7 +70,7 @@ fun StudioScreen(
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(text = "STUDIO", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Vier Räume.\nEin Ziel.",
+                text = "Vier Wege.\nDeutsch zu leben.",
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium
@@ -102,7 +102,7 @@ fun StudioScreen(
                     color = palette.imprintStageText
                 )
                 Text(
-                    "Am Tisch, im Café. Ein echtes Gespräch.",
+                    "Sprich, als wärst du dort.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.imprintStageSubtext
                 )
@@ -156,7 +156,7 @@ fun StudioScreen(
                 )
                 Text("ORIGINALTON · TRANSKRIPT", style = DsKickerStyle, color = palette.goldAccent)
                 Text(
-                    "Erst die Stimme, dann der Text.",
+                    "Hör hin. Versteh den Kontext.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.imprintStageSubtext
                 )
@@ -226,7 +226,7 @@ fun StudioScreen(
                         color = palette.imprintStageText
                     )
                     Text(
-                        "Ein Entwurf. Eine Korrektur.",
+                        "Finde deinen eigenen Ausdruck.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.imprintStageSubtext
                     )
