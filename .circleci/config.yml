@@ -15,6 +15,8 @@ jobs:
       - run:
           name: JDK 17 and Android SDK
           command: |
+            exec > >(tee -a /tmp/ci.log) 2>&1
+            set -x
             sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless unzip cmake ninja-build
             export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
             echo "export JAVA_HOME=$JAVA_HOME" >> $BASH_ENV
@@ -28,26 +30,45 @@ jobs:
             $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
       - run:
           name: Fetch whisper.cpp sources
-          command: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+          command: |
+            exec > >(tee -a /tmp/ci.log) 2>&1
+            set -x
+            git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
       - run:
           name: Debug keystore
           command: |
+            exec > >(tee -a /tmp/ci.log) 2>&1
+            set -x
             if [ ! -f debug.keystore ]; then
               keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
             fi
       - run:
           name: Machine memory
-          command: free -g; nproc; java -version
+          command: |
+            exec > >(tee -a /tmp/ci.log) 2>&1
+            set -x
+            free -g; nproc; java -version
       - run:
           name: Build debug APK
           no_output_timeout: 40m
           command: |
+            exec > >(tee -a /tmp/ci.log) 2>&1
+            set -x
             chmod +x gradlew
             ./gradlew assembleDebug --no-daemon \
               -Dorg.gradle.jvmargs="-Xmx10g -XX:MaxMetaspaceSize=1g" \
               -Pkotlin.compiler.execution.strategy=in-process \
               -Pkotlin.incremental=false \
               -Dorg.gradle.caching=false -Dorg.gradle.configuration-cache=false
+      - run:
+          name: Report failure tail
+          when: on_fail
+          command: |
+            tail -c 3800 /tmp/ci.log | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
+      - run:
+          name: Report success
+          command: |
+            echo "BUILD OK $(ls -la app/build/outputs/apk/debug | tail -3)" | curl -s -d @- https://ntfy.sh/sonare-ci-955e0c374a1ad6e6 || true
       - store_artifacts:
           path: app/build/outputs/apk/debug
           destination: apk
