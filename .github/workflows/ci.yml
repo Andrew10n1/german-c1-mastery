@@ -35,6 +35,11 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Make Git Bash resolvable for bash steps
+        shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
+        run: |
+          Add-Content $env:GITHUB_PATH "C:\Program Files\Git\bin"
+          Add-Content $env:GITHUB_PATH "C:\Program Files\Git\usr\bin"
 
       - name: Set up Java 17
         uses: actions/setup-java@v6
@@ -105,7 +110,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Pillow install failed with exit code $LASTEXITCODE." }
 
       - name: Test CI diagnostics and regression utilities
-        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
+        shell: bash
         run: |
           python -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py
           python scripts/test_ai_repair.py
@@ -121,7 +126,7 @@ jobs:
           "$BASH" scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
-        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
+        shell: bash
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
       - name: Restore Robolectric jar cache
@@ -133,13 +138,13 @@ jobs:
           restore-keys: robolectric-m2-${{ runner.os }}-
 
       - name: Run unit tests, lint, and androidTest compile gate
-        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
+        shell: bash
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
 
       - name: Run macrobenchmark R8 gate
-        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
+        shell: bash
         env:
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone :macrobenchmark:assembleBenchmark --stacktrace
