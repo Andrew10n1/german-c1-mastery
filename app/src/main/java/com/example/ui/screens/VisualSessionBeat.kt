@@ -1857,6 +1857,35 @@ internal fun renderVisualProductionBeat(
         /** Saved once when the learner first enters independent revision. */
         var firstDraftSaved by rememberSaveable(prompt.id) { mutableStateOf(false) }
 
+        // Draft persistence beyond recreation (30 Nov 2026, Instinct):
+        // rememberSaveable covers rotation and process death while the task
+        // lives; DataStore keeps the draft when the learner leaves the
+        // Schreibzyklus and returns later. Loads never overwrite text typed
+        // after they started, and writes start only after the load ran.
+        val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+        val draftsStore = appContext.draftsDataStore
+        val draftScope = rememberCoroutineScope()
+        val originalKey = "writing:${prompt.id}:original"
+        val revisedKey = "writing:${prompt.id}:revised"
+        val modeKey = "writing:${prompt.id}:rewriteMode"
+        var originalEdited by remember(prompt.id) { mutableStateOf(false) }
+        var revisedEdited by remember(prompt.id) { mutableStateOf(false) }
+        var draftsLoaded by remember(prompt.id) { mutableStateOf(false) }
+        LaunchedEffect(prompt.id) {
+            val savedOriginal = runCatching { DraftPrefs.readDraft(draftsStore, originalKey) }.getOrDefault("")
+            val savedRevised = runCatching { DraftPrefs.readDraft(draftsStore, revisedKey) }.getOrDefault("")
+            val savedMode = runCatching { DraftPrefs.readDraft(draftsStore, modeKey) }.getOrDefault("")
+            if (!originalEdited && originalDraft.isBlank()) originalDraft = savedOriginal
+            if (!revisedEdited && revisedDraft.isBlank()) revisedDraft = savedRevised
+            if (savedMode == "1" && savedOriginal.isNotBlank()) rewriteMode = true
+            draftsLoaded = true
+        }
+        LaunchedEffect(rewriteMode, draftsLoaded) {
+            if (draftsLoaded) {
+                runCatching { DraftPrefs.writeDraft(draftsStore, modeKey, if (rewriteMode) "1" else "0") }
+            }
+        }
+
         val activeText = if (rewriteMode) revisedDraft else originalDraft
         val wordCount = activeText.trim().split(Regex("\\s+")).count { it.isNotBlank() }
         val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
@@ -1900,7 +1929,16 @@ internal fun renderVisualProductionBeat(
             OutlinedTextField(
                 value = if (rewriteMode) revisedDraft else originalDraft,
                 onValueChange = {
-                    if (rewriteMode) revisedDraft = it else originalDraft = it
+                    if (rewriteMode) {
+                        revisedEdited = true
+                        revisedDraft = it
+                    } else {
+                        originalEdited = true
+                        originalDraft = it
+                    }
+                    val key = if (rewriteMode) revisedKey else originalKey
+                    val text = if (rewriteMode) revisedDraft else originalDraft
+                    draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
                 },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
                 // 28 Nov 2026 (worker A): the field's default container is
