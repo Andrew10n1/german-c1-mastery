@@ -299,6 +299,9 @@ fun GermanC1AppRoot(
     val isFocusedSubScreen = currentRoute?.startsWith("session") == true ||
         currentRoute == ROUTE_PROFILE ||
         currentRoute == ROUTE_EXAM ||
+        // N-E-02: the placement quiz ran with the dock visible, so a tap could
+        // abandon a half-finished assessment; it is a focus screen too.
+        currentRoute == ROUTE_PLACEMENT ||
         currentRoute == ROUTE_PAYWALL ||
         currentRoute == ROUTE_DEBRIEF ||
         // Speaking experience (§06): the conversation owns the screen.
@@ -744,7 +747,7 @@ fun GermanC1AppRoot(
                             adaptation = adaptation,
                             lastCoachDebrief = lastDebrief,
                             currentPriorityDe = priority,
-                            onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) },
+                            onOpenDebrief = { navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true } },
                             onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
@@ -859,7 +862,7 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             postSessionAdaptation = postSessionAdaptation,
-                            onOpenCoachDebrief = { navController.navigate(ROUTE_DEBRIEF) },
+                            onOpenCoachDebrief = { navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true } },
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
@@ -1170,7 +1173,7 @@ fun GermanC1AppRoot(
                         val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
                         val quietHoursEnd by viewModel.quietHoursEnd.collectAsStateWithLifecycle()
                         val storyAppContext = LocalContext.current.applicationContext
-                        val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository(storyAppContext) }
+                        val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
                             // (Profil, 29 Nov 2026 — device feedback.) The
                             // back control was a bare centred word
