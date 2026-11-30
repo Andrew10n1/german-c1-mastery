@@ -104,7 +104,7 @@ fun CoachHubScreen(
                 icon = AppIcon.CHEVRON_LEFT,
                 contentDescription = "Zurück zu Heute",
                 onClick = onBack,
-                size = 44.dp
+                size = 48.dp
             )
             Text(
                 text = "Zurück zu Heute",
