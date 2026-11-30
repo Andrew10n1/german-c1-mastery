@@ -31,6 +31,7 @@ class ExploreSavedResourceLaunchTest {
             sourceName = "Deutschlandfunk",
             url = "https://example.org/stadt-im-wandel",
             format = GermanResourceFormat.PODCAST,
+            podcastFeedId = "ldn",
             summaryDe = "Eine Reportage über die Stadt.",
             publishedAt = null,
             relatedSkills = emptySet(),
