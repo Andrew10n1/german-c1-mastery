@@ -47,37 +47,38 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Python 3.12
+      - name: Prepare portable Python 3.12
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
-          # actions/setup-python downloads Python successfully but its
-          # hosted-toolcache installation step fails on this self-hosted runner.
-          # Keep this installation self-contained under RUNNER_TEMP instead
-          # of depending on the runner's shared toolcache permissions.
+          # The runner service cannot install Python into the Windows toolcache
+          # or run the full installer (0x80070005). The embeddable distribution
+          # is a self-contained ZIP and needs no registry or machine-level writes.
           $pythonVersion = "3.12.10"
-          $pythonHome = Join-Path $env:RUNNER_TEMP "python-$pythonVersion"
-          $installer = Join-Path $env:RUNNER_TEMP "python-$pythonVersion-amd64.exe"
+          $pythonHome = Join-Path $env:RUNNER_TEMP "python-embed-$pythonVersion"
+          $archive = Join-Path $env:RUNNER_TEMP "python-$pythonVersion-embed-amd64.zip"
           $pythonExe = Join-Path $pythonHome "python.exe"
           if (-not (Test-Path $pythonExe)) {
-            Invoke-WebRequest -Uri "https://www.python.org/ftp/python/$pythonVersion/python-$pythonVersion-amd64.exe" -OutFile $installer
-            $arguments = @(
-              "/quiet",
-              "InstallAllUsers=0",
-              "Include_launcher=0",
-              "Include_test=0",
-              "Include_doc=0",
-              "Include_tcltk=0",
-              "Include_pip=1",
-              "PrependPath=0",
-              "Shortcuts=0",
-              "TargetDir=$pythonHome"
-            )
-            $process = Start-Process -FilePath $installer -ArgumentList $arguments -Wait -PassThru
-            if ($process.ExitCode -ne 0) { throw "Python installer exited with code $($process.ExitCode)." }
+            New-Item -ItemType Directory -Force -Path $pythonHome | Out-Null
+            Invoke-WebRequest -Uri "https://www.python.org/ftp/python/$pythonVersion/python-$pythonVersion-embed-amd64.zip" -OutFile $archive
+            Expand-Archive -LiteralPath $archive -DestinationPath $pythonHome -Force
           }
-          if (-not (Test-Path $pythonExe)) { throw "Python installation completed without python.exe at $pythonExe." }
+          $pth = Join-Path $pythonHome "python312._pth"
+          if (-not (Test-Path $pth)) { throw "Missing embedded Python path file: $pth." }
+          $pthLines = @(Get-Content $pth | Where-Object { $_ -ne "# import site" -and $_ -ne "import site" -and $_ -ne "Lib\site-packages" })
+          $pthLines += "Lib\site-packages"
+          $pthLines += "import site"
+          Set-Content -Path $pth -Value $pthLines -Encoding Ascii
+          $sitePackages = Join-Path $pythonHome "Lib\site-packages"
+          New-Item -ItemType Directory -Force -Path $sitePackages | Out-Null
+          $getPip = Join-Path $env:RUNNER_TEMP "get-pip.py"
+          Invoke-WebRequest -Uri "https://bootstrap.pypa.io/get-pip.py" -OutFile $getPip
+          & $pythonExe $getPip --disable-pip-version-check
+          if ($LASTEXITCODE -ne 0) { throw "Portable Python pip bootstrap failed with exit code $LASTEXITCODE." }
           & $pythonExe --version
+          & $pythonExe -m pip --version
+          Add-Content -Path $env:GITHUB_ENV -Value "SONARE_PYTHON=$pythonExe"
           Add-Content -Path $env:GITHUB_PATH -Value $pythonHome
+
       - name: Install Android SDK packages
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
         run: |
@@ -99,11 +100,11 @@ jobs:
 
       - name: Install screenshot comparison test dependency
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
-        run: python -m pip install --disable-pip-version-check "Pillow>=12.1"
+        run: '& $env:SONARE_PYTHON -m pip install --disable-pip-version-check "Pillow>=12.1"\n          if ($LASTEXITCODE -ne 0) { throw "Pillow install failed with exit code $LASTEXITCODE." }'
 
       - name: Test CI diagnostics and regression utilities
         shell: bash
-        run: python -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py && python scripts/test_ai_repair.py && python scripts/test_ci_diagnose.py && python scripts/test_benchmark_compare.py && python scripts/test_benchmark_normalize.py && python scripts/test_ai_evaluation_golden.py && python scripts/test_visual_regression.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
+        run: "$SONARE_PYTHON" -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py && \"$SONARE_PYTHON\" scripts/test_ai_repair.py && \"$SONARE_PYTHON\" scripts/test_ci_diagnose.py && \"$SONARE_PYTHON\" scripts/test_benchmark_compare.py && \"$SONARE_PYTHON\" scripts/test_benchmark_normalize.py && \"$SONARE_PYTHON\" scripts/test_ai_evaluation_golden.py && \"$SONARE_PYTHON\" scripts/test_visual_regression.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
         shell: bash
@@ -132,7 +133,7 @@ jobs:
       - name: Generate failure diagnosis
         if: always()
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
-        run: python scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
+        run: '& $env:SONARE_PYTHON scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest\n          if ($LASTEXITCODE -ne 0) { throw "CI diagnostic generation failed with exit code $LASTEXITCODE." }'
 
       - name: Upload CI diagnostics
         if: always()
