@@ -1398,6 +1398,33 @@ private fun ExploreStreamEntry(
             .clickable(onClick = onOpen)
             .padding(vertical = DsSpace.md)
     ) {
+        // Publisher imagery turns the stream into an editorial feed; a credited
+        // image is shown only when its attribution is present. The fallback is
+        // deliberately typographic, not a random decorative photo.
+        TopicImageWithCredit(
+            imageUrl = resource.imageUrl,
+            creditDe = resource.imageCreditDe,
+            creditUrl = resource.imageCreditUrl,
+            imageModifier = Modifier.height(148.dp),
+            contentDescription = resource.title,
+            fallback = {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(148.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(palette.elevatedSurface),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = resource.format.displayLabel().uppercase(),
+                        style = DsArticleTitle.copy(fontSize = 26.sp),
+                        color = palette.textPrimary
+                    )
+                }
+            }
+        )
+        Spacer(Modifier.height(DsSpace.sm))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
