@@ -339,7 +339,13 @@ private fun ExamSectionRunner(
     onAbort: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    var taskIndex by rememberSaveable(section.kind.name) { mutableStateOf(0) }
+    // N-A-13: the task cursor belongs to the SECTION, not to its kind. A paper
+    // may hold two sections of the same kind (e.g. two writing blocks); keying
+    // on kind.name carried the cursor from one into the other. The first task
+    // id identifies the section and keeps restoring across process death.
+    var taskIndex by rememberSaveable(section.tasks.firstOrNull()?.id ?: section.kind.name) {
+        mutableStateOf(0)
+    }
     // (Bug scan S-05, 29 Nov 2026.) The old fallback fell back to
     // section.tasks.first() on the same list — an empty task list crashed
     // composition with NoSuchElementException. A null task renders an empty
