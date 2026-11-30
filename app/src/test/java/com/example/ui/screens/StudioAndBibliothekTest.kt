@@ -151,6 +151,46 @@ class StudioAndBibliothekTest {
     }
 
     @Test
+    fun bibliothekExpandsSavedWordsAndSourcesWithoutChangingTheirOrder() {
+        val words = (1..13).map { index ->
+            word(
+                id = "w$index",
+                lemma = "Wort $index",
+                meaning = "Bedeutung $index",
+                sentence = "Beispielsatz Nummer $index.",
+                source = "Quelle $index"
+            )
+        }
+        val resources = (1..11).map { index ->
+            resource.copy(id = "res-$index", title = "Quelle $index")
+        }
+
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = words,
+                    savedResources = resources,
+                    dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
+        compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
+
+        compose.onNodeWithTag("library_words_expand").performClick()
+        compose.onNodeWithTag("library_word_w13").assertExists()
+
+        compose.onNodeWithTag("library_sources_expand").performClick()
+        compose.onNodeWithTag("library_source_res-11").assertExists()
+    }
+
+    @Test
     fun bibliothekDoesNotLabelStarterSourcesAsSaved() {
         compose.setContent {
             GermanC1Theme {
