@@ -108,7 +108,7 @@ internal fun ExploreHero(
 private val TopicPhotos = listOf(
     R.drawable.photo_disc_quedlinburg to "Jörg Blobelt · CC BY-SA 4.0",
     R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0",
-    R.drawable.photo_disc_munich to "Bahnfrend · CC BY-SA 4.0",
+    R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0",
     R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0"
 )
 
