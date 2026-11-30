@@ -88,7 +88,7 @@ internal fun ExploreHero(
         ) {
             Text("ENTDECKEN", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Deutschland,\nwie es gesprochen wird.",
+                text = "Geschichten,\nMenschen, Perspektiven.",
                 style = MaterialTheme.typography.displaySmall.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium,
