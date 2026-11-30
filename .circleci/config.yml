@@ -61,6 +61,13 @@ jobs:
               -Pkotlin.incremental=false \
               -Dorg.gradle.caching=false -Dorg.gradle.configuration-cache=false
       - run:
+          name: Emulator screenshots
+          no_output_timeout: 20m
+          command: bash scripts/ci-screens.sh sonare-ci-955e0c374a1ad6e6 || true
+      - store_artifacts:
+          path: /tmp/shots
+          destination: shots
+      - run:
           name: Report failure tail
           when: on_fail
           command: |
