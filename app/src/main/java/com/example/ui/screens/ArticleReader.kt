@@ -341,6 +341,17 @@ fun ArticleReaderOverlay(
             heroDomain = ready.resource.heroDomain
         )
     }
+    // Article-scoped identity and DataStore must be declared before any load/save
+    // effects that reference them. Kotlin local declarations are not forward-visible.
+    val context = LocalContext.current
+    // §13.1: bookmark + notes, persisted per article (DataStore).
+    val articleKey = when (state) {
+        is ArticleReaderUiState.Ready -> state.article.sourceUrl
+        is ArticleReaderUiState.Failed -> state.resource.url
+        else -> ""
+    }
+    val readerDataStore = context.readerDataStore
+    val scope = rememberCoroutineScope()
     // §13.1: adjustable reading text size, persisted across reader entries.
     // The load gate prevents the initial 100% default from overwriting a saved
     // preference before DataStore has returned it.
@@ -447,15 +458,6 @@ fun ArticleReaderOverlay(
             bottomPx <= scrollState.value
         }
     }
-    val context = LocalContext.current
-    // §13.1: bookmark + notes, persisted per article (DataStore).
-    val articleKey = when (state) {
-        is ArticleReaderUiState.Ready -> state.article.sourceUrl
-        is ArticleReaderUiState.Failed -> state.resource.url
-        else -> ""
-    }
-    val readerDataStore = context.readerDataStore
-    val scope = rememberCoroutineScope()
     // N-C-01: every direct read below is guarded against an unreadable
     // preferences file, so a corrupt DataStore degrades to defaults instead of
     // crashing the reader on open.
