@@ -192,7 +192,7 @@ class StudioAndBibliothekTest {
     }
 
     @Test
-    fun bibliothekSearchFiltersWordsByContextAndCanBeCleared() {
+    fun bibliothekSearchFiltersWordsByContext() {
         val words = (1..6).map { index ->
             word(
                 id = "search-$index",
