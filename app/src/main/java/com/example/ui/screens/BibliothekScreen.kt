@@ -95,8 +95,8 @@ fun BibliothekScreen(
     onExploreMore: () -> Unit,
     onRetry: () -> Unit = onExploreMore,
     modifier: Modifier = Modifier,
-    /** Opens the article/podcast a word was collected from (reader or player, in-app). */
-    onOpenWordSource: (sourceTitle: String, sourceUrl: String) -> Unit = { _, _ -> },
+    /** Opens the article/podcast a word was collected from, anchored at its sentence. */
+    onOpenWordSource: (sentence: String, sourceTitle: String, sourceUrl: String) -> Unit = { _, _, _ -> },
     starterResources: List<GermanLearningResource> = emptyList(),
     isLoading: Boolean = false,
     errorMessage: String? = null
@@ -276,7 +276,7 @@ private fun WordsWall(
     onReviewWords: () -> Unit,
     collections: List<LibraryCollection>,
     onCollectionsChange: (List<LibraryCollection>) -> Unit,
-    onOpenWordSource: (String, String) -> Unit,
+    onOpenWordSource: (String, String, String) -> Unit,
     activeCollection: LibraryCollection?,
     onActiveCollectionChange: (String?) -> Unit,
     onCreateCollection: () -> Unit
@@ -502,7 +502,7 @@ private fun WordEntry(
     collections: List<LibraryCollection>,
     onToggleCollection: (String) -> Unit,
     onCreateCollection: () -> Unit,
-    onOpenSource: (String, String) -> Unit
+    onOpenSource: (String, String, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
     val word = item.word
@@ -592,7 +592,7 @@ private fun WordEntry(
             }
             if (word.sourceUrl.isNotBlank()) {
                 TextButton(
-                    onClick = { onOpenSource(word.sourceTitle, word.sourceUrl) },
+                    onClick = { onOpenSource(word.contextSentence, word.sourceTitle, word.sourceUrl) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
                 ) {
                     Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)

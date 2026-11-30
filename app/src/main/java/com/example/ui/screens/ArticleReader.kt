@@ -393,62 +393,6 @@ fun ArticleReaderOverlay(
         onWordTapped(word, sentence, readyState?.article?.title.orEmpty(), readyState?.article?.sourceUrl)
     }
     val scrollState = rememberScrollState()
-    // Return-to-reading (30 Nov 2026, Instinct): the scroll offset is kept
-    // per article in DataStore, so leaving the reader for a word lookup, a
-    // break or the Bibliothek and coming back lands on the same line. The
-    // restore waits for the article body to be measured (maxValue > 0) and
-    // clamps to the current content height; the save polls cheaply while the
-    // reader is open and once more on close, so a process kill loses at most
-    // about a second of scrolling.
-    var positionRestored by remember(articleKey) { mutableStateOf(false) }
-    LaunchedEffect(articleKey) {
-        if (articleKey.isBlank()) return@LaunchedEffect
-        val saved = try {
-            readerDataStore.data.first()[ReaderPrefs.scrollPosition(articleKey)] ?: 0
-        } catch (error: IOException) {
-            0
-        }
-        if (saved > 0) {
-            snapshotFlow { scrollState.maxValue }.first { it > 0 }
-            scrollState.scrollTo(saved.coerceAtMost(scrollState.maxValue))
-        } else if (scrollState.value != 0) {
-            // A different article was open before: its offset is not this
-            // article's position, so start at the top before saving resumes.
-            scrollState.scrollTo(0)
-        }
-        positionRestored = true
-    }
-    LaunchedEffect(articleKey) {
-        if (articleKey.isBlank()) return@LaunchedEffect
-        var lastSaved = -1
-        while (true) {
-            delay(1200)
-            // Never write before the restore ran: the first poll would save
-            // offset 0 over the stored position and break return-to-reading.
-            val value = scrollState.value
-            if (positionRestored && value != lastSaved) {
-                lastSaved = value
-                try {
-                    readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = value }
-                } catch (error: IOException) {
-                    // A failed write loses the resume point, never the reader.
-                }
-            }
-        }
-    }
-    DisposableEffect(articleKey) {
-        onDispose {
-            if (articleKey.isNotBlank()) {
-                scope.launch {
-                    try {
-                        readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = scrollState.value }
-                    } catch (error: IOException) {
-                        // Same degradation as above.
-                    }
-                }
-            }
-        }
-    }
     // Honest reading progress (experience direction §03, further move 9):
     // paragraphs read / total paragraphs from the real article — never a
     // synthesised percentage. A paragraph counts once it has been read
@@ -513,6 +457,86 @@ fun ArticleReaderOverlay(
             val bounds = paragraphBounds[index] ?: return@count false
             val bottomPx = top + bounds.first + bounds.second
             bottomPx <= scrollState.value
+        }
+    }
+    // Return-to-reading (30 Nov 2026, Instinct): the scroll offset is kept
+    // per article in DataStore, so leaving the reader for a word lookup, a
+    // break or the Bibliothek and coming back lands on the same line. The
+    // restore waits for the article body to be measured (maxValue > 0) and
+    // clamps to the current content height; the save polls cheaply while the
+    // reader is open and once more on close, so a process kill loses at most
+    // about a second of scrolling.
+    var positionRestored by remember(articleKey) { mutableStateOf(false) }
+    LaunchedEffect(articleKey) {
+        if (articleKey.isBlank()) return@LaunchedEffect
+        // Word-source anchor (30 Nov 2026, Instinct): „Im Text öffnen“ lands on
+        // the sentence the word was collected from; that exact context outranks
+        // the saved reading position for this entry.
+        val anchorSentence = readyState?.highlightSentence?.trim().orEmpty()
+        if (anchorSentence.isNotEmpty()) {
+            val wanted = anchorSentence.replace(Regex("\\s+"), " ").lowercase().take(120)
+            val anchorIndex = articleParagraphs.indexOfFirst {
+                it.replace(Regex("\\s+"), " ").lowercase().contains(wanted)
+            }
+            if (anchorIndex >= 0) {
+                snapshotFlow { paragraphBounds[anchorIndex] }.first { it != null }
+                val bounds = paragraphBounds[anchorIndex]
+                val scrollCoords = scrollColumnCoords
+                val measureCoords = measureColumnCoords
+                if (bounds != null && scrollCoords != null && measureCoords != null) {
+                    val top = measureCoords.positionInRoot().y -
+                        scrollCoords.positionInRoot().y + scrollState.value
+                    val target = (top + bounds.first - 24f).toInt().coerceIn(0, scrollState.maxValue)
+                    scrollState.scrollTo(target)
+                }
+                positionRestored = true
+                return@LaunchedEffect
+            }
+        }
+        val saved = try {
+            readerDataStore.data.first()[ReaderPrefs.scrollPosition(articleKey)] ?: 0
+        } catch (error: IOException) {
+            0
+        }
+        if (saved > 0) {
+            snapshotFlow { scrollState.maxValue }.first { it > 0 }
+            scrollState.scrollTo(saved.coerceAtMost(scrollState.maxValue))
+        } else if (scrollState.value != 0) {
+            // A different article was open before: its offset is not this
+            // article's position, so start at the top before saving resumes.
+            scrollState.scrollTo(0)
+        }
+        positionRestored = true
+    }
+    LaunchedEffect(articleKey) {
+        if (articleKey.isBlank()) return@LaunchedEffect
+        var lastSaved = -1
+        while (true) {
+            delay(1200)
+            // Never write before the restore ran: the first poll would save
+            // offset 0 over the stored position and break return-to-reading.
+            val value = scrollState.value
+            if (positionRestored && value != lastSaved) {
+                lastSaved = value
+                try {
+                    readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = value }
+                } catch (error: IOException) {
+                    // A failed write loses the resume point, never the reader.
+                }
+            }
+        }
+    }
+    DisposableEffect(articleKey) {
+        onDispose {
+            if (articleKey.isNotBlank()) {
+                scope.launch {
+                    try {
+                        readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = scrollState.value }
+                    } catch (error: IOException) {
+                        // Same degradation as above.
+                    }
+                }
+            }
         }
     }
     // N-C-01: every direct read below is guarded against an unreadable

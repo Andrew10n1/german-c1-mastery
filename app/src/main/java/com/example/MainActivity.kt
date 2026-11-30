@@ -706,7 +706,7 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
-                            onOpenWordSource = { sourceTitle, sourceUrl ->
+                            onOpenWordSource = { wordSentence, sourceTitle, sourceUrl ->
                                 // Return the learner to the exact source context a word was
                                 // collected from. Prefer the live resource when the URL still
                                 // matches one (it carries format, feed id and playback routing);
@@ -716,7 +716,7 @@ fun GermanC1AppRoot(
                                     .firstOrNull { it.url == sourceUrl }
                                 if (live != null) {
                                     if (exploreOpenRoute(live) == ExploreOpenRoute.READER) {
-                                        viewModel.openNativeArticle(live)
+                                        viewModel.openNativeArticle(live, highlightSentence = wordSentence)
                                     } else {
                                         pendingExploreResource = live
                                         navigateTop(ROUTE_EXPLORE)
@@ -733,7 +733,8 @@ fun GermanC1AppRoot(
                                             publishedAt = null,
                                             relatedSkills = emptySet(),
                                             accessNoteDe = ""
-                                        )
+                                        ),
+                                        highlightSentence = wordSentence
                                     )
                                 }
                             },

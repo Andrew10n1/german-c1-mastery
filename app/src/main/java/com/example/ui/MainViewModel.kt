@@ -198,7 +198,9 @@ sealed interface ArticleReaderUiState {
     data class Ready(
         val article: com.example.data.resource.NativeArticle,
         val resource: GermanLearningResource,
-        val fromCache: Boolean = false
+        val fromCache: Boolean = false,
+        /** Sentence a saved word was collected from: the reader scrolls to it. */
+        val highlightSentence: String? = null
     ) : ArticleReaderUiState
     data class Failed(val message: String, val resource: GermanLearningResource) : ArticleReaderUiState
 }
@@ -894,7 +896,7 @@ class MainViewModel internal constructor(
     // Ignore late results when the learner opens a different article or dismisses the reader.
     private var articleRequestId = 0
 
-    fun openNativeArticle(resource: GermanLearningResource) {
+    fun openNativeArticle(resource: GermanLearningResource, highlightSentence: String? = null) {
         val requestId = ++articleRequestId
         _articleReaderState.value = ArticleReaderUiState.Loading(resource)
         viewModelScope.launch {
@@ -908,7 +910,7 @@ class MainViewModel internal constructor(
             }
             if (requestId != articleRequestId) return@launch
             _articleReaderState.value = result.fold(
-                onSuccess = { (article, fromCache) -> ArticleReaderUiState.Ready(article, resource, fromCache) },
+                onSuccess = { (article, fromCache) -> ArticleReaderUiState.Ready(article, resource, fromCache, highlightSentence) },
                 onFailure = {
                     ArticleReaderUiState.Failed(
                         it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
