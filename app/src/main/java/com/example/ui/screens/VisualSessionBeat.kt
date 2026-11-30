@@ -1844,26 +1844,18 @@ internal fun renderVisualProductionBeat(
 ) {
     val palette = LocalVibePalette.current
     beat.writingPrompt?.let { prompt ->
-        var originalDraft by remember(prompt.id) { mutableStateOf("") }
-        var revisedDraft by remember(prompt.id) { mutableStateOf("") }
-        var rewriteMode by remember(prompt.id) { mutableStateOf(false) }
-        var showModel by remember(prompt.id) { mutableStateOf(false) }
+        // Drafts and editing mode survive activity recreation. The prompt id
+        // is the save key, so selecting another prompt cannot inherit this text.
+        // Evaluation results are deliberately not saveable: they are non-primitive
+        // domain objects and the host remains the source of truth for feedback.
+        var originalDraft by rememberSaveable(prompt.id) { mutableStateOf("") }
+        var revisedDraft by rememberSaveable(prompt.id) { mutableStateOf("") }
+        var rewriteMode by rememberSaveable(prompt.id) { mutableStateOf(false) }
+        var showModel by rememberSaveable(prompt.id) { mutableStateOf(false) }
         var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         /** Saved once when the learner first enters independent revision. */
-        var firstDraftSaved by remember(prompt.id) { mutableStateOf(false) }
-
-        // Reset all writing-cycle state when a new prompt arrives, so a previous
-        // prompt's draft/result never leaks into a new writing beat.
-        LaunchedEffect(prompt.id) {
-            originalDraft = ""
-            revisedDraft = ""
-            rewriteMode = false
-            showModel = false
-            initialResult = null
-            revisionResult = null
-            firstDraftSaved = false
-        }
+        var firstDraftSaved by rememberSaveable(prompt.id) { mutableStateOf(false) }
 
         val activeText = if (rewriteMode) revisedDraft else originalDraft
         val wordCount = activeText.trim().split(Regex("\\s+")).count { it.isNotBlank() }
