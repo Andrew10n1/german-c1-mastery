@@ -427,7 +427,10 @@ class GeminiLiveVoiceController(
         val sessionToClose = liveSession
         liveSession = null
         scope.launch(Dispatchers.IO) {
+            // N-D-05: failures were invisible; log them so a session that could
+            // not be closed shows up in a log export.
             runCatching { sessionToClose?.close() }
+                .onFailure { Log.w(TAG, "Live session close failed", it) }
         }
         cleanupAudioHardware()
         isUserSpeaking = false
