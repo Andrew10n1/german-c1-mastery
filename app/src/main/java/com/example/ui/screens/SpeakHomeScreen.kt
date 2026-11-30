@@ -838,7 +838,9 @@ private fun NaturalnessCoachCard(
                                     val option = selected?.let { guidance.options.getOrNull(it) }
                                     if (source != null && option != null && !state.saving) {
                                         pendingTransferToSave = source
-                                        onSave(option, source)
+                                        // The original utterance is the review cue. The new
+                                        // transfer sentence only proves application in context.
+                                        onSave(option, state.utterance)
                                     }
                                 },
                                 enabled = draft != null && selected != null && !state.saving,

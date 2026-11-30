@@ -169,11 +169,12 @@ class PersonalVocabularyRepository(
     }
     /**
      * Corrective -> retest wiring for the naturalness coach (doc 1 §10): the
-     * learner's understandable-but-unnatural utterance is saved as a practice
-     * card whose FRONT is their own formulation and whose BACK is the chosen
-     * natural reformulation; the example carries the coach's new-scenario
-     * reuse prompt so a due card asks for production, not recognition. The
-     * existing SRS review schedule resurfaces it days later. Provenance is
+     * learner's understandable-but-unnatural utterance is the review cue;
+     * the selected natural reformulation is the expected German expression.
+     * The example carries the coach's new-scenario reuse prompt so a due card
+     * asks for production, not recognition. The separate transfer turn is
+     * required before saving but is not substituted for the original cue.
+     * The existing SRS review schedule resurfaces it days later. Provenance is
      * honestly labeled AI coaching, never a native-speaker or dictionary claim.
      */
     suspend fun saveCorrectiveExpression(
