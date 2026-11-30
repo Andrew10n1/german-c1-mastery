@@ -41,7 +41,7 @@ import com.example.ui.theme.SpectralReadingFamily
 
 /**
  * Heute cover (30 Nov 2026, Instinct, overhaul §4 HEUTE; UNVERIFIED until a
- * build installs): one full-bleed photograph, one serif headline, one action.
+ * build installs): one full-bleed photograph, one serif headline, one action, restrained wordmark.
  * Photo: Neues Schloss, Stuttgart, dusk, by Julian Herzog, CC BY 4.0 (credit
  * line shown on the cover; record in res/raw/credits.md §1). Presentation
  * only: every string and callback comes from CoachHomeScreen.
@@ -114,22 +114,9 @@ internal fun HeuteCover(
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
-                    text = "COACH",
+                    text = "LANGUAGES FOR REAL LIFE",
                     style = DsKickerStyle,
-                    color = ivory.copy(alpha = 0.9f),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onOpenCoach)
-                        .padding(horizontal = 10.dp, vertical = 14.dp)
-                )
-                Text(
-                    text = "PROFIL",
-                    style = DsKickerStyle,
-                    color = ivory.copy(alpha = 0.9f),
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onOpenProfile)
-                        .padding(start = 10.dp, top = 14.dp, bottom = 14.dp)
+                    color = ivory.copy(alpha = 0.72f)
                 )
             }
             Text(
@@ -139,7 +126,7 @@ internal fun HeuteCover(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(modifier = Modifier.height(188.dp))
+            Spacer(modifier = Modifier.height(150.dp))
             Text(
                 text = "$greeting  ·  ${eyebrow.uppercase()}",
                 style = DsKickerStyle,
@@ -171,11 +158,11 @@ internal fun HeuteCover(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(50))
+                    .clip(RoundedCornerShape(6.dp))
                     .background(brass)
                     .clickable(role = Role.Button, onClick = onAction)
                     .testTag("start_session_btn")
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
