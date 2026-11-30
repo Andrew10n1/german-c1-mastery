@@ -4,9 +4,23 @@
 
 The governing product spec is the **experience direction** ([`docs/design/experience-direction-2026-11-29.md`](docs/design/experience-direction-2026-11-29.md)): ten experiences — Today, Discover, Reading, Listen, Train, Speak, Write, Coach, Profile — under one quiet navigation. The master specification ([`docs/MASTER-SPEC.md`](docs/MASTER-SPEC.md)) is the requirements baseline; [traceability](docs/qa/master-spec-traceability.md) records verified implementation status.
 
-Five destinations: **Heute · Entdecken · Trainieren · Coach · Profil** (Üben was renamed Trainieren by the experience direction, 29 Nov 2026).
+Four primary destinations: **Heute · Entdecken · Studio · Bibliothek**. Coach, progress, profile and settings are contextual destinations, not competing tabs. Reading, listening, speaking and writing open from Studio; saved material lives in Bibliothek.
 
-## Status (29 Nov 2026)
+## Current status (30 Nov 2026)
+
+**Current branch:** `main`. The current shell has four destinations: Heute, Entdecken, Studio and Bibliothek. Coach and Profil are reached contextually from Heute; practice routes remain under Studio.
+
+**Sonare identity:** lowercase Sonare wordmark, the original flowing sound mark, Obsidian `#111214`, Graphite `#252528`, Editorial Paper `#EEE9DF`, Antique Gold `#D2A452`, Spectral + Plus Jakarta Sans + Space Grotesk. Paper remains a reading surface, not a second app-wide theme.
+
+**Experience changes on 30 Nov:** one-time welcome introduction (no questionnaire), separate Studio compositions, source-backed Bibliothek, placement redesign, exam-entry redesign, Premium page aligned to the actual exam entitlement, and reduced decorative glow/shimmer in primary actions. The existing learning engines and billing offers remain the data and action sources.
+
+**Verification status:** the latest Android CI attempts on the self-hosted runner fail during the “Use Android Studio SDK and Java 17” setup step. Gradle, unit tests and Android test compilation are skipped, so there is no new compile result. No current device screenshot review has been completed. Do not treat source edits or queued CI as visual approval.
+
+**Latest implementation commit:** `f2fbae7e9d25bf160264c5e49be34de7aa5a02b3`.
+
+---
+
+## Historical status snapshot (29 Nov 2026; frozen, not current)
 
 > **Status update (29 Nov 2026, ~14:30 CET, HEAD `c3ea05e6`):** Progress **65%**. Scores (out of 15, evidence-based): visual 11, consistency 12, pedagogy 11, content 9, interactive 11, media 11, eight-track 10, accessibility 11, performance 7, QA 10, release 5. **Deadline (fast plan): publishable on the Play Store by 20 Jan 2027** — lanes run in parallel; the DaF reviewer is OFF the launch path (launch at content 9/15 with automated checks, the reviewer lifts it in the first update); the hard floor is Google's 14-day closed test. **Palette DECIDED** 29 Nov 2026 ~14:26 CET: Antique Gold `#D2A452` on Obsidian `#111214`; amber `#E8A33D` superseded as the accent, lime `#D5FF55` out. **Taxonomy DECIDED** 29 Nov 2026 ~14:29 CET: add ADJEKTIV_NOMEN + VERB_ADVERB to `C1Pillar` (fixes the last unit-test error; the fix is with the 7-item coordinator). **Fux mascot:** redrawn in the soft fluffy 3D-plush style of the reference image the user sent; the user approved the plush style ~14:30 CET; the video + Compose rebuild is in progress, staged, and lands with the experience-direction staging. **Gaps + roadmap:** [gap-closure plan](docs/qa/gap-closure-plan-2026-11-29.md) (Phases 0–6) and [traceability](docs/qa/master-spec-traceability.md) (recount 39/64/0/16, 29 Nov 2026). **In flight:** the 7-item batch and the experience-direction implementation (all 10 sections + design system, 52 files staged 29 Nov 2026 ~14:27 CET, NOT pushed — landing is held until this docs push lands, to avoid parallel-push clobbers). The G1 transcript word-tap fix landed as `c3ea05e6` (up observed in the Main pass; new `WordTapGestureTest` unrun; the device re-run of `PodcastTranscriptPlayerDeviceTest` decides G1).
 
