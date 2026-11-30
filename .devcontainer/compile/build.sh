@@ -8,6 +8,12 @@ LOG=/tmp/gradle.log
 post() { curl -s -d "$1" "https://ntfy.sh/$TOPIC" >/dev/null || true; }
 trap 'post "CS SCRIPT EXIT $SHA rc=$?"' EXIT
 post "CS START $SHA $(pwd) $(whoami) $(nproc) cpu $(free -g | awk '/Mem/{print $2}')GB"
+if ! command -v java >/dev/null 2>&1; then
+  post "CS JAVA MISSING $SHA - installing OpenJDK 17"
+  sudo apt-get update -qq >/dev/null 2>&1
+  sudo apt-get install -y -qq openjdk-17-jdk-headless unzip zip curl git >/tmp/apt.log 2>&1 || { post "CS APT FAILED $SHA: $(tail -c 400 /tmp/apt.log)"; exit 1; }
+fi
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
 export ANDROID_HOME=$HOME/android-sdk ANDROID_SDK_ROOT=$HOME/android-sdk
 mkdir -p "$ANDROID_HOME/cmdline-tools"
 curl -sL -o /tmp/cmd.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
