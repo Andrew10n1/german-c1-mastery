@@ -79,6 +79,27 @@ object PodcastRssClient {
 
     val feeds: List<PodcastFeedSpec> = listOf(
         PodcastFeedSpec(
+            id = "dlfnova_history",
+            name = "Deutschlandfunk Nova · Eine Stunde History",
+            categoryDe = "Geschichte als erzählte Reportage",
+            rssUrl = "https://www.deutschlandfunknova.de/podcast/eine-stunde-history",
+            websiteUrl = "https://www.deutschlandfunknova.de/podcasts"
+        ),
+        PodcastFeedSpec(
+            id = "dlfnova_hielscher",
+            name = "Deutschlandfunk Nova · Hielscher oder Haase",
+            categoryDe = "Gespräch, Meinung und Humor",
+            rssUrl = "https://www.deutschlandfunknova.de/podcast/hielscher-oder-haase",
+            websiteUrl = "https://www.deutschlandfunknova.de/podcasts"
+        ),
+        PodcastFeedSpec(
+            id = "swr2_wissen",
+            name = "SWR2 Wissen",
+            categoryDe = "Wissenschaft für Erwachsene",
+            rssUrl = "https://www.swr.de/~rss/swr2/programm/podcast-swr2-wissen-100.xml",
+            websiteUrl = "https://www.swr.de/swr2/wissen/index.html"
+        ),
+        PodcastFeedSpec(
             id = "ams_moove",
             name = "auto motor und sport · Moove",
             categoryDe = "Antrieb, E-Mobilität & Fahrzeugtechnik",
@@ -137,7 +158,10 @@ object PodcastRssClient {
         "deutschland3000-feed" to "deutschland3000",
         "swr_wissen" to "swr_wissen",
         "tagesschau_100s" to "tagesschau_100s",
-        "dlf_der_tag" to "dlf_der_tag"
+        "dlf_der_tag" to "dlf_der_tag",
+        "dlfnova_history" to "dlfnova_history",
+        "dlfnova_hielscher" to "dlfnova_hielscher",
+        "swr2_wissen" to "swr2_wissen"
     )
 
     /** Resolve a catalog feed id to a playable spec, following known aliases. */

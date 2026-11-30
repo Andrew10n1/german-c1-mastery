@@ -777,6 +777,17 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.lg))
             }
 
+            // 30 Nov 2026: text-type sources open inside the app as well.
+            if (resource.format in setOf(
+                    GermanResourceFormat.ARTICLE,
+                    GermanResourceFormat.VISUAL_MAGAZINE,
+                    GermanResourceFormat.LEARNING_REFERENCE
+                )
+            ) {
+                com.example.ui.components.InAppWebArticle(url = resource.url, height = 520.dp)
+                Spacer(Modifier.height(DsSpace.lg))
+            }
+
             if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(

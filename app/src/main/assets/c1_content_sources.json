@@ -1,1083 +1,795 @@
 {
- "version": "1.6",
- "updated": "2026-11-26",
- "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds. Publisher pages are linked rather than copied; transcript and caption availability is tracked per episode/video.",
- "feeds": [
-  {
-   "id": "quarks",
-   "name": "Quarks",
-   "feedUrl": "https://www.quarks.de/feed/",
-   "allowedHosts": [
-    "quarks.de",
-    "www.quarks.de"
-   ],
-   "format": "VISUAL_MAGAZINE",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "VOCABULARY",
-    "GRAMMAR"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge. Artikelgrafiken und interaktive Elemente bleiben auf der Originalseite; Rechte pro Beitrag beachten.",
-   "roleDe": "Visueller Primäreinstieg",
-   "sessionUseDe": "Einen illustrierten Artikel beim Anbieter öffnen, das Konzept anhand der Originalgrafiken verstehen, Redemittel extrahieren und die Implikationen diskutieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "INFOGRAPHIC",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  },
-  {
-   "id": "zdfheute",
-   "name": "ZDFheute",
-   "feedUrl": "https://www.zdf.de/rss/zdf/nachrichten",
-   "allowedHosts": [
-    "zdf.de",
-    "www.zdf.de",
-    "zdfheute.de",
-    "www.zdfheute.de"
-   ],
-   "format": "VIDEO",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren",
-   "roleDe": "Nachrichtensprache & Aktualität",
-   "sessionUseDe": "Die Hauptmeldung verstehen, formale Nachrichtensprache lernen, das Geschehen zusammenfassen und dieselbe Meldung mit einer zweiten Quelle vergleichen."
-  },
-  {
-   "id": "zeit",
-   "name": "DIE ZEIT",
-   "feedUrl": "https://newsfeed.zeit.de/index",
-   "allowedHosts": [
-    "zeit.de",
-    "www.zeit.de",
-    "newsfeed.zeit.de"
-   ],
-   "format": "VISUAL_MAGAZINE",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig",
-   "roleDe": "C1-Lektüre & Argumentation",
-   "sessionUseDe": "Kommentare, Analysen und Reportagen lesen, die These des Autors bestimmen, Ton und Implikaturen erkennen und eine eigene Argumentation schreiben."
-  },
-  {
-   "id": "dw",
-   "name": "Deutsche Welle",
-   "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
-   "allowedHosts": [
-    "dw.com",
-    "www.dw.com",
-    "rss.dw.com"
-   ],
-   "format": "ARTICLE",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote",
-   "roleDe": "Nachrichten & Lernmedien",
-   "sessionUseDe": "Aktuelle Beiträge mit Sprachfokus nutzen, zentrale Aussagen identifizieren und den Wortschatz des Themas aktivieren."
-  },
-  {
-   "id": "tagesschau",
-   "name": "tagesschau",
-   "feedUrl": "https://www.tagesschau.de/xml/rss2/",
-   "allowedHosts": [
-    "tagesschau.de",
-    "www.tagesschau.de"
-   ],
-   "format": "ARTICLE",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Nachrichten der ARD (Live-RSS, geprüft 26.11.2026)",
-   "roleDe": "Tagesaktuelle Nachrichtensprache",
-   "sessionUseDe": "Die Hauptmeldung des Tages lesen, Kernaussagen und Zitate bestimmen und dieselbe Meldung als Hörtext mit der Video-Version vergleichen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "NEWS"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "deutschlandfunk",
-   "name": "Deutschlandfunk",
-   "feedUrl": "https://www.deutschlandfunk.de/nachrichten-100.rss",
-   "allowedHosts": [
-    "deutschlandfunk.de",
-    "www.deutschlandfunk.de"
-   ],
-   "format": "ARTICLE",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Hörfunknachrichten (Live-RSS, geprüft 26.11.2026)",
-   "roleDe": "Sachtext-Register & Hintergrund",
-   "sessionUseDe": "Einen Hintergrundbeitrag lesen, das Sachtext-Register mit Nachrichtensprache vergleichen und eine eigene Stellungnahme mit Redebeitrag verfassen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "NEWS"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "deutschland3000-feed",
-   "name": "Deutschland3000 mit Eva Schulz",
-   "feedUrl": "https://www.ndr.de/n-joy/podcast/podcast4504.xml",
-   "allowedHosts": [
-    "ndr.de",
-    "www.ndr.de"
-   ],
-   "format": "PODCAST",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "ARD-Seite und offizieller NDR-RSS geprüft (22.11.2026). Lange Folgen; kein Transkript bestätigt. Themen und Tempo je nach Gast unterschiedlich.",
-   "roleDe": "Alltagsgespräche · Erzählen und Nachfragen",
-   "sessionUseDe": "Drei bis acht Minuten hören, Füllwörter und Selbstkorrekturen erkennen, die Geschichte nacherzählen und eine natürliche Anschlussfrage beantworten.",
-   "sourceTags": [
-    "GENERAL_COLLOQUIAL"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "bpb-online-feed",
-   "name": "bpb · Neue Online-Angebote",
-   "feedUrl": "https://www.bpb.de/rss-feed/133223.rss",
-   "allowedHosts": [
-    "bpb.de",
-    "www.bpb.de"
-   ],
-   "format": "ARTICLE",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Muttersprachliches Deutsch. Allgemeiner bpb-Feed, nicht nur Grafiken. Originalseite mit Abbildungen und Lizenz pro Beitrag prüfen; keine pauschale CC-Lizenz für alle Inhalte.",
-   "roleDe": "Aktuelle politische Bildung · Original mit Abbildungen",
-   "sessionUseDe": "Einen passenden Originalbeitrag öffnen und Argumente mit Daten und Grafiken abgleichen. Rechte und Datum pro Beitrag beachten.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  },
-  {
-   "id": "fluter-feed",
-   "name": "fluter / bpb",
-   "feedUrl": "https://www.fluter.de/rss.xml",
-   "allowedHosts": [
-    "fluter.de",
-    "www.fluter.de"
-   ],
-   "format": "VISUAL_MAGAZINE",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Gesellschaftsartikel",
-   "roleDe": "Gesellschaftliche Themen lesen",
-   "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
-  },
-  {
-   "id": "tagesschau_100s",
-   "name": "tagesschau in 100 Sekunden",
-   "feedUrl": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
-   "allowedHosts": [
-    "tagesschau.de",
-    "www.tagesschau.de",
-    "download.tagesschau.de",
-    "tagesschau-progressive.ard-mcdn.de"
-   ],
-   "format": "NEWS_BRIEF",
-   "relatedSkills": [
-    "LISTENING",
-    "READING"
-   ],
-   "accessNoteDe": "Kostenfreier ARD-Podcast, URLs auf download.tagesschau.de",
-   "roleDe": "Nachrichtensprache im Kurzformat",
-   "sessionUseDe": "100 Sekundenblindhören, Kernfakten notieren, dann zweites Hören mit Transkript."
-  },
-  {
-   "id": "swr_wissen",
-   "name": "SWR Wissen",
-   "feedUrl": "https://www.swr.de/~rss/swrkultur/programm/podcast-swr-das-wissen-102.xml",
-   "allowedHosts": [
-    "swr.de",
-    "www.swr.de",
-    "media.swr.de"
-   ],
-   "format": "SCIENCE_TALK",
-   "relatedSkills": [
-    "LISTENING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenloser offizieller RSS-Feed mit direkten Audio-Enclosures. Ein veröffentlichtes Transkript ist nicht für jede Folge zugesichert; Folge und Manuskript einzeln prüfen.",
-   "roleDe": "Wissenschaftssprache erklärt",
-   "sessionUseDe": "Beitrag global verstehen, Fachbegriffe sammeln, erklärt lautsprechen."
-  },
-  {
-   "id": "dlf_der_tag",
-   "name": "Deutschlandfunk: Der Tag",
-   "feedUrl": "https://www.deutschlandfunk.de/podcast-104.xml",
-   "allowedHosts": [
-    "audio.deutschlandfunk.de",
-    "deutschlandfunk.de",
-    "www.deutschlandfunk.de"
-   ],
-   "format": "NEWS_ANALYSIS",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING"
-   ],
-   "accessNoteDe": "Kostenfreier DLF-Podcast",
-   "roleDe": "Analytische Argumentation",
-   "sessionUseDe": "Positionen des Tages diskutieren und eine eigene Stellungnahme begründen."
-  }
- ],
- "curatedResources": [
-  {
-   "id": "easy-german",
-   "title": "Easy German",
-   "url": "https://www.youtube.com/@EasyGerman",
-   "format": "VIDEO",
-   "summaryDe": "Authentische Gespräche, regionale Varianten und alltagsnahe Pragmatik.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Natürliche Alltagskonversation",
-   "sessionUseDe": "Umgangssprachliche Ausdrücke lernen, Reduktionen und Füllwörter beobachten, natürliche Formulierungen und Rhythmus nachsprechen."
-  },
-  {
-   "id": "arte",
-   "title": "ARTE",
-   "url": "https://www.arte.tv/de/",
-   "format": "VIDEO",
-   "summaryDe": "Dokumentationen zu Kultur, Gesellschaft, Wissenschaft und Kunst.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Visuelles Tiefenverständnis",
-   "sessionUseDe": "Dokumentationen folgen, komplexen Erklärungen folgen, Themenwortschatz aufbauen und längere mündliche Zusammenfassungen entwickeln."
-  },
-  {
-   "id": "zdf-terra-x",
-   "title": "ZDF / Terra X",
-   "url": "https://www.zdf.de/doku-wissen/terra-x-100",
-   "format": "VIDEO",
-   "summaryDe": "Visuelle Erklärungen zu Wissenschaft, Geschichte und Zusammenhängen.",
-   "relatedSkills": [
-    "LISTENING",
-    "VOCABULARY",
-    "READING"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Visuelles Tiefenverständnis",
-   "sessionUseDe": "Dokumentarisches Erzählen verfolgen, wissenschaftliche Konzepte sprachlich nachvollziehen und Inhalte in eigenen Worten wiedergeben."
-  },
-  {
-   "id": "zeit-magazin",
-   "title": "ZEITmagazin",
-   "url": "https://www.zeit.de/zeit-magazin/index",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Visueller Journalismus, Kultur und längere Lesestücke; teilweise kostenpflichtig.",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Ein Teil der Beiträge ist kostenpflichtig",
-   "roleDe": "C1-Lektüre & Reportage",
-   "sessionUseDe": "Longform-Reportagen lesen, Perspektive und Erzählhaltung analysieren und anspruchsvolle Ausdrücke sammeln."
-  },
-  {
-   "id": "dlf",
-   "title": "Deutschlandfunk",
-   "url": "https://www.deutschlandfunk.de/",
-   "format": "PODCAST",
-   "summaryDe": "Interviews, Hintergrund und differenzierte Debatten auf anspruchsvollem Sprachniveau.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Anspruchsvolles Hörverstehen & Diskussion",
-   "sessionUseDe": "Zuerst ohne Transkript hören, die Diskussion zusammenfassen, Argumente und Sprecherpositionen bestimmen und kritisch reagieren."
-  },
-  {
-   "id": "dw-lernen",
-   "title": "DW Deutsch Lernen",
-   "url": "https://learngerman.dw.com/de/",
-   "format": "LEARNING_REFERENCE",
-   "summaryDe": "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Gestufte Lernmedien",
-   "sessionUseDe": "Nach Niveau abgestufte Beiträge als Brücke zu ungefiltertem Material nutzen und gezielt Redemittel übernehmen."
-  },
-  {
-   "id": "grammis",
-   "title": "IDS grammis",
-   "url": "https://grammis.ids-mannheim.de/",
-   "format": "LEARNING_REFERENCE",
-   "summaryDe": "Wissenschaftlich fundierte Grammatikbeschreibungen des Deutschen.",
-   "relatedSkills": [
-    "GRAMMAR",
-    "WRITING"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Grammatik-Referenz",
-   "sessionUseDe": "Korpusbasierte Grammatikinformationen gezielt nachschlagen, wenn eine Struktur im Training unsicher bleibt."
-  },
-  {
-   "id": "duden",
-   "title": "Duden",
-   "url": "https://www.duden.de/",
-   "format": "LEARNING_REFERENCE",
-   "summaryDe": "Rechtschreibung, Wortbedeutungen und Gebrauchshinweise.",
-   "relatedSkills": [
-    "VOCABULARY",
-    "WRITING"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Wörterbuch-Referenz",
-   "sessionUseDe": "Bedeutung, Rechtschreibung und Gebrauch gezielt prüfen; Referenz, keine Lektion."
-  },
-  {
-   "id": "fluter",
-   "title": "fluter / bpb",
-   "url": "https://www.fluter.de/",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Kostenfreie junge Perspektiven auf Politik, Gesellschaft und Kultur.",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Gesellschaftliche Themen lesen",
-   "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
-  },
-  {
-   "id": "nachrichtenleicht",
-   "title": "Nachrichtenleicht",
-   "url": "https://www.nachrichtenleicht.de/",
-   "format": "ARTICLE",
-   "summaryDe": "Nachrichten in vereinfachter Sprache als zusätzliche Hör-/Lese-Stütze.",
-   "relatedSkills": [
-    "READING",
-    "LISTENING"
-   ],
-   "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
-   "roleDe": "Nachrichten in leichter Sprache",
-   "sessionUseDe": "Als Brücke zu ungefilterten Nachrichten lesen und denselben Inhalt anschließend in Standardsprache wiedergeben."
-  },
-  {
-   "id": "swr-landesschau-bw",
-   "title": "SWR Landesschau Baden-Württemberg",
-   "url": "https://www.swr.de/video/sendungen-a-z/landesschau-bw/index.html",
-   "format": "VIDEO",
-   "summaryDe": "Lokale Interviews und Gespräche am Arbeitsplatz: natürliche Antworten, regionale Wörter und unterschiedliche Sprechweisen. Nicht jeder Beitrag ist schwäbisch.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Videoseite geprüft; kein RSS bestätigt. Untertitel, regionale Verfügbarkeit und Verweildauer pro Beitrag prüfen. Moderation ist oft standardsprachlicher als die Interviews.",
-   "roleDe": "Alltag im Südwesten · Gespräche vor Ort",
-   "sessionUseDe": "Kurze Interviewpassagen oder Gespräche vor Ort auswählen. Reduktionen und neue Verben im Zusammenhang verstehen, in Standardsprache wiedergeben und eine passende Rückfrage formulieren.",
-   "sourceTags": [
-    "GENERAL_COLLOQUIAL",
-    "REGIONAL_SWABIAN"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "br-lohnt-sich-das",
-   "title": "BR · Lohnt sich das?",
-   "url": "https://www.youtube.com/@Lohntsichdas",
-   "format": "VIDEO",
-   "summaryDe": "Menschen sprechen über ihren Beruf, ihr Einkommen und ihr Leben. Sichtbare Handlungen stützen das Verstehen von Arbeitsverben; keine Mercedes-interne Fachsprache.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "YouTube-Kanal geprüft; kein Audio-RSS bestätigt. Mischung aus Reportage und spontanen Antworten. Untertitel pro Video prüfen, CC ist keine Genauigkeitsgarantie.",
-   "roleDe": "Arbeitsalltag · Menschen erklären ihren Beruf",
-   "sessionUseDe": "Eine Erklärung bei der Arbeit ansehen, Tätigkeitsverben und umgangssprachliche Wendungen unterscheiden und den Ablauf selbst erklären. Vorzugsweise technische Berufe auswählen.",
-   "sourceTags": [
-    "WORKPLACE_TECHNICAL",
-    "GENERAL_COLLOQUIAL"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "deutschland3000",
-   "title": "Deutschland3000 mit Eva Schulz",
-   "url": "https://www.ardsounds.de/sendung/deutschland3000-mit-eva-schulz/urn:ard:show:c2c6cf0ba1f70fe4/",
-   "format": "PODCAST",
-   "summaryDe": "Persönliche Interviews mit natürlicher Gesprächsführung: Füllwörter, Selbstkorrekturen und Anschlussfragen. Überwiegend überregional, nicht schwäbisch.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "ARD-Seite und offizieller NDR-RSS geprüft (22.11.2026). Lange Folgen; kein Transkript bestätigt. Themen und Tempo je nach Gast unterschiedlich.",
-   "roleDe": "Alltagsgespräche · Erzählen und Nachfragen",
-   "sessionUseDe": "Drei bis acht Minuten hören, Füllwörter und Selbstkorrekturen erkennen, die Geschichte nacherzählen und eine natürliche Anschlussfrage beantworten.",
-   "sourceTags": [
-    "GENERAL_COLLOQUIAL"
-   ],
-   "practiceTier": "CORE"
-  },
-  {
-   "id": "gemischtes-hack",
-   "title": "Gemischtes Hack · Umgangssprache im Hard-Mode",
-   "url": "https://open.spotify.com/show/7BTOsF2boKmlYr76BelijW",
-   "format": "PODCAST",
-   "summaryDe": "Schnelle lockere Gespräche mit Reduktionen, Slang und kulturellen Anspielungen. Zum Verstehen trainieren, nicht den Ton ungeprüft in Besprechungen übernehmen.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Spotify-Seite geprüft; Videofassung laut Anbieter exklusiv bei Spotify. Apple-Audioeintrag vorhanden, kein direktes RSS bestätigt. Konto, Wiedergabe, Werbung und aktuelle Fenster pro Plattform prüfen. Teils derbe oder erwachsene Inhalte; nicht schwäbisch.",
-   "roleDe": "Hard-Mode · Slang, schnelle Pointen und Ironie",
-   "sessionUseDe": "Eine kurze Passage mehrfach hören. Verkürzte Formen und Pointen entschlüsseln, neutrales Deutsch danebenstellen und sagen, in welchem beruflichen Kontext die Wendung unpassend wäre.",
-   "sourceTags": [
-    "GENERAL_COLLOQUIAL"
-   ],
-   "practiceTier": "HARD_MODE"
-  },
-  {
-   "id": "swr4-mundarthoerspiel",
-   "title": "SWR4 Mundarthörspiel · Dialekt in kleinen Dosen",
-   "url": "https://www.ardsounds.de/sendung/swr4-mundarthoerspiel/urn:ard:show:9cf4324f4d5f1701/",
-   "format": "PODCAST",
-   "summaryDe": "Gesprochene Mundart in inszenierten Hörspielszenen. Nur ausdrücklich schwäbische Folgen auswählen; das Gesamtangebot enthält auch andere Dialekte.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "ARD-Seite geprüft; kein direktes RSS oder Transkript bestätigt. Lange, gespielte Szenen statt realer Kollegengespräche. Verfügbarkeit pro Folge prüfen; die Schwarzwald-Ranger-Unterreihe endet laut Episodenseite 2026.",
-   "roleDe": "Kleine Dosis · Schwäbisches Hörverstehen",
-   "sessionUseDe": "Eine kurze ausdrücklich schwäbische Szene auswählen, erst die Situation erschließen, dann wenige Wendungen in neutrales Deutsch übertragen. Verstehen vor Dialektnachahmung; nicht alle Südwest-Dialekte gleichsetzen.",
-   "sourceTags": [
-    "REGIONAL_SWABIAN"
-   ],
-   "practiceTier": "SMALL_DOSE_REGIONAL"
-  },
-  {
-   "id": "bpb-zahlen-fakten",
-   "title": "bpb · Zahlen und Fakten",
-   "url": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Infografiken, Tabellen und erklärende Texte zu Gesellschaft, Europa und Wirtschaft. Originalgrafiken statt textreduzierter Kopien.",
-   "relatedSkills": [
-    "READING",
-    "SPEAKING",
-    "WRITING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Original beim Anbieter öffnen. Lizenz pro Beitrag prüfen: z. B. CC BY-NC-ND 3.0 DE, keine pauschale Lizenz für alle Inhalte. Datum und Quellen der Grafik beachten; umfangreiche oder kommerzielle Nutzung kann Erlaubnis erfordern.",
-   "roleDe": "Grafiken lesen · Aussagen belegen",
-   "sessionUseDe": "Eine Originalgrafik mit zugehörigem Text lesen. Zwei Werte vergleichen, einen Trend vorsichtig erklären und eine Schlussfolgerung benennen, die aus den Daten allein nicht folgt.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "INFOGRAPHIC",
-    "DATA_LITERACY"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70673/nutzungsbedingungen/"
-  },
-  {
-   "id": "destatis-visualisiert",
-   "title": "Destatis · Statistik visualisiert",
-   "url": "https://www.destatis.de/DE/Service/Statistik-Visualisiert/_inhalt.html",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: interaktive Diagramme, Karten, Bevölkerungspyramiden und Wirtschaftsindikatoren. Daten sprachlich erklären statt nur Zahlen vorlesen.",
-   "relatedSkills": [
-    "READING",
-    "SPEAKING",
-    "WRITING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Grafiken und Interaktionen auf der Originalseite ansehen. DL-DE-BY 2.0 gilt für GENESIS-Daten und Metadaten mit Quellen-, Lizenz- und Änderungshinweisen, nicht pauschal für alle Bilder, Karten oder eingebetteten Anwendungen.",
-   "roleDe": "Daten erklären · technische Argumentation",
-   "sessionUseDe": "Eine Visualisierung auswählen, Achsen, Zeitraum und Datenquelle benennen. Eine Entwicklung erklären, zwei mögliche Ursachen unterscheiden und Grenzen der Daten formulieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "INFOGRAPHIC",
-    "WORKPLACE_TECHNICAL",
-    "DATA_LITERACY"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.destatis.de/DE/Service/Impressum/copyright-genesis-online.html"
-  },
-  {
-   "id": "swr-handwerkskunst",
-   "title": "SWR · Handwerkskunst",
-   "url": "https://www.ardmediathek.de/sendung/handwerkskunst/Y3JpZDovL3N3ci5kZS8yNTA4MjkzNg",
-   "format": "VIDEO",
-   "summaryDe": "Muttersprachliches Deutsch: Handwerker zeigen sichtbare Arbeitsschritte, Werkzeuge und Materialien. Technische Verben werden durch reale Handlungen verständlich.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "UT beim Beispiel Metallgravur bestätigt, pro Film prüfen. Nur ausgewählte offizielle ARD-Einbettungen, privat/nichtkommerziell und ohne Playeränderungen. Keine freie Untertiteldatei bestätigt. Lange Filme sind nicht von der lokalen Ganzfolgen-ASR bis 10 Minuten abgedeckt.",
-   "roleDe": "Sichtbare Arbeitsabläufe · Fachverben",
-   "sessionUseDe": "Beim Anbieter eine kurze Passage ansehen. Werkzeuge und Arbeitsschritte benennen, die Reihenfolge mit Begründung erklären und eine natürliche Rückfrage zur Ausführung formulieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "WORKPLACE_TECHNICAL",
-    "VISUAL_PROCESS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.ardmediathek.de/nutzungsbedingungen"
-  },
-  {
-   "id": "br-radiowissen",
-   "title": "BR · Radiowissen",
-   "url": "https://www.br.de/radio/bayern2/sendungen/radiowissen/index.html",
-   "format": "PODCAST",
-   "summaryDe": "Muttersprachliches Deutsch: recherchierte Hörbeiträge über Wissenschaft, Geschichte und Kultur. Offizielle Manuskripte sind separat beim BR verlinkt, nicht automatisch zeitlich synchronisiert.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "SPEAKING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "BR-RSS unverändert/nichtkommerziell mit Quellenverweis; keine Archivierung oder Weitergabe des Feeds. Manuskripte nur über Original-Links, keine Massenkopie. Keine Transkript-Tags im geprüften RSS; Manuskript ist kein cue-synchrones Transkript.",
-   "roleDe": "Anspruchsvolles Hören · Text zum Nachprüfen",
-   "sessionUseDe": "Zuerst einen kurzen Abschnitt ohne Text hören, Hauptaussage und Begründung notieren. Das passende Originalmanuskript beim BR suchen, Verständnis prüfen und in eigenen Worten zusammenfassen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PUBLISHER_MANUSCRIPTS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.br.de/service/nutzungsbedingungen-rss-feeds-100.html",
-   "companionUrl": "https://www.br.de/radio/bayern2/service/manuskripte/radiowissen/index.html"
-  },
-  {
-   "id": "uba-infografiken",
-   "title": "Umweltbundesamt · Infografiken",
-   "url": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Schaubilder zu Produktlebenszyklen, Emissionen, Klima und Umwelt. Prozesse und Ursache-Wirkungs-Beziehungen anhand einer Grafik erklären.",
-   "relatedSkills": [
-    "READING",
-    "SPEAKING",
-    "WRITING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Originalgrafiken beim UBA öffnen. Für die Grafiken dieser Downloadsammlung erlaubt das UBA freie Verwendung unter Quellenangabe; keine pauschale Lizenz für alle UBA-Bilder. Datum und Datenstand je Grafik prüfen.",
-   "roleDe": "Visuelle Erklärung · Umwelt und Technik",
-   "sessionUseDe": "Eine Grafik auswählen, Systemgrenze und Einheit benennen, zwei Phasen vergleichen und eine Ursache-Wirkungs-Erklärung formulieren. Quellen- und Datenstand im Original mitlesen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "INFOGRAPHIC",
-    "DATA_LITERACY",
-    "WORKPLACE_TECHNICAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
-   "companionUrl": "https://www.umweltbundesamt.de/datenschutz-haftung-urheberrecht"
-  },
-  {
-   "id": "bundesbank-infografiken",
-   "title": "Bundesbank · Geld in Grafiken",
-   "url": "https://www.bundesbank.de/de/service/schule-und-bildung/unterrichtsmaterialien/grafiken-fuer-den-unterricht/infografiken-614180",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Infografiken aus Geld und Geldpolitik und ergänzende Animationsfilme. Wirtschaftsbegriffe an Abläufen und Diagrammen verstehen; fachlicher Inhalt ist nicht automatisch sprachliches C1.",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Originalgrafiken und Erklärfilme beim Anbieter öffnen. Bild-/Videorechte gesondert prüfen: Downloadangebote bedeuten keine pauschale Nachnutzung. Quelle Deutsche Bundesbank und ggf. Urheber nennen, soweit Nutzung erlaubt ist. Keine allgemeine Untertitelgarantie.",
-   "roleDe": "Grafiken erklären · Wirtschaftsdeutsch",
-   "sessionUseDe": "Eine Infografik mit dem passenden Erklärfilm vergleichen. Einen Geld- oder Zahlungsprozess in eigenen Worten erklären und eine präzise Frage zu einer Annahme formulieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "INFOGRAPHIC",
-    "DATA_LITERACY",
-    "VISUAL_PROCESS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-fuer-den-allgemeinen-gebrauch-der-website-763554",
-   "companionUrl": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/erklaerfilme-614042"
-  },
-  {
-   "id": "dlr-magazin",
-   "title": "DLRmagazin · Forschung sichtbar",
-   "url": "https://www.dlr.de/de/medien/publikationen/magazine",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Reich illustriertes Forschungsmagazin zu Luft- und Raumfahrt, Energie, Verkehr, Robotik und Digitalisierung. Deutsche Ausgabe wählen; Bilder stützen das technische Lesen.",
-   "relatedSkills": [
-    "READING",
-    "SPEAKING",
-    "WRITING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Originalausgabe beim DLR lesen. Rechte pro Text und Abbildung prüfen: gemischte Nachweise, teils alle Rechte vorbehalten. Ein CC-Hinweis an einem Bild lizenziert nicht das ganze Magazin. Keine eigene Bildkopie oder neue Transkriptzusage.",
-   "roleDe": "Beruf und Fachdeutsch · visuelle Forschung",
-   "sessionUseDe": "Eine technische Abbildung samt Text auswählen. Bauteile und Funktion beschreiben, ein Verfahren mit einer Alternative vergleichen und eine kurze sachliche Zusammenfassung schreiben.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "WORKPLACE_TECHNICAL",
-    "ILLUSTRATED_READING",
-    "VISUAL_PROCESS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180",
-   "companionUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180"
-  },
-  {
-   "id": "dhm-lemo",
-   "title": "LeMO · Geschichte in Bildern",
-   "url": "https://www.dhm.de/lemo/",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Deutsche Geschichte über Zeitstrahl, Fotografien, Objekte, Dokumente und Zeitzeugen. Bild und historische Darstellung gegeneinander lesen, nicht nur Jahreszahlen lernen.",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "SPEAKING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Originalobjekte mit Bildnachweisen ansehen. LeMO-Texte: nichtkommerzielle Nutzung mit Quellenverweis, zusätzliche CC-Hinweise pro Beitrag. DHM-Bildnutzung genehmigungspflichtig; keine pauschale freie Bildlizenz. Untertitel pro Medienobjekt prüfen.",
-   "roleDe": "Kultur und Immersion · historische Perspektiven",
-   "sessionUseDe": "Ein Foto oder Objekt und den Begleittext auswählen. Erst Beobachtung und Deutung trennen, dann die historische Perspektive erklären und eine offene Frage zur Quelle formulieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "CULTURE_IMMERSION",
-    "ILLUSTRATED_READING",
-    "PHOTO_DOCUMENTS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.dhm.de/lemo/projekt",
-   "companionUrl": "https://www.dhm.de/anfragen-zur-nutzung-von-bildmaterial/"
-  },
-  {
-   "id": "scinexx-wissen",
-   "title": "scinexx · Wissenschaft erklärt",
-   "url": "https://www.scinexx.de/",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Muttersprachliches Deutsch: Wissenschaftsnachrichten und Dossiers aus Naturwissenschaft, Technik, Energie und Umwelt mit Abbildungen. Anspruchsvollen Sachtext mit der Originaldarstellung verbinden.",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "SPEAKING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Originalseite mit Abbildungen öffnen. Keine offene Gesamt-Lizenz oder Nachdruckerlaubnis bestätigt; Bildnachweise und Rechte pro Beitrag beachten. Kein geprüfter Audio-RSS oder universelles Transkriptangebot für diese Karte.",
-   "roleDe": "Lesen und Sprachgefühl · Wissenschaftssprache",
-   "sessionUseDe": "Ein Dossier mit Abbildung lesen. Befund, mögliche Erklärung und Unsicherheit unterscheiden, typische Wissenschaftsformulierungen sammeln und einen knappen eigenen Absatz dazu schreiben.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "ILLUSTRATED_READING",
-    "WORKPLACE_TECHNICAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.scinexx.de/impressum/",
-   "companionUrl": "https://www.scinexx.de/ueber-uns/"
-  },
-  {
-   "id": "srf-einstein",
-   "title": "SRF · Einstein",
-   "url": "https://www.srf.ch/sendungen/einstein/einstein-sendungsportraet",
-   "format": "VIDEO",
-   "summaryDe": "Muttersprachliches Deutsch: Wissensreportagen mit Experimenten und sichtbaren Abläufen. Schweizer Standarddeutsch und je nach Passage Schweizerdeutsch; kein Ersatz für gezieltes Schwäbischtraining.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Beim Anbieter ansehen; regionale Rechte und UT pro Folge prüfen. SRF ermöglicht UT bei entsprechend ausgestrahlten Sendungen, keine Zusage für jede Folge. SRG nur privat/nichtkommerziell; offizielle Player unverändert und werbefrei. Keine Untertitelkopie. Lange Folgen überschreiten die 10-Minuten-Ganzfolgen-ASR.",
-   "roleDe": "Hören und Immersion · visuelle Wissenschaft",
-   "sessionUseDe": "Eine kurze Originalpassage ansehen. Das sichtbare Experiment erst beschreiben, dann seine Erklärung nacherzählen. Schweizer Varianten nur als solche notieren; Untertitel im Anbieterplayer prüfen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "CULTURE_IMMERSION",
-    "VISUAL_PROCESS",
-    "SWISS_GERMAN_VARIANTS"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.srgssr.ch/de/nutzungsbedingungen",
-   "companionUrl": "https://www.srf.ch/barrierefreiheit-sendungen-mit-untertiteln"
-  },
-  {
-   "id": "bva-klar-schreiben",
-   "title": "BVA · Klar und bürgernah schreiben",
-   "url": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.html",
-   "format": "LEARNING_REFERENCE",
-   "summaryDe": "Muttersprachliches Deutsch: Schreibwerkstatt anhand von Vorher-nachher-Tabellen: verständliche Wörter, klare Sätze und adressatengerechter Ton. Verwaltungsstil ist ein Register, kein allgemeines C1-Ideal.",
-   "relatedSkills": [
-    "WRITING",
-    "READING",
-    "GRAMMAR",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Original-PDF ansehen. Ältere 4. Auflage von 2002, laut BVA keine Neuauflage; keine aktuelle Rechtsauskunft. Alle Rechte vorbehalten, Vervielfältigung und Verbreitung mit Herausgebergenehmigung und Quelle. Kein Audio oder Transkript behauptet.",
-   "roleDe": "Schreiben und Verfeinern · Klarheit statt Amtsdeutsch",
-   "sessionUseDe": "Ein Vorher-nachher-Beispiel im Original vergleichen. Einen eigenen beruflichen Absatz klarer schreiben, ohne Inhalt oder Höflichkeit zu verlieren, und die Änderungen begründen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "WRITING_REFERENCE",
-    "BEFORE_AFTER"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.pdf?__blob=publicationFile&v=6",
-   "companionUrl": "https://www.bva.bund.de/SharedDocs/Downloads/DE/Oeffentlichkeitsarbeit/Buergernahe_Verwaltungssprache_BBB.pdf?__blob=publicationFile&v=6"
-  },
-  {
-   "sourceTags": [
-    "LEARNER_ADAPTED",
-    "PROVIDER_ORIGINAL",
-    "ILLUSTRATED_LEARNING"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://unternehmen.zeit-sprachen.de/impressum",
-   "id": "deutsch-perfekt-lesen",
-   "title": "Deutsch perfekt · Lesen",
-   "url": "https://www.deutsch-perfekt.com/deutsch-lesen",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Illustrierte Reportagen, Alltag und Kultur mit Worterklärungen. Lerntexte in drei Stufen; für C1 eher Schwer wählen.",
-   "relatedSkills": [
-    "READING",
-    "VOCABULARY",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Ausgewählte Webtexte und Gratis-Angebote neben kostenpflichtigem Magazin und Digital-Abo; Zugang je Beitrag prüfen, Gratis-Downloads können eine Anmeldung verlangen. Speziell für Lernende geschrieben, keine ungefilterte muttersprachliche Presse. Bilder und Texte urheberrechtlich geschützt; nur das Original öffnen, nichts übernehmen.",
-   "roleDe": "Visuelle Lernlektüre · Reportage und Wortschatz",
-   "sessionUseDe": "Ein Bild als Einstieg beschreiben, einen schweren Text mit Worterklärungen lesen und die Kernaussage in eigenen Worten zusammenfassen. Danach die Perspektive kurz schriftlich wechseln.",
-   "companionUrl": "https://www.deutsch-perfekt.com/deutsch-hoeren"
-  },
-  {
-   "sourceTags": [
-    "LEARNER_ADAPTED",
-    "PROVIDER_ORIGINAL",
-    "ILLUSTRATED_LEARNING"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://unternehmen.zeit-sprachen.de/impressum",
-   "id": "deutsch-perfekt-hoeren",
-   "title": "Deutsch perfekt · Hören",
-   "url": "https://www.deutsch-perfekt.com/deutsch-hoeren",
-   "format": "PODCAST",
-   "summaryDe": "Bebilderte Hörartikel und Dialoge mit Mitlesetext auf der Verlagsseite. Von Muttersprachlern gesprochen, für Lernende aufbereitet.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Ausgewählte Web-Hörtexte und Gratis-Angebote neben kostenpflichtigem Audiotrainer und Digital-Abo; Zugang je Beitrag prüfen, Gratis-Downloads können eine Anmeldung verlangen. Der Anbieter stellt bei seinen Hörtexten Audio und Mitlesetext bereit; kein universelles zeitcodiertes Transkript und keine native App-Integration zugesagt. Audio, Bilder und Texte bleiben im Originalplayer, keine Übernahme- oder offene Lizenz.",
-   "roleDe": "Hören mit Bild und Mitlesetext · Lernbrücke",
-   "sessionUseDe": "Erst das Bild beschreiben und einen kurzen Abschnitt ohne Text hören. Danach auf der Verlagsseite mitlesen, zwei natürliche Wendungen nachsprechen und die Szene selbst nacherzählen.",
-   "companionUrl": "https://www.deutsch-perfekt.com/deutsch-lesen"
-  },
-  {
-   "id": "rasenfunk",
-   "url": "https://rasenfunk.de/",
-   "relatedSkills": [
-    "LISTENING"
-   ],
-   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
-   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
-   "title": "Rasenfunk",
-   "format": "PODCAST",
-   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
-  },
-  {
-   "id": "ams_moove",
-   "url": "https://www.auto-motor-und-sport.de/podcast/",
-   "relatedSkills": [
-    "LISTENING"
-   ],
-   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
-   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
-   "title": "auto motor und sport Podcast",
-   "format": "PODCAST",
-   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
-  },
-  {
-   "id": "br_radiowissen",
-   "url": "https://www.br.de/radio/bayern2/programmkalender/radiowissen-100.html",
-   "relatedSkills": [
-    "LISTENING"
-   ],
-   "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
-   "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
-   "title": "BR Radiowissen",
-   "format": "PODCAST",
-   "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
-  },
-  {
-   "id": "dwds-wortlexikon",
-   "title": "DWDS · Digitales Wörterbuch",
-   "url": "https://www.dwds.de/",
-   "format": "LEARNING_REFERENCE",
-   "summaryDe": "Akademisches Wortörterbuch mit Etymologie, Kollokationen, Frequenz und Zitaten aus aktuellen Medien; Genauigkeit statt Ratgeber-Niveau.",
-   "relatedSkills": [
-    "VOCABULARY",
-    "WRITING",
-    "GRAMMAR"
-   ],
-   "accessNoteDe": "Kostenfrei und werbefrei, betrieben von der Berlin-Brandenburgischen Akademie der Wissenschaften. Texte und Verweisschnipsel urheberrechtlich geschützt; nur zitieren und im Original verlinken, nichts übernehmen. Alle Angaben stammen aus der Lexikographie, keine lernfertigen Übersetzungen.",
-   "roleDe": "Präzisionsnachschlag · Register und Kollokationen",
-   "sessionUseDe": "Ein neurales Wort aus der Sitzung nachschlagen, eine typische Kollokation und ein Zitat aus der Presse extrahieren und damit einen eigenen Satz auf C1-Niveau bilden.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "ACADEMIC"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.dwds.de/impressum"
-  },
-  {
-   "id": "dlf-nova",
-   "title": "Deutschlandfunk Nova",
-   "url": "https://www.deutschlandfunknova.de/podcasts",
-   "format": "PODCAST",
-   "summaryDe": "Junge Redaktion, Featuregeschichten und Alltagsthemen in klarer Standardsprache; Brücke zwischen Lerndialog und nativer Reportage.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "PRAGMATICS",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Podcasts und Artikel der öffentlich-rechtlichen Nova-Redaktion. Audio bleibt im Anbieterplayer, kein zeitcodiertes Transkript zugesagt; Beiträge und Bilder urheberrechtlich geschützt, nur das Original öffnen.",
-   "roleDe": "Native Hörreportage · Alltagspragmatik",
-   "sessionUseDe": "Eine kurze Featurefolge hören, die Kernaussage in zwei Sätzen zusammenfassen und eine im Audio gehörte Redewendung selbst auf eine neue Situation übertragen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.deutschlandfunknova.de/impressum"
-  },
-  {
-   "id": "hoerspielpark",
-   "title": "Hörspielpark",
-   "url": "https://www.hoerspielpark.de/",
-   "format": "PODCAST",
-   "summaryDe": "Kuratiertes Portal für deutschsprachige Hörspiele und Audiofeatures; Dialogdichte, Registerwechsel und Musikeinsatz wie in echter Unterhaltung.",
-   "relatedSkills": [
-    "LISTENING",
-    "SPEAKING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfreies Kuratierungsportal; die Hörspiele selbst liegen bei ARD und anderen Sendern und öffnen im jeweiligen Player. Keine native App-Integration und keine Transkripte zugesagt; Rechte bleiben bei den Produktionsanstalten, nur verlinken, nichts übernehmen.",
-   "roleDe": "Authentisches Hörspiel · Dialog und Szene",
-   "sessionUseDe": "Die ersten zehn Minuten eines Hörspiels hören, die Szene schildern, eine Dialogstelle nachsprechen und den Ausgang selbst voraussagen oder umschreiben.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.hoerspielpark.de/impressum"
-  },
-  {
-   "id": "planet-wissen",
-   "title": "Planet Wissen",
-   "url": "https://www.planet-wissen.de/",
-   "format": "VISUAL_MAGAZINE",
-   "summaryDe": "Wissensmagazin von SWR und WDR mit bebilderten Dossiers, Clips und Quiz zu Alltag, Natur, Technik und Gesellschaft.",
-   "relatedSkills": [
-    "READING",
-    "LISTENING",
-    "VOCABULARY",
-    "WRITING"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliche Dossiers und Videos der öffentlich-rechtlichen Redaktionen. Bilder und Videorechte liegen bei SWR/WDR und Dritten; Dossiers öffnen sich im Original, keine Übernahme oder pauschale Lizenz. Umfang je Beitrag unterschiedlich, Quiz teils mit Anmeldung.",
-   "roleDe": "Visuelles Wissensdossier · Lesen mit Grafik",
-   "sessionUseDe": "Ein Dossier überfliegen, eine Grafik beschreiben und die Hauptaussage eines Clips mündlich referieren; danach fünf Fachbegriffe aus dem Dossier definieren.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "ILLUSTRATED_LEARNING"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.planet-wissen.de/impressum102.html"
-  },
-  {
-   "id": "deutschland-de",
-   "title": "Deutschland.de",
-   "url": "https://www.deutschland.de/",
-   "format": "ARTICLE",
-   "summaryDe": "Auswärtiges Amt Magazin zu Gesellschaft, Arbeit, Wissenschaft und Kultur in Deutschland; mehrsprachig, Deutsch in professioneller Sachtextqualität.",
-   "relatedSkills": [
-    "READING",
-    "WRITING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenfrei zugängliches Magazin des Auswärtigen Amts; Sachtexte in gepflegtem offiziellem Deutsch. Alle Inhalte urheberrechtlich geschützt, nur das Original öffnen und zitieren; keine Übernahme, keine offene Lizenz zugesagt.",
-   "roleDe": "Amtlicher Sachtext · Gesellschaft und Arbeitswelt",
-   "sessionUseDe": "Einen Sachtext zur Arbeitswelt lesen, die zentrale These in drei Sätzen zusammenfassen und einen kurzen Kommentar im selben Register schreiben.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true,
-   "licenceUrl": "https://www.deutschland.de/impressum"
-  },
-  {
-   "id": "swr-das-wissen",
-   "title": "SWR Kultur · Das Wissen",
-   "url": "https://www.swr.de/swrkultur/programm/podcast-swr-das-wissen-102.html",
-   "format": "PODCAST",
-   "summaryDe": "Tägliche recherchierte Beiträge zu Wissenschaft, Gesundheit, Geschichte und Gesellschaft; die offizielle RSS-Folge enthält direkte Audio-Enclosures.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "SPEAKING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenlos. Audio über den offiziellen RSS-Feed; ein Manuskript oder Transkript muss pro Folge geprüft werden. Keine automatische Transkriptzusage.",
-   "roleDe": "Wissenschaftssprache · Hören und Einordnen",
-   "sessionUseDe": "Eine Folge zuerst ohne Text hören, Kernaussage und Belege notieren und anschließend nur ein tatsächlich veröffentlichtes Manuskript oder ein geprüftes Transkript zum Abgleich verwenden.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  },
-  {
-   "id": "dw-top-thema",
-   "title": "DW · Top-Thema mit Vokabeln",
-   "url": "https://learngerman.dw.com/de/deutsch-lernen/s-9095",
-   "format": "PODCAST",
-   "summaryDe": "Kurze Lernbeiträge mit Audio, Begleittext und Wortschatz; viele Episoden sind als B1 gekennzeichnet und eignen sich als Brücke zu ungekürztem C1-Material.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "VOCABULARY"
-   ],
-   "accessNoteDe": "Kostenloses DW-Lernangebot. Audio und Text sind auf der jeweiligen Originalseite zu prüfen; Episoden sind nicht automatisch C1-Niveau.",
-   "roleDe": "Gestuftes Hörverstehen · Themenwortschatz",
-   "sessionUseDe": "Eine kurze Folge zunächst ohne Text hören, anschließend mit dem DW-Begleittext prüfen und die Kernaussage in anspruchsvollerem eigenen Deutsch zusammenfassen.",
-   "sourceTags": [
-    "LEARNER_ADAPTED",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  },
-  {
-   "id": "zdf-global-politix",
-   "title": "ZDF · Global Politix",
-   "url": "https://www.zdf.de/explainer/auslandsjournal-global-politix-100",
-   "format": "VIDEO",
-   "summaryDe": "Visuelle Erklärvideos zu internationalen politischen und wirtschaftlichen Themen. Drei Videos sind in der App bereits mit geprüften deutschen Untertiteln hinterlegt.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "VOCABULARY",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenlos beim ZDF; Verfügbarkeit ist zeitlich begrenzt und Untertitel müssen pro Video geprüft werden. Nur als reviewed_transcript kuratierte Tracks werden in der App zum Lernen ausgespielt.",
-   "roleDe": "Visueller Erklärfilm · Argumente und Fachwortschatz",
-   "sessionUseDe": "Ein Video zuerst ohne Transkript ansehen, die These und Belege notieren und anschließend die in der App verfügbare geprüfte Untertitelspur zum gezielten Wortschatztraining nutzen.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL",
-    "VISUAL_EXPLAINER"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  },
-  {
-   "id": "dlf-kultur",
-   "title": "Deutschlandfunk Kultur · Podcasts und Sendungen",
-   "url": "https://www.deutschlandfunkkultur.de/",
-   "format": "PODCAST",
-   "summaryDe": "Anspruchsvolle Gespräche, Interviews und Debatten; ausgewählte Episodenseiten bieten begleitende Texte.",
-   "relatedSkills": [
-    "LISTENING",
-    "READING",
-    "SPEAKING",
-    "PRAGMATICS"
-   ],
-   "accessNoteDe": "Kostenlos beim Anbieter. Begleittext und exakte Audiofolge müssen pro Episode geprüft werden; ein direkter Audio-Link oder Transkript ist nicht für jede Sendung bestätigt.",
-   "roleDe": "Anspruchsvolle Debatte · Positionen und Register",
-   "sessionUseDe": "Eine passende Episode beim Anbieter auswählen, Sprecherpositionen und Belege festhalten und nur dann in der App mit Audio oder Transkript verknüpfen, wenn die Folge exakt zugeordnet und geprüft wurde.",
-   "sourceTags": [
-    "NATIVE_GERMAN",
-    "PROVIDER_ORIGINAL"
-   ],
-   "practiceTier": "CORE",
-   "preferOriginal": true
-  }
- ]
+  "version": "1.6",
+  "updated": "2026-11-26",
+  "note": "Online content sources for the adaptive controller. GermanLearningResourceDiscovery parses this asset and falls back to its built-in defaults when the asset is missing or invalid. externalListeningSources from c1_repo_bundle.json are merged at load time. Roles and session use per source follow the curriculum strategy: sources are the learning backbone with defined roles, not optional links. WS07-Kreuzreferenz 23 Nov 2026: alle Podcast-Feed-IDs der authenticMissions/mediaImmersionMissions sind jetzt hier gepflegt; Missions liefern KEIN eigenes Audio, der Player streamt Folgen aus diesen Live-RSS-Feeds. Publisher pages are linked rather than copied; transcript and caption availability is tracked per episode/video.",
+  "feeds": [
+    {
+      "id": "quarks",
+      "name": "Quarks",
+      "feedUrl": "https://www.quarks.de/feed/",
+      "allowedHosts": [
+        "quarks.de",
+        "www.quarks.de"
+      ],
+      "format": "VISUAL_MAGAZINE",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "VOCABULARY",
+        "GRAMMAR"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Wissensbeiträge. Artikelgrafiken und interaktive Elemente bleiben auf der Originalseite; Rechte pro Beitrag beachten.",
+      "roleDe": "Visueller Primäreinstieg",
+      "sessionUseDe": "Einen illustrierten Artikel beim Anbieter öffnen, das Konzept anhand der Originalgrafiken verstehen, Redemittel extrahieren und die Implikationen diskutieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "INFOGRAPHIC",
+        "PROVIDER_ORIGINAL"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true
+    },
+    {
+      "id": "zdfheute",
+      "name": "ZDFheute",
+      "feedUrl": "https://www.zdf.de/rss/zdf/nachrichten",
+      "allowedHosts": [
+        "zdf.de",
+        "www.zdf.de",
+        "zdfheute.de",
+        "www.zdfheute.de"
+      ],
+      "format": "VIDEO",
+      "relatedSkills": [
+        "LISTENING",
+        "READING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren",
+      "roleDe": "Nachrichtensprache & Aktualität",
+      "sessionUseDe": "Die Hauptmeldung verstehen, formale Nachrichtensprache lernen, das Geschehen zusammenfassen und dieselbe Meldung mit einer zweiten Quelle vergleichen."
+    },
+    {
+      "id": "dw",
+      "name": "Deutsche Welle",
+      "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
+      "allowedHosts": [
+        "dw.com",
+        "www.dw.com",
+        "rss.dw.com"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Nachrichten und Lernangebote",
+      "roleDe": "Nachrichten & Lernmedien",
+      "sessionUseDe": "Aktuelle Beiträge mit Sprachfokus nutzen, zentrale Aussagen identifizieren und den Wortschatz des Themas aktivieren."
+    },
+    {
+      "id": "tagesschau",
+      "name": "tagesschau",
+      "feedUrl": "https://www.tagesschau.de/xml/rss2/",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Nachrichten der ARD (Live-RSS, geprüft 26.11.2026)",
+      "roleDe": "Tagesaktuelle Nachrichtensprache",
+      "sessionUseDe": "Die Hauptmeldung des Tages lesen, Kernaussagen und Zitate bestimmen und dieselbe Meldung als Hörtext mit der Video-Version vergleichen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "practiceTier": "CORE"
+    },
+    {
+      "id": "deutschlandfunk",
+      "name": "Deutschlandfunk",
+      "feedUrl": "https://www.deutschlandfunk.de/nachrichten-100.rss",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Hörfunknachrichten (Live-RSS, geprüft 26.11.2026)",
+      "roleDe": "Sachtext-Register & Hintergrund",
+      "sessionUseDe": "Einen Hintergrundbeitrag lesen, das Sachtext-Register mit Nachrichtensprache vergleichen und eine eigene Stellungnahme mit Redebeitrag verfassen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "practiceTier": "CORE"
+    },
+    {
+      "id": "deutschland3000-feed",
+      "name": "Deutschland3000 mit Eva Schulz",
+      "feedUrl": "https://www.ndr.de/n-joy/podcast/podcast4504.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "www.ndr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "SPEAKING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "ARD-Seite und offizieller NDR-RSS geprüft (22.11.2026). Lange Folgen; kein Transkript bestätigt. Themen und Tempo je nach Gast unterschiedlich.",
+      "roleDe": "Alltagsgespräche · Erzählen und Nachfragen",
+      "sessionUseDe": "Drei bis acht Minuten hören, Füllwörter und Selbstkorrekturen erkennen, die Geschichte nacherzählen und eine natürliche Anschlussfrage beantworten.",
+      "sourceTags": [
+        "GENERAL_COLLOQUIAL"
+      ],
+      "practiceTier": "CORE"
+    },
+    {
+      "id": "bpb-online-feed",
+      "name": "bpb · Neue Online-Angebote",
+      "feedUrl": "https://www.bpb.de/rss-feed/133223.rss",
+      "allowedHosts": [
+        "bpb.de",
+        "www.bpb.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Muttersprachliches Deutsch. Allgemeiner bpb-Feed, nicht nur Grafiken. Originalseite mit Abbildungen und Lizenz pro Beitrag prüfen; keine pauschale CC-Lizenz für alle Inhalte.",
+      "roleDe": "Aktuelle politische Bildung · Original mit Abbildungen",
+      "sessionUseDe": "Einen passenden Originalbeitrag öffnen und Argumente mit Daten und Grafiken abgleichen. Rechte und Datum pro Beitrag beachten.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true
+    },
+    {
+      "id": "fluter-feed",
+      "name": "fluter / bpb",
+      "feedUrl": "https://www.fluter.de/rss.xml",
+      "allowedHosts": [
+        "fluter.de",
+        "www.fluter.de"
+      ],
+      "format": "VISUAL_MAGAZINE",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Gesellschaftsartikel",
+      "roleDe": "Gesellschaftliche Themen lesen",
+      "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
+    },
+    {
+      "id": "tagesschau_100s",
+      "name": "tagesschau in 100 Sekunden",
+      "feedUrl": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de",
+        "download.tagesschau.de",
+        "tagesschau-progressive.ard-mcdn.de"
+      ],
+      "format": "NEWS_BRIEF",
+      "relatedSkills": [
+        "LISTENING",
+        "READING"
+      ],
+      "accessNoteDe": "Kostenfreier ARD-Podcast, URLs auf download.tagesschau.de",
+      "roleDe": "Nachrichtensprache im Kurzformat",
+      "sessionUseDe": "100 Sekundenblindhören, Kernfakten notieren, dann zweites Hören mit Transkript."
+    },
+    {
+      "id": "swr_wissen",
+      "name": "SWR Wissen",
+      "feedUrl": "https://www.swr.de/~rss/swrkultur/programm/podcast-swr-das-wissen-102.xml",
+      "allowedHosts": [
+        "swr.de",
+        "www.swr.de",
+        "media.swr.de"
+      ],
+      "format": "SCIENCE_TALK",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenloser offizieller RSS-Feed mit direkten Audio-Enclosures. Ein veröffentlichtes Transkript ist nicht für jede Folge zugesichert; Folge und Manuskript einzeln prüfen.",
+      "roleDe": "Wissenschaftssprache erklärt",
+      "sessionUseDe": "Beitrag global verstehen, Fachbegriffe sammeln, erklärt lautsprechen."
+    },
+    {
+      "id": "dlf_der_tag",
+      "name": "Deutschlandfunk: Der Tag",
+      "feedUrl": "https://www.deutschlandfunk.de/podcast-104.xml",
+      "allowedHosts": [
+        "audio.deutschlandfunk.de",
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "NEWS_ANALYSIS",
+      "relatedSkills": [
+        "LISTENING",
+        "SPEAKING"
+      ],
+      "accessNoteDe": "Kostenfreier DLF-Podcast",
+      "roleDe": "Analytische Argumentation",
+      "sessionUseDe": "Positionen des Tages diskutieren und eine eigene Stellungnahme begründen."
+    },
+    {
+      "id": "tagesschau_wissen",
+      "name": "tagesschau · Wissen",
+      "feedUrl": "https://www.tagesschau.de/wissen/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Wissenschaft in klarem Nachrichtendeutsch",
+      "sessionUseDe": "Einen Artikel lesen, drei Fachbegriffe markieren und die Kernaussage in zwei Sätzen wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "tagesschau_inland",
+      "name": "tagesschau · Inland",
+      "feedUrl": "https://www.tagesschau.de/inland/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Politik und Gesellschaft",
+      "sessionUseDe": "Position und Gegenposition im Text finden und mit eigenen Worten zusammenfassen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "tagesschau_ausland",
+      "name": "tagesschau · Ausland",
+      "feedUrl": "https://www.tagesschau.de/ausland/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Internationale Politik",
+      "sessionUseDe": "Nachrichtenwortschatz sammeln und den Bericht mündlich nacherzählen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "tagesschau_wirtschaft",
+      "name": "tagesschau · Wirtschaft",
+      "feedUrl": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Wirtschaft und Arbeit",
+      "sessionUseDe": "Zahlen und Zusammenhänge im Text finden und Funktionsverbgefüge notieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "tagesschau_kultur",
+      "name": "tagesschau · Kultur",
+      "feedUrl": "https://www.tagesschau.de/kultur/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Kultur und Debatten",
+      "sessionUseDe": "Wertende Sprache erkennen und die Haltung des Textes benennen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "dlf_wissen",
+      "name": "Deutschlandfunk · Wissen",
+      "feedUrl": "https://www.deutschlandfunk.de/wissen-106.rss",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Forschung und Gesellschaft",
+      "sessionUseDe": "Abschnitte vorlesen lassen, Fachwortschatz sammeln und die These herausarbeiten.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ]
+    },
+    {
+      "id": "mdr_nachrichten",
+      "name": "MDR · Nachrichten",
+      "feedUrl": "https://www.mdr.de/nachrichten/index-rss.xml",
+      "allowedHosts": [
+        "mdr.de",
+        "www.mdr.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Regionale und überregionale Nachrichten",
+      "sessionUseDe": "Meldung lesen, Quelle und Aussage trennen, eine Anschlussfrage formulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ]
+    },
+    {
+      "id": "dlfnova_history",
+      "name": "Deutschlandfunk Nova · Eine Stunde History",
+      "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-history",
+      "allowedHosts": [
+        "deutschlandfunknova.de",
+        "www.deutschlandfunknova.de",
+        "podcast-mp3.dradio.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Geschichte als erzählte Reportage",
+      "sessionUseDe": "Zehn Minuten hören, Zeitangaben und Ursachen notieren, das Ereignis nacherzählen."
+    },
+    {
+      "id": "dlfnova_hielscher",
+      "name": "Deutschlandfunk Nova · Hielscher oder Haase",
+      "feedUrl": "https://www.deutschlandfunknova.de/podcast/hielscher-oder-haase",
+      "allowedHosts": [
+        "deutschlandfunknova.de",
+        "www.deutschlandfunknova.de",
+        "podcast-mp3.dradio.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "SPEAKING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Gespräch, Meinung, Humor",
+      "sessionUseDe": "Argumente beider Seiten sammeln und die eigene Position mündlich begründen."
+    },
+    {
+      "id": "swr2_wissen",
+      "name": "SWR2 Wissen",
+      "feedUrl": "https://www.swr.de/~rss/swr2/programm/podcast-swr2-wissen-100.xml",
+      "allowedHosts": [
+        "swr.de",
+        "www.swr.de",
+        "media.swr.de",
+        "swr-pd.ard-mcdn.de"
+      ],
+      "format": "SCIENCE_TALK",
+      "relatedSkills": [
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
+      "roleDe": "Wissenschaft für Erwachsene",
+      "sessionUseDe": "Eine Folge in Abschnitten hören, Fachbegriffe markieren, Kernthese zusammenfassen."
+    }
+  ],
+  "curatedResources": [
+    {
+      "id": "dw-lernen",
+      "title": "DW Deutsch Lernen",
+      "url": "https://learngerman.dw.com/de/",
+      "format": "LEARNING_REFERENCE",
+      "summaryDe": "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+      "roleDe": "Gestufte Lernmedien",
+      "sessionUseDe": "Nach Niveau abgestufte Beiträge als Brücke zu ungefiltertem Material nutzen und gezielt Redemittel übernehmen."
+    },
+    {
+      "id": "grammis",
+      "title": "IDS grammis",
+      "url": "https://grammis.ids-mannheim.de/",
+      "format": "LEARNING_REFERENCE",
+      "summaryDe": "Wissenschaftlich fundierte Grammatikbeschreibungen des Deutschen.",
+      "relatedSkills": [
+        "GRAMMAR",
+        "WRITING"
+      ],
+      "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+      "roleDe": "Grammatik-Referenz",
+      "sessionUseDe": "Korpusbasierte Grammatikinformationen gezielt nachschlagen, wenn eine Struktur im Training unsicher bleibt."
+    },
+    {
+      "id": "duden",
+      "title": "Duden",
+      "url": "https://www.duden.de/",
+      "format": "LEARNING_REFERENCE",
+      "summaryDe": "Rechtschreibung, Wortbedeutungen und Gebrauchshinweise.",
+      "relatedSkills": [
+        "VOCABULARY",
+        "WRITING"
+      ],
+      "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+      "roleDe": "Wörterbuch-Referenz",
+      "sessionUseDe": "Bedeutung, Rechtschreibung und Gebrauch gezielt prüfen; Referenz, keine Lektion."
+    },
+    {
+      "id": "fluter",
+      "title": "fluter / bpb",
+      "url": "https://www.fluter.de/",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Kostenfreie junge Perspektiven auf Politik, Gesellschaft und Kultur.",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+      "roleDe": "Gesellschaftliche Themen lesen",
+      "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
+    },
+    {
+      "id": "nachrichtenleicht",
+      "title": "Nachrichtenleicht",
+      "url": "https://www.nachrichtenleicht.de/",
+      "format": "ARTICLE",
+      "summaryDe": "Nachrichten in vereinfachter Sprache als zusätzliche Hör-/Lese-Stütze.",
+      "relatedSkills": [
+        "READING",
+        "LISTENING"
+      ],
+      "accessNoteDe": "Kostenfreie Ressourcen verfügbar",
+      "roleDe": "Nachrichten in leichter Sprache",
+      "sessionUseDe": "Als Brücke zu ungefilterten Nachrichten lesen und denselben Inhalt anschließend in Standardsprache wiedergeben."
+    },
+    {
+      "id": "bpb-zahlen-fakten",
+      "title": "bpb · Zahlen und Fakten",
+      "url": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Infografiken, Tabellen und erklärende Texte zu Gesellschaft, Europa und Wirtschaft. Originalgrafiken statt textreduzierter Kopien.",
+      "relatedSkills": [
+        "READING",
+        "SPEAKING",
+        "WRITING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Original beim Anbieter öffnen. Lizenz pro Beitrag prüfen: z. B. CC BY-NC-ND 3.0 DE, keine pauschale Lizenz für alle Inhalte. Datum und Quellen der Grafik beachten; umfangreiche oder kommerzielle Nutzung kann Erlaubnis erfordern.",
+      "roleDe": "Grafiken lesen · Aussagen belegen",
+      "sessionUseDe": "Eine Originalgrafik mit zugehörigem Text lesen. Zwei Werte vergleichen, einen Trend vorsichtig erklären und eine Schlussfolgerung benennen, die aus den Daten allein nicht folgt.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "INFOGRAPHIC",
+        "DATA_LITERACY"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.bpb.de/kurz-knapp/zahlen-und-fakten/europa/70673/nutzungsbedingungen/"
+    },
+    {
+      "id": "uba-infografiken",
+      "title": "Umweltbundesamt · Infografiken",
+      "url": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Schaubilder zu Produktlebenszyklen, Emissionen, Klima und Umwelt. Prozesse und Ursache-Wirkungs-Beziehungen anhand einer Grafik erklären.",
+      "relatedSkills": [
+        "READING",
+        "SPEAKING",
+        "WRITING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Originalgrafiken beim UBA öffnen. Für die Grafiken dieser Downloadsammlung erlaubt das UBA freie Verwendung unter Quellenangabe; keine pauschale Lizenz für alle UBA-Bilder. Datum und Datenstand je Grafik prüfen.",
+      "roleDe": "Visuelle Erklärung · Umwelt und Technik",
+      "sessionUseDe": "Eine Grafik auswählen, Systemgrenze und Einheit benennen, zwei Phasen vergleichen und eine Ursache-Wirkungs-Erklärung formulieren. Quellen- und Datenstand im Original mitlesen.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "INFOGRAPHIC",
+        "DATA_LITERACY",
+        "WORKPLACE_TECHNICAL"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.umweltbundesamt.de/presse/downloads/infografiken",
+      "companionUrl": "https://www.umweltbundesamt.de/datenschutz-haftung-urheberrecht"
+    },
+    {
+      "id": "bundesbank-infografiken",
+      "title": "Bundesbank · Geld in Grafiken",
+      "url": "https://www.bundesbank.de/de/service/schule-und-bildung/unterrichtsmaterialien/grafiken-fuer-den-unterricht/infografiken-614180",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Infografiken aus Geld und Geldpolitik und ergänzende Animationsfilme. Wirtschaftsbegriffe an Abläufen und Diagrammen verstehen; fachlicher Inhalt ist nicht automatisch sprachliches C1.",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "SPEAKING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Originalgrafiken und Erklärfilme beim Anbieter öffnen. Bild-/Videorechte gesondert prüfen: Downloadangebote bedeuten keine pauschale Nachnutzung. Quelle Deutsche Bundesbank und ggf. Urheber nennen, soweit Nutzung erlaubt ist. Keine allgemeine Untertitelgarantie.",
+      "roleDe": "Grafiken erklären · Wirtschaftsdeutsch",
+      "sessionUseDe": "Eine Infografik mit dem passenden Erklärfilm vergleichen. Einen Geld- oder Zahlungsprozess in eigenen Worten erklären und eine präzise Frage zu einer Annahme formulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "INFOGRAPHIC",
+        "DATA_LITERACY",
+        "VISUAL_PROCESS"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-fuer-den-allgemeinen-gebrauch-der-website-763554",
+      "companionUrl": "https://www.bundesbank.de/de/service/schule-und-bildung/erklaerfilme/erklaerfilme-614042"
+    },
+    {
+      "id": "dlr-magazin",
+      "title": "DLRmagazin · Forschung sichtbar",
+      "url": "https://www.dlr.de/de/medien/publikationen/magazine",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Reich illustriertes Forschungsmagazin zu Luft- und Raumfahrt, Energie, Verkehr, Robotik und Digitalisierung. Deutsche Ausgabe wählen; Bilder stützen das technische Lesen.",
+      "relatedSkills": [
+        "READING",
+        "SPEAKING",
+        "WRITING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Originalausgabe beim DLR lesen. Rechte pro Text und Abbildung prüfen: gemischte Nachweise, teils alle Rechte vorbehalten. Ein CC-Hinweis an einem Bild lizenziert nicht das ganze Magazin. Keine eigene Bildkopie oder neue Transkriptzusage.",
+      "roleDe": "Beruf und Fachdeutsch · visuelle Forschung",
+      "sessionUseDe": "Eine technische Abbildung samt Text auswählen. Bauteile und Funktion beschreiben, ein Verfahren mit einer Alternative vergleichen und eine kurze sachliche Zusammenfassung schreiben.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "WORKPLACE_TECHNICAL",
+        "ILLUSTRATED_READING",
+        "VISUAL_PROCESS"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180",
+      "companionUrl": "https://www.dlr.de/de/medien/publikationen/magazine/alle-magazine-webversion/dlrmagazin-180"
+    },
+    {
+      "id": "dhm-lemo",
+      "title": "LeMO · Geschichte in Bildern",
+      "url": "https://www.dhm.de/lemo/",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Deutsche Geschichte über Zeitstrahl, Fotografien, Objekte, Dokumente und Zeitzeugen. Bild und historische Darstellung gegeneinander lesen, nicht nur Jahreszahlen lernen.",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "SPEAKING",
+        "WRITING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Originalobjekte mit Bildnachweisen ansehen. LeMO-Texte: nichtkommerzielle Nutzung mit Quellenverweis, zusätzliche CC-Hinweise pro Beitrag. DHM-Bildnutzung genehmigungspflichtig; keine pauschale freie Bildlizenz. Untertitel pro Medienobjekt prüfen.",
+      "roleDe": "Kultur und Immersion · historische Perspektiven",
+      "sessionUseDe": "Ein Foto oder Objekt und den Begleittext auswählen. Erst Beobachtung und Deutung trennen, dann die historische Perspektive erklären und eine offene Frage zur Quelle formulieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "CULTURE_IMMERSION",
+        "ILLUSTRATED_READING",
+        "PHOTO_DOCUMENTS"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.dhm.de/lemo/projekt",
+      "companionUrl": "https://www.dhm.de/anfragen-zur-nutzung-von-bildmaterial/"
+    },
+    {
+      "id": "scinexx-wissen",
+      "title": "scinexx · Wissenschaft erklärt",
+      "url": "https://www.scinexx.de/",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Muttersprachliches Deutsch: Wissenschaftsnachrichten und Dossiers aus Naturwissenschaft, Technik, Energie und Umwelt mit Abbildungen. Anspruchsvollen Sachtext mit der Originaldarstellung verbinden.",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "SPEAKING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Originalseite mit Abbildungen öffnen. Keine offene Gesamt-Lizenz oder Nachdruckerlaubnis bestätigt; Bildnachweise und Rechte pro Beitrag beachten. Kein geprüfter Audio-RSS oder universelles Transkriptangebot für diese Karte.",
+      "roleDe": "Lesen und Sprachgefühl · Wissenschaftssprache",
+      "sessionUseDe": "Ein Dossier mit Abbildung lesen. Befund, mögliche Erklärung und Unsicherheit unterscheiden, typische Wissenschaftsformulierungen sammeln und einen knappen eigenen Absatz dazu schreiben.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "ILLUSTRATED_READING",
+        "WORKPLACE_TECHNICAL"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.scinexx.de/impressum/",
+      "companionUrl": "https://www.scinexx.de/ueber-uns/"
+    },
+    {
+      "sourceTags": [
+        "LEARNER_ADAPTED",
+        "PROVIDER_ORIGINAL",
+        "ILLUSTRATED_LEARNING"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://unternehmen.zeit-sprachen.de/impressum",
+      "id": "deutsch-perfekt-lesen",
+      "title": "Deutsch perfekt · Lesen",
+      "url": "https://www.deutsch-perfekt.com/deutsch-lesen",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Illustrierte Reportagen, Alltag und Kultur mit Worterklärungen. Lerntexte in drei Stufen; für C1 eher Schwer wählen.",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "WRITING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Ausgewählte Webtexte und Gratis-Angebote neben kostenpflichtigem Magazin und Digital-Abo; Zugang je Beitrag prüfen, Gratis-Downloads können eine Anmeldung verlangen. Speziell für Lernende geschrieben, keine ungefilterte muttersprachliche Presse. Bilder und Texte urheberrechtlich geschützt; nur das Original öffnen, nichts übernehmen.",
+      "roleDe": "Visuelle Lernlektüre · Reportage und Wortschatz",
+      "sessionUseDe": "Ein Bild als Einstieg beschreiben, einen schweren Text mit Worterklärungen lesen und die Kernaussage in eigenen Worten zusammenfassen. Danach die Perspektive kurz schriftlich wechseln.",
+      "companionUrl": "https://www.deutsch-perfekt.com/deutsch-hoeren"
+    },
+    {
+      "id": "rasenfunk",
+      "url": "https://rasenfunk.de/",
+      "relatedSkills": [
+        "LISTENING"
+      ],
+      "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
+      "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
+      "title": "Rasenfunk",
+      "format": "PODCAST",
+      "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+    },
+    {
+      "id": "ams_moove",
+      "url": "https://www.auto-motor-und-sport.de/podcast/",
+      "relatedSkills": [
+        "LISTENING"
+      ],
+      "roleDe": "Kuratierte Hörquelle für den Sprachalltag",
+      "sessionUseDe": "Kuratierte Folge auswählen, zweimal hören und Kernaussagen mündlich zusammenfassen.",
+      "title": "auto motor und sport Podcast",
+      "format": "PODCAST",
+      "summaryDe": "Nur Startseite verifiziert; Feed-URL bewusst NICHT angegeben, bis live geprüft (WS07 Kein-Fabrication-Regel)."
+    },
+    {
+      "id": "dwds-wortlexikon",
+      "title": "DWDS · Digitales Wörterbuch",
+      "url": "https://www.dwds.de/",
+      "format": "LEARNING_REFERENCE",
+      "summaryDe": "Akademisches Wortörterbuch mit Etymologie, Kollokationen, Frequenz und Zitaten aus aktuellen Medien; Genauigkeit statt Ratgeber-Niveau.",
+      "relatedSkills": [
+        "VOCABULARY",
+        "WRITING",
+        "GRAMMAR"
+      ],
+      "accessNoteDe": "Kostenfrei und werbefrei, betrieben von der Berlin-Brandenburgischen Akademie der Wissenschaften. Texte und Verweisschnipsel urheberrechtlich geschützt; nur zitieren und im Original verlinken, nichts übernehmen. Alle Angaben stammen aus der Lexikographie, keine lernfertigen Übersetzungen.",
+      "roleDe": "Präzisionsnachschlag · Register und Kollokationen",
+      "sessionUseDe": "Ein neurales Wort aus der Sitzung nachschlagen, eine typische Kollokation und ein Zitat aus der Presse extrahieren und damit einen eigenen Satz auf C1-Niveau bilden.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "ACADEMIC"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.dwds.de/impressum"
+    },
+    {
+      "id": "planet-wissen",
+      "title": "Planet Wissen",
+      "url": "https://www.planet-wissen.de/",
+      "format": "VISUAL_MAGAZINE",
+      "summaryDe": "Wissensmagazin von SWR und WDR mit bebilderten Dossiers, Clips und Quiz zu Alltag, Natur, Technik und Gesellschaft.",
+      "relatedSkills": [
+        "READING",
+        "LISTENING",
+        "VOCABULARY",
+        "WRITING"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliche Dossiers und Videos der öffentlich-rechtlichen Redaktionen. Bilder und Videorechte liegen bei SWR/WDR und Dritten; Dossiers öffnen sich im Original, keine Übernahme oder pauschale Lizenz. Umfang je Beitrag unterschiedlich, Quiz teils mit Anmeldung.",
+      "roleDe": "Visuelles Wissensdossier · Lesen mit Grafik",
+      "sessionUseDe": "Ein Dossier überfliegen, eine Grafik beschreiben und die Hauptaussage eines Clips mündlich referieren; danach fünf Fachbegriffe aus dem Dossier definieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL",
+        "ILLUSTRATED_LEARNING"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.planet-wissen.de/impressum102.html"
+    },
+    {
+      "id": "deutschland-de",
+      "title": "Deutschland.de",
+      "url": "https://www.deutschland.de/",
+      "format": "ARTICLE",
+      "summaryDe": "Auswärtiges Amt Magazin zu Gesellschaft, Arbeit, Wissenschaft und Kultur in Deutschland; mehrsprachig, Deutsch in professioneller Sachtextqualität.",
+      "relatedSkills": [
+        "READING",
+        "WRITING",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfrei zugängliches Magazin des Auswärtigen Amts; Sachtexte in gepflegtem offiziellem Deutsch. Alle Inhalte urheberrechtlich geschützt, nur das Original öffnen und zitieren; keine Übernahme, keine offene Lizenz zugesagt.",
+      "roleDe": "Amtlicher Sachtext · Gesellschaft und Arbeitswelt",
+      "sessionUseDe": "Einen Sachtext zur Arbeitswelt lesen, die zentrale These in drei Sätzen zusammenfassen und einen kurzen Kommentar im selben Register schreiben.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "PROVIDER_ORIGINAL"
+      ],
+      "practiceTier": "CORE",
+      "preferOriginal": true,
+      "licenceUrl": "https://www.deutschland.de/impressum"
+    }
+  ]
 }

@@ -172,15 +172,6 @@ object GermanLearningResourceDiscovery {
             accessNoteDe = "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren"
         ),
         ResourceFeed(
-            id = "zeit",
-            name = "DIE ZEIT",
-            feedUrl = "https://newsfeed.zeit.de/index",
-            allowedHosts = setOf("zeit.de", "www.zeit.de", "newsfeed.zeit.de"),
-            format = GermanResourceFormat.VISUAL_MAGAZINE,
-            relatedSkills = setOf(C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS),
-            accessNoteDe = "Ein Teil der Beiträge ist kostenpflichtig"
-        ),
-        ResourceFeed(
             id = "dw",
             name = "Deutsche Welle",
             feedUrl = "https://rss.dw.com/rdf/rss-de-top",
@@ -236,14 +227,6 @@ object GermanLearningResourceDiscovery {
             "Visuelle Erklärungen zu Wissenschaft, Geschichte und Zusammenhängen.",
             C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY, C1SkillDomain.READING,
             heroDomain = "SCIENCE_TECHNOLOGY"
-        ),
-        curated(
-            "zeit-magazin", "ZEITmagazin", "https://www.zeit.de/zeit-magazin/index",
-            GermanResourceFormat.VISUAL_MAGAZINE,
-            "Visueller Journalismus, Kultur und längere Lesestücke; teilweise kostenpflichtig.",
-            C1SkillDomain.READING, C1SkillDomain.WRITING, C1SkillDomain.PRAGMATICS,
-            access = "Ein Teil der Beiträge ist kostenpflichtig",
-            heroDomain = "POLITICS_SOCIETY"
         ),
         curated(
             "dlf", "Deutschlandfunk", "https://www.deutschlandfunk.de/",
