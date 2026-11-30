@@ -2,5 +2,8 @@
   "name": "sonare-compile-check",
   "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
   "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
   "postCreateCommand": "nohup bash .devcontainer/compile/build.sh > /tmp/build.out 2>&1 &"
 }
