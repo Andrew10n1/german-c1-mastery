@@ -9,7 +9,7 @@ The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also
 ## Baseline and status
 
 - [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
-- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026, updated 29 Nov 2026; Status-column recount at HEAD `373cb4f5`: IMPLEMENTED 38 / PARTIAL 62 / NOT ASSESSED 0 / VERIFIED 19; suite baseline at 27 Nov 2026 was 929 tests / 0 failures @ `291f323` — the 746-test figure was an older baseline).
+- [Master-spec traceability](qa/master-spec-traceability.md) — requirement-by-requirement implementation status with evidence; the authoritative "what is actually done" record (reconciled 26 Nov 2026, updated 30 Nov 2026; status recount 30 Nov 2026 over all 119 rows: IMPLEMENTED 60 / PARTIAL 43 / NOT ASSESSED 0 / VERIFIED 16 — the earlier 38/62/19 figure in this bullet described an older snapshot and is superseded; the last recorded full-suite baseline is 27 Nov 2026, 929 tests / 0 failures @ `291f323`).
 - [Content map](CONTENT_MAP.md) — source-read existence vs connection vs pedagogical integration for every content leg, with the 26 Nov audio/transcript verification results.
 
 > **Reconciliation (28 Nov 2026, updated for HEAD `7d41136b`):** the dated figures below are frozen at their
@@ -22,6 +22,22 @@ The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also
 > Still no full-suite run on `3ce0aa4` or later; the unit-test suite does **not** compile at this
 > HEAD (lane F fixed 269/270 sites at `a7ac5317`; 1 error remains, `VocabularySourcesTest.kt:48/53`
 > `col_ges_095`). CI is not running (minutes used up). Device verification remains pending.
+
+> **Update (30 Nov 2026, code HEAD `27eab8d1` plus the hardening pass in the working tree):** the
+> learner-facing shell changed. The dock is Heute / Entdecken / Studio / Bibliothek; Coach and
+> Profil open from Heute's masthead, and the new `StudioScreen` / `BibliothekScreen` carry the
+> practice rooms and the saved-word library. That is an owner order of 30 Nov 2026 and supersedes
+> MASTER-SPEC §05/§47.1 as written — reconciling the spec text is open, recorded in the
+> traceability dated note. Heute itself is the Exam Stage composition (`ExamStageHero`), and the
+> three other 30 Nov notes in the change log below record the AI-quiz option contract, the
+> `preferOriginal` in-app route and the 42-finding hardening pass (`withTimeout` budgets, workflow
+> variables, 48 dp targets, composition-time repository reads, midnight rollover, NaN and index
+> guards, transactional backup restore, reminder plural). Verification state at this point:
+> `npm run lint`, `npm test` (126) and `npm run build` pass; `:app:kspDebugKotlin` succeeds on the
+> hardened tree, so every referenced symbol resolves. The full Kotlin compile and the Android unit
+> suite were started on this 4-CPU / 8 GB workspace and did not complete, so **no Kotlin test
+> result exists for this tree**; there is no device pass and no rendered screenshot at a real size
+> for the new shell or the Exam Stage. CI has not run on these commits.
 
 ## Current state (27 Nov 2026)
 
@@ -64,6 +80,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 - [Premium immersive player/reader requirements](MASTER-SPEC.md#4720-premium-immersive-media-players-and-reader-experiences-owner-requirement) — signature-quality article, audio, video, and transcript experiences.
 - [Core product experience requirements](MASTER-SPEC.md#4721-product-experience-is-a-core-differentiator-and-non-negotiable-quality-bar) — premium UI/UX, visual-based and immersive learning, personalization, and product-wide acceptance gates.
 - [Owner visual direction reference](MASTER-SPEC.md#4722-owner-visual-direction-reference-premium-cinematic-editorial-across-the-entire-app) — cinematic premium editorial art direction applied across every app surface and state.
+- [Agent standard: the bar and each role's strategy](quality/AGENT-STANDARD.md) — the non-negotiable evidence bar, the verification ladder for this workspace (what each check proves, and its 8 GB limits), and what the AI, UI, engine, data, CI and docs roles each own, when they are done, and what they must avoid.
 
 - [App architecture](architecture/app-architecture.md) — app entry point, layers, and how UI, controller, repository, and persistence fit together.
 - [Content pipeline](content/content-pipeline.md) — curriculum assets, loaders, merging, and content authoring touchpoints.
@@ -91,6 +108,7 @@ One dated file per change; evidence in each reflects the tree at its commit, not
 - [Four-destination shell: Studio and Bibliothek](changes/2026-11-30-four-destination-studio-bibliothek.md) — dock reduced to Heute / Entdecken / Studio / Bibliothek; Coach and Profil move to the Heute masthead; new Studio (four skill rooms, distinct compositions) and Bibliothek (saved words with their sentence, saved sources, Lesesaal).
 - [Rights-protected sources keep an in-app route](changes/2026-11-30-prefer-original-in-app-route.md) — `preferOriginal` article-like sources no longer land in the native reader, which refuses them by contract; they open the in-app study card (curated description, word taps, "Original öffnen (extern)"), and the card label reads "Lernkarte". Pinned by a Kotlin routing test and by `check_prefer_original_route` in `scripts/repo_consistency_check.py`; the Kotlin test was not executed here (the Android unit-test compile did not finish within ten minutes on this workspace).
 - [AI quiz validation and CI evidence](changes/2026-11-30-ai-quiz-validation-and-ci-evidence.md) — AI quiz validation uses one named option count shared by the validator and the persisted entity (an earlier "at least two" relaxation was reverted because the gate and the four-column entity require exactly four); PCM sample width, transcript hour parsing and per-tier discrimination bounds are derived from their inputs; `ai-repair` and `device-smoke` no longer hide a failed log capture or a failing smoke test; full compile and tests did not run on the 8 GB workspace.
+- [Bug-scan hardening: P1 timeouts, screens, components, data, workflows](changes/2026-11-30-bug-scan-p1-p2-hardening.md) — 42-finding scan: three outer `withTimeout` wrappers that discarded the provider's own error budget removed; report/chip/dialog busy and touch targets; composition-time repository reads hoisted; midnight rollover, zero-goal NaN and `floorMod` index guards; transactional backup restore; reminder plural; workflow variable and release-bundle fixes; per-item verification state recorded.
 
 26 Nov 2026:
 - [Media & immersion](changes/2026-11-26-media-immersion.md) — tagesschau/Deutschlandfunk feeds for Explore + daily session, immersive reader, sentence translation + TTS, transcript auto-follow (commits `67f1091`…`bba2bca`).
