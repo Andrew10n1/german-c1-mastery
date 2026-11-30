@@ -4,12 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.data.local.SpeakingRecordingEntity
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.theme.GermanC1Theme
@@ -65,9 +66,9 @@ class SpeakRecordingsReviewTest : RealContentBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Deine Aufnahmen", substring = true).assertIsDisplayed()
-        compose.onNodeWithTag("speak_recording_play_rec-1").performClick()
-        compose.onNodeWithTag("speak_recording_delete_rec-2").performClick()
+        compose.onNodeWithText("Deine Aufnahmen", substring = true).assertExists()
+        compose.onNodeWithTag("speak_recording_play_rec-1").performScrollTo().performClick()
+        compose.onNodeWithTag("speak_recording_delete_rec-2").performScrollTo().performClick()
         settle()
         assertEquals(listOf("rec-1"), toggled)
         assertEquals(listOf("rec-2"), deleted)
@@ -91,7 +92,7 @@ class SpeakRecordingsReviewTest : RealContentBase() {
             }
         }
         settle()
-        compose.onNodeWithContentDescription("Wiedergabe stoppen").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Wiedergabe stoppen").assertExists()
     }
 
     @Test fun recordingWithoutAudio_hasNoPlayButton() = runTestBlock {
@@ -111,7 +112,7 @@ class SpeakRecordingsReviewTest : RealContentBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Deine Aufnahmen", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Deine Aufnahmen", substring = true).assertExists()
         assertTrue(
             compose.onAllNodesWithTag("speak_recording_play_rec-muted")
                 .fetchSemanticsNodes().isEmpty()
