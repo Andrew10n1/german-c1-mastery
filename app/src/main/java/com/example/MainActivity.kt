@@ -292,6 +292,10 @@ fun GermanC1AppRoot(
     // check above never hid the dock over them — a tap meant for the card
     // could land on Coach. ExploreScreen reports overlay state up.
     var exploreOverlayOpen by remember { mutableStateOf(false) }
+    // One-shot handoff when a saved source is opened from Bibliothek.
+    var pendingExploreResource by remember {
+        mutableStateOf<com.example.data.resource.GermanLearningResource?>(null)
+    }
     // (§10 nav vanishes inside experiences, 29 Nov 2026.) The article
     // reader is not a route either — it is an overlay rendered from
     // viewModel.articleReaderState in the Explore and session composables
@@ -569,6 +573,8 @@ fun GermanC1AppRoot(
                             interestTopics = contentInterests,
                             onRefresh = viewModel::refreshExploreResources,
                             onOverlayOpenChange = { exploreOverlayOpen = it },
+                            resourceToOpen = pendingExploreResource,
+                            onResourceOpenConsumed = { pendingExploreResource = null },
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
                             onToggleCompleted = viewModel::toggleResourceCompleted,
@@ -657,6 +663,7 @@ fun GermanC1AppRoot(
                                 if (exploreOpenRoute(resource) == ExploreOpenRoute.READER) {
                                     viewModel.openNativeArticle(resource)
                                 } else {
+                                    pendingExploreResource = resource
                                     navigateTop(ROUTE_EXPLORE)
                                 }
                             },

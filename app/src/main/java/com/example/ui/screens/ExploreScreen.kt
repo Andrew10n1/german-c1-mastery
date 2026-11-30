@@ -200,6 +200,9 @@ fun ExploreScreen(
     // (study card, audio sheet, article reader) is open, so the host can
     // hide the dock over these focus surfaces.
     onOverlayOpenChange: (Boolean) -> Unit = {},
+    /** Resource selected in Bibliothek; opened once after Entdecken is composed. */
+    resourceToOpen: GermanLearningResource? = null,
+    onResourceOpenConsumed: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -284,6 +287,18 @@ fun ExploreScreen(
             ExploreOpenRoute.READER -> onOpenArticle(resource)
             ExploreOpenRoute.EXTERNAL -> uriHandler.openUri(resource.url)
         }
+    }
+
+    // A saved source should open itself, not merely send the learner to the
+    // catalogue. Clear stale filters and select its category before opening
+    // the same in-app surface used by a tap on the Entdecken feed.
+    LaunchedEffect(resourceToOpen?.url) {
+        val pending = resourceToOpen ?: return@LaunchedEffect
+        selectedTab = exploreCategoryFor(pending.format)
+        selectedTopic = null
+        selectedSource = null
+        openResource(pending)
+        onResourceOpenConsumed()
     }
 
     AmbientVibeBackdrop(modifier = modifier) {
