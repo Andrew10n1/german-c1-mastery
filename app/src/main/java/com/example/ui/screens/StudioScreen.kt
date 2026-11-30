@@ -227,32 +227,52 @@ fun StudioScreen(
             }
         }
 
-        Spacer(Modifier.height(8.dp))
-        Text(text = "WERKZEUGE", style = DsKickerStyle, color = palette.textSecondary)
-        Column {
-            ToolRow(
-                title = "Wiederholung",
-                detail = if (dueReviews > 0) {
-                    "$dueReviews Karten fällig · ${savedWords} gesammelt"
-                } else {
-                    "Nichts fällig · ${savedWords} Wörter gesammelt"
-                },
-                onClick = onReviewDue,
-                testTag = "studio_tool_review"
-            )
-            ToolRow(
-                title = "Prüfung",
-                detail = "Goethe C1-Modelltest mit Bewertung",
-                onClick = onOpenExam,
-                testTag = "studio_tool_exam"
-            )
-            ToolRow(
-                title = "Lehrwerk",
-                detail = "Alle Module, Aufgaben und Kollokationen",
-                onClick = onOpenCurriculum,
-                testTag = "studio_tool_curriculum"
-            )
+        // Utility routes remain available, but are reduced to a compact studio index.
+        Spacer(Modifier.height(2.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(palette.cardSurface)
+                    .clickable(role = Role.Button, onClick = onReviewDue)
+                    .testTag("studio_tool_review")
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text("WIEDERHOLEN", style = DsKickerStyle, color = palette.goldAccent)
+                Text(
+                    if (dueReviews > 0) "$dueReviews fällig" else "$savedWords gesammelt",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.textPrimary
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(palette.cardSurface)
+                    .clickable(role = Role.Button, onClick = onOpenExam)
+                    .testTag("studio_tool_exam")
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text("PRÜFUNG", style = DsKickerStyle, color = palette.goldAccent)
+                Text("Goethe C1", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
+            }
         }
+        Text(
+            text = "Alle Module und Aufgaben öffnen →",
+            style = MaterialTheme.typography.labelLarge,
+            color = palette.textSecondary,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button, onClick = onOpenCurriculum)
+                .testTag("studio_tool_curriculum")
+                .padding(vertical = 14.dp)
+        )
     }
 }
 
