@@ -81,7 +81,8 @@ jobs:
             adb shell uiautomator dump /sdcard/player2_ui.xml
             adb pull /sdcard/player2_ui.xml emulator-shots/player2_ui.xml
             python3 tools/emulator/route_verdict.py
-            adb shell dumpsys activity top | head -80 > emulator-shots/top_activity.txt || true
+            adb shell dumpsys activity top > "$RUNNER_TEMP/top_activity.txt"
+            head -80 "$RUNNER_TEMP/top_activity.txt" > emulator-shots/top_activity.txt
             # Beat-walk probe: tap Weiter through the next beats, dump each, so a
             # player-wide blank is distinguished from a beat-specific blank.
             python3 tools/emulator/tap_text.py emulator-shots/player2_ui.xml "Weiter" weiter_1
@@ -130,7 +131,13 @@ jobs:
             # decoder/player progress, not audible sound, and not generated TTS.
             # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
             set +e
-            TEST_EXIT=0; ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace; TEST_EXIT=$?; adb logcat -d > emulator-shots/logcat_tail.txt || true; exit $TEST_EXIT
+            TEST_EXIT=0
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace
+            TEST_EXIT=$?
+            if ! adb logcat -d > emulator-shots/logcat_tail.txt; then
+              echo "::warning::adb logcat capture failed; the test exit code stays authoritative"
+            fi
+            exit $TEST_EXIT
 
       - name: Upload emulator evidence
         if: always()

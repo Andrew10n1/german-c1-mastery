@@ -253,7 +253,7 @@ object PsychometricMathEngine {
         val tier = difficultyTier.coerceIn(1, 4)
         // Fitted per-tier discriminations take precedence. They are fitted per whole tier;
         // fractional difficulties interpolate them in probabilityAtDifficulty.
-        if (discriminations.size == 4 && discriminations[tier - 1] > 0f) {
+        if (tier - 1 in discriminations.indices && discriminations[tier - 1] > 0f) {
             return discriminations[tier - 1]
         }
         return when (tier) {

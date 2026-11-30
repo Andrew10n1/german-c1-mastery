@@ -58,7 +58,7 @@ object PodcastTranscriptRepository {
         require(fields.size in 2..3)
         val seconds = fields.last().toDouble()
         val minutes = fields[fields.size - 2].toLong()
-        val hours = if (fields.size == 3) fields[0].toLong() else 0
+        val hours = fields.dropLast(2).firstOrNull()?.toLong() ?: 0
         require(seconds.isFinite() && seconds in 0.0..<60.0 && minutes in 0..59 && hours >= 0)
         return hours * 3_600_000 + minutes * 60_000 + (seconds * 1000).toLong()
     }

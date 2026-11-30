@@ -84,9 +84,10 @@ internal object PodcastPcmDecoder {
                     if (firstSampleRate == null) firstSampleRate = rate
                     require(firstSampleRate == rate) { "Wechselnde Abtastrate nicht unterstützt" }
                     val bytes = when (encoding) { AudioFormat.ENCODING_PCM_FLOAT -> 4; AudioFormat.ENCODING_PCM_16BIT -> 2; else -> error("Nicht unterstütztes PCM-Format") }
+                    val floats = encoding == AudioFormat.ENCODING_PCM_FLOAT
                     while (buffer.remaining() >= channels * bytes) {
                         var mono = 0f
-                        repeat(channels) { mono += if (bytes == 4) buffer.float else buffer.short / 32768f }
+                        repeat(channels) { mono += if (floats) buffer.float else buffer.short / 32768f }
                         mono /= channels
                         val position = frames++
                         while (emitted.toDouble() * rate / OUTPUT_SAMPLE_RATE <= position) {

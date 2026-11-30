@@ -262,6 +262,66 @@ class RepoConsistencyCheckTest(unittest.TestCase):
     def test_main_exits_two_without_a_repo_root(self):
         self.assertEqual(repo_consistency_check.main(["--root", "/definitely/not/a/repo"]), 2)
 
+    def test_quiz_option_contract_accepts_one_exact_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.QUIZ_SERVICE): (
+                    "private const val QUIZ_OPTION_COUNT = 4\n"
+                    "if (options.size != QUIZ_OPTION_COUNT || options.any { it.isBlank() }) {\n"
+                    "    throw IllegalStateException(\"needs $QUIZ_OPTION_COUNT options\")\n"
+                    "}\n"
+                ),
+                str(repo_consistency_check.QUIZ_ENTITY): (
+                    "val option0: String,\nval option1: String,\n"
+                    "val option2: String,\nval option3: String,\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_quiz_option_contract(root, warnings)
+            self.assertEqual((checked, warned), (1, 0))
+            self.assertEqual(warnings, [])
+
+    def test_quiz_option_contract_flags_a_range_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.QUIZ_SERVICE): (
+                    "private const val QUIZ_OPTION_COUNT = 4\n"
+                    "if (options.size != QUIZ_OPTION_COUNT || options.any { it.isBlank() }) {}\n"
+                    "if (options.size >= QUIZ_OPTION_COUNT) {}\n"
+                ),
+                str(repo_consistency_check.QUIZ_ENTITY): (
+                    "val option0: String,\nval option1: String,\n"
+                    "val option2: String,\nval option3: String,\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_quiz_option_contract(root, warnings)
+            self.assertEqual((checked, warned), (1, 1))
+            self.assertIn("range", warnings[0].message)
+
+    def test_quiz_option_contract_flags_a_storage_column_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_tree(tmp, {
+                str(repo_consistency_check.QUIZ_SERVICE): (
+                    "private const val QUIZ_OPTION_COUNT = 4\n"
+                    "if (options.size != QUIZ_OPTION_COUNT) {}\n"
+                ),
+                str(repo_consistency_check.QUIZ_ENTITY): (
+                    "val option0: String,\nval option1: String,\nval option2: String,\n"
+                ),
+            })
+            warnings: list = []
+            checked, warned = repo_consistency_check.check_quiz_option_contract(root, warnings)
+            self.assertEqual((checked, warned), (1, 1))
+            self.assertIn("3 option column", warnings[0].message)
+
+    def test_real_repo_quiz_option_contract_has_no_drift(self):
+        warnings: list = []
+        checked, warned = repo_consistency_check.check_quiz_option_contract(
+            repo_consistency_check.ROOT, warnings
+        )
+        self.assertEqual((checked, warned), (1, 0), [w.message for w in warnings])
+
 
 if __name__ == "__main__":
     unittest.main()

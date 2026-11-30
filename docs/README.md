@@ -2,6 +2,10 @@
 
 This folder is organized by the app's major product and engineering areas. Start here, then use the focused guide for the area you are changing.
 
+## Repository checks
+
+The app builds with Gradle (`./gradlew :app:assembleDebug`). The repository also carries small npm entry points for the parts that do not need the Android toolchain: `npm run lint` parses every workflow file, `npm test` runs the helper-script suite in `scripts/`, and `npm run build` runs `scripts/docs_link_check.py` over the Markdown in `docs/` and the repository root. None of them compiles the app.
+
 ## Baseline and status
 
 - [Master specification](MASTER-SPEC.md) — the REQUIREMENTS BASELINE. The 24 Nov §47 redesign sets the five hubs; the later 25 Nov owner decision descopes light mode, so the product is dark-only with four accent themes.
@@ -82,6 +86,9 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 ## Change log (changes/, dated snapshots)
 
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
+
+30 Nov 2026:
+- [AI quiz validation and CI evidence](changes/2026-11-30-ai-quiz-validation-and-ci-evidence.md) — AI quiz validation uses one named option count shared by the validator and the persisted entity (an earlier "at least two" relaxation was reverted because the gate and the four-column entity require exactly four); PCM sample width, transcript hour parsing and per-tier discrimination bounds are derived from their inputs; `ai-repair` and `device-smoke` no longer hide a failed log capture or a failing smoke test; full compile and tests did not run on the 8 GB workspace.
 
 26 Nov 2026:
 - [Media & immersion](changes/2026-11-26-media-immersion.md) — tagesschau/Deutschlandfunk feeds for Explore + daily session, immersive reader, sentence translation + TTS, transcript auto-follow (commits `67f1091`…`bba2bca`).

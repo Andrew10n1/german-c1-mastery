@@ -41,6 +41,7 @@ import java.util.UUID
 
 private const val TAG = "GeminiC1Service"
 private const val MODEL_NAME = GeminiApiClient.TEXT_MODEL
+private const val QUIZ_OPTION_COUNT = 4
 
 /**
  * Shared safety preamble prepended to every JSON generation prompt. Enforces
@@ -404,11 +405,7 @@ class GeminiC1Service(
                 val obj = probesArray.getJSONObject(idx)
                 val optsJson = obj.getJSONArray("options")
                 val opts = (0 until optsJson.length()).map { optsJson.getString(it) }
-                if (opts.size != 4 || opts.any { it.isBlank() } ||
-                    opts.map { it.trim().lowercase() }.distinct().size != 4
-                ) {
-                    throw IllegalStateException("AI remediation probe must contain exactly four distinct non-empty options.")
-                }
+                requireDistinctOptions(opts, "AI remediation probe")
                 C1QuizItem(
                     id = "ai_q_${focusPillar.id}_${UUID.randomUUID().toString().take(6)}",
                     pillar = focusPillar,
@@ -417,7 +414,7 @@ class GeminiC1Service(
                     promptDe = requiredString(obj, "promptDe"),
                     contextSnippet = requiredString(obj, "contextSnippet"),
                     options = opts,
-                    correctIndex = requiredInteger(obj, "correctIndex", 0, 3),
+                    correctIndex = requiredInteger(obj, "correctIndex", 0, opts.lastIndex),
                     visualDiagram = diagramForPillar(focusPillar),
                     explanationDe = requiredString(obj, "explanationDe"),
                     explanationEn = requiredString(obj, "explanationEn"),
@@ -538,12 +535,8 @@ class GeminiC1Service(
                 val obj = itemsArray.getJSONObject(idx)
                 val optsJson = obj.getJSONArray("options")
                 val options = (0 until optsJson.length()).map { optsJson.getString(it) }
-                if (options.size != 4 || options.any { it.isBlank() } ||
-                    options.map { it.trim().lowercase() }.distinct().size != 4
-                ) {
-                    throw IllegalStateException("Drill item $idx must contain exactly four distinct non-empty options.")
-                }
-                val correctIdx = requiredInteger(obj, "correctIndex", 0, 3)
+                requireDistinctOptions(options, "Drill item $idx")
+                val correctIdx = requiredInteger(obj, "correctIndex", 0, options.lastIndex)
                 val diff = requiredInteger(obj, "difficulty", 1, 4)
                 C1QuizItem(
                     id = "ai_${targetPillar.id}_${UUID.randomUUID().toString().take(6)}",
@@ -1023,9 +1016,9 @@ class GeminiC1Service(
             require(
                 item.promptDe.isNotBlank() &&
                     item.contextSnippet.isNotBlank() &&
-                    item.options.size == 4 &&
+                    item.options.size == QUIZ_OPTION_COUNT &&
                     item.correctIndex in item.options.indices &&
-                    item.options.map { it.trim().lowercase() }.distinct().size == 4 &&
+                    item.options.map { it.trim().lowercase() }.distinct().size == item.options.size &&
                     item.explanationDe.isNotBlank() &&
                     item.explanationEn.isNotBlank() &&
                     item.trapNote.isNotBlank()
@@ -1098,7 +1091,7 @@ class GeminiC1Service(
                     requiredInteger(review, "defensibleAnswerCount", 0, 4) == 1 &&
                     (skill != C1SkillDomain.READING || requiredBoolean(review, "answerSupportedByPassage")),
                 explanationQuality = requiredBoolean(review, "explanationQuality"),
-                bestAnswerIndex = requiredInteger(review, "bestAnswerIndex", 0, 3),
+                bestAnswerIndex = requiredInteger(review, "bestAnswerIndex", 0, items[index].options.lastIndex),
                 evaluatorVersion = "$MODEL_NAME-drill-review-v1"
             )
             val item = items[index]
@@ -1166,6 +1159,18 @@ class GeminiC1Service(
             throw IllegalStateException("AI field '$key' must be an integer in $min..$max.")
         }
         return number.toInt()
+    }
+
+    private fun requireDistinctOptions(options: List<String>, label: String) {
+        val normalized = options.map { it.trim().lowercase() }
+        if (options.size != QUIZ_OPTION_COUNT ||
+            options.any { it.isBlank() } ||
+            normalized.distinct().size != normalized.size
+        ) {
+            throw IllegalStateException(
+                "$label must contain exactly $QUIZ_OPTION_COUNT distinct non-empty options."
+            )
+        }
     }
 
     suspend fun evaluateAndUpgradeWriting(
@@ -1793,11 +1798,7 @@ class GeminiC1Service(
             val obj = probesArray.getJSONObject(idx)
             val optsJson = obj.getJSONArray("options")
             val options = (0 until optsJson.length()).map { optsJson.getString(it) }
-            if (options.size != 4 || options.any { it.isBlank() } ||
-                options.map { it.trim().lowercase() }.distinct().size != 4
-            ) {
-                throw IllegalStateException("Domain quiz probe $idx must contain exactly four distinct non-empty options.")
-            }
+            requireDistinctOptions(options, "Domain quiz probe $idx")
             C1QuizItem(
                 id = "domain_q_${domain.id}_${targetPillar.id}_${UUID.randomUUID().toString().take(6)}",
                 pillar = targetPillar,
@@ -1806,7 +1807,7 @@ class GeminiC1Service(
                 promptDe = requiredString(obj, "promptDe"),
                 contextSnippet = requiredString(obj, "contextSnippet"),
                 options = options,
-                correctIndex = requiredInteger(obj, "correctIndex", 0, 3),
+                correctIndex = requiredInteger(obj, "correctIndex", 0, options.lastIndex),
                 visualDiagram = diagramForPillar(targetPillar),
                 explanationDe = requiredString(obj, "explanationDe"),
                 explanationEn = requiredString(obj, "explanationEn"),

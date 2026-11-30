@@ -61,6 +61,11 @@ RAW_DIR = Path("app/src/main/res/raw")
 RES_DIR = Path("app/src/main/res")
 LICENSE_FILE = Path("LICENSE")
 CREDITS_CANDIDATES = (RAW_DIR / "CREDITS.md", RAW_DIR / "credits.md")
+QUIZ_SERVICE = Path("app/src/main/java/com/example/ai/GeminiC1Service.kt")
+QUIZ_ENTITY = Path("app/src/main/java/com/example/data/local/DiagnosticEntities.kt")
+QUIZ_COUNT_RE = re.compile(r"QUIZ_OPTION_COUNT\s*=\s*(\d+)")
+QUIZ_GUARD_RE = re.compile(r"options\.size\s*(!=|>=|>|<=|<)\s*QUIZ_OPTION_COUNT")
+ENTITY_OPTION_RE = re.compile(r"\boption(\d+)\s*:")
 
 
 @dataclass
@@ -282,6 +287,73 @@ def check_resource_names(root: Path, warnings: list[Warning]) -> tuple[int, int]
     return checked, warned
 
 
+def quiz_option_slots(entity_text: str) -> int:
+    """Number of persisted option columns (option0..optionN) in the quiz entity."""
+    slots = [int(match.group(1)) for match in ENTITY_OPTION_RE.finditer(entity_text)]
+    return max(slots) + 1 if slots else 0
+
+
+def check_quiz_option_contract(root: Path, warnings: list[Warning]) -> tuple[int, int]:
+    """The AI quiz validator and the persisted quiz entity must agree on one
+    option count. A validator that accepts a range (for example `>= 2
+    distinct non-empty options`) while storage has four option columns does
+    not keep short lists out: they pass the boundary and are then rejected by
+    ContentGate or crash the option0..option3 mapping, which loses the drill
+    batch instead of naming the bad item."""
+    service = root / QUIZ_SERVICE
+    entity = root / QUIZ_ENTITY
+    if not service.is_file() or not entity.is_file():
+        return 0, 0
+    service_text = service.read_text(encoding="utf-8", errors="replace")
+    entity_text = entity.read_text(encoding="utf-8", errors="replace")
+    declared = QUIZ_COUNT_RE.search(service_text)
+    guards = QUIZ_GUARD_RE.findall(service_text)
+    slots = quiz_option_slots(entity_text)
+    if declared is None or not guards or slots == 0:
+        warnings.append(
+            Warning(
+                section="quiz-options",
+                message=(
+                    "Cannot read the quiz option contract (expected "
+                    "QUIZ_OPTION_COUNT = N and an `options.size <op> "
+                    "QUIZ_OPTION_COUNT` guard in the AI service, option0..N "
+                    "columns in the quiz entity)."
+                ),
+                files=[str(QUIZ_SERVICE), str(QUIZ_ENTITY)],
+            )
+        )
+        return 1, 1
+    declared_count = int(declared.group(1))
+    if declared_count != slots:
+        warnings.append(
+            Warning(
+                section="quiz-options",
+                message=(
+                    f"AI quiz validation requires {declared_count} option(s) but "
+                    f"the persisted quiz entity has {slots} option column(s)."
+                ),
+                files=[str(QUIZ_SERVICE), str(QUIZ_ENTITY)],
+            )
+        )
+        return 1, 1
+    loose = [operator for operator in guards if operator != "!="]
+    if loose:
+        warnings.append(
+            Warning(
+                section="quiz-options",
+                message=(
+                    f"AI quiz validation accepts a range of option counts "
+                    f"('options.size {loose[0]} QUIZ_OPTION_COUNT') while the persisted "
+                    f"quiz entity has {slots} option column(s) and ContentGate requires "
+                    f"exactly {slots}."
+                ),
+                files=[str(QUIZ_SERVICE), str(QUIZ_ENTITY)],
+            )
+        )
+        return 1, 1
+    return 1, 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Check repo consistency (LICENSE citations, raw files, drawables).")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repo root (default: parent of scripts/).")
@@ -304,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
     raw_checked, raw_warned = check_raw(root, scanned, warnings)
     draw_checked, draw_warned, draw_known = check_drawables(root, scanned, warnings)
     names_checked, names_warned = check_resource_names(root, warnings)
+    quiz_checked, quiz_warned = check_quiz_option_contract(root, warnings)
 
     print(f"Repo root: {root}")
     print(f"Scanned {len(scanned)} text files under app/src/main.")
@@ -311,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Raw files checked: {raw_checked} ({raw_warned} warning(s)).")
     print(f"Drawables checked: {draw_checked} ({draw_warned} warning(s), {draw_known} known-unused).")
     print(f"Resource names checked: {names_checked} ({names_warned} warning(s)).")
+    print(f"Quiz option contract: {quiz_checked} ({quiz_warned} warning(s)).")
     if warnings:
         print(f"\nWARNINGS ({len(warnings)}): pre-existing conditions, exit code stays 0.")
         for warning in warnings:

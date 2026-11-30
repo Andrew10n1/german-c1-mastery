@@ -83,7 +83,8 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           mkdir -p build/ci-diagnostics
-          gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log 2>&1 || true
+          gh run view "$RUN_ID" --log > build/ci-diagnostics/upstream.log
+          test -s build/ci-diagnostics/upstream.log
 
       - name: Reproduce failure on exact main commit
         if: steps.freshness.outputs.fresh == 'true'
@@ -157,7 +158,13 @@ jobs:
           OPENAI_REPAIR_MODEL: ${{ vars.OPENAI_REPAIR_MODEL }}
           FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          cat build/ci-diagnostics/upstream.log build/ci-diagnostics/repro.log 2>/dev/null > build/ci-diagnostics/combined.log || true
+          : > build/ci-diagnostics/combined.log
+          for log in upstream repro; do
+            if [ -f "build/ci-diagnostics/$log.log" ]; then
+              cat "build/ci-diagnostics/$log.log" >> build/ci-diagnostics/combined.log
+            fi
+          done
+          test -s build/ci-diagnostics/combined.log
           python3 scripts/ai_repair.py --log build/ci-diagnostics/combined.log --expected-sha "$FAILED_SHA"
 
       - name: Verify repair helper and patch safety
