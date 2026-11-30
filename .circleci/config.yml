@@ -1,22 +1,31 @@
-# Debug APK build on CircleCI free plan, 16 GB resource class (30 Nov 2026, Instinct).
+# Debug APK build on CircleCI free plan, machine executor large (about 15 GB) (30 Nov 2026, Instinct).
 # Why: Codemagic's 8 GB macOS machine runs out of memory in :app:compileDebugKotlin.
 # NOT verified until a run is green.
 version: 2.1
 
 jobs:
   build-debug-apk:
-    docker:
-      - image: cimg/android:2026.11-ndk
-    resource_class: xlarge
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large
     environment:
       GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2"
     steps:
       - checkout
       - run:
-          name: Android SDK packages
+          name: JDK 17 and Android SDK
           command: |
-            yes | sdkmanager --licenses >/dev/null 2>&1 || true
-            sdkmanager 'platforms;android-36' 'build-tools;36.0.0' || true
+            sudo apt-get update -qq && sudo apt-get install -y -qq openjdk-17-jdk-headless unzip cmake ninja-build
+            export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+            echo "export JAVA_HOME=$JAVA_HOME" >> $BASH_ENV
+            export ANDROID_HOME=$HOME/android-sdk
+            mkdir -p $ANDROID_HOME/cmdline-tools
+            curl -sL -o /tmp/cmd.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q /tmp/cmd.zip -d $ANDROID_HOME/cmdline-tools
+            mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
+            echo "export ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_HOME" >> $BASH_ENV
+            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+            $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
       - run:
           name: Fetch whisper.cpp sources
           command: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
