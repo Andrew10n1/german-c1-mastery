@@ -100,11 +100,22 @@ jobs:
 
       - name: Install screenshot comparison test dependency
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
-        run: '& $env:SONARE_PYTHON -m pip install --disable-pip-version-check "Pillow>=12.1"\n          if ($LASTEXITCODE -ne 0) { throw "Pillow install failed with exit code $LASTEXITCODE." }'
+        run: |
+          & $env:SONARE_PYTHON -m pip install --disable-pip-version-check "Pillow>=12.1"
+          if ($LASTEXITCODE -ne 0) { throw "Pillow install failed with exit code $LASTEXITCODE." }
 
       - name: Test CI diagnostics and regression utilities
         shell: bash
-        run: "$SONARE_PYTHON" -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py && \"$SONARE_PYTHON\" scripts/test_ai_repair.py && \"$SONARE_PYTHON\" scripts/test_ci_diagnose.py && \"$SONARE_PYTHON\" scripts/test_benchmark_compare.py && \"$SONARE_PYTHON\" scripts/test_benchmark_normalize.py && \"$SONARE_PYTHON\" scripts/test_ai_evaluation_golden.py && \"$SONARE_PYTHON\" scripts/test_visual_regression.py && bash -n scripts/ci-gradle-retry.sh && bash scripts/test_ci_gradle_retry.sh
+        run: |
+          python -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py
+          python scripts/test_ai_repair.py
+          python scripts/test_ci_diagnose.py
+          python scripts/test_benchmark_compare.py
+          python scripts/test_benchmark_normalize.py
+          python scripts/test_ai_evaluation_golden.py
+          python scripts/test_visual_regression.py
+          bash -n scripts/ci-gradle-retry.sh
+          bash scripts/test_ci_gradle_retry.sh
 
       - name: Make Gradle wrapper executable
         shell: bash
@@ -133,7 +144,13 @@ jobs:
       - name: Generate failure diagnosis
         if: always()
         shell: powershell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0}
-        run: '& $env:SONARE_PYTHON scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest\n          if ($LASTEXITCODE -ne 0) { throw "CI diagnostic generation failed with exit code $LASTEXITCODE." }'
+        run: |
+          if (Test-Path $env:SONARE_PYTHON) {
+            & $env:SONARE_PYTHON scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
+            if ($LASTEXITCODE -ne 0) { throw "CI diagnostic generation failed with exit code $LASTEXITCODE." }
+          } else {
+            Write-Warning "Portable Python was not provisioned; diagnostic script skipped."
+          }
 
       - name: Upload CI diagnostics
         if: always()
