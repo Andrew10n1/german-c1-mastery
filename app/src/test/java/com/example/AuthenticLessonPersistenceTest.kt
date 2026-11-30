@@ -48,8 +48,18 @@ class AuthenticLessonPersistenceTest {
             accessNoteDe = "Öffentlicher Publisher-Artikel",
             roleDe = "Hintergrundbericht"
         )
+        val publisherBody = "Dies ist ein veröffentlichter Artikeltext über die Veränderungen der Arbeitswelt. Unternehmen und Beschäftigte müssen neue technische Möglichkeiten bewerten und unterschiedliche Interessen berücksichtigen. Der Beitrag beschreibt konkrete Entwicklungen, ordnet ihre Folgen ein und stellt verschiedene Perspektiven gegenüber. Außerdem werden die Auswirkungen auf den Alltag und auf zukünftige Entscheidungen ausführlich erläutert."
         val first = requireNotNull(
-            store.ensureArticleDay(article, emptySet(), 20787L, "reading:baseline", 100L, 35)
+            store.ensureArticleDay(
+                article = article,
+                weakPillars = emptySet(),
+                epochDay = 20787L,
+                learnerBrief = "reading:baseline",
+                now = 100L,
+                publisherArticleBody = publisherBody,
+                sourceWasCached = true,
+                requestedMinutes = 35
+            )
         )
         assertEquals("AUTHENTIC_ARTICLE", first.provenance)
         assertEquals(article.id, first.resourceId)
@@ -57,11 +67,17 @@ class AuthenticLessonPersistenceTest {
         val stages = dao.stages(first.lessonId)
         assertEquals(listOf(0, 1, 4, 5), stages.map { it.ordinal })
         assertEquals(28, stages.sumOf { it.estimatedMinutes })
+        val config = JSONObject(first.validatedPayloadJson)
+        assertEquals("PUBLISHER_BODY_EXCERPT", config.getString("sourceEvidenceType"))
+        assertTrue(config.getString("sourceExcerptDe").length >= 180)
+        assertTrue(publisherBody.contains(config.getString("sourceExcerptDe")))
+        assertTrue(config.getBoolean("sourceExcerptWasCached"))
         assertTrue(stages.all { it.status == "PENDING" })
         stages.forEach { stage ->
             val payload = JSONObject(stage.payloadJson)
             assertEquals(article.id, payload.getString("sourceResourceId"))
             assertEquals("APP_AUTHORED_TASK_ON_AUTHENTIC_ARTICLE", payload.getString("provenance"))
+            assertEquals("PUBLISHER_BODY_EXCERPT", payload.getString("sourceEvidenceType"))
             assertTrue(payload.getString("instructionDe").isNotBlank())
         }
         val laterAudioPreparation = store.ensureDay(
@@ -69,6 +85,22 @@ class AuthenticLessonPersistenceTest {
         )
         assertEquals(first, laterAudioPreparation)
         assertEquals(listOf(0, 1, 4, 5), dao.stages(first.lessonId).map { it.ordinal })
+
+        val shorter = requireNotNull(
+            store.ensureArticleDay(
+                article = article.copy(
+                    id = "publisher-article-short-goal",
+                    url = "https://www.deutschlandfunk.de/short.html"
+                ),
+                weakPillars = emptySet(),
+                epochDay = 20788L,
+                learnerBrief = "reading:short-goal",
+                now = 200L,
+                publisherArticleBody = publisherBody,
+                requestedMinutes = 23
+            )
+        )
+        assertEquals(23, dao.stages(shorter.lessonId).sumOf { it.estimatedMinutes })
     }
 
     @Test fun sameDayKeepsResourceAndFingerprintAfterLearnerChanges() = runBlocking {

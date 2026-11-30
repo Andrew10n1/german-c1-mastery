@@ -32,9 +32,15 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         epochDay: Long,
         learnerBrief: String,
         now: Long,
+        publisherArticleBody: String,
+        sourceWasCached: Boolean = false,
         requestedMinutes: Int = 35
     ): AuthenticLessonEntity? {
         require(requestedMinutes in 5..60)
+        require(publisherArticleBody.trim().length >= 300) {
+            "An authentic article lesson requires a successfully extracted publisher body."
+        }
+        val publisherExcerpt = publisherEvidenceExcerpt(publisherArticleBody)
         val existing = dao.forDay(epochDay)
         if (existing != null) return existing
         val plan = AuthenticArticleLessonEngine.assemble(
@@ -46,11 +52,13 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         )
         val lessonId = lessonKey(epochDay, article.id)
         val objective = "Einen authentischen Beitrag von ${article.sourceName} verstehen, sprachlich erschließen und eigenständig verwenden."
-        val stages = plan.beats.map { beat ->
+        val plannedMinutes = allocateArticleStageMinutes(plan.beats.map { it.estimatedMinutes }, requestedMinutes)
+        val stages = plan.beats.mapIndexed { index, beat ->
+            val stageMinutes = plannedMinutes[index]
             val prompt = beat.adaptiveProductionPrompts.firstOrNull()
                 ?: error("Article stage ${beat.id} has no production prompt")
             val phase = requireNotNull(beat.sessionPhase)
-            val playableSeconds = beat.estimatedMinutes.coerceAtLeast(1) * 60
+            val playableSeconds = stageMinutes * 60
             val payload = JSONObject().apply {
                 put("titleDe", prompt.titleDe)
                 put("contextDe", prompt.contextDe)
@@ -58,6 +66,7 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
                 put("objectiveDe", prompt.targetObjectiveDe)
                 put("sourceResourceId", prompt.sourceResourceId ?: article.id)
                 put("sourceResourceAccessNote", prompt.sourceResourceAccessNote ?: article.accessNoteDe)
+                put("sourceEvidenceType", "PUBLISHER_BODY_EXCERPT")
                 put("provenance", "APP_AUTHORED_TASK_ON_AUTHENTIC_ARTICLE")
                 put("beatType", beat.beatType.name)
                 put("controllerReason", beat.controllerReason)
@@ -77,7 +86,7 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
                 lessonId = lessonId,
                 ordinal = phase.ordinal,
                 skillId = prompt.skill.id,
-                estimatedMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds),
+                estimatedMinutes = stageMinutes,
                 status = "PENDING",
                 payloadJson = payload,
                 evidenceObservationId = null,
@@ -87,7 +96,11 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
         val config = JSONObject()
             .put("learnerBrief", learnerBrief)
             .put("requestedMinutes", requestedMinutes)
-            .put("journeyVersion", 1)
+            .put("plannedMinutes", plannedMinutes.sum())
+            .put("sourceEvidenceType", "PUBLISHER_BODY_EXCERPT")
+            .put("sourceExcerptDe", publisherExcerpt)
+            .put("sourceExcerptWasCached", sourceWasCached)
+            .put("journeyVersion", 2)
             .put("journeyType", "AUTHENTIC_ARTICLE")
             .put("objectiveDe", objective)
             .put("resourceFormat", article.format.name)
@@ -117,6 +130,55 @@ class AuthenticLessonStore(private val dao: AuthenticLessonDao) {
             ),
             stages
         )
+    }
+
+    private fun publisherEvidenceExcerpt(rawBody: String): String {
+        val body = rawBody.trim()
+        require(body.length >= 300)
+        val paragraph = body.split(Regex("\\n\\s*\\n"))
+            .asSequence()
+            .map { it.trim() }
+            .firstOrNull { it.length >= 180 }
+            ?: body
+        if (paragraph.length <= 1_100) return paragraph
+        val bounded = paragraph.take(1_100)
+        val sentenceBoundary = maxOf(
+            bounded.lastIndexOf(". "),
+            bounded.lastIndexOf("? "),
+            bounded.lastIndexOf("! ")
+        )
+        return if (sentenceBoundary >= 450) {
+            paragraph.substring(0, sentenceBoundary + 1)
+        } else {
+            paragraph.substring(0, bounded.lastIndexOf(' ').takeIf { it >= 450 } ?: 900).trimEnd() + " …"
+        }
+    }
+
+    /**
+     * Fits the article stages to the learner's goal without reducing a stage
+     * below one minute. Longer goals do not create filler content.
+     */
+    private fun allocateArticleStageMinutes(baseMinutes: List<Int>, requestedMinutes: Int): List<Int> {
+        require(baseMinutes.isNotEmpty())
+        val base = baseMinutes.map { it.coerceAtLeast(1) }
+        val target = requestedMinutes.coerceIn(base.size, base.sum())
+        val remaining = target - base.size
+        val weights = base.map { it - 1 }
+        val weightTotal = weights.sum()
+        if (remaining == 0 || weightTotal == 0) return List(base.size) { 1 }
+        val numerators = weights.map { it * remaining }
+        val extra = numerators.map { it / weightTotal }.toMutableList()
+        var leftover = remaining - extra.sum()
+        val order = weights.indices.sortedWith(
+            compareByDescending<Int> { numerators[it] % weightTotal }.thenBy { it }
+        )
+        var cursor = 0
+        while (leftover > 0) {
+            extra[order[cursor % order.size]] += 1
+            cursor += 1
+            leftover -= 1
+        }
+        return extra.map { it + 1 }
     }
 
     suspend fun ensureDay(

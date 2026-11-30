@@ -265,7 +265,10 @@ class DiagnosticController(
     suspend fun prepareAuthenticLesson(
         state: MasterControlState,
         generate: Boolean = false,
-        declaredInterestTopics: Set<String> = emptySet()
+        declaredInterestTopics: Set<String> = emptySet(),
+        validatedArticleResourceId: String? = null,
+        validatedPublisherArticleBody: String? = null,
+        publisherArticleWasCached: Boolean = false
     ): com.example.data.local.AuthenticLessonEntity? {
         val owner = lessonDao ?: return null
         val store = AuthenticLessonStore(owner)
@@ -291,13 +294,18 @@ class DiagnosticController(
                 day,
                 declaredInterestTopics
             )
-            if (article != null) {
+            val verifiedBody = validatedPublisherArticleBody?.takeIf {
+                it.length >= 300 && validatedArticleResourceId == article?.id
+            }
+            if (article != null && verifiedBody != null) {
                 return store.ensureArticleDay(
                     article = article,
                     weakPillars = weakPillars,
                     epochDay = day,
                     learnerBrief = brief,
                     now = System.currentTimeMillis(),
+                    publisherArticleBody = verifiedBody,
+                    sourceWasCached = publisherArticleWasCached,
                     requestedMinutes = state.dailyGoalMinutes
                 )
             }
@@ -440,6 +448,8 @@ class DiagnosticController(
                     .put("nextStepDe", result.nextStepDe)
                     .put("sourceTitle", lesson.sourceTitle).put("sourceUrl", lesson.sourceUrl)
                     .put("sourceResourceId", json.optString("sourceResourceId").ifBlank { lesson.resourceId })
+                    .put("sourceEvidenceType", json.optString("sourceEvidenceType"))
+                    .put("publisherExcerptWasCached", json.optBoolean("sourceExcerptWasCached"))
                     .toString(),
                 evaluatorVersion = result.evaluatorVersion, confidence = result.confidence,
                 isValid = true, promptId = stageId, skillDomain = skill
@@ -1048,18 +1058,38 @@ class DiagnosticController(
                 val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
                 val isRefine = phase == SessionPhase.REFINE
                 if (isRefine && originalResponse.isBlank()) return@mapNotNull null
-                val context = if (isRefine) buildString {
-                    append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\n")
-                    append(originalResponse.take(4000))
-                    if (originalFeedback.isNotBlank()) {
-                        append("\n\nBEWERTUNG DES COACHS:\n")
-                        append(originalFeedback.take(2000))
+                val taskContext = payload.optString("contextDe")
+                val publisherExcerpt = config.optString("sourceExcerptDe")
+                val publisherEvidence = if (
+                    config.optString("sourceEvidenceType") == "PUBLISHER_BODY_EXCERPT" &&
+                    publisherExcerpt.length >= 180
+                ) {
+                    "PUBLISHER-ORIGINALAUSZUG (WÖRTLICH, NICHT KI-GENERIERT):\\n$publisherExcerpt"
+                } else {
+                    ""
+                }
+                val context = buildString {
+                    if (taskContext.isNotBlank()) append(taskContext)
+                    if (phase == SessionPhase.PRODUCE || isRefine) {
+                        if (publisherEvidence.isNotBlank()) {
+                            if (isNotEmpty()) append("\\n\\n")
+                            append(publisherEvidence)
+                        }
                     }
-                    if (originalNextStep.isNotBlank()) {
-                        append("\n\nKONKRETER NÄCHSTER SCHRITT:\n")
-                        append(originalNextStep.take(1000))
+                    if (isRefine) {
+                        if (isNotEmpty()) append("\\n\\n")
+                        append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\\n")
+                        append(originalResponse.take(4000))
+                        if (originalFeedback.isNotBlank()) {
+                            append("\\n\\nBEWERTUNG DES COACHS:\\n")
+                            append(originalFeedback.take(2000))
+                        }
+                        if (originalNextStep.isNotBlank()) {
+                            append("\\n\\nKONKRETER NÄCHSTER SCHRITT:\\n")
+                            append(originalNextStep.take(1000))
+                        }
                     }
-                } else payload.optString("contextDe")
+                }
                 val title = payload.optString("titleDe").ifBlank { lesson.sourceTitle }
                 val instruction = payload.optString("instructionDe").ifBlank {
                     payload.optString("modifiedConstraintDe")

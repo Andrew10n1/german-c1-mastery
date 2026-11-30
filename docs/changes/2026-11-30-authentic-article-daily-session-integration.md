@@ -8,7 +8,11 @@ Wire the existing article lesson engine into the persisted daily-session path wi
 
 - Live publisher resources are loaded before daily source selection, removing the startup race in which the podcast track could claim the unique day row first.
 - Article-track days (excluding the existing listening-focused schedule and Sunday) select a live article using measured focus-skill fit and declared topic interests.
-- A selected article is persisted as `AUTHENTIC_ARTICLE` using the existing Room lesson/stage tables. The article body remains in the existing native-reader cache, while lesson stages persist source ID, URL/title at the lesson level, access note, phase, task instructions, timing, image credit and learning objective.
+- An article may become today's anchor only after the native reader extractor successfully returns at least 300 characters from the exact selected publisher URL. Failed extraction falls back to the existing authentic listening path.
+- A bounded, verbatim excerpt from the extracted publisher body is stored in the lesson configuration with explicit provenance and a cached/fresh flag. The full article body stays in the existing native-reader cache.
+- Production and Refine assessments receive that exact publisher excerpt as evidence context; the AI is instructed to distinguish source-backed claims from learner interpretation.
+- Article stage durations are scaled proportionally when the learner's requested goal is shorter than the authored plan. Goals longer than the plan do not create filler.
+- The article is persisted as `AUTHENTIC_ARTICLE` using the existing Room lesson/stage tables. Lesson stages persist source ID, URL/title, access note, phase, task instructions, timing, image credit and learning objective.
 - The daily article path deliberately has no automatically paired podcast. Only one source is claimed as the anchor; unrelated audio remains available on listening-focused days.
 - Article phases use shared `SessionPhase` ordinals: Discover 0, Input 1, Produce 4, Refine 5. The connected-session validator now accepts ordered gaps for legitimately omitted phases rather than requiring consecutive ordinal values.
 - The session projector restores pending article stages from Room after process recreation. Refine is withheld until the learner's own Produce response exists, and the assessed stage is tied to the article source ID/URL.

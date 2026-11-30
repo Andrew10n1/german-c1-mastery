@@ -1200,10 +1200,43 @@ class MainViewModel internal constructor(
             val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
                 ?: return@launch
             try {
+                val interests = _contentInterests.value
+                val epochDay = java.time.LocalDate.now(java.time.ZoneId.systemDefault()).toEpochDay()
+                var validatedResourceId: String? = null
+                var validatedBody: String? = null
+                var validatedWasCached = false
+                if (state.dailyGoalMinutes >= 23 &&
+                    com.example.domain.engine.AuthenticArticleLessonEngine.articleTrackOwnsDay(epochDay)
+                ) {
+                    val candidate = com.example.domain.engine.AuthenticArticleLessonEngine.selectArticle(
+                        com.example.data.resource.LiveResourcePool.snapshot(),
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(epochDay),
+                        epochDay,
+                        interests
+                    )
+                    if (candidate != null) {
+                        val loaded = com.example.data.resource.NativeArticleRepository.loadWithCache(
+                            candidate,
+                            com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+                        ).getOrNull()
+                        val article = loaded?.first
+                        if (article != null &&
+                            article.sourceUrl == candidate.url &&
+                            article.text.trim().length >= 300
+                        ) {
+                            validatedResourceId = candidate.id
+                            validatedBody = article.text
+                            validatedWasCached = loaded.second
+                        }
+                    }
+                }
                 diagnosticController.prepareAuthenticLesson(
                     state,
                     generate = true,
-                    declaredInterestTopics = _contentInterests.value
+                    declaredInterestTopics = interests,
+                    validatedArticleResourceId = validatedResourceId,
+                    validatedPublisherArticleBody = validatedBody,
+                    publisherArticleWasCached = validatedWasCached
                 )
             } catch (error: CancellationException) {
                 throw error
