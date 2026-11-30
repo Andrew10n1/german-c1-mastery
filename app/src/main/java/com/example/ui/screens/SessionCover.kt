@@ -168,7 +168,7 @@ fun SessionCover(
                         contentDescription = "Sitzung verlassen",
                         onClick = onExit,
                         modifier = Modifier.testTag("session_cover_exit"),
-                        size = 40.dp
+                        size = 48.dp
                     )
                 }
 
