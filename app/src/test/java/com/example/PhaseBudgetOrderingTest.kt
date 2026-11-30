@@ -111,7 +111,6 @@ class PhaseBudgetOrderingTest {
                 unphased, SessionPhase.entries.associateWith { 0 }, 15
             ).map { it.id }
         )
-        assertTrue(true)
     }
 
     @Test

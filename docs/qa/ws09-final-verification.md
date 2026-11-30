@@ -60,5 +60,5 @@ session's own runs.
 
 ## Workstream commit index (all on `main`)
 
-- WS02 `5b036b9` · WS03 `3f0dedf` · WS04 `5828c93` · WS05 `b7238e0` · WS06 `be22ec4` ·
-  WS07 `4eb5ade` · WS08 `c9cd64b` · WS09 this commit.
+- WS02 `cf389a20` · WS03 `fe93907f` · WS04 `d9bfce44` · WS05 `dab17802` · WS06 `ae0d1334` ·
+  WS07 `2ca8f705` · WS08 `1b86f6b4` · WS09 this commit.
