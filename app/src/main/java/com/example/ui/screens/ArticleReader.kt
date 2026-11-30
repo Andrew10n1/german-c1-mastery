@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
 import com.example.ui.ArticleReaderUiState
@@ -98,6 +99,7 @@ import com.example.ui.theme.paperVibePalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /** Deterministic, honest app-graphic hero for sources without their own image. */
 private fun editorialHeroFor(sourceName: String?, preferredHeroDomain: String? = null) = run {
@@ -435,8 +437,16 @@ fun ArticleReaderOverlay(
     }
     val readerDataStore = context.readerDataStore
     val scope = rememberCoroutineScope()
+    // N-C-01: every direct read below is guarded against an unreadable
+    // preferences file, so a corrupt DataStore degrades to defaults instead of
+    // crashing the reader on open.
     LaunchedEffect(articleKey) {
-        paperMode = readerDataStore.data.first()[ReaderPrefs.paperMode] ?: false
+        val prefs = try {
+            readerDataStore.data.first()
+        } catch (error: IOException) {
+            emptyPreferences()
+        }
+        paperMode = prefs[ReaderPrefs.paperMode] ?: false
         paperModeLoaded = true
     }
     LaunchedEffect(paperMode, paperModeLoaded) {
@@ -455,10 +465,13 @@ fun ArticleReaderOverlay(
     var notesLoaded by remember(articleKey) { mutableStateOf(false) }
     LaunchedEffect(articleKey) {
         if (articleKey.isNotBlank()) {
-            readerDataStore.data.first().let { prefs ->
-                bookmarked = prefs[ReaderPrefs.bookmark(articleKey)] ?: false
-                notes = prefs[ReaderPrefs.notes(articleKey)] ?: ""
+            val prefs = try {
+                readerDataStore.data.first()
+            } catch (error: IOException) {
+                emptyPreferences()
             }
+            bookmarked = prefs[ReaderPrefs.bookmark(articleKey)] ?: false
+            notes = prefs[ReaderPrefs.notes(articleKey)] ?: ""
             notesLoaded = true
         }
     }
@@ -469,7 +482,11 @@ fun ArticleReaderOverlay(
     var immersive by remember { mutableStateOf(false) }
     var immersiveLoaded by remember { mutableStateOf(false) }
     LaunchedEffect(articleKey) {
-        immersive = readerDataStore.data.first()[ReaderPrefs.immersive] ?: false
+        immersive = try {
+            readerDataStore.data.first()[ReaderPrefs.immersive] ?: false
+        } catch (error: IOException) {
+            false
+        }
         immersiveLoaded = true
     }
     LaunchedEffect(immersive, immersiveLoaded) {
