@@ -181,14 +181,11 @@ fun ProfileScreen(
     var confirmDeleteData by remember { mutableStateOf(false) }
     // 29 Nov 2026 (AI-report): in-app report for AI-generated content (Play).
     var showAiReportDialog by remember { mutableStateOf(false) }
-    // 29 Nov 2026 (§09, move 11 — progressively revealed archive): the
-    // archive opens with the journey (ProgressionCard) and the saved
-    // words (SavedWordsCard); the collection and the settings reveal in
-    // order, on tap, and start closed so the settings never dominate
-    // the screen. Same expand/collapse idiom as the saved-word
-    // "Beispiel & Kontext zeigen/ausblenden" toggle — no new
-    // navigation model, and the state is plain `remember`, like every
-    // other toggle in this file.
+    // 30 Nov 2026: progression reporting now has one home in Fortschritt.
+    // Profile stays an identity, vocabulary and preferences archive; the
+    // explicit progress link above opens the canonical report. The
+    // collection and settings reveal in order and start closed, so
+    // configuration never dominates the screen.
     var libraryExpanded by remember { mutableStateOf(false) }
     var settingsExpanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
