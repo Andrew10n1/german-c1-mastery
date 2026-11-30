@@ -31,6 +31,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.datastore.preferences.core.edit
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.data.settings.readerDataStore
+import com.example.data.settings.ReaderPrefs
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.NativeArticle
@@ -40,6 +41,7 @@ import com.example.ui.ArticleReaderUiState
 import com.example.ui.SentenceTranslationUiState
 import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -300,6 +302,9 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithTag("article_font_increase_btn").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
+        runBlocking {
+            readerDataStore.data.first { it[ReaderPrefs.textScale] == 1.2f }
+        }
 
         // Replacing the overlay simulates leaving and reopening the reader.
         render(ready())
