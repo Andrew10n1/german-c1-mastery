@@ -570,16 +570,32 @@ fun ExploreScreen(
                 }
             }
 
-            // Empty / error
+            // Empty / error: distinguish network failure from a filter miss and a genuinely empty category.
             if (resources.isEmpty() && !state.isLoading) {
+                val hasActiveFilters = selectedTopic != null || selectedSource != null
+                val isError = state.error != null
                 item {
                     DsCard {
                         DsStateView(
-                            kind = if (state.error != null) DsStateKind.ERROR else DsStateKind.EMPTY,
-                            title = "Nichts gefunden",
-                            body = state.error ?: "Keine Ressourcen für diesen Filter gefunden.",
-                            actionLabel = "Erneut laden",
-                            onAction = onRefresh
+                            kind = if (isError) DsStateKind.ERROR else DsStateKind.EMPTY,
+                            title = when {
+                                isError -> "Inhalte konnten nicht geladen werden"
+                                hasActiveFilters -> "Keine Treffer"
+                                else -> "Noch keine Inhalte"
+                            },
+                            body = when {
+                                isError -> state.error ?: "Verbindung prüfen und erneut versuchen."
+                                hasActiveFilters -> "Für diese Auswahl gibt es keine passenden Beiträge. Entferne die Filter, um mehr zu entdecken."
+                                else -> "In dieser Kategorie ist gerade nichts verfügbar. Lade die Inhalte erneut."
+                            },
+                            actionLabel = if (hasActiveFilters && !isError) "Filter zurücksetzen" else "Erneut laden",
+                            onAction = {
+                                if (hasActiveFilters && !isError) {
+                                    selectedTopic = null
+                                    selectedSource = null
+                                    selectedTab = defaultExploreTab(allResources, completedUrls)
+                                } else onRefresh()
+                            }
                         )
                     }
                 }
