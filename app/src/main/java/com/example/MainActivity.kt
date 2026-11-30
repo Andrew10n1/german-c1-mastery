@@ -325,8 +325,15 @@ fun GermanC1AppRoot(
     }
 
     fun openSubScreen(route: String) {
+        // Keep sub-screen navigation shallow: moving from one menu to another
+        // replaces the current branch instead of stacking menus indefinitely.
+        val parentRoute = dockRouteFor(currentRoute) ?: ROUTE_HUB
         navController.navigate(route) {
+            if (currentRoute != parentRoute) {
+                popUpTo(parentRoute) { saveState = true }
+            }
             launchSingleTop = true
+            restoreState = true
         }
     }
 
@@ -607,6 +614,15 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        // Library was permanently empty on fresh installs: its starter
+                        // shelf depends on Explore discovery, but entering Library never
+                        // triggered that discovery. Fetch once on entry, then let the
+                        // StateFlow update this screen. Saved bookmarks remain local.
+                        LaunchedEffect(Unit) {
+                            if (exploreUiState.report == null && !exploreUiState.isLoading) {
+                                viewModel.refreshExploreResources()
+                            }
+                        }
                         BibliothekScreen(
                             savedWords = savedWords,
                             savedResources = exploreUiState.savedResources.ifEmpty {
@@ -628,8 +644,9 @@ fun GermanC1AppRoot(
                             },
                             onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
-                            isLoading = false,
-                            errorMessage = null
+                            onRetry = viewModel::refreshExploreResources,
+                            isLoading = exploreUiState.isLoading,
+                            errorMessage = exploreUiState.error.takeIf { exploreUiState.report == null }
                         )
                         WordMeaningSheet(
                             state = wordLookupState,

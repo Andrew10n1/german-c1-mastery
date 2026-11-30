@@ -1,3 +1,5 @@
+import os
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -7,8 +9,18 @@ import device_pass
 
 class DevicePassTest(unittest.TestCase):
     def test_sdk_root_from_local_properties(self):
-        root = device_pass.sdk_root()
-        self.assertTrue((root / "platform-tools").exists())
+        # This is a path-parsing unit test, not an environment/device test.
+        # It must remain deterministic on CI machines without Android SDKs.
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_root = Path(tmp)
+            sdk = repo_root / "fake-android-sdk"
+            (repo_root / "local.properties").write_text(
+                f"sdk.dir={sdk}" + "\n", encoding="utf-8"
+            )
+            with patch.object(device_pass, "ROOT", repo_root), patch.dict(
+                os.environ, {"ANDROID_HOME": "", "ANDROID_SDK_ROOT": ""}
+            ):
+                self.assertEqual(device_pass.sdk_root(), sdk)
 
     def test_attached_devices_parses_only_online_devices(self):
         output = "List of devices attached\nemulator-5554\tdevice\noffline-1\toffline\n\n"

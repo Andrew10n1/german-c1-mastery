@@ -72,6 +72,7 @@ fun BibliothekScreen(
     onOpenResource: (GermanLearningResource) -> Unit,
     onOpenReadingRoom: () -> Unit,
     onExploreMore: () -> Unit,
+    onRetry: () -> Unit = onExploreMore,
     modifier: Modifier = Modifier,
     starterCollection: Boolean = false,
     isLoading: Boolean = false,
@@ -117,7 +118,7 @@ fun BibliothekScreen(
                     color = palette.primaryAccent,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onExploreMore)
+                         .clickable(role = Role.Button, onClick = onRetry)
                         .padding(top = DsSpace.md)
                 )
             }
