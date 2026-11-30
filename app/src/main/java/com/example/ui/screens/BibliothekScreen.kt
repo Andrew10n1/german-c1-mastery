@@ -74,7 +74,7 @@ fun BibliothekScreen(
     onExploreMore: () -> Unit,
     onRetry: () -> Unit = onExploreMore,
     modifier: Modifier = Modifier,
-    starterCollection: Boolean = false,
+    starterResources: List<GermanLearningResource> = emptyList(),
     isLoading: Boolean = false,
     errorMessage: String? = null
 ) {
@@ -84,9 +84,9 @@ fun BibliothekScreen(
             summary = when {
                 isLoading -> "Sammlung wird geladen …"
                 errorMessage != null -> "Die Sammlung konnte nicht geladen werden."
-                starterCollection && savedWords.isEmpty() && savedResources.isNotEmpty() ->
-                    "Deine Startsammlung. Markierte Wörter und gemerkte Quellen kommen dazu."
-                savedWords.isEmpty() && savedResources.isEmpty() ->
+                savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isNotEmpty() ->
+                    "Deine Startauswahl. Speichere Wörter und Quellen, damit sie hier bleiben."
+                savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty() ->
                     "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
                 else -> "${savedWords.size} Wörter · ${savedResources.size} gemerkte Quellen"
             },
@@ -138,7 +138,7 @@ fun BibliothekScreen(
             return@DsScreen
         }
 
-        if (savedWords.isEmpty() && savedResources.isEmpty()) {
+        if (savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty()) {
             EmptyBibliothek(onExploreMore)
             return@DsScreen
         }
@@ -155,6 +155,14 @@ fun BibliothekScreen(
         if (savedResources.isNotEmpty()) {
             SourcesIndex(
                 resources = savedResources,
+                heading = "GEMERKTE QUELLEN",
+                onOpenResource = onOpenResource,
+                onExploreMore = onExploreMore
+            )
+        } else if (starterResources.isNotEmpty()) {
+            SourcesIndex(
+                resources = starterResources,
+                heading = "ZUM ENTDECKEN",
                 onOpenResource = onOpenResource,
                 onExploreMore = onExploreMore
             )
@@ -309,13 +317,14 @@ private fun WordEntry(
 @Composable
 private fun SourcesIndex(
     resources: List<GermanLearningResource>,
+    heading: String,
     onOpenResource: (GermanLearningResource) -> Unit,
     onExploreMore: () -> Unit
 ) {
     val palette = LocalVibePalette.current
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
-            text = "GEMERKTE QUELLEN",
+            text = heading,
             style = MaterialTheme.typography.labelSmall,
             letterSpacing = 1.8.sp,
             color = palette.primaryAccent,

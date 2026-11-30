@@ -641,11 +641,13 @@ fun GermanC1AppRoot(
                         }
                         BibliothekScreen(
                             savedWords = savedWords,
-                            savedResources = exploreUiState.savedResources.ifEmpty {
-                                // Fresh install: a starter shelf of the curated sources.
+                            savedResources = exploreUiState.savedResources,
+                            starterResources = if (exploreUiState.savedResources.isEmpty()) {
+                                // Keep recommendations distinct from sources the learner actually saved.
                                 exploreUiState.report?.resources.orEmpty().take(6)
+                            } else {
+                                emptyList()
                             },
-                            starterCollection = exploreUiState.savedResources.isEmpty(),
                             dueReviewCount = controlState?.reviewDueSrsCount ?: 0,
                             onOpenWord = { word, sentence, _, _ ->
                                 viewModel.lookupTappedWord(word, sentence.orEmpty())

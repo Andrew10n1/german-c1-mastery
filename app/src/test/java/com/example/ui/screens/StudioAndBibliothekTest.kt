@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -147,6 +148,38 @@ class StudioAndBibliothekTest {
         assertEquals("die Miete", openedWord)
         assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
         assertEquals("Mietpreise in Berlin", openedSource)
+    }
+
+    @Test
+    fun bibliothekDoesNotLabelStarterSourcesAsSaved() {
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = listOf(
+                        word(
+                            id = "w2",
+                            lemma = "die Verdrängung",
+                            meaning = "das Wegdrängen",
+                            sentence = "Die Verdrängung verändert das Viertel.",
+                            source = "Stadt im Wandel"
+                        )
+                    ),
+                    savedResources = emptyList(),
+                    starterResources = listOf(resource),
+                    dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> },
+                    onReviewWords = {},
+                    onOpenResource = {},
+                    onOpenReadingRoom = {},
+                    onExploreMore = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
+        compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
+        compose.onNodeWithText("0 gemerkte Quellen", substring = true).assertExists()
+        compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 
     @Test
