@@ -981,7 +981,17 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             }
-            if (unit.content.speaking.isNotBlank()) {
+            // Authentic-content-first (owner directive, 1 Dec 2026): a verified
+            // anchor's source-grounded speaking prompt leads when curated; the
+            // generic unit task remains the fallback.
+            val anchorSpeakingPrompt = remember(unit.id) {
+                runCatching {
+                    C1CurriculumRepository.getInstance(context.applicationContext)
+                        .getAuthenticAnchor(unit.id)?.speakingPromptDe
+                }.getOrNull()?.takeIf { it.isNotBlank() }
+            }
+            val speakingTask = anchorSpeakingPrompt ?: unit.content.speaking
+            if (speakingTask.isNotBlank()) {
                 DsCard {
                     Text(
                         "SCHRITT 4/6 · SPRECHEN · LAUT AUSSPRECHEN",
@@ -995,13 +1005,13 @@ internal fun renderVisualLessonBeat(
                         color = palette.textSecondary
                     )
                     Text(
-                        unit.content.speaking,
+                        speakingTask,
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary
                     )
                     DsGhostAction(
                         text = "Vorlesen (synthetische Stimme)",
-                        onClick = { dialogueTts.speak(unit.content.speaking) },
+                        onClick = { dialogueTts.speak(speakingTask) },
                         testTag = "unit_speaking_speak"
                     )
                 }

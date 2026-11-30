@@ -91,7 +91,11 @@ object StintSequenceOptimizer {
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         evpmMultipliers: Map<String, Float> = emptyMap(),
         completedDiscussionTopicIds: Set<String> = emptySet(),
-        liveDiscoverPick: com.example.data.resource.LiveResourcePool.Pick? = null
+        liveDiscoverPick: com.example.data.resource.LiveResourcePool.Pick? = null,
+        // Authentic-content-first (owner directive, 1 Dec 2026): unit writing
+        // prompts grounded in the unit's verified authentic source, when the
+        // curated anchor mapping provides one. Keyed by unit id.
+        anchorWritingPrompts: Map<String, String> = emptyMap()
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -712,7 +716,9 @@ object StintSequenceOptimizer {
                         sourceResourceTitle = pickedUnit.unit.bookBridge?.shortBookBadge
                     )
                 )
-                val unitWriting = pickedUnit.unit.content.writing
+                val unitWriting = anchorWritingPrompts[pickedUnit.unit.id]
+                    ?.takeIf { it.isNotBlank() }
+                    ?: pickedUnit.unit.content.writing
                 if (unitWriting.isNotBlank()) {
                     precisionPrompts.add(
                         AdaptiveProductionPrompt(

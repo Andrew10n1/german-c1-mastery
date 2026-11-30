@@ -1973,7 +1973,14 @@ class DiagnosticController(
                 config.dailyGoalMinutes, learningObservations, orderedSrs
             ),
             evpmMultipliers = evpmCalibration.multipliersByBeatType,
-            completedDiscussionTopicIds = completedDiscussionTopicIds
+            completedDiscussionTopicIds = completedDiscussionTopicIds,
+            // Authentic-content-first (owner directive, 1 Dec 2026): source-grounded
+            // writing prompts from the curated anchor mapping override the generic
+            // unit writing task when present; empty mapping keeps current behavior.
+            anchorWritingPrompts = curriculum.getAllAuthenticAnchors()
+                .mapNotNull { anchor ->
+                    anchor.writingPromptDe.takeIf { it.isNotBlank() }?.let { anchor.unitId to it }
+                }.toMap()
         )
 
         // Persist each beat's predicted EVPM so a later plan build can score the
