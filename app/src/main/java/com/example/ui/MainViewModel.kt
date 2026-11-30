@@ -693,6 +693,8 @@ class MainViewModel internal constructor(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val _offlineAssessmentQueueError = MutableStateFlow<String?>(null)
     val offlineAssessmentQueueError: StateFlow<String?> = _offlineAssessmentQueueError.asStateFlow()
+    private val _offlineAssessmentRetrying = MutableStateFlow(false)
+    val offlineAssessmentRetrying: StateFlow<Boolean> = _offlineAssessmentRetrying.asStateFlow()
 
     private val baseControlStateSources = combine(
         coreTelemetryFlow,
@@ -2554,6 +2556,8 @@ class MainViewModel internal constructor(
     }
 
     fun retryOfflineAssessments() {
+        if (_offlineAssessmentRetrying.value) return
+        _offlineAssessmentRetrying.value = true
         viewModelScope.launch {
             _offlineAssessmentQueueError.value = null
             try {
@@ -2561,7 +2565,13 @@ class MainViewModel internal constructor(
                 val pending = diagnosticController.getOfflineAssessmentQueue()
                 val failures = mutableListOf<String>()
                 pending.forEach { item ->
-                    val result = diagnosticController.retryOfflineProductionAssessment(item.queueId, briefing)
+                    val result = try {
+                        diagnosticController.retryOfflineProductionAssessment(item.queueId, briefing)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        Result.failure(error)
+                    }
                     result.exceptionOrNull()?.let { error ->
                         failures += error.localizedMessage ?: "Assessment ${item.promptId} failed."
                     }
@@ -2573,9 +2583,12 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 _offlineAssessmentQueueError.value =
                     error.localizedMessage ?: "Pending assessments could not be retried."
+            } finally {
+                _offlineAssessmentRetrying.value = false
             }
         }
     }
+
 
     fun resetAdaptiveProductionEval() {
         adaptiveProductionEvalRequestId++

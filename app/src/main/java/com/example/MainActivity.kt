@@ -1189,6 +1189,7 @@ fun GermanC1AppRoot(
                         val learnerDataDeletionError by viewModel.learnerDataDeletionError.collectAsStateWithLifecycle()
                         val offlineAssessmentQueue by viewModel.offlineAssessmentQueue.collectAsStateWithLifecycle()
                         val offlineAssessmentQueueError by viewModel.offlineAssessmentQueueError.collectAsStateWithLifecycle()
+                        val offlineAssessmentRetrying by viewModel.offlineAssessmentRetrying.collectAsStateWithLifecycle()
                         val audioSpeed by viewModel.audioSpeedBias.collectAsStateWithLifecycle()
                         val feedbackIntensity by viewModel.feedbackIntensity.collectAsStateWithLifecycle()
                         val speakingIntensity by viewModel.speakingIntensity.collectAsStateWithLifecycle()
@@ -1226,6 +1227,7 @@ fun GermanC1AppRoot(
                                 learnerDataDeletionError = learnerDataDeletionError,
                                 pendingOfflineAssessmentCount = offlineAssessmentQueue.size,
                                 offlineAssessmentQueueError = offlineAssessmentQueueError,
+                                isRetryingOfflineAssessments = offlineAssessmentRetrying,
                                 onSelectGoal = viewModel::setDailyGoal,
                                 onSelectTrack = viewModel::selectContextTrack,
                                 trackScenes = remember(state.selectedContextTrack) {

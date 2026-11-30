@@ -118,6 +118,7 @@ fun ProfileScreen(
     learnerDataDeletionError: String?,
     pendingOfflineAssessmentCount: Int,
     offlineAssessmentQueueError: String?,
+    isRetryingOfflineAssessments: Boolean = false,
     onSelectGoal: (Int) -> Unit,
     onSelectTrack: (ContextTrack?) -> Unit,
     /** (scenarioId, title) of the selected track's story scenes. */
@@ -294,8 +295,9 @@ fun ProfileScreen(
                 }
                 if (pendingOfflineAssessmentCount > 0) {
                     DsGlowButton(
-                        text = "Bewertungen erneut versuchen",
-                        onClick = onRetryOfflineAssessments
+                        text = if (isRetryingOfflineAssessments) "Wird erneut versucht …" else "Bewertungen erneut versuchen",
+                        onClick = onRetryOfflineAssessments,
+                        enabled = !isRetryingOfflineAssessments
                     )
                 }
             }
