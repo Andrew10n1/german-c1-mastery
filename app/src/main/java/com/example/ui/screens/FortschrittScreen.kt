@@ -84,6 +84,7 @@ fun FortschrittScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    var showAllCurriculumMappings by remember { mutableStateOf(false) }
     DsScreen(modifier = modifier) {
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
@@ -201,7 +202,7 @@ fun FortschrittScreen(
                     }
                 }
                 Spacer(modifier = Modifier.height(DsSpace.sm))
-                coverage.mappings.take(3).forEach { mapping ->
+                coverage.mappings.take(if (showAllCurriculumMappings) coverage.mappings.size else 3).forEach { mapping ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             mapping.ability,
@@ -219,11 +220,19 @@ fun FortschrittScreen(
                         )
                     }
                 }
-                Text(
-                    text = "Alle ${coverage.mappings.size} Einheiten mit ihren Kann-Beschreibungen stehen im Lehrplan.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                if (coverage.mappings.size > 3) {
+                    com.example.ui.ds.DsGhostAction(
+                        text = if (showAllCurriculumMappings) "Weniger anzeigen" else "Alle ${coverage.mappings.size} Kann-Beschreibungen",
+                        onClick = { showAllCurriculumMappings = !showAllCurriculumMappings },
+                        testTag = "fortschritt_curriculum_show_all"
+                    )
+                } else {
+                    Text(
+                        text = "Alle ${coverage.mappings.size} Einheiten mit ihren Kann-Beschreibungen stehen im Lehrplan.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
             }
         }
         // A-18: a failed load is shown, not silently swallowed.
