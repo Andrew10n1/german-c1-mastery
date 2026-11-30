@@ -1,0 +1,38 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SonareWelcomeScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun welcomeIntroducesSonareAndEntersTheAppWithOneAction() {
+        var starts = 0
+        compose.setContent {
+            GermanC1Theme {
+                SonareWelcomeScreen(onStart = { starts++ })
+            }
+        }
+
+        compose.onNodeWithText("sonare").assertExists()
+        compose.onNodeWithText("Eine Sprache.\nEine neue Welt.").assertExists()
+        compose.onNodeWithText("LANGUAGES FOR REAL LIFE").assertExists()
+        compose.onNodeWithTag("sonare_welcome_start").assertExists().performClick()
+
+        assertEquals(1, starts)
+    }
+}
