@@ -53,3 +53,14 @@ is now a nested `articleChrome()` composable declared and called at the
 original site; content verified identical modulo the wrapper lines.
 buildOptimalStint remains the next candidate if the analysis still
 exceeds the heap.
+
+## Follow-up 2: heap shape, not just size
+
+Run 46573746952 (ArticleReaderOverlay split) still OOMed at 6g after 14.5
+min. Two targeted function splits did not move it, so the peak is not one
+function: the Kotlin 2.x session retains analysis state across the whole
+module, which grew ~41k lines since the Nov 26 green build at 4g. The
+peak is therefore only marginally over 6g. New shape: -Xmx7g with
+-XX:SoftMaxHeapSize=5500m so G1 collects hard at 5.5g but may burst to 7g
+(7 GB runner RAM + existing 10 GB swapfile absorbs the burst without the
+10g-heap thrash that ran 73 min unfinished).
