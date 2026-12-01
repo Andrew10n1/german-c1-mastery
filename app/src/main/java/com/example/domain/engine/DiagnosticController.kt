@@ -53,10 +53,8 @@ import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.PersonalizationErrorCategory11
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.domain.model.PrioritizedRepoUnit
 import com.example.domain.model.SituationAiFeedback
 import com.example.domain.model.SpontaneousCoachingEvaluation
-import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
@@ -69,7 +67,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.pow
 import java.util.UUID
 
 /** Reliability of one multiple-choice tap as evidence (a measurement property, not learner confidence). */
