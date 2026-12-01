@@ -663,7 +663,7 @@ class MainViewModel internal constructor(
     internal val _arenaState = MutableStateFlow(ArenaUiState())
     val arenaState: StateFlow<ArenaUiState> = _arenaState.asStateFlow()
 
-    private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
+    internal val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
     /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
     private var currentWritingPromptId: String? = null
@@ -672,7 +672,7 @@ class MainViewModel internal constructor(
      *  evaluation can be retried without the learner retyping the text. */
     private var lastWritingDraft: Pair<String, String>? = null
     /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
-    private var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
+    internal var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
 
     private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
@@ -997,7 +997,7 @@ class MainViewModel internal constructor(
     private var situationEvalRequestId = 0
     private var spontaneousEvalRequestId = 0
     private var adaptiveProductionEvalRequestId = 0
-    private var writingEvalRequestId = 0
+    internal var writingEvalRequestId = 0
     private var writingFeedbackRequestId = 0
     private var examWritingRequestId = 0
     private var naturalnessCoachRequestId = 0
@@ -2476,134 +2476,6 @@ class MainViewModel internal constructor(
         viewModelScope.launch { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
     }
 
-    private suspend fun runWritingEvaluation(
-        requestId: Int,
-        topic: String,
-        isRevision: Boolean,
-        previousDraft: String?,
-        normalizedDraft: String
-    ) {
-        _writingState.value = WritingEvalUiState.Loading
-        try {
-            val adaptivePrompt = AdaptiveProductionPrompt(
-                promptId = "writing-${topic.hashCode()}",
-                promptIndex = 0,
-                skill = C1SkillDomain.WRITING,
-                titleDe = topic,
-                contextDe = topic,
-                instructionDe = "Schreibe einen C1-Text zum Thema.",
-                targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
-            )
-            if (isRevision && previousDraft != null) {
-                val previousRound = currentWritingRevisionRound
-                    ?: com.example.domain.engine.WritingRevisionRound(
-                        roundNumber = 1,
-                        draft = previousDraft,
-                        assessment = com.example.domain.model.AdaptiveProductionAssessment(
-                            scorePercent = 0,
-                            dimensionScores = emptyMap(),
-                            feedbackDe = "",
-                            nextStepDe = "",
-                            evaluatorVersion = "previous-session",
-                            confidence = 0f
-                        ),
-                        addressedPreviousFeedback = null,
-                        dimensionDeltas = emptyMap(),
-                        overallDelta = null
-                    )
-                val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, normalizedDraft)
-                if (requestId != writingEvalRequestId) return
-                result.fold(
-                    onSuccess = { step ->
-                        currentWritingRevisionRound = step.round
-                        val assessment = step.round.assessment
-                        _writingState.value = WritingEvalUiState.Success(
-                            result = WritingDiagnosticResult(
-                                estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
-                                c1Score = assessment.scorePercent,
-                                upgradedText = step.round.draft,
-                                diagnosticFeedback = assessment.feedbackDe,
-                                detectedArchetypes = emptyList(),
-                                transformations = emptyList(),
-                                dimensionScores = assessment.dimensionScores,
-                                confidence = assessment.confidence
-                            ),
-                            roundNumber = step.round.roundNumber,
-                            isRevision = true
-                        )
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        diagnosticController.recordInvalidEvaluation(
-                            observationId = "writing_revision_failure_${System.currentTimeMillis()}",
-                            taskType = "WRITING_REVISION",
-                            itemVersion = "writing-c1-v1",
-                            pillar = C1Pillar.RHETORIK,
-                            promptId = topic,
-                            rawFailure = error.localizedMessage ?: "AI revision assessment failed"
-                        )
-                        _writingState.value = WritingEvalUiState.Error(
-                            error.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
-                            canRetry = true,
-                            retryTopic = topic
-                        )
-                    }
-                )
-                return
-            }
-
-            val result = diagnosticController.submitWritingDraft(adaptivePrompt, normalizedDraft)
-            if (requestId != writingEvalRequestId) return
-            result.fold(
-                onSuccess = { step ->
-                    currentWritingRevisionRound = step.round
-                    val assessment = step.round.assessment
-                    val diagnostic = WritingDiagnosticResult(
-                        estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
-                        c1Score = assessment.scorePercent,
-                        upgradedText = assessment.feedbackDe.takeIf { it.isNotBlank() } ?: normalizedDraft,
-                        diagnosticFeedback = assessment.feedbackDe,
-                        detectedArchetypes = emptyList(),
-                        transformations = emptyList(),
-                        dimensionScores = assessment.dimensionScores,
-                        confidence = assessment.confidence
-                    )
-                    diagnosticController.recordWritingDiagnostic(diagnostic)
-                    _writingState.value = WritingEvalUiState.Success(
-                        result = diagnostic,
-                        roundNumber = step.round.roundNumber,
-                        isRevision = false
-                    )
-                },
-                onFailure = { error ->
-                    if (error is CancellationException) throw error
-                    diagnosticController.recordInvalidEvaluation(
-                        observationId = "writing_failure_${System.currentTimeMillis()}",
-                        taskType = "WRITING",
-                        itemVersion = "writing-c1-v1",
-                        pillar = C1Pillar.RHETORIK,
-                        promptId = topic,
-                        rawFailure = error.localizedMessage ?: "AI assessment failed"
-                    )
-                    _writingState.value = WritingEvalUiState.Error(
-                        error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
-                        canRetry = true,
-                        retryTopic = topic
-                    )
-                }
-            )
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            if (requestId == writingEvalRequestId) {
-                _writingState.value = WritingEvalUiState.Error(
-                    error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
-                    canRetry = true,
-                    retryTopic = topic
-                )
-            }
-        }
-    }
 
     /**
      * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
