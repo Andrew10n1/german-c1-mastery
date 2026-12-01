@@ -275,6 +275,115 @@ private fun articleStageVisualFor(
  * external fallback.
  */
 @Composable
+private fun ArticleReaderHeader(
+    state: ArticleReaderUiState,
+    readyState: ArticleReaderUiState.Ready?,
+    palette: VibePalette,
+    paragraphsRead: Int,
+    totalParagraphs: Int,
+    onClose: () -> Unit,
+    onOpenContextDrawer: () -> Unit,
+    onOpenOriginal: (String) -> Unit,
+    onOpenSourceStory: ((String) -> Unit)?
+) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        DsGhostAction(
+                            text = "Zurück",
+                            onClick = onClose,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_close_btn"
+                        )
+                        // The only other control in the header: the contextual
+                        // drawer. Text size, bookmark, notes and immersion
+                        // live in the drawer now — no persistent toolbar
+                        // competes with the text (§3.4).
+                        DsGhostAction(
+                            text = "Kontext",
+                            onClick = onOpenContextDrawer,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_context_btn"
+                        )
+                        val openOriginal = when (state) {
+                            is ArticleReaderUiState.Ready -> state.article.sourceUrl
+                            is ArticleReaderUiState.Failed -> state.resource.url
+                            else -> null
+                        }
+                        if (openOriginal != null) {
+                            DsGhostAction(
+                                text = "Original öffnen",
+                                onClick = { onOpenOriginal(openOriginal) },
+                                modifier = Modifier
+                                    .weight(1.4f)
+                                    .heightIn(min = 48.dp),
+                                testTag = "article_open_original_btn"
+                            )
+                        }
+                    }
+                    if (readyState != null && onOpenSourceStory != null) {
+                        DsGhostAction(
+                            text = "Story aus diesem Artikel erleben",
+                            onClick = { onOpenSourceStory(readyState.resource.id) },
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX).heightIn(min = 48.dp),
+                            testTag = "article_source_story_btn"
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = DsSpace.screenX)
+                            .height(1.dp)
+                            .background(palette.textSecondary.copy(alpha = 0.18f))
+                    )
+                    // Honest reading progress (§03, move 9): paragraphs read
+                    // / total paragraphs, from the real article. The doc
+                    // shows this line after the body; it sits here instead
+                    // because live progress must be visible while reading,
+                    // not only at the end of the article. Same words, same
+                    // count. "LESEFORTSCHRITT" / "Absätze" are the doc's own
+                    // §03 words, prescribed by the brief — neither occurs
+                    // in main source as a label.
+                    if (readyState != null && totalParagraphs > 0) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = DsSpace.screenX),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                        ) {
+                            Text(
+                                text = "IM TEXT",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = "$paragraphsRead / $totalParagraphs Absätze",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                maxLines = 1,
+                                modifier = Modifier.testTag("article_reading_progress")
+                            )
+                        }
+                    }
+                }
+}
+
+@Composable
 fun ArticleReaderOverlay(
     state: ArticleReaderUiState,
     wordLookupState: WordLookupUiState,
@@ -678,101 +787,17 @@ fun ArticleReaderOverlay(
                 )
             }
             if (!immersive) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = DsSpace.screenX),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        DsGhostAction(
-                            text = "Zurück",
-                            onClick = onClose,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_close_btn"
-                        )
-                        // The only other control in the header: the contextual
-                        // drawer. Text size, bookmark, notes and immersion
-                        // live in the drawer now — no persistent toolbar
-                        // competes with the text (§3.4).
-                        DsGhostAction(
-                            text = "Kontext",
-                            onClick = { contextDrawerOpen = true },
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_context_btn"
-                        )
-                        val openOriginal = when (state) {
-                            is ArticleReaderUiState.Ready -> state.article.sourceUrl
-                            is ArticleReaderUiState.Failed -> state.resource.url
-                            else -> null
-                        }
-                        if (openOriginal != null) {
-                            DsGhostAction(
-                                text = "Original öffnen",
-                                onClick = { onOpenOriginal(openOriginal) },
-                                modifier = Modifier
-                                    .weight(1.4f)
-                                    .heightIn(min = 48.dp),
-                                testTag = "article_open_original_btn"
-                            )
-                        }
-                    }
-                    if (readyState != null && onOpenSourceStory != null) {
-                        DsGhostAction(
-                            text = "Story aus diesem Artikel erleben",
-                            onClick = { onOpenSourceStory(readyState.resource.id) },
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX).heightIn(min = 48.dp),
-                            testTag = "article_source_story_btn"
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = DsSpace.screenX)
-                            .height(1.dp)
-                            .background(palette.textSecondary.copy(alpha = 0.18f))
-                    )
-                    // Honest reading progress (§03, move 9): paragraphs read
-                    // / total paragraphs, from the real article. The doc
-                    // shows this line after the body; it sits here instead
-                    // because live progress must be visible while reading,
-                    // not only at the end of the article. Same words, same
-                    // count. "LESEFORTSCHRITT" / "Absätze" are the doc's own
-                    // §03 words, prescribed by the brief — neither occurs
-                    // in main source as a label.
-                    if (readyState != null && totalParagraphs > 0) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = DsSpace.screenX),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            Text(
-                                text = "IM TEXT",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                text = "$paragraphsRead / $totalParagraphs Absätze",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary,
-                                maxLines = 1,
-                                modifier = Modifier.testTag("article_reading_progress")
-                            )
-                        }
-                    }
-                }
+                ArticleReaderHeader(
+                    state = state,
+                    readyState = readyState,
+                    palette = palette,
+                    paragraphsRead = paragraphsRead,
+                    totalParagraphs = totalParagraphs,
+                    onClose = onClose,
+                    onOpenContextDrawer = { contextDrawerOpen = true },
+                    onOpenOriginal = onOpenOriginal,
+                    onOpenSourceStory = onOpenSourceStory
+                )
             }
             Column(
                 modifier = Modifier
