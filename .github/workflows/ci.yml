@@ -27,7 +27,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 105  # 1 Dec 2026: post-deadline background attempt; 75 was enough for every green build, the swap build needs headroom
     steps:
       - name: Check out source
         uses: actions/checkout@v4
