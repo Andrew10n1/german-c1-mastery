@@ -308,7 +308,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -478,6 +478,7 @@ internal fun renderVisualLessonBeat(
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
+    onOpenLessonArticle: (String) -> Unit = {},
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -634,7 +635,6 @@ internal fun renderVisualLessonBeat(
         return
     }
     if (unit != null && pilotStage == 2) {
-        @Composable
         @Composable
         fun pilotListeningEpisodeCard(episode: ListeningEpisodeInfo?, playableEpisode: PodcastEpisodeItem?) {
             DsCard {
@@ -818,6 +818,7 @@ internal fun renderVisualLessonBeat(
             }
         }
 
+        @Composable
         fun pilotStageListening() {
         val episode = unit.listeningEpisode
         val playableEpisode = if (episode?.audioUrl != null && audioController != null) {
@@ -825,7 +826,7 @@ internal fun renderVisualLessonBeat(
                 feedId = "curated_lesson",
                 sourceName = hostOf(episode.url),
                 title = episode.title,
-                audioUrl = episode.audioUrl,
+                audioUrl = episode.audioUrl.orEmpty(),
                 pubDate = "",
                 durationLabel = "Episoden-Audio",
                 summaryDe = episode.task,
@@ -1055,14 +1056,15 @@ internal fun renderVisualLessonBeat(
         val glosses = unit?.content?.readingGlosses.orEmpty()
         // Authentic-content-first (owner directive, 1 Dec 2026): the unit's verified
         // authentic source leads; the AI passage below becomes labeled support.
+        val lessonAppContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
         val anchor = remember(unit?.id) {
             unit?.id?.let {
                 C1CurriculumRepository.getInstance(
-                    androidx.compose.ui.platform.LocalContext.current.applicationContext
+                    lessonAppContext
                 ).getAuthenticAnchor(it)
             }
         }
-        val readingFooterExtra: @Composable () -> Unit = {
+        val readingFooterExtra: @Composable ColumnScope.() -> Unit = {
             if (!retrievalMode || showText) {
                 if (glosses.isNotEmpty()) {
                     Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -1750,7 +1752,7 @@ internal fun renderVisualProductionBeat(
             ) {
                 DiscussionMapCard(
                     data = discussionMapFromTopic(
-                        topic = beat.discussionTopic,
+                        topic = beat.discussionTopic!!,
                         turns = emptyList(),
                         progress = com.example.domain.engine.DiscussionProgress.EMPTY
                     )
@@ -1836,7 +1838,6 @@ internal fun SituationAssessmentResult(
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-@Composable
 private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
     val palette = LocalVibePalette.current
     FlowRow(
@@ -1849,7 +1850,7 @@ private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
                 shape = DsShape.pill,
                 color = if (active) palette.primaryAccent else palette.elevatedSurface,
                 border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
-                modifier = Modifier.clip(DsShape.pill).clickable { phase = index }
+                modifier = Modifier.clip(DsShape.pill).clickable { onPhaseSelected(index) }
             ) {
                 Text(
                     label,
@@ -1904,6 +1905,7 @@ private fun MediaBeatSpeakingCard(
         }
 }
 
+@Composable
 internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,

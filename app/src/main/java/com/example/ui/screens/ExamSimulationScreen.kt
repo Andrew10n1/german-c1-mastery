@@ -504,7 +504,7 @@ private fun ReadingProbesTask(
                 )
                 // The passage IS the page: serif long-form, generous leading.
                 Text(
-                    text = task.passageTextDe,
+                    text = task.passageTextDe.orEmpty(),
                     style = MaterialTheme.typography.bodyLarge.copy(
                         fontFamily = SpectralReadingFamily,
                         lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.35f

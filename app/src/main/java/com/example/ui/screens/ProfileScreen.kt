@@ -1082,7 +1082,7 @@ private fun SavedWordListItem(
     onRemove: (String) -> Unit
 ) {
                     if (showDivider) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
-                val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
+                val isDue = item.nextReviewAt.let { it == null || it <= now }
                 var expanded by remember(item.word.id) { mutableStateOf(false) }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     Row(verticalAlignment = Alignment.Top) {
@@ -1221,7 +1221,7 @@ private fun SavedWordsCard(
 ) {
     val palette = LocalVibePalette.current
     val now = System.currentTimeMillis()
-    val dueCount = savedWords.count { it.nextReviewAt == null || it.nextReviewAt <= now }
+    val dueCount = savedWords.count { it.nextReviewAt.let { due -> due == null || due <= now } }
     var groupIndex by remember { mutableIntStateOf(0) }
     val grouping = com.example.domain.vocabulary.SavedVocabularyGrouping.fromIndex(groupIndex)
     val groups = remember(savedWords, groupIndex, now) {

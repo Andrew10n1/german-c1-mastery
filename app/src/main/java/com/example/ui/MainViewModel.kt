@@ -2418,7 +2418,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    private fun maybeTriggerAutonomousAiMutation() {
+    internal fun maybeTriggerAutonomousAiMutation() {
         val now = System.currentTimeMillis()
         if (now - lastAutoAiMutationMs < 180_000L) return
         if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return

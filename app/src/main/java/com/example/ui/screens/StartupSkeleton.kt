@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
+import androidx.compose.runtime.getValue
 
 /**
  * Shown while the controller state is still being built (first build plus

@@ -509,7 +509,7 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
                             color = palette.textSecondary
                         )
                         if (skillSummary.deltaPoints != null) {
-                            val delta = skillSummary.deltaPoints
+                            val delta = skillSummary.deltaPoints ?: 0
                             val (prefix, deltaColor) = when {
                                 delta > 0 -> "+$delta" to palette.tertiaryAccent
                                 delta < 0 -> "$delta" to palette.warningRed

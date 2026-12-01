@@ -41,7 +41,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -556,9 +555,10 @@ private fun WordEntry(
                     )
                 }
             }
-            if (word.sourceUrl.isNotBlank()) {
+            val wordSourceUrl = word.sourceUrl
+            if (!wordSourceUrl.isNullOrBlank()) {
                 TextButton(
-                    onClick = { onOpenSource(word.contextSentence, word.sourceTitle, word.sourceUrl) },
+                    onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
                 ) {
                     Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)

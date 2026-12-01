@@ -33,7 +33,6 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
 @Composable
-@Composable
 internal fun renderVisualSituationBeat(
     beat: DailySessionBeat,
     evalState: SituationEvalUiState,

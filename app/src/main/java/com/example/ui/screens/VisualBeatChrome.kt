@@ -50,6 +50,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.SourceGenreVisualCard
 import com.example.ui.components.sourceGenreFor
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 @Composable
 internal fun VisualBeatTopBar(

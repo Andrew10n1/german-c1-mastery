@@ -217,7 +217,7 @@ fun ProficiencyTrendCard(
                                 Box(
                                     modifier = Modifier
                                         .width(14.dp)
-                                        .height((88 * week.average / 100).dp.coerceAtLeast(4.dp))
+                                        .height((88 * (week.average ?: 0) / 100).dp.coerceAtLeast(4.dp))
                                         // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                         .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
                                         .background(accent)

@@ -98,7 +98,6 @@ import com.example.audio.speedLabel
  * `pillar.shortLabel`, both repo strings.
  */
 @Composable
-@Composable
 private fun AiTrainingDrillSection(
     drillGenState: DrillGenUiState,
     arenaState: ArenaUiState,
@@ -323,6 +322,7 @@ private fun AiTrainingTutorSection(
         }
 }
 
+@Composable
 fun AiTrainingScreen(
     drillGenState: DrillGenUiState,
     tutorState: TutorStreamUiState,
