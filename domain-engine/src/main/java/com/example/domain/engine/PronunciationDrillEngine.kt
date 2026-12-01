@@ -26,7 +26,7 @@ object PronunciationDrillEngine {
 
     /** Extracts drill items from one shadowing result; keeps the worst score per word. */
     fun fromWordFeedback(
-        wordFeedback: List<PhonemeWordFeedbackLite>,
+        wordFeedback: List<com.example.audio.PhonemeWordFeedback>,
         existing: List<PronunciationDrillItem>,
         nowMs: Long
     ): List<PronunciationDrillItem> {
@@ -71,15 +71,6 @@ object PronunciationDrillEngine {
     }
 
     /** Lightweight carrier so the engine stays testable without android deps beyond enums. */
-    data class PhonemeWordFeedbackLite(
-        val word: String,
-        val ipaSymbol: String,
-        val targetPhonemeSpan: String,
-        val category: GermanPhonemeCategory,
-        val tipDe: String,
-        val scorePercent: Int?
-    )
-
     /**
      * Targeted sound catalog (§ pronunciation depth): drills exist from the first
      * session, before any shadowing feedback has arrived. Each entry trains one
@@ -134,8 +125,3 @@ object PronunciationDrillEngine {
             .take(MAX_ACTIVE_DRILLS)
     }
 }
-
-fun GermanPhonemeWordFeedbackToLite(fb: com.example.audio.PhonemeWordFeedback): com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite =
-    com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite(
-        fb.word, fb.ipaSymbol, fb.targetPhonemeSpan, fb.category, fb.tipDe, fb.scorePercent
-    )

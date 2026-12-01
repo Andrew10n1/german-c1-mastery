@@ -1923,7 +1923,7 @@ class MainViewModel internal constructor(
         _pronunciationDrills
 
     fun recordWordFeedback(
-        feedback: List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>
+        feedback: List<com.example.audio.PhonemeWordFeedback>
     ) {
         val now = System.currentTimeMillis()
         _pronunciationDrills.value = com.example.domain.engine.PronunciationDrillEngine.fromWordFeedback(

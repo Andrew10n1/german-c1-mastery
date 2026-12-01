@@ -75,7 +75,7 @@ import com.example.data.settings.contentDataStore
 fun SentenceShadowingDeck(
     turns: List<TranscriptTurn>,
     onPronunciationResult: (line: String, accuracyPercent: Int) -> Unit = { _, _ -> },
-    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
+    onWordFeedback: (List<com.example.audio.PhonemeWordFeedback>) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -130,7 +130,7 @@ fun SentenceShadowingDeck(
         val line = currentTurn?.line ?: return@LaunchedEffect
         onPronunciationResult(line, report.overallAccuracyPercent ?: 0)
         if (report.wordBreakdown.isNotEmpty()) {
-            onWordFeedback(report.wordBreakdown.map { com.example.domain.engine.GermanPhonemeWordFeedbackToLite(it) })
+            onWordFeedback(report.wordBreakdown)
         }
     }
 

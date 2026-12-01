@@ -100,7 +100,7 @@ fun SpeakHomeScreen(
     speakingScenarios: List<GoetheSpeakingScenario> = emptyList(),
     mediationScenarios: List<MediationScenarioItem> = emptyList(),
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
-    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
+    onWordFeedback: (List<com.example.audio.PhonemeWordFeedback>) -> Unit = {},
     pronunciationDrills: List<com.example.domain.engine.PronunciationDrillItem> = emptyList(),
     // §4 Speaking review (30 Nov 2026, Instinct): consented recordings
     // listed with playback + delete below the live deck. Defaults keep
@@ -1186,7 +1186,7 @@ private fun SimulationCard(
 @Composable
 private fun ListeningCard(
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
-    onWordFeedback: (List<com.example.domain.engine.PronunciationDrillEngine.PhonemeWordFeedbackLite>) -> Unit = {},
+    onWordFeedback: (List<com.example.audio.PhonemeWordFeedback>) -> Unit = {},
     // §06 (29 Nov 2026): the reconstruction is spoken — the last completed
     // user turn from the live conversation above. No text field.
     spokenUtterance: String = ""
