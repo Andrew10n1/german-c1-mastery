@@ -130,7 +130,7 @@ internal fun moodForFormat(format: GermanResourceFormat): DsMood = when (format)
 
 internal fun estimateReadingTime(text: String): Int {
     val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
-    return maxOf(1, kotlin.math.ceil(words / 200.0).toInt()) // ~200 words/min for C1 German
+    return maxOf(1, ceil(words / 200.0).toInt()) // ~200 words/min for C1 German
 }
 
 internal fun GermanResourceFormat.displayLabel(): String = when (this) {
