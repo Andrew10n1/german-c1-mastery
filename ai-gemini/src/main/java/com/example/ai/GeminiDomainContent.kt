@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.catch
 import org.json.JSONObject
 import java.util.UUID
 
+private const val TAG = "GeminiDomainContent"
+
 private val domainContentSchema = AiJsonSchema(
         requiredObjects = listOf("visualSlide", "vocabCard"),
         requiredArrays = listOf("quizProbes"),
