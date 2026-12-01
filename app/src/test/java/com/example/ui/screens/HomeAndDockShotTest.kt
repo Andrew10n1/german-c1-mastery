@@ -12,7 +12,6 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
-import com.example.ROUTE_FORTSCHRITT
 import com.example.dockRouteFor
 import com.example.topDestinationsFor
 import com.example.ui.theme.FloatingDockNavigationBar

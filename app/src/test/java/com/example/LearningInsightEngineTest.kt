@@ -3,8 +3,6 @@ package com.example
 import com.example.data.local.LearningObservationEntity
 import com.example.data.local.MistakeLedgerEntity
 import com.example.domain.engine.LearningInsightEngine
-import com.example.domain.model.C1SkillDomain
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 

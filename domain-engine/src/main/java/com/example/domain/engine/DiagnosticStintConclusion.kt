@@ -1,17 +1,8 @@
 package com.example.domain.engine
 
-import android.content.Context
-import android.util.Log
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.PostSessionAdaptationSummary
-import org.json.JSONObject
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.withLock
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
-import java.util.UUID
 
 suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
         completedSectorsCount: Int,

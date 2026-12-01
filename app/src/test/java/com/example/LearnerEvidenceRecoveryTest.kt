@@ -2,7 +2,6 @@ package com.example
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -213,6 +212,5 @@ class LearnerEvidenceRecoveryTest {
 
     companion object {
         private const val DB_NAME = "learner-evidence-recovery-test.db"
-        private const val SESSION_STORE = "session_progress_recovery_test"
     }
 }

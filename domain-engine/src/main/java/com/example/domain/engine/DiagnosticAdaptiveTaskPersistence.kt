@@ -1,7 +1,5 @@
 package com.example.domain.engine
 
-import android.content.Context
-import android.util.Log
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.ContentGateResultEntity
 import com.example.data.local.GeneratedContentVersionEntity
@@ -9,13 +7,6 @@ import com.example.domain.engine.ContentGate
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
 import org.json.JSONObject
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.withLock
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
-import java.util.UUID
 
 suspend fun DiagnosticController.persistAdaptiveTaskDrills(
         task: AdaptiveLearningTaskEntity,

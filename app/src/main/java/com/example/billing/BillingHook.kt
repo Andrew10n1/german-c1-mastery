@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.example.ui.MainViewModel
-import java.util.concurrent.Executors
 
 /**
  * Compose holder for the billing client. One instance per Activity composition;

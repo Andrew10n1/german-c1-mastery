@@ -1,6 +1,5 @@
 package com.example
 
-import com.example.domain.engine.ErrorMicroDrill
 import com.example.domain.engine.ErrorPatternDiagnosis
 import com.example.domain.engine.ErrorPatternEngine
 import org.junit.Assert.assertEquals

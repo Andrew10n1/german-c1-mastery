@@ -2,7 +2,6 @@ package com.example.ui
 
 import android.app.Application
 import android.content.Context
-import android.util.Log
 import java.io.File
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,7 +26,6 @@ import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
-import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.createDiagnosticController
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefCodec
@@ -92,7 +90,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 
 @HiltViewModel
@@ -1013,7 +1010,6 @@ class MainViewModel internal constructor(
 
 
     internal var activeAiDrills: List<C1QuizItem> = emptyList()
-    private var lastAutoAiMutationMs: Long = 0L
     internal var preparedAdaptiveTaskKey: String? = null
     internal var creatingAdaptivePlanKey: String? = null
 

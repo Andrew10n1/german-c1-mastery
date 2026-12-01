@@ -17,15 +17,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.R as ModelR
 import com.example.domain.model.VisualSceneType
 import com.example.ui.components.ImageCredit
 import com.example.ui.theme.LocalVibePalette
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * Focus Stage scene stage (item 1 of the immersion delta): every scene type

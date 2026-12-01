@@ -9,8 +9,6 @@ import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.ScenarioFamily
 import com.example.domain.model.VisualSceneType
 import kotlin.random.Random
-import org.json.JSONArray
-import org.json.JSONObject
 
 /**
  * Generates ScenarioFamilies and PersonalizedExercises from AuthenticListeningMissions

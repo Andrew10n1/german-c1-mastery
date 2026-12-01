@@ -9,7 +9,6 @@ import com.example.domain.engine.WritingAttemptLoop
 import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 

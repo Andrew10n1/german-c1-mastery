@@ -17,7 +17,6 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
-import com.example.domain.engine.BranchReplyPolicy
 import com.example.domain.model.TrackBranchQuality
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertTrue

@@ -47,7 +47,6 @@ import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import org.json.JSONObject
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
@@ -164,7 +163,6 @@ class DiagnosticController(
     private val lessonAssessmentMutex = kotlinx.coroutines.sync.Mutex()
     val adaptiveProductionAssessmentMutex = kotlinx.coroutines.sync.Mutex()
     private val offlineAssessmentRetryMutex = kotlinx.coroutines.sync.Mutex()
-    private val pilotRetentionLock = lessonAssessmentMutex // placeholder
 
     /** A lesson stage owns its assessment. A Continue tap cannot create evidence. */
     suspend fun assessAuthenticLessonStage(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {

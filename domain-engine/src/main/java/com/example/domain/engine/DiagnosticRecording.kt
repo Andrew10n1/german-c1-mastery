@@ -1,7 +1,5 @@
 package com.example.domain.engine
 
-import android.content.Context
-import android.util.Log
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.data.local.AdaptiveTaskEvidenceEntity
 import com.example.data.local.AdaptiveTaskPromptEntity
@@ -21,13 +19,7 @@ import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.model.WritingFeedbackCategory
 import org.json.JSONObject
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.withLock
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
-import java.util.UUID
 
 suspend fun DiagnosticController.persistLearningObservation(
         observation: LearningObservationEntity,

@@ -45,12 +45,10 @@ import androidx.compose.ui.unit.dp
 import com.example.audio.LiveRoleplayPersona
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.domain.engine.MasterControlState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.DiscussionProgress

@@ -1,6 +1,5 @@
 package com.example
 
-import com.example.data.local.SavedVocabularyDao
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SavedWordSenseEntity
 import com.example.domain.engine.FinishDateEstimate

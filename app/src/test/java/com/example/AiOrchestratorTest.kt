@@ -1,6 +1,5 @@
 package com.example
 
-import com.example.ai.AdaptiveGeminiJsonClient
 import com.example.ai.AIProvider
 import com.example.ai.AIRequest
 import com.example.ai.AIResponse
@@ -9,8 +8,6 @@ import com.example.ai.AiOrchestrator
 import com.example.ai.AiResponseCache
 import com.example.ai.AiTask
 import com.example.ai.AiUnavailableException
-import com.example.ai.GeminiAIProvider
-import com.example.ai.ModelDescriptor
 import com.example.ai.ModelTier
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest

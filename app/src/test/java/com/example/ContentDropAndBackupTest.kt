@@ -2,7 +2,6 @@ package com.example
 
 import com.example.data.backup.BackupMerge
 import com.example.data.curriculum.ContentDropManager
-import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

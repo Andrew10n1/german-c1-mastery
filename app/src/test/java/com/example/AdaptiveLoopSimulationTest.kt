@@ -213,8 +213,6 @@ class AdaptiveLoopSimulationTest {
         return Learner(values, counts)
     }
 
-    private fun idOf(domain: C1SkillDomain) = domain.id
-
     private fun scenarioById(id: String): org.json.JSONObject {
         val arr = scenariosFile().getJSONArray("scenarios")
         for (i in 0 until arr.length()) {

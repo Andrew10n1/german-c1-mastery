@@ -6,7 +6,6 @@ import com.example.domain.engine.PlannerInput
 import com.example.domain.model.C1SkillDomain
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 /** Verifies the connected-session metadata contract that the planner exposes. */

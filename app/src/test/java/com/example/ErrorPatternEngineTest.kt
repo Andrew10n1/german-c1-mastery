@@ -3,9 +3,7 @@ package com.example
 import com.example.domain.engine.ErrorPatternEngine
 import com.example.domain.engine.PatternMistake
 import com.example.domain.engine.PatternObservation
-import com.example.domain.engine.PersonaRemediationStrategy
 import com.example.domain.model.ContextTrack
-import com.example.domain.model.ErrorArchetype
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

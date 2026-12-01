@@ -8,7 +8,6 @@ import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.VisualDiagramType
 import java.text.Normalizer
 import java.util.Locale
-import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicReference
 
 /**

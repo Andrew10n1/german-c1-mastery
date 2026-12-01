@@ -58,7 +58,6 @@ import com.example.ui.SpontaneousEvalUiState
 import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
