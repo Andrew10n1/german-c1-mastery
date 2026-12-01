@@ -53,6 +53,7 @@ import com.example.ui.MainViewModel
 import com.example.ui.theme.contentColorOnAccent
 import com.example.ui.theme.VibeVisualStyle
 import com.example.ui.theme.appVibePalette
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -127,7 +128,7 @@ class ExampleRobolectricTest {
             .allowMainThreadQueries()
             .build()
         curriculum = C1CurriculumRepository(context)
-        controller = DiagnosticController(db.diagnosticDao(), curriculum)
+        controller = DiagnosticController(db.diagnosticDao(), curriculum, geminiService = GeminiC1Service())
     }
 
     @After

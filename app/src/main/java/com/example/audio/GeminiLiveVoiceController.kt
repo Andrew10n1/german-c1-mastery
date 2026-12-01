@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.example.ai.GeminiC1Service
 import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.createDiagnosticController
 import com.example.domain.model.C1SkillDomain
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiLiveSession
@@ -137,7 +138,7 @@ class GeminiLiveVoiceController(
     private val geminiService: GeminiC1Service = GeminiC1Service()
 ) {
     private val diagnosticController by lazy {
-        DiagnosticController(
+        createDiagnosticController(
             context = context,
             geminiService = geminiService
         )

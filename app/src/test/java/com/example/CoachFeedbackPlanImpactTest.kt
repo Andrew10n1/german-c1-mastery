@@ -11,6 +11,7 @@ import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.primarySkill
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -41,7 +42,7 @@ class CoachFeedbackPlanImpactTest {
             .allowMainThreadQueries()
             .build()
         repo = C1CurriculumRepository(context)
-        controller = DiagnosticController(db.diagnosticDao(), repo)
+        controller = DiagnosticController(db.diagnosticDao(), repo, geminiService = GeminiC1Service())
     }
 
     @After

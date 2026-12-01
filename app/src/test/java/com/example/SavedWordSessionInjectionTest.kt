@@ -11,6 +11,7 @@ import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.SavedWordSessionInjection
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualDiagramType
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -45,7 +46,8 @@ class SavedWordSessionInjectionTest {
         controller = DiagnosticController(
             db.diagnosticDao(),
             C1CurriculumRepository(context),
-            savedVocabularyDao = db.savedVocabularyDao()
+            savedVocabularyDao = db.savedVocabularyDao(),
+            geminiService = GeminiC1Service()
         )
     }
 

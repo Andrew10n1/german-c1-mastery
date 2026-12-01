@@ -19,6 +19,7 @@ import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.theme.GermanC1Theme
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,7 +50,7 @@ abstract class SessionChromeBase {
         val context = compose.activity.applicationContext
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries().build()
-        val controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context))
+        val controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
         val state = controller.buildMasterControlState(
             pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
             errorPatterns = db.diagnosticDao().getErrorPatternsOnce(),

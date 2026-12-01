@@ -42,7 +42,7 @@ class AdaptiveLearningTrackLoopIntegrationTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context))
+        controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
     }
 
     @After

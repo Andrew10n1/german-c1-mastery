@@ -7,6 +7,7 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.model.C1Pillar
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,7 +40,7 @@ class DailySessionLoopMilestoneTest {
             .allowMainThreadQueries()
             .build()
         repo = C1CurriculumRepository(context)
-        controller = DiagnosticController(db.diagnosticDao(), repo)
+        controller = DiagnosticController(db.diagnosticDao(), repo, geminiService = GeminiC1Service())
     }
 
     @After
@@ -118,7 +119,7 @@ class DailySessionLoopMilestoneTest {
             val firstDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
                 .allowMainThreadQueries()
                 .build()
-            val firstController = DiagnosticController(firstDb.diagnosticDao(), repo)
+            val firstController = DiagnosticController(firstDb.diagnosticDao(), repo, geminiService = GeminiC1Service())
             val item = repo.getAllQuizItems().first { it.pillar == pillar }
             firstController.recordQuizAnswer(
                 item = item,
@@ -131,7 +132,7 @@ class DailySessionLoopMilestoneTest {
                 .allowMainThreadQueries()
                 .build()
             try {
-                val reopenedController = DiagnosticController(reopenedDb.diagnosticDao(), repo)
+                val reopenedController = DiagnosticController(reopenedDb.diagnosticDao(), repo, geminiService = GeminiC1Service())
                 val state = reopenedController.buildMasterControlState(
                     pillars = reopenedDb.diagnosticDao().getAllPillarMasteryOnce(),
                     errorPatterns = reopenedDb.diagnosticDao().getErrorPatternsOnce(),
@@ -169,7 +170,7 @@ class DailySessionLoopMilestoneTest {
             val firstDb = Room.databaseBuilder(context, AppDatabase::class.java, dbFile.absolutePath)
                 .allowMainThreadQueries()
                 .build()
-            val firstController = DiagnosticController(firstDb.diagnosticDao(), repo)
+            val firstController = DiagnosticController(firstDb.diagnosticDao(), repo, geminiService = GeminiC1Service())
             val before = firstController.buildMasterControlState(
                 pillars = firstDb.diagnosticDao().getAllPillarMasteryOnce(),
                 errorPatterns = firstDb.diagnosticDao().getErrorPatternsOnce(),
@@ -204,7 +205,7 @@ class DailySessionLoopMilestoneTest {
                 .allowMainThreadQueries()
                 .build()
             try {
-                val restoredController = DiagnosticController(restoredDb.diagnosticDao(), repo)
+                val restoredController = DiagnosticController(restoredDb.diagnosticDao(), repo, geminiService = GeminiC1Service())
                 val restoredEvidence = restoredDb.diagnosticDao().getRecentLearningObservations(100)
                 assertEquals("real activity outcomes must be restored from Room", 2, restoredEvidence.size)
                 assertTrue(restoredEvidence.all { it.scorePercent == 0 && it.pillarId == pillar.id })

@@ -8,6 +8,7 @@ import com.example.data.local.AppDatabase
 import com.example.data.local.SrsCardStateEntity
 import com.example.domain.engine.DiagnosticController
 import com.example.domain.engine.MasterControlState
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,7 +40,8 @@ class SrsDueNewSplitTest {
         controller = DiagnosticController(
             db.diagnosticDao(),
             C1CurriculumRepository(context),
-            savedVocabularyDao = db.savedVocabularyDao()
+            savedVocabularyDao = db.savedVocabularyDao(),
+            geminiService = GeminiC1Service()
         )
     }
 

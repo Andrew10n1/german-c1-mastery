@@ -135,7 +135,7 @@ class GeminiC1Service(
     adaptiveJsonClient: AdaptiveGeminiJsonClient? = null,
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
     private val feedbackInstructionProvider: () -> String = { "" }
-) {
+) : com.example.domain.engine.GeminiCoachingPort {
     /**
      * Single shared orchestrator (D-02/D-24, 29 Nov 2026): previously one
      * instance lived inside the default JSON client and a second one in this
@@ -249,10 +249,10 @@ class GeminiC1Service(
         requiredArrays = listOf("flaggedWords", "phonemeAlignments"),
     )
 
-    fun authenticLessonGenerator(): com.example.domain.engine.AuthenticLessonGenerator =
+    override fun authenticLessonGenerator(): com.example.domain.engine.AuthenticLessonGenerator =
         ReviewedAuthenticLessonGenerator(jsonClient(AiTask.SESSION_PLANNING))
 
-    val modelVersion: String
+    override val modelVersion: String
         get() = MODEL_NAME
 
     /**
@@ -294,7 +294,7 @@ class GeminiC1Service(
     }
 
 
-    suspend fun orchestrateCurriculumWithAi(
+    override suspend fun orchestrateCurriculumWithAi(
         telemetryPayload: String,
         fallbackFocusPillar: C1Pillar,
         dominantArchetype: ErrorArchetype?
@@ -696,7 +696,7 @@ class GeminiC1Service(
         return prompts
     }
 
-    suspend fun evaluateAdaptiveProductionResponse(
+    override suspend fun evaluateAdaptiveProductionResponse(
         plan: AdaptiveRemediationPlan,
         prompt: AdaptiveProductionPrompt,
         response: String,
@@ -707,7 +707,7 @@ class GeminiC1Service(
     }
 
     /** Shared validated response rubric, also used by real lesson-stage owners. */
-    suspend fun evaluateProductionPrompt(
+    override suspend fun evaluateProductionPrompt(
         prompt: AdaptiveProductionPrompt,
         response: String,
         diagnosticBriefing: String
@@ -772,7 +772,7 @@ class GeminiC1Service(
      * confidence guards as evaluateProductionPrompt; the addressed check is
      * the model's judgment, honestly attributed via its own evaluator version.
      */
-    suspend fun evaluateWritingRevision(
+    override suspend fun evaluateWritingRevision(
         prompt: AdaptiveProductionPrompt,
         revisedResponse: String,
         previousDraft: String,
@@ -1638,7 +1638,7 @@ class GeminiC1Service(
         }
     }
 
-    fun diagramForPillar(pillar: C1Pillar): VisualDiagramType = when (pillar) {
+    override fun diagramForPillar(pillar: C1Pillar): VisualDiagramType = when (pillar) {
         C1Pillar.NOMINALISIERUNG -> VisualDiagramType.NOMINAL_TRANSFORM_FLOW
         C1Pillar.KONJUNKTIV -> VisualDiagramType.KONJUNKTIV_SPECTRUM
         C1Pillar.SATZGEFUEGE -> VisualDiagramType.PARTICIPLE_UNPACK_TREE

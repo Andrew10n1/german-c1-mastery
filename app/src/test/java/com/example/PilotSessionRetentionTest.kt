@@ -19,6 +19,7 @@ import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
 import com.example.domain.model.ErrorArchetype
+import com.example.ai.GeminiC1Service
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -46,7 +47,7 @@ class PilotSessionRetentionTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context))
+        controller = DiagnosticController(db.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
     }
 
     @After
@@ -289,7 +290,8 @@ class PilotSessionRetentionTest {
         // Simulate an app restart: a brand-new controller over the same database.
         val afterRestart = DiagnosticController(
             db.diagnosticDao(),
-            C1CurriculumRepository(ApplicationProvider.getApplicationContext())
+            C1CurriculumRepository(ApplicationProvider.getApplicationContext()),
+            geminiService = GeminiC1Service()
         )
         assertEquals(3, afterRestart.getPilotResumeStage("unit_a"))
         // A unit the learner never started resumes from the default entry point.
@@ -479,7 +481,8 @@ class PilotSessionRetentionTest {
             val firstController = DiagnosticController(
                 firstDb.diagnosticDao(),
                 repo,
-                savedVocabularyDao = firstDb.savedVocabularyDao()
+                savedVocabularyDao = firstDb.savedVocabularyDao(),
+                geminiService = GeminiC1Service()
             )
             firstController.recordPilotSectionCheckpoint("s4-argument", 4)
             firstController.recordPilotMediaQuizResult(
@@ -527,7 +530,8 @@ class PilotSessionRetentionTest {
                 val reopenedController = DiagnosticController(
                     reopenedDb.diagnosticDao(),
                     repo,
-                    savedVocabularyDao = reopenedDb.savedVocabularyDao()
+                    savedVocabularyDao = reopenedDb.savedVocabularyDao(),
+                    geminiService = GeminiC1Service()
                 )
                 assertEquals(4, reopenedController.getPilotResumeStage("s4-argument"))
                 val unitProgress = requireNotNull(reopenedDb.diagnosticDao().getRepoUnitProgressById("s4-argument"))
@@ -573,7 +577,8 @@ class PilotSessionRetentionTest {
         val integratedController = DiagnosticController(
             db.diagnosticDao(),
             repo,
-            savedVocabularyDao = db.savedVocabularyDao()
+            savedVocabularyDao = db.savedVocabularyDao(),
+            geminiService = GeminiC1Service()
         )
         // Simulate FUNino pilot evidence: weak listening/video quizzes, one reading mistake, and a lapsed saved word.
         integratedController.recordPilotSectionCheckpoint("s4-argument", 5)

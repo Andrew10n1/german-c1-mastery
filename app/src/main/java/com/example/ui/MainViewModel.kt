@@ -28,6 +28,7 @@ import com.example.data.resource.ResourceDiscoveryReport
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.createDiagnosticController
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefCodec
 import com.example.domain.engine.CoachFeedbackRequest
@@ -110,7 +111,7 @@ class MainViewModel internal constructor(
         learnerProfileProvider = { currentLearnerProfile() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
-    val diagnosticController = DiagnosticController(
+    val diagnosticController = createDiagnosticController(
         context = application,
         geminiService = geminiService,
         learnerProfileProvider = { currentLearnerProfile() },

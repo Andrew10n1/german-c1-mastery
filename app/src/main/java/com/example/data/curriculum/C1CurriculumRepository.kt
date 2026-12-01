@@ -27,7 +27,7 @@ import com.example.domain.model.WritingPromptSpec
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.YearReleaseAuditReport
 
-class C1CurriculumRepository(context: Context? = null) {
+class C1CurriculumRepository(context: Context? = null) : com.example.domain.engine.CurriculumGateway {
     companion object {
         @Volatile private var instance: C1CurriculumRepository? = null
         fun getInstance(context: Context? = null): C1CurriculumRepository =
@@ -102,7 +102,7 @@ class C1CurriculumRepository(context: Context? = null) {
      * unreadable asset file — and the lazy delegates serve the empty fallback
      * rather than throwing on first access.)
      */
-    fun warmUp(): List<String> {
+    override fun warmUp(): List<String> {
         val loaders: List<Pair<String, () -> Any>> = listOf(
             "repoBundle" to { bundle },
             "yearExpansion" to { yearExpansion },
@@ -121,23 +121,23 @@ class C1CurriculumRepository(context: Context? = null) {
         return failures.filterNotNull()
     }
 
-    fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
+    override fun getSpeakingPrompts(): List<C1SpeakingPromptSpec> = yearExpansion.speakingPrompts
 
     fun getAssessmentTasks(): List<C1AssessmentTask> = yearExpansion.assessmentTasks
 
     // Production briefs are audit inputs only, never learner-facing dialogue.
     fun getOwnedDialogueBriefsForAudit(): List<C1OwnedDialogueBrief> = yearExpansion.ownedDialogueBriefs
 
-    fun getStages(): List<String> = bundle.stages
+    override fun getStages(): List<String> = bundle.stages
 
-    fun getAllRepoUnits(): List<RepoCurriculumUnit> = bundle.units
+    override fun getAllRepoUnits(): List<RepoCurriculumUnit> = bundle.units
 
-    fun getRepoUnitById(unitId: String): RepoCurriculumUnit? =
+    override fun getRepoUnitById(unitId: String): RepoCurriculumUnit? =
         bundle.units.find { it.id == unitId }
 
-    fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
+    override fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
-    fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
+    override fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
         allExercisesCache.find { it.id == id }
 
     fun getAllGeneratedFamilies(): List<ScenarioFamily> = generatedContent.first
@@ -148,12 +148,12 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getAllExercises(): List<PersonalizedExercise> = allExercisesCache
 
-    fun getMediaImmersionMissions(): List<MediaImmersionMission> = yearExpansion.mediaMissions
+    override fun getMediaImmersionMissions(): List<MediaImmersionMission> = yearExpansion.mediaMissions
 
-    fun getMediaImmersionMissionById(id: String): MediaImmersionMission? =
+    override fun getMediaImmersionMissionById(id: String): MediaImmersionMission? =
         yearExpansion.mediaMissions.find { it.id == id }
 
-    fun getAuthenticListeningMissions(): List<AuthenticListeningMission> =
+    override fun getAuthenticListeningMissions(): List<AuthenticListeningMission> =
         yearExpansion.authenticListeningMissions
 
     fun getAuthenticListeningMissionById(id: String): AuthenticListeningMission? =
@@ -165,10 +165,10 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getGoetheSpeakingScenarioById(id: String): GoetheSpeakingScenario? =
         yearExpansion.goetheSpeakingScenarios.find { it.id == id }
 
-    fun getWritingPrompts(): List<WritingPromptSpec> =
+    override fun getWritingPrompts(): List<WritingPromptSpec> =
         yearExpansion.writingPrompts
 
-    fun getReadingPassages(): List<C1ReadingPassage> =
+    override fun getReadingPassages(): List<C1ReadingPassage> =
         bundle.units.map { it.asReadingPassage() } + yearExpansion.readingPassages
 
     fun getReadingPassageById(id: String): C1ReadingPassage? =
@@ -179,7 +179,7 @@ class C1CurriculumRepository(context: Context? = null) {
         authenticReadings.anchors[unitId]
 
     /** All loaded anchors (only units with a curated mapping entry). */
-    fun getAllAuthenticAnchors(): List<com.example.domain.model.AuthenticReadingAnchor> =
+    override fun getAllAuthenticAnchors(): List<com.example.domain.model.AuthenticReadingAnchor> =
         bundle.units.mapNotNull { authenticReadings.anchors[it.id] }
 
     /** Validation issues from the anchor mapping load; empty = clean or not present. */
@@ -188,20 +188,20 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getWritingPromptById(id: String): WritingPromptSpec? =
         yearExpansion.writingPrompts.find { it.id == id }
 
-    fun getYearAuditReport(): YearReleaseAuditReport = auditReport
+    override fun getYearAuditReport(): YearReleaseAuditReport = auditReport
 
-    fun getConversations(): List<ConversationScenarioItem> = bundle.conversations
+    override fun getConversations(): List<ConversationScenarioItem> = bundle.conversations
 
-    fun getMediations(): List<MediationScenarioItem> = bundle.mediations
+    override fun getMediations(): List<MediationScenarioItem> = bundle.mediations
 
-    fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
+    override fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
 
     fun getTrackRoleplayScenarios(): List<TrackRoleplayScenario> = bundle.trackRoleplayScenarios
 
     fun getTrackRoleplayScenarios(track: ContextTrack): List<TrackRoleplayScenario> =
         bundle.trackRoleplayScenarios.filter { it.contextTrack == track }.sortedBy { it.arcBeat }
 
-    fun getTrackStoryArcs(): List<TrackStoryArc> = bundle.trackStoryArcs
+    override fun getTrackStoryArcs(): List<TrackStoryArc> = bundle.trackStoryArcs
 
     fun getTrackStoryArc(track: ContextTrack): TrackStoryArc? =
         bundle.trackStoryArcs.find { it.contextTrack == track }
@@ -214,10 +214,10 @@ class C1CurriculumRepository(context: Context? = null) {
 
     fun getAllModules(): List<VisualLessonModule> = C1VisualModulesData.modules
 
-    fun getModuleById(id: String): VisualLessonModule? =
+    override fun getModuleById(id: String): VisualLessonModule? =
         C1VisualModulesData.modules.find { it.id == id }
 
-    fun getModulesForPillar(pillar: C1Pillar): List<VisualLessonModule> =
+    override fun getModulesForPillar(pillar: C1Pillar): List<VisualLessonModule> =
         C1VisualModulesData.modules.filter { it.pillar == pillar }
 
     // D21 (29 Nov 2026): the fallback was an unguarded .first() — a pillar
@@ -228,7 +228,7 @@ class C1CurriculumRepository(context: Context? = null) {
     // for them (they render the first module of any pillar) and latent
     // insurance for the rest. Only a repository with no modules at all
     // still throws — there is no meaningful module to return.
-    fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
+    override fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule =
         getModulesForPillar(pillar).firstOrNull { it.id == preferredModuleIdFor(pillar) }
             ?: getModulesForPillar(pillar).firstOrNull()
             ?: getAllModules().firstOrNull()
@@ -243,7 +243,7 @@ class C1CurriculumRepository(context: Context? = null) {
     fun getModuleByIdAndPillar(id: String, pillar: C1Pillar): VisualLessonModule? =
         C1VisualModulesData.modules.find { it.id == id && it.pillar == pillar }
 
-    fun getAllVocabCards(): List<C1VocabCard> = mergedVocab
+    override fun getAllVocabCards(): List<C1VocabCard> = mergedVocab
 
-    fun getAllQuizItems(): List<C1QuizItem> = mergedQuiz
+    override fun getAllQuizItems(): List<C1QuizItem> = mergedQuiz
 }

@@ -55,6 +55,7 @@ import com.example.domain.engine.DiagnosticController
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
+import com.example.ai.GeminiC1Service
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -1009,7 +1010,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 lastPracticedAt = System.currentTimeMillis() - 86_400_000L
             )
         )
-        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context))
+        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
         val state = freshController.buildMasterControlState(
             pillars = freshDb.diagnosticDao().getAllPillarMasteryOnce(),
             errorPatterns = freshDb.diagnosticDao().getErrorPatternsOnce(),
@@ -1063,7 +1064,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         val freshDb = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context))
+        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
         val state = freshController.buildMasterControlState(
             pillars = freshDb.diagnosticDao().getAllPillarMasteryOnce(),
             errorPatterns = freshDb.diagnosticDao().getErrorPatternsOnce(),
@@ -1178,7 +1179,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         val freshDb = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context))
+        val freshController = DiagnosticController(freshDb.diagnosticDao(), C1CurriculumRepository(context), geminiService = GeminiC1Service())
         val state = freshController.buildMasterControlState(
             pillars = freshDb.diagnosticDao().getAllPillarMasteryOnce(),
             errorPatterns = freshDb.diagnosticDao().getErrorPatternsOnce(),
