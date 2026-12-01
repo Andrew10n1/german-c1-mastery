@@ -5,6 +5,7 @@ import com.example.data.local.PrunedContentEntity
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.SkillEvidenceSnapshot
+import kotlin.math.roundToInt
 
 internal fun buildControllerDecisionFeed(
     commanderEnabled: Boolean,
