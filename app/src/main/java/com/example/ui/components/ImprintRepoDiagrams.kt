@@ -156,6 +156,185 @@ internal fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+@Composable
+private fun ClauseSnapTiles(
+    puzzle: ClauseSnapPuzzle,
+    displayIndices: List<Int>,
+    selectedIndices: androidx.compose.runtime.snapshots.SnapshotStateList<Int>,
+    onUncheck: () -> Unit,
+    palette: VibePalette
+) {
+            Surface(
+                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
+                color = palette.elevatedSurface.copy(alpha = 0.72f),
+                border = BorderStroke(1.dp, palette.borderStroke),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (selectedIndices.isEmpty()) {
+                    Text(
+                        text = "Tippe unten auf die Satzbausteine in der korrekten C1-Reihenfolge …",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.padding(14.dp)
+                    )
+                } else {
+                    FlowRow(
+                        modifier = Modifier.padding(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        selectedIndices.forEach { tileIdx ->
+                            Surface(
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                                    .clickable {
+                                        onUncheck()
+                                        selectedIndices.remove(tileIdx)
+                                    },
+                                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                                color = palette.primaryAccent
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                ) {
+                                    Text(
+                                        text = puzzle.tiles[tileIdx],
+                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                        color = contentColorOnAccent(palette.primaryAccent)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Available Tile Pool
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                displayIndices.forEach { idx ->
+                    val tile = puzzle.tiles[idx]
+                    val used = idx in selectedIndices
+                    Surface(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                            .clickable(enabled = !used) {
+                                onUncheck()
+                                selectedIndices.add(idx)
+                            }
+                            .testTag("puzzle_tile_$idx"),
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                        color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
+                        else palette.cardSurface,
+                        border = BorderStroke(
+                            1.dp,
+                            if (used) palette.borderStroke.copy(alpha = 0.3f) else palette.primaryAccent.copy(alpha = 0.55f)
+                        )
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = tile,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (used) palette.textSecondary.copy(alpha = 0.4f)
+                                else palette.textPrimary
+                            )
+                        }
+                    }
+                }
+            }
+}
+
+@Composable
+private fun ClauseSnapActionRow(
+    checkEnabled: Boolean,
+    onReset: () -> Unit,
+    onCheck: () -> Unit,
+    palette: VibePalette
+) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = onReset,
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) {
+                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Reset", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Button(
+                    onClick = onCheck,
+                    enabled = checkEnabled,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = palette.primaryAccent,
+                        contentColor = contentColorOnAccent(palette.primaryAccent)
+                    ),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
+                ) {
+                    Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+}
+
+@Composable
+private fun ClauseSnapResultCard(
+    isSolved: Boolean,
+    palette: VibePalette
+) {
+                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    color = feedbackAccent.copy(alpha = 0.12f)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                                contentDescription = if (isSolved) "Richtige Lösung" else "Falsche Reihenfolge",
+                                tint = feedbackAccent,
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
+                            )
+                            Text(
+                                text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                        }
+                        if (!isSolved) {
+                            Text(
+                                text = puzzle.targetOrder.joinToString(" "),
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = palette.textPrimary
+                            )
+                        }
+                        Text(
+                            text = "Regel: ${puzzle.syntaxRule}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                }
+}
+
 fun InteractiveClauseSnapCard(
     puzzle: ClauseSnapPuzzle,
     onSolved: () -> Unit,
@@ -213,174 +392,35 @@ fun InteractiveClauseSnapCard(
             }
 
             // Constructed Sentence Tray
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                color = palette.elevatedSurface.copy(alpha = 0.72f),
-                border = BorderStroke(1.dp, palette.borderStroke),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                if (selectedIndices.isEmpty()) {
-                    Text(
-                        text = "Tippe unten auf die Satzbausteine in der korrekten C1-Reihenfolge …",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(14.dp)
-                    )
-                } else {
-                    FlowRow(
-                        modifier = Modifier.padding(10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        selectedIndices.forEach { tileIdx ->
-                            Surface(
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                                    .clickable {
-                                        checked = false
-                                        selectedIndices.remove(tileIdx)
-                                    },
-                                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                                color = palette.primaryAccent
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                                ) {
-                                    Text(
-                                        text = puzzle.tiles[tileIdx],
-                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = contentColorOnAccent(palette.primaryAccent)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            ClauseSnapTiles(
+                puzzle = puzzle,
+                displayIndices = displayIndices,
+                selectedIndices = selectedIndices,
+                onUncheck = { checked = false },
+                palette = palette
+            )
 
-            // Available Tile Pool
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                displayIndices.forEach { idx ->
-                    val tile = puzzle.tiles[idx]
-                    val used = idx in selectedIndices
-                    Surface(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                            .clickable(enabled = !used) {
-                                checked = false
-                                selectedIndices.add(idx)
-                            }
-                            .testTag("puzzle_tile_$idx"),
-                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                        color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
-                        else palette.cardSurface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (used) palette.borderStroke.copy(alpha = 0.3f) else palette.primaryAccent.copy(alpha = 0.55f)
-                        )
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Text(
-                                text = tile,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = if (used) palette.textSecondary.copy(alpha = 0.4f)
-                                else palette.textPrimary
-                            )
-                        }
+            ClauseSnapActionRow(
+                checkEnabled = selectedIndices.size == puzzle.tiles.size,
+                onReset = {
+                    checked = false
+                    selectedIndices.clear()
+                },
+                onCheck = {
+                    checked = true
+                    if (builtPhrase == puzzle.targetOrder) {
+                        rewardTrigger = SuccessToken(System.nanoTime())
+                        onSolved()
+                    } else if (!firstWrongReported) {
+                        firstWrongReported = true
+                        onFirstWrongCheck?.invoke(builtPhrase)
                     }
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        checked = false
-                        selectedIndices.clear()
-                    },
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Reset", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Button(
-                    onClick = {
-                        checked = true
-                        if (builtPhrase == puzzle.targetOrder) {
-                            rewardTrigger = SuccessToken(System.nanoTime())
-                            onSolved()
-                        } else if (!firstWrongReported) {
-                            firstWrongReported = true
-                            onFirstWrongCheck?.invoke(builtPhrase)
-                        }
-                    },
-                    enabled = selectedIndices.size == puzzle.tiles.size,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent)
-                    ),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
-                ) {
-                    Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+                },
+                palette = palette
+            )
 
             if (checked) {
-                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = feedbackAccent.copy(alpha = 0.12f)
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
-                                contentDescription = if (isSolved) "Richtige Lösung" else "Falsche Reihenfolge",
-                                tint = feedbackAccent,
-                                modifier = Modifier
-                                    .size(18.dp)
-                                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
-                            )
-                            Text(
-                                text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                        }
-                        if (!isSolved) {
-                            Text(
-                                text = puzzle.targetOrder.joinToString(" "),
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = palette.textPrimary
-                            )
-                        }
-                        Text(
-                            text = "Regel: ${puzzle.syntaxRule}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
+                ClauseSnapResultCard(isSolved = isSolved, palette = palette)
             }
         }
     }
