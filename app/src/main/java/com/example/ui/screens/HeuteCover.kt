@@ -134,8 +134,11 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(112.dp))
+            // 1 Dec 2026 (owner refs): the ref's "Not:" list starts with the
+            // "Good morning" greeting line. The kicker is now the issue's own
+            // line (module + exam section), not a salutation.
             Text(
-                text = "$greeting  ·  ${eyebrow.uppercase()}",
+                text = eyebrow.uppercase(),
                 style = DsKickerStyle,
                 color = brass,
                 maxLines = 2
@@ -152,13 +155,18 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             if (!standfirst.isNullOrBlank()) {
+                // Editorial deck (1 Dec 2026, owner refs): the standfirst is
+                // the issue's deck — serif, calm measure, not UI body text.
                 Text(
                     text = standfirst,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = muted,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = SpectralReadingFamily,
+                        lineHeight = 26.sp
+                    ),
+                    color = ivory.copy(alpha = 0.86f),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(300.dp)
+                    modifier = Modifier.width(320.dp)
                 )
             }
             Row(
@@ -182,16 +190,14 @@ internal fun HeuteCover(
                 )
                 Text(text = "→", style = MaterialTheme.typography.titleLarge, color = obsidian)
             }
+            // 1 Dec 2026 (owner refs): no stat line on the cover — the opening
+            // screen is a prepared issue, not a dashboard; goal progress lives
+            // in Fortschritt. The photo credit stays (licensing requirement).
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = if (goalMinutes > 0) "$minutesToday / $goalMinutes MIN HEUTE" else "",
-                    style = DsKickerStyle,
-                    color = muted,
-                    modifier = Modifier.weight(1f)
-                )
+                Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = "Foto: Julian Herzog · CC BY 4.0",
                     style = MaterialTheme.typography.labelSmall.copy(fontStyle = FontStyle.Italic),
