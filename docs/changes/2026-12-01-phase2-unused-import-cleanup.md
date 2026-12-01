@@ -16,5 +16,5 @@ Initial low-risk cleanup slice on `p2/technical-debt-cleanup`. Removed imports w
 
 ## Verification
 - Source fetched from `main` and import/reference checks performed before each edit.
-- Branch comparison confirms nine commits, nine files changed, 35 imports removed, no additions.
+- Branch comparison confirms 14 source files changed and 44 imports removed (plus the change note and index), with no runtime code changes.
 - Kotlin compile, unit tests, lint, and device checks were not run in this pass. This is a small cleanup slice, not completion of the full Phase 2 technical-debt audit.
