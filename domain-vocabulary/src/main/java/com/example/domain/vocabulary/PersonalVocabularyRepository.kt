@@ -7,6 +7,7 @@ import com.example.ai.AdaptiveGeminiJsonClient
 import com.example.data.local.*
 import com.example.domain.engine.PsychometricMathEngine
 import com.example.domain.engine.LearningEvidenceRules
+import com.example.domain.engine.AuthenticLessonStore
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
