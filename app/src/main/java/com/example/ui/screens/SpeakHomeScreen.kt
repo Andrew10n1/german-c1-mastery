@@ -82,8 +82,6 @@ import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
-import com.example.ui.components.ThemeIcon
-import com.example.ui.icons.AppIcon
 import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.Dispatchers
@@ -609,77 +607,6 @@ fun SpeakHomeScreen(
         // directly under the header; this Surface is deleted, not moved.
     }
 }
-
-@Composable
-private fun CategoryTile(
-    persona: LiveRoleplayPersona,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-
-    Surface(
-        modifier = modifier
-            .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
-        color = if (selected) palette.imprintStageBg else palette.cardSurface,
-        border = BorderStroke(
-            width = if (selected) 1.5.dp else 1.dp,
-            color = if (selected) palette.primaryAccent.copy(alpha = 0.78f) else palette.borderStroke
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                ThemeIcon(
-                    icon = AppIcon.SPEAK,
-                    modifier = Modifier.size(18.dp),
-                    tint = palette.primaryAccent
-                )
-                Text(
-                    text = persona.badgeDe,
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = if (selected) palette.primaryAccent else palette.textPrimary
-                )
-                if (selected) {
-                    Surface(
-                        shape = DsShape.pill,
-                        color = palette.primaryAccent.copy(alpha = 0.14f)
-                    ) {
-                        Text(
-                            text = "AKTIV",
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.primaryAccent
-                        )
-                    }
-                }
-            }
-            Text(
-                text = persona.scenarioHookDe,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 3
-            )
-            Text(
-                text = persona.roleDe,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-        }
-    }
-}
-
 
 @Composable
 private fun RepairDrillCard() {

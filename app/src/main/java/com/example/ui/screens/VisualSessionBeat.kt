@@ -7,23 +7,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,10 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
@@ -59,7 +52,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.VisualSupportKind
@@ -127,7 +119,6 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
-import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
@@ -416,7 +407,6 @@ fun VisualSessionBeat(
 // ============================================================
 // Top Bar
 // ============================================================
-
 
 // ============================================================
 // Bottom Action
@@ -1293,20 +1283,6 @@ private fun renderVisualStoryBeat(
     )
 }
 
-
-
-@Composable
-private fun articlePracticeIcon(skill: com.example.domain.model.C1SkillDomain): AppIcon = when (skill) {
-    com.example.domain.model.C1SkillDomain.LISTENING -> AppIcon.LISTENING
-    com.example.domain.model.C1SkillDomain.READING -> AppIcon.READING
-    com.example.domain.model.C1SkillDomain.SPEAKING -> AppIcon.SPEAK
-    com.example.domain.model.C1SkillDomain.WRITING -> AppIcon.WRITING
-    com.example.domain.model.C1SkillDomain.VOCABULARY -> AppIcon.VOCABULARY
-    com.example.domain.model.C1SkillDomain.GRAMMAR -> AppIcon.GRAMMAR
-    else -> AppIcon.QUIZ
-}
-
-
 /** Canonical teaching diagram per pillar for the no-image practice fallback. */
 internal fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, String, String> = when (pillar) {
     C1Pillar.NOMINALISIERUNG -> Triple(VisualDiagramType.NOMINAL_TRANSFORM_FLOW, "weil er schnell entschied", "wegen seiner schnellen Entscheidung")
@@ -1823,7 +1799,6 @@ internal fun renderVisualProductionBeat(
     }
 }
 
-
 @Composable
 internal fun SituationAssessmentResult(
     state: SituationEvalUiState,
@@ -1854,27 +1829,6 @@ internal fun SituationAssessmentResult(
             Text(result.keyTakeawayDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         }
         DsGlowButton(text = "Weiter", onClick = onComplete, mood = DsMood.PRIMARY, testTag = "situation_complete_btn")
-    }
-}
-
-@Composable
-private fun RowScope.VisualMediationBlock(label: String, text: String, color: Color) {
-    val palette = LocalVibePalette.current
-    Surface(
-        modifier = Modifier.weight(1f).height(80.dp),
-        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-        color = color.copy(alpha = 0.1f),
-        border = BorderStroke(1.5.dp, color)
-    ) {
-        Column(
-            modifier = Modifier.padding(DsSpace.md),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(label, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = color)
-            Spacer(Modifier.height(4.dp))
-            Text(text, style = MaterialTheme.typography.labelMedium, color = palette.textPrimary, textAlign = TextAlign.Center)
-        }
     }
 }
 
@@ -1947,7 +1901,6 @@ private fun MediaBeatSpeakingCard(
             }
         }
 }
-
 
 internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
@@ -2059,7 +2012,6 @@ internal fun renderVisualMediaBeat(
         }
     }
 }
-
 
 // ============================================================
 // Ambient Backdrop (shared)

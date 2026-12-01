@@ -296,54 +296,6 @@ fun ReadingLibraryScreen(
         onDismiss = onDismissWordSheet
     )
 }
-
-/** Masthead: eyebrow, serif headline, the composition's own argument — set
- *  as type in open space. The old full-bleed aurora plinth is gone
- *  (directive §4.2: a decorative gradient without a purpose); the masthead
- *  is a kicker, a headline, a standfirst, one accent rule and the quiet
- *  scope of the catalogue, all from real counts. */
-@Composable
-private fun LibraryMasthead(passageCount: Int, domainCount: Int) {
-    val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-    ) {
-        Text(
-            text = "LESEBIBLIOTHEK",
-            style = DsKickerStyle,
-            color = palette.accentFor(DsMood.PRIMARY)
-        )
-        Text(
-            text = "Der Text ist die Lektion",
-            style = DsArticleTitle,
-            color = palette.textPrimary
-        )
-        Text(
-            text = "Kuratierte Passagen aus $domainCount fortgeschrittenen Domänen — " +
-                "mit Annotations-Spur, Wortschatz-Markierungen und Verständnisfragen " +
-                "direkt im Lesefluss. Kein Dashboard dazwischen.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
-        )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(48.dp)
-                    .height(2.dp)
-                    .background(palette.primaryAccent)
-            )
-            Text(
-                text = "$passageCount Passagen · $domainCount Domänen",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-        }
-    }
-}
 /** Quiet domain filter rail: one accent tick per active lane, annotation-style. */
 @Composable
 private fun DomainRail(

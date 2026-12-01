@@ -10,7 +10,6 @@ import com.example.data.local.PrunedContentEntity
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.LearnerProfileDefaults
-import kotlin.math.roundToInt
 
 internal fun C1QuizItem.toAiGeneratedQuizEntity(createdAt: Long) = AiGeneratedQuizEntity(
         id = id,
@@ -37,23 +36,6 @@ internal fun C1QuizItem.toAiGeneratedQuizEntity(createdAt: Long) = AiGeneratedQu
         generatedContentKey = generatedContentKey,
         sourceResourceAccessNote = sourceResourceAccessNote
     )
-
-    /**
-     * Curated article resources with the harvested topic image written back
-     * from ArticleImageEnricher's cache (publisher og:image + publisher-name
-     * credit). Resources without a cached image pass through unchanged and
-     * keep the honest icon-band fallback.
-     */
-    private fun enrichedArticleResources(): List<com.example.data.resource.GermanLearningResource> =
-        articleResourcesProvider().map { resource ->
-            if (resource.imageUrl != null) return@map resource
-            val cached = com.example.data.resource.ArticleImageEnricher.cachedImageUrl(resource.id)
-                ?: return@map resource
-            resource.copy(
-                imageUrl = cached,
-                imageCreditDe = resource.imageCreditDe ?: resource.sourceName
-            )
-        }
 
     /**
      * Full Closed-Loop Gemini AI Curriculum Orchestration:

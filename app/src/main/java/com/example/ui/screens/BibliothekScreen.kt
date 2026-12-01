@@ -234,41 +234,6 @@ fun BibliothekScreen(
 }
 
 @Composable
-private fun ReadingRoomEntry(onOpen: () -> Unit) {
-    val palette = LocalVibePalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clickable(role = Role.Button, onClick = onOpen)
-                .padding(vertical = DsSpace.md),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Lesesaal",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = palette.textPrimary
-                )
-                Text(
-                    text = "Passagen mit Randglossar, Satz für Satz",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
-            Spacer(Modifier.width(DsSpace.md))
-            Text(
-                text = "Öffnen →",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent
-            )
-        }
-        Hairline()
-    }
-}
-
-@Composable
 private fun WordsWall(
     words: List<SavedWordReviewItem>,
     dueReviewCount: Int,

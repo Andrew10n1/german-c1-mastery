@@ -258,15 +258,6 @@ object DailySessionPlanner {
 
     private fun Map<SessionPhase, Int>.getValueOrDefault(phase: SessionPhase): Int = this[phase] ?: 0
 
-    private fun focusPhaseOf(profile: SessionProfile): SessionPhase = when (profile) {
-        SessionProfile.READING -> SessionPhase.INPUT
-        SessionProfile.LISTENING -> SessionPhase.LISTEN
-        SessionProfile.SPEAKING, SessionProfile.WRITING -> SessionPhase.PRODUCE
-        SessionProfile.SPRACHGEFUEHL -> SessionPhase.LANGUAGE
-        SessionProfile.IMMERSION -> SessionPhase.LISTEN
-        SessionProfile.BALANCED -> SessionPhase.PRODUCE
-    }
-
     /**
      * Assemble the blueprint. `anchorId`/`anchorType` tie reading, listening and vocabulary
      * to one authentic topic so the session is one connected experience (§7.13).
