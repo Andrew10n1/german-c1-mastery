@@ -133,7 +133,7 @@ object ScenarioFamilyGenerator {
             family.id.endsWith("_comprehension") && hasPublisherTranscriptAndGroundedTargets(mission) ->
                 generateComprehensionExercises(mission, family, template)
             family.id.endsWith("_production") ->
-                generateProductionExercises(mission, family, template)
+                generateProductionExercises(mission, family)
             else -> emptyList()
         }
     }
@@ -220,12 +220,9 @@ object ScenarioFamilyGenerator {
 
     private fun generateProductionExercises(
         mission: AuthenticListeningMission,
-        family: ScenarioFamily,
-        template: DomainTemplate
+        family: ScenarioFamily
     ): List<PersonalizedExercise> {
         val exercises = mutableListOf<PersonalizedExercise>()
-        // Deterministic per mission+family so generated content is stable across app starts.
-        val pillars = template.defaultPillars.shuffled(stableRandom(mission.id, family.id))
 
         // Exercise 1: Goethe Speaking T1 Transfer
         exercises.add(buildSpeakingT1Exercise(mission, family))
