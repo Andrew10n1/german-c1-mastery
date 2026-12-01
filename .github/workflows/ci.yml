@@ -4,11 +4,12 @@ name: Android CI
 # that unit tests read are NOT ignored). Any code, resource, build, script or
 # workflow change still runs it. Superseded runs on the same ref are cancelled
 # (see concurrency below).
-# Runs on GitHub-hosted ubuntu-latest (16 GB RAM) since 30 Nov 2026: the owner's
-# desktop must not build anymore, and his account's hosted Actions minutes are
-# fully discounted (9,730 Linux min in Nov 2026 at net $0 per billing API).
-# The 16 GB runner also clears the Kotlin FIR heap ceiling that OOMed both the
-# desktop (4g in-process) and Codemagic's 8 GB M2 (5g daemon).
+# Runs on GitHub-hosted ubuntu-latest, which reports 7 GB of RAM for this private
+# repository (the "Report runner memory" step logs total=7GB; it is not the 16 GB
+# public-repo runner). The owner's desktop must not build anymore, and his
+# account's hosted Actions minutes are fully discounted (9,730 Linux min in
+# Nov 2026 at net $0 per billing API). Every heap below must fit in those 7 GB:
+# Gradle and Kotlin run in separate JVMs (gradle.properties), 2g + 4g.
 on:
   pull_request:
     branches:
@@ -36,11 +37,14 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Add swap for the Kotlin FIR heap (7GB runner, 1 Dec 2026)
+      - name: Add swap as a safety net (7GB runner, 1 Dec 2026)
         run: |
           df -h / | tail -1
           swapon --show || true
-          sudo fallocate -l 10G /swapfile-sonare || sudo dd if=/dev/zero of=/swapfile-sonare bs=1M count=10240
+          # 4G cushion only: the split heaps in gradle.properties fit in RAM, so
+          # this should stay near-unused. A larger swapfile hides an oversized
+          # heap instead of fixing it (10G swap + 10g heap = 73 min in one task).
+          sudo fallocate -l 4G /swapfile-sonare || sudo dd if=/dev/zero of=/swapfile-sonare bs=1M count=4096
           sudo chmod 600 /swapfile-sonare
           sudo mkswap /swapfile-sonare
           sudo swapon /swapfile-sonare
