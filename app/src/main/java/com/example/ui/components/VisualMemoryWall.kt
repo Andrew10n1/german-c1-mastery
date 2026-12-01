@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.DemonstratedCompetency
-import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import kotlin.math.cos
 import kotlin.math.sin

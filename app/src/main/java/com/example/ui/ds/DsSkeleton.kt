@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.Motion
 
 /**
  * Focus Stage loading skeletons (item 14): a quiet placeholder that mirrors the

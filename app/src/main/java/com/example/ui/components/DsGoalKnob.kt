@@ -45,7 +45,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import kotlin.math.abs

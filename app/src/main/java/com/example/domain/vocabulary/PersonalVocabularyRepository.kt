@@ -5,7 +5,6 @@ import com.example.ai.AiTask
 import com.example.ai.OrchestratedJsonClient
 import com.example.ai.AdaptiveGeminiJsonClient
 import com.example.data.local.*
-import com.example.domain.engine.AuthenticLessonStore
 import com.example.domain.engine.PsychometricMathEngine
 import com.example.domain.engine.LearningEvidenceRules
 import kotlinx.coroutines.TimeoutCancellationException

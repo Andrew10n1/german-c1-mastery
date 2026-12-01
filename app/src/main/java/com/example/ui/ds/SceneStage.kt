@@ -23,7 +23,6 @@ import com.example.R
 import com.example.domain.model.VisualSceneType
 import com.example.ui.components.ImageCredit
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.edgeVignette
 import kotlin.math.cos
 import kotlin.math.sin
 

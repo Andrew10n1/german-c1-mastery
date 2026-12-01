@@ -4,12 +4,9 @@ import com.example.domain.engine.ContentTrustGate
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
-import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ContextTrack
-import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.ScenarioFamily
-import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualSceneType
 import kotlin.random.Random
 import org.json.JSONArray

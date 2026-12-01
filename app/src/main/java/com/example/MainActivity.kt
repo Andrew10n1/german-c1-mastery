@@ -92,10 +92,6 @@ import com.example.legal.LegalDocumentScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsBackAction
 import com.example.ui.screens.SessionPlayerScreen
-import com.example.ui.icons.AppIcon
-import com.example.ui.icons.VibeIconSet
-import com.example.ui.icons.glyphs.EqGlyphs
-import com.example.ui.theme.DockDestinationSpec
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalReducedMotion

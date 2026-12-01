@@ -58,11 +58,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import com.example.domain.model.GrammarRole
-import com.example.ui.components.grammarRoleColor
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion

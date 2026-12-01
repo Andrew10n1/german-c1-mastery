@@ -74,7 +74,6 @@ import com.example.domain.model.MentalDiagramArchetype
 import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.UnitVisualMotionSpec
-import com.example.domain.model.UnitVisualMotionStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
