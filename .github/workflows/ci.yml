@@ -27,6 +27,11 @@ on:
     paths-ignore:
       - '**/*.md'
   workflow_dispatch:
+    inputs:
+      full:
+        description: 'Full gate: also run Android lint and the macrobenchmark R8 job (release-relevant). Default: fast gate (scripts + changed-module tests).'
+        type: boolean
+        default: false
 
 concurrency:
   group: android-ci-${{ github.ref }}
@@ -69,6 +74,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
         run: |
@@ -146,11 +153,45 @@ jobs:
       # writes build/reports/profile with per-task timings so the next tuning
       # round is measured; it runs with --no-configuration-cache, which profiling
       # cannot use, and only this job pays that cost.
+      # Changed-module selection (1 Dec 2026, Instinct): map the push's changed
+      # paths to module tasks and run only those. Build/infra files, macrobenchmark
+      # and an unavailable diff fall back to the full gate set; docs/ feeds app
+      # unit tests (docs/qa/*.json), so docs changes run :app tests.
+      - name: Select changed modules
+        id: changed
+        run: |
+          files=""
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then files=$(git diff --name-only HEAD~1 HEAD); fi
+          if [ -z "$files" ] || printf '%s\n' "$files" | grep -qE '^(build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties|gradle/|\.github/|scripts/|tools/|macrobenchmark/|benchmark-evidence/)'; then
+            tasks="testDebugUnitTest compileDebugAndroidTestKotlin"
+            scope="all modules (build/infra change or no diff base)"
+          else
+            mods=$(printf '%s\n' "$files" | cut -d/ -f1 | sort -u)
+            tasks=""
+            for m in $mods; do
+              case "$m" in
+                app) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
+                core-diagnostics) tasks="$tasks :core-diagnostics:testDebugUnitTest" ;;
+                core-model|data-local|data-resource-api|ai-api|domain-engine) tasks="$tasks :$m:compileDebugKotlin" ;;
+                docs) tasks="$tasks :app:testDebugUnitTest" ;;
+              esac
+            done
+            scope="changed modules: $mods"
+          fi
+          echo "tasks=$tasks" >> "$GITHUB_OUTPUT"
+          echo "scope: $scope" >> "$GITHUB_STEP_SUMMARY"
+          echo "Selected tasks:$tasks ($scope)"
+
       - name: Run unit tests and androidTest compile
         # -Dorg.gradle.jvmargs: 14g on the 16 GB runner; gradle.properties keeps
         # the 12g local default. :app:compileDebugKotlin OOMed at 12g on run
         # 46659414789 (K2 FIR peak grew past the ceiling after the module split).
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
+        run: |
+          if [ -z "${{ steps.changed.outputs.tasks }}" ]; then
+            echo "No module sources changed; nothing to test."
+          else
+            scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache ${{ steps.changed.outputs.tasks }} --profile --no-configuration-cache
+          fi
 
       - name: Generate failure diagnosis
         if: always()
@@ -213,6 +254,7 @@ jobs:
 
   lint:
     name: Android lint
+    if: github.event_name == 'pull_request' || inputs.full
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -280,6 +322,7 @@ jobs:
 
   benchmark:
     name: Macrobenchmark R8 gate
+    if: github.event_name == 'pull_request' || inputs.full
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
