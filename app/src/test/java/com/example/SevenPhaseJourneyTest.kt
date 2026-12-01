@@ -112,7 +112,9 @@ class SevenPhaseJourneyTest {
         val result = plan(60)
         assertTrue("Session must compose beats", result.orderedBeats.isNotEmpty())
         assertEquals(
-            "All seven phases must be covered with sufficient eligible content",
+            "All seven phases must be covered with sufficient eligible content; queue=" +
+                result.orderedBeats.map { "${it.id}:${it.beatType}:${it.sessionPhase}" } +
+                " available=" + result.availableBeats.map { "${it.id}:${it.beatType}" },
             SessionPhase.LOOP.toSet(),
             result.coveredPhases
         )
@@ -147,7 +149,9 @@ class SevenPhaseJourneyTest {
             // The anchor may shift to the listening source when a short budget
             // cuts the reading beat — but it must be a source actually in the
             // queue, and every beat must agree on that single anchor.
-            assertTrue("$minutes min: anchor must be a queued source", result.anchorId in setOf("rp_tech", "am1"))
+            assertTrue("$minutes min: anchor must be a queued source, got ${result.anchorId}; queue=" +
+                result.orderedBeats.map { "${it.id}:${it.beatType}:${it.sessionPhase}" } +
+                " available=" + result.availableBeats.map { "${it.id}:${it.beatType}" }, result.anchorId in setOf("rp_tech", "am1"))
             assertTrue(
                 "$minutes min: every beat must share the one anchor",
                 result.orderedBeats.all { it.sessionAnchorId == result.anchorId }
