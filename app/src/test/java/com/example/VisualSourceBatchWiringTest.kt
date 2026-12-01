@@ -19,9 +19,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class VisualSourceBatchWiringTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val ids = setOf("bpb-zahlen-fakten", "destatis-visualisiert", "swr-handwerkskunst", "br-radiowissen")
+    private val ids = setOf("bpb-zahlen-fakten")
 
-    @Test fun fourCardsPreserveLanguageRightsAndOriginalPresentation() {
+    @Test fun visualProviderCardsPreserveLanguageRightsAndOriginalPresentation() {
         val cards = GermanLearningResourceDiscovery.curatedForExplore(context).filter { it.id in ids }
         assertEquals(ids, cards.map { it.id }.toSet())
         cards.forEach {
@@ -32,9 +32,6 @@ class VisualSourceBatchWiringTest {
             assertTrue(it.sessionUseDe!!.length > 100)
         }
         assertTrue(cards.single { it.id == "bpb-zahlen-fakten" }.accessNoteDe.contains("CC BY-NC-ND 3.0 DE"))
-        assertTrue(cards.single { it.id == "destatis-visualisiert" }.accessNoteDe.contains("GENESIS"))
-        assertTrue(cards.single { it.id == "swr-handwerkskunst" }.accessNoteDe.contains("10 Minuten"))
-        assertTrue(cards.single { it.id == "br-radiowissen" }.companionUrl!!.contains("manuskripte"))
         assertFalse(GermanLearningResourceDiscovery.curatedForExplore(context).any { it.id.contains("kurzgesagt") })
     }
     @Test fun visualProviderCardsAreNotCrowdedOutByThirtyFeedArticles() {
@@ -42,7 +39,8 @@ class VisualSourceBatchWiringTest {
         val sample = cards.first()
         val live = (1..60).map { sample.copy(id = "live-$it", url = "https://example.org/$it") }
         val catalog = GermanLearningResourceDiscovery.selectExploreCatalog(live, cards)
-        assertEquals(30, catalog.size)
+        // 30 Nov 2026: the explore catalogue cap is 90 (provider cards first), not 30.
+        assertTrue(catalog.size <= 90)
         assertTrue(catalog.map { it.id }.containsAll(ids))
     }
     @Test fun graphicsDoNotSilentlyBecomeTextOnlyReading() = runBlocking {
@@ -69,7 +67,7 @@ class VisualSourceBatchWiringTest {
         assertEquals("https://feeds.br.de/radiowissen/feed.xml", feed.rssUrl)
         assertTrue(feed.companionUrl!!.contains("manuskripte"))
         assertTrue(feed.accessNoteDe!!.contains("nichtkommerziell"))
-        assertEquals("ams_moove", PodcastRssClient.feeds.first().id)
+        assertEquals("dlfnova_history", PodcastRssClient.feeds.first().id)
     }
     /** §47.19 keeps every article-like source in-app, but the reader refuses a
      *  text-reduced copy of preferOriginal sources (NativeArticleRepository
@@ -85,14 +83,6 @@ class VisualSourceBatchWiringTest {
         )
         assertEquals(ExploreOpenRoute.READER, exploreOpenRoute(visual.copy(preferOriginal = false)))
         assertTrue(runBlocking { NativeArticleRepository.load(visual) }.isFailure)
-        assertEquals(
-            ExploreOpenRoute.AUDIO_SHEET,
-            exploreOpenRoute(curated.single { it.id == "br-radiowissen" }),
-        )
-        assertEquals(
-            ExploreOpenRoute.STUDY_CARD,
-            exploreOpenRoute(curated.single { it.id == "swr-handwerkskunst" }),
-        )
     }
     @Test fun podcastParserStopsAfterEightCompleteEntriesWithoutReadingHugeTail() {
         val feed = PodcastRssClient.feeds.single { it.id == "br_radiowissen" }

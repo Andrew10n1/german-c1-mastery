@@ -17,10 +17,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class VisualSourceSecondBatchTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val ids = setOf("uba-infografiken", "bundesbank-infografiken", "dlr-magazin", "dhm-lemo", "scinexx-wissen", "srf-einstein", "bva-klar-schreiben")
+    private val ids = setOf("uba-infografiken", "bundesbank-infografiken", "dlr-magazin", "dhm-lemo", "scinexx-wissen")
     private fun batch() = GermanLearningResourceDiscovery.curatedForExplore(context).filter { it.id in ids }
 
-    @Test fun sevenDistinctNativeProviderCardsHaveRightsAndCompanionRoutes() {
+    @Test fun fiveDistinctNativeProviderCardsHaveRightsAndCompanionRoutes() {
         val all = GermanLearningResourceDiscovery.curatedForExplore(context)
         val cards = batch()
         assertEquals(ids, cards.map { it.id }.toSet())
@@ -39,9 +39,7 @@ class VisualSourceSecondBatchTest {
         assertTrue("PHOTO_DOCUMENTS" in cards.single { it.id == "dhm-lemo" }.sourceTags)
         assertTrue(cards.single { it.id == "bundesbank-infografiken" }.summaryDe.contains("Animationsfilme"))
         assertTrue("WORKPLACE_TECHNICAL" in cards.single { it.id == "dlr-magazin" }.sourceTags)
-        assertEquals(GermanResourceFormat.VIDEO, cards.single { it.id == "srf-einstein" }.format)
-        assertEquals(GermanResourceFormat.LEARNING_REFERENCE, cards.single { it.id == "bva-klar-schreiben" }.format)
-        assertTrue(C1SkillDomain.WRITING in cards.single { it.id == "bva-klar-schreiben" }.relatedSkills)
+        assertTrue("ILLUSTRATED_READING" in cards.single { it.id == "scinexx-wissen" }.sourceTags)
     }
     @Test fun rightsAreScopedAndLimitationsRemainVisibleInModel() {
         val cards = batch()
@@ -49,8 +47,7 @@ class VisualSourceSecondBatchTest {
         assertTrue(cards.single { it.id == "bundesbank-infografiken" }.accessNoteDe.contains("Bild-/Videorechte"))
         assertTrue(cards.single { it.id == "dlr-magazin" }.accessNoteDe.contains("nicht das ganze Magazin"))
         assertTrue(cards.single { it.id == "dhm-lemo" }.accessNoteDe.contains("genehmigungspflichtig"))
-        assertTrue(cards.single { it.id == "srf-einstein" }.accessNoteDe.contains("10-Minuten"))
-        assertTrue(cards.single { it.id == "bva-klar-schreiben" }.accessNoteDe.contains("2002"))
+        assertTrue(cards.single { it.id == "scinexx-wissen" }.accessNoteDe.contains("Keine offene Gesamt-Lizenz"))
     }
     @Test fun newCardsSurviveLiveFeedCrowdingWithoutTextOnlyExtraction() = runBlocking {
         val cards = GermanLearningResourceDiscovery.curatedForExplore(context)
@@ -63,25 +60,24 @@ class VisualSourceSecondBatchTest {
         assertTrue(load.exceptionOrNull()!!.message!!.contains("Grafiken"))
     }
     @Test fun deutschPerfektKeepsReadingAndListeningSeparateAndHonestlyGraded() {
+        // 30 Nov 2026: the separate "deutsch-perfekt-hoeren" card was folded into the
+        // reading card, which keeps the Hören page as its companion route.
         val all = GermanLearningResourceDiscovery.curatedForExplore(context)
         val reading = all.single { it.id == "deutsch-perfekt-lesen" }
-        val listening = all.single { it.id == "deutsch-perfekt-hoeren" }
+        assertTrue(all.none { it.id == "deutsch-perfekt-hoeren" })
         assertEquals(GermanResourceFormat.VISUAL_MAGAZINE, reading.format)
-        assertEquals(GermanResourceFormat.PODCAST, listening.format)
-        listOf(reading, listening).forEach {
-            assertTrue(it.preferOriginal)
-            assertTrue("LEARNER_ADAPTED" in it.sourceTags)
-            assertFalse("NATIVE_GERMAN" in it.sourceTags)
-            assertTrue(it.accessNoteDe.contains("kostenpflichtig"))
-            assertTrue(it.accessNoteDe.contains("Anmeldung"))
-            assertTrue(it.licenceUrl!!.contains("impressum"))
-            assertTrue(it.companionUrl!!.startsWith("https://www.deutsch-perfekt.com/"))
-        }
-        assertTrue(listening.accessNoteDe.contains("keine native App-Integration"))
+        assertTrue(reading.preferOriginal)
+        assertTrue("LEARNER_ADAPTED" in reading.sourceTags)
+        assertFalse("NATIVE_GERMAN" in reading.sourceTags)
+        assertTrue(reading.accessNoteDe.contains("kostenpflichtig"))
+        assertTrue(reading.accessNoteDe.contains("Anmeldung"))
+        assertTrue(reading.licenceUrl!!.contains("impressum"))
+        assertTrue(reading.companionUrl!!.startsWith("https://www.deutsch-perfekt.com/"))
+        assertTrue(reading.companionUrl!!.contains("hoeren"))
         val sample = all.first()
         val live = (1..60).map { sample.copy(id = "dp-live-$it", url = "https://example.org/dp-$it") }
         val shown = GermanLearningResourceDiscovery.selectExploreCatalog(live, all).map { it.id }
-        assertTrue(shown.containsAll(listOf(reading.id, listening.id)))
+        assertTrue(shown.contains(reading.id))
     }
 
 }

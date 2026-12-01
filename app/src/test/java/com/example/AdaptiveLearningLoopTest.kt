@@ -96,22 +96,22 @@ class AdaptiveLearningLoopTest {
         val feedXml = """
             <rss><channel>
               <item><title>Bildungspolitik und soziale Teilhabe</title>
-                <link>https://www.zeit.de/gesellschaft/2025-01/bildung</link>
+                <link>https://www.quarks.de/gesellschaft/2025-01/bildung</link>
                 <description>Eine Reportage über Bildung, soziale Teilhabe und Chancengleichheit.</description>
               </item>
               <item><title>Nicht erlaubte Fremdquelle</title>
-                <link>https://zeit.de.example.com/gesellschaft/artikel</link>
+                <link>https://quarks.de.example.com/gesellschaft/artikel</link>
                 <description>Dieser Link darf nicht in die Auswahl gelangen.</description>
               </item>
               <item><title>Unsichere HTTP-Quelle</title>
-                <link>http://www.zeit.de/gesellschaft/unsicher</link>
+                <link>http://www.quarks.de/gesellschaft/unsicher</link>
                 <description>Dieser Link darf nicht in die Auswahl gelangen.</description>
               </item>
             </channel></rss>
         """.trimIndent()
         val discovery = GermanLearningResourceDiscovery.discoverFromMockFeedResponses(
             plan = plan,
-            feedXmlById = mapOf("zeit" to feedXml),
+            feedXmlById = mapOf("quarks" to feedXml),
             interestTopics = setOf("Bildung")
         ).getOrThrow()
         assertTrue(discovery.feedFailures.isEmpty())
@@ -121,7 +121,7 @@ class AdaptiveLearningLoopTest {
 
         assertEquals(GermanResourceFormat.VISUAL_MAGAZINE, source.format)
         assertTrue(source.relatedSkills.contains(C1SkillDomain.WRITING))
-        assertTrue(source.url.startsWith("https://www.zeit.de/"))
+        assertTrue(source.url.startsWith("https://www.quarks.de/"))
         assertFalse(discovery.resources.any { it.title.contains("Nicht erlaubte") || it.title.contains("Unsichere") })
 
         val dao = db.diagnosticDao()
@@ -314,14 +314,14 @@ class AdaptiveLearningLoopTest {
         val feedXml = """
             <rss><channel>
               <item><title>Bildungspolitik und soziale Teilhabe</title>
-                <link>https://www.zeit.de/gesellschaft/2025-01/bildung</link>
+                <link>https://www.quarks.de/gesellschaft/2025-01/bildung</link>
                 <description>Eine Reportage über Bildung, soziale Teilhabe und Chancengleichheit.</description>
               </item>
             </channel></rss>
         """.trimIndent()
         val discovery = GermanLearningResourceDiscovery.discoverFromMockFeedResponses(
             plan = plan,
-            feedXmlById = mapOf("zeit" to feedXml),
+            feedXmlById = mapOf("quarks" to feedXml),
             interestTopics = setOf("Bildung")
         ).getOrThrow()
         val source = discovery.resources.single { it.title == "Bildungspolitik und soziale Teilhabe" }

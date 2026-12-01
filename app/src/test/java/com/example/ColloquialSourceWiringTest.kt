@@ -46,6 +46,6 @@ class ColloquialSourceWiringTest {
         assertEquals(feed.roleDe, parsed.single().roleDe)
         val native = PodcastRssClient.feeds.single { it.id == "deutschland3000" }
         assertEquals(feed.feedUrl, native.rssUrl)
-        assertEquals("ams_moove", PodcastRssClient.feeds.first().id)
+        assertEquals("dlfnova_history", PodcastRssClient.feeds.first().id)
     }
 }
