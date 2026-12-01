@@ -660,7 +660,7 @@ class MainViewModel internal constructor(
         initialValue = null
     )
 
-    private val _arenaState = MutableStateFlow(ArenaUiState())
+    internal val _arenaState = MutableStateFlow(ArenaUiState())
     val arenaState: StateFlow<ArenaUiState> = _arenaState.asStateFlow()
 
     private val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
@@ -961,7 +961,7 @@ class MainViewModel internal constructor(
     private val _tutorState = MutableStateFlow<TutorStreamUiState>(TutorStreamUiState.Idle)
     val tutorState: StateFlow<TutorStreamUiState> = _tutorState.asStateFlow()
 
-    private val _drillGenState = MutableStateFlow<DrillGenUiState>(DrillGenUiState.Idle)
+    internal val _drillGenState = MutableStateFlow<DrillGenUiState>(DrillGenUiState.Idle)
     val drillGenState: StateFlow<DrillGenUiState> = _drillGenState.asStateFlow()
 
     private val _adaptiveProductionPreparation =
@@ -1005,9 +1005,9 @@ class MainViewModel internal constructor(
     private var discussionTopicRequestId = 0
     private var simulationTurnRequestId = 0
     private var drillGenerationRequestId = 0
-    private var arenaSessionRequestId = 0
-    private var arenaAnswerRequestId = 0
-    private var arenaAdvanceRequestId = 0
+    internal var arenaSessionRequestId = 0
+    internal var arenaAnswerRequestId = 0
+    internal var arenaAdvanceRequestId = 0
 
     private val _lastPruneCount = MutableStateFlow<Int?>(null)
     val lastPruneCount: StateFlow<Int?> = _lastPruneCount.asStateFlow()
@@ -1016,7 +1016,7 @@ class MainViewModel internal constructor(
     val postSessionAdaptation: StateFlow<PostSessionAdaptationSummary?> = _postSessionAdaptation.asStateFlow()
 
 
-    private var activeAiDrills: List<C1QuizItem> = emptyList()
+    internal var activeAiDrills: List<C1QuizItem> = emptyList()
     private var lastAutoAiMutationMs: Long = 0L
     private var preparedAdaptiveTaskKey: String? = null
     private var creatingAdaptivePlanKey: String? = null
@@ -2117,231 +2117,12 @@ class MainViewModel internal constructor(
         mode: ArenaMode = ArenaMode.ADAPTIVE_CAT,
         pinnedPillar: C1Pillar? = null,
         customAiItems: List<C1QuizItem> = emptyList()
-    ) {
-        val state = controlState.value ?: return
-        val requestId = ++arenaSessionRequestId
-        FunnelLog.log(
-            File(getApplication<Application>().filesDir, "diagnostics"),
-            FunnelLog.Events.SESSION_STARTED,
-            mapOf("pillar" to pinnedPillar?.id, "mode" to mode.name)
-        )
-        if (customAiItems.isNotEmpty()) activeAiDrills = customAiItems
-        viewModelScope.launch {
-            try {
-                val activePool = diagnosticController.getActiveQuizPool()
-                val activeTask = state.activeAdaptiveTask
-                val taskPool = activeTask?.let { task ->
-                    val completedItemIds = diagnosticController.getAdaptiveTaskEvidence(
-                        task.taskId, task.stage, task.cycleNumber
-                    ).map { it.itemId }.toSet()
-                    activePool.filter {
-                        it.remediationTaskId == task.taskId &&
-                            it.remediationStage == task.stage &&
-                            it.remediationCycle == task.cycleNumber &&
-                            it.id !in completedItemIds
-                    }
-                }.orEmpty()
-                val taskSession = mode == ArenaMode.ADAPTIVE_CAT && taskPool.isNotEmpty()
-                val pool = if (mode == ArenaMode.AI_CUSTOM_DRILLS && activeAiDrills.isNotEmpty()) {
-                    activeAiDrills
-                } else if (taskSession) {
-                    taskPool
-                } else {
-                    activePool
-                }
-                val total = when (mode) {
-                    ArenaMode.CALIBRATION_SWEEP -> 8
-                    ArenaMode.MISTAKE_REPAIR -> state.unresolvedMistakes.size.coerceIn(4, 6)
-                    ArenaMode.AI_CUSTOM_DRILLS -> pool.size.coerceAtMost(6)
-                    ArenaMode.ADAPTIVE_CAT -> if (taskSession) taskPool.size else 6
-                    else -> 6
-                }
-                val firstItem = diagnosticController.selectNextAdaptiveItem(
-                    pool = pool,
-                    state = state,
-                    alreadyAskedIds = emptySet(),
-                    recentConsecutiveErrors = 0,
-                    calibrationMode = mode == ArenaMode.CALIBRATION_SWEEP,
-                    coveredPillarsInSession = emptySet(),
-                    pinnedPillar = pinnedPillar,
-                    mistakeRepairMode = mode == ArenaMode.MISTAKE_REPAIR
-                )
-                if (requestId != arenaSessionRequestId) return@launch
-                arenaAnswerRequestId++
-                arenaAdvanceRequestId++
-                _arenaState.value = ArenaUiState(
-                    mode = mode,
-                    currentItem = firstItem,
-                    totalQuestions = if (firstItem == null) 0 else total,
-                    questionNumber = 1,
-                    pinnedPillar = pinnedPillar,
-                    adaptiveTaskSession = taskSession,
-                    sessionFinished = firstItem == null,
-                    questionStartMs = System.currentTimeMillis()
-                )
-                if (firstItem == null && mode == ArenaMode.AI_CUSTOM_DRILLS) {
-                    _drillGenState.value = DrillGenUiState.Error(
-                        "Es wurden keine verfügbaren Übungsfragen gefunden. Bitte erstelle neue Drills."
-                    )
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == arenaSessionRequestId && mode == ArenaMode.AI_CUSTOM_DRILLS) {
-                    _arenaState.value = ArenaUiState(mode = mode, totalQuestions = 0, sessionFinished = true)
-                    _drillGenState.value = DrillGenUiState.Error(
-                        error.localizedMessage ?: "Die Übungen konnten nicht geladen werden. Bitte erneut versuchen."
-                    )
-                }
-            }
-        }
-    }
-    fun selectArenaOption(index: Int) {
-        if (_arenaState.value.isSubmitted || _arenaState.value.isRecording) return
-        _arenaState.update { it.copy(selectedOptionIndex = index) }
-    }
+    ) = startArenaSessionImpl(mode, pinnedPillar, customAiItems)
+    fun selectArenaOption(index: Int) = selectArenaOptionImpl(index)
 
-    fun submitArenaAnswer() {
-        val current = _arenaState.value
-        val item = current.currentItem ?: return
-        val selected = current.selectedOptionIndex ?: return
-        if (current.isSubmitted || current.isRecording) return
+    fun submitArenaAnswer() = submitArenaAnswerImpl()
 
-        val isCorrect = selected == item.correctIndex
-        val elapsedMs = (System.currentTimeMillis() - current.questionStartMs).coerceIn(500L, 60_000L)
-        val newConsecutiveErrors = if (isCorrect) 0 else current.consecutiveErrors + 1
-        val enrichedModule = controlState.value?.orderedModules
-            ?.firstOrNull { it.module.pillar == item.pillar }?.module
-            ?: diagnosticController.getModuleForPillar(item.pillar)
-        val intervention = if (!isCorrect && newConsecutiveErrors >= 2) {
-            enrichedModule.slides.lastOrNull { it.isAiSynthesized } ?: enrichedModule.slides.firstOrNull()
-        } else null
-
-        val requestId = ++arenaAnswerRequestId
-        _arenaState.update { state ->
-            if (state.currentItem?.id == item.id && !state.isSubmitted) {
-                state.copy(isRecording = true, submissionError = null)
-            } else state
-        }
-
-        viewModelScope.launch {
-            try {
-                val isLastCalibration = current.mode == ArenaMode.CALIBRATION_SWEEP &&
-                    current.questionNumber >= current.totalQuestions
-                val shouldMutate = diagnosticController.recordQuizAnswer(
-                    item = item,
-                    selectedIndex = selected,
-                    isCorrect = isCorrect,
-                    responseTimeMs = elapsedMs,
-                    markCalibrated = isLastCalibration || current.coveredPillars.size >= 4,
-                    isLastInBurst = current.adaptiveTaskSession &&
-                        current.questionNumber >= current.totalQuestions
-                )
-                if (requestId != arenaAnswerRequestId) return@launch
-                _arenaState.update { state ->
-                    if (state.currentItem?.id != item.id || !state.isRecording) state
-                    else state.copy(
-                        isSubmitted = true,
-                        isRecording = false,
-                        submissionError = null,
-                        correctInSession = state.correctInSession + if (isCorrect) 1 else 0,
-                        consecutiveErrors = newConsecutiveErrors,
-                        askedIds = state.askedIds + item.id,
-                        coveredPillars = state.coveredPillars + item.pillar,
-                        interventionSlide = intervention
-                    )
-                }
-                if (shouldMutate) maybeTriggerAutonomousAiMutation()
-            } catch (cancelled: CancellationException) {
-                if (requestId == arenaAnswerRequestId) {
-                    _arenaState.update { state ->
-                        if (state.currentItem?.id == item.id) state.copy(isRecording = false) else state
-                    }
-                }
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == arenaAnswerRequestId) {
-                    _arenaState.update { state ->
-                        if (state.currentItem?.id == item.id && state.isRecording) {
-                            // Keep the response visible and prevent accidental duplicate evidence.
-                            state.copy(
-                                isSubmitted = true,
-                                isRecording = false,
-                                submissionError = "Die Antwort wurde angezeigt, aber der Lernfortschritt konnte nicht sicher gespeichert werden. Diese Antwort wird nicht erneut gewertet."
-                            )
-                        } else state
-                    }
-                }
-            }
-        }
-    }
-
-    fun advanceArenaQuestion() {
-        val current = _arenaState.value
-        val state = controlState.value ?: return
-        if (!current.isSubmitted || current.isRecording || current.isAdvancing) return
-        if (current.questionNumber >= current.totalQuestions) {
-            _arenaState.update { it.copy(sessionFinished = true, isAdvancing = false) }
-            return
-        }
-        val currentItemId = current.currentItem?.id ?: return
-        val requestId = ++arenaAdvanceRequestId
-        _arenaState.update { active ->
-            if (active.currentItem?.id == currentItemId && active.isSubmitted) {
-                active.copy(isAdvancing = true, submissionError = null)
-            } else active
-        }
-        viewModelScope.launch {
-            try {
-                val activePool = diagnosticController.getActiveQuizPool()
-                val customPool = activeAiDrills
-                val pool = if (current.mode == ArenaMode.AI_CUSTOM_DRILLS && customPool.isNotEmpty()) customPool else activePool
-                val nextItem = diagnosticController.selectNextAdaptiveItem(
-                    pool = pool,
-                    state = state,
-                    alreadyAskedIds = current.askedIds,
-                    recentConsecutiveErrors = current.consecutiveErrors,
-                    calibrationMode = current.mode == ArenaMode.CALIBRATION_SWEEP,
-                    coveredPillarsInSession = current.coveredPillars,
-                    pinnedPillar = current.pinnedPillar,
-                    mistakeRepairMode = current.mode == ArenaMode.MISTAKE_REPAIR
-                )
-                if (requestId != arenaAdvanceRequestId) return@launch
-                _arenaState.update { active ->
-                    if (active.currentItem?.id != currentItemId || !active.isAdvancing) active
-                    else active.copy(
-                        currentItem = nextItem,
-                        selectedOptionIndex = null,
-                        isSubmitted = false,
-                        isRecording = false,
-                        isAdvancing = false,
-                        submissionError = null,
-                        questionNumber = if (nextItem == null) active.questionNumber else active.questionNumber + 1,
-                        interventionSlide = null,
-                        questionStartMs = System.currentTimeMillis(),
-                        sessionFinished = nextItem == null
-                    )
-                }
-            } catch (cancelled: CancellationException) {
-                if (requestId == arenaAdvanceRequestId) {
-                    _arenaState.update { active ->
-                        if (active.currentItem?.id == currentItemId) active.copy(isAdvancing = false) else active
-                    }
-                }
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == arenaAdvanceRequestId) {
-                    _arenaState.update { active ->
-                        if (active.currentItem?.id == currentItemId) active.copy(
-                            isAdvancing = false,
-                            submissionError = error.localizedMessage
-                                ?: "Die nächste Aufgabe konnte nicht geladen werden. Bitte erneut versuchen."
-                        ) else active
-                    }
-                }
-            }
-        }
-    }
+    fun advanceArenaQuestion() = advanceArenaQuestionImpl()
     fun runAiCurriculumOptimizer() {
         val state = controlState.value ?: return
         if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return
