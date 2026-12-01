@@ -988,13 +988,13 @@ class MainViewModel internal constructor(
     private val _aiOrchestrationState = MutableStateFlow<AiOrchestrationUiState>(AiOrchestrationUiState.Idle)
     val aiOrchestrationState: StateFlow<AiOrchestrationUiState> = _aiOrchestrationState.asStateFlow()
 
-    private val _situationEvalState = MutableStateFlow<SituationEvalUiState>(SituationEvalUiState.Idle)
+    internal val _situationEvalState = MutableStateFlow<SituationEvalUiState>(SituationEvalUiState.Idle)
     val situationEvalState: StateFlow<SituationEvalUiState> = _situationEvalState.asStateFlow()
 
     private val _spontaneousEvalState = MutableStateFlow<SpontaneousEvalUiState>(SpontaneousEvalUiState.Idle)
     val spontaneousEvalState: StateFlow<SpontaneousEvalUiState> = _spontaneousEvalState.asStateFlow()
     // Request ownership prevents late responses from replacing the active exercise result.
-    private var situationEvalRequestId = 0
+    internal var situationEvalRequestId = 0
     private var spontaneousEvalRequestId = 0
     internal var adaptiveProductionEvalRequestId = 0
     internal var writingEvalRequestId = 0
@@ -1597,70 +1597,14 @@ class MainViewModel internal constructor(
         }
     }
 
+
     fun evaluateSituationReply(
         scenarioTitle: String,
         partnerPrompt: String,
         objective: String,
         userReply: String,
         pillar: C1Pillar
-    ) {
-        if (userReply.isBlank()) {
-            _situationEvalState.value = SituationEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
-            return
-        }
-        val requestId = ++situationEvalRequestId
-        val normalizedReply = userReply.trim()
-        val trackLabel = controlState.value?.selectedContextTrack?.titleDe ?: ContextTrack.GENERAL.titleDe
-        viewModelScope.launch {
-            _situationEvalState.value = SituationEvalUiState.Loading
-            try {
-                val result = geminiService.evaluateSituationTurn(
-                    scenarioTitle = scenarioTitle,
-                    partnerPrompt = partnerPrompt,
-                    objective = objective,
-                    userReply = normalizedReply,
-                    contextTrackLabel = trackLabel
-                )
-                result.fold(
-                    onSuccess = { feedback ->
-                        diagnosticController.recordSituationEvaluation(
-                            scenarioTitle = scenarioTitle,
-                            userReply = normalizedReply,
-                            feedback = feedback,
-                            pillar = pillar
-                        )
-                        if (requestId == situationEvalRequestId) {
-                            _situationEvalState.value = SituationEvalUiState.Success(feedback)
-                        }
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        diagnosticController.recordInvalidEvaluation(
-                            observationId = "situation_failure_${scenarioTitle.hashCode()}_${System.currentTimeMillis()}",
-                            taskType = "SITUATION_SPEAKING",
-                            itemVersion = scenarioTitle,
-                            pillar = pillar,
-                            promptId = scenarioTitle,
-                            rawFailure = error.localizedMessage ?: "AI assessment failed"
-                        )
-                        if (requestId == situationEvalRequestId) {
-                            _situationEvalState.value = SituationEvalUiState.Error(
-                                error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
-                            )
-                        }
-                    }
-                )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == situationEvalRequestId) {
-                    _situationEvalState.value = SituationEvalUiState.Error(
-                        error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
-                    )
-                }
-            }
-        }
-    }
+    ) = evaluateSituationReplyImpl(scenarioTitle, partnerPrompt, objective, userReply, pillar)
 
     fun resetSituationEval() {
         situationEvalRequestId++
