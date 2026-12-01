@@ -1512,8 +1512,16 @@ object StintSequenceOptimizer {
 
         SessionPhase.LOOP.forEach { phase ->
             val budgetSeconds = (budgets[phase] ?: 0).coerceAtLeast(0) * 60
-            if (budgetSeconds == 0) return@forEach
-            phaseGroups[phase].orEmpty().forEach { beat ->
+            // A phase the planner gave no minutes is skipped, except for measured
+            // learner need: a repair probe or remediation beat must not vanish
+            // because its phase (typically Retain) was budgeted at zero.
+            val phaseBeats = phaseGroups[phase].orEmpty().let { group ->
+                if (budgetSeconds == 0) {
+                    group.filter { it.remediationPlan != null || it.id.startsWith("beat_probe_repair") }
+                } else group
+            }
+            if (phaseBeats.isEmpty()) return@forEach
+            phaseBeats.forEach { beat ->
                 val seconds = duration(beat)
                 val usedInPhase = phaseSpent[phase] ?: 0
                 val isFirstInPhase = usedInPhase == 0
