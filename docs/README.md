@@ -132,6 +132,7 @@ One dated file per change; evidence in each reflects the tree at its commit, not
 
 1 Dec 2026:
 - [:domain-engine module (stage 4b)](changes/2026-12-01-domain-engine-module.md) — the 97-file domain engine plus support types moved out of :app behind new CurriculumGateway/GeminiCoachingPort interfaces; shrinks the app's K2 FIR compile heap for good.
+- [Phase 2 unreachable filter cleanup (1 Dec 2026)](changes/2026-12-01-phase2-unreachable-resource-filter-code.md) — removed the unreferenced `ResourceFilters` model/tests and a literal-false Explore filter row; active filtering semantics are unchanged, source-level checks only.
 - [Phase 2 unused-import cleanup (1 Dec 2026)](changes/2026-12-01-phase2-unused-import-cleanup.md) — first low-risk cleanup slice; nine files, 35 unused imports removed; validation not run.
 - [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
 - [renderVisualLessonBeat stage split](changes/2026-12-01-visual-session-beat-stage-split.md) — the pilot stage bodies and reading-passage body of the session composable extracted into nested composables (behavior-preserving) so the Kotlin FIR data-flow analysis fits the 7 GB CI runners; heap back to 6g, swapfile kept as safety net. Uncompiled at push; CI-gated.
