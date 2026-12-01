@@ -2840,8 +2840,7 @@ class DiagnosticController(
         )
 
         return planResult.map { plan ->
-            recordSessionDurationCalibration(elapsedMinutes, plannedDurationMinutes, now)
-        val pillarEntities = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }.toMutableMap()
+            val pillarEntities = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }.toMutableMap()
             plan.difficultyAdjustments.forEach { adj ->
                 pillarEntities[adj.pillar.id]?.let { existing ->
                     pillarEntities[adj.pillar.id] = existing.copy(
