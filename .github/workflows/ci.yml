@@ -57,9 +57,10 @@ jobs:
 
       - name: Test CI diagnostics and regression utilities
         run: |
-          python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py
+          python3 -m py_compile scripts/ai_repair.py scripts/ci_diagnose.py scripts/test_ci_changed_module_routing.py scripts/benchmark_compare.py scripts/benchmark_device_metadata.py scripts/benchmark_normalize.py scripts/benchmark_baseline.py scripts/visual_regression.py scripts/ai_evaluation_golden_regression.py
           python3 scripts/test_ai_repair.py
           python3 scripts/test_ci_diagnose.py
+          python3 scripts/test_ci_changed_module_routing.py
           python3 scripts/test_benchmark_compare.py
           python3 scripts/test_benchmark_normalize.py
           python3 scripts/test_ai_evaluation_golden.py
@@ -159,18 +160,18 @@ jobs:
       # writes build/reports/profile with per-task timings so the next tuning
       # round is measured; it runs with --no-configuration-cache, which profiling
       # cannot use, and only this job pays that cost.
-      # Changed-module selection (1 Dec 2026, Instinct): map the push's changed
-      # paths to module tasks and run only those. Build/infra files, macrobenchmark
-      # and an unavailable diff fall back to the full gate set; docs/ feeds app
-      # unit tests (docs/qa/*.json), so docs changes run :app tests.
+      # Changed-module selection: workflow-only changes go through the script
+      # checks and affected-module routing; Gradle/build logic, the Gradle
+      # retry wrapper, tools, macrobenchmark and an unavailable diff use the
+      # full module gate. Docs feed app unit tests (docs/qa/*.json).
       - name: Select changed modules
         id: changed
         run: |
           files=""
           if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then files=$(git diff --name-only HEAD~1 HEAD); fi
-          if [ -z "$files" ] || printf '%s\n' "$files" | grep -qE '^(build\.gradle\.kts|settings\.gradle\.kts|gradle\.properties|gradle/|\.github/|scripts/|tools/|macrobenchmark/|benchmark-evidence/)'; then
+          if [ -z "$files" ] || printf '%s\n' "$files" | grep -qE '(^|/)(build\.gradle|settings\.gradle)(\.kts)?$|(^|/)gradle\.properties$|^gradle/|^buildSrc/|^build-logic/|^gradlew(\.bat)?$|^scripts/ci-gradle-retry\.sh$|^tools/|^macrobenchmark/|^benchmark-evidence/'; then
             tasks="testDebugUnitTest compileDebugAndroidTestKotlin"
-            scope="all modules (build/infra change or no diff base)"
+            scope="all modules (build logic, Gradle/tooling changes, or no diff base)"
           else
             mods=$(printf '%s\n' "$files" | cut -d/ -f1 | sort -u)
             tasks=""
