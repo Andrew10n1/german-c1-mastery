@@ -1251,6 +1251,248 @@ private fun DrawerSectionLabel(text: String) {
  *   (text size, bookmark, notes, immersion) — same behaviour, same tags.
  */
 @Composable
+private fun DrawerWortschatzSection(
+    wordLookupState: WordLookupUiState,
+    onSpeakWord: ((String) -> Unit)?,
+    onSaveTappedWord: () -> Unit,
+    palette: VibePalette
+) {
+                    DrawerSectionLabel("Wortschatz")
+                    when (val lookup = wordLookupState) {
+                        is WordLookupUiState.Ready -> {
+                            val meaning = lookup.meaning
+                            Text(
+                                text = meaning.lemma,
+                                style = DsArticleTitle,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = meaning.translation,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.accentFor(DsMood.PRIMARY)
+                            )
+                            Text(
+                                text = meaning.meaningDe,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary
+                            )
+                            // §03 level note, same as the word sheet: the
+                            // register as its own line, not a pill.
+                            RegisterNoteSection(meaning.registerDe)
+                            if (meaning.exampleDe.isNotBlank()) {
+                                Text(
+                                    text = meaning.exampleDe,
+                                    style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                                    color = palette.textPrimary
+                                )
+                            }
+                            // §03 collocations from the bank, same lookup as
+                            // the word sheet; nothing renders when the bank
+                            // holds nothing for the word.
+                            CollocationListSection(rememberCollocationsFor(meaning.lemma))
+                            if (onSpeakWord != null) {
+                                Box(Modifier.clickable { onSpeakWord(meaning.lemma) }) {
+                                    DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)
+                                }
+                            }
+                            if (lookup.saved) {
+                                DsPill(text = "In deinem Wortschatz ✓", mood = DsMood.SUCCESS)
+                            } else {
+                                DsGhostAction(
+                                    text = "Zu meinem Wortschatz",
+                                    onClick = onSaveTappedWord,
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                    testTag = "article_context_save_word_btn"
+                                )
+                            }
+                        }
+                        is WordLookupUiState.Loading -> {
+                            Text(
+                                text = "„${lookup.word}“ wird erklärt …",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                        is WordLookupUiState.Failed -> {
+                            Text(
+                                text = lookup.word,
+                                style = DsArticleTitle,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = lookup.message,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                        // Idle shows nothing: the drawer opens onto the
+                        // lookup, not onto a paragraph about the drawer.
+                        // The words in the article are the instruction.
+                        WordLookupUiState.Idle -> Unit
+                    }
+                    // Satz — the tapped sentence, words still tappable, the
+                    // tapped word highlighted; translation on demand, never
+                    // auto-fetched (same host-owned state as the sheet).
+}
+
+@Composable
+private fun DrawerSatzSection(
+    lastWord: String?,
+    lastSentence: String?,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
+    onTranslateSentence: (() -> Unit)?,
+    onWordTapped: (String, String) -> Unit,
+    palette: VibePalette
+) {
+                    DrawerSectionLabel("Satz")
+                    if (lastSentence != null) {
+                        TappableGermanText(
+                            text = lastSentence,
+                            onWordTapped = onWordTapped,
+                            highlightedWords = listOfNotNull(lastWord),
+                            modifier = Modifier.testTag("article_context_sentence"),
+                            style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.95f),
+                            color = palette.textPrimary
+                        )
+                        if (sentenceTranslationState != null && onTranslateSentence != null) {
+                            when (val ts = sentenceTranslationState) {
+                                null -> Unit
+                                is com.example.ui.SentenceTranslationUiState.Hidden -> {
+                                    Box(Modifier.clickable { onTranslateSentence() }) {
+                                        DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
+                                    }
+                                }
+                                is com.example.ui.SentenceTranslationUiState.Loading -> {
+                                    Text(
+                                        text = "Wird übersetzt …",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                                is com.example.ui.SentenceTranslationUiState.Ready -> {
+                                    Text(
+                                        text = ts.translation,
+                                        style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                                        color = palette.accentFor(DsMood.PRIMARY)
+                                    )
+                                }
+                                is com.example.ui.SentenceTranslationUiState.Failed -> {
+                                    Text(
+                                        text = ts.messageDe,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = palette.textSecondary
+                                    )
+                                    Box(Modifier.clickable { onTranslateSentence() }) {
+                                        DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // Lesen — the reader tools, moved out of the persistent
+                    // toolbar. Same behaviour and test tags as before.
+}
+
+@Composable
+private fun DrawerLesenSection(
+    textScale: Float,
+    onTextScaleChange: (Float) -> Unit,
+    bookmarked: Boolean,
+    onBookmarkToggle: () -> Unit,
+    showNotes: Boolean,
+    onToggleNotes: () -> Unit,
+    immersive: Boolean,
+    onToggleImmersive: () -> Unit,
+    paperMode: Boolean,
+    onTogglePaperMode: () -> Unit,
+    onClose: () -> Unit,
+    palette: VibePalette
+) {
+                    DrawerSectionLabel("Lesen")
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Text(
+                            text = "Schriftgröße",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsGhostAction(
+                            text = "A−",
+                            onClick = { onTextScaleChange((textScale - 0.1f).coerceAtLeast(0.8f)) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_font_decrease_btn"
+                        )
+                        Text(
+                            text = "${(textScale * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("article_font_scale_label")
+                        )
+                        DsGhostAction(
+                            text = "A+",
+                            onClick = { onTextScaleChange((textScale + 0.1f).coerceAtMost(1.6f)) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_font_increase_btn"
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        DsGhostAction(
+                            text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
+                            onClick = onBookmarkToggle,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_bookmark_btn"
+                        )
+                        DsGhostAction(
+                            text = if (showNotes) "Notizen aus" else "Notizen",
+                            onClick = onToggleNotes,
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_notes_btn"
+                        )
+                    }
+                    DsGhostAction(
+                        text = if (immersive) "Immersiv aus" else "Immersiv",
+                        onClick = {
+                            // Immersion hides the header, so the drawer closes
+                            // with it — one tap, one mode, no stranded panel.
+                            onClose()
+                            onToggleImmersive()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                        testTag = "article_immersive_btn"
+                    )
+                    // Paper mode: light reading for the article only. Unlike
+                    // immersion it hides nothing, so the drawer stays open —
+                    // the page turns paper in front of the reader.
+                    DsGhostAction(
+                        text = if (paperMode) "Papier aus" else "Papier",
+                        onClick = onTogglePaperMode,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp),
+                        testTag = "article_paper_mode_btn"
+                    )
+}
+
+@Composable
 private fun ArticleContextDrawer(
     open: Boolean,
     wordLookupState: WordLookupUiState,
@@ -1336,210 +1578,33 @@ private fun ArticleContextDrawer(
                             .background(palette.textSecondary.copy(alpha = 0.18f))
                     )
                     // Wortschatz — the current lookup, same state as the sheet.
-                    DrawerSectionLabel("Wortschatz")
-                    when (val lookup = wordLookupState) {
-                        is WordLookupUiState.Ready -> {
-                            val meaning = lookup.meaning
-                            Text(
-                                text = meaning.lemma,
-                                style = DsArticleTitle,
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = meaning.translation,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY)
-                            )
-                            Text(
-                                text = meaning.meaningDe,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textPrimary
-                            )
-                            // §03 level note, same as the word sheet: the
-                            // register as its own line, not a pill.
-                            RegisterNoteSection(meaning.registerDe)
-                            if (meaning.exampleDe.isNotBlank()) {
-                                Text(
-                                    text = meaning.exampleDe,
-                                    style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
-                                    color = palette.textPrimary
-                                )
-                            }
-                            // §03 collocations from the bank, same lookup as
-                            // the word sheet; nothing renders when the bank
-                            // holds nothing for the word.
-                            CollocationListSection(rememberCollocationsFor(meaning.lemma))
-                            if (onSpeakWord != null) {
-                                Box(Modifier.clickable { onSpeakWord(meaning.lemma) }) {
-                                    DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)
-                                }
-                            }
-                            if (lookup.saved) {
-                                DsPill(text = "In deinem Wortschatz ✓", mood = DsMood.SUCCESS)
-                            } else {
-                                DsGhostAction(
-                                    text = "Zu meinem Wortschatz",
-                                    onClick = onSaveTappedWord,
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                    testTag = "article_context_save_word_btn"
-                                )
-                            }
-                        }
-                        is WordLookupUiState.Loading -> {
-                            Text(
-                                text = "„${lookup.word}“ wird erklärt …",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textSecondary
-                            )
-                        }
-                        is WordLookupUiState.Failed -> {
-                            Text(
-                                text = lookup.word,
-                                style = DsArticleTitle,
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = lookup.message,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textSecondary
-                            )
-                        }
-                        // Idle shows nothing: the drawer opens onto the
-                        // lookup, not onto a paragraph about the drawer.
-                        // The words in the article are the instruction.
-                        WordLookupUiState.Idle -> Unit
-                    }
-                    // Satz — the tapped sentence, words still tappable, the
-                    // tapped word highlighted; translation on demand, never
-                    // auto-fetched (same host-owned state as the sheet).
-                    DrawerSectionLabel("Satz")
-                    if (lastSentence != null) {
-                        TappableGermanText(
-                            text = lastSentence,
-                            onWordTapped = onWordTapped,
-                            highlightedWords = listOfNotNull(lastWord),
-                            modifier = Modifier.testTag("article_context_sentence"),
-                            style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.95f),
-                            color = palette.textPrimary
-                        )
-                        if (sentenceTranslationState != null && onTranslateSentence != null) {
-                            when (val ts = sentenceTranslationState) {
-                                null -> Unit
-                                is com.example.ui.SentenceTranslationUiState.Hidden -> {
-                                    Box(Modifier.clickable { onTranslateSentence() }) {
-                                        DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
-                                    }
-                                }
-                                is com.example.ui.SentenceTranslationUiState.Loading -> {
-                                    Text(
-                                        text = "Wird übersetzt …",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = palette.textSecondary
-                                    )
-                                }
-                                is com.example.ui.SentenceTranslationUiState.Ready -> {
-                                    Text(
-                                        text = ts.translation,
-                                        style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
-                                        color = palette.accentFor(DsMood.PRIMARY)
-                                    )
-                                }
-                                is com.example.ui.SentenceTranslationUiState.Failed -> {
-                                    Text(
-                                        text = ts.messageDe,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = palette.textSecondary
-                                    )
-                                    Box(Modifier.clickable { onTranslateSentence() }) {
-                                        DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    // Lesen — the reader tools, moved out of the persistent
-                    // toolbar. Same behaviour and test tags as before.
-                    DrawerSectionLabel("Lesen")
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                    ) {
-                        Text(
-                            text = "Schriftgröße",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        DsGhostAction(
-                            text = "A−",
-                            onClick = { onTextScaleChange((textScale - 0.1f).coerceAtLeast(0.8f)) },
-                            modifier = Modifier
-                                .width(48.dp)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_font_decrease_btn"
-                        )
-                        Text(
-                            text = "${(textScale * 100).toInt()}%",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            modifier = Modifier.testTag("article_font_scale_label")
-                        )
-                        DsGhostAction(
-                            text = "A+",
-                            onClick = { onTextScaleChange((textScale + 0.1f).coerceAtMost(1.6f)) },
-                            modifier = Modifier
-                                .width(48.dp)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_font_increase_btn"
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                    ) {
-                        DsGhostAction(
-                            text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
-                            onClick = onBookmarkToggle,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_bookmark_btn"
-                        )
-                        DsGhostAction(
-                            text = if (showNotes) "Notizen aus" else "Notizen",
-                            onClick = onToggleNotes,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_notes_btn"
-                        )
-                    }
-                    DsGhostAction(
-                        text = if (immersive) "Immersiv aus" else "Immersiv",
-                        onClick = {
-                            // Immersion hides the header, so the drawer closes
-                            // with it — one tap, one mode, no stranded panel.
-                            onClose()
-                            onToggleImmersive()
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        testTag = "article_immersive_btn"
+                    DrawerWortschatzSection(
+                        wordLookupState = wordLookupState,
+                        onSpeakWord = onSpeakWord,
+                        onSaveTappedWord = onSaveTappedWord,
+                        palette = palette
                     )
-                    // Paper mode: light reading for the article only. Unlike
-                    // immersion it hides nothing, so the drawer stays open —
-                    // the page turns paper in front of the reader.
-                    DsGhostAction(
-                        text = if (paperMode) "Papier aus" else "Papier",
-                        onClick = onTogglePaperMode,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        testTag = "article_paper_mode_btn"
+                    DrawerSatzSection(
+                        lastWord = lastWord,
+                        lastSentence = lastSentence,
+                        sentenceTranslationState = sentenceTranslationState,
+                        onTranslateSentence = onTranslateSentence,
+                        onWordTapped = onWordTapped,
+                        palette = palette
+                    )
+                    DrawerLesenSection(
+                        textScale = textScale,
+                        onTextScaleChange = onTextScaleChange,
+                        bookmarked = bookmarked,
+                        onBookmarkToggle = onBookmarkToggle,
+                        showNotes = showNotes,
+                        onToggleNotes = onToggleNotes,
+                        immersive = immersive,
+                        onToggleImmersive = onToggleImmersive,
+                        paperMode = paperMode,
+                        onTogglePaperMode = onTogglePaperMode,
+                        onClose = onClose,
+                        palette = palette
                     )
                     if (showNotes) {
                         OutlinedTextField(
