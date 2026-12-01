@@ -39,3 +39,17 @@ net.
   in the moved ranges.
 - Uncompiled at push; CI (compileDebugKotlin + unit tests + lint) is the
   gate.
+
+## Follow-up (same push series): ArticleReaderOverlay chrome extraction
+
+The first split did not clear the FIR DFA OOM (`exitSafeCall`, run
+46570797615 at 6g). Comparative analysis against the last green build
+(721e1009, Nov 26, green at -Xmx4g) showed the grown hotspots:
+ArticleReaderOverlay grew from <=9 to 30 safe calls (840 lines), and
+buildOptimalStint from 15 to 26 (1097 lines), while
+buildMasterControlState barely moved (64->66). The overlay's entire
+chrome tree (CompositionLocalProvider/Surface/Box/Column/WordMeaningSheet)
+is now a nested `articleChrome()` composable declared and called at the
+original site; content verified identical modulo the wrapper lines.
+buildOptimalStint remains the next candidate if the analysis still
+exceeds the heap.

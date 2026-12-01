@@ -637,6 +637,12 @@ fun ArticleReaderOverlay(
     // animation on this path (GermanC1Theme's accent cross-fade lives above
     // the reader and never sees it). The body is not re-indented — the
     // provider only adds one nesting level.
+    // (CI build enabler, 1 Dec 2026, Instinct.) The chrome tree lives in a
+    // nested composable so the Kotlin FIR data-flow analysis of
+    // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
+    // captures and call site are unchanged.
+    @Composable
+    fun articleChrome() {
     CompositionLocalProvider(LocalVibePalette provides palette) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -1117,6 +1123,8 @@ fun ArticleReaderOverlay(
         )
     }
     }
+    }
+    articleChrome()
 }
 
 /**
