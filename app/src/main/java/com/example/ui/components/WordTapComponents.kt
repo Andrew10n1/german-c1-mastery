@@ -416,32 +416,7 @@ fun CollocationListSection(expressions: List<String>) {
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun WordMeaningSheet(
-    state: WordLookupUiState,
-    onSave: () -> Unit,
-    onDismiss: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
-    onTranslateSentence: (() -> Unit)? = null,
-    onSpeakWord: ((String) -> Unit)? = null,
-    onRetry: (() -> Unit)? = null
-) {
-    if (state == WordLookupUiState.Idle) return
-    val palette = LocalVibePalette.current
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        dragHandle = { BottomSheetDefaults.DragHandle() },
-        containerColor = palette.cardSurface
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 8.dp)
-                .padding(bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
-            when (state) {
-                is WordLookupUiState.Loading -> {
+private fun WordMeaningLoadingContent(palette: VibePalette) {
                     // Same editorial frame as the ready state, skeleton pulsing
                     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
                     // The transition is created unconditionally and only the
@@ -499,8 +474,14 @@ fun WordMeaningSheet(
                             color = palette.textSecondary
                         )
                     }
-                }
-                is WordLookupUiState.Failed -> {
+}
+
+@Composable
+private fun WordMeaningFailedContent(
+    state: WordLookupUiState.Failed,
+    onRetry: (() -> Unit)?,
+    palette: VibePalette
+) {
                     Text(
                         text = state.word,
                         style = DsArticleTitle,
@@ -525,8 +506,17 @@ fun WordMeaningSheet(
                             DsPill(text = "Erneut versuchen", mood = DsMood.NEUTRAL)
                         }
                     }
-                }
-                is WordLookupUiState.Ready -> {
+}
+
+@Composable
+private fun WordMeaningReadyContent(
+    state: WordLookupUiState.Ready,
+    onSave: () -> Unit,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
+    onTranslateSentence: (() -> Unit)?,
+    onSpeakWord: ((String) -> Unit)?,
+    palette: VibePalette
+) {
                     val meaning = state.meaning
                     // Editorial kicker, same motif as DsSectionHeader.
                     // "WORTERKLÄRUNG" is the repo's existing kicker for
@@ -728,7 +718,48 @@ fun WordMeaningSheet(
                             mood = DsMood.PRIMARY
                         )
                     }
-                }
+}
+
+@Composable
+fun WordMeaningSheet(
+    state: WordLookupUiState,
+    onSave: () -> Unit,
+    onDismiss: () -> Unit,
+    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    onTranslateSentence: (() -> Unit)? = null,
+    onSpeakWord: ((String) -> Unit)? = null,
+    onRetry: (() -> Unit)? = null
+) {
+    if (state == WordLookupUiState.Idle) return
+    val palette = LocalVibePalette.current
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        dragHandle = { BottomSheetDefaults.DragHandle() },
+        containerColor = palette.cardSurface
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            when (state) {
+                is WordLookupUiState.Loading -> WordMeaningLoadingContent(palette)
+                is WordLookupUiState.Failed -> WordMeaningFailedContent(
+                    state = state,
+                    onRetry = onRetry,
+                    palette = palette
+                )
+                is WordLookupUiState.Ready -> WordMeaningReadyContent(
+                    state = state,
+                    onSave = onSave,
+                    sentenceTranslationState = sentenceTranslationState,
+                    onTranslateSentence = onTranslateSentence,
+                    onSpeakWord = onSpeakWord,
+                    palette = palette
+                )
                 WordLookupUiState.Idle -> Unit
             }
         }
