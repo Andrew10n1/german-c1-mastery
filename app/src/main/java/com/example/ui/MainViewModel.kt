@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import android.util.Log
 import java.io.File
-import java.io.IOException
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -62,9 +61,7 @@ import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.engine.DiscussionTopic
-import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.SimulationTurn
-import com.example.domain.engine.SimulationEngine
 import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
