@@ -1,6 +1,5 @@
 package com.example.domain.engine
 
-import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ErrorArchetype

@@ -1,8 +1,6 @@
 package com.example.domain.engine
 
 import com.example.domain.model.C1QuizItem
-import com.example.domain.model.C1ReadingPassage
-import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.SlideCheckpoint
 import com.example.domain.model.VisualLessonModule
 

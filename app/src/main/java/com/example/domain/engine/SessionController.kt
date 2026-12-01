@@ -1,6 +1,5 @@
 package com.example.domain.engine
 
-import com.example.domain.model.C1Pillar
 
 /**
  * SessionController owns the mutable session-state machine that previously

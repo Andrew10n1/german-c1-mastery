@@ -1,7 +1,6 @@
 package com.example.domain.engine
 
 import com.example.audio.GermanPhonemeCategory
-import com.example.audio.PhonemeStatus
 
 /**
  * Closes the pronunciation loop (item 3): collects the words whose phonemes came

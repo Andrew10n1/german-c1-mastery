@@ -1,7 +1,6 @@
 package com.example.domain.engine
 
 import com.example.data.local.DiagnosticSessionLogEntity
-import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.SkillEvidenceSnapshot
 import kotlin.math.exp
 import kotlin.math.ln

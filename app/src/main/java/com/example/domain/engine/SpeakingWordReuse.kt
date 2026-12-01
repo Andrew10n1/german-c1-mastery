@@ -1,6 +1,5 @@
 package com.example.domain.engine
 
-import com.example.domain.model.SkillEvidenceSnapshot
 
 /**
  * Speaking partner target expressions from the learner's OWN saved/failed words
