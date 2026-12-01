@@ -159,6 +159,20 @@ class AuthenticReadingMappingTest {
                 assertTrue("${anchor.unitId}: vocabulary", anchor.vocabulary.isNotEmpty())
                 assertTrue("${anchor.unitId}: speaking", anchor.speakingPromptDe.isNotBlank())
                 assertTrue("${anchor.unitId}: writing", anchor.writingPromptDe.isNotBlank())
+                assertTrue(
+                    "${anchor.unitId}: objectives rendered to the learner",
+                    anchor.objectives.size >= 3 && anchor.objectives.all { it.isNotBlank() }
+                )
+                assertTrue(
+                    "${anchor.unitId}: source-specific objective",
+                    anchor.objectives.any { it.contains(anchor.primary.publisher) }
+                )
+                assertTrue(
+                    "${anchor.unitId}: vocabulary objective quotes a real expression",
+                    anchor.vocabulary.take(2).all { item ->
+                        anchor.objectives.any { it.contains(item.expression) }
+                    }
+                )
             }
         }
     }

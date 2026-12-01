@@ -1367,6 +1367,9 @@ internal fun renderVisualLessonBeat(
                         onOpenLessonArticle(
                             com.example.data.curriculum.AuthenticReadingLoader.resourceIdFor(anchor.unitId)
                         )
+                    },
+                    onOpenFallback = anchor.fallback?.let { fallback ->
+                        { uriHandler.openUri(fallback.url) }
                     }
                 )
                 com.example.ui.components.SourceVocabularySection(

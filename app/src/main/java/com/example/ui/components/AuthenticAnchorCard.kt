@@ -45,7 +45,8 @@ fun AuthenticAnchorCard(
     anchor: AuthenticReadingAnchor,
     accent: Color,
     onOpenOriginal: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenFallback: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val source = anchor.primary
@@ -78,6 +79,22 @@ fun AuthenticAnchorCard(
                     color = palette.textPrimary
                 )
             }
+            if (anchor.objectives.isNotEmpty()) {
+                Text(
+                    text = "LERNZIELE",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = accent,
+                    modifier = Modifier.testTag("authentic_anchor_objectives_label")
+                )
+                anchor.objectives.forEachIndexed { index, objective ->
+                    Text(
+                        text = "— $objective",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary,
+                        modifier = Modifier.testTag("authentic_anchor_objective_$index")
+                    )
+                }
+            }
             Text(
                 text = AuthenticReadingLoader.toLearningResource(anchor).accessNoteDe,
                 style = MaterialTheme.typography.bodySmall,
@@ -106,11 +123,21 @@ fun AuthenticAnchorCard(
                     )
             }
             anchor.fallback?.let {
-                Text(
-                    "Alternative Quelle: ${it.title} · ${it.publisher}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "Alternative Quelle: ${it.title} · ${it.publisher}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("authentic_anchor_fallback")
+                    )
+                    if (onOpenFallback != null) {
+                        DsGhostAction(
+                            text = "Alternative Quelle öffnen",
+                            testTag = "authentic_anchor_open_fallback",
+                            onClick = onOpenFallback
+                        )
+                    }
+                }
             }
         }
     }
