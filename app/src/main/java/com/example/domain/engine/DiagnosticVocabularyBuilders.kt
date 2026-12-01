@@ -11,7 +11,7 @@ import com.example.domain.model.VisualDiagramType
 internal fun buildActiveVocabList(
         aiVocab: List<AiGeneratedVocabEntity>,
         prunedIds: Set<String>,
-        savedWords: List<SavedWordSenseEntity> = emptyList(),\n        curriculum: C1CurriculumRepository,\n        geminiService: GeminiC1Service
+        savedWords: List<SavedWordSenseEntity>,\n        curriculum: C1CurriculumRepository,\n        geminiService: GeminiC1Service
     ): List<C1VocabCard> {
         val dynamic = aiVocab.mapNotNull { entity ->
             val pillar = C1Pillar.entries.find { it.id == entity.pillarId } ?: return@mapNotNull null
