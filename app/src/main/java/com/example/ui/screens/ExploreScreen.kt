@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import com.example.ui.components.DomainHero
 import com.example.ui.components.DomainHeroBand
 import com.example.ui.components.ImageCredit
@@ -48,12 +47,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,7 +70,6 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
@@ -84,7 +79,6 @@ import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.DsReadingBodyCompact
-import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
