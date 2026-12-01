@@ -1,6 +1,7 @@
 package com.example.data.library
 
 import android.content.Context
+import com.example.data.json.toStringSet
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -94,9 +95,6 @@ class LibraryCollectionsStore(context: Context) {
         }
         prefs.edit().putString(KEY, array.toString()).apply()
     }
-
-    private fun JSONArray?.toStringSet(): Set<String> =
-        if (this == null) emptySet() else (0 until length()).map { getString(it) }.toSet()
 
     private companion object {
         const val KEY = "collections_v1"
