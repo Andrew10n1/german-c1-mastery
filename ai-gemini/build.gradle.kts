@@ -19,6 +19,8 @@ android {
 dependencies {
   implementation(project(":ai-api"))
   implementation(project(":core-model"))
+  implementation(project(":data-local"))
+  implementation(project(":data-resource-api"))
   implementation(project(":domain-engine"))
   implementation(project(":data-app"))
   implementation(libs.androidx.core.ktx)

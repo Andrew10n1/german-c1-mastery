@@ -306,6 +306,11 @@ jobs:
         run: ./gradlew --version
 
       - name: Restore shared Gradle build cache
+        # continue-on-error (1 Dec 2026, Instinct): when the unit-tests job had
+        # nothing new to compile, its cache dir is empty and no artifact exists
+        # (upload uses if-no-files-found: ignore); lint then compiles without
+        # the shared cache instead of failing on the download.
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: gradle-build-cache-${{ github.run_id }}

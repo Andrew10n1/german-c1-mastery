@@ -27,27 +27,7 @@ data class PhonemeAcousticEvidence(
     val rms: Float
 )
 
-data class CloudPhonemeResult(
-    val overallPronunciationPercent: Int,
-    val flaggedWords: List<String>,
-    val categoryScores: Map<String, Int>,
-    val actionableTipDe: String,
-    val alignmentEvents: List<PhonemeAlignmentEvent>,
-    val confidence: Float
-)
 
-data class PhonemeAlignmentEvent(
-    val word: String,
-    val phoneme: String,
-    val expectedIpa: String,
-    val observedSound: String,
-    val observation: String,
-    val startMs: Int,
-    val endMs: Int,
-    val scorePercent: Int,
-    val confidence: Float,
-    val errorLabel: String?
-)
 
 data class GermanPhonemeReport(
     val overallAccuracyPercent: Int?,
