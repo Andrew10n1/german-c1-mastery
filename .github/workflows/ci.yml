@@ -130,7 +130,10 @@ jobs:
       # round is measured; it runs with --no-configuration-cache, which profiling
       # cannot use, and only this job pays that cost.
       - name: Run unit tests and androidTest compile
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.workers.max=2 --build-cache testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
+        # -Dorg.gradle.jvmargs: 14g on the 16 GB runner; gradle.properties keeps
+        # the 12g local default. :app:compileDebugKotlin OOMed at 12g on run
+        # 46659414789 (K2 FIR peak grew past the ceiling after the module split).
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" --build-cache testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
 
       - name: Generate failure diagnosis
         if: always()
@@ -207,7 +210,7 @@ jobs:
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
       - name: Run Android lint
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.workers.max=4 --build-cache lintDebug
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.workers.max=4 "-Dorg.gradle.jvmargs=-Xmx14g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" --build-cache lintDebug
 
       - name: Generate failure diagnosis
         if: always()
@@ -267,7 +270,7 @@ jobs:
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
       - name: Run macrobenchmark R8 gate
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone --build-cache :macrobenchmark:assembleBenchmark --stacktrace
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone "-Dorg.gradle.jvmargs=-Xmx14g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" --build-cache :macrobenchmark:assembleBenchmark --stacktrace
 
       - name: Generate failure diagnosis
         if: always()
