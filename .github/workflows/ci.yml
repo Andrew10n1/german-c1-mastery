@@ -309,7 +309,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gradle-build-cache-${{ github.run_id }}
-          path: ~/.gradle/build-cache (2026-12-01 Instinct: build-speed lever 4/4 (shared output) - unit-tests job uploads the Gradle task-output build cache; lint job (needs: unit-tests) downloads it so :app:compileDebugKotlin resolves FROM-CACHE instead of recompiling; benchmark keeps its own variant compile (nothing shareable) [skip ci])
+          path: ~/.gradle/build-cache
 
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
@@ -381,7 +381,6 @@ jobs:
 
       # No shared-cache handoff here: this job compiles the benchmark variant,
       # which the unit-tests job never builds, so there is nothing to reuse.
- (2026-12-01 Instinct: build-speed lever 4/4 (shared output) - unit-tests job uploads the Gradle task-output build cache; lint job (needs: unit-tests) downloads it so :app:compileDebugKotlin resolves FROM-CACHE instead of recompiling; benchmark keeps its own variant compile (nothing shareable) [skip ci])
       - name: Run macrobenchmark R8 gate
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :macrobenchmark:assembleBenchmark --stacktrace
 
