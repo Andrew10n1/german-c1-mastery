@@ -82,6 +82,7 @@ import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
+import com.example.domain.model.ListeningEpisodeInfo
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.domain.model.shuffledOptions
@@ -878,23 +879,8 @@ internal fun renderVisualLessonBeat(
     }
     if (unit != null && pilotStage == 2) {
         @Composable
-        fun pilotStageListening() {
-        val episode = unit.listeningEpisode
-        val playableEpisode = if (episode?.audioUrl != null && audioController != null) {
-            PodcastEpisodeItem(
-                feedId = "curated_lesson",
-                sourceName = hostOf(episode.url),
-                title = episode.title,
-                audioUrl = episode.audioUrl,
-                pubDate = "",
-                durationLabel = "Episoden-Audio",
-                summaryDe = episode.task,
-                sourceUrl = episode.url
-            )
-        } else {
-            null
-        }
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        @Composable
+        fun pilotListeningEpisodeCard(episode: ListeningEpisodeInfo?, playableEpisode: PodcastEpisodeItem?) {
             DsCard {
                 Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
@@ -927,6 +913,10 @@ internal fun renderVisualLessonBeat(
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
+        }
+
+        @Composable
+        fun pilotListeningDialogueSpeakingCards() {
             val context = androidx.compose.ui.platform.LocalContext.current
             val dialogueTts = remember(context) { DialogueTtsController(context) }
             DisposableEffect(dialogueTts) {
@@ -1026,6 +1016,10 @@ internal fun renderVisualLessonBeat(
                     )
                 }
             }
+        }
+
+        @Composable
+        fun pilotListeningInteractionTransferCards() {
             if (unit.content.interaction.isNotBlank()) {
                 DsCard {
                     Text(
@@ -1066,6 +1060,28 @@ internal fun renderVisualLessonBeat(
                     )
                 }
             }
+        }
+
+        fun pilotStageListening() {
+        val episode = unit.listeningEpisode
+        val playableEpisode = if (episode?.audioUrl != null && audioController != null) {
+            PodcastEpisodeItem(
+                feedId = "curated_lesson",
+                sourceName = hostOf(episode.url),
+                title = episode.title,
+                audioUrl = episode.audioUrl,
+                pubDate = "",
+                durationLabel = "Episoden-Audio",
+                summaryDe = episode.task,
+                sourceUrl = episode.url
+            )
+        } else {
+            null
+        }
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            pilotListeningEpisodeCard(episode, playableEpisode)
+            pilotListeningDialogueSpeakingCards()
+            pilotListeningInteractionTransferCards()
             if (episode != null && playableEpisode == null) {
                 Text(
                     if (episode.audioUrl.isNullOrBlank()) {
@@ -1290,6 +1306,54 @@ internal fun renderVisualLessonBeat(
                 ).getAuthenticAnchor(it)
             }
         }
+        val readingFooterExtra: @Composable () -> Unit = {
+            if (!retrievalMode || showText) {
+                if (glosses.isNotEmpty()) {
+                    Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    glosses.forEachIndexed { glossIndex, gloss ->
+                        val glossOpen = openGloss == glossIndex
+                        Surface(
+                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                            color = palette.cardSurface,
+                            border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
+                        ) {
+                            Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                                if (glossOpen) {
+                                    Text(gloss.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("pilot_gloss_explanation_$glossIndex"))
+                                }
+                            }
+                        }
+                    }
+                }
+                if (!retrievalMode) DsGlowButton(
+                    text = "Abruffragen starten",
+                    onClick = { retrievalMode = true; showText = false },
+                    mood = pillarMood(beat.targetPillar)
+                ) else DsGhostAction(
+                    text = "Text wieder ausblenden",
+                    onClick = { showText = false }
+                )
+            } else {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    color = palette.cardSurface
+                ) {
+                    Text(
+                        "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
+                        modifier = Modifier.padding(DsSpace.md),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                DsGhostAction(
+                    text = "Text zum Nachprüfen öffnen",
+                    onClick = { showText = true }
+                )
+            }
+        }
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
@@ -1335,54 +1399,7 @@ internal fun renderVisualLessonBeat(
                     if (glossIndex >= 0) openGloss = glossIndex
                     onWordTapped(word, sentence, passage.title, null)
                 },
-                footerExtra = {
-                    if (!retrievalMode || showText) {
-                        if (glosses.isNotEmpty()) {
-                            Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                            glosses.forEachIndexed { glossIndex, gloss ->
-                                val glossOpen = openGloss == glossIndex
-                                Surface(
-                                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                                    color = palette.cardSurface,
-                                    border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
-                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
-                                ) {
-                                    Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(gloss.word, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                                        if (glossOpen) {
-                                            Text(gloss.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("pilot_gloss_explanation_$glossIndex"))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (!retrievalMode) DsGlowButton(
-                            text = "Abruffragen starten",
-                            onClick = { retrievalMode = true; showText = false },
-                            mood = pillarMood(beat.targetPillar)
-                        ) else DsGhostAction(
-                            text = "Text wieder ausblenden",
-                            onClick = { showText = false }
-                        )
-                    } else {
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                            color = palette.cardSurface
-                        ) {
-                            Text(
-                                "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
-                                modifier = Modifier.padding(DsSpace.md),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
-                        DsGhostAction(
-                            text = "Text zum Nachprüfen öffnen",
-                            onClick = { showText = true }
-                        )
-                    }
-                }
+                footerExtra = readingFooterExtra,
             )
             if (anchor != null && anchor.comprehension.isNotEmpty()) {
                 com.example.ui.components.SourceComprehensionSection(
