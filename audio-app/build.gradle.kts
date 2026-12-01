@@ -21,12 +21,12 @@ android {
 }
 
 dependencies {
-  implementation(project(":ai-api"))
-  implementation(project(":core-model"))
-  implementation(project(":domain-engine"))
-  implementation(project(":data-app"))
-  implementation(project(":ai-gemini"))
-  implementation(project(":domain-vocabulary"))
+  api(project(":ai-api"))
+  api(project(":core-model"))
+  api(project(":domain-engine"))
+  api(project(":data-app"))
+  api(project(":ai-gemini"))
+  api(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlinx.coroutines.android)

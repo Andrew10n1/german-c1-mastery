@@ -17,12 +17,12 @@ android {
 }
 
 dependencies {
-  implementation(project(":ai-api"))
-  implementation(project(":core-model"))
-  implementation(project(":data-local"))
-  implementation(project(":data-resource-api"))
-  implementation(project(":domain-engine"))
-  implementation(project(":data-app"))
+  api(project(":ai-api"))
+  api(project(":core-model"))
+  api(project(":data-local"))
+  api(project(":data-resource-api"))
+  api(project(":domain-engine"))
+  api(project(":data-app"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.core)

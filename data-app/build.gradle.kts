@@ -17,10 +17,10 @@ android {
 }
 
 dependencies {
-  implementation(project(":core-model"))
-  implementation(project(":domain-engine"))
-  implementation(project(":data-local"))
-  implementation(project(":data-resource-api"))
+  api(project(":core-model"))
+  api(project(":domain-engine"))
+  api(project(":data-local"))
+  api(project(":data-resource-api"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.room.ktx)

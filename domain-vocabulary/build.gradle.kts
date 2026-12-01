@@ -17,11 +17,11 @@ android {
 }
 
 dependencies {
-  implementation(project(":core-model"))
-  implementation(project(":domain-engine"))
-  implementation(project(":data-local"))
-  implementation(project(":ai-api"))
-  implementation(project(":ai-gemini"))
-  implementation(project(":data-app"))
+  api(project(":core-model"))
+  api(project(":domain-engine"))
+  api(project(":data-local"))
+  api(project(":ai-api"))
+  api(project(":ai-gemini"))
+  api(project(":data-app"))
   implementation(libs.kotlinx.coroutines.core)
 }

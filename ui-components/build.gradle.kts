@@ -21,13 +21,13 @@ android {
 }
 
 dependencies {
-  implementation(project(":core-model"))
-  implementation(project(":domain-engine"))
-  implementation(project(":data-resource-api"))
-  implementation(project(":data-app"))
-  implementation(project(":ai-gemini"))
-  implementation(project(":audio-app"))
-  implementation(project(":domain-vocabulary"))
+  api(project(":core-model"))
+  api(project(":domain-engine"))
+  api(project(":data-resource-api"))
+  api(project(":data-app"))
+  api(project(":ai-gemini"))
+  api(project(":audio-app"))
+  api(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.datastore.preferences)
   implementation(platform(libs.androidx.compose.bom))
