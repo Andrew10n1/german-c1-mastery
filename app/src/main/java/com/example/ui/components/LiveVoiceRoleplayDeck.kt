@@ -117,6 +117,238 @@ private fun LiveVoiceConsentDialog(
 }
 
 @Composable
+private fun LiveVoiceTranscriptSurface(
+    palette: VibePalette,
+    isLive: Boolean,
+    liveController: GeminiLiveVoiceController,
+    scenarioContextHint: String?
+) {
+                Surface(
+                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
+                    color = palette.imprintStageSurface,
+                    border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = liveController.activePersona.speakerName,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = palette.imprintStageText
+                                )
+                                Text(
+                                    text = liveController.activePersona.roleDe,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.imprintStageSubtext
+                                )
+                            }
+                            Text(
+                                text = when {
+                                    liveController.isPartnerSpeaking -> "Partner spricht"
+                                    liveController.isUserSpeaking -> "Du sprichst"
+                                    isLive -> "Bereit · Sprich einfach"
+                                    else -> "Tippe Start"
+                                },
+                                // §7 a11y (30 Nov 2026, Instinct): turn
+                                // changes are announced by TalkBack.
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = when {
+                                    liveController.isPartnerSpeaking -> palette.secondaryAccent
+                                    liveController.isUserSpeaking -> palette.primaryAccent
+                                    else -> palette.imprintStageSubtext
+                                }
+                            )
+                        }
+
+                        LiveMicrophoneWaveformCanvas(
+                            isListening = isLive && (liveController.isUserSpeaking || liveController.isPartnerSpeaking),
+                            rmsLevel = if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel,
+                            accentColor = if (liveController.isPartnerSpeaking) palette.secondaryAccent else palette.primaryAccent
+                        )
+
+                        // Live Conversation Bubbles (Last 3 turns + current live partial)
+                        val recentTurns = liveController.conversationTurns.takeLast(3)
+                        if (recentTurns.isEmpty() && liveController.livePartnerTranscript.isBlank() && liveController.liveUserTranscript.isBlank()) {
+                            Text(
+                                text = scenarioContextHint ?: liveController.activePersona.scenarioHookDe,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.imprintStageSubtext
+                            )
+                        } else {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                recentTurns.forEach { turn ->
+                                    Surface(
+                                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                                        color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else palette.elevatedSurface,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
+                                            Text(
+                                                text = turn.speakerLabel,
+                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                                color = if (turn.isUser) palette.primaryAccent else palette.secondaryAccent
+                                            )
+                                            Text(
+                                                text = turn.textDe,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = palette.imprintStageText
+                                            )
+                                        }
+                                    }
+                                }
+                                if (liveController.livePartnerTranscript.isNotBlank()) {
+                                    Text(
+                                        text = "${liveController.activePersona.speakerName}: ${liveController.livePartnerTranscript}...",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = palette.secondaryAccent,
+                                        maxLines = 3,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                if (liveController.liveUserTranscript.isNotBlank()) {
+                                    Text(
+                                        text = "Du: ${liveController.liveUserTranscript}...",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                                        color = palette.primaryAccent,
+                                        maxLines = 3,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+}
+
+@Composable
+private fun LiveMicDeniedCard(
+    palette: VibePalette,
+    onRetryPermission: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = palette.elevatedSurface,
+                        border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "Mikrofon-Zugriff abgelehnt. Sprechübungen brauchen das Mikrofon. " +
+                                    "Erlaube den Zugriff erneut oder in den Android-Einstellungen.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.warningRed,
+                                modifier = Modifier.testTag("live_mic_denied_text")
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(
+                                    onClick = {
+                                        onRetryPermission()
+                                    },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_retry_btn")
+                                ) { Text("Erneut versuchen") }
+                                TextButton(
+                                    onClick = onOpenSettings,
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_settings_btn")
+                                ) { Text("Einstellungen öffnen") }
+                            }
+                        }
+                    }
+}
+
+@Composable
+private fun LiveVoiceControlsRow(
+    palette: VibePalette,
+    isLive: Boolean,
+    isConnecting: Boolean,
+    orbScale: Float,
+    liveController: GeminiLiveVoiceController,
+    onPrimaryClick: () -> Unit
+) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val primaryBtnColor = if (isLive) palette.warningRed else palette.primaryAccent
+                    val primaryBtnFg = contentColorOnAccent(primaryBtnColor)
+
+                    Button(
+                        onClick = onPrimaryClick,
+                        colors = ButtonDefaults.buttonColors(containerColor = primaryBtnColor),
+                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp)
+                            .testTag("live_voice_toggle_btn")
+                    ) {
+                        when {
+                            isConnecting -> {
+                                CircularProgressIndicator(color = primaryBtnFg, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Verbinde...", color = primaryBtnFg)
+                            }
+                            isLive -> {
+                                Icon(Icons.Rounded.CallEnd, contentDescription = "Beenden", tint = primaryBtnFg, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Gespräch beenden", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                            }
+                            else -> {
+                                Icon(
+                                    Icons.Rounded.Mic,
+                                    contentDescription = "Live-Gespräch starten",
+                                    tint = primaryBtnFg,
+                                    modifier = Modifier.size(18.dp).scale(if (isLive) orbScale else 1f)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text("Live-Gespräch starten", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                            }
+                        }
+                    }
+
+                    if (isLive) {
+                        OutlinedButton(
+                            onClick = {
+                                if (liveController.isPartnerSpeaking) {
+                                    liveController.triggerUserBargeIn()
+                                } else {
+                                    liveController.triggerPartnerInterruptionChallenge()
+                                }
+                            },
+                            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
+                            border = BorderStroke(1.2.dp, palette.goldAccent),
+                            modifier = Modifier
+                                .height(50.dp)
+                                .testTag("live_interrupt_btn")
+                        ) {
+                            Icon(
+                                imageVector = if (liveController.isPartnerSpeaking) Icons.Rounded.PanTool else Icons.Rounded.Bolt,
+                                contentDescription = "Unterbrechen üben",
+                                tint = palette.goldAccent,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                text = if (liveController.isPartnerSpeaking) "Einfallen!" else "Einwand ⚡",
+                                color = palette.goldAccent,
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+                    }
+                }
+}
+
+@Composable
 fun LiveVoiceRoleplayDeck(
     liveController: GeminiLiveVoiceController,
     scenarioContextHint: String? = null,
@@ -305,109 +537,12 @@ fun LiveVoiceRoleplayDeck(
                 }
 
                 // Active Persona Hook + Live Dual-Waveform Visualizer
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                    color = palette.imprintStageSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = liveController.activePersona.speakerName,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.imprintStageText
-                                )
-                                Text(
-                                    text = liveController.activePersona.roleDe,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.imprintStageSubtext
-                                )
-                            }
-                            Text(
-                                text = when {
-                                    liveController.isPartnerSpeaking -> "Partner spricht"
-                                    liveController.isUserSpeaking -> "Du sprichst"
-                                    isLive -> "Bereit · Sprich einfach"
-                                    else -> "Tippe Start"
-                                },
-                                // §7 a11y (30 Nov 2026, Instinct): turn
-                                // changes are announced by TalkBack.
-                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = when {
-                                    liveController.isPartnerSpeaking -> palette.secondaryAccent
-                                    liveController.isUserSpeaking -> palette.primaryAccent
-                                    else -> palette.imprintStageSubtext
-                                }
-                            )
-                        }
-
-                        LiveMicrophoneWaveformCanvas(
-                            isListening = isLive && (liveController.isUserSpeaking || liveController.isPartnerSpeaking),
-                            rmsLevel = if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel,
-                            accentColor = if (liveController.isPartnerSpeaking) palette.secondaryAccent else palette.primaryAccent
-                        )
-
-                        // Live Conversation Bubbles (Last 3 turns + current live partial)
-                        val recentTurns = liveController.conversationTurns.takeLast(3)
-                        if (recentTurns.isEmpty() && liveController.livePartnerTranscript.isBlank() && liveController.liveUserTranscript.isBlank()) {
-                            Text(
-                                text = scenarioContextHint ?: liveController.activePersona.scenarioHookDe,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.imprintStageSubtext
-                            )
-                        } else {
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                recentTurns.forEach { turn ->
-                                    Surface(
-                                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                                        color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else palette.elevatedSurface,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
-                                            Text(
-                                                text = turn.speakerLabel,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = if (turn.isUser) palette.primaryAccent else palette.secondaryAccent
-                                            )
-                                            Text(
-                                                text = turn.textDe,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = palette.imprintStageText
-                                            )
-                                        }
-                                    }
-                                }
-                                if (liveController.livePartnerTranscript.isNotBlank()) {
-                                    Text(
-                                        text = "${liveController.activePersona.speakerName}: ${liveController.livePartnerTranscript}...",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.secondaryAccent,
-                                        maxLines = 3,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                if (liveController.liveUserTranscript.isNotBlank()) {
-                                    Text(
-                                        text = "Du: ${liveController.liveUserTranscript}...",
-                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                        color = palette.primaryAccent,
-                                        maxLines = 3,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+                LiveVoiceTranscriptSurface(
+                    palette = palette,
+                    isLive = isLive,
+                    liveController = liveController,
+                    scenarioContextHint = scenarioContextHint
+                )
 
                 // Surface direct Gemini API errors to the learner.
                 liveController.errorMessage?.let { msg ->
@@ -426,131 +561,45 @@ fun LiveVoiceRoleplayDeck(
                 }
 
                 if (micPermDenied && !hasMicPerm) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = palette.elevatedSurface,
-                        border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.5f))
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = "Mikrofon-Zugriff abgelehnt. Sprechübungen brauchen das Mikrofon. " +
-                                    "Erlaube den Zugriff erneut oder in den Android-Einstellungen.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.warningRed,
-                                modifier = Modifier.testTag("live_mic_denied_text")
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(
-                                    onClick = {
-                                        permLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_retry_btn")
-                                ) { Text("Erneut versuchen") }
-                                TextButton(
-                                    onClick = {
-                                        val intent = Intent(
-                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                            Uri.fromParts("package", context.packageName, null)
-                                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        runCatching { context.startActivity(intent) }
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_settings_btn")
-                                ) { Text("Einstellungen öffnen") }
-                            }
+                    LiveMicDeniedCard(
+                        palette = palette,
+                        onRetryPermission = {
+                            permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        },
+                        onOpenSettings = {
+                            val intent = Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.fromParts("package", context.packageName, null)
+                            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            runCatching { context.startActivity(intent) }
                         }
-                    }
+                    )
                 }
 
                 // Primary Controls: Single 1-tap Live Voice Button + Interruption Practice
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    val primaryBtnColor = if (isLive) palette.warningRed else palette.primaryAccent
-                    val primaryBtnFg = contentColorOnAccent(primaryBtnColor)
-
-                    Button(
-                        onClick = {
-                            when {
-                                isLive || isConnecting -> liveController.stopSession()
-                                // 29 Nov 2026 (consent gate): consent is checked
-                                // BEFORE mic permission — at 1c4f402 the hasMicPerm
-                                // branch came first, so Live started without
-                                // consent whenever Android permission was already
-                                // granted.
-                                !voiceConsent -> showConsentDialog = true
-                                hasMicPerm -> liveController.startLiveRoleplay(
-                                    persona = liveController.activePersona,
-                                    customContextPrompt = scenarioContextHint
-                                )
-                                else -> permLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                            }
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = primaryBtnColor),
-                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(50.dp)
-                            .testTag("live_voice_toggle_btn")
-                    ) {
+                LiveVoiceControlsRow(
+                    palette = palette,
+                    isLive = isLive,
+                    isConnecting = isConnecting,
+                    orbScale = orbScale,
+                    liveController = liveController,
+                    onPrimaryClick = {
                         when {
-                            isConnecting -> {
-                                CircularProgressIndicator(color = primaryBtnFg, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Verbinde...", color = primaryBtnFg)
-                            }
-                            isLive -> {
-                                Icon(Icons.Rounded.CallEnd, contentDescription = "Beenden", tint = primaryBtnFg, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Gespräch beenden", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
-                            }
-                            else -> {
-                                Icon(
-                                    Icons.Rounded.Mic,
-                                    contentDescription = "Live-Gespräch starten",
-                                    tint = primaryBtnFg,
-                                    modifier = Modifier.size(18.dp).scale(if (isLive) orbScale else 1f)
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text("Live-Gespräch starten", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
-                            }
+                            isLive || isConnecting -> liveController.stopSession()
+                            // 29 Nov 2026 (consent gate): consent is checked
+                            // BEFORE mic permission — at 1c4f402 the hasMicPerm
+                            // branch came first, so Live started without
+                            // consent whenever Android permission was already
+                            // granted.
+                            !voiceConsent -> showConsentDialog = true
+                            hasMicPerm -> liveController.startLiveRoleplay(
+                                persona = liveController.activePersona,
+                                customContextPrompt = scenarioContextHint
+                            )
+                            else -> permLauncher.launch(Manifest.permission.RECORD_AUDIO)
                         }
                     }
-
-                    if (isLive) {
-                        OutlinedButton(
-                            onClick = {
-                                if (liveController.isPartnerSpeaking) {
-                                    liveController.triggerUserBargeIn()
-                                } else {
-                                    liveController.triggerPartnerInterruptionChallenge()
-                                }
-                            },
-                            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                            border = BorderStroke(1.2.dp, palette.goldAccent),
-                            modifier = Modifier
-                                .height(50.dp)
-                                .testTag("live_interrupt_btn")
-                        ) {
-                            Icon(
-                                imageVector = if (liveController.isPartnerSpeaking) Icons.Rounded.PanTool else Icons.Rounded.Bolt,
-                                contentDescription = "Unterbrechen üben",
-                                tint = palette.goldAccent,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = if (liveController.isPartnerSpeaking) "Einfallen!" else "Einwand ⚡",
-                                color = palette.goldAccent,
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-                            )
-                        }
-                    }
-                }
+                )
             }
         }
 
