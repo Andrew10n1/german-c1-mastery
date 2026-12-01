@@ -1055,16 +1055,12 @@ object StintSequenceOptimizer {
         if (discussionBeat != null && topSelected.size >= 4 &&
             topSelected.none { it.id == discussionBeat.id }
         ) {
-            // A beat that is the only one of its learning-loop phase (e.g. the sole
-            // Refine activity) is not displaced: the loop would lose that phase.
-            fun phaseOf(b: DailySessionBeat) = b.sessionPhase ?: naturalPhase(b)
             val discussionReplaceIdx = topSelected
                 .filter {
                     it.remediationPlan == null &&
                         it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
                         it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
-                        it.sessionPhase != SessionPhase.DISCOVER &&
-                        topSelected.count { other -> phaseOf(other) == phaseOf(it) } > 1
+                        it.sessionPhase != SessionPhase.DISCOVER
                 }
                 .minByOrNull { it.evPerMinute }
                 ?.let { topSelected.indexOf(it) }
