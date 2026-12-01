@@ -189,6 +189,10 @@ gradle.taskGraph.whenReady {
 // The in-test watchdog only dumps the stack for diagnosis; this enforces.
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   timeout = Duration.ofMinutes(5)
+  // One test JVM by default, for memory-constrained desktops. CI passes
+  // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
+  // inside a single fork while three runner cores sit idle.
+  maxParallelForks = providers.gradleProperty("maxTestForks").orNull?.toIntOrNull() ?: 1
 }
 
 // The commented-out dependencies below are PARKED, not dead: Retrofit + Moshi

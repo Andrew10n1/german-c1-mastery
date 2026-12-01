@@ -9,6 +9,17 @@ name: Android CI
 # fully discounted (9,730 Linux min in Nov 2026 at net $0 per billing API).
 # The 16 GB runner also clears the Kotlin FIR heap ceiling that OOMed both the
 # desktop (4g in-process) and Codemagic's 8 GB M2 (5g daemon).
+#
+# Split into parallel jobs on 1 Dec 2026. One job used to run everything in
+# sequence, so nothing could start until :app:compileDebugKotlin finished: on run
+# 46598191754 that single task took 17m48s and every other task was already
+# FROM-CACHE, yet unit tests, lint and the R8 benchmark gate still queued behind
+# it. Each job now gets its own runner, its own timeout, and only the work it
+# owns. Minutes are free for this public repository, so the extra runners cost
+# nothing while the wall clock becomes "compile + slowest branch" instead of the
+# sum. Per-job heap and worker counts stay conservative: gradle.properties keeps
+# the memory-constrained local defaults, and each job overrides only what it
+# needs on its own 16 GB runner.
 on:
   pull_request:
     branches:
@@ -24,37 +35,17 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
+
 jobs:
-  verify:
+  scripts:
+    name: Script checks
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
-      - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
-        run: |
-          free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
-
-      - name: Set up Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.3.1"
 
       - name: Install screenshot comparison test dependency
         run: python3 -m pip install --disable-pip-version-check --user "Pillow>=12.1"
@@ -71,6 +62,38 @@ jobs:
           bash -n scripts/ci-gradle-retry.sh
           bash scripts/test_ci_gradle_retry.sh
 
+  unit-tests:
+    name: Unit tests and androidTest compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
+        run: |
+          free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
@@ -82,15 +105,28 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      - name: Run unit tests, lint, and androidTest compile gate
-        env:
-          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone testDebugUnitTest lintDebug compileDebugAndroidTestKotlin
+      # Kotlin compile outputs, so a second run on the same branch can compile
+      # incrementally instead of re-reading all 528 source files. Gradle validates
+      # every restored output against its input hashes, so a stale entry costs a
+      # rebuild, not a wrong result.
+      - name: Restore Kotlin compile outputs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            app/build/kotlin
+            app/build/classes
+          key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-
 
-      - name: Run macrobenchmark R8 gate
-        env:
-          CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone :macrobenchmark:assembleBenchmark --stacktrace
+      # -PmaxTestForks raises the number of test JVMs the build script allows
+      # (default 1, for memory-constrained desktops); -Dorg.gradle.workers.max is
+      # the cap Gradle itself enforces on concurrent worker actions. --profile
+      # writes build/reports/profile with per-task timings so the next tuning
+      # round is measured; it runs with --no-configuration-cache, which profiling
+      # cannot use, and only this job pays that cost.
+      - name: Run unit tests and androidTest compile
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.workers.max=2 testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
 
       - name: Generate failure diagnosis
         if: always()
@@ -100,7 +136,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ci-diagnostics
+          name: ci-diagnostics-unit-tests
           path: build/ci-diagnostics/
           if-no-files-found: warn
 
@@ -111,14 +147,132 @@ jobs:
           path: ~/.m2/repository
           key: robolectric-m2-${{ runner.os }}-4.16.1
 
-      - name: Upload test and lint reports
+      - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-and-lint-reports
+          name: test-reports
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+
+      - name: Upload Gradle profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-profile
+          path: build/reports/profile/
+          if-no-files-found: warn
+
+  lint:
+    name: Android lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
+        run: |
+          free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      # Lint fans its per-variant analyses out to worker actions, so this job is
+      # the one that benefits from more workers; the compile itself stays one task.
+      - name: Run Android lint
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.workers.max=4 lintDebug
+
+      - name: Generate failure diagnosis
+        if: always()
+        run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
+
+      - name: Upload CI diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-diagnostics-lint
+          path: build/ci-diagnostics/
+          if-no-files-found: warn
+
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-reports
+          path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
+          if-no-files-found: warn
+
+  benchmark:
+    name: Macrobenchmark R8 gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Report runner memory (OOM diagnosis, 30 Nov 2026)
+        run: |
+          free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      - name: Run macrobenchmark R8 gate
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone :macrobenchmark:assembleBenchmark --stacktrace
+
+      - name: Generate failure diagnosis
+        if: always()
+        run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics
+
+      - name: Upload CI diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-diagnostics-benchmark
+          path: build/ci-diagnostics/
           if-no-files-found: warn

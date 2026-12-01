@@ -4,11 +4,13 @@ name: Compile check (GitHub-hosted)
 # builds started failing instantly at 17:45 UTC and the self-hosted runner is
 # offline. NOT verified until a run is green. Failure tail goes to the private
 # ntfy topic, like the CircleCI job did.
+#
+# Manual only since 1 Dec 2026. It used to also run on every push to main, which
+# built the same commit a second time: ci.yml is the gate (PRs, dispatch) and
+# this workflow's only extra output is a shareable debug APK artifact. Keep it
+# for hand-built APKs; do not put an everyday trigger back on it.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths-ignore: ['**/*.md', 'docs/**']
 concurrency:
   group: compile-check-${{ github.ref }}
   cancel-in-progress: true
