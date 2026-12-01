@@ -39,10 +39,11 @@ jobs:
       - name: Add swap for the Kotlin FIR heap (7GB runner, 1 Dec 2026)
         run: |
           df -h / | tail -1
-          sudo fallocate -l 10G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=10240
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          swapon --show || true
+          sudo fallocate -l 10G /swapfile-sonare || sudo dd if=/dev/zero of=/swapfile-sonare bs=1M count=10240
+          sudo chmod 600 /swapfile-sonare
+          sudo mkswap /swapfile-sonare
+          sudo swapon /swapfile-sonare
           free -g
 
       - name: Set up Java 17
