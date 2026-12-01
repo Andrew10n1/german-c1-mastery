@@ -236,18 +236,7 @@ fun ExploreScreen(
         // Saved-only items outside the live report appear only under Abgeschlossen.
         if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
     }
-        .sortedByDescending { resource ->
-            val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
-                .lowercase()
-                .split(Regex("[^\\p{L}\\p{M}]+"))
-                .filter(String::isNotBlank)
-            interestTopics.sumOf { topic ->
-                val topicTerms = topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
-                topicTerms.count { target ->
-                    contentTerms.any { content -> content.startsWith(target) || target.startsWith(content) }
-                }
-            }
-        }
+        .sortedByDescending { resource -> exploreInterestScore(resource, interestTopics) }
 
     val featuredResource = resources.firstOrNull()
 

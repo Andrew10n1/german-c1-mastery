@@ -8,6 +8,7 @@
 
 - **[Phase 2: unreachable Explore filter code](changes/2026-12-01-phase2-unreachable-resource-filter-code.md)**: removed the orphaned filter model/test and unreachable second filter row; active filtering is unchanged. Source-level checks only; Kotlin tests/build/lint were not run.
 - **[Phase 2: shared playback-time formatter](changes/2026-12-01-phase2-playback-time-format-consolidation.md)**: replaced identical local M:SS formatters in audio/video surfaces with one utility; regression test updated, not executed.
+- **[Phase 2: Explore interest-score extraction](changes/2026-12-01-phase2-explore-interest-score-extraction.md)**: moved existing relevance scoring from the Compose screen into a pure helper and added regression cases; scoring semantics unchanged, tests not run.
 - **[Phase 2: Explore import hygiene](changes/2026-12-01-phase2-explore-import-hygiene.md)**: removed one unused semantics import and simplified a qualified math call to use its existing import; source-only validation.
 
 ## 30 Nov 2026 status (historical)
