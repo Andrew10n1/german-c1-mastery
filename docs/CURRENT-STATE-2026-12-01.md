@@ -79,6 +79,14 @@ thrash. Fixes in flight: staged extraction of the densest functions
 compile-gated in CI. Permanent fix options ranked there: Kotlin upgrade,
 continued complexity reduction, module split.
 
+## Update ~08:09: repository is public, CI moved to 16 GB runners
+
+Owner-ordered flip to public (exposure accepted, see the root-cause note's
+resolution section). Public repos receive 4 CPU / 16 GB ubuntu-latest
+runners at no cost; swap steps removed, heap -Xmx10g in-process. First CI
+run on the new capacity is being dispatched; the "Verification state" and
+root-cause sections above describe the situation before the flip.
+
 ## Blockers owned by the owner
 
 - Imprint publisher identity (`LegalDocumentScreen.kt` ~line 63): placeholder

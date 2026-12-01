@@ -29,16 +29,6 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Add swap for the Kotlin FIR heap (7GB runner, 1 Dec 2026)
-        run: |
-          df -h / | tail -1
-          swapon --show || true
-          sudo fallocate -l 10G /swapfile-sonare || sudo dd if=/dev/zero of=/swapfile-sonare bs=1M count=10240
-          sudo chmod 600 /swapfile-sonare
-          sudo mkswap /swapfile-sonare
-          sudo swapon /swapfile-sonare
-          free -g
-
       - name: Set up Java 17
         uses: actions/setup-java@v6
         with:

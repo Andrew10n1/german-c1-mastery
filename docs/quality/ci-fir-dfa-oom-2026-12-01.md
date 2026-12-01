@@ -46,3 +46,18 @@ verified, zero behavior change).
    structurally and also speeds up every build. High effort, do deliberately.
 Not viable: more heap (free runners are hard-capped at 7 GB), K2 → K1
 downgrade (regression).
+
+## Resolution (1 Dec 2026, ~08:09)
+
+The owner ordered the repository flipped to **public** (personal-data
+exposure in commit metadata — name/uni email, phone-derived commit email,
+device serial — explicitly accepted after the pre-flip scan; no history
+scrub). Public repositories get the standard ubuntu-latest runner at
+**4 CPU / 16 GB RAM**, free and unlimited
+(https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
+The 10 GB swapfile step was removed from ci.yml, android-quality.yml and
+screenshots.yml; the heap stays at -Xmx10g in-process — the only
+configuration that never OOMed — now backed by physical RAM instead of
+swap. The staged complexity reduction work (ArticleReaderOverlay,
+buildOptimalStint) remains merged and useful: it cuts compile peak and
+wall time regardless of runner size.
