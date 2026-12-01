@@ -1,0 +1,20 @@
+# Phase 2: unused-import cleanup (1 Dec 2026)
+
+## Scope
+Initial low-risk cleanup slice on `p2/technical-debt-cleanup`. Removed imports with no reference in the corresponding source body after excluding Kotlin delegated-property operators (`getValue` / `setValue`) from the simple reference-count check.
+
+## Files
+- `app/src/main/java/com/example/ui/MainViewModel.kt`: removed `IOException`, `DiscussionEngine`, `SimulationEngine`.
+- `app/src/main/java/com/example/MainActivity.kt`: removed `scaleOut`.
+- `app/src/main/java/com/example/ui/screens/ExploreScreen.kt`: removed `CircleShape`, `testTag`, `Role`, `semantics`, `DsScreenHeader`, `DsReadingBodySmall`.
+- `app/src/main/java/com/example/ui/screens/SessionPlayerScreen.kt`: removed `clickable`, `CircleShape`, `RoundedCornerShape`, `clip`, `sp`, `DailySessionBeat`, `DsIconChip`, `DsLinearProgress`, `DsMonoValue`, `AppIcon`.
+- `app/src/main/java/com/example/ui/screens/HeuteCover.kt`: removed `fillMaxSize`.
+- `app/src/main/java/com/example/ui/screens/CoachHomeScreen.kt`: removed nine unreferenced imports.
+- `app/src/main/java/com/example/ui/screens/PlacementScreen.kt`: removed `fillMaxSize`.
+- `app/src/main/java/com/example/ui/screens/SkillRouteScreens.kt`: removed `background`.
+- `app/src/main/java/com/example/ui/screens/SpeakHomeScreen.kt`: removed `GraphicEq`, `ArgumentMove`, `C1CurriculumRepository`.
+
+## Verification
+- Source fetched from `main` and import/reference checks performed before each edit.
+- Branch comparison confirms nine commits, nine files changed, 35 imports removed, no additions.
+- Kotlin compile, unit tests, lint, and device checks were not run in this pass. This is a small cleanup slice, not completion of the full Phase 2 technical-debt audit.
