@@ -1,13 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,11 +12,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.toProficiencyProfile
-import com.example.ui.components.C1RadarChart
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
@@ -30,7 +22,6 @@ import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette

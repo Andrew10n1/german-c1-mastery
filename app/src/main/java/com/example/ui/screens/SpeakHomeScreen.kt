@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Icon
@@ -53,14 +52,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.sp
-import com.example.domain.engine.ArgumentMove
 import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.DiscussionProgress
 import com.example.domain.engine.DiscussionTurn
 import com.example.domain.engine.toDiscussionProgress
 import com.example.domain.engine.toTurnEntities
 import com.example.domain.engine.ListeningReconstructionEngine
-import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.MediationScenarioItem
