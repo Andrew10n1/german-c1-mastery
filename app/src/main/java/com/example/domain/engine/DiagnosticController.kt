@@ -1389,44 +1389,15 @@ class DiagnosticController(
         val sortedRepoUnits = repoUnitProjection.sortedRepoUnits
         val topVitalRepoUnit = repoUnitProjection.topVitalRepoUnit
 
-        // Step 6: Precision-Ranked Personalized Scenarios (AMG / 911 / BVB / Esslingen)
         val personalizedLib = curriculum.getPersonalizedLibrary()
-        val familyMap = personalizedLib.scenarioFamilies.associateBy { it.id }
-        val prioritizedPersonalized = personalizedLib.exercises.map { ex ->
-            val prog = progressMap[ex.id]
-            val blindDone = prog?.visualDone == true
-            val speakDone = prog?.situationDone == true
-            val transferDone = prog?.puzzleDone == true
-            val doneCount = listOf(blindDone, speakDone, transferDone).count { it }
-            val exSnap = pillarSnapMap[ex.mappedPillar]
-
-            val skillWeight = when (ex.skill) {
-                "NATURAL_LISTENING" -> 35f
-                "SPONTANEOUS_SPEAKING" -> if (rawPrecisionTelemetry.translationRiskDetected) 42f else 33f
-                "SITUATIONAL_PRAGMATICS" -> 30f
-                "COLLOCATIONS_PARTICLES" -> 26f
-                "ENGINEERING_COMMUNICATION" -> if (selectedTrack == ContextTrack.ENGINEERING) 40f else 24f
-                "FOOTBALL_COACHING" -> if (selectedTrack == ContextTrack.COACHING) 40f else 24f
-                else -> 20f
-            }
-            val trackMatchBoost = if (ex.mappedContextTrack == selectedTrack) 22f else 0f
-            val incompleteBoost = (3 - doneCount) * 15f
-            val pillarGapBoost = ((100f - (exSnap?.mastery ?: 55f)) * 0.28f)
-            val mistakeMatchBoost = if (unresolvedMistakes.any { m ->
-                    m.pillarId == ex.mappedPillar.id ||
-                        ex.errorClassifications.any { it.startsWith(m.contextSnippet.substringBefore(":"), ignoreCase = true) }
-                }
-            ) 24f else 0f
-
-            PrioritizedPersonalizedExercise(
-                exercise = ex,
-                familyTitle = familyMap[ex.scenarioFamilyId]?.title ?: ex.subskill,
-                priorityScore = skillWeight + trackMatchBoost + incompleteBoost + pillarGapBoost + mistakeMatchBoost,
-                blindListeningDone = blindDone,
-                spontaneousSpeakingDone = speakDone,
-                transferDone = transferDone
-            )
-        }.sortedByDescending { it.priorityScore }
+        val prioritizedPersonalized = prioritizePersonalizedExercises(
+            library = personalizedLib,
+            progressMap = progressMap,
+            pillarSnapMap = pillarSnapMap,
+            translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
+            selectedTrack = selectedTrack,
+            unresolvedMistakes = unresolvedMistakes
+        )
 
         val directive = synthesizeDirective(
             calibrated = config.diagnosticCalibrated,
