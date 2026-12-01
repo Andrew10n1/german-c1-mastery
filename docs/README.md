@@ -7,6 +7,7 @@
 - **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the original failure is Kotlin 2.2.10 K2 data-flow memory pressure. A compiler-stability refactor is now in PR #12, extracting independent builders/projections from `DiagnosticController`; current source-size reduction is documented, but the refactor is not build-verified until Android CI finishes. See [P1 compiler refactor status](changes/2026-12-01-diagnostic-controller-compiler-refactor.md).
 
 - **[Phase 2: unreachable Explore filter code](changes/2026-12-01-phase2-unreachable-resource-filter-code.md)**: removed the orphaned filter model/test and unreachable second filter row; active filtering is unchanged. Source-level checks only; Kotlin tests/build/lint were not run.
+- **[Phase 2: shared playback-time formatter](changes/2026-12-01-phase2-playback-time-format-consolidation.md)**: replaced identical local M:SS formatters in audio/video surfaces with one utility; regression test updated, not executed.
 
 ## 30 Nov 2026 status (historical)
 

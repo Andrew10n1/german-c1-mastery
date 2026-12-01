@@ -1,5 +1,6 @@
 package com.example.ui.components.visuallearning
 
+import com.example.ui.components.formatPlaybackTimeMs
 import com.example.domain.model.AudioDeliverySpec
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1Pillar
@@ -102,15 +103,15 @@ class ListeningSupportTest {
         assertEquals(phrases, keyPhrasesAfterAttempt(true, phrases))
     }
 
-    // §04 LISTEN (29 Nov 2026, UNRUN — no JDK/SDK in this workspace):
-    // replay time is played / total in "M:SS".
+    // Playback positions use a shared M:SS formatter across audio and video surfaces.
     @Test
-    fun `listeningFormatMs formats played and total time`() {
-        assertEquals("0:00", listeningFormatMs(0))
-        assertEquals("0:06", listeningFormatMs(6_000))
-        assertEquals("8:42", listeningFormatMs(522_000))
-        assertEquals("22:16", listeningFormatMs(1_336_000))
-        assertEquals("0:00", listeningFormatMs(-5_000))
+    fun `playback time formatter formats played and total time`() {
+        assertEquals("0:00", formatPlaybackTimeMs(0))
+        assertEquals("0:06", formatPlaybackTimeMs(6_000))
+        assertEquals("8:42", formatPlaybackTimeMs(522_000))
+        assertEquals("22:16", formatPlaybackTimeMs(1_336_000))
+        assertEquals("60:00", formatPlaybackTimeMs(3_600_000))
+        assertEquals("0:00", formatPlaybackTimeMs(-5_000))
     }
 
     @Test
