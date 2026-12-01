@@ -1201,137 +1201,141 @@ class MainViewModel internal constructor(
         // Warm the live publisher pool BEFORE choosing today's source. These
         // jobs are deliberately sequenced: otherwise the audio lesson could
         // claim the unique day row before a ready article is considered.
-        viewModelScope.launch(Dispatchers.IO) {
-            runCatching {
-                GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, emptySet(), false)
-                    .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
-            }
-            val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
-                ?: return@launch
-            try {
-                val interests = _contentInterests.value
-                val epochDay = java.time.LocalDate.now(java.time.ZoneId.systemDefault()).toEpochDay()
-                var validatedResourceId: String? = null
-                var validatedBody: String? = null
-                var validatedWasCached = false
-                if (state.dailyGoalMinutes >= 23 &&
-                    com.example.domain.engine.AuthenticArticleLessonEngine.articleTrackOwnsDay(epochDay)
-                ) {
-                    val candidate = com.example.domain.engine.AuthenticArticleLessonEngine.selectArticle(
-                        com.example.data.resource.LiveResourcePool.snapshot(),
-                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(epochDay),
-                        epochDay,
-                        interests
-                    )
-                    if (candidate != null) {
-                        val loaded = com.example.data.resource.NativeArticleRepository.loadWithCache(
-                            candidate,
-                            com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
-                        ).getOrNull()
-                        val article = loaded?.first
-                        if (article != null &&
-                            article.sourceUrl == candidate.url &&
-                            article.text.trim().length >= 300
-                        ) {
-                            validatedResourceId = candidate.id
-                            validatedBody = article.text
-                            validatedWasCached = loaded.second
-                        }
-                    }
-                }
-                diagnosticController.prepareAuthenticLesson(
-                    state,
-                    generate = true,
-                    declaredInterestTopics = interests,
-                    validatedArticleResourceId = validatedResourceId,
-                    validatedPublisherArticleBody = validatedBody,
-                    publisherArticleWasCached = validatedWasCached
-                )
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                // When live discovery fails, the existing listening path remains
-                // the honest fallback. No synthetic reading is substituted.
-            }
-        }
+        viewModelScope.launch(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
         viewModelScope.launch(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
         }
-        viewModelScope.launch {
-            controlState.filterNotNull().collect { state ->
-                val plan = state.remediationPlan ?: return@collect
-                val activeTask = state.activeAdaptiveTask
-                if (activeTask == null) {
-                    if (creatingAdaptivePlanKey == plan.planId) return@collect
-                    if (diagnosticController.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
-                    creatingAdaptivePlanKey = plan.planId
-                    try {
-                        val resource = discoverResource(plan)
-                        diagnosticController.createAdaptiveLearningTask(plan, resource)
-                    } catch (error: CancellationException) {
-                        throw error
-                    } catch (error: Exception) {
-                        _drillGenState.value = DrillGenUiState.Error(
-                            error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
-                        )
-                    } finally {
-                        creatingAdaptivePlanKey = null
-                    }
-                    return@collect
-                }
+        viewModelScope.launch { observeRemediationPlansForAdaptiveTasks() }
+    }
 
-                val taskKey = "${activeTask.taskId}:${activeTask.stage}:${activeTask.cycleNumber}"
-                if (preparedAdaptiveTaskKey == taskKey) return@collect
-                preparedAdaptiveTaskKey = taskKey
+    private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
+        runCatching {
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, emptySet(), false)
+                .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
+        }
+        val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
+            ?: return
+        try {
+            val interests = _contentInterests.value
+            val epochDay = java.time.LocalDate.now(java.time.ZoneId.systemDefault()).toEpochDay()
+            var validatedResourceId: String? = null
+            var validatedBody: String? = null
+            var validatedWasCached = false
+            if (state.dailyGoalMinutes >= 23 &&
+                com.example.domain.engine.AuthenticArticleLessonEngine.articleTrackOwnsDay(epochDay)
+            ) {
+                val candidate = com.example.domain.engine.AuthenticArticleLessonEngine.selectArticle(
+                    com.example.data.resource.LiveResourcePool.snapshot(),
+                    com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(epochDay),
+                    epochDay,
+                    interests
+                )
+                if (candidate != null) {
+                    val loaded = com.example.data.resource.NativeArticleRepository.loadWithCache(
+                        candidate,
+                        com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+                    ).getOrNull()
+                    val article = loaded?.first
+                    if (article != null &&
+                        article.sourceUrl == candidate.url &&
+                        article.text.trim().length >= 300
+                    ) {
+                        validatedResourceId = candidate.id
+                        validatedBody = article.text
+                        validatedWasCached = loaded.second
+                    }
+                }
+            }
+            diagnosticController.prepareAuthenticLesson(
+                state,
+                generate = true,
+                declaredInterestTopics = interests,
+                validatedArticleResourceId = validatedResourceId,
+                validatedPublisherArticleBody = validatedBody,
+                publisherArticleWasCached = validatedWasCached
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            // When live discovery fails, the existing listening path remains
+            // the honest fallback. No synthetic reading is substituted.
+        }
+    }
+
+    private suspend fun observeRemediationPlansForAdaptiveTasks() {
+        controlState.filterNotNull().collect { state ->
+            val plan = state.remediationPlan ?: return@collect
+            val activeTask = state.activeAdaptiveTask
+            if (activeTask == null) {
+                if (creatingAdaptivePlanKey == plan.planId) return@collect
+                if (diagnosticController.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
+                creatingAdaptivePlanKey = plan.planId
                 try {
-                    val taskPlan = AdaptiveRemediationPlanner.toPlan(activeTask) ?: return@collect
-                    if (taskPlan.skill == C1SkillDomain.SPEAKING || taskPlan.skill == C1SkillDomain.WRITING) {
-                        prepareAdaptiveProductionTask(state, activeTask, taskPlan)
-                        return@collect
-                    }
-                    val storedItems = diagnosticController.getAiQuizOnce().filter {
-                        it.remediationTaskId == activeTask.taskId &&
-                            it.remediationStage == activeTask.stage &&
-                            it.remediationCycle == activeTask.cycleNumber
-                    }
-                    if (storedItems.size >= 3) return@collect
-                    val resource = discoverResource(taskPlan, activeTask)
-                    _drillGenState.value = DrillGenUiState.Loading
-                    var generationResult: Result<List<C1QuizItem>>? = null
-                    for (attempt in 0..1) {
-                        val result = geminiService.generateAdaptiveDrills(
-                            diagnosticBriefing = state.aiDiagnosticBriefing,
-                            targetPillar = taskPlan.targetPillar,
-                            targetArchetype = state.dominantErrorArchetype,
-                            remediationPlan = taskPlan,
-                            sourceResource = resource
-                        )
-                        generationResult = result
-                        if (result.isSuccess || attempt == 1) break
-                        delay(1_500L)
-                    }
-                    requireNotNull(generationResult).fold(
-                        onSuccess = { generated ->
-                            val tagged = diagnosticController.persistAdaptiveTaskDrills(activeTask, generated)
-                            activeAiDrills = tagged
-                            _drillGenState.value = DrillGenUiState.Success(tagged)
-                        },
-                        onFailure = { error ->
-                            _drillGenState.value = DrillGenUiState.Error(
-                                error.localizedMessage ?: "Adaptive Aufgaben konnten nicht erstellt werden."
-                            )
-                        }
-                    )
+                    val resource = discoverResource(plan)
+                    diagnosticController.createAdaptiveLearningTask(plan, resource)
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Exception) {
                     _drillGenState.value = DrillGenUiState.Error(
                         error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
                     )
+                } finally {
+                    creatingAdaptivePlanKey = null
                 }
+                return@collect
+            }
+
+            val taskKey = "${activeTask.taskId}:${activeTask.stage}:${activeTask.cycleNumber}"
+            if (preparedAdaptiveTaskKey == taskKey) return@collect
+            preparedAdaptiveTaskKey = taskKey
+            try {
+                val taskPlan = AdaptiveRemediationPlanner.toPlan(activeTask) ?: return@collect
+                if (taskPlan.skill == C1SkillDomain.SPEAKING || taskPlan.skill == C1SkillDomain.WRITING) {
+                    prepareAdaptiveProductionTask(state, activeTask, taskPlan)
+                    return@collect
+                }
+                val storedItems = diagnosticController.getAiQuizOnce().filter {
+                    it.remediationTaskId == activeTask.taskId &&
+                        it.remediationStage == activeTask.stage &&
+                        it.remediationCycle == activeTask.cycleNumber
+                }
+                if (storedItems.size >= 3) return@collect
+                val resource = discoverResource(taskPlan, activeTask)
+                _drillGenState.value = DrillGenUiState.Loading
+                var generationResult: Result<List<C1QuizItem>>? = null
+                for (attempt in 0..1) {
+                    val result = geminiService.generateAdaptiveDrills(
+                        diagnosticBriefing = state.aiDiagnosticBriefing,
+                        targetPillar = taskPlan.targetPillar,
+                        targetArchetype = state.dominantErrorArchetype,
+                        remediationPlan = taskPlan,
+                        sourceResource = resource
+                    )
+                    generationResult = result
+                    if (result.isSuccess || attempt == 1) break
+                    delay(1_500L)
+                }
+                requireNotNull(generationResult).fold(
+                    onSuccess = { generated ->
+                        val tagged = diagnosticController.persistAdaptiveTaskDrills(activeTask, generated)
+                        activeAiDrills = tagged
+                        _drillGenState.value = DrillGenUiState.Success(tagged)
+                    },
+                    onFailure = { error ->
+                        _drillGenState.value = DrillGenUiState.Error(
+                            error.localizedMessage ?: "Adaptive Aufgaben konnten nicht erstellt werden."
+                        )
+                    }
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _drillGenState.value = DrillGenUiState.Error(
+                    error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
+                )
             }
         }
     }
@@ -2854,130 +2858,137 @@ class MainViewModel internal constructor(
         }
         lastWritingDraft = userText.trim() to topic
         val normalizedDraft = userText.trim()
-        viewModelScope.launch {
-            _writingState.value = WritingEvalUiState.Loading
-            try {
-                val adaptivePrompt = AdaptiveProductionPrompt(
-                    promptId = "writing-${topic.hashCode()}",
-                    promptIndex = 0,
-                    skill = C1SkillDomain.WRITING,
-                    titleDe = topic,
-                    contextDe = topic,
-                    instructionDe = "Schreibe einen C1-Text zum Thema.",
-                    targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
-                )
-                if (isRevision && previousDraft != null) {
-                    val previousRound = currentWritingRevisionRound
-                        ?: com.example.domain.engine.WritingRevisionRound(
-                            roundNumber = 1,
-                            draft = previousDraft,
-                            assessment = com.example.domain.model.AdaptiveProductionAssessment(
-                                scorePercent = 0,
-                                dimensionScores = emptyMap(),
-                                feedbackDe = "",
-                                nextStepDe = "",
-                                evaluatorVersion = "previous-session",
-                                confidence = 0f
-                            ),
-                            addressedPreviousFeedback = null,
-                            dimensionDeltas = emptyMap(),
-                            overallDelta = null
-                        )
-                    val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, normalizedDraft)
-                    if (requestId != writingEvalRequestId) return@launch
-                    result.fold(
-                        onSuccess = { step ->
-                            currentWritingRevisionRound = step.round
-                            val assessment = step.round.assessment
-                            _writingState.value = WritingEvalUiState.Success(
-                                result = WritingDiagnosticResult(
-                                    estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
-                                    c1Score = assessment.scorePercent,
-                                    upgradedText = step.round.draft,
-                                    diagnosticFeedback = assessment.feedbackDe,
-                                    detectedArchetypes = emptyList(),
-                                    transformations = emptyList(),
-                                    dimensionScores = assessment.dimensionScores,
-                                    confidence = assessment.confidence
-                                ),
-                                roundNumber = step.round.roundNumber,
-                                isRevision = true
-                            )
-                        },
-                        onFailure = { error ->
-                            if (error is CancellationException) throw error
-                            diagnosticController.recordInvalidEvaluation(
-                                observationId = "writing_revision_failure_${System.currentTimeMillis()}",
-                                taskType = "WRITING_REVISION",
-                                itemVersion = "writing-c1-v1",
-                                pillar = C1Pillar.RHETORIK,
-                                promptId = topic,
-                                rawFailure = error.localizedMessage ?: "AI revision assessment failed"
-                            )
-                            _writingState.value = WritingEvalUiState.Error(
-                                error.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
-                                canRetry = true,
-                                retryTopic = topic
-                            )
-                        }
-                    )
-                    return@launch
-                }
+        viewModelScope.launch { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
+    }
 
-                val result = diagnosticController.submitWritingDraft(adaptivePrompt, normalizedDraft)
-                if (requestId != writingEvalRequestId) return@launch
+    private suspend fun runWritingEvaluation(
+        requestId: Int,
+        topic: String,
+        isRevision: Boolean,
+        previousDraft: String?,
+        normalizedDraft: String
+    ) {
+        _writingState.value = WritingEvalUiState.Loading
+        try {
+            val adaptivePrompt = AdaptiveProductionPrompt(
+                promptId = "writing-${topic.hashCode()}",
+                promptIndex = 0,
+                skill = C1SkillDomain.WRITING,
+                titleDe = topic,
+                contextDe = topic,
+                instructionDe = "Schreibe einen C1-Text zum Thema.",
+                targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
+            )
+            if (isRevision && previousDraft != null) {
+                val previousRound = currentWritingRevisionRound
+                    ?: com.example.domain.engine.WritingRevisionRound(
+                        roundNumber = 1,
+                        draft = previousDraft,
+                        assessment = com.example.domain.model.AdaptiveProductionAssessment(
+                            scorePercent = 0,
+                            dimensionScores = emptyMap(),
+                            feedbackDe = "",
+                            nextStepDe = "",
+                            evaluatorVersion = "previous-session",
+                            confidence = 0f
+                        ),
+                        addressedPreviousFeedback = null,
+                        dimensionDeltas = emptyMap(),
+                        overallDelta = null
+                    )
+                val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, normalizedDraft)
+                if (requestId != writingEvalRequestId) return
                 result.fold(
                     onSuccess = { step ->
                         currentWritingRevisionRound = step.round
                         val assessment = step.round.assessment
-                        val diagnostic = WritingDiagnosticResult(
-                            estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
-                            c1Score = assessment.scorePercent,
-                            upgradedText = assessment.feedbackDe.takeIf { it.isNotBlank() } ?: normalizedDraft,
-                            diagnosticFeedback = assessment.feedbackDe,
-                            detectedArchetypes = emptyList(),
-                            transformations = emptyList(),
-                            dimensionScores = assessment.dimensionScores,
-                            confidence = assessment.confidence
-                        )
-                        diagnosticController.recordWritingDiagnostic(diagnostic)
                         _writingState.value = WritingEvalUiState.Success(
-                            result = diagnostic,
+                            result = WritingDiagnosticResult(
+                                estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
+                                c1Score = assessment.scorePercent,
+                                upgradedText = step.round.draft,
+                                diagnosticFeedback = assessment.feedbackDe,
+                                detectedArchetypes = emptyList(),
+                                transformations = emptyList(),
+                                dimensionScores = assessment.dimensionScores,
+                                confidence = assessment.confidence
+                            ),
                             roundNumber = step.round.roundNumber,
-                            isRevision = false
+                            isRevision = true
                         )
                     },
                     onFailure = { error ->
                         if (error is CancellationException) throw error
                         diagnosticController.recordInvalidEvaluation(
-                            observationId = "writing_failure_${System.currentTimeMillis()}",
-                            taskType = "WRITING",
+                            observationId = "writing_revision_failure_${System.currentTimeMillis()}",
+                            taskType = "WRITING_REVISION",
                             itemVersion = "writing-c1-v1",
                             pillar = C1Pillar.RHETORIK,
                             promptId = topic,
-                            rawFailure = error.localizedMessage ?: "AI assessment failed"
+                            rawFailure = error.localizedMessage ?: "AI revision assessment failed"
                         )
                         _writingState.value = WritingEvalUiState.Error(
-                            error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                            error.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
                             canRetry = true,
                             retryTopic = topic
                         )
                     }
                 )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == writingEvalRequestId) {
+                return
+            }
+
+            val result = diagnosticController.submitWritingDraft(adaptivePrompt, normalizedDraft)
+            if (requestId != writingEvalRequestId) return
+            result.fold(
+                onSuccess = { step ->
+                    currentWritingRevisionRound = step.round
+                    val assessment = step.round.assessment
+                    val diagnostic = WritingDiagnosticResult(
+                        estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
+                        c1Score = assessment.scorePercent,
+                        upgradedText = assessment.feedbackDe.takeIf { it.isNotBlank() } ?: normalizedDraft,
+                        diagnosticFeedback = assessment.feedbackDe,
+                        detectedArchetypes = emptyList(),
+                        transformations = emptyList(),
+                        dimensionScores = assessment.dimensionScores,
+                        confidence = assessment.confidence
+                    )
+                    diagnosticController.recordWritingDiagnostic(diagnostic)
+                    _writingState.value = WritingEvalUiState.Success(
+                        result = diagnostic,
+                        roundNumber = step.round.roundNumber,
+                        isRevision = false
+                    )
+                },
+                onFailure = { error ->
+                    if (error is CancellationException) throw error
+                    diagnosticController.recordInvalidEvaluation(
+                        observationId = "writing_failure_${System.currentTimeMillis()}",
+                        taskType = "WRITING",
+                        itemVersion = "writing-c1-v1",
+                        pillar = C1Pillar.RHETORIK,
+                        promptId = topic,
+                        rawFailure = error.localizedMessage ?: "AI assessment failed"
+                    )
                     _writingState.value = WritingEvalUiState.Error(
                         error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
                         canRetry = true,
                         retryTopic = topic
                     )
                 }
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            if (requestId == writingEvalRequestId) {
+                _writingState.value = WritingEvalUiState.Error(
+                    error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                    canRetry = true,
+                    retryTopic = topic
+                )
             }
         }
     }
-
 
     /**
      * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
