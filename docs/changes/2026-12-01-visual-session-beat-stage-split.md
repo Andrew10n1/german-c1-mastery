@@ -64,3 +64,15 @@ peak is therefore only marginally over 6g. New shape: -Xmx7g with
 -XX:SoftMaxHeapSize=5500m so G1 collects hard at 5.5g but may burst to 7g
 (7 GB runner RAM + existing 10 GB swapfile absorbs the burst without the
 10g-heap thrash that ran 73 min unfinished).
+
+## Follow-up 3: buildOptimalStint block extraction (staged, gate 1)
+
+Run 46576113897 (7g + SoftMaxHeapSize) OOMed after 20.5 min — peak >7g.
+Stage 1 of the staged complexity reduction the coordinator authorized:
+the seven self-contained beat-assembly blocks of buildOptimalStint
+(discover, transfer, personalized, media, SRS, repo-units, football;
+391 of ~1065 body lines) are now local functions called at their original
+positions. Blocks with outward-used locals (quiz, production prompts,
+writing, speaking) were left inline. Verified: git diff contains only the
+21 wrapper lines; no content line changed; blocks contain no bare
+return/break/continue and no later-used val declarations.

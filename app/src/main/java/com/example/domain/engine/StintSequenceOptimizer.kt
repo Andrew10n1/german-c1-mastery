@@ -195,6 +195,7 @@ object StintSequenceOptimizer {
         // Repair days legitimately use fewer phases: with active unresolved
         // mistakes the urgent repair/production slots take precedence and the
         // short Discover prediction is omitted rather than displacing evidence.
+        fun stintBlockDiscover() {
         if (discoverId != null && discoverTitle != null && discoverSource != null && unresolvedMistakes.isEmpty()) {
             val discoverMinutes = 2 // §7.8: max 3 min for Discover
             candidates.add(
@@ -233,6 +234,8 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockDiscover()
 
         // --- CANDIDATE A: Surgical Mistake Repair / Targeted 3PL-IRT Probe ---
         val productionTask = adaptiveTask?.takeIf {
@@ -433,6 +436,7 @@ object StintSequenceOptimizer {
         }
 
         // --- CANDIDATE H: Delayed Transfer (when adaptive task is in a transfer stage) ---
+        fun stintBlockTransfer() {
         if (adaptiveTask != null && (adaptiveTask.stage == "DELAYED_TRANSFER" || adaptiveTask.stage == "WEEKLY_TRANSFER") && remediationPlan != null) {
             val label = remediationPlan.skill.labelDe
             // Transfer uses the same production prompts but with transfer-specific adaptation
@@ -459,8 +463,11 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockTransfer()
 
         // --- CANDIDATE B & C: Priority 1 Blind Listening (Gemini Studio Multi-Speaker) & Priority 2 Spontaneous Speaking ---
+        fun stintBlockPersonalized() {
         if (prioritizedPersonalized.isNotEmpty()) {
             val rankedEx = prioritizedPersonalized[stintOffset % prioritizedPersonalized.size]
             val ex = rankedEx.exercise
@@ -527,6 +534,8 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockPersonalized()
 
         // --- CANDIDATE: Discussion (§19) ---
         // The discussion producer (DiscussionBeatProducer) selects one curated
@@ -548,6 +557,7 @@ object StintSequenceOptimizer {
         )
 
         // --- CANDIDATE D: Real German Broadcast / Podcast / Book Immersion (Zero TTS!) ---
+        fun stintBlockMedia() {
         if (mediaMissions.isNotEmpty()) {
             val rankedMissions = mediaMissions.sortedByDescending { m ->
                 val trackScore = if (m.contextTrack == selectedTrack) 18f else 4f
@@ -587,8 +597,11 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockMedia()
 
         // --- CANDIDATE E: Local SRS contextual sentence frames ---
+        fun stintBlockSrs() {
         if (orderedSrs.isNotEmpty()) {
             val start = (stintOffset * 3) % orderedSrs.size
             val srsSlice = (0 until 3)
@@ -644,8 +657,11 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockSrs()
 
         // --- CANDIDATE F: Textbook Visual Blueprint & Clause-Snap (Aspekte neu / Sicher! / Erkundungen) ---
+        fun stintBlockRepoUnits() {
         if (prioritizedRepoUnits.isNotEmpty()) {
             val pickedUnit = prioritizedRepoUnits[stintOffset % prioritizedRepoUnits.size]
             val uSnap = pillarMap[pickedUnit.unit.mappedPillar] ?: topVital
@@ -756,10 +772,13 @@ object StintSequenceOptimizer {
                 )
             }
         }
+        }
+        stintBlockRepoUnits()
 
         // --- CANDIDATE G: Live Tactical Pitch or Mediation Transfer ---
         val useFootball = selectedTrack == ContextTrack.COACHING ||
             (selectedTrack != ContextTrack.ENGINEERING && stintOffset % 2 == 1 && footballList.isNotEmpty())
+        fun stintBlockFootball() {
         if (useFootball && footballList.isNotEmpty()) {
             val fb = footballList[stintOffset % footballList.size]
             val tacEvpm = (
@@ -817,6 +836,8 @@ object StintSequenceOptimizer {
                 )
             )
         }
+        }
+        stintBlockFootball()
 
         // Authentic lesson of the day: assembled beats enter the same
         // selection pool; weakness and rhythm weighting applies to them too.
