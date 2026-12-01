@@ -49,10 +49,10 @@ import kotlin.math.roundToInt
  * fixed options; a haptic tick fires on every step. Fully reachable from a
  * screen reader via custom increase/decrease actions.
  */
-@Composable
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGoalKnob(
     options: List<Int>,
     safeIndex: Int,
+    stepCount: Int,
     knobFraction: Float,
     palette: VibePalette
 ) {
@@ -143,6 +143,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGoalKnob(
                 )
 }
 
+@Composable
 fun DsGoalKnob(
     options: List<Int>,
     selectedIndex: Int,
@@ -242,6 +243,7 @@ fun DsGoalKnob(
                 drawGoalKnob(
                     options = options,
                     safeIndex = safeIndex,
+                    stepCount = stepCount,
                     knobFraction = knobFraction,
                     palette = palette
                 )

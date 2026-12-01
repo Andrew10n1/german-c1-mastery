@@ -214,6 +214,8 @@ dependencies {
   implementation(project(":ai-gemini"))
   implementation(project(":audio-app"))
   implementation(project(":ui-components"))
+  implementation(project(":ui-media"))
+  implementation(project(":ui-visual-learning"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")

@@ -69,6 +69,7 @@ import com.example.audio.GermanSpeechRecognizerController
 import com.example.audio.SpeechDurationSource
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.abs
 import kotlin.math.sin

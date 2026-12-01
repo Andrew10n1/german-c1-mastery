@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "German C1 Master"
 
-include(":app", ":macrobenchmark", ":core-model", ":core-diagnostics", ":data-local", ":data-resource-api", ":ai-api", ":ai-gemini", ":domain-engine", ":domain-vocabulary", ":data-app", ":audio-app", ":ui-components")
+include(":app", ":macrobenchmark", ":core-model", ":core-diagnostics", ":data-local", ":data-resource-api", ":ai-api", ":ai-gemini", ":domain-engine", ":domain-vocabulary", ":data-app", ":audio-app", ":ui-components", ":ui-media", ":ui-visual-learning")

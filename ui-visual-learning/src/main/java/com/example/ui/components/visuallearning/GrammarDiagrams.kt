@@ -650,7 +650,7 @@ private fun AnnotatedSentenceLine(
 // ---------------------------------------------------------------------------
 
 /** ContentTransform for a linguistic change: the new form slides in from the direction of the change. */
-private fun AnimatedContentTransitionScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
+internal fun AnimatedContentTransitionScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
     val ms = reducedDuration(reducedMotion, Motion.LAYOUT_MS)
     return (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 3 } +
         fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith

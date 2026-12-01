@@ -54,6 +54,7 @@ import com.example.domain.model.SentenceRoleSpan
 import com.example.domain.model.SentenceSurgeryItem
 import com.example.domain.model.UnitVisualMotionSpec
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 /**
@@ -157,7 +158,6 @@ fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
  * Interactive Clause Snap Puzzle from visualLessonDecks.ts.
  */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable
 @Composable
 private fun ClauseSnapTiles(
     puzzle: ClauseSnapPuzzle,
@@ -338,6 +338,7 @@ private fun ClauseSnapResultCard(
                 }
 }
 
+@Composable
 fun InteractiveClauseSnapCard(
     puzzle: ClauseSnapPuzzle,
     onSolved: () -> Unit,

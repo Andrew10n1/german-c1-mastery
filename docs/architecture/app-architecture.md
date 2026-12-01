@@ -39,6 +39,17 @@ The main layers are:
 | Data | Curriculum asset parsing, local Room database, and resource discovery | `data/curriculum/`, `data/local/`, `data/resource/` |
 | Services | Gemini and speech/audio integrations | `ai/`, `audio/` |
 
+### Gradle UI modules
+
+The Compose sources are split into Android library modules to keep Kotlin compiler units bounded:
+
+- `ui-components` owns shared design-system primitives and reusable UI.
+- `ui-media` owns the podcast/transcript and video players and depends on `ui-components`.
+- `ui-visual-learning` owns lesson visuals and word-interaction components and depends on `ui-components`.
+- `app` assembles screens and depends on all three UI modules.
+
+The dependency direction is one-way from feature UI modules to shared UI; the shared module does not depend on either feature module.
+
 ## Data and control path
 
 1. `C1CurriculumRepository` loads and combines bundled curriculum data through `RepoBundleLoader`, `YearExpansionLoader`, and `PersonalizedLibraryLoader`.

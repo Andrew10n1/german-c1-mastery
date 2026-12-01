@@ -139,6 +139,12 @@ jobs:
             ai-api/build/classes
             domain-engine/build/kotlin
             domain-engine/build/classes
+            ui-components/build/kotlin
+            ui-components/build/classes
+            ui-media/build/kotlin
+            ui-media/build/classes
+            ui-visual-learning/build/kotlin
+            ui-visual-learning/build/classes
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
             kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-
@@ -171,6 +177,7 @@ jobs:
             for m in $mods; do
               case "$m" in
                 app) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
+                ui-components|ui-media|ui-visual-learning) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
                 core-diagnostics) tasks="$tasks :core-diagnostics:testDebugUnitTest" ;;
                 core-model|data-local|data-resource-api|ai-api|domain-engine) tasks="$tasks :$m:compileDebugKotlin" ;;
                 docs) tasks="$tasks :app:testDebugUnitTest" ;;
@@ -236,6 +243,12 @@ jobs:
             ai-api/build/classes
             domain-engine/build/kotlin
             domain-engine/build/classes
+            ui-components/build/kotlin
+            ui-components/build/classes
+            ui-media/build/kotlin
+            ui-media/build/classes
+            ui-visual-learning/build/kotlin
+            ui-visual-learning/build/classes
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Save Robolectric jar cache

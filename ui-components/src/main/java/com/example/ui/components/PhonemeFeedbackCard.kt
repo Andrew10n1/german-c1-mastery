@@ -48,6 +48,7 @@ import com.example.audio.PhonemeStatus
 import com.example.audio.PhonemeWordFeedback
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 
 /**
  * German phoneme target guide. Scores and timing are shown only when aligned evidence exists.
@@ -145,6 +146,7 @@ private fun PhonemeScoreHeader(
             }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PhonemeWordHeatmapChips(
     report: GermanPhonemeReport,
@@ -254,6 +256,7 @@ private fun PhonemeWordHeatmapChips(
             }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PhonemeCategoryStrip(
     report: GermanPhonemeReport,
@@ -269,10 +272,11 @@ private fun PhonemeCategoryStrip(
                         animationSpec = tween(480, easing = FastOutSlowInEasing),
                         label = "cat_${catScore.category.id}"
                     )
+                    val scorePercent = catScore.scorePercent
                     val col = when {
-                        catScore.scorePercent == null -> palette.textSecondary
-                        catScore.scorePercent >= 84 -> palette.tertiaryAccent
-                        catScore.scorePercent >= 70 -> palette.goldAccent
+                        scorePercent == null -> palette.textSecondary
+                        scorePercent >= 84 -> palette.tertiaryAccent
+                        scorePercent >= 70 -> palette.goldAccent
                         else -> palette.warningRed
                     }
                     Column(
@@ -303,7 +307,7 @@ private fun PhonemeCategoryStrip(
                             )
                         }
                         Text(
-                            text = catScore.scorePercent?.let { "$it%" } ?: "—",
+                            text = scorePercent?.let { "$it%" } ?: "—",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
                         )
@@ -320,6 +324,8 @@ fun PhonemeFeedbackVisualCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    val overallAccuracyPercent = report.overallAccuracyPercent
+    val geminiAudioFeedbackDe = report.geminiAudioFeedbackDe
     var selectedWord by remember(report.transcriptAnalyzed) {
         mutableStateOf<PhonemeWordFeedback?>(
             report.wordBreakdown.minByOrNull { it.scorePercent ?: Int.MAX_VALUE }
@@ -327,9 +333,9 @@ fun PhonemeFeedbackVisualCard(
     }
 
     val scoreColor = when {
-        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
-        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 70 -> palette.goldAccent
-        report.overallAccuracyPercent == null -> palette.textSecondary
+        overallAccuracyPercent != null && overallAccuracyPercent >= 84 -> palette.tertiaryAccent
+        overallAccuracyPercent != null && overallAccuracyPercent >= 70 -> palette.goldAccent
+        overallAccuracyPercent == null -> palette.textSecondary
         else -> palette.warningRed
     }
 
@@ -368,14 +374,14 @@ fun PhonemeFeedbackVisualCard(
                 palette = palette
             )
 
-            if (!report.geminiAudioFeedbackDe.isNullOrBlank()) {
+            if (!geminiAudioFeedbackDe.isNullOrBlank()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Icon(Icons.Rounded.Hearing, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(15.dp))
                     Text(
-                        text = report.geminiAudioFeedbackDe,
+                        text = geminiAudioFeedbackDe,
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textPrimary
                     )

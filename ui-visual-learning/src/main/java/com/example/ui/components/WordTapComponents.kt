@@ -70,6 +70,7 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 
 /**
  * Tap-a-word reading surface: serif body text where every German word is a
@@ -417,7 +418,10 @@ fun CollocationListSection(expressions: List<String>) {
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun WordMeaningLoadingContent(palette: VibePalette) {
+private fun WordMeaningLoadingContent(
+    state: WordLookupUiState.Loading,
+    palette: VibePalette
+) {
                     // Same editorial frame as the ready state, skeleton pulsing
                     val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
                     // The transition is created unconditionally and only the
@@ -509,11 +513,12 @@ private fun WordMeaningFailedContent(
                     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WordMeaningReadyContent(
     state: WordLookupUiState.Ready,
     onSave: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
+    sentenceTranslationState: SentenceTranslationUiState?,
     onTranslateSentence: (() -> Unit)?,
     onSpeakWord: ((String) -> Unit)?,
     palette: VibePalette
@@ -640,7 +645,7 @@ private fun WordMeaningReadyContent(
                             val ts = sentenceTranslationState
                             if (ts != null && onTranslateSentence != null) {
                                 when (ts) {
-                                    is com.example.ui.SentenceTranslationUiState.Hidden -> {
+                                    is SentenceTranslationUiState.Hidden -> {
                                         Box(
                                             modifier = Modifier
                                                 .heightIn(min = 48.dp)
@@ -650,7 +655,7 @@ private fun WordMeaningReadyContent(
                                             DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
                                         }
                                     }
-                                    is com.example.ui.SentenceTranslationUiState.Loading -> {
+                                    is SentenceTranslationUiState.Loading -> {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
@@ -667,12 +672,12 @@ private fun WordMeaningReadyContent(
                                             )
                                         }
                                     }
-                                    is com.example.ui.SentenceTranslationUiState.Ready -> Text(
+                                    is SentenceTranslationUiState.Ready -> Text(
                                         text = ts.translation,
                                         style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
                                         color = palette.accentFor(DsMood.PRIMARY)
                                     )
-                                    is com.example.ui.SentenceTranslationUiState.Failed -> {
+                                    is SentenceTranslationUiState.Failed -> {
                                         Text(
                                             text = ts.messageDe,
                                             style = MaterialTheme.typography.labelMedium,
@@ -721,12 +726,13 @@ private fun WordMeaningReadyContent(
                     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordMeaningSheet(
     state: WordLookupUiState,
     onSave: () -> Unit,
     onDismiss: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: SentenceTranslationUiState? = null,
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onRetry: (() -> Unit)? = null
@@ -747,7 +753,7 @@ fun WordMeaningSheet(
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             when (state) {
-                is WordLookupUiState.Loading -> WordMeaningLoadingContent(palette)
+                is WordLookupUiState.Loading -> WordMeaningLoadingContent(state, palette)
                 is WordLookupUiState.Failed -> WordMeaningFailedContent(
                     state = state,
                     onRetry = onRetry,

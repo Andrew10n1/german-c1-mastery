@@ -103,7 +103,6 @@ private const val MASCOT_TYPE_RESET_MS = 300L
  * Text: the only string is a code snippet (default `fun main() { }`) —
  * code glyphs, no German UI string is invented.
  */
-@Composable
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(eyesOpen: Boolean) {
                 val w = size.width
                 val h = size.height
@@ -399,6 +398,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                 )
 }
 
+@Composable
 fun MascotTyping(
     modifier: Modifier = Modifier,
     codeSnippet: String = "fun main() { }",

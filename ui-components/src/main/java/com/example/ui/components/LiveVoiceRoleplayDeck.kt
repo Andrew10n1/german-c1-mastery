@@ -78,6 +78,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.example.audio.GeminiLiveVoiceController
 import com.example.audio.LiveConnectionState
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 
 /**

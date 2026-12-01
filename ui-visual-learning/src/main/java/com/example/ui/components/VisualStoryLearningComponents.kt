@@ -78,6 +78,7 @@ import com.example.domain.model.UnderstandableBaseline
 import com.example.domain.model.VisualSceneType
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.sin
 
@@ -691,7 +692,6 @@ fun InteractiveRegisterSpectrumDial(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-@Composable
 private fun ChunkBlueprintSection(
     expressions: List<String>,
     selectedExprIdx: Int,
@@ -803,11 +803,13 @@ private fun ChunkBlueprintSection(
         }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChunkParticleGrammarSection(
     particles: List<Triple<String, Triple<Float, Float, Float>, String>>,
     selectedParticleIdx: Int,
     onSelectParticle: (Int) -> Unit,
+    onSpeakChunk: (String) -> Unit,
     grammarPatterns: List<String>,
     palette: VibePalette
 ) {
@@ -893,6 +895,7 @@ private fun ChunkParticleGrammarSection(
         }
 }
 
+@Composable
 fun VisualChunkBlueprintBoard(
     expressions: List<String>,
     collocations: List<String>,
@@ -944,6 +947,7 @@ fun VisualChunkBlueprintBoard(
             particles = particles,
             selectedParticleIdx = selectedParticleIdx,
             onSelectParticle = { selectedParticleIdx = it },
+            onSpeakChunk = onSpeakChunk,
             grammarPatterns = grammarPatterns,
             palette = palette
         )

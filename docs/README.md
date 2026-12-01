@@ -131,6 +131,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
 1 Dec 2026:
+- [UI module split and CI compile recovery](changes/2026-12-01-ui-module-ci-recovery.md) — separates shared, media, and visual-learning UI compile units; local shared/visual compiles pass, while media and app integration remain CI-gated after a 5 GB local K2 heap limit.
 - [:domain-engine module (stage 4b)](changes/2026-12-01-domain-engine-module.md) — the 97-file domain engine plus support types moved out of :app behind new CurriculumGateway/GeminiCoachingPort interfaces; shrinks the app's K2 FIR compile heap for good.
 - [Phase 2 unused-import cleanup (1 Dec 2026)](changes/2026-12-01-phase2-unused-import-cleanup.md) — first low-risk cleanup slice; nine files, 35 unused imports removed; validation not run.
 - [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
