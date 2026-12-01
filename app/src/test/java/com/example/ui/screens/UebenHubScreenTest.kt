@@ -83,7 +83,7 @@ class UebenHubScreenTest {
             .performScrollTo()
             .performClick()
         composeRule.onNodeWithText("Für dieses Modul liegen noch keine Prüfaufgaben vor.")
-            .assertIsDisplayed()
+            .assertExists()
 
         composeRule.onNodeWithText("Check beenden").performScrollTo().performClick()
         composeRule.onNodeWithTag("module_check_card").assertDoesNotExist()

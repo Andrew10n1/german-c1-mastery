@@ -253,11 +253,11 @@ jobs:
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Save Robolectric jar cache
-        if: success() && steps.m2cache.outputs.cache-hit != 'true'
+        if: always() && steps.m2cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ~/.m2/repository
-          key: robolectric-m2-${{ runner.os }}-4.16.1
+          key: robolectric-m2-${{ runner.os }}-4.16.1-${{ github.run_id }}
 
       - name: Upload test reports
         if: always()

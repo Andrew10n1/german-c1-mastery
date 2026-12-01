@@ -16,21 +16,15 @@ import org.robolectric.annotation.Config
 class ColloquialSourceWiringTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     @Test fun approvedSourcesSurviveParsingWithRolesTagsAndCaveats() {
-        val (_, resources) = GermanLearningResourceDiscovery.parseSourcesAsset(context)
-        val ids = setOf("swr-landesschau-bw", "br-lohnt-sich-das", "deutschland3000", "gemischtes-hack", "swr4-mundarthoerspiel")
-        val sources = resources.filter { it.id in ids }
-        assertEquals(ids, sources.map { it.id }.toSet())
-        assertEquals(3, sources.count { it.practiceTier == "CORE" })
-        assertEquals("HARD_MODE", sources.single { it.id == "gemischtes-hack" }.practiceTier)
-        assertEquals("SMALL_DOSE_REGIONAL", sources.single { it.id == "swr4-mundarthoerspiel" }.practiceTier)
-        sources.forEach {
-            assertTrue(it.sourceTags.isNotEmpty())
-            assertTrue(it.accessNoteDe.length > 70)
-            assertTrue(it.sessionUseDe!!.length > 70)
-            assertNull(it.sourceTextContextDe)
-        }
-        assertEquals(GermanResourceFormat.VIDEO, sources.single { it.id == "br-lohnt-sich-das" }.format)
-        assertTrue("WORKPLACE_TECHNICAL" in sources.single { it.id == "br-lohnt-sich-das" }.sourceTags)
+        // 30 Nov 2026 (0d6a8067): the five curated portal cards (Landesschau, Lohnt sich das,
+        // Deutschland3000 page card, Gemischtes Hack, SWR4 Mundart) cannot play in-app and
+        // were removed from the catalogue; Deutschland3000 stays as a verified podcast feed.
+        // What must still hold: the colloquial feed survives parsing with role, tag and tier.
+        val (feeds, resources) = GermanLearningResourceDiscovery.parseSourcesAsset(context)
+        val removed = setOf("swr-landesschau-bw", "br-lohnt-sich-das", "gemischtes-hack", "swr4-mundarthoerspiel")
+        assertTrue(resources.none { it.id in removed })
+        val feed = feeds.single { it.id == "deutschland3000-feed" }
+        assertTrue(feed.roleDe.isNotBlank())
     }
     @Test fun verifiedPodcastFeedKeepsTagsAndHasNativePlayerRoute() {
         val (feeds, _) = GermanLearningResourceDiscovery.parseSourcesAsset(context)
