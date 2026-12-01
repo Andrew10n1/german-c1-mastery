@@ -122,7 +122,52 @@ object RepoBundleLoader {
         // taking the whole bundle down. A missing stages array now means an
         // empty stage list; stage titles fall back to "Stufe N".
         val stages = root.optJSONArray("stages").toStringList()
+        val bookBridgesByUnit = parseBookBridges(root)
+        val listening = parseListeningAndVideos(root)
+        val visualDecksByUnit = parseVisualDecks(root)
+        val unitsParse = parseUnits(
+            root, stages, bookBridgesByUnit, listening.episodesByUnit,
+            listening.videosByUnit, visualDecksByUnit
+        )
+        val vocabParse = parseRepoVocab(root)
+        val trackScenarios = parseTrackScenarios(root)
+        val trackCharacters = parseTrackCharacters(root)
+        val storyArcs = parseStoryArcs(root)
+        val conversations = parseConversations(root)
+        val mediations = parseMediations(root)
+        val diagQuiz = parseDiagQuiz(root)
 
+        return LoadedRepoBundle(
+            stages = stages,
+            units = unitsParse.units,
+            conversations = conversations,
+            mediations = mediations,
+            footballScenarios = vocabParse.footballScenarios,
+            trackRoleplayScenarios = trackScenarios,
+            trackStoryArcs = storyArcs,
+            trackCharacters = trackCharacters,
+            repoVocabCards = vocabParse.repoVocab + unitsParse.unitVocabCards,
+            repoQuizItems = diagQuiz + unitsParse.unitQuizItems
+        )
+    }
+
+    private data class ListeningParseResult(
+        val episodesByUnit: Map<String, ListeningEpisodeInfo>,
+        val videosByUnit: Map<String, UnitVideoInfo>
+    )
+
+    private data class UnitsParseResult(
+        val units: List<RepoCurriculumUnit>,
+        val unitVocabCards: List<C1VocabCard>,
+        val unitQuizItems: List<C1QuizItem>
+    )
+
+    private data class VocabParseResult(
+        val repoVocab: List<C1VocabCard>,
+        val footballScenarios: List<FootballTacticalScenario>
+    )
+
+    private fun parseBookBridges(root: JSONObject): Map<String, BookBridgeInfo> {
         // 1. Book Bridges (*Aspekte neu C1*, *Sicher! C1*, *Goethe/Telc C1*)
         val bookBridgesByUnit = mutableMapOf<String, BookBridgeInfo>()
         val bbArr = root.optJSONArray("lessonBookBridges") ?: JSONArray()
@@ -142,6 +187,10 @@ object RepoBundleLoader {
             }
         }
 
+        return bookBridgesByUnit
+    }
+
+    private fun parseListeningAndVideos(root: JSONObject): ListeningParseResult {
         // 2. Podcast / Broadcast Listening Episodes
         val episodesByUnit = mutableMapOf<String, ListeningEpisodeInfo>()
         val epArr = root.optJSONArray("lessonListeningEpisodes") ?: JSONArray()
@@ -207,6 +256,10 @@ object RepoBundleLoader {
             }
         }
 
+        return ListeningParseResult(episodesByUnit, videosByUnit)
+    }
+
+    private fun parseVisualDecks(root: JSONObject): Map<String, UnitVisualDeck> {
         // 3. Imprint Visual Lesson Decks (one per curriculum unit)
         val visualDecksByUnit = mutableMapOf<String, UnitVisualDeck>()
         val decksObj = root.optJSONObject("visualLessonDecks")
@@ -313,6 +366,17 @@ object RepoBundleLoader {
             }
         }
 
+        return visualDecksByUnit
+    }
+
+    private fun parseUnits(
+        root: JSONObject,
+        stages: List<String>,
+        bookBridgesByUnit: Map<String, BookBridgeInfo>,
+        episodesByUnit: Map<String, ListeningEpisodeInfo>,
+        videosByUnit: Map<String, UnitVideoInfo>,
+        visualDecksByUnit: Map<String, UnitVisualDeck>
+    ): UnitsParseResult {
         // 4. All Communicative Curriculum Units across Stages 0..6
         val unitsArr = root.getJSONArray("curriculumUnits")
         val units = mutableListOf<RepoCurriculumUnit>()
@@ -476,6 +540,10 @@ object RepoBundleLoader {
             }
         }
 
+        return UnitsParseResult(units, unitVocabCards, unitQuizItems)
+    }
+
+    private fun parseRepoVocab(root: JSONObject): VocabParseResult {
         // 5. Active Vocabulary from learningData.ts + Football U15 Coach Terms
         val repoVocab = mutableListOf<C1VocabCard>()
         val vocArr = root.optJSONArray("activeVocabulary") ?: JSONArray()
@@ -556,6 +624,10 @@ object RepoBundleLoader {
             }
         }
 
+        return VocabParseResult(repoVocab, footballScenarios)
+    }
+
+    private fun parseTrackScenarios(root: JSONObject): List<TrackRoleplayScenario> {
         // 5b. Coaching-track branching roleplay scenarios (doc 1 §9 P1),
         // including the scene-player fields (scene, dialogue lines, speaking step)
         val trackScenarios = mutableListOf<TrackRoleplayScenario>()
@@ -621,6 +693,10 @@ object RepoBundleLoader {
             }
         }
 
+        return trackScenarios
+    }
+
+    private fun parseTrackCharacters(root: JSONObject): List<TrackCharacter> {
         // 5c-i. Stable character identities for the scene player
         // (consistent art + voice per character across scenes)
         val trackCharacters = mutableListOf<TrackCharacter>()
@@ -648,6 +724,10 @@ object RepoBundleLoader {
             }
         }
 
+        return trackCharacters
+    }
+
+    private fun parseStoryArcs(root: JSONObject): List<TrackStoryArc> {
         // 5c. Track story arcs: one continuing character per coaching track
         val storyArcs = mutableListOf<TrackStoryArc>()
         val arcArr = root.optJSONArray("trackStoryArcs") ?: JSONArray()
@@ -676,6 +756,10 @@ object RepoBundleLoader {
             }
         }
 
+        return storyArcs
+    }
+
+    private fun parseConversations(root: JSONObject): List<ConversationScenarioItem> {
         // 6. Conversation Simulator Scenarios (with Unexpected Interruptions)
         val conversations = mutableListOf<ConversationScenarioItem>()
         val convArr = root.optJSONArray("conversations") ?: JSONArray()
@@ -718,6 +802,10 @@ object RepoBundleLoader {
             }
         }
 
+        return conversations
+    }
+
+    private fun parseMediations(root: JSONObject): List<MediationScenarioItem> {
         // 7. Mediation Scenarios
         val mediations = mutableListOf<MediationScenarioItem>()
         val medArr = root.optJSONArray("mediationTasks") ?: JSONArray()
@@ -743,6 +831,10 @@ object RepoBundleLoader {
             }
         }
 
+        return mediations
+    }
+
+    private fun parseDiagQuiz(root: JSONObject): List<C1QuizItem> {
         // 8. Repo Diagnostic Tasks (Full + Grammar/Vocab)
         val diagQuiz = mutableListOf<C1QuizItem>()
         val allDiagArrays = listOf(
@@ -803,19 +895,9 @@ object RepoBundleLoader {
             }
         }
 
-        return LoadedRepoBundle(
-            stages = stages,
-            units = units,
-            conversations = conversations,
-            mediations = mediations,
-            footballScenarios = footballScenarios,
-            trackRoleplayScenarios = trackScenarios,
-            trackStoryArcs = storyArcs,
-            trackCharacters = trackCharacters,
-            repoVocabCards = repoVocab + unitVocabCards,
-            repoQuizItems = diagQuiz + unitQuizItems
-        )
+        return diagQuiz
     }
+
 
     private fun mapUnitToPillar(unitId: String, stage: Int): C1Pillar = when {
         unitId.contains("register") || unitId.contains("data") || unitId.contains("revise") -> C1Pillar.NOMINALISIERUNG
