@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SavedWordSenseEntity
@@ -97,10 +98,10 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
-        compose.onNodeWithTag("studio_start_speaking").performClick()
+        compose.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
         assertEquals(1, speakingStarts)
 
-        compose.onNodeWithTag("studio_tool_review").performClick()
+        compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
         assertEquals(1, reviewOpens)
     }
 
@@ -143,7 +144,7 @@ class StudioAndBibliothekTest {
             .assertExists()
         compose.onNodeWithTag("library_source_res-1").assertExists()
 
-        compose.onNodeWithTag("library_word_w1").performClick()
+        compose.onNodeWithTag("library_word_w1").performScrollTo().performClick()
         assertEquals("die Miete", openedWord)
         assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
         assertEquals("Mietpreise in Berlin", openedSource)
@@ -182,10 +183,10 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
-        compose.onNodeWithTag("library_words_expand").performClick()
+        compose.onNodeWithTag("library_words_expand").performScrollTo().performClick()
         compose.onNodeWithTag("library_word_w13").assertExists()
 
-        compose.onNodeWithTag("library_sources_expand").performClick()
+        compose.onNodeWithTag("library_sources_expand").performScrollTo().performClick()
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
@@ -270,8 +271,8 @@ class StudioAndBibliothekTest {
             }
         }
 
-        compose.onNodeWithText("Der erste Satz zählt.").assertExists()
-        compose.onNodeWithText("Entdecken öffnen →").performClick()
+        compose.onNodeWithText("Was bleibt, wenn du weiterliest.").assertExists()
+        compose.onNodeWithText("Entdecken öffnen →").performScrollTo().performClick()
         assertEquals(1, exploreOpened)
     }
 

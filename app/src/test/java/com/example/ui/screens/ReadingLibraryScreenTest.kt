@@ -65,7 +65,7 @@ class ReadingLibraryScreenTest {
     @Test
     fun mastheadAndPassageCardsAreVisibleAtPhoneWidth() {
         setContent(width = 390, passages = listOf(passage))
-        compose.onNodeWithText("LESEBIBLIOTHEK").assertExists()
+        compose.onNodeWithText("Lies, was Menschen schreiben.").assertExists()
         compose.onNodeWithText("Der Text ist die Lektion").assertExists()
         compose.onNodeWithText(passage.title).assertExists()
     }
@@ -73,7 +73,7 @@ class ReadingLibraryScreenTest {
     @Test
     fun mastheadAndPassageCardsAreVisibleAtDesktopWidth() {
         setContent(width = 1280, passages = listOf(passage))
-        compose.onNodeWithText("LESEBIBLIOTHEK").assertExists()
+        compose.onNodeWithText("Lies, was Menschen schreiben.").assertExists()
         compose.onNodeWithText("Der Text ist die Lektion").assertExists()
         compose.onNodeWithText(passage.title).assertExists()
     }

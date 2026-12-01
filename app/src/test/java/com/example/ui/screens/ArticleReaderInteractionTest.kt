@@ -78,6 +78,24 @@ class ArticleReaderInteractionTest {
         testUrl = "https://example.de/original-${++urlCounter}"
     }
 
+    private class RenderArgs(
+        val state: ArticleReaderUiState,
+        val lookup: WordLookupUiState,
+        val width: Int,
+        val height: Int,
+        val sentenceTranslation: SentenceTranslationUiState?,
+        val onRetry: (() -> Unit)?
+    )
+
+    private var renderArgs: androidx.compose.runtime.MutableState<RenderArgs>? = null
+    private val generation = androidx.compose.runtime.mutableIntStateOf(0)
+
+    /** Reader tools (text size, bookmark, notes, immersion, paper) live in the contextual drawer. */
+    private fun openTools() {
+        compose.onNodeWithTag("article_context_btn").performClick()
+        compose.waitForIdle()
+    }
+
     private fun reset() {
         closeCalls = 0
         openedUrls.clear()
@@ -123,24 +141,39 @@ class ArticleReaderInteractionTest {
         onRetry: (() -> Unit)? = null
     ) {
         reset()
-        compose.setContent {
-            GermanC1Theme {
-                Box(Modifier.requiredSize(DpSize(width.dp, height.dp))) {
-                    ArticleReaderOverlay(
-                        state = state,
-                        wordLookupState = lookup,
-                        onWordTapped = { word, sentence, title, _ ->
-                            tappedWords.add(Triple(word, sentence, title))
-                        },
-                        onSaveTappedWord = { saveCalls++ },
-                        onDismissWordSheet = { dismissCalls++ },
-                        sentenceTranslationState = sentenceTranslation,
-                        onTranslateSentence = { translateCalls++ },
-                        onSpeakWord = { spoken.add(it) },
-                        onClose = { closeCalls++ },
-                        onOpenOriginal = { openedUrls.add(it) },
-                        onRetry = onRetry
-                    )
+        val args = RenderArgs(state, lookup, width, height, sentenceTranslation, onRetry)
+        val existing = renderArgs
+        if (existing != null) {
+            // Compose rules allow one setContent per test: a second render swaps the
+            // arguments and bumps the generation, which disposes and re-creates the
+            // overlay (a new reader open) while DataStore persistence carries over.
+            existing.value = args
+            generation.intValue += 1
+        } else {
+            renderArgs = androidx.compose.runtime.mutableStateOf(args)
+            val current = renderArgs!!
+            compose.setContent {
+                GermanC1Theme {
+                    androidx.compose.runtime.key(generation.intValue) {
+                        val a = current.value
+                        Box(Modifier.requiredSize(DpSize(a.width.dp, a.height.dp))) {
+                            ArticleReaderOverlay(
+                                state = a.state,
+                                wordLookupState = a.lookup,
+                                onWordTapped = { word, sentence, title, _ ->
+                                    tappedWords.add(Triple(word, sentence, title))
+                                },
+                                onSaveTappedWord = { saveCalls++ },
+                                onDismissWordSheet = { dismissCalls++ },
+                                sentenceTranslationState = a.sentenceTranslation,
+                                onTranslateSentence = { translateCalls++ },
+                                onSpeakWord = { spoken.add(it) },
+                                onClose = { closeCalls++ },
+                                onOpenOriginal = { openedUrls.add(it) },
+                                onRetry = a.onRetry
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -220,7 +253,7 @@ class ArticleReaderInteractionTest {
         val longText = (1..12).joinToString("\n\n") { "Absatz $it mit klaren Wörtern und langem Satzbau." }
         render(ArticleReaderUiState.Ready(article(text = longText), resource()))
         compose.onNodeWithTag("article_reading_progress").assertTextEquals("0 / 12 Absätze")
-        compose.onNodeWithText("LESEFORTSCHRITT").assertExists()
+        compose.onNodeWithText("IM TEXT").assertExists()
         compose.onNodeWithTag("article_scroll").performTouchInput { swipeUp() }
         compose.waitForIdle()
         compose.onNodeWithText("0 / 12 Absätze").assertDoesNotExist()
@@ -284,6 +317,7 @@ class ArticleReaderInteractionTest {
     @Test
     fun textSizeControls_adjustTheDisplayedScale() {
         render(ready())
+        openTools()
         compose.onNodeWithTag("article_font_scale_label").assertTextEquals("100%")
         compose.onNodeWithTag("article_font_decrease_btn").performClick()
         compose.onNodeWithTag("article_font_decrease_btn").performClick()
@@ -295,6 +329,7 @@ class ArticleReaderInteractionTest {
     @Test
     fun textSizePreference_survivesClosingAndReopeningTheReader() {
         render(ready())
+        openTools()
         compose.onNodeWithTag("article_font_increase_btn").performClick()
         compose.onNodeWithTag("article_font_increase_btn").performClick()
         compose.waitForIdle()
@@ -305,12 +340,14 @@ class ArticleReaderInteractionTest {
 
         // Replacing the overlay simulates leaving and reopening the reader.
         render(ready())
+        openTools()
         compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
     }
 
     @Test
     fun bookmarkAndNotes_toggleAndKeepTypedNotes() {
         render(ready())
+        openTools()
         compose.onNodeWithTag("article_bookmark_btn").performClick()
         compose.onNodeWithText("★ Gespeichert").assertExists()
         compose.onNodeWithTag("article_notes_btn").performClick()
@@ -324,6 +361,7 @@ class ArticleReaderInteractionTest {
     @Test
     fun immersiveMode_hidesControlsButKeepsProgress_andTapOnCanvasRestores() {
         render(ready())
+        openTools()
         compose.onNodeWithTag("article_immersive_btn").performClick()
         compose.onNodeWithTag("article_close_btn").assertDoesNotExist()
         compose.onNodeWithTag("article_bookmark_btn").assertDoesNotExist()
@@ -342,7 +380,7 @@ class ArticleReaderInteractionTest {
         render(failed, onRetry = { retryCalls++ })
         compose.onNodeWithTag("article_failed_state").assertExists()
         compose.onNodeWithText("Nicht als Volltext verfügbar").assertExists()
-        compose.onNodeWithText("Diese Quelle liefert keinen Volltext.").assertExists()
+        compose.onNodeWithText("Zusammenfassung der Quelle").assertExists()
         compose.onNodeWithTag("article_failed_open_original_btn").performClick()
         compose.onNodeWithTag("article_retry_btn").performClick()
         compose.runOnIdle {

@@ -122,7 +122,7 @@ class LernprofilEvidenceTest {
             }
         }
         openSection(1, evidence)
-        compose.onNodeWithText("63%").assertIsDisplayed()
+        // The numeric score tile was removed from the profile list (evidence lines carry the standing).
         compose.onNodeWithText("12 Bewertungen · Konfidenz 70% · zuletzt vor 3 Tagen").assertIsDisplayed()
         compose.onNodeWithText("Wird trainiert: Konnektoren (41%)").assertIsDisplayed()
         compose.onAllNodesWithText("Noch keine Bewertung – was hier zählt, entsteht aus deinen Antworten.")

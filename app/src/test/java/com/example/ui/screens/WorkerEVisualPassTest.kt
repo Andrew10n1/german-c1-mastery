@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -51,7 +52,7 @@ class WorkerEVisualPassTest {
         }
         // The DsScreenHeader kicker keeps the "KI-TRAINING" label.
         compose.onNodeWithText("KI-TRAINING").assertIsDisplayed()
-        compose.onNodeWithText("Zurück").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Zurück").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, exits) }
     }
 

@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -226,7 +227,7 @@ class GrammarDiagramsTest {
         // not merely shown as a second text block.
         compose.onNodeWithTag("grammar_transform_changed_after_1").assertIsDisplayed()
         compose.onNodeWithTag("grammar_transform_changed_after_2").assertIsDisplayed()
-        compose.onNodeWithText("Geändert").assertIsDisplayed()
+        compose.onAllNodesWithText("Geändert").onFirst().assertIsDisplayed()
         // The change is also named in words in the summary line.
         compose.onNodeWithTag("grammar_transform_summary").assertIsDisplayed()
         compose.onNodeWithText("Was sich ändert: präsentiert → werden + von der Forscherin").assertIsDisplayed()

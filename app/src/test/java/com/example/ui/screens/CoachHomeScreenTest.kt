@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -32,7 +33,7 @@ class CoachHomeScreenTest {
     val compose = createComposeRule()
 
     @Test
-    fun showsGreetingAndPrimaryActionsAndOpensSpeaking() {
+    fun showsGreetingAndOneActionAndNoSpeakingLinkRow() {
         val controlState = controlState()
         val openedRoutes = mutableListOf<String>()
 
@@ -50,13 +51,18 @@ class CoachHomeScreenTest {
 
         compose.onNodeWithText("Guten", substring = true).assertExists()
         compose.onNodeWithText("Hallo, Name").assertDoesNotExist()
-        compose.onNodeWithText("Sprechen").assertExists()
-        compose.onNodeWithText("Sprechen").performClick()
-        compose.runOnIdle { assertEquals(listOf("speak"), openedRoutes) }
+        // 30 Nov 2026: Heute is one cover with one action; the Sprechen link row moved
+        // to Studio (the dock navigates), so Heute no longer opens "speak" itself.
+        compose.onNodeWithText("Sprechen").assertDoesNotExist()
+        compose.onAllNodes(
+            androidx.compose.ui.test.hasText("Session beginnen", substring = true) or
+                androidx.compose.ui.test.hasText("Heutigen Text wählen")
+        ).assertCountEquals(1)
+        compose.runOnIdle { assertEquals(emptyList<String>(), openedRoutes) }
     }
 
     @Test
-    fun showsPillarRadarWhenSnapshotsExist() {
+    fun heuteNoLongerShowsThePillarRadarEvenWhenSnapshotsExist() {
         val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
             pillarSnapshot(pillar, mastery = 45f + index * 8f)
         }
@@ -73,11 +79,9 @@ class CoachHomeScreenTest {
             }
         }
 
-        compose.onNodeWithText("Deine Säulen").assertExists()
-        compose.onNodeWithTag("c1RadarChart").assertExists()
-        // RadarLabelBadge renders "<shortLabel> <mastery>%" per assessed pillar.
-        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
-        compose.onNodeWithText("Rhetorik", substring = true).assertExists()
+        // 30 Nov 2026 (e114f0a7): the radar was removed from Heute.
+        compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
+        compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
     }
 
     @Test
@@ -106,7 +110,7 @@ class CoachHomeScreenTest {
     }
 
     @Test
-    fun showsPillarRadarWhenCalibratedEvenWithoutAttempts() {
+    fun heuteNoLongerShowsThePillarRadarWhenCalibratedWithoutAttempts() {
         // A completed placement writes measured mastery but leaves
         // attemptsCount at 0 — the radar must still render, with % labels.
         val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
@@ -125,9 +129,8 @@ class CoachHomeScreenTest {
             }
         }
 
-        compose.onNodeWithText("Deine Säulen").assertExists()
-        compose.onNodeWithTag("c1RadarChart").assertExists()
-        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
+        compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
+        compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
     }
 
     @Test
