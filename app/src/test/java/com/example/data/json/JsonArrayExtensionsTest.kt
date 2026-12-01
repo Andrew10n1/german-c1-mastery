@@ -18,6 +18,6 @@ class JsonArrayExtensionsTest {
     @Test
     fun valuesAreDeduplicatedAndKeepEncounterOrder() {
         val array = JSONArray().put("first").put("second").put("first")
-        assertEquals(linkedSetOf("first", "second"), array.toStringSet())
+        assertEquals(listOf("first", "second"), array.toStringSet().toList())
     }
 }
