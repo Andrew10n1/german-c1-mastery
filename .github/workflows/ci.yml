@@ -120,6 +120,18 @@ jobs:
           path: |
             app/build/kotlin
             app/build/classes
+            core-model/build/kotlin
+            core-model/build/classes
+            core-diagnostics/build/kotlin
+            core-diagnostics/build/classes
+            data-local/build/kotlin
+            data-local/build/classes
+            data-resource-api/build/kotlin
+            data-resource-api/build/classes
+            ai-api/build/kotlin
+            ai-api/build/classes
+            domain-engine/build/kotlin
+            domain-engine/build/classes
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
             kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-
@@ -151,6 +163,28 @@ jobs:
           name: ci-diagnostics-unit-tests
           path: build/ci-diagnostics/
           if-no-files-found: warn
+
+
+      - name: Save Kotlin compile outputs
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            app/build/kotlin
+            app/build/classes
+            core-model/build/kotlin
+            core-model/build/classes
+            core-diagnostics/build/kotlin
+            core-diagnostics/build/classes
+            data-local/build/kotlin
+            data-local/build/classes
+            data-resource-api/build/kotlin
+            data-resource-api/build/classes
+            ai-api/build/kotlin
+            ai-api/build/classes
+            domain-engine/build/kotlin
+            domain-engine/build/classes
+          key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Save Robolectric jar cache
         if: success() && steps.m2cache.outputs.cache-hit != 'true'
