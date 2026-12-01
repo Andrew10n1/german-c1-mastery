@@ -111,7 +111,7 @@ class MainViewModel internal constructor(
     constructor(application: Application, database: AppDatabase) :
         this(application, database, initializeBackgroundTasks = true)
 
-    private val geminiService = GeminiC1Service(
+    internal val geminiService = GeminiC1Service(
         learnerProfileProvider = { currentLearnerProfile() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
@@ -968,7 +968,7 @@ class MainViewModel internal constructor(
         MutableStateFlow<AdaptiveProductionPreparationState>(AdaptiveProductionPreparationState.Idle)
     val adaptiveProductionPreparation: StateFlow<AdaptiveProductionPreparationState> =
         _adaptiveProductionPreparation.asStateFlow()
-    private val _adaptiveProductionEval = MutableStateFlow<AdaptiveProductionEvalUiState>(
+    internal val _adaptiveProductionEval = MutableStateFlow<AdaptiveProductionEvalUiState>(
         AdaptiveProductionEvalUiState.Idle
     )
     val adaptiveProductionEval: StateFlow<AdaptiveProductionEvalUiState> =
@@ -996,7 +996,7 @@ class MainViewModel internal constructor(
     // Request ownership prevents late responses from replacing the active exercise result.
     private var situationEvalRequestId = 0
     private var spontaneousEvalRequestId = 0
-    private var adaptiveProductionEvalRequestId = 0
+    internal var adaptiveProductionEvalRequestId = 0
     internal var writingEvalRequestId = 0
     private var writingFeedbackRequestId = 0
     private var examWritingRequestId = 0
@@ -2289,78 +2289,7 @@ class MainViewModel internal constructor(
         task: AdaptiveLearningTaskEntity,
         prompt: AdaptiveProductionPrompt,
         response: String
-    ) {
-        if (response.isBlank()) {
-            adaptiveProductionEvalRequestId++
-            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                prompt.promptId,
-                "Bitte gib zuerst eine bewertbare Antwort ab."
-            )
-            return
-        }
-        val state = controlState.value ?: return
-        val plan = AdaptiveRemediationPlanner.toPlan(task)
-            ?: run {
-                adaptiveProductionEvalRequestId++
-                _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                    prompt.promptId,
-                    "Die adaptive Aufgabe ist nicht mehr verfügbar."
-                )
-                return
-            }
-        val requestId = ++adaptiveProductionEvalRequestId
-        val normalizedResponse = response.trim()
-        viewModelScope.launch {
-            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Loading(prompt.promptId)
-            try {
-                val result = geminiService.evaluateAdaptiveProductionResponse(
-                    plan = plan,
-                    prompt = prompt,
-                    response = normalizedResponse,
-                    diagnosticBriefing = state.aiDiagnosticBriefing
-                )
-                result.fold(
-                    onSuccess = { assessment ->
-                        diagnosticController.recordAdaptiveProductionAssessment(
-                            task = task,
-                            prompt = prompt,
-                            response = normalizedResponse,
-                            assessment = assessment
-                        )
-                        if (requestId == adaptiveProductionEvalRequestId) {
-                            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Success(
-                                prompt.promptId,
-                                assessment
-                            )
-                        }
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        diagnosticController.enqueueOfflineProductionResponse(
-                            task = task,
-                            prompt = prompt,
-                            response = normalizedResponse
-                        )
-                        if (requestId == adaptiveProductionEvalRequestId) {
-                            _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                                prompt.promptId,
-                                "Lokal gespeichert. Du kannst die KI-Bewertung später im Profil erneut versuchen."
-                            )
-                        }
-                    }
-                )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == adaptiveProductionEvalRequestId) {
-                    _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
-                        prompt.promptId,
-                        error.localizedMessage ?: "Die Antwort konnte nicht bewertet oder lokal gespeichert werden."
-                    )
-                }
-            }
-        }
-    }
+    ) = evaluateAdaptiveProductionResponseImpl(task, prompt, response)
 
     fun retryOfflineAssessments() {
         if (_offlineAssessmentRetrying.value) return
