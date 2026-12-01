@@ -90,7 +90,7 @@ typealias AdaptiveDiagnosticController = DiagnosticController
  */
 class DiagnosticController(
     internal val dao: DiagnosticDao,
-    private val curriculum: C1CurriculumRepository,
+    internal val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
     private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
@@ -866,7 +866,7 @@ class DiagnosticController(
         dao.getControllerConfigOnce()?.diagnosticCalibrated != true
 
 
-    private fun projectAuthenticArticleLesson(
+    internal fun projectAuthenticArticleLesson(
         lesson: com.example.data.local.AuthenticLessonEntity,
         stages: List<com.example.data.local.AuthenticLessonStageEntity>,
         learningObservations: List<LearningObservationEntity>,
@@ -1027,111 +1027,6 @@ class DiagnosticController(
         return articleStages + retainBeat
     }
 
-    private fun projectAuthenticLesson(
-        lesson: com.example.data.local.AuthenticLessonEntity?,
-        stages: List<com.example.data.local.AuthenticLessonStageEntity>,
-        weakPillars: Set<C1Pillar>,
-        day: Long,
-        requestedMinutes: Int,
-        learningObservations: List<LearningObservationEntity>,
-        orderedSrs: List<PrioritizedSrsCard>
-    ): List<DailySessionBeat> {
-        if (lesson?.provenance == "AUTHENTIC_ARTICLE") {
-            return projectAuthenticArticleLesson(lesson, stages, learningObservations, orderedSrs)
-        }
-        val mission = lesson?.let { stored ->
-            curriculum.getAuthenticListeningMissions().firstOrNull { it.id == stored.resourceId }
-        }
-        // Never project transient stage ids that have no durable Room owner.
-        // The persisted lesson flow will publish the queue once its seven stage
-        // records exist; without an eligible source, the ordinary queue stays honest.
-        if (lesson == null || mission == null ||
-            AuthenticLessonEngine.eligibleMissions(listOf(mission)).isEmpty()
-        ) return emptyList()
-        val storedConfig = runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()
-        val frozenDuration = storedConfig?.optInt("requestedMinutes", requestedMinutes)
-            ?.takeIf { it in 5..60 } ?: requestedMinutes
-        val templates = AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay, frozenDuration).beats
-        val persistedProduceStageId = stages.firstOrNull {
-            it.lessonId == lesson.lessonId && it.ordinal == SessionPhase.PRODUCE.ordinal
-        }?.stageId ?: lesson.lessonId + "_stage_4"
-        val produceEvidence = learningObservations.firstOrNull {
-            it.observationId == "lesson-evidence:" + persistedProduceStageId && it.isValid
-        }?.let { observation ->
-            runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
-        }
-        val originalResponse = produceEvidence?.optString("response").orEmpty()
-        val originalFeedback = produceEvidence?.optString("feedbackDe").orEmpty()
-        val originalNextStep = produceEvidence?.optString("nextStepDe").orEmpty()
-
-        return stages.filter { it.lessonId == lesson.lessonId && it.status != "COMPLETED" }
-            .sortedBy { it.ordinal }.mapNotNull { stage ->
-                val template = templates.getOrNull(stage.ordinal) ?: return@mapNotNull null
-                val payload = runCatching { JSONObject(stage.payloadJson) }.getOrNull() ?: return@mapNotNull null
-                val skill = C1SkillDomain.fromId(stage.skillId) ?: return@mapNotNull null
-                val isListen = stage.ordinal == SessionPhase.LISTEN.ordinal
-                val isRefine = stage.ordinal == SessionPhase.REFINE.ordinal
-                val isRetain = stage.ordinal == SessionPhase.RETAIN.ordinal
-                if (isRefine && originalResponse.isBlank()) return@mapNotNull null
-                val templatePrompt = template.adaptiveProductionPrompts.first()
-                val context = when {
-                    isRetain -> ""
-                    isRefine -> buildString {
-                        append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\\n")
-                        append(originalResponse.take(4000))
-                        if (originalFeedback.isNotBlank()) {
-                            append("\\n\\nBEWERTUNG DES COACHS:\\n")
-                            append(originalFeedback.take(2000))
-                        }
-                        if (originalNextStep.isNotBlank()) {
-                            append("\\n\\nKONKRETER NÄCHSTER SCHRITT:\\n")
-                            append(originalNextStep.take(1000))
-                        }
-                    }
-                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
-                        stage.ordinal == SessionPhase.LISTEN.ordinal -> templatePrompt.contextDe
-                    stage.ordinal == SessionPhase.INPUT.ordinal ||
-                        stage.ordinal == SessionPhase.LANGUAGE.ordinal ||
-                        stage.ordinal == SessionPhase.PRODUCE.ordinal -> templatePrompt.contextDe
-                    else -> payload.optString("contextDe").ifBlank { templatePrompt.contextDe }
-                }
-                val instruction = when {
-                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
-                        stage.ordinal == SessionPhase.LISTEN.ordinal ||
-                        stage.ordinal == SessionPhase.PRODUCE.ordinal ||
-                        isRefine || isRetain -> templatePrompt.instructionDe
-                    else -> payload.getString("instructionDe")
-                }
-                val displayTitle = if (isRetain || isRefine ||
-                    stage.ordinal == SessionPhase.DISCOVER.ordinal ||
-                    stage.ordinal == SessionPhase.LISTEN.ordinal ||
-                    stage.ordinal == SessionPhase.PRODUCE.ordinal
-                ) template.title else payload.optString("titleDe", template.title)
-                template.copy(
-                    title = displayTitle,
-                    controllerReason = when {
-                        isRetain -> "Geschlossener Abruf ohne vorherige Antworten oder Quellmaterial"
-                        else -> "Geordnete, bewertete Lernaufgabe aus einer gemeinsamen authentischen Audioquelle"
-                    },
-                    authenticListeningMission = if (isListen) mission else null,
-                    quizProbes = if (isListen) template.quizProbes else emptyList(),
-                    playableDurationSeconds = template.playableDurationSeconds,
-                    estimatedMinutes = template.estimatedMinutes,
-                    adaptation = template.adaptation?.copy(
-                        modifiedConstraintDe = instruction,
-                        adaptationBadge = if (lesson.generationState == "READY") "KI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
-                    ),
-                    authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
-                    authenticLessonStageOrdinal = stage.ordinal,
-                    adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
-                        stage.stageId, stage.ordinal, skill, displayTitle,
-                        context, instruction,
-                        payload.optString("objectiveDe", templatePrompt.targetObjectiveDe), lesson.sourceTitle, lesson.sourceUrl,
-                        sourceResourceAccessNote = "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
-                    ))
-                )
-            }
-    }
 
     suspend fun buildMasterControlState(
         pillars: List<PillarMasteryEntity>,
