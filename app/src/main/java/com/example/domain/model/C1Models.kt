@@ -1,6 +1,7 @@
 package com.example.domain.model
 
-import com.example.ui.icons.AppIcon
+/** Icon family a pillar presents in the UI; the UI layer maps it to an AppIcon. */
+enum class PillarIcon { GRAMMAR, VOCABULARY, CONVERSATION, WRITE }
 
 /**
  * The eight C1 pillars (D7, 29 Nov 2026, owner decision: ADJEKTIV_NOMEN +
@@ -19,7 +20,7 @@ enum class C1Pillar(
     val titleDe: String,
     val subtitleEn: String,
     val examWeight: Float,
-    val icon: AppIcon
+    val icon: PillarIcon
 ) {
     NOMINALISIERUNG(
         id = "nominalisierung",
@@ -27,7 +28,7 @@ enum class C1Pillar(
         titleDe = "Nominalisierung & Genitiv",
         subtitleEn = "Transform clauses into dense academic noun phrases",
         examWeight = 0.20f,
-        icon = AppIcon.GRAMMAR
+        icon = PillarIcon.GRAMMAR
     ),
     KONJUNKTIV(
         id = "konjunktiv",
@@ -35,7 +36,7 @@ enum class C1Pillar(
         titleDe = "Konjunktiv I & II",
         subtitleEn = "Reported speech, hedging & counterfactual precision",
         examWeight = 0.16f,
-        icon = AppIcon.GRAMMAR
+        icon = PillarIcon.GRAMMAR
     ),
     SATZGEFUEGE(
         id = "satzgefuege",
@@ -43,7 +44,7 @@ enum class C1Pillar(
         titleDe = "Satzklammer & Partizipien",
         subtitleEn = "Extended left-branching attributes & complex syntax",
         examWeight = 0.18f,
-        icon = AppIcon.GRAMMAR
+        icon = PillarIcon.GRAMMAR
     ),
     NOMEN_VERB(
         id = "nomen_verb",
@@ -51,7 +52,7 @@ enum class C1Pillar(
         titleDe = "Nomen-Verb-Verbindungen",
         subtitleEn = "C1 academic & institutional collocations",
         examWeight = 0.09f,
-        icon = AppIcon.VOCABULARY
+        icon = PillarIcon.VOCABULARY
     ),
     ADJEKTIV_NOMEN(
         id = "adjektiv_nomen",
@@ -59,7 +60,7 @@ enum class C1Pillar(
         titleDe = "Adjektiv-Nomen-Verbindungen",
         subtitleEn = "Adjective–noun collocations",
         examWeight = 0.05f,
-        icon = AppIcon.VOCABULARY
+        icon = PillarIcon.VOCABULARY
     ),
     VERB_ADVERB(
         id = "verb_adverb",
@@ -67,7 +68,7 @@ enum class C1Pillar(
         titleDe = "Verb-Adverb-Verbindungen",
         subtitleEn = "Verb–adverb collocations",
         examWeight = 0.04f,
-        icon = AppIcon.VOCABULARY
+        icon = PillarIcon.VOCABULARY
     ),
     MODALPARTIKELN(
         id = "modalpartikeln",
@@ -75,7 +76,7 @@ enum class C1Pillar(
         titleDe = "Modalpartikeln & Nuancen",
         subtitleEn = "Pragmatic attitude, softening & rhetorical emphasis",
         examWeight = 0.12f,
-        icon = AppIcon.CONVERSATION
+        icon = PillarIcon.CONVERSATION
     ),
     RHETORIK(
         id = "rhetorik",
@@ -83,7 +84,7 @@ enum class C1Pillar(
         titleDe = "Wissenschaftliche Rhetorik",
         subtitleEn = "Goethe & TestDaF argumentation, concession & synthesis",
         examWeight = 0.16f,
-        icon = AppIcon.WRITE
+        icon = PillarIcon.WRITE
     )
 }
 
