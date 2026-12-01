@@ -9,10 +9,12 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.model.VisualDiagramType
 
 internal fun buildActiveVocabList(
-        aiVocab: List<AiGeneratedVocabEntity>,
-        prunedIds: Set<String>,
-        savedWords: List<SavedWordSenseEntity>,\n        curriculum: C1CurriculumRepository,\n        geminiService: GeminiC1Service
-    ): List<C1VocabCard> {
+    aiVocab: List<AiGeneratedVocabEntity>,
+    prunedIds: Set<String>,
+    curriculum: C1CurriculumRepository,
+    geminiService: GeminiC1Service,
+    savedWords: List<SavedWordSenseEntity> = emptyList()
+): List<C1VocabCard> {
         val dynamic = aiVocab.mapNotNull { entity ->
             val pillar = C1Pillar.entries.find { it.id == entity.pillarId } ?: return@mapNotNull null
             val diagram = runCatching { VisualDiagramType.valueOf(entity.diagramTypeName) }
