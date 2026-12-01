@@ -1,5 +1,6 @@
 package com.example.data.backup
 
+import com.example.data.json.map
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -81,6 +82,3 @@ object BackupMerge {
 
     fun rowOf(id: String, stamp: Long, data: JSONObject) = Row(id, stamp, data)
 }
-
-private inline fun <T> JSONArray.map(transform: (Any?) -> T): List<T> =
-    (0 until length()).map { transform(get(it)) }

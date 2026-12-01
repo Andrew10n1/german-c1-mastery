@@ -2,6 +2,7 @@ package com.example.data.curriculum
 
 import android.content.Context
 import android.util.Log
+import com.example.data.json.toStringList
 import com.example.domain.model.C1SpeakingPromptSpec
 import com.example.domain.model.C1AssessmentTask
 import com.example.domain.model.C1OwnedDialogueBrief
@@ -673,8 +674,4 @@ object YearExpansionLoader {
         return out
     }
 
-    private fun JSONArray?.toStringList(): List<String> {
-        if (this == null) return emptyList()
-        return (0 until length()).map { optString(it) }
-    }
 }
