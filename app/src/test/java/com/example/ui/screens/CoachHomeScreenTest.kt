@@ -58,7 +58,11 @@ class CoachHomeScreenTest {
     }
 
     @Test
-    fun showsPillarRadarWhenSnapshotsExist() {
+    fun hidesPillarRadarEvenWithMeasuredSnapshots() {
+        // e114f0a7 (30 Nov 2026) removed the radar from Heute deliberately:
+        // the opening screen is a personal learning editorial, not a stats
+        // dashboard (owner reference set, 1 Dec 2026). Measured snapshots
+        // must not bring it back.
         val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
             pillarSnapshot(pillar, mastery = 45f + index * 8f)
         }
@@ -75,11 +79,8 @@ class CoachHomeScreenTest {
             }
         }
 
-        compose.onNodeWithText("Deine Säulen").assertExists()
-        compose.onNodeWithTag("c1RadarChart").assertExists()
-        // RadarLabelBadge renders "<shortLabel> <mastery>%" per assessed pillar.
-        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
-        compose.onNodeWithText("Rhetorik", substring = true).assertExists()
+        compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
+        compose.onNodeWithText("Deine S\u00e4ulen").assertDoesNotExist()
     }
 
     @Test
@@ -105,31 +106,6 @@ class CoachHomeScreenTest {
 
         compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
-    }
-
-    @Test
-    fun showsPillarRadarWhenCalibratedEvenWithoutAttempts() {
-        // A completed placement writes measured mastery but leaves
-        // attemptsCount at 0 — the radar must still render, with % labels.
-        val snapshots = C1Pillar.entries.mapIndexed { index, pillar ->
-            pillarSnapshot(pillar, mastery = 45f + index * 8f, attemptsCount = 0)
-        }
-
-        compose.setContent {
-            GermanC1Theme {
-                CoachHomeScreen(
-                    openSubScreen = {},
-                    controlState = controlState(pillarSnapshots = snapshots, calibrated = true),
-                    learningObservations = emptyList(),
-                    onStartSession = {},
-                    onOpenProfile = {}
-                )
-            }
-        }
-
-        compose.onNodeWithText("Deine Säulen").assertExists()
-        compose.onNodeWithTag("c1RadarChart").assertExists()
-        compose.onNodeWithText("Nominalstil", substring = true).assertExists()
     }
 
     @Test
