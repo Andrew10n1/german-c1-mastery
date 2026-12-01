@@ -148,6 +148,116 @@ fun LiveMicrophoneWaveformCanvas(
  * German filler-word detection (ähm/halt/sozusagen), and prosody scoring.
  */
 @Composable
+private fun VoiceInputPhonemeSection(
+    speechController: GermanSpeechRecognizerController,
+    targetReferenceText: String?,
+    onSpeakWord: ((String) -> Unit)?
+) {
+            // Automatic Phoneme-Level Pronunciation Diagnostics (ch [ç/x], ü/ö, r/-er, sp/st)
+            val phonemeSource = speechController.finalTranscription.ifBlank { "" }
+            val phonemeReport = remember(phonemeSource, speechController.prosodyMetrics, targetReferenceText) {
+                if (phonemeSource.isNotBlank()) {
+                    GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(
+                        transcript = phonemeSource,
+                        targetReference = targetReferenceText,
+                        durationSecOverride = speechController.prosodyMetrics?.durationSeconds
+                    )
+                } else null
+            }
+            AnimatedVisibility(
+                visible = phonemeReport != null,
+                enter = expandVertically(tween(260)) + fadeIn(tween(220))
+            ) {
+                phonemeReport?.let { report ->
+                    PhonemeFeedbackVisualCard(
+                        report = report,
+                        onSpeakWord = { word -> onSpeakWord?.invoke(word) }
+                    )
+                }
+            }
+}
+
+@Composable
+private fun VoiceInputControlsRow(
+    speechController: GermanSpeechRecognizerController,
+    palette: VibePalette,
+    pulseScale: Float,
+    onTranscriptionAccepted: (String) -> Unit,
+    onMicToggle: () -> Unit
+) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Mic Button with animated pulse when recording
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(56.dp)
+                ) {
+                    if (speechController.isListening) {
+                        Box(
+                            modifier = Modifier
+                                .size(50.dp)
+                                .scale(pulseScale)
+                                .clip(CircleShape)
+                                .background(palette.primaryAccent.copy(alpha = 0.28f))
+                        )
+                    }
+
+                    Surface(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .clip(CircleShape)
+                            .clickable { onMicToggle() }
+                            .testTag("mic_record_toggle_btn"),
+                        shape = CircleShape,
+                        color = if (speechController.isListening) palette.warningRed else palette.primaryAccent
+                    ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                            Icon(
+                                imageVector = if (speechController.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
+                                contentDescription = if (speechController.isListening) "Stopp" else "Aufnahme starten",
+                                tint = contentColorOnAccent(if (speechController.isListening) palette.warningRed else palette.primaryAccent),
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Accept & Analyze Button
+                val hasText = speechController.finalTranscription.isNotBlank() || speechController.liveTranscription.isNotBlank()
+                Button(
+                    onClick = {
+                        val text = speechController.finalTranscription.ifBlank { speechController.liveTranscription }
+                        if (text.isNotBlank()) {
+                            onTranscriptionAccepted(text)
+                        }
+                    },
+                    enabled = hasText && !speechController.isListening,
+                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(50.dp)
+                        .testTag("apply_transcription_btn")
+                ) {
+                    val fg = contentColorOnAccent(palette.primaryAccent)
+                    // Decorative icon: the "Antwort analysieren" label next
+                    // to it carries the meaning, so the icon stays
+                    // undescribed (28 Nov 2026, worker A).
+                    Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = if (speechController.isListening) "Sprechen..." else "Antwort analysieren",
+                        color = fg,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                    )
+                }
+            }
+}
+
+@Composable
 fun GermanVoiceInputDeck(
     speechController: GermanSpeechRecognizerController,
     onTranscriptionAccepted: (String) -> Unit,
@@ -386,117 +496,37 @@ fun GermanVoiceInputDeck(
                 }
             }
 
-            // Automatic Phoneme-Level Pronunciation Diagnostics (ch [ç/x], ü/ö, r/-er, sp/st)
-            val phonemeSource = speechController.finalTranscription.ifBlank { "" }
-            val phonemeReport = remember(phonemeSource, speechController.prosodyMetrics, targetReferenceText) {
-                if (phonemeSource.isNotBlank()) {
-                    GermanPhonemeAnalyzer.analyzeTranscriptAndAudio(
-                        transcript = phonemeSource,
-                        targetReference = targetReferenceText,
-                        durationSecOverride = speechController.prosodyMetrics?.durationSeconds
-                    )
-                } else null
-            }
-            AnimatedVisibility(
-                visible = phonemeReport != null,
-                enter = expandVertically(tween(260)) + fadeIn(tween(220))
-            ) {
-                phonemeReport?.let { report ->
-                    PhonemeFeedbackVisualCard(
-                        report = report,
-                        onSpeakWord = { word -> onSpeakWord?.invoke(word) }
-                    )
-                }
-            }
+            VoiceInputPhonemeSection(
+                speechController = speechController,
+                targetReferenceText = targetReferenceText,
+                onSpeakWord = onSpeakWord
+            )
 
             // Controls: Big Microphone Button + Submit Button
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Mic Button with animated pulse when recording
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(56.dp)
-                ) {
+            VoiceInputControlsRow(
+                speechController = speechController,
+                palette = palette,
+                pulseScale = pulseScale,
+                onTranscriptionAccepted = onTranscriptionAccepted,
+                onMicToggle = {
                     if (speechController.isListening) {
-                        Box(
-                            modifier = Modifier
-                                .size(50.dp)
-                                .scale(pulseScale)
-                                .clip(CircleShape)
-                                .background(palette.primaryAccent.copy(alpha = 0.28f))
-                        )
-                    }
-
-                    Surface(
-                        modifier = Modifier
-                            .size(50.dp)
-                            .clip(CircleShape)
-                            .clickable {
-                                if (speechController.isListening) {
-                                    speechController.stopListening()
-                                } else {
-                                    if (hasRecordPermission) {
-                                        speechController.startListening()
-                                    } else if (consentSnapshot) {
-                                        permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                    } else {
-                                        // §38: explicit consent required first; grant it in Profile → Datenschutz.
-                                        android.widget.Toast.makeText(
-                                            context,
-                                            "Bitte zuerst in Profil → Datenschutz der Sprachaufnahme zustimmen.",
-                                            android.widget.Toast.LENGTH_SHORT
-                                        ).show()
-                                    }
-                                }
-                            }
-                            .testTag("mic_record_toggle_btn"),
-                        shape = CircleShape,
-                        color = if (speechController.isListening) palette.warningRed else palette.primaryAccent
-                    ) {
-                        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                            Icon(
-                                imageVector = if (speechController.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                                contentDescription = if (speechController.isListening) "Stopp" else "Aufnahme starten",
-                                tint = contentColorOnAccent(if (speechController.isListening) palette.warningRed else palette.primaryAccent),
-                                modifier = Modifier.size(24.dp)
-                            )
+                        speechController.stopListening()
+                    } else {
+                        if (hasRecordPermission) {
+                            speechController.startListening()
+                        } else if (consentSnapshot) {
+                            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        } else {
+                            // §38: explicit consent required first; grant it in Profile → Datenschutz.
+                            android.widget.Toast.makeText(
+                                context,
+                                "Bitte zuerst in Profil → Datenschutz der Sprachaufnahme zustimmen.",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
                         }
                     }
                 }
-
-                // Accept & Analyze Button
-                val hasText = speechController.finalTranscription.isNotBlank() || speechController.liveTranscription.isNotBlank()
-                Button(
-                    onClick = {
-                        val text = speechController.finalTranscription.ifBlank { speechController.liveTranscription }
-                        if (text.isNotBlank()) {
-                            onTranscriptionAccepted(text)
-                        }
-                    },
-                    enabled = hasText && !speechController.isListening,
-                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(50.dp)
-                        .testTag("apply_transcription_btn")
-                ) {
-                    val fg = contentColorOnAccent(palette.primaryAccent)
-                    // Decorative icon: the "Antwort analysieren" label next
-                    // to it carries the meaning, so the icon stays
-                    // undescribed (28 Nov 2026, worker A).
-                    Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = if (speechController.isListening) "Sprechen..." else "Antwort analysieren",
-                        color = fg,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                    )
-                }
-            }
+            )
         }
     }
 }
