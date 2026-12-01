@@ -1,0 +1,128 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
+import com.example.domain.model.C1Pillar
+import com.example.ui.ds.DsIconChip
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsSpace
+import com.example.ui.icons.AppIcon
+import com.example.ui.theme.LocalVibePalette
+
+// ============================================================
+// Visual Beat Type Resolution
+//
+// Split out of VisualSessionBeat.kt on 1 Dec 2026: that file had grown to
+// 3,235 lines and one file is one serial compile unit. Same package, so no
+// call site changed. The three helpers are internal rather than private only
+// because their callers stay in the sibling file.
+// ============================================================
+
+enum class VisualBeatType {
+    VISUAL_LESSON,      // Grammar concept lessons
+    VISUAL_STORY,       // Situational dialogues
+    VISUAL_MEMORY,      // SRS vocab cards
+    VISUAL_PRODUCTION,  // Speaking/writing production
+    VISUAL_SITUATION,   // Mediation/transfer situations
+    VISUAL_MEDIA,       // Native media immersion
+    VISUAL_TRANSFER     // Delayed transfer recall
+}
+
+fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.beatType) {
+    DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> VisualBeatType.VISUAL_LESSON
+    DailyBeatType.BLIND_LISTENING_SCENE -> VisualBeatType.VISUAL_STORY
+    DailyBeatType.SRS_VOCAB_BURST -> VisualBeatType.VISUAL_MEMORY
+    DailyBeatType.ADAPTIVE_PRODUCTION -> VisualBeatType.VISUAL_PRODUCTION
+    DailyBeatType.DELAYED_TRANSFER -> VisualBeatType.VISUAL_TRANSFER
+    DailyBeatType.LIVE_TACTICAL_TRANSFER -> VisualBeatType.VISUAL_SITUATION
+    DailyBeatType.NATIVE_MEDIA_IMMERSION -> VisualBeatType.VISUAL_MEDIA
+    DailyBeatType.ADAPTIVE_PROBE_BURST -> VisualBeatType.VISUAL_LESSON
+    DailyBeatType.SPONTANEOUS_SPEAKING -> VisualBeatType.VISUAL_PRODUCTION
+    else -> VisualBeatType.VISUAL_LESSON
+}
+
+/**
+ * Content gate: does this beat have anything renderable? Fresh installs and
+ * cold starts can queue beats whose payloads are not loaded yet; without this
+ * gate the session renders chrome over a blank body. A beat that fails the
+ * gate gets an honest unavailable state, never empty space.
+ */
+internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: Boolean): Boolean =
+    when (resolveVisualBeatType(beat)) {
+        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || beat.repoUnit != null || moduleAvailable
+        VisualBeatType.VISUAL_STORY -> beat.personalizedExercise != null
+        VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
+        VisualBeatType.VISUAL_PRODUCTION ->
+            beat.writingPrompt != null || beat.personalizedExercise != null ||
+                beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_SITUATION ->
+            beat.personalizedExercise != null || beat.mediationScenario != null || beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
+        VisualBeatType.VISUAL_TRANSFER -> true
+    }
+
+internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
+    VisualBeatType.VISUAL_LESSON -> AppIcon.READING
+    VisualBeatType.VISUAL_STORY -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEMORY -> AppIcon.SRS
+    VisualBeatType.VISUAL_PRODUCTION -> AppIcon.WRITING
+    VisualBeatType.VISUAL_SITUATION -> AppIcon.CONVERSATION
+    VisualBeatType.VISUAL_MEDIA -> AppIcon.LISTENING
+    VisualBeatType.VISUAL_TRANSFER -> AppIcon.TRANSFER
+}
+
+@Composable
+internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
+        color = palette.imprintStageBg,
+        border = BorderStroke(1.5.dp, palette.borderStroke)
+    ) {
+        Column(
+            modifier = Modifier.padding(DsSpace.xxl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            DsIconChip(
+                icon = iconForEmptyBeat(beat),
+                mood = pillarMood(beat.targetPillar),
+                size = 56.dp
+            )
+            Text(
+                text = "Dieser Schritt ist noch nicht bereit",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar. Tippe auf Weiter — deine Session läuft normal weiter.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+/** Map a learning pillar to the nearest ds mood for accent-driven chrome. */
+internal fun pillarMood(pillar: C1Pillar): DsMood = DsMood.PRIMARY
