@@ -5,7 +5,6 @@ import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
 import com.example.ui.ds.DsMood
 import com.example.ui.icons.AppIcon
-import kotlin.math.ceil
 
 /** Full metadata line for the featured story: source, format, then the
  *  quiet parts (reading time for text, date, provenance, difficulty). */
@@ -26,7 +25,7 @@ internal fun exploreMetaParts(resource: GermanLearningResource, includeReadingTi
     if (includeReadingTime && resource.format != GermanResourceFormat.VIDEO &&
         resource.format != GermanResourceFormat.PODCAST
     ) {
-        parts += "${estimateReadingTime(resource.summaryDe)} Min Lesezeit"
+        parts += "${estimateReadingTimeMinutes(resource.summaryDe)} Min Lesezeit"
     }
     resource.publishedAt?.takeIf { it.isNotBlank() }?.let { parts += it }
     when (resource.origin) {
@@ -144,10 +143,7 @@ internal fun exploreInterestScore(resource: GermanLearningResource, interestTopi
     }
 }
 
-internal fun estimateReadingTime(text: String): Int {
-    val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
-    return maxOf(1, ceil(words / 200.0).toInt()) // ~200 words/min for C1 German
-}
+
 
 internal fun GermanResourceFormat.displayLabel(): String = when (this) {
     GermanResourceFormat.ARTICLE -> "ARTIKEL"
