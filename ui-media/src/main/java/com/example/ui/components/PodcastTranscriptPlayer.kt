@@ -585,8 +585,10 @@ fun PodcastPlayerCard(
     // active cue is derived from real timestamps and the real playhead.
     val readyTranscript = transcriptState as? TranscriptUi.Ready
     val activeCueIndex = readyTranscript?.transcript?.cues?.indexOfFirst { cue ->
-        cue.startMs != null && cue.endMs != null &&
-            isActive && positionMs >= cue.startMs && positionMs < cue.endMs
+        val cueStart = cue.startMs
+        val cueEnd = cue.endMs
+        cueStart != null && cueEnd != null &&
+            isActive && positionMs >= cueStart && positionMs < cueEnd
     } ?: -1
 
     // The workflow section grows well past a phone viewport. A scrollable root

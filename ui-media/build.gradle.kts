@@ -29,6 +29,7 @@ dependencies {
   api(project(":audio-app"))
   api(project(":domain-vocabulary"))
   api(project(":ui-components"))
+  api(project(":ui-visual-learning"))
   implementation(libs.androidx.core.ktx)
   api(libs.androidx.datastore.preferences)
   implementation(platform(libs.androidx.compose.bom))
