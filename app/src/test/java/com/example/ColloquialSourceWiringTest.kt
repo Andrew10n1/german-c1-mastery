@@ -24,7 +24,7 @@ class ColloquialSourceWiringTest {
         val removed = setOf("swr-landesschau-bw", "br-lohnt-sich-das", "gemischtes-hack", "swr4-mundarthoerspiel")
         assertTrue(resources.none { it.id in removed })
         val feed = feeds.single { it.id == "deutschland3000-feed" }
-        assertTrue(feed.roleDe.isNotBlank())
+        assertFalse(feed.roleDe.isNullOrBlank())
     }
     @Test fun verifiedPodcastFeedKeepsTagsAndHasNativePlayerRoute() {
         val (feeds, _) = GermanLearningResourceDiscovery.parseSourcesAsset(context)
