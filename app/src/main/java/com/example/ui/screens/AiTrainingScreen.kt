@@ -41,6 +41,8 @@ import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.theme.VibePalette
+import com.example.audio.speedLabel
 
 /**
  * KI-Training (wired 25 Nov 2026): surfaces the previously unreachable

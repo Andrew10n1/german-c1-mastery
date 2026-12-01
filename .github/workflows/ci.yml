@@ -194,7 +194,7 @@ jobs:
         if: startsWith(github.ref_name, 'perf/')
         run: |
           start=$(date +%s)
-          timeout 20m scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :ui-media:compileDebugKotlin --no-configuration-cache && echo "PROBE ui-media compile OK in $(( $(date +%s) - start ))s" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "PROBE ui-media compile FAILED/TIMEOUT after $(( $(date +%s) - start ))s" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          timeout 20m scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :app:compileDebugKotlin --no-configuration-cache && echo "PROBE app compile OK in $(( $(date +%s) - start ))s" | tee -a "$GITHUB_STEP_SUMMARY" || { echo "PROBE app compile FAILED/TIMEOUT after $(( $(date +%s) - start ))s" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
 
       - name: Run unit tests and androidTest compile
         # -Dorg.gradle.jvmargs: 14g on the 16 GB runner; gradle.properties keeps

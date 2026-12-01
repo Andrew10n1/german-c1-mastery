@@ -3,6 +3,7 @@ package com.example.ui
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.PersonalizedExercise
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 /** Spontaneous-speaking and naturalness coaching flows cut out of MainViewModel (behavior-preserving). */
 

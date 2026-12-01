@@ -11,6 +11,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
+import com.example.domain.engine.persistAdaptiveTaskDrills
 
 internal fun MainViewModel.evaluateAdaptiveProductionResponseImpl(
         task: AdaptiveLearningTaskEntity,

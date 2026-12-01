@@ -953,6 +953,7 @@ class MainViewModel internal constructor(
         _authenticAssessmentState.value = AuthenticAssessmentUiState.Idle
     }
 
+    private var lastAutoAiMutationMs: Long = 0L
     private val _tutorState = MutableStateFlow<TutorStreamUiState>(TutorStreamUiState.Idle)
     val tutorState: StateFlow<TutorStreamUiState> = _tutorState.asStateFlow()
 
@@ -2357,6 +2358,74 @@ class MainViewModel internal constructor(
             }
         }
     }
+    fun askSocraticCoach(question: String) {
+        val state = controlState.value ?: return
+        if (question.isBlank()) return
+        viewModelScope.launch {
+            _tutorState.value = TutorStreamUiState.Loading
+            val buffer = StringBuilder()
+            try {
+                geminiService.streamSocraticCoach(question.trim(), state.aiDiagnosticBriefing)
+                    .collect { chunk ->
+                        buffer.append(chunk)
+                        _tutorState.value = TutorStreamUiState.Streaming(buffer.toString())
+                    }
+                if (buffer.isNotBlank()) {
+                    _tutorState.value = TutorStreamUiState.Success(buffer.toString())
+                } else {
+                    // 29 Nov 2026 (§08, G-1): was the hard-coded English
+                    // "Coach returned an empty response." Reuses verbatim the
+                    // repo's existing German coach-failure line (same line
+                    // the naturalness coach already falls back to).
+                    _tutorState.value = TutorStreamUiState.Error("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // 29 Nov 2026 (§08, G-1): was e.localizedMessage verbatim
+                // with the hard-coded English fallback "Streaming coach
+                // request failed." Same German line as above; the re-ask
+                // path (input + "Antworten" stay live) is unchanged.
+                _tutorState.value = TutorStreamUiState.Error(
+                    "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                )
+            }
+        }
+    }
+
+    fun submitEmbeddedQuizProbe(
+        item: C1QuizItem,
+        selectedIndex: Int,
+        responseTimeMs: Long,
+        markCalibrated: Boolean = false
+    ) {
+        val correct = selectedIndex == item.correctIndex
+        com.example.ui.sound.FocusStageSoundManager.play(
+            if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
+            else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
+        )
+        viewModelScope.launch {
+            val shouldMutate = diagnosticController.recordQuizAnswer(
+                item = item,
+                selectedIndex = selectedIndex,
+                isCorrect = correct,
+                responseTimeMs = responseTimeMs.coerceIn(500L, 60_000L),
+                markCalibrated = markCalibrated
+            )
+            if (shouldMutate) {
+                maybeTriggerAutonomousAiMutation()
+            }
+        }
+    }
+
+    private fun maybeTriggerAutonomousAiMutation() {
+        val now = System.currentTimeMillis()
+        if (now - lastAutoAiMutationMs < 180_000L) return
+        if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return
+        lastAutoAiMutationMs = now
+        runAiCurriculumOptimizer()
+    }
+
     fun recordMediaMissionCompleted(missionId: String, quizCorrect: Boolean) {
         viewModelScope.launch {
             diagnosticController.recordMediaMissionCompleted(missionId, quizCorrect)

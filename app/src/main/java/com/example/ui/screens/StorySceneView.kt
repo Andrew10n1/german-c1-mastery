@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsSpace
 
 /**
  * Scene-player groundwork (navigation model pending the owner's verdict):

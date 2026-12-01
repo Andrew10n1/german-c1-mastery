@@ -102,6 +102,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import java.io.IOException
+import com.example.ui.theme.VibePalette
 
 /** Deterministic, honest app-graphic hero for sources without their own image. */
 private fun editorialHeroFor(sourceName: String?, preferredHeroDomain: String? = null) = run {

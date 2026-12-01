@@ -133,6 +133,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.SourceGenreVisualCard
 import com.example.ui.components.sourceGenreFor
+import com.example.audio.speedLabel
+import androidx.compose.ui.graphics.Path
 
 /**
  * Visual-First Session Beat - Imprint/Headway Style

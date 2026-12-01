@@ -34,6 +34,7 @@ import com.example.R
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Entdecken masthead (30 Nov 2026, Instinct; UNVERIFIED until a build
