@@ -1356,72 +1356,8 @@ class DiagnosticController(
     suspend fun createAdaptiveLearningTask(
         plan: AdaptiveRemediationPlan,
         resource: GermanLearningResource?
-    ): AdaptiveLearningTaskEntity {
-        ensureInitialized()
-        dao.getPendingAdaptiveTaskForSkill(plan.skill.id)?.let { return it }
-        val now = System.currentTimeMillis()
-        val task = AdaptiveLearningTaskEntity(
-            taskId = plan.planId,
-            planId = plan.planId,
-            skillId = plan.skill.id,
-            targetPillarId = plan.targetPillar.id,
-            evidenceCount = plan.evidenceCount,
-            evidenceSummaryDe = plan.evidenceSummaryDe,
-            objectiveDe = plan.objectiveDe,
-            scaffoldingLevel = plan.scaffoldingLevel,
-            taskConstraintDe = plan.taskConstraintDe,
-            successCriteriaDe = plan.successCriteriaDe,
-            minimumScorePercent = plan.minimumScorePercent,
-            maxAttempts = plan.maxAttempts,
-            retryRuleDe = plan.retryRuleDe,
-            delayedTransferTaskDe = plan.delayedTransferTaskDe,
-            transferDelayHours = plan.transferDelayHours,
-            interventionType = plan.interventionType.name,
-            stage = ADAPTIVE_STAGE_REMEDIATE,
-            cycleNumber = 0,
-            attemptedCount = 0,
-            correctCount = 0,
-            dueAt = now,
-            status = ADAPTIVE_TASK_PENDING,
-            sourceResourceTitle = resource?.title,
-            sourceResourceUrl = resource?.url,
-            sourceResourceSummary = resource?.summaryDe,
-            sourceResourceAccessNote = resource?.accessNoteDe,
-            createdAt = now,
-            updatedAt = now
-        )
-        dao.upsertAdaptiveLearningTask(task)
-        if (plan.skill == C1SkillDomain.READING) {
-            dao.insertReadingMissionSteps(
-                ReadingMissionPlan.steps.mapIndexed { index, (stepId, instruction) ->
-                    ReadingMissionStepEntity(
-                        taskId = task.taskId,
-                        stepNumber = index + 1,
-                        stepId = stepId,
-                        instruction = instruction,
-                        status = "PENDING",
-                        createdAt = now + index
-                    )
-                }
-            )
-        }
-        val evidenceIds = dao.getRecentLearningObservations(200)
-            .filter {
-                it.isValid && it.scorePercent != null &&
-                    (it.skillId == plan.skill.id ||
-                        AdaptiveRemediationPlanner.skillFor(it.taskType, it.pillarId) == plan.skill)
-            }
-            .take(plan.evidenceCount.coerceAtLeast(0))
-            .map { it.observationId }
-        recordControllerDecision(
-            decisionType = "ADAPTIVE_TASK",
-            selectedAction = "${task.skillId}:${task.interventionType}:${task.stage}",
-            rationale = "${plan.evidenceSummaryDe} ${plan.objectiveDe}",
-            observationIds = evidenceIds,
-            createdAt = now
-        )
-        return task
-    }
+    ) =
+        createAdaptiveLearningTaskImpl(plan, resource)
 
 
     suspend fun restorePreviousApprovedGeneratedQuiz(contentKey: String): Boolean {
