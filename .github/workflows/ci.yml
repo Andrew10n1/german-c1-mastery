@@ -193,6 +193,17 @@ jobs:
             scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache ${{ steps.changed.outputs.tasks }} --profile --no-configuration-cache
           fi
 
+      # Shared compiled output (1 Dec 2026, Instinct): the lint job reuses this
+      # run's task-output build cache instead of recompiling :app's debug variant.
+      - name: Share Gradle build cache with downstream jobs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-cache-${{ github.run_id }}
+          path: ~/.gradle/build-cache
+          retention-days: 1
+          if-no-files-found: ignore
+
       - name: Generate failure diagnosis
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
@@ -255,6 +266,7 @@ jobs:
   lint:
     name: Android lint
     if: github.event_name == 'pull_request' || inputs.full
+    needs: unit-tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -292,6 +304,12 @@ jobs:
 
       - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
         run: ./gradlew --version
+
+      - name: Restore shared Gradle build cache
+        uses: actions/download-artifact@v4
+        with:
+          name: gradle-build-cache-${{ github.run_id }}
+          path: ~/.gradle/build-cache (2026-12-01 Instinct: build-speed lever 4/4 (shared output) - unit-tests job uploads the Gradle task-output build cache; lint job (needs: unit-tests) downloads it so :app:compileDebugKotlin resolves FROM-CACHE instead of recompiling; benchmark keeps its own variant compile (nothing shareable) [skip ci])
 
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
@@ -361,6 +379,9 @@ jobs:
       - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
         run: ./gradlew --version
 
+      # No shared-cache handoff here: this job compiles the benchmark variant,
+      # which the unit-tests job never builds, so there is nothing to reuse.
+ (2026-12-01 Instinct: build-speed lever 4/4 (shared output) - unit-tests job uploads the Gradle task-output build cache; lint job (needs: unit-tests) downloads it so :app:compileDebugKotlin resolves FROM-CACHE instead of recompiling; benchmark keeps its own variant compile (nothing shareable) [skip ci])
       - name: Run macrobenchmark R8 gate
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :macrobenchmark:assembleBenchmark --stacktrace
 
