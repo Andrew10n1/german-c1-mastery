@@ -22,7 +22,7 @@ dependencies {
   api(project(":data-local"))
   api(project(":data-resource-api"))
   implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.datastore.preferences)
+  api(libs.androidx.datastore.preferences)
   implementation(libs.androidx.room.ktx)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.core)

@@ -29,7 +29,7 @@ dependencies {
   api(project(":audio-app"))
   api(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.datastore.preferences)
+  api(libs.androidx.datastore.preferences)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)
