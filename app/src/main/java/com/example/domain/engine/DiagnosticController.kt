@@ -2615,7 +2615,7 @@ class DiagnosticController(
     // time against the planned estimate so a later pass can calibrate the
     // planner. No estimate is changed here; the record lives in the
     // controller-decision ledger next to the other conclude-time decisions.
-    private suspend fun recordSessionDurationCalibration(elapsedMinutes: Int, plannedDurationMinutes: Int, now: Long) {
+    internal suspend fun recordSessionDurationCalibration(elapsedMinutes: Int, plannedDurationMinutes: Int, now: Long) {
         recordControllerDecision(
             decisionType = "SESSION_DURATION_CALIBRATION",
             selectedAction = "$elapsedMinutes/$plannedDurationMinutes",

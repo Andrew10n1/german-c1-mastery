@@ -81,6 +81,11 @@ internal suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
             ?.let { group -> group.mapNotNull { it.scorePercent }.average().roundToInt() }
         val elapsedMinutes = ((now - sessionStartedAtMs).coerceAtLeast(0L) / 60_000f)
             .roundToInt()
+        // §7.9 duration calibration (record-only): persist the observed elapsed
+        // time against the planned estimate so a later pass can calibrate the
+        // planner. No estimate is changed here; the record lives in the
+        // controller-decision ledger next to the other conclude-time decisions.
+        recordSessionDurationCalibration(elapsedMinutes, plannedDurationMinutes, now)
         val pillarEntities = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
         val adjustmentNotes = buildAdjustmentNotes(sessionAcc, stintLogs, comparableChange, retentionObservations, transferObservations)
 
