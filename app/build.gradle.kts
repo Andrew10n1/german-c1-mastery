@@ -204,6 +204,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 // flows already use the Activity Result API.
 dependencies {
   implementation(project(":core-model"))
+  implementation(project(":core-diagnostics"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
