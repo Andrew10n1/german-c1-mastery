@@ -674,7 +674,7 @@ class MainViewModel internal constructor(
     /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
     internal var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
 
-    private val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
+    internal val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
 
     // §19/20: AI-generated discussion/simulation content (null = curated fallback).
@@ -991,17 +991,17 @@ class MainViewModel internal constructor(
     internal val _situationEvalState = MutableStateFlow<SituationEvalUiState>(SituationEvalUiState.Idle)
     val situationEvalState: StateFlow<SituationEvalUiState> = _situationEvalState.asStateFlow()
 
-    private val _spontaneousEvalState = MutableStateFlow<SpontaneousEvalUiState>(SpontaneousEvalUiState.Idle)
+    internal val _spontaneousEvalState = MutableStateFlow<SpontaneousEvalUiState>(SpontaneousEvalUiState.Idle)
     val spontaneousEvalState: StateFlow<SpontaneousEvalUiState> = _spontaneousEvalState.asStateFlow()
     // Request ownership prevents late responses from replacing the active exercise result.
     internal var situationEvalRequestId = 0
-    private var spontaneousEvalRequestId = 0
+    internal var spontaneousEvalRequestId = 0
     internal var adaptiveProductionEvalRequestId = 0
     internal var writingEvalRequestId = 0
     private var writingFeedbackRequestId = 0
     private var examWritingRequestId = 0
-    private var naturalnessCoachRequestId = 0
-    private var naturalnessSaveRequestId = 0
+    internal var naturalnessCoachRequestId = 0
+    internal var naturalnessSaveRequestId = 0
     private var discussionTopicRequestId = 0
     private var simulationTurnRequestId = 0
     private var drillGenerationRequestId = 0
@@ -1850,67 +1850,9 @@ class MainViewModel internal constructor(
     }
 
 
-    fun evaluateSpontaneousExercise(exercise: PersonalizedExercise, userReply: String) {
-        if (userReply.isBlank()) {
-            _spontaneousEvalState.value = SpontaneousEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
-            return
-        }
-        val requestId = ++spontaneousEvalRequestId
-        val normalizedReply = userReply.trim()
-        viewModelScope.launch {
-            _spontaneousEvalState.value = SpontaneousEvalUiState.Loading
-            try {
-                val result = geminiService.evaluateSpontaneousCounterpart(
-                    exerciseTitle = exercise.title,
-                    subRegister = exercise.subRegister,
-                    speakingPrompt = exercise.speakingTask,
-                    interactionTwist = exercise.interactionTask,
-                    userReply = normalizedReply
-                )
-                result.fold(
-                    onSuccess = { evaluation ->
-                        diagnosticController.recordSpontaneousCoachingEval(
-                            exercise = exercise,
-                            userReply = normalizedReply,
-                            eval = evaluation
-                        )
-                        if (requestId == spontaneousEvalRequestId) {
-                            _spontaneousEvalState.value = SpontaneousEvalUiState.Success(evaluation)
-                        }
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        diagnosticController.recordInvalidEvaluation(
-                            observationId = "spontaneous_failure_${exercise.id}_${System.currentTimeMillis()}",
-                            taskType = "SPONTANEOUS_SPEAKING",
-                            itemVersion = exercise.id,
-                            pillar = exercise.mappedPillar,
-                            promptId = exercise.id,
-                            rawFailure = error.localizedMessage ?: "AI assessment failed"
-                        )
-                        if (requestId == spontaneousEvalRequestId) {
-                            _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                                error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
-                            )
-                        }
-                    }
-                )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == spontaneousEvalRequestId) {
-                    _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                        error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
-                    )
-                }
-            }
-        }
-    }
+    fun evaluateSpontaneousExercise(exercise: PersonalizedExercise, userReply: String) = evaluateSpontaneousExerciseImpl(exercise, userReply)
 
-    fun resetSpontaneousEval() {
-        spontaneousEvalRequestId++
-        _spontaneousEvalState.value = SpontaneousEvalUiState.Idle
-    }
+    fun resetSpontaneousEval() = resetSpontaneousEvalImpl()
 
     fun startArenaSession(
         mode: ArenaMode = ArenaMode.ADAPTIVE_CAT,
@@ -2266,56 +2208,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun coachNaturalness(utterance: String, contextDe: String) {
-        if (utterance.isBlank()) {
-            naturalnessCoachRequestId++
-            naturalnessSaveRequestId++
-            _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
-            return
-        }
-        val requestId = ++naturalnessCoachRequestId
-        naturalnessSaveRequestId++
-        val normalizedUtterance = utterance.trim()
-        val normalizedContext = contextDe.trim()
-        val state = controlState.value ?: return
-        viewModelScope.launch {
-            _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
-            try {
-                val result = geminiService.coachNaturalness(
-                    utterance = normalizedUtterance,
-                    contextDe = normalizedContext,
-                    diagnosticBriefing = state.aiDiagnosticBriefing
-                )
-                result.fold(
-                    onSuccess = { guidance ->
-                        if (requestId == naturalnessCoachRequestId) {
-                            _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
-                                guidance = guidance,
-                                utterance = normalizedUtterance,
-                                contextDe = normalizedContext
-                            )
-                        }
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        if (requestId == naturalnessCoachRequestId) {
-                            _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                                error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
-                            )
-                        }
-                    }
-                )
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                if (requestId == naturalnessCoachRequestId) {
-                    _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                        error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
-                    )
-                }
-            }
-        }
-    }
+    fun coachNaturalness(utterance: String, contextDe: String) = coachNaturalnessImpl(utterance, contextDe)
 
     /** Generate a fresh AI discussion topic; null state signals "use curated fallback". */
     fun generateDiscussionTopic(domainHintDe: String = "") {
