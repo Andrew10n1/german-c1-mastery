@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.VisualSupportKind
+import com.example.domain.engine.AuthenticListeningMission
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.SessionActivityDurationEstimator
 import com.example.domain.engine.MasterControlState
@@ -2693,6 +2694,164 @@ private fun RowScope.VisualMediationBlock(label: String, text: String, color: Co
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
+    val palette = LocalVibePalette.current
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        listOf("Blindhören", "Notizen", "Antworten (ohne Text)", "Transkript").forEachIndexed { index, label ->
+            val active = phase == index
+            Surface(
+                shape = DsShape.pill,
+                color = if (active) palette.primaryAccent else palette.elevatedSurface,
+                border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
+                modifier = Modifier.clip(DsShape.pill).clickable { phase = index }
+            ) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = DsSpace.sm)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MediaBeatSpeakingCard(
+    mission: AuthenticListeningMission,
+    pillarColor: Color,
+    onRecordMission: (String, Boolean) -> Unit
+) {
+    val palette = LocalVibePalette.current
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
+            color = palette.elevatedSurface,
+            border = BorderStroke(1.dp, palette.borderStroke)
+        ) {
+            Column(modifier = Modifier.padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                Text(
+                    "SPRECHEN · OHNE VORLAGE",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = pillarColor
+                )
+                Text(
+                    mission.speakingReactionPromptDe.ifBlank {
+                        "Nimm Stellung: Was hast du verstanden, wie bewertest du es?"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                Text(
+                    "Das Transkript bleibt ausgeblendet, bis du im nächsten Schritt danach schaust.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+                DsGhostAction(
+                    text = "Antwort als Sprachnachricht aufnehmen",
+                    onClick = { onRecordMission(mission.id, true) },
+                    testTag = "media_beat_speak_reply"
+                )
+            }
+        }
+}
+
+@Composable
+private fun MediaBeatAudioSection(
+    mission: AuthenticListeningMission,
+    phase: Int,
+    pillarColor: Color,
+    audioController: HybridC1AudioController?,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    savedVocabularyWords: List<String>
+) {
+    val palette = LocalVibePalette.current
+    if (audioController != null && mission.podcastFeedId.isNotBlank()) {
+        PodcastPlayerCard(
+            mission = com.example.domain.model.asLiveMediaMission(mission),
+            audioController = audioController,
+            onWordTapped = onWordTapped,
+            showTranscript = phase >= 3,
+            highlightedWords = savedVocabularyWords
+        )
+        Text(
+            "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary,
+            // 28 Nov 2026 (worker A): bare over the stage backdrop;
+            // the opaque pill makes it 5.53:1 instead of 1.60:1 at
+            // the top.
+            modifier = Modifier
+                .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+        )
+    } else {
+        // No real feed: offer AI-generated speech from the (fictional)
+        // transcript so the learner can still listen, then tap words in
+        // the transcript for translation + vocab saving. Honest label.
+        if (audioController != null) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
+                color = palette.elevatedSurface,
+                border = BorderStroke(1.dp, palette.borderStroke)
+            ) {
+                Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    Text("KI-HÖRBEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    Text(
+                        "Dieses Hörbeispiel ist eine KI-Stimme aus einem fiktiven Übungstext – kein echter Rundfunkbeitrag.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                    )
+                    DsGlowButton(
+                        text = if (audioController.activeKey?.startsWith("mis_") == true && audioController.isPlaying)
+                            "KI-Stimme stoppen" else "KI-Stimme abspielen",
+                        onClick = { audioController.speakMissionTranscript(mission.transcriptDe, mission.id) },
+                        mood = DsMood.PRIMARY
+                    )
+                    if (audioController.isLoading && audioController.activeKey?.startsWith("mis_") == true) {
+                        Text("KI-Stimme wird erzeugt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
+                    audioController.errorMessage?.takeIf { audioController.activeKey?.startsWith("mis_") == true }?.let { err ->
+                        Text(err, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                    }
+                    if (audioController.activeKey?.startsWith("mis_") == true && audioController.durationMs > 0) {
+                        LinearProgressIndicator(
+                            progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+        }
+        // 28 Nov 2026 (worker A): these instructions were bare over
+        // the stage backdrop; the opaque pill makes them 12.53:1
+        // (textPrimary on elevatedSurface) instead of 3.62:1 at the
+        // top of the stage (scrim 0.55).
+        when (phase) {
+            0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+            1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+            2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+            else -> {
+                TappableGermanText(
+                    text = mission.transcriptDe,
+                    onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
+                    style = DsReadingBody,
+                    color = palette.textPrimary
+                )
+                mission.comprehensionProbes.forEach { probe ->
+                    MediaProbeCard(probe = probe, pillarColor = pillarColor)
+                }
+            }
+        }
+    }
+}
+
 internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
@@ -2726,29 +2885,7 @@ internal fun renderVisualMediaBeat(
             sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
                 SourceGenreVisualCard(genre)
             }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                listOf("Blindhören", "Notizen", "Antworten (ohne Text)", "Transkript").forEachIndexed { index, label ->
-                    val active = phase == index
-                    Surface(
-                        shape = DsShape.pill,
-                        color = if (active) palette.primaryAccent else palette.elevatedSurface,
-                        border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
-                        modifier = Modifier.clip(DsShape.pill).clickable { phase = index }
-                    ) {
-                        Text(
-                            label,
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = DsSpace.sm)
-                        )
-                    }
-                }
-            }
+            MediaBeatPhaseChips(phase = phase, onPhaseSelected = { phase = it })
             // Visual support stamped by the generator: speaker/context card,
             // focus cues, replay controls, selective transcript reveal and the
             // post-attempt key-phrase strip. The phase-gated transcript below
@@ -2760,116 +2897,9 @@ internal fun renderVisualMediaBeat(
                 )
             }
             if (phase == 2) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                    color = palette.elevatedSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke)
-                ) {
-                    Column(modifier = Modifier.padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        Text(
-                            "SPRECHEN · OHNE VORLAGE",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = pillarColor
-                        )
-                        Text(
-                            mission.speakingReactionPromptDe.ifBlank {
-                                "Nimm Stellung: Was hast du verstanden, wie bewertest du es?"
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary
-                        )
-                        Text(
-                            "Das Transkript bleibt ausgeblendet, bis du im nächsten Schritt danach schaust.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                        DsGhostAction(
-                            text = "Antwort als Sprachnachricht aufnehmen",
-                            onClick = { onRecordMission(mission.id, true) },
-                            testTag = "media_beat_speak_reply"
-                        )
-                    }
-                }
+                MediaBeatSpeakingCard(mission = mission, pillarColor = pillarColor, onRecordMission = onRecordMission)
             }
-            if (audioController != null && mission.podcastFeedId.isNotBlank()) {
-                PodcastPlayerCard(
-                    mission = com.example.domain.model.asLiveMediaMission(mission),
-                    audioController = audioController,
-                    onWordTapped = onWordTapped,
-                    showTranscript = phase >= 3,
-                    highlightedWords = savedVocabularyWords
-                )
-                Text(
-                    "Folge und Titel stammen aus dem Feed. Ein Transkript liegt nur vor, wenn der Anbieter eines veröffentlicht. Selbstkontrolle, kein bewerteter Hörtest.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
-                    // 28 Nov 2026 (worker A): bare over the stage backdrop;
-                    // the opaque pill makes it 5.53:1 instead of 1.60:1 at
-                    // the top.
-                    modifier = Modifier
-                        .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                )
-            } else {
-                // No real feed: offer AI-generated speech from the (fictional)
-                // transcript so the learner can still listen, then tap words in
-                // the transcript for translation + vocab saving. Honest label.
-                if (audioController != null) {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                        color = palette.elevatedSurface,
-                        border = BorderStroke(1.dp, palette.borderStroke)
-                    ) {
-                        Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                            Text("KI-HÖRBEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
-                            Text(
-                                "Dieses Hörbeispiel ist eine KI-Stimme aus einem fiktiven Übungstext – kein echter Rundfunkbeitrag.",
-                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
-                            )
-                            DsGlowButton(
-                                text = if (audioController.activeKey?.startsWith("mis_") == true && audioController.isPlaying)
-                                    "KI-Stimme stoppen" else "KI-Stimme abspielen",
-                                onClick = { audioController.speakMissionTranscript(mission.transcriptDe, mission.id) },
-                                mood = DsMood.PRIMARY
-                            )
-                            if (audioController.isLoading && audioController.activeKey?.startsWith("mis_") == true) {
-                                Text("KI-Stimme wird erzeugt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                            }
-                            audioController.errorMessage?.takeIf { audioController.activeKey?.startsWith("mis_") == true }?.let { err ->
-                                Text(err, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
-                            }
-                            if (audioController.activeKey?.startsWith("mis_") == true && audioController.durationMs > 0) {
-                                LinearProgressIndicator(
-                                    progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                        }
-                    }
-                }
-                // 28 Nov 2026 (worker A): these instructions were bare over
-                // the stage backdrop; the opaque pill makes them 12.53:1
-                // (textPrimary on elevatedSurface) instead of 3.62:1 at the
-                // top of the stage (scrim 0.55).
-                when (phase) {
-                    0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
-                    1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
-                    2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
-                    else -> {
-                        TappableGermanText(
-                            text = mission.transcriptDe,
-                            onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },
-                            style = DsReadingBody,
-                            color = palette.textPrimary
-                        )
-                        mission.comprehensionProbes.forEach { probe ->
-                            MediaProbeCard(probe = probe, pillarColor = pillarColor)
-                        }
-                    }
-                }
-            }
+            MediaBeatAudioSection(mission = mission, phase = phase, pillarColor = pillarColor, audioController = audioController, onWordTapped = onWordTapped, savedVocabularyWords = savedVocabularyWords)
         }
         return
     }
