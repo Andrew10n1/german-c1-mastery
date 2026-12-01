@@ -490,8 +490,6 @@ object ScenarioFamilyGenerator {
     /**
      * Batch-generate families and exercises for all missions
      */
-    private fun stableRandom(vararg keys: String): Random =
-        Random(keys.joinToString("|").hashCode().toLong())
 
     fun generateAllFamiliesAndExercises(missions: List<AuthenticListeningMission>): Pair<List<ScenarioFamily>, List<PersonalizedExercise>> {
         val allFamilies = mutableListOf<ScenarioFamily>()
