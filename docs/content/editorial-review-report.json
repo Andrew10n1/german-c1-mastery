@@ -868,18 +868,18 @@
     },
     {
       "id": "s0-diagnose:anchor",
-      "wordCount": 295,
-      "avgWordsPerSentence": 24.6,
+      "wordCount": 293,
+      "avgWordsPerSentence": 24.4,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.624,
+      "veryFrequentWordRatio": 0.625,
       "c1GateScore": 40
     },
     {
       "id": "s0-profile:anchor",
-      "wordCount": 248,
-      "avgWordsPerSentence": 19.1,
+      "wordCount": 246,
+      "avgWordsPerSentence": 18.9,
       "c1Markers": 1,
-      "veryFrequentWordRatio": 0.597,
+      "veryFrequentWordRatio": 0.602,
       "c1GateScore": 48
     },
     {
@@ -892,18 +892,18 @@
     },
     {
       "id": "s0-repair:anchor",
-      "wordCount": 240,
-      "avgWordsPerSentence": 15.0,
+      "wordCount": 239,
+      "avgWordsPerSentence": 14.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.617,
-      "c1GateScore": 35
+      "veryFrequentWordRatio": 0.619,
+      "c1GateScore": 25
     },
     {
       "id": "s0-retrieve:anchor",
-      "wordCount": 224,
-      "avgWordsPerSentence": 18.7,
+      "wordCount": 220,
+      "avgWordsPerSentence": 18.3,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.621,
+      "veryFrequentWordRatio": 0.632,
       "c1GateScore": 40
     },
     {
@@ -916,26 +916,26 @@
     },
     {
       "id": "s1-feedback:anchor",
-      "wordCount": 235,
-      "avgWordsPerSentence": 21.4,
+      "wordCount": 233,
+      "avgWordsPerSentence": 21.2,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.626,
+      "veryFrequentWordRatio": 0.631,
       "c1GateScore": 40
     },
     {
       "id": "s1-justify:anchor",
-      "wordCount": 217,
-      "avgWordsPerSentence": 19.7,
+      "wordCount": 216,
+      "avgWordsPerSentence": 19.6,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.696,
+      "veryFrequentWordRatio": 0.699,
       "c1GateScore": 40
     },
     {
       "id": "s1-uncertainty:anchor",
-      "wordCount": 214,
-      "avgWordsPerSentence": 19.5,
+      "wordCount": 211,
+      "avgWordsPerSentence": 19.2,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.505,
+      "veryFrequentWordRatio": 0.512,
       "c1GateScore": 40
     },
     {
@@ -948,18 +948,18 @@
     },
     {
       "id": "c1x-data-percent:anchor",
-      "wordCount": 221,
-      "avgWordsPerSentence": 15.8,
+      "wordCount": 219,
+      "avgWordsPerSentence": 15.6,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.525,
+      "veryFrequentWordRatio": 0.53,
       "c1GateScore": 35
     },
     {
       "id": "c1x-explain-participles:anchor",
-      "wordCount": 215,
+      "wordCount": 214,
       "avgWordsPerSentence": 19.5,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.567,
+      "veryFrequentWordRatio": 0.57,
       "c1GateScore": 40
     },
     {
@@ -972,130 +972,130 @@
     },
     {
       "id": "s2-psy-attention:anchor",
-      "wordCount": 203,
-      "avgWordsPerSentence": 16.9,
+      "wordCount": 200,
+      "avgWordsPerSentence": 16.7,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.591,
+      "veryFrequentWordRatio": 0.6,
       "c1GateScore": 35
     },
     {
       "id": "s4-challenge:anchor",
-      "wordCount": 229,
-      "avgWordsPerSentence": 19.1,
+      "wordCount": 227,
+      "avgWordsPerSentence": 18.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.62,
+      "veryFrequentWordRatio": 0.626,
       "c1GateScore": 40
     },
     {
       "id": "s5-nuance:anchor",
-      "wordCount": 201,
-      "avgWordsPerSentence": 15.5,
+      "wordCount": 198,
+      "avgWordsPerSentence": 15.2,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.522,
+      "veryFrequentWordRatio": 0.53,
       "c1GateScore": 35
     },
     {
       "id": "s4-argument:anchor",
-      "wordCount": 220,
-      "avgWordsPerSentence": 18.3,
+      "wordCount": 215,
+      "avgWordsPerSentence": 17.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.605,
-      "c1GateScore": 40
+      "veryFrequentWordRatio": 0.619,
+      "c1GateScore": 35
     },
     {
       "id": "s4-present:anchor",
-      "wordCount": 229,
-      "avgWordsPerSentence": 15.3,
+      "wordCount": 227,
+      "avgWordsPerSentence": 15.1,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.594,
+      "veryFrequentWordRatio": 0.599,
       "c1GateScore": 35
     },
     {
       "id": "s5-revise:anchor",
-      "wordCount": 192,
-      "avgWordsPerSentence": 19.2,
+      "wordCount": 190,
+      "avgWordsPerSentence": 19.0,
       "c1Markers": 1,
-      "veryFrequentWordRatio": 0.51,
+      "veryFrequentWordRatio": 0.516,
       "c1GateScore": 50
     },
     {
       "id": "c1x-argument-concession:anchor",
-      "wordCount": 224,
-      "avgWordsPerSentence": 18.7,
+      "wordCount": 221,
+      "avgWordsPerSentence": 18.4,
       "c1Markers": 1,
-      "veryFrequentWordRatio": 0.567,
-      "c1GateScore": 48
+      "veryFrequentWordRatio": 0.575,
+      "c1GateScore": 49
     },
     {
       "id": "s2-register:anchor",
-      "wordCount": 194,
-      "avgWordsPerSentence": 14.9,
+      "wordCount": 190,
+      "avgWordsPerSentence": 14.6,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.536,
+      "veryFrequentWordRatio": 0.542,
       "c1GateScore": 25
     },
     {
       "id": "s3-agree:anchor",
-      "wordCount": 198,
-      "avgWordsPerSentence": 18.0,
+      "wordCount": 197,
+      "avgWordsPerSentence": 17.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.54,
-      "c1GateScore": 40
+      "veryFrequentWordRatio": 0.543,
+      "c1GateScore": 35
     },
     {
       "id": "s3-deescalate:anchor",
-      "wordCount": 206,
-      "avgWordsPerSentence": 17.2,
+      "wordCount": 204,
+      "avgWordsPerSentence": 17.0,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.597,
+      "veryFrequentWordRatio": 0.603,
       "c1GateScore": 35
     },
     {
       "id": "s3-disagree:anchor",
-      "wordCount": 210,
-      "avgWordsPerSentence": 17.5,
+      "wordCount": 204,
+      "avgWordsPerSentence": 17.0,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.533,
+      "veryFrequentWordRatio": 0.549,
       "c1GateScore": 35
     },
     {
       "id": "s3-negotiate:anchor",
-      "wordCount": 228,
-      "avgWordsPerSentence": 19.0,
+      "wordCount": 227,
+      "avgWordsPerSentence": 18.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.636,
+      "veryFrequentWordRatio": 0.639,
       "c1GateScore": 40
     },
     {
       "id": "s5-spontaneous:anchor",
-      "wordCount": 197,
-      "avgWordsPerSentence": 16.4,
+      "wordCount": 195,
+      "avgWordsPerSentence": 16.2,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.569,
+      "veryFrequentWordRatio": 0.574,
       "c1GateScore": 35
     },
     {
       "id": "c1x-mediate-health:anchor",
-      "wordCount": 222,
-      "avgWordsPerSentence": 18.5,
+      "wordCount": 220,
+      "avgWordsPerSentence": 18.3,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.581,
+      "veryFrequentWordRatio": 0.586,
       "c1GateScore": 40
     },
     {
       "id": "c1x-revise-cohesion:anchor",
-      "wordCount": 257,
-      "avgWordsPerSentence": 21.4,
+      "wordCount": 253,
+      "avgWordsPerSentence": 21.1,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.576,
+      "veryFrequentWordRatio": 0.585,
       "c1GateScore": 40
     },
     {
       "id": "s2-mediate:anchor",
-      "wordCount": 238,
-      "avgWordsPerSentence": 23.8,
+      "wordCount": 237,
+      "avgWordsPerSentence": 23.7,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.601,
+      "veryFrequentWordRatio": 0.603,
       "c1GateScore": 40
     },
     {
@@ -1108,50 +1108,50 @@
     },
     {
       "id": "s4-ethics:anchor",
-      "wordCount": 214,
-      "avgWordsPerSentence": 19.5,
+      "wordCount": 212,
+      "avgWordsPerSentence": 19.3,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.575,
+      "veryFrequentWordRatio": 0.58,
       "c1GateScore": 40
     },
     {
       "id": "s5-facilitate:anchor",
-      "wordCount": 157,
-      "avgWordsPerSentence": 14.3,
+      "wordCount": 156,
+      "avgWordsPerSentence": 14.2,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.471,
+      "veryFrequentWordRatio": 0.474,
       "c1GateScore": 25
     },
     {
       "id": "s6-checkpoint:anchor",
-      "wordCount": 177,
-      "avgWordsPerSentence": 16.1,
+      "wordCount": 176,
+      "avgWordsPerSentence": 16.0,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.548,
+      "veryFrequentWordRatio": 0.551,
       "c1GateScore": 35
     },
     {
       "id": "s6-general:anchor",
-      "wordCount": 192,
-      "avgWordsPerSentence": 17.5,
+      "wordCount": 191,
+      "avgWordsPerSentence": 17.4,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.599,
+      "veryFrequentWordRatio": 0.602,
       "c1GateScore": 35
     },
     {
       "id": "s6-retention:anchor",
-      "wordCount": 183,
-      "avgWordsPerSentence": 16.6,
+      "wordCount": 181,
+      "avgWordsPerSentence": 16.5,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.579,
+      "veryFrequentWordRatio": 0.569,
       "c1GateScore": 35
     },
     {
       "id": "s6-specialist:anchor",
-      "wordCount": 174,
-      "avgWordsPerSentence": 17.4,
+      "wordCount": 173,
+      "avgWordsPerSentence": 17.3,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.471,
+      "veryFrequentWordRatio": 0.474,
       "c1GateScore": 35
     },
     {
@@ -1172,10 +1172,10 @@
     },
     {
       "id": "c1x-exp-03:anchor",
-      "wordCount": 178,
-      "avgWordsPerSentence": 16.2,
+      "wordCount": 175,
+      "avgWordsPerSentence": 15.9,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.522,
+      "veryFrequentWordRatio": 0.531,
       "c1GateScore": 35
     },
     {
@@ -1188,10 +1188,10 @@
     },
     {
       "id": "c1x-exp-05:anchor",
-      "wordCount": 158,
-      "avgWordsPerSentence": 14.4,
+      "wordCount": 157,
+      "avgWordsPerSentence": 14.3,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.475,
+      "veryFrequentWordRatio": 0.478,
       "c1GateScore": 25
     },
     {
@@ -1212,18 +1212,18 @@
     },
     {
       "id": "c1x-exp-08:anchor",
-      "wordCount": 186,
-      "avgWordsPerSentence": 16.9,
+      "wordCount": 185,
+      "avgWordsPerSentence": 16.8,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.618,
+      "veryFrequentWordRatio": 0.622,
       "c1GateScore": 35
     },
     {
       "id": "c1x-exp-09:anchor",
-      "wordCount": 182,
-      "avgWordsPerSentence": 18.2,
+      "wordCount": 181,
+      "avgWordsPerSentence": 18.1,
       "c1Markers": 0,
-      "veryFrequentWordRatio": 0.577,
+      "veryFrequentWordRatio": 0.58,
       "c1GateScore": 40
     },
     {
