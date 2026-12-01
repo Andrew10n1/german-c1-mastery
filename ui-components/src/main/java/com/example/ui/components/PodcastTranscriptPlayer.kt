@@ -734,22 +734,68 @@ fun PodcastPlayerCard(
                     // at launch, and it was buried under timeline + slider +
                     // skip row. Controls stay reachable and quiet; the
                     // waveform below remains the episode's shape.
-                    DsGlowButton(
-                        text = when {
-                            isPlaying -> "Pause"
-                            isActive -> "Weiter hören"
-                            else -> "Abspielen"
-                        },
-                        onClick = {
-                            if (!isActive && restoredPositionMs > 0) {
-                                audioController.playPodcastFrom(episode, restoredPositionMs)
-                                onSeekRequested?.invoke(restoredPositionMs)
-                            } else {
-                                audioController.togglePodcastStream(episode)
+                    // 1 Dec 2026 (owner ref 1, player): the primary transport
+                    // is one large centered circular play/pause button with a
+                    // quiet caption, like the reference listening screen —
+                    // the text button becomes the circle. Same click logic,
+                    // same states; caption keeps the label visible and
+                    // TalkBack gets an explicit description.
+                    val playPauseLabel = when {
+                        isPlaying -> "Pause"
+                        isActive -> "Weiter hören"
+                        else -> "Abspielen"
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("podcast_play_pause"),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(76.dp)
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(accent)
+                                .clickable(role = Role.Button) {
+                                    if (!isActive && restoredPositionMs > 0) {
+                                        audioController.playPodcastFrom(episode, restoredPositionMs)
+                                        onSeekRequested?.invoke(restoredPositionMs)
+                                    } else {
+                                        audioController.togglePodcastStream(episode)
+                                    }
+                                }
+                                .semantics { contentDescription = playPauseLabel }
+                                .testTag("podcast_play_pause_circle"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Canvas(modifier = Modifier.size(26.dp)) {
+                                val c = androidx.compose.ui.graphics.Color(
+                                    palette.imprintStageBg.value
+                                )
+                                if (isPlaying) {
+                                    val barW = size.width * 0.22f
+                                    val gap = size.width * 0.18f
+                                    val left = (size.width - 2 * barW - gap) / 2f
+                                    drawRect(c, topLeft = Offset(left, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
+                                    drawRect(c, topLeft = Offset(left + barW + gap, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
+                                } else {
+                                    val path = androidx.compose.ui.graphics.Path().apply {
+                                        moveTo(size.width * 0.18f, size.height * 0.06f)
+                                        lineTo(size.width * 0.86f, size.height * 0.5f)
+                                        lineTo(size.width * 0.18f, size.height * 0.94f)
+                                        close()
+                                    }
+                                    drawPath(path, c)
+                                }
                             }
-                        },
-                        mood = DsMood.PRIMARY
-                    )
+                        }
+                        Text(
+                            text = playPauseLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
                     // Cue boundaries and playhead are real; live bars, when
                     // present, are real Visualizer RMS samples from this session.
                     // The seek Slider below still uses the real controller
