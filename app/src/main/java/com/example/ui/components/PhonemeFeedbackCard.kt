@@ -52,39 +52,12 @@ import com.example.ui.theme.LocalVibePalette
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PhonemeFeedbackVisualCard(
+private fun PhonemeScoreHeader(
     report: GermanPhonemeReport,
-    isCloudAnalyzing: Boolean = false,
-    onSpeakWord: (String) -> Unit,
-    modifier: Modifier = Modifier
+    isCloudAnalyzing: Boolean,
+    scoreColor: androidx.compose.ui.graphics.Color,
+    palette: VibePalette
 ) {
-    val palette = LocalVibePalette.current
-    var selectedWord by remember(report.transcriptAnalyzed) {
-        mutableStateOf<PhonemeWordFeedback?>(
-            report.wordBreakdown.minByOrNull { it.scorePercent ?: Int.MAX_VALUE }
-        )
-    }
-
-    val scoreColor = when {
-        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
-        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 70 -> palette.goldAccent
-        report.overallAccuracyPercent == null -> palette.textSecondary
-        else -> palette.warningRed
-    }
-
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .testTag("phoneme_feedback_card"),
-        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.2.dp, scoreColor.copy(alpha = 0.55f))
-    ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            // Header row: assessment status and measured speech telemetry
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -168,8 +141,16 @@ fun PhonemeFeedbackVisualCard(
                     )
                 }
             }
+}
 
-            // Interactive Word / Phoneme Heatmap Chips
+@Composable
+private fun PhonemeWordHeatmapChips(
+    report: GermanPhonemeReport,
+    selectedWord: PhonemeWordFeedback?,
+    onSelectWord: (PhonemeWordFeedback?) -> Unit,
+    onSpeakWord: (String) -> Unit,
+    palette: VibePalette
+) {
             if (report.wordBreakdown.isNotEmpty()) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -187,7 +168,7 @@ fun PhonemeFeedbackVisualCard(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                 .clickable {
-                                    selectedWord = wf
+                                    onSelectWord(wf)
                                     onSpeakWord(wf.word)
                                 },
                             shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
@@ -269,8 +250,13 @@ fun PhonemeFeedbackVisualCard(
                     }
                 }
             }
+}
 
-            // Compact 5-Category Micro Progress Strip
+@Composable
+private fun PhonemeCategoryStrip(
+    report: GermanPhonemeReport,
+    palette: VibePalette
+) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -322,6 +308,63 @@ fun PhonemeFeedbackVisualCard(
                     }
                 }
             }
+}
+
+@Composable
+fun PhonemeFeedbackVisualCard(
+    report: GermanPhonemeReport,
+    isCloudAnalyzing: Boolean = false,
+    onSpeakWord: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    var selectedWord by remember(report.transcriptAnalyzed) {
+        mutableStateOf<PhonemeWordFeedback?>(
+            report.wordBreakdown.minByOrNull { it.scorePercent ?: Int.MAX_VALUE }
+        )
+    }
+
+    val scoreColor = when {
+        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 84 -> palette.tertiaryAccent
+        report.overallAccuracyPercent != null && report.overallAccuracyPercent >= 70 -> palette.goldAccent
+        report.overallAccuracyPercent == null -> palette.textSecondary
+        else -> palette.warningRed
+    }
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("phoneme_feedback_card"),
+        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
+        color = palette.cardSurface,
+        border = BorderStroke(1.2.dp, scoreColor.copy(alpha = 0.55f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Header row: assessment status and measured speech telemetry
+            PhonemeScoreHeader(
+                report = report,
+                isCloudAnalyzing = isCloudAnalyzing,
+                scoreColor = scoreColor,
+                palette = palette
+            )
+
+            // Interactive Word / Phoneme Heatmap Chips
+            PhonemeWordHeatmapChips(
+                report = report,
+                selectedWord = selectedWord,
+                onSelectWord = { selectedWord = it },
+                onSpeakWord = onSpeakWord,
+                palette = palette
+            )
+
+            // Compact 5-Category Micro Progress Strip
+            PhonemeCategoryStrip(
+                report = report,
+                palette = palette
+            )
 
             if (!report.geminiAudioFeedbackDe.isNullOrBlank()) {
                 Row(
