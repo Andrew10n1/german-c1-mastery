@@ -86,6 +86,37 @@ import com.example.ui.theme.contentColorOnAccent
  * - Automatic phoneme-level German pronunciation diagnostics below each spoken turn
  */
 @Composable
+private fun LiveVoiceConsentDialog(
+    onDismiss: () -> Unit,
+    onConsent: () -> Unit
+) {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text("Sprachaufnahme (§38)") },
+            text = {
+                // 29 Nov 2026 (privacy review, item 9): the dialog used to disclose only local
+                // retention. A Live conversation streams microphone audio to Google Gemini Live
+                // (GeminiLiveVoiceController.kt:774 sendAudioRealtime → GeminiApiClient.kt:365
+                // connectLive, generativelanguage.googleapis.com) for the whole session — the
+                // user must know before consenting. Local retention is a separate setting.
+                Text(
+                    "Für Sprechübungen nutzt die App das Mikrofon. Im Live-Gespräch wird deine Stimme " +
+                        "in Echtzeit an Google Gemini Live übertragen, damit die KI antworten kann — " +
+                        "nur während des Gesprächs. Aufnahmen werden nur nach deiner " +
+                        "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
+                        "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = onConsent) { Text("Zustimmen") }
+            },
+            dismissButton = {
+                TextButton(onClick = onDismiss) { Text("Nicht jetzt") }
+            }
+        )
+}
+
+@Composable
 fun LiveVoiceRoleplayDeck(
     liveController: GeminiLiveVoiceController,
     scenarioContextHint: String? = null,
@@ -166,41 +197,21 @@ fun LiveVoiceRoleplayDeck(
     ).value
 
     if (showConsentDialog) {
-        AlertDialog(
-            onDismissRequest = { showConsentDialog = false },
-            title = { Text("Sprachaufnahme (§38)") },
-            text = {
-                // 29 Nov 2026 (privacy review, item 9): the dialog used to disclose only local
-                // retention. A Live conversation streams microphone audio to Google Gemini Live
-                // (GeminiLiveVoiceController.kt:774 sendAudioRealtime → GeminiApiClient.kt:365
-                // connectLive, generativelanguage.googleapis.com) for the whole session — the
-                // user must know before consenting. Local retention is a separate setting.
-                Text(
-                    "Für Sprechübungen nutzt die App das Mikrofon. Im Live-Gespräch wird deine Stimme " +
-                        "in Echtzeit an Google Gemini Live übertragen, damit die KI antworten kann — " +
-                        "nur während des Gesprächs. Aufnahmen werden nur nach deiner " +
-                        "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
-                        "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    voiceConsent = true
-                    showConsentDialog = false
-                    scope.launch {
-                        // 29 Nov 2026 (consent gate): persist consent BEFORE
-                        // starting anything — the controller re-reads this key
-                        // before connecting, so the write must land first or
-                        // the gate refuses the start.
-                        context.applicationContext.contentDataStore.edit {
-                            it[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] = true
-                        }
-                        permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        LiveVoiceConsentDialog(
+            onDismiss = { showConsentDialog = false },
+            onConsent = {
+                voiceConsent = true
+                showConsentDialog = false
+                scope.launch {
+                    // 29 Nov 2026 (consent gate): persist consent BEFORE
+                    // starting anything — the controller re-reads this key
+                    // before connecting, so the write must land first or
+                    // the gate refuses the start.
+                    context.applicationContext.contentDataStore.edit {
+                        it[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] = true
                     }
-                }) { Text("Zustimmen") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showConsentDialog = false }) { Text("Nicht jetzt") }
+                    permLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                }
             }
         )
     }
