@@ -74,7 +74,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import com.example.data.settings.ReaderPrefs
 import com.example.data.settings.readerDataStore
 import com.example.ui.ArticleReaderUiState
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.CollocationListSection
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.RegisterNoteSection

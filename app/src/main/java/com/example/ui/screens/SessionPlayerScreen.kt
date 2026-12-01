@@ -50,7 +50,7 @@ import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
 import com.example.ui.ds.AnchorWaveformHero

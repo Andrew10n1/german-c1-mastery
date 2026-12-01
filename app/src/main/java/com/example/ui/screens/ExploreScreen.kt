@@ -179,7 +179,7 @@ fun ExploreScreen(
     isSaved: (GermanLearningResource) -> Boolean,
     onToggleCompleted: (GermanLearningResource) -> Unit = {},
     articleReaderState: com.example.ui.ArticleReaderUiState = com.example.ui.ArticleReaderUiState.Idle,
-    wordLookupState: com.example.ui.WordLookupUiState = com.example.ui.WordLookupUiState.Idle,
+    wordLookupState: com.example.ui.components.WordLookupUiState = com.example.ui.components.WordLookupUiState.Idle,
     onOpenArticle: (GermanLearningResource) -> Unit = {},
     onDismissArticle: () -> Unit = {},
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
@@ -673,7 +673,7 @@ fun ExploreScreen(
 @Composable
 private fun ResourceStudyCard(
     resource: GermanLearningResource,
-    wordLookupState: com.example.ui.WordLookupUiState,
+    wordLookupState: com.example.ui.components.WordLookupUiState,
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,

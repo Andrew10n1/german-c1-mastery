@@ -25,7 +25,7 @@ import com.example.data.local.AppDatabase
 import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.LiveResourcePool
 import com.example.data.resource.NativeArticleRepository
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.Dispatchers

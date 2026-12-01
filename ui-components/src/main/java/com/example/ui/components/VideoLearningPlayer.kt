@@ -1,0 +1,1192 @@
+package com.example.ui.components
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.SystemClock
+import android.util.Log
+import android.net.Uri
+import android.view.ViewGroup
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
+import com.example.audio.PublishedTranscriptCue
+import com.example.data.resource.ZdfVideoStreamResolver
+import com.example.data.settings.VideoPlaybackPrefs
+import com.example.data.settings.videoPlaybackDataStore
+import com.example.domain.engine.VideoPlayerState
+import com.example.domain.engine.VideoSourcePolicy
+import com.example.domain.engine.VideoTranscriptIngestion
+import com.example.ui.components.ThemeIcon
+import com.example.ui.icons.AppIcon
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.DsPill
+import com.example.ui.ds.DsShape
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsStateKind
+import com.example.ui.ds.DsStateView
+import com.example.ui.theme.DsArticleTitle
+import com.example.ui.theme.LocalReducedMotion
+import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.Motion
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import coil.compose.AsyncImage
+
+/** How long the on-frame controls stay visible after the last interaction while playing. */
+private const val VIDEO_CONTROLS_AUTO_HIDE_MS = 3_000L
+
+private sealed interface StreamResolution {
+    data object Idle : StreamResolution
+    data object Loading : StreamResolution
+    data object Ready : StreamResolution
+    data class Failed(val reasonDe: String) : StreamResolution
+}
+
+/**
+ * Cinematic, learning-aware video surface. Native playback is used only when a
+ * real publisher stream can be resolved and re-validated against
+ * [VideoSourcePolicy]; otherwise the provider embed or an honest external
+ * fallback is shown. No media availability is fabricated and no WebView is
+ * presented as an in-app player.
+ */
+@Composable
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+fun VideoLearningPlayer(
+    resourceUrl: String,
+    title: String,
+    modifier: Modifier = Modifier,
+    directVideoUrl: String? = null,
+    transcriptOutcome: VideoTranscriptIngestion.StudyOutcome? = null,
+    posterImageUrl: String? = null,
+    posterImageCredit: String? = null,
+    posterHero: DomainHero? = null,
+    onWordTapped: (String, String) -> Unit = { _, _ -> },
+    onOpenOriginal: () -> Unit = {}
+) {
+    val context = LocalContext.current
+    val palette = LocalVibePalette.current
+    val dataStore = context.videoPlaybackDataStore
+    val resourceKey = resourceUrl.ifBlank { title }.ifBlank { "video" }
+
+    var resolution by remember(resourceUrl, directVideoUrl) { mutableStateOf<StreamResolution>(StreamResolution.Idle) }
+    var resolvedUrl by remember(resourceUrl, directVideoUrl) { mutableStateOf(directVideoUrl) }
+    var resolutionTick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(resourceUrl, directVideoUrl, resolutionTick) {
+        val permittedDirect = directVideoUrl?.takeIf { VideoSourcePolicy.isPermittedDirectMedia(it) }
+        if (permittedDirect != null) {
+            resolvedUrl = permittedDirect
+            resolution = StreamResolution.Ready
+        } else if (VideoSourcePolicy.isApprovedPublisherPage(resourceUrl)) {
+            resolution = StreamResolution.Loading
+            ZdfVideoStreamResolver.resolve(resourceUrl).fold(
+                onSuccess = { stream ->
+                    resolvedUrl = stream
+                    resolution = StreamResolution.Ready
+                },
+                onFailure = { error ->
+                    resolution = StreamResolution.Failed(
+                        error.localizedMessage?.takeIf { it.isNotBlank() }
+                            ?: "Stream konnte nicht geladen werden."
+                    )
+                }
+            )
+        } else {
+            resolution = StreamResolution.Idle
+        }
+    }
+
+    val decision = remember(resourceUrl, resolvedUrl) {
+        VideoSourcePolicy.decide(resourceUrl, resolvedUrl)
+    }
+    val captionLabel = transcriptOutcome?.let { VideoSourcePolicy.captionLabel(it) }
+
+    var playerState by remember(decision.playbackUrl) {
+        mutableStateOf(VideoPlayerState.forSource(decision.playbackUrl ?: "external"))
+    }
+    var showFullscreen by rememberSaveable { mutableStateOf(false) }
+    var resumeOnStart by remember { mutableStateOf(false) }
+    var restoredPositionMs by remember(decision.playbackUrl) { mutableStateOf(0L) }
+
+    // P2-11 (29 Nov 2026): the playhead ticks 5x/second while playing. It used
+    // to live on playerState, so every tick recomposed the whole player
+    // subtree (stage, caption, transcript strip, pills). It now lives here
+    // and is passed down as a State<Int> read only where the position is
+    // displayed; playerState.positionMs is updated only on seek / pause /
+    // restore / end (event-driven), so the outer composition stays quiet.
+    val playheadMs = remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(decision.playbackUrl, resourceKey) {
+        restoredPositionMs = VideoPlaybackPrefs.read(dataStore, resourceKey)
+    }
+
+    val player = remember(decision.playbackUrl) {
+        val streamUrl = decision.playbackUrl
+        if (streamUrl == null || decision.mode != VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) null
+        else ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri(streamUrl))
+            addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    when (playbackState) {
+                        Player.STATE_BUFFERING -> playerState = VideoPlayerState.onBuffering(playerState)
+                        Player.STATE_READY -> {
+                            // D-44 (29 Nov 2026): an unset duration (C.TIME_UNSET)
+                            // truncates to 1 ms via toInt() and would clamp the
+                            // carried seek position to 1 ms. Keep the previous
+                            // duration until the player knows the real one.
+                            if (duration != C.TIME_UNSET) {
+                                playerState = VideoPlayerState.withDuration(
+                                    playerState, duration.toInt().coerceAtLeast(0)
+                                )
+                            }
+                        }
+                        Player.STATE_ENDED -> {
+                            playerState = VideoPlayerState.onPause(playerState).copy(positionMs = 0)
+                            playheadMs.intValue = 0
+                        }
+                        else -> Unit
+                    }
+                }
+
+                override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    playerState = if (isPlaying) VideoPlayerState.onPlay(playerState)
+                    else VideoPlayerState.onPause(playerState).copy(
+                        positionMs = currentPosition.toInt().coerceAtLeast(0)
+                    )
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    playerState = VideoPlayerState.onError(
+                        playerState,
+                        "Wiedergabe fehlgeschlagen. Erneut versuchen oder beim Anbieter öffnen."
+                    )
+                }
+            })
+            playWhenReady = false
+            prepare()
+        }
+    }
+
+    LaunchedEffect(player, restoredPositionMs) {
+        if (player != null && restoredPositionMs > 0L && player.currentPosition <= 0L) {
+            player.seekTo(restoredPositionMs)
+            playerState = VideoPlayerState.seek(playerState, restoredPositionMs.toInt())
+            playheadMs.intValue = restoredPositionMs.toInt()
+        }
+    }
+
+    LaunchedEffect(player, playerState.isPlaying, resourceKey, dataStore) {
+        var lastPersistedAt = SystemClock.elapsedRealtime()
+        while (player != null && playerState.isPlaying) {
+            val position = player.currentPosition.coerceAtLeast(0L)
+            if (position.toInt() != playheadMs.intValue) {
+                playheadMs.intValue = position.toInt()
+            }
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastPersistedAt >= 2_000L) {
+                VideoPlaybackPrefs.write(dataStore, resourceKey, position)
+                lastPersistedAt = now
+            }
+            delay(200)
+        }
+    }
+
+    DisposableEffect(player, resourceKey, dataStore) {
+        onDispose {
+            player?.let { active ->
+                persistVideoPosition(dataStore, resourceKey, resumePositionToPersist(active))
+                active.release()
+            }
+        }
+    }
+
+    val lifecycleOwner: LifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, player) {
+        val observer = object : LifecycleEventObserver {
+            override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                when (event) {
+                    Lifecycle.Event.ON_STOP -> {
+                        player?.let { active ->
+                            resumeOnStart = active.isPlaying
+                            persistVideoPosition(dataStore, resourceKey, resumePositionToPersist(active))
+                            active.pause()
+                        }
+                    }
+                    Lifecycle.Event.ON_START -> if (resumeOnStart) {
+                        player?.play()
+                        resumeOnStart = false
+                    }
+                    else -> Unit
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            DsPill(
+                text = when (decision.mode) {
+                    VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
+                    VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
+                    VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
+                },
+                mood = DsMood.SECONDARY
+            )
+            captionLabel?.let { DsPill(text = it, mood = DsMood.NEUTRAL) }
+        }
+
+        when {
+            resolution is StreamResolution.Loading -> {
+                DsCard {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(DsSpace.md),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                        Text("Freigegebenen Stream prüfen …", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    }
+                }
+            }
+            resolution is StreamResolution.Failed -> {
+                if (decision.mode == VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED) {
+                    // Gated owner decision (design-prep 02, diff N1), taken 2026-11-28
+                    // under the user's blanket authorization to complete the work:
+                    // the stream could not be resolved natively, but the page is an
+                    // approved publisher page, so fall back to the provider embed
+                    // instead of a dead end. The embed URL is the already-validated
+                    // approved page URL; PublisherMediaPage.mediaUri re-validates it.
+                    // This WebView path is the provider embed; native controls stay unavailable.
+                    PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 260)
+                    DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true })
+                    Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                } else {
+                    val offline = context.isOffline()
+                    DsStateView(
+                        kind = if (offline) DsStateKind.OFFLINE else DsStateKind.ERROR,
+                        title = if (offline) "Offline" else "Video nicht verfügbar",
+                        body = (resolution as StreamResolution.Failed).reasonDe,
+                        actionLabel = "Erneut versuchen",
+                        onAction = { resolutionTick++ }
+                    )
+                    DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+                }
+            }
+            decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null -> {
+                if (!showFullscreen) {
+                    VideoStage(
+                        player = player,
+                        state = playerState,
+                        playheadMs = playheadMs,
+                        title = title,
+                        modifier = Modifier.fillMaxWidth(),
+                        posterHero = posterHero,
+                        posterImageUrl = posterImageUrl,
+                        posterCredit = posterImageCredit,
+                        onSeek = { ms ->
+                            player.seekTo(ms.toLong())
+                            playerState = VideoPlayerState.seek(playerState, ms)
+                            playheadMs.intValue = ms
+                        },
+                        onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
+                        onCycleSpeed = {
+                            val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
+                            player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                            // B-P1-1 (29 Nov 2026): the label reads state.speedIndex,
+                            // so the state must advance with the player or the
+                            // button shows the old speed forever.
+                            playerState = playerState.copy(speedIndex = next)
+                        },
+                        onRetry = {
+                            decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
+                                player.clearMediaItems()
+                                player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
+                                player.prepare()
+                                // P2-23 (29 Nov 2026): prepare() alone leaves the
+                                // player paused, so a retry read as "still broken".
+                                player.play()
+                            }
+                            playerState = VideoPlayerState.onRecovered(playerState)
+                        },
+                        onFullscreen = { showFullscreen = true }
+                    )
+                    playerState.errorMessage?.let {
+                        Text(
+                            it,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.padding(horizontal = DsSpace.md)
+                        )
+                    }
+                    ActiveCaption(
+                        outcome = transcriptOutcome,
+                        positionMs = playerState.positionMs,
+                        playheadMs = playheadMs,
+                        onWordTapped = onWordTapped
+                    )
+                }
+            }
+            else -> {
+                VideoFallbackCover(
+                    title = title,
+                    imageUrl = posterImageUrl,
+                    imageCredit = posterImageCredit,
+                    hero = posterHero,
+                    modifier = Modifier.testTag("video_fallback_cover")
+                )
+                Text(decision.reasonDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+            }
+        }
+
+        val served = transcriptOutcome as? VideoTranscriptIngestion.StudyOutcome.Served
+        if (served != null) {
+            TranscriptStrip(
+                cues = served.study.transcript.cues,
+                positionMs = playerState.positionMs,
+                playheadMs = playheadMs,
+                canSeek = decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null,
+                onSeek = { ms ->
+                    player?.seekTo(ms.toLong())
+                    playerState = VideoPlayerState.seek(playerState, ms)
+                    playheadMs.intValue = ms
+                },
+                onWordTapped = onWordTapped
+            )
+        } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
+            Text(
+                transcriptOutcome.reasonDe,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(horizontal = DsSpace.md)
+            )
+        }
+    }
+
+    if (showFullscreen) {
+        Dialog(
+            onDismissRequest = { showFullscreen = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true, dismissOnClickOutside = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .padding(8.dp)
+                    .testTag("video_theatre")
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    if (decision.mode == VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT && player != null) {
+                        VideoStage(
+                            player = player,
+                            state = playerState.copy(isFullscreen = true),
+                            playheadMs = playheadMs,
+                            title = title,
+                            modifier = Modifier.fillMaxWidth(),
+                            posterHero = posterHero,
+                            posterImageUrl = posterImageUrl,
+                            posterCredit = posterImageCredit,
+                            onSeek = { ms ->
+                                player.seekTo(ms.toLong())
+                                playerState = VideoPlayerState.seek(playerState, ms)
+                                playheadMs.intValue = ms
+                            },
+                            onTogglePlay = { if (playerState.isPlaying) player.pause() else player.play() },
+                            onCycleSpeed = {
+                                val next = VideoPlayerState.nextSpeedIndex(playerState.speedIndex)
+                                player.playbackParameters = PlaybackParameters(VideoPlayerState.speedAt(next))
+                                // B-P1-1 (29 Nov 2026): the label reads state.speedIndex,
+                                // so the state must advance with the player or the
+                                // button shows the old speed forever.
+                                playerState = playerState.copy(speedIndex = next)
+                            },
+                            onRetry = {
+                                decision.playbackUrl.orEmpty().takeIf { it.isNotBlank() }?.let { stream ->
+                                    player.clearMediaItems()
+                                    player.setMediaItem(MediaItem.fromUri(Uri.parse(stream)))
+                                    player.prepare()
+                                    // P2-23 (29 Nov 2026): prepare() alone leaves the
+                                    // player paused, so a retry read as "still broken".
+                                    player.play()
+                                }
+                                playerState = VideoPlayerState.onRecovered(playerState)
+                            },
+                            onFullscreen = { showFullscreen = false },
+                            fullscreenExit = true
+                        )
+                        playerState.errorMessage?.let {
+                            Text(
+                                it,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                modifier = Modifier.padding(horizontal = DsSpace.md)
+                            )
+                        }
+                        ActiveCaption(
+                            outcome = transcriptOutcome,
+                            positionMs = playerState.positionMs,
+                            playheadMs = playheadMs,
+                            onWordTapped = onWordTapped
+                        )
+                    } else {
+                        PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 520)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Keeps an unavailable/external source visually intentional without claiming
+ *  that an image is part of the video. Only publisher-credited images or the
+ *  resource's curated, credited topic hero are shown. */
+@Composable
+private fun VideoFallbackCover(
+    title: String,
+    imageUrl: String?,
+    imageCredit: String?,
+    hero: DomainHero?,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    val hasCreditedSourceImage = !imageUrl.isNullOrBlank() && !imageCredit.isNullOrBlank()
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(232.dp)
+            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+            // No token exists for this warm no-photo gradient (28 Nov 2026,
+            // worker A — reviewed, deliberately unchanged).
+            .background(Brush.linearGradient(listOf(Color(0xFF17191E), Color(0xFF29231B))))
+    ) {
+        when {
+            hasCreditedSourceImage -> AsyncImage(
+                model = imageUrl,
+                contentDescription = "Vorschaubild zum Video: $title",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            hero != null -> Image(
+                painter = painterResource(hero.resId),
+                contentDescription = "Themenbild: $title",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            else -> {
+                Text(
+                    text = "VIDEO",
+                    style = MaterialTheme.typography.displayLarge.copy(
+                        color = palette.primaryAccent.copy(alpha = 0.28f),
+                        letterSpacing = 8.sp
+                    ),
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+        }
+        Box(
+            Modifier.fillMaxSize().drawWithContent {
+                drawContent()
+                drawRect(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.06f),
+                        0.25f to Color.Black.copy(alpha = 0.30f),
+                        0.50f to Color.Black.copy(alpha = 0.55f),
+                        1f to Color.Black.copy(alpha = 0.90f)
+                    )
+                )
+            }
+        )
+        val credit = when {
+            hasCreditedSourceImage -> "Bild: $imageCredit"
+            hero != null -> hero.credit
+            else -> null
+        }
+        credit?.let {
+            ImageCredit(
+                credit = it,
+                compact = true,
+                modifier = Modifier.align(Alignment.TopEnd).padding(10.dp)
+            )
+        }
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            // Kicker on an opaque pill, as in ArticleOpeningStage: amber text on
+            // the photo needs scrim >= 0.73 where it sits; the pill is 8.77:1.
+            Text(
+                "VIDEO · BEIM ANBIETER",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.onPrimaryAccent,
+                modifier = Modifier
+                    .background(
+                        color = palette.primaryAccent,
+                        shape = DsShape.pill
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            )
+            Text(
+                title,
+                style = DsArticleTitle.copy(color = Color.White),
+                maxLines = 2
+            )
+        }
+    }
+}
+
+@Composable
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+private fun VideoStage(
+    player: ExoPlayer,
+    state: VideoPlayerState,
+    playheadMs: State<Int>? = null,
+    title: String,
+    modifier: Modifier = Modifier,
+    posterHero: DomainHero? = null,
+    posterImageUrl: String? = null,
+    posterCredit: String? = null,
+    onSeek: (Int) -> Unit,
+    onTogglePlay: () -> Unit,
+    onCycleSpeed: () -> Unit,
+    onRetry: () -> Unit,
+    onFullscreen: () -> Unit,
+    fullscreenExit: Boolean = false
+) {
+    val viewRef = remember { mutableStateOf<PlayerView?>(null) }
+    val reducedMotion = LocalReducedMotion.current
+    DisposableEffect(player) {
+        onDispose {
+            viewRef.value?.player = null
+            viewRef.value = null
+        }
+    }
+    // The publisher stream carries no artwork metadata, so the topic photograph holds
+    // the frame until real pixels arrive and hands over the moment playback starts.
+    val playing = state.isPlaying || (playheadMs?.value ?: state.positionMs) > 0
+    val posterAlpha by animateFloatAsState(
+        targetValue = if (playing) 0f else 1f,
+        animationSpec = if (reducedMotion) snap() else tween(durationMillis = 280),
+        label = "video_poster_alpha"
+    )
+    // On-frame controls: visible on entry, hidden ~3 s after the last interaction
+    // while playing. Any interaction (tap, seek, speed, fullscreen, focus) shows
+    // them again and restarts the timer. Paused / buffering / error keeps them
+    // visible. Under reduced motion there is no auto-hide: the user hides them
+    // by tapping the frame. Same LaunchedEffect + delay primitive as the
+    // position-persistence loop above; no new animation framework.
+    var controlsVisible by remember { mutableStateOf(true) }
+    var controlsInteractionTick by remember { mutableIntStateOf(0) }
+    val onControlsInteracted: () -> Unit = {
+        controlsVisible = true
+        controlsInteractionTick++
+    }
+    LaunchedEffect(controlsVisible, state.isPlaying, controlsInteractionTick, state.errorMessage) {
+        if (!controlsVisible || !state.isPlaying || state.errorMessage != null) return@LaunchedEffect
+        if (reducedMotion) return@LaunchedEffect
+        delay(VIDEO_CONTROLS_AUTO_HIDE_MS)
+        controlsVisible = false
+    }
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (state.isFullscreen) Modifier.height(520.dp) else Modifier.aspectRatio(16f / 9f))
+            .clip(MaterialTheme.shapes.medium)
+            .background(Color.Black)
+            .testTag("video_stage")
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = {
+                    controlsVisible = !controlsVisible
+                    if (controlsVisible) controlsInteractionTick++
+                })
+            }
+            .semantics {
+                contentDescription = "Videoplayer: $title"
+                onClick(
+                    label = if (controlsVisible) "Steuerungen ausblenden" else "Steuerungen anzeigen"
+                ) {
+                    controlsVisible = !controlsVisible
+                    if (controlsVisible) controlsInteractionTick++
+                    true
+                }
+            }
+    ) {
+        VideoPosterFrame(
+            hero = posterHero,
+            title = title,
+            imageUrl = posterImageUrl,
+            credit = posterCredit,
+            alpha = posterAlpha,
+            modifier = Modifier.fillMaxSize()
+        )
+        AndroidView(
+            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = 1f - posterAlpha },
+            factory = { ctx ->
+                val view = PlayerView(ctx)
+                view.useController = false
+                view.layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                view.player = player
+                viewRef.value = view
+                view
+            },
+            update = { view -> if (view.player != player) view.player = player }
+        )
+        // G2b (29 Nov 2026, lane C): while the overlay is visible the
+        // buffering ring lives on the play/pause button itself
+        // (VideoOverlayControls), so the standalone spinner only covers
+        // rebuffering with hidden controls — never two spinners at once.
+        if (state.isBuffering && !controlsVisible) {
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.Center),
+                color = LocalVibePalette.current.primaryAccent
+            )
+        }
+        AnimatedVisibility(
+            visible = controlsVisible,
+            enter = fadeIn(
+                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+            ),
+            exit = fadeOut(
+                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+            ),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            VideoOverlayControls(
+                state = state,
+                playheadMs = playheadMs,
+                playing = playing,
+                title = title,
+                sourceLine = posterCredit ?: posterHero?.credit,
+                onSeek = onSeek,
+                onTogglePlay = onTogglePlay,
+                onCycleSpeed = onCycleSpeed,
+                onRetry = onRetry,
+                onFullscreen = onFullscreen,
+                onControlsInteracted = onControlsInteracted,
+                fullscreenExit = fullscreenExit
+            )
+        }
+    }
+}
+
+@Composable
+private fun VideoPosterFrame(
+    hero: DomainHero?,
+    title: String,
+    imageUrl: String?,
+    credit: String?,
+    alpha: Float,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = modifier
+            .graphicsLayer { this.alpha = alpha }
+            .testTag("video_poster")
+    ) {
+        when {
+            hero != null -> Image(
+                painter = painterResource(hero.resId),
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            !imageUrl.isNullOrBlank() -> AsyncImage(
+                model = imageUrl,
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            else -> Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Brush.verticalGradient(listOf(palette.canvasBg, Color.Black)))
+            )
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.20f),
+                        0.40f to Color.Black.copy(alpha = 0.30f),
+                        0.70f to Color.Black.copy(alpha = 0.75f),
+                        1f to Color.Black.copy(alpha = 0.88f)
+                    )
+                )
+        )
+        Column(
+            modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                "THEMENBILD",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.primaryAccent
+            )
+            val creditLine = credit ?: hero?.credit
+            if (!creditLine.isNullOrBlank()) {
+                Text(
+                    creditLine,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.78f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun VideoOverlayControls(
+    state: VideoPlayerState,
+    playheadMs: State<Int>? = null,
+    playing: Boolean,
+    /** Quiet on-frame title; blank hides the title row (source-compatible default). */
+    title: String = "",
+    /** Quiet on-frame source (poster credit); null hides the source line. */
+    sourceLine: String? = null,
+    onSeek: (Int) -> Unit,
+    onTogglePlay: () -> Unit,
+    onCycleSpeed: () -> Unit,
+    onRetry: () -> Unit,
+    onFullscreen: () -> Unit,
+    onControlsInteracted: () -> Unit,
+    fullscreenExit: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    val speedLabel = formatSpeedLabel(VideoPlayerState.speedAt(state.speedIndex))
+    // P2-11: the ticking playhead is read here (seek bar / time label) and
+    // nowhere else in the overlay, so only this subtree recomposes per tick.
+    val positionMs = playheadMs?.value ?: state.positionMs
+    Box(modifier = modifier.fillMaxSize()) {
+        // Quiet title + source, on the frame and auto-hiding with the rest
+        // of the overlay (§3.4): present, never competing with the picture.
+        // The top scrim is legibility only — it lets the title sit on the
+        // picture and fades to nothing, like the bottom control scrim.
+        if (title.isNotBlank()) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Black.copy(alpha = 0.55f),
+                            1f to Color.Transparent
+                        )
+                    )
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("video_title")
+                )
+                if (!sourceLine.isNullOrBlank()) {
+                    Text(
+                        text = sourceLine,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White.copy(alpha = 0.78f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.testTag("video_source")
+                    )
+                }
+            }
+        }
+        // G2b (29 Nov 2026, lane C): the play/pause button is always
+        // composed — including while buffering. The old `if (!isBuffering)`
+        // gate removed the only way to start playback exactly while the
+        // stream was still loading: the device tests wait for
+        // "Native Wiedergabe" (shown the moment the stream resolves) and
+        // click immediately, landing in the buffering window where no
+        // `video_play_pause` node existed. Tapping while buffering calls
+        // player.play() (playWhenReady), so playback starts the moment the
+        // stream is ready; while buffering the button carries a progress
+        // ring instead of being replaced by a spinner.
+        Box(
+            modifier = Modifier.align(Alignment.Center),
+            contentAlignment = Alignment.Center
+        ) {
+            if (state.isBuffering) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(76.dp),
+                    color = LocalVibePalette.current.primaryAccent
+                )
+            }
+            VideoOverlayButton(
+                icon = if (state.isPlaying) AppIcon.PAUSE else AppIcon.PLAY,
+                contentDescription = if (state.isPlaying) "Pause" else "Abspielen",
+                onClick = { onControlsInteracted(); onTogglePlay() },
+                onFocusGained = onControlsInteracted,
+                size = 64.dp,
+                modifier = Modifier.testTag("video_play_pause")
+            )
+        }
+        // Bottom zone only once the poster has handed over (playing): before
+        // the first play it would sit on top of the poster's THEMENBILD /
+        // credit lines. After playback ends the poster returns and the zone
+        // hides again; replay is one tap on the centre button. An error
+        // keeps the zone visible so retry stays reachable.
+        if (playing || state.errorMessage != null) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.72f)
+                        )
+                    )
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Slider(
+                    value = positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
+                    onValueChange = { target ->
+                        onControlsInteracted()
+                        onSeek(target.toInt().coerceIn(0, state.durationMs))
+                    },
+                    valueRange = 0f..state.durationMs.coerceAtLeast(1).toFloat(),
+                    enabled = state.durationMs > 0 && state.errorMessage == null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onFocusChanged { if (it.hasFocus) onControlsInteracted() }
+                        .testTag("video_seek")
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "${formatVideoTime(positionMs)} / ${formatVideoTime(state.durationMs)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.testTag("video_elapsed")
+                    )
+                    Spacer(Modifier.weight(1f))
+                    if (state.errorMessage != null) {
+                        VideoOverlayTextButton(
+                            text = "Erneut",
+                            contentDescription = "Erneut versuchen",
+                            onClick = { onControlsInteracted(); onRetry() },
+                            onFocusGained = onControlsInteracted,
+                            modifier = Modifier.testTag("video_retry")
+                        )
+                    }
+                    VideoOverlayTextButton(
+                        text = speedLabel,
+                        contentDescription = "Tempo $speedLabel, tippen für nächstes Tempo",
+                        onClick = { onControlsInteracted(); onCycleSpeed() },
+                        onFocusGained = onControlsInteracted,
+                        modifier = Modifier.testTag("video_speed")
+                    )
+                    VideoOverlayButton(
+                        icon = if (fullscreenExit) AppIcon.FULLSCREEN_EXIT else AppIcon.FULLSCREEN,
+                        contentDescription = if (fullscreenExit) "Vollbild schließen" else "Vollbild",
+                        onClick = { onControlsInteracted(); onFullscreen() },
+                        onFocusGained = onControlsInteracted,
+                        size = 48.dp,
+                        modifier = Modifier.testTag("video_fullscreen")
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Round on-frame icon button: white glyph on a dark disc, 48 dp minimum. */
+@Composable
+private fun VideoOverlayButton(
+    icon: AppIcon,
+    contentDescription: String,
+    onClick: () -> Unit,
+    onFocusGained: () -> Unit,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.45f))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .onFocusChanged { if (it.hasFocus) onFocusGained() },
+        contentAlignment = Alignment.Center
+    ) {
+        ThemeIcon(icon = icon, size = size * 0.5f, tint = Color.White)
+    }
+}
+
+/** Small on-frame text button (speed, retry): same 48 dp target, no chrome. */
+@Composable
+private fun VideoOverlayTextButton(
+    text: String,
+    contentDescription: String,
+    onClick: () -> Unit,
+    onFocusGained: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .onFocusChanged { if (it.hasFocus) onFocusGained() }
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White,
+            maxLines = 1,
+            softWrap = false
+        )
+    }
+}
+
+/**
+ * Speed label for the German UI, shared with the podcast player (P2-25,
+ * 29 Nov 2026): one formatter, one locale, no drift between players.
+ * German decimal comma ("0,75×", "1,25×"); whole speeds stay short ("1×").
+ */
+fun formatSpeedLabel(speed: Float): String {
+    val text = "%.2f".format(java.util.Locale.GERMANY, speed).trimEnd('0').trimEnd(',')
+    return "${text}×"
+}
+
+private fun formatVideoTime(ms: Int): String {
+    val seconds = (ms / 1000).coerceAtLeast(0)
+    return "%d:%02d".format(java.util.Locale.US, seconds / 60, seconds % 60)
+}
+
+@Composable
+private fun ActiveCaption(
+    outcome: VideoTranscriptIngestion.StudyOutcome?,
+    positionMs: Int,
+    playheadMs: State<Int>? = null,
+    onWordTapped: (String, String) -> Unit
+) {
+    val served = outcome as? VideoTranscriptIngestion.StudyOutcome.Served ?: return
+    val position = playheadMs?.value ?: positionMs
+    val cue = served.study.transcript.cues.firstOrNull { activeCue(it.startMs, it.endMs, position) } ?: return
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            // 28 Nov 2026 (worker A): the old `#101214` was a stale spec-era
+            // canvas hex; the caption background is the canvasBg token at
+            // 0.8 alpha (near-black either way; the text is textPrimary).
+            .background(palette.canvasBg.copy(alpha = 0.8f))
+            .padding(DsSpace.md)
+            .testTag("video_active_caption")
+    ) {
+        TappableGermanText(text = cue.text, onWordTapped = onWordTapped, color = palette.textPrimary)
+    }
+}
+
+@Composable
+private fun TranscriptStrip(
+    cues: List<PublishedTranscriptCue>,
+    positionMs: Int,
+    playheadMs: State<Int>? = null,
+    canSeek: Boolean,
+    onSeek: (Int) -> Unit,
+    onWordTapped: (String, String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    DsCard {
+        Text(
+            "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.primaryAccent
+        )
+        cues.forEach { cue ->
+            // B-P1-2 (29 Nov 2026): the cue Row used to be clickable for seek
+            // while the word text inside it also fired onWordTapped — one tap
+            // sought the video AND opened the word sheet. Seek now lives only
+            // on the timestamp (explicit affordance, as in the podcast
+            // transcript); tapping a word only looks the word up.
+            // P2-11: the active cue reads the ticking playhead here.
+            val active = activeCue(cue.startMs, cue.endMs, playheadMs?.value ?: positionMs)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    // No token exists for the active-cue tint (28 Nov 2026,
+                    // worker A — reviewed, deliberately unchanged).
+                    .background(if (active) Color(0x22212A1F) else Color.Transparent)
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                cue.startMs?.let { ms ->
+                    Box(
+                        modifier = Modifier
+                            .clickable(enabled = canSeek) { onSeek(ms.toInt()) }
+                            .semantics {
+                                contentDescription = "Zu ${formatVideoTime(ms.toInt())} springen"
+                                role = Role.Button
+                            }
+                    ) {
+                        Text(
+                            formatVideoTime(ms.toInt()),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (active) palette.primaryAccent else palette.textSecondary
+                        )
+                    }
+                }
+                TappableGermanText(
+                    text = cue.text,
+                    onWordTapped = onWordTapped,
+                    color = if (active) palette.textPrimary else palette.textSecondary,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    }
+}
+
+private fun activeCue(startMs: Long?, endMs: Long?, positionMs: Int): Boolean =
+    startMs != null && endMs != null && positionMs >= startMs && positionMs < endMs
+
+private fun Context.isOffline(): Boolean {
+    val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+    val network = manager.activeNetwork ?: return true
+    return manager.getNetworkCapabilities(network)
+        ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) != true
+}
+
+
+/**
+ * Final playback writes must outlive the composable scope: onDispose is exactly
+ * when rememberCoroutineScope is cancelled. Periodic checkpoints while playing
+ * reduce the amount of progress that can be lost if the process is killed.
+ *
+ * P2-10 (29 Nov 2026): the writes run on one shared scope (SupervisorJob +
+ * IO) instead of a fresh `CoroutineScope(Dispatchers.IO)` per call — the old
+ * pattern leaked an uncancelled scope per persist.
+ */
+private val videoPersistScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+/**
+ * D-12 (29 Nov 2026): the resume position to persist for a player. A finished
+ * video must not resume at its end: when playback ended, or the position is
+ * within one second of the (known) duration, persist 0 so the next open
+ * starts from the beginning.
+ */
+private fun resumePositionToPersist(player: Player): Long {
+    val position = player.currentPosition.coerceAtLeast(0L)
+    if (player.playbackState == Player.STATE_ENDED) return 0L
+    val duration = player.duration
+    if (duration != C.TIME_UNSET && duration > 0 && position >= duration - 1_000L) return 0L
+    return position
+}
+
+private fun persistVideoPosition(
+    dataStore: androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>,
+    resourceKey: String,
+    positionMs: Long
+) {
+    videoPersistScope.launch {
+        try {
+            VideoPlaybackPrefs.write(dataStore, resourceKey, positionMs)
+        } catch (error: Exception) {
+            Log.w("VideoLearningPlayer", "Unable to persist video playback position", error)
+        }
+    }
+}
