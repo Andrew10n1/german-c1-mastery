@@ -40,7 +40,7 @@ data class GeminiSpeechTurn(
 )
 
 object GeminiApiClient {
-    const val TEXT_MODEL = "gemini-3.8-flash"
+    const val TEXT_MODEL = GEMINI_TEXT_MODEL
     const val TEXT_MODEL_FALLBACK = "gemini-3.5-flash"
     const val LIVE_MODEL = "gemini-3.8-live"
     const val TTS_MODEL = "gemini-3.8-flash-tts"

@@ -206,6 +206,8 @@ dependencies {
   implementation(project(":core-model"))
   implementation(project(":core-diagnostics"))
   implementation(project(":data-local"))
+  implementation(project(":data-resource-api"))
+  implementation(project(":ai-api"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
