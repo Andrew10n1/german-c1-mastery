@@ -1049,7 +1049,9 @@ class MainViewModel internal constructor(
             ?: return
         try {
             val interests = _contentInterests.value
-            val epochDay = java.time.LocalDate.now(java.time.ZoneId.systemDefault()).toEpochDay()
+            val epochDay = System.currentTimeMillis().let { now ->
+                Math.floorDiv(now + java.util.TimeZone.getDefault().getOffset(now), 86_400_000L)
+            }
             var validatedResourceId: String? = null
             var validatedBody: String? = null
             var validatedWasCached = false

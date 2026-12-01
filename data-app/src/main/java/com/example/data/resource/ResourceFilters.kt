@@ -1,9 +1,9 @@
 package com.example.data.resource
 
 import com.example.domain.model.C1SkillDomain
-import java.time.LocalDate
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 
 /**
  * §12.2 Entdecken content filters. A single value object keeps the filter set
@@ -90,15 +90,38 @@ data class ResourceFilters(
             val raw = publishedAt?.trim().orEmpty()
             if (raw.isEmpty()) return false
             val epochDay = parsePublishedAtDay(raw) ?: return false
-            val ageDays = LocalDate.now().toEpochDay() - epochDay
+            val ageDays = localEpochDayNow() - epochDay
             return ageDays in 0..NEW_WINDOW_DAYS
         }
 
+        private const val DAY_MS = 86_400_000L
+
+        /** Today's local calendar date as an epoch day (API-24-safe: no java.time). */
+        private fun localEpochDayNow(): Long {
+            val now = System.currentTimeMillis()
+            return Math.floorDiv(now + TimeZone.getDefault().getOffset(now), DAY_MS)
+        }
+
+        private val PUBLISHED_PATTERNS = listOf(
+            "EEE, dd MMM yyyy HH:mm:ss Z",
+            "EEE, dd MMM yyyy HH:mm:ss zzz",
+            "yyyy-MM-dd'T'HH:mm:ssXXX",
+            "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+            "yyyy-MM-dd"
+        )
+
         /** Lenient parse of the raw RSS pubDate / ISO date strings the feeds ship. */
         private fun parsePublishedAtDay(raw: String): Long? {
-            runCatching { ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toLocalDate().toEpochDay() }.getOrNull()?.let { return it }
-            runCatching { ZonedDateTime.parse(raw, DateTimeFormatter.ISO_OFFSET_DATE_TIME).toLocalDate().toEpochDay() }.getOrNull()?.let { return it }
-            runCatching { LocalDate.parse(raw, DateTimeFormatter.ISO_LOCAL_DATE).toEpochDay() }.getOrNull()?.let { return it }
+            for (pattern in PUBLISHED_PATTERNS) {
+                val millis = runCatching {
+                    SimpleDateFormat(pattern, Locale.US).apply {
+                        isLenient = false
+                        // Date-only strings carry no zone: read them as that calendar day.
+                        if (pattern == "yyyy-MM-dd") timeZone = TimeZone.getTimeZone("UTC")
+                    }.parse(raw)?.time
+                }.getOrNull() ?: continue
+                return Math.floorDiv(millis, DAY_MS)
+            }
             return null
         }
     }

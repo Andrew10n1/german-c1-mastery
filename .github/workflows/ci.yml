@@ -333,7 +333,7 @@ jobs:
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
       - name: Run Android lint
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache lintDebug
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache lintDebug --continue
 
       - name: Generate failure diagnosis
         if: always()
@@ -355,6 +355,7 @@ jobs:
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
+            '*/build/reports/lint-results-debug.xml'
           if-no-files-found: warn
 
   benchmark:
