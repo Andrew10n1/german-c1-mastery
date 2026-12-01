@@ -10,6 +10,7 @@ import com.example.ui.screens.exploreCategoryFor
 import com.example.ui.screens.filterForExploreTab
 import com.example.ui.screens.sourceTagLabelDe
 import com.example.ui.screens.exploreInterestScore
+import com.example.ui.screens.estimateReadingTimeMinutes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -49,6 +50,16 @@ class ExploreTabsTest {
         assertEquals(1, exploreInterestScore(item, setOf("Künst")))
         assertEquals(0, exploreInterestScore(item, setOf("Sport")))
     }
+    @Test fun readingTimeEstimatorRoundsUpAt200WordsAndClampsToOneMinute() {
+        assertEquals(1, estimateReadingTimeMinutes(""))
+        assertEquals(1, estimateReadingTimeMinutes(" \n\t "))
+        assertEquals(1, estimateReadingTimeMinutes(List(199) { "Wort" }.joinToString(" ")))
+        assertEquals(1, estimateReadingTimeMinutes(List(200) { "Wort" }.joinToString(" ")))
+        assertEquals(2, estimateReadingTimeMinutes(List(201) { "Wort" }.joinToString(" ")))
+        assertEquals(2, estimateReadingTimeMinutes(List(400) { "Wort" }.joinToString(" ")))
+        assertEquals(3, estimateReadingTimeMinutes(List(401) { "Wort" }.joinToString(" ")))
+    }
+
     @Test fun completedTabShowsOnlyCompletedAcrossFormats() {
         assertEquals(listOf("b", "p"), names(ExploreTab.ABGESCHLOSSEN))
     }
