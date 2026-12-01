@@ -94,52 +94,16 @@ import com.example.ui.theme.SpectralReadingFamily
  * `pillar.shortLabel`, both repo strings.
  */
 @Composable
-fun AiTrainingScreen(
+@Composable
+private fun AiTrainingDrillSection(
     drillGenState: DrillGenUiState,
-    tutorState: TutorStreamUiState,
     arenaState: ArenaUiState,
     onGenerateDrills: () -> Unit,
-    onAskCoach: (String) -> Unit,
     onSelectArenaOption: (Int) -> Unit,
     onSubmitArenaAnswer: () -> Unit,
     onAdvanceArena: () -> Unit,
-    onExit: () -> Unit,
-    modifier: Modifier = Modifier,
+    palette: VibePalette
 ) {
-    val palette = LocalVibePalette.current
-    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure,
-    // section rhythm and ambient backdrop like the other hub screens. The
-    // kicker keeps the "KI-TRAINING" label the interaction tests assert.
-    DsScreen(modifier = modifier) {
-        // (KI-Training, 29 Nov 2026 — device feedback.) The back control
-        // was a bare centred word at the bottom of the screen
-        // (DsGhostAction is text-only). Proper back control: arrow +
-        // label, top-left, same pattern as the study card; the bottom
-        // ghost is deleted. (Entdecken resources lane; kept by TRAIN.)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            DsIconAction(
-                icon = AppIcon.CHEVRON_LEFT,
-                contentDescription = "Zurück",
-                onClick = onExit,
-                size = 44.dp
-            )
-            Text(
-                text = "Zurück",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textPrimary
-            )
-        }
-
-        DsScreenHeader(
-            kicker = "KI-Training",
-            title = "Trainiere deine Fehler."
-        )
-
-        // ---- AI drills ----
-        // No card: one open section, the German prompt as the focal element.
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             DsSectionHeader(title = "KI-DRILLS ZU DEINEN FEHLERN")
             // Generation status drives the section; the quiz itself comes from arenaState
@@ -288,6 +252,14 @@ fun AiTrainingScreen(
         // question to answer, not a lecture in a bubble — and the input
         // beneath it is the learner's answer, not a chat box. The state
         // holds one turn only, so nothing scrolls away into a history.
+}
+
+@Composable
+private fun AiTrainingTutorSection(
+    tutorState: TutorStreamUiState,
+    onAskCoach: (String) -> Unit,
+    palette: VibePalette
+) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             DsSectionHeader(title = "FRAG DEN COACH")
             when (val t = tutorState) {
@@ -345,6 +317,68 @@ fun AiTrainingScreen(
                 enabled = question.isNotBlank()
             )
         }
+}
+
+fun AiTrainingScreen(
+    drillGenState: DrillGenUiState,
+    tutorState: TutorStreamUiState,
+    arenaState: ArenaUiState,
+    onGenerateDrills: () -> Unit,
+    onAskCoach: (String) -> Unit,
+    onSelectArenaOption: (Int) -> Unit,
+    onSubmitArenaAnswer: () -> Unit,
+    onAdvanceArena: () -> Unit,
+    onExit: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = LocalVibePalette.current
+    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure,
+    // section rhythm and ambient backdrop like the other hub screens. The
+    // kicker keeps the "KI-TRAINING" label the interaction tests assert.
+    DsScreen(modifier = modifier) {
+        // (KI-Training, 29 Nov 2026 — device feedback.) The back control
+        // was a bare centred word at the bottom of the screen
+        // (DsGhostAction is text-only). Proper back control: arrow +
+        // label, top-left, same pattern as the study card; the bottom
+        // ghost is deleted. (Entdecken resources lane; kept by TRAIN.)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DsIconAction(
+                icon = AppIcon.CHEVRON_LEFT,
+                contentDescription = "Zurück",
+                onClick = onExit,
+                size = 44.dp
+            )
+            Text(
+                text = "Zurück",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.textPrimary
+            )
+        }
+
+        DsScreenHeader(
+            kicker = "KI-Training",
+            title = "Trainiere deine Fehler."
+        )
+
+        // ---- AI drills ----
+        // No card: one open section, the German prompt as the focal element.
+        AiTrainingDrillSection(
+            drillGenState = drillGenState,
+            arenaState = arenaState,
+            onGenerateDrills = onGenerateDrills,
+            onSelectArenaOption = onSelectArenaOption,
+            onSubmitArenaAnswer = onSubmitArenaAnswer,
+            onAdvanceArena = onAdvanceArena,
+            palette = palette
+        )
+        AiTrainingTutorSection(
+            tutorState = tutorState,
+            onAskCoach = onAskCoach,
+            palette = palette
+        )
     }
 }
 
