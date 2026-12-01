@@ -87,7 +87,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was versteht der Text unter einem fundamentalen Attributionsfehler?",
           "options": [
             "Eigene Schwächen werden entschuldigt, eigene Erfolge der Leistung zugeschrieben",
@@ -99,7 +99,7 @@
           "explanationDe": "Für Schwächen suchen wir Entschuldigungen, Erfolge wiederum schreiben wir der eigenen Leistung zu."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele der Lehrkräfte an der erwähnten US-Schule hielten sich für überdurchschnittlich gut?",
           "options": [
             "Etwa die Hälfte",
@@ -111,7 +111,7 @@
           "explanationDe": "Der Text nennt eine Zahl über 90 Prozent."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann überschätzen Menschen ihr Wissen laut Dunning-Kruger-Effekt besonders?",
           "options": [
             "Wenn sie Experten auf dem Gebiet sind",
@@ -212,7 +212,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum hält Thomas Adamec die Sprache für entscheidend?",
           "options": [
             "Weil ohne Kommunikation keine Arbeitsanweisung möglich ist",
@@ -224,7 +224,7 @@
           "explanationDe": "Er sagt, ohne Kommunikation könne keine Arbeitsanweisung erfolgen."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Welches Mindestniveau empfiehlt Adamec, bevor man sich einen Job sucht?",
           "options": [
             "A1",
@@ -236,7 +236,7 @@
           "explanationDe": "Er nennt A2."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie hat sich Mikael Moradzahdeh auf seine Ausbildung vorbereitet?",
           "options": [
             "Er hat ein 950-seitiges Deutschbuch mit Fachbegriffen durchgearbeitet",
@@ -337,7 +337,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Wozu sollen Hersteller laut Gesetzentwurf verpflichtet werden?",
           "options": [
             "Geräte mehrere Jahre zu angemessenem Preis zu reparieren und Ersatzteile vorrätig zu halten",
@@ -349,7 +349,7 @@
           "explanationDe": "Das steht im ersten Absatz."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie lange gilt die Reparaturpflicht für Smartphones mindestens?",
           "options": [
             "Zwei Jahre",
@@ -361,7 +361,7 @@
           "explanationDe": "Der Text nennt sieben Jahre ab Produktionsende."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was gilt nur für Geräte, die ab dem 31. Juli gekauft werden?",
           "options": [
             "Das Recht auf Reparatur insgesamt",
@@ -462,7 +462,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum fällt Zuhören laut Margarete Imhof oft schwer?",
           "options": [
             "Wir werden ungeduldig und glauben schon zu wissen, was der andere sagt",
@@ -474,7 +474,7 @@
           "explanationDe": "Imhof beschreibt dieses Verhalten ausdrücklich."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Eingaben beim NHS wurden laut Text nicht ausgewertet?",
           "options": [
             "Etwa 1.200",
@@ -486,7 +486,7 @@
           "explanationDe": "Die Zahl steht im Text."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Welche Folge hat die irrtümliche Annahme einer gemeinsamen Basis?",
           "options": [
             "Es kommt zu Konflikten, obwohl man sich vermeintlich geeinigt hat",
@@ -587,7 +587,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Worauf bezieht sich die Strategie laut Text vor allem?",
           "options": [
             "Auf die Planung des Lernens",
@@ -599,7 +599,7 @@
           "explanationDe": "Der Text betont die Planung, nicht das Lernen selbst."
         },
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was bedeutet 'metakognitiv' in dem Programm?",
           "options": [
             "Man macht sich klar, wie man lernt und seine Ziele erreicht",
@@ -611,7 +611,7 @@
           "explanationDe": "Chen erklärt den Begriff direkt."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was war für Tom der erste Schritt bei der Vorbereitung?",
           "options": [
             "Prioritäten setzen",
@@ -712,7 +712,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum wird bei der Fusion Energie frei?",
           "options": [
             "Ein Teil der Masse wird in Energie umgewandelt",
@@ -724,7 +724,7 @@
           "explanationDe": "Der Text verweist auf die fehlende Masse und Einsteins Formel."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum ist die Fusion kein Verbrennen im üblichen Sinne?",
           "options": [
             "Es ist kein chemischer Prozess mit umgewandelten Molekülen",
@@ -736,7 +736,7 @@
           "explanationDe": "Der Text grenzt Fusion von Öl, Gas und Holz ab."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie hält man das heiße Plasma von den Wänden fern?",
           "options": [
             "Mit starken Magnetfeldern",
@@ -843,7 +843,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Welche Frage stellt die Autorin der Coachin?",
           "options": [
             "Wie sie besser mit Ablehnung im Berufsleben umgehen kann",
@@ -855,7 +855,7 @@
           "explanationDe": "Sie formuliert die Frage ausdrücklich."
         },
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was ist laut Voigtländer ein Kernaspekt von dysfunktionalem Feedback?",
           "options": [
             "Man wird emotional",
@@ -867,7 +867,7 @@
           "explanationDe": "Die Coachin nennt es direkt."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was ist die erste Lektion für gutes Feedback?",
           "options": [
             "Konzentration aufs Wesentliche",
@@ -968,7 +968,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was ist laut Professor Hagmayer ausschlaggebend?",
           "options": [
             "Der Weg zur Entscheidung",
@@ -980,7 +980,7 @@
           "explanationDe": "Er betont den Weg, nicht das Ergebnis."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann sollten wir laut Text mehr Überlegung investieren?",
           "options": [
             "Bei größeren Entscheidungen",
@@ -992,7 +992,7 @@
           "explanationDe": "Der Text koppelt Aufwand an Größe der Entscheidung."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Kann eine Entscheidung richtig sein, obwohl man unzufrieden ist?",
           "options": [
             "Ja, wenn der Entscheidungsweg gut war",
@@ -1099,7 +1099,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Menschen vertrauen laut Umfragen der Wissenschaft?",
           "options": [
             "Etwa 70 Prozent",
@@ -1111,7 +1111,7 @@
           "explanationDe": "Der Soziologe Bogner nennt die Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welches Muster beschreibt die Forscherin für große Krisen?",
           "options": [
             "Solidarität, dann Gewöhnung, dann Streit",
@@ -1123,7 +1123,7 @@
           "explanationDe": "Der Text zählt drei Phasen auf."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Wozu war die Wissenschaft laut Bogner gezwungen?",
           "options": [
             "Einen Einblick in ihren Maschinenraum zu geben",
@@ -1224,7 +1224,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was ist eine Stichprobe laut Text?",
           "options": [
             "Eine Auswahl, die stellvertretend für eine Grundgesamtheit steht",
@@ -1236,7 +1236,7 @@
           "explanationDe": "Das Glossar definiert den Begriff."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Personen wurden für den ARD-Deutschlandtrend befragt?",
           "options": [
             "83 Millionen",
@@ -1248,7 +1248,7 @@
           "explanationDe": "Der Text nennt die Zahl ausdrücklich."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann spricht man von Kausalität?",
           "options": [
             "Wenn zwei Merkmale statistisch zufällig zusammen auftreten",
@@ -1349,7 +1349,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie groß können Fehlerquoten laut Rainer Schnell sein?",
           "options": [
             "Bis zu fünf Prozentpunkten",
@@ -1361,7 +1361,7 @@
           "explanationDe": "Schnell spricht von Prozentpunkten."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie groß war 2005 der tatsächliche Vorsprung der Union vor der SPD?",
           "options": [
             "8,3 Prozentpunkte",
@@ -1373,7 +1373,7 @@
           "explanationDe": "Umfragen sahen 8,3, die Wahl nur 1."
         },
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was ist eine Quotenstichprobe?",
           "options": [
             "Befragte werden nach ihrem Anteil in der Gesellschaft ausgewählt",
@@ -1474,7 +1474,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie beschreibt der Text die deutsche Behördensprache?",
           "options": [
             "Verquast, umständlich und für die meisten unverständlich",
@@ -1486,7 +1486,7 @@
           "explanationDe": "Das steht im Teaser."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was wird über die Kreisverwaltung Gütersloh erzählt?",
           "options": [
             "Sie schreibe verständliche Behördenpost",
@@ -1498,7 +1498,7 @@
           "explanationDe": "Das Gerücht lautet, dass man dort verständlich schreibe."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was verordnete Landrat Adenauer 2009 seiner Behörde?",
           "options": [
             "Einen Kommunikations-Check",
@@ -1599,7 +1599,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was befürwortete Aiwanger laut dem längeren Redeabschnitt?",
           "options": [
             "Eine schnelle Arbeitserlaubnis für Geflüchtete",
@@ -1611,7 +1611,7 @@
           "explanationDe": "Der Faktencheck fasst den Kontext zusammen."
         },
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was kritisiert der Faktencheck am Video?",
           "options": [
             "Der Ausschnitt wurde aus dem Kontext gerissen",
@@ -1623,7 +1623,7 @@
           "explanationDe": "Der Text sagt es ausdrücklich."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wer schrieb laut Text auf X, Aiwanger mache Stimmung gegen Flüchtlinge?",
           "options": [
             "Sawsan Chebli",
@@ -1724,7 +1724,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie lange hält Konzentration laut Anja Baethge meistens?",
           "options": [
             "Etwa fünf Minuten",
@@ -1736,7 +1736,7 @@
           "explanationDe": "Der Text nennt eine Stunde."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viel ihrer Arbeitszeit werden Angestellte im öffentlichen Dienst durchschnittlich unterbrochen?",
           "options": [
             "Zwei von acht Stunden",
@@ -1748,7 +1748,7 @@
           "explanationDe": "Das Ergebnis der Studie steht im Text."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Wofür kann der Blick aufs Handy ein Hinweis sein?",
           "options": [
             "Für eine versteckte Pause",
@@ -1849,7 +1849,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was nehmen Menschen laut Text vor allem wahr?",
           "options": [
             "Informationen, die ihre Überzeugungen bestätigen",
@@ -1861,7 +1861,7 @@
           "explanationDe": "Das steht gleich im Einstieg."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Was zeigte die Studie zum TV-Duell aus den 1980er-Jahren?",
           "options": [
             "Beide Lager sahen den eigenen Kandidaten als Sieger",
@@ -1873,7 +1873,7 @@
           "explanationDe": "Oeberst fasst das Ergebnis so zusammen."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welche Rolle spielen digitale Filterblasen?",
           "options": [
             "Sie lassen vor allem auf bestätigende Inhalte stoßen",
@@ -1974,7 +1974,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie nennt Kaehlbrandt das Deutsche wegen seiner Wortbildung?",
           "options": [
             "Lego-Sprache",
@@ -1986,7 +1986,7 @@
           "explanationDe": "Er vergleicht Wortbildung mit Lego."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wodurch ist das 'U-30-Deutsch' laut Text gekennzeichnet?",
           "options": [
             "Kürze, Ironie und Schnelligkeit",
@@ -1998,7 +1998,7 @@
           "explanationDe": "Kaehlbrandt nennt drei Merkmale."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Welche Wirkung haben kleine geschmeidige Wörter?",
           "options": [
             "Man ist gleich viel freundlicher und netter",
@@ -2099,7 +2099,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was kritisiert Ziener?",
           "options": [
             "Dass das logische Argument durch Haltung oder Gefühl ersetzt wird",
@@ -2111,7 +2111,7 @@
           "explanationDe": "Das ist sein Hauptpunkt."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum ist Gefühl als Argument 'praktisch'?",
           "options": [
             "Es lässt sich nicht überprüfen",
@@ -2123,7 +2123,7 @@
           "explanationDe": "Ziener nennt den Vorteil ironisch."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Was passiert laut Text mit Gegenargumenten?",
           "options": [
             "Sie werden sofort zum Angriff auf die Person",
@@ -2224,7 +2224,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was erschwert die Verständlichkeit wissenschaftlicher Texte laut Potsch?",
           "options": [
             "Fachsprache, die für Laien nicht leicht zu verstehen ist",
@@ -2236,7 +2236,7 @@
           "explanationDe": "Potsch beschreibt die typische Kommunikation."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welche Frage soll Wissenschaftskommunikation beantworten?",
           "options": [
             "Was hat das mit mir zu tun?",
@@ -2248,7 +2248,7 @@
           "explanationDe": "Das ist ihr Leitsatz."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie hoch ist das Vertrauen in Wissenschaft laut Wissenschaftsbarometer?",
           "options": [
             "Je nach Bildungsniveau zwischen 31 und 79 Prozent",
@@ -2349,7 +2349,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie unterscheidet sich Verwaltungssprache vom Alltag?",
           "options": [
             "Sie ist ein rechtlich-institutioneller Sprachgebrauch",
@@ -2361,7 +2361,7 @@
           "explanationDe": "Der erste Satz definiert sie."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wozu dienen Funktionsverbgefüge laut Text?",
           "options": [
             "Der Exaktheit",
@@ -2373,7 +2373,7 @@
           "explanationDe": "Der Text nennt Beispiele wie eine Genehmigung erteilen."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was ist die paradoxe Beobachtung des Textes?",
           "options": [
             "Trotz der Klarheitsanforderungen wirkt Verwaltungssprache oft unverständlich",
@@ -2474,7 +2474,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wodurch unterscheiden sich Meinungen laut Text vom Wissen?",
           "options": [
             "Sie enthalten immer Hoffnungen, Ängste, Sorgen und Erwartungen",
@@ -2486,7 +2486,7 @@
           "explanationDe": "Der Text nennt diesen Unterschied ausdrücklich."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Ist der Meinungsstreit nach dem Text müßig?",
           "options": [
             "Nein, aber er braucht eine neue Logik des Streitens",
@@ -2498,7 +2498,7 @@
           "explanationDe": "Der Autor antwortet mit Keineswegs."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Wie deutet der Text Vorwürfe wie 'Corona-Leugner'?",
           "options": [
             "Als hilflose Versuche, eigene Sorgen zu formulieren",
@@ -2599,7 +2599,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie bezeichnet Göttert unterschiedliche Sprechweisen eines Menschen?",
           "options": [
             "Als Register",
@@ -2611,7 +2611,7 @@
           "explanationDe": "Er spricht von Registern statt Sprachen."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann ist das heutige gesprochene Hochdeutsch laut Göttert so gewachsen?",
           "options": [
             "Am Ende des 19. Jahrhunderts",
@@ -2623,7 +2623,7 @@
           "explanationDe": "Das steht im Interview."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie sprach Goethe laut Göttert?",
           "options": [
             "Reines Frankfurterisch",
@@ -2724,7 +2724,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Um wie viel steigen die Tabellenentgelte zum 1. Mai 2027?",
           "options": [
             "Um zwei Prozent",
@@ -2736,7 +2736,7 @@
           "explanationDe": "Der Text nennt zwei Stufen."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wovon hängt die Höhe der Einmalzahlung ab?",
           "options": [
             "Von der wirtschaftlichen Lage des Unternehmens",
@@ -2748,7 +2748,7 @@
           "explanationDe": "Der Text nennt Staffelung nach Rendite."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was müssen Arbeitgeber im Gegenzug für Abweichungen vom Tarif tun?",
           "options": [
             "Verbindliche Zusagen für Investitionen machen",
@@ -2849,7 +2849,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Menschen streiten laut der Onlinestudie regelmäßig mit zwei Gegenspielern?",
           "options": [
             "Zwei Drittel",
@@ -2861,7 +2861,7 @@
           "explanationDe": "Die Studie nennt drei Gruppen."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie oft streiten 42 Prozent der Paare laut Parship-Studie?",
           "options": [
             "Ein- bis zweimal im Monat",
@@ -2873,7 +2873,7 @@
           "explanationDe": "Die Zahl steht im Zitat."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum kommt es laut Text zu Konflikten?",
           "options": [
             "Menschen haben unterschiedliche Perspektiven, Werte und Biografien",
@@ -2980,7 +2980,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wem gegenüber sieht sich moralische Kritik oft dem Vorwurf des Moralismus ausgesetzt?",
           "options": [
             "Wer in solchen Fragen moralisch begründete Kritik äußert",
@@ -2992,7 +2992,7 @@
           "explanationDe": "Der Text beschreibt, wer den Vorwurf bekommt."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie schwierig ist die Grenze zwischen Moral und Moralismus laut Seidel?",
           "options": [
             "Eine klare Grenze lässt sich nicht ziehen",
@@ -3004,7 +3004,7 @@
           "explanationDe": "Seidel verneint eine klare Grenze."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was ist laut Text ein Treiber für Moralismus?",
           "options": [
             "Online-Kommunikation in sozialen Medien",
@@ -3105,7 +3105,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wofür ist Schranner bekannt?",
           "options": [
             "Für sein Verhandlungsgeschick als Berater von Managern und Politikern",
@@ -3117,7 +3117,7 @@
           "explanationDe": "Der Einstieg beschreibt seinen Werdegang."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum hat Sympathie laut Schranner in Verhandlungen nichts verloren?",
           "options": [
             "Wer jemanden unsympathisch findet, gibt Verhandlungsmacht ab und macht Fehler",
@@ -3129,7 +3129,7 @@
           "explanationDe": "Er beschreibt den Ärger als Schwäche."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie beurteilt er Einigungen nachts um drei?",
           "options": [
             "Als Theater",
@@ -3230,7 +3230,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viel Zeit hat man laut Text für eine Reaktion?",
           "options": [
             "Genau drei Sekunden",
@@ -3242,7 +3242,7 @@
           "explanationDe": "Der Text nennt eine feste Zeitspanne."
         },
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Welche Technik empfiehlt Nicole Staudinger?",
           "options": [
             "Eine Zwei-Silben-Antwort",
@@ -3254,7 +3254,7 @@
           "explanationDe": "Sie nennt Beispiele wie Ach was oder Sieh an."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was ist bei allen Antworten wichtig?",
           "options": [
             "Ein gelassener, freundlicher Grundton",
@@ -3355,7 +3355,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Erwachsene haben laut RKI eine geringe allgemeine Gesundheitskompetenz?",
           "options": [
             "Vier von fünf",
@@ -3367,7 +3367,7 @@
           "explanationDe": "Die Studie nennt diese Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was sagt der Befund zur sozialen Ungleichheit?",
           "options": [
             "Wer wenig verdient, leidet häufiger unter schlechter Gesundheit",
@@ -3379,7 +3379,7 @@
           "explanationDe": "Der Text beschreibt den Zusammenhang."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welchen Unterschied bei Diabetes nennt der Text?",
           "options": [
             "Doppelt so häufig in der niedrigen Bildungsgruppe",
@@ -3480,7 +3480,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was kritisiert Groebner an schlechter Wissenschaftssprache?",
           "options": [
             "Dass nicht klar ist, wer über welchen Sachverhalt welche Aussage macht",
@@ -3492,7 +3492,7 @@
           "explanationDe": "Er nennt Ungenauigkeit als Kernproblem."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welches Beispiel nennt er für sprachliche Unklarheit?",
           "options": [
             "Abstrakte Hauptwörter, die scheinbar selbst etwas tun",
@@ -3504,7 +3504,7 @@
           "explanationDe": "Er spricht von Verben, die zu Hauptwörtern gemacht werden."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Worüber sollten wissenschaftliche Autoren laut Groebner nachdenken?",
           "options": [
             "An welches Publikum sie sich richten und wie viel Zeit sie vom Leser verlangen",
@@ -3605,7 +3605,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Welche Frage stellt der Text zu Beginn?",
           "options": [
             "Ob die Spaltung von Ost und West belegbar ist",
@@ -3617,7 +3617,7 @@
           "explanationDe": "Der Teaser formuliert die Frage."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Wie argumentiert Kaube zu Arm und Reich?",
           "options": [
             "Es gibt weder eine Partei der Armen noch eine der Reichen",
@@ -3629,7 +3629,7 @@
           "explanationDe": "Er bestreitet eine klare Spaltung zwischen zwei Lagern."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welche Unterscheidung betont die Überschrift?",
           "options": [
             "Spaltung ist nicht dasselbe wie Unterschied",
@@ -3730,7 +3730,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele theoretische Grundströmungen nennt der Text?",
           "options": [
             "Drei",
@@ -3742,7 +3742,7 @@
           "explanationDe": "Der erste Satz nennt die Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welches Paradigma ist dominant?",
           "options": [
             "Die neue neoklassische Synthese",
@@ -3754,7 +3754,7 @@
           "explanationDe": "Der Text nennt sie Mainstream."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie geht der Keynesianismus laut Text methodisch vor?",
           "options": [
             "Empirisch-induktiv",
@@ -3855,7 +3855,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was ist Triage laut Text?",
           "options": [
             "Die Entscheidung, wer bei zu knappen Ressourcen Hilfe bekommt",
@@ -3867,7 +3867,7 @@
           "explanationDe": "Die Einleitung definiert den Begriff."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann ist ein Arzt bei einer Pflichtenkollision nicht strafbar?",
           "options": [
             "Wenn er nur eine von zwei Pflichten erfüllen kann und diese erfüllt",
@@ -3879,7 +3879,7 @@
           "explanationDe": "Die Juristin nennt die rechtfertigende Pflichtenkollision."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Woher stammt das Triage-Verfahren?",
           "options": [
             "Aus der Kriegsmedizin",
@@ -3980,7 +3980,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie werden die Mitglieder eines Bürgerrats ausgewählt?",
           "options": [
             "Per Losverfahren aus den Melderegistern",
@@ -3992,7 +3992,7 @@
           "explanationDe": "Der Text beschreibt die Zufallsauswahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Verfahren gab es seit 1972?",
           "options": [
             "298",
@@ -4004,7 +4004,7 @@
           "explanationDe": "Der Text nennt eine Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wer entscheidet über die Empfehlungen?",
           "options": [
             "Die Politik",
@@ -4105,7 +4105,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was bemängelt Ilka Hoffmann an Ziffernnoten?",
           "options": [
             "Sie sagen nichts über Kompetenzen und drücken nur den Rang aus",
@@ -4117,7 +4117,7 @@
           "explanationDe": "Sie nennt zwei Kritikpunkte."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welchen Vorteil nennt Meidinger?",
           "options": [
             "Die Eindeutigkeit der Ziffernnote",
@@ -4129,7 +4129,7 @@
           "explanationDe": "Er nennt den Vorteil direkt."
         },
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was schlägt Hoffmann als Alternative vor?",
           "options": [
             "Bewertung nach Kompetenzstufen",
@@ -4230,7 +4230,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was geschah beim Unternehmen Sipgate laut Eingangszitat?",
           "options": [
             "Die Idee aus der Start-up-Zeit scheiterte organisatorisch",
@@ -4242,7 +4242,7 @@
           "explanationDe": "Das Zitat am Anfang beschreibt das Problem."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welches Prinzip gilt für Gehälter bei Sipgate?",
           "options": [
             "Gleiches Geld für vergleichbare Arbeit",
@@ -4254,7 +4254,7 @@
           "explanationDe": "Der Text nennt die Regel."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie nennt man transparente Gehaltsstrukturen laut Text?",
           "options": [
             "New Pay",
@@ -4355,7 +4355,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was fand die Magdeburger Studie heraus?",
           "options": [
             "Pausen sind wichtig, aber wir lernen in Pausen nicht besser",
@@ -4367,7 +4367,7 @@
           "explanationDe": "Die Aussage steht im Teaser."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wofür nutzt das Gehirn laut Azañón die Pausen?",
           "options": [
             "Zum Erholen und Vorbereiten",
@@ -4379,7 +4379,7 @@
           "explanationDe": "Sie erklärt den kurzfristigen Effekt."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Was zeigte sich am Ende des Trainings?",
           "options": [
             "Beide Gruppen waren gleich gut",
@@ -4480,7 +4480,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie stark stieg die Temperatur in den letzten zehn Jahren?",
           "options": [
             "Um rund 0,35 Grad Celsius",
@@ -4492,7 +4492,7 @@
           "explanationDe": "Der Text nennt die Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was haben die Forscher mit den Datensätzen gemacht?",
           "options": [
             "Natürliche Einflüsse herausgerechnet",
@@ -4504,7 +4504,7 @@
           "explanationDe": "Die Methode steht im Absatz zur Bereinigung."
         },
         {
-          "type": "Verständnis",
+          "type": "Schlussfolgerung",
           "question": "Was zeigt die Studie nicht?",
           "options": [
             "Die Gründe für die Beschleunigung",
@@ -4605,7 +4605,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Gründungen zählte die KfW 2024?",
           "options": [
             "Über 580.000",
@@ -4617,7 +4617,7 @@
           "explanationDe": "Die Zahl steht im Einstieg."
         },
         {
-          "type": "Verständnis",
+          "type": "Standpunkt",
           "question": "Was hält Lukas Zörner für wichtig?",
           "options": [
             "Kultur, Risikobereitschaft und Kapitalbasis",
@@ -4629,7 +4629,7 @@
           "explanationDe": "Er betont die Kultur."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie lange dauert der Weg von der Idee zur Gründung im Schnitt?",
           "options": [
             "Knapp acht Monate",
@@ -4730,7 +4730,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was berechnen die Wissenschaftler der TU München?",
           "options": [
             "Die Kühlleistung eines Baumes",
@@ -4742,7 +4742,7 @@
           "explanationDe": "Der erste Absatz nennt es."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum werden in München Bäume gefällt?",
           "options": [
             "Für Tiefgaragen und Nachverdichtung",
@@ -4754,7 +4754,7 @@
           "explanationDe": "Der Text nennt Nachverdichtung."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie alt müssen Bäume für ausreichende Kühlung werden?",
           "options": [
             "30 oder 40 Jahre",
@@ -4855,7 +4855,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Womit vergleicht der Text Heidegger?",
           "options": [
             "Mit Wagner",
@@ -4867,7 +4867,7 @@
           "explanationDe": "Der Vergleich steht im zweiten Absatz."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was gelingt laut Text nicht bei Heideggers Gedanken?",
           "options": [
             "Sie in einfache Sprache zu übersetzen",
@@ -4879,7 +4879,7 @@
           "explanationDe": "Jeder Übersetzungsversuch scheitere."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was ist laut Text beim Lesen Heideggers gefragt?",
           "options": [
             "Sich einlassen und Mitgehen",
@@ -4980,7 +4980,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie ist der Stand der behaupteten Lösung?",
           "options": [
             "Unabhängig noch nicht bestätigt",
@@ -4992,7 +4992,7 @@
           "explanationDe": "Der Text betont die fehlende Bestätigung."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann wurde die Vermutung formuliert?",
           "options": [
             "1859",
@@ -5004,7 +5004,7 @@
           "explanationDe": "Der Text nennt Bernhard Riemann."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Was setzte das Clay Mathematics Institute aus?",
           "options": [
             "Je eine Million US-Dollar Preisgeld",
@@ -5105,7 +5105,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was hat die Studie nachgewiesen?",
           "options": [
             "Live-Konzerte lösen stärkere emotionale Reaktionen aus",
@@ -5117,7 +5117,7 @@
           "explanationDe": "Der Einstieg fasst den Befund."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Zuhörer nahmen teil?",
           "options": [
             "27",
@@ -5129,7 +5129,7 @@
           "explanationDe": "Die Zahl steht im Experimentabsatz."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie wurde die Vergleichsbedingung gestaltet?",
           "options": [
             "Aufnahme der gleichen Musik ohne Neurofeedback-Schleife",
@@ -5230,7 +5230,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welches Thema hat Neukamm als Kulturpatin?",
           "options": [
             "Psychologisch sichere Zusammenarbeit in Teams",
@@ -5242,7 +5242,7 @@
           "explanationDe": "Die Interviewfrage nennt es."
         },
         {
-          "type": "Verständnis",
+          "type": "Begriffsverständnis",
           "question": "Was bedeutet psychologische Sicherheit laut Neukamm?",
           "options": [
             "Man spricht offen auch über Fehler, ohne kritische Konsequenzen",
@@ -5254,7 +5254,7 @@
           "explanationDe": "Sie erklärt es in ihrer Antwort."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welche zwei Schwerpunktfelder ergab die Befragung?",
           "options": [
             "Arbeitsbelastung und der WDR als lernende Organisation",
@@ -5355,7 +5355,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was macht für Elisabeth Seitz das olympische Mindset aus?",
           "options": [
             "Sich durch die Höhen und Tiefen des Sports durchkämpfen",
@@ -5367,7 +5367,7 @@
           "explanationDe": "Der Text fasst ihre Aussage zusammen."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wer gewinnt laut Lisa Mayer ein 100-Meter-Finale?",
           "options": [
             "Wer Nerven und Kopf am besten unter Kontrolle hat",
@@ -5379,7 +5379,7 @@
           "explanationDe": "Sie betont mentale Stärke."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Welche Faktoren nennt die Sportpsychologin?",
           "options": [
             "Motivation, Zielstrebigkeit und Resilienz",
@@ -5480,7 +5480,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie nennt der Zeitforscher Jonas Geissler die Pause?",
           "options": [
             "Das Dazwischen",
@@ -5492,7 +5492,7 @@
           "explanationDe": "Der Einstieg zitiert ihn."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Wie galt Muße in der Antike?",
           "options": [
             "Als Voraussetzung für Denken und Erkenntnis",
@@ -5504,7 +5504,7 @@
           "explanationDe": "Der Abschnitt zur Arbeitswelt erklärt es."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wann wird die Pause heute oft toleriert?",
           "options": [
             "Wenn sie erzwungen ist, etwa durch Krankheit",
@@ -5605,7 +5605,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viel Prozent arbeiteten vor 2020 im Homeoffice?",
           "options": [
             "Zwölf Prozent",
@@ -5617,7 +5617,7 @@
           "explanationDe": "Der Text nennt Vergleichszahlen."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie hat sich der Anteil an Stellenangeboten mit Homeoffice entwickelt?",
           "options": [
             "Er hat sich fast verfünffacht",
@@ -5629,7 +5629,7 @@
           "explanationDe": "Die Studie der Bertelsmann-Stiftung wird zitiert."
         },
         {
-          "type": "Verständnis",
+          "type": "Hauptidee",
           "question": "Was steckt laut Kunze oft hinter dem Wunsch nach Präsenz?",
           "options": [
             "Ein gefühlter Kontrollverlust auf Führungsebene",
@@ -5730,7 +5730,7 @@
       ],
       "comprehension": [
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie viele Fachkräfte fehlen laut Text aktuell?",
           "options": [
             "Fast 400.000",
@@ -5742,7 +5742,7 @@
           "explanationDe": "Der Einstieg nennt die Zahl."
         },
         {
-          "type": "Verständnis",
+          "type": "Argumentation",
           "question": "Warum reicht der Stellenzuwachs nicht aus?",
           "options": [
             "Er gleicht den Wegfall in anderen Branchen nicht aus",
@@ -5754,7 +5754,7 @@
           "explanationDe": "Enzo Weber wird zitiert."
         },
         {
-          "type": "Verständnis",
+          "type": "Detail",
           "question": "Wie hoch ist die Arbeitslosenquote unter Akademikern?",
           "options": [
             "Drei Prozent",
