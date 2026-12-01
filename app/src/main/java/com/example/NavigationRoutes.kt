@@ -1,0 +1,104 @@
+package com.example
+
+import com.example.ui.icons.AppIcon
+import com.example.ui.icons.VibeIconSet
+import com.example.ui.icons.glyphs.EqGlyphs
+import com.example.ui.theme.DockDestinationSpec
+
+const val ROUTE_HUB = "hub"
+
+/** Deep link from the learning reminder (item 11): open the due reviews directly. */
+const val EXTRA_OPEN_DESTINATION = "open_destination"
+const val DEST_REVIEWS = "uben"
+object NavRoutes {
+    const val ACTION_OPEN_REVIEWS = "com.example.OPEN_REVIEWS"
+}
+const val ROUTE_PROFILE = "profile"
+const val ROUTE_EXPLORE = "explore"
+const val ROUTE_LESESAAL = "lesesaal"
+// Four-destination shell (30 Nov 2026 redesign): the personal library is a
+// top-level destination, and the old Üben hub (curriculum modules + embedded
+// quiz) moved to a workshop sub-screen under Studio.
+const val ROUTE_BIBLIOTHEK = "bibliothek"
+const val ROUTE_WERKSTATT = "werkstatt"
+/** Four-room practice surface; ROUTE_UBEN below stays the curriculum workshop. */
+const val ROUTE_STUDIO = "studio"
+// GAP-2 option C (29 Nov 2026, owner decision): dedicated Hören + Schreiben
+// routes — the hub tiles promise "Szenen und Podcasts" / "Entwurf und
+// Korrektur" and now open their own route instead of the generic session.
+const val ROUTE_LISTENING = "listening"
+const val ROUTE_WRITING = "writing"
+// §47.1: definitive destinations Üben and Coach; old screens remain as sub-screens.
+const val ROUTE_UBEN = "uben"
+const val ROUTE_COACH = "coach"
+const val ROUTE_SPEAK = "speak"          // sub-screen: spontaneous speaking practice
+const val ROUTE_EXAM = "exam"
+const val ROUTE_FORTSCHRITT = "fortschritt" // sub-screen: progress detail
+const val ROUTE_AI_TRAINING = "ai_training" // sub-screen: AI drills + Socratic coach
+const val ROUTE_PLACEMENT = "placement"   // sub-screen: pre-course placement quiz
+const val ROUTE_ROADMAP = "roadmap"
+const val ROUTE_STORY = "story/{scenarioId}"
+const val ROUTE_SOURCE_STORY = "story/source/{resourceId}"
+const val ROUTE_SESSION = "session?startIndex={startIndex}"
+const val ROUTE_DEBRIEF = "debrief"
+const val ROUTE_PAYWALL = "paywall"
+const val ROUTE_LEGAL = "legal/{document}"
+
+internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
+    DockDestinationSpec(
+        route = ROUTE_HUB,
+        label = "Heute",
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
+        testTag = "nav_session"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_EXPLORE,
+        label = "Entdecken",
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
+        testTag = "nav_explore"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_STUDIO,
+        // Four-destination shell (30 Nov 2026): the practice hub is now
+        // "Studio" — four skill stages, not a catalogue of exercises.
+        // ROUTE_UBEN / "uben" stays the curriculum workshop behind it.
+        label = "Studio",
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
+        testTag = "nav_speak"
+    ),
+    DockDestinationSpec(
+        route = ROUTE_BIBLIOTHEK,
+        label = "Bibliothek",
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
+        testTag = "nav_library"
+    )
+)
+
+/** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
+internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String): Boolean =
+    currentRoute != null && currentRoute != selectedRoute && dockRouteFor(currentRoute) == selectedRoute
+
+internal fun dockRouteFor(route: String?): String? = when (route) {
+    // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
+    // coach answers "what should I do next", so Heute stays lit under it.
+    ROUTE_COACH, ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING, ROUTE_PROFILE -> ROUTE_HUB
+    ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
+    else -> route
+}
+
+internal val TopLevelRouteSet = setOf(
+    ROUTE_HUB,
+    ROUTE_EXPLORE,
+    ROUTE_STUDIO,
+    ROUTE_BIBLIOTHEK,
+    ROUTE_UBEN,
+    ROUTE_COACH,
+    ROUTE_PROFILE,
+    ROUTE_ROADMAP,
+    ROUTE_SESSION
+)
