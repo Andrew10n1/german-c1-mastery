@@ -8,6 +8,7 @@ import com.example.data.local.PrunedContentEntity
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.LearnerProfileDefaults
+import kotlin.math.roundToInt
 
 fun C1QuizItem.toAiGeneratedQuizEntity(createdAt: Long) = AiGeneratedQuizEntity(
         id = id,

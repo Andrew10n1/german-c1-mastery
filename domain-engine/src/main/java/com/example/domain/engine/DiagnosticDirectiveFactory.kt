@@ -6,6 +6,7 @@ import com.example.domain.model.PrioritizedRepoUnit
 import com.example.domain.model.PrioritizedPersonalizedExercise
 import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.CognitiveLoadLevel
+import com.example.data.local.MistakeLedgerEntity
 import com.example.domain.model.ControllerStrategyMode
 import kotlin.math.roundToInt
 

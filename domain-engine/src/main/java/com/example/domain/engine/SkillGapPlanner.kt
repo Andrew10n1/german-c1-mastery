@@ -64,7 +64,8 @@ object SkillGapPlanner {
                     val gap = (TARGET_SCORE - avg).coerceAtLeast(0f)
                     val declining = (e.recentChangePoints ?: 0) < -5
                     val trend = if (declining) 1f else 0f
-                    val stale = if (e.lastObservedAt != null && nowMs - e.lastObservedAt > STALE_MS) 1f else 0f
+                    val lastObserved = e.lastObservedAt
+                    val stale = if (lastObserved != null && nowMs - lastObserved > STALE_MS) 1f else 0f
                     val raw = gap * learnedGapWeight * confidence + trend + stale
                     if (avg >= TARGET_SCORE && !declining) {
                         // Strong, stable skill: bounded maintenance review space only.

@@ -103,7 +103,7 @@ suspend fun DiagnosticController.persistAdaptiveTaskDrills(
                     sourceResourceTitle = task.sourceResourceTitle,
                     sourceResourceUrl = task.sourceResourceUrl,
                     qualityStatus = "APPROVED",
-                    qualityDetails = item.qualityGateChecksJson,
+                    qualityDetails = requireNotNull(item.qualityGateChecksJson),
                     isActive = true,
                     createdAt = now + index
                 ),

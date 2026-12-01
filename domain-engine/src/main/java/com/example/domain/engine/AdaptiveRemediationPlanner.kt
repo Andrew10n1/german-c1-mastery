@@ -264,9 +264,8 @@ object AdaptiveRemediationPlanner {
     fun createPlan(evidence: List<SkillEvidenceSnapshot>): AdaptiveRemediationPlan? {
         val focus = evidence
             .filter {
-                it.assessmentCount >= 2 &&
-                    it.averageScorePercent != null &&
-                    it.averageScorePercent < 82
+                val avg = it.averageScorePercent
+                it.assessmentCount >= 2 && avg != null && avg < 82
             }
             .minWithOrNull(
                 compareBy<SkillEvidenceSnapshot> { it.averageScorePercent }

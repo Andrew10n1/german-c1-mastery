@@ -56,14 +56,14 @@ import kotlin.math.roundToInt
 import java.util.UUID
 
 /** Reliability of one multiple-choice tap as evidence (a measurement property, not learner confidence). */
-private const val QUIZ_EVIDENCE_RELIABILITY = 0.5f
-private const val IRT_RECALIBRATE_EVERY = 25
-private const val ADAPTIVE_TASK_PENDING = "PENDING"
-private const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
-private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
-private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
-private const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
-private const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
+const val QUIZ_EVIDENCE_RELIABILITY = 0.5f
+const val IRT_RECALIBRATE_EVERY = 25
+const val ADAPTIVE_TASK_PENDING = "PENDING"
+const val ADAPTIVE_TASK_COMPLETED = "COMPLETED"
+const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
+const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
+const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
+const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
 
 typealias AdaptiveDiagnosticController = DiagnosticController
 
@@ -899,6 +899,7 @@ class DiagnosticController(
             skillEvidence = skillEvidence
         )
         val snapshots = pillarProjection.snapshots
+        val pillarSnapMap = snapshots.associateBy { it.pillar }
         val vitalLeveragePercent = pillarProjection.vitalLeveragePercent
         val overallIndex = pillarProjection.overallIndex
         val cefrLevel = pillarProjection.cefrLevel
@@ -2596,7 +2597,7 @@ class DiagnosticController(
         )
     }
 
-    private data class StrategyModeOutcome(
+    data class StrategyModeOutcome(
         val prevMode: ControllerStrategyMode,
         val nextMode: ControllerStrategyMode,
         val unresolvedCount: Int
