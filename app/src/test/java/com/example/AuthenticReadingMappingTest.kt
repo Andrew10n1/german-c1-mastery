@@ -193,6 +193,32 @@ class AuthenticReadingMappingTest {
         }
     }
 
+    @Test fun everyVocabularyItemCarriesRegisterAndSourceContext() {
+        val file = assetFile ?: run {
+            assertTrue(true)
+            return
+        }
+        val report = AuthenticReadingLoader.parse(file.readText())
+        val allowed = setOf(
+            "Umgangssprachlich", "Gehoben", "Neutral-sachlich", "Neutral",
+            "Fach-/Wissenschaftssprache", "Rechtssprache", "Amtssprache",
+            "Journalistisch", "Redewendung", "Wertend", "Abwertend",
+            "Ironisch", "Bildlich", "neutral"
+        )
+        report.anchors.values.forEach { anchor ->
+            anchor.vocabulary.forEach { item ->
+                assertTrue(
+                    "${anchor.unitId}: registerDe populated for ${item.expression}",
+                    item.registerDe.isNotBlank() && item.registerDe in allowed
+                )
+                assertTrue(
+                    "${anchor.unitId}: source context kept for ${item.expression}",
+                    item.contextSentenceDe.isNotBlank()
+                )
+            }
+        }
+    }
+
     @Test fun noUnitSilentlyKeepsAiReadingAsPrimaryWithoutMarker() {
         // The invariant the migration protects: once the asset ships, every unit
         // appears in it - either with a verified/partial/paywalled authentic anchor

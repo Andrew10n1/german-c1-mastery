@@ -32,43 +32,43 @@
           "expression": "neigen dazu, etwas zu tun",
           "contextSentenceDe": "neigen dazu, ihr Wissen und ihre Fähigkeiten zu überschätzen",
           "meaningDe": "Tendenz ausdrücken, neutral-sachlich",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "eine objektive Bewertung",
           "contextSentenceDe": "Eine objektive, neutrale Bewertung der eigenen Person ist nicht möglich",
           "meaningDe": "Wissenschaftsregister, Nominalstil",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "unweigerlich stolpern über",
           "contextSentenceDe": "stolpere unweigerlich darüber",
-          "meaningDe": "bildlich, bedeutet: es lässt sich nicht vermeiden",
-          "registerDe": ""
+          "meaningDe": "Es lässt sich nicht vermeiden",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "dienen dazu, zu",
           "contextSentenceDe": "dienen dazu, den Selbstwert zu steigern",
           "meaningDe": "Zweckangabe im Sachtext",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "es fehlt die Fähigkeit",
           "contextSentenceDe": "Es fehlt die Fähigkeit, sich selbst kritisch zu beurteilen",
           "meaningDe": "Mangel sachlich benennen",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "lässt sich beobachten",
           "contextSentenceDe": "lässt sich im Alltag immer wieder beobachten",
           "meaningDe": "Passiversatz mit lassen sich",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "gnädig",
           "contextSentenceDe": "gnädige Prüfer",
           "meaningDe": "wertend, leicht ironisch",
-          "registerDe": ""
+          "registerDe": "Ironisch"
         }
       ],
       "grammarPatterns": [
@@ -156,44 +156,44 @@
         {
           "expression": "die Schulbank drücken",
           "contextSentenceDe": "drückt sie erneut die Schulbank",
-          "meaningDe": "umgangssprachlich: wieder lernen",
-          "registerDe": ""
+          "meaningDe": "Wieder lernen",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "von vorne anfangen",
           "contextSentenceDe": "muss sie noch mal völlig von vorne anfangen",
           "meaningDe": "alltagssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "Mit Händen und Füßen",
           "contextSentenceDe": "Mit Händen, Füßen und viel Geduld klappt die Verständigung",
-          "meaningDe": "umgangssprachlich: trotz Sprachbarriere verständigen",
-          "registerDe": ""
+          "meaningDe": "Trotz Sprachbarriere verständigen",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "sich strafbar machen",
           "contextSentenceDe": "macht sich der Arbeitgeber strafbar",
           "meaningDe": "juristisch-sachlich",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "ohne ... kein ...",
           "contextSentenceDe": "Ohne ein gewisses Sprachniveau kein Job",
           "meaningDe": "knappe Zwischenüberschrift, journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "Integration wollen",
           "contextSentenceDe": "wenn man eine komplette Integration will",
           "meaningDe": "gesellschaftspolitisches Stichwort",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "das Entscheidende",
           "contextSentenceDe": "Die Sprache ist das absolut Entscheidende",
           "meaningDe": "Nominalisierung, Betonung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -282,43 +282,43 @@
           "expression": "zu einem angemessenen Preis",
           "contextSentenceDe": "zu einem angemessenen Preis zu reparieren",
           "meaningDe": "Verbraucher- und Rechtssprache",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "vorrätig halten",
           "contextSentenceDe": "Ersatzteile vorrätig zu halten",
           "meaningDe": "Amts- und Wirtschaftssprache",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "gegen etwas verstoßen",
           "contextSentenceDe": "verstößt gegen das",
           "meaningDe": "juristisch",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "Gewährleistung einfordern",
           "contextSentenceDe": "Gewährleistung einzufordern",
           "meaningDe": "Rechtssprache",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "in nationales Recht umsetzen",
           "contextSentenceDe": "in das nationale Recht zu übertragen",
           "meaningDe": "EU-Rechtsprache",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "unabhängig von",
           "contextSentenceDe": "Das gilt unabhängig von der Produktgarantie",
           "meaningDe": "präpositionale Einschränkung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "eine Richtlinie umsetzen",
           "contextSentenceDe": "eine EU-Richtlinie zur Förderung der Reparatur von Waren um",
           "meaningDe": "Nominalstil der Verwaltung",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         }
       ],
       "grammarPatterns": [
@@ -407,43 +407,43 @@
           "expression": "jemandem das Wort abschneiden",
           "contextSentenceDe": "schneiden sich gegenseitig das Wort ab",
           "meaningDe": "umgangssprachlich, kritisch",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "zu kennen glauben",
           "contextSentenceDe": "weil sie die Diagnose schon zu kennen glauben",
           "meaningDe": "Distanz zur eigenen Annahme",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "auf etwas getrimmt sein",
           "contextSentenceDe": "mehr auf die Selbstdarstellung getrimmt",
-          "meaningDe": "umgangssprachlich: stark auf etwas ausgerichtet",
-          "registerDe": ""
+          "meaningDe": "Stark auf etwas ausgerichtet",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "Einbahnstraße",
           "contextSentenceDe": "Kommunikation als Einbahnstraße",
           "meaningDe": "Metapher für einseitige Kommunikation",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "eine gemeinsame Basis",
           "contextSentenceDe": "eine gemeinsame Basis zu haben",
           "meaningDe": "Gesprächs- und Verhandlungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "vermeintlich",
           "contextSentenceDe": "obwohl man sich vermeintlich geeinigt hat",
           "meaningDe": "Zweifel an einer Annahme ausdrücken",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "führt zu",
           "contextSentenceDe": "führt auch zu Fehlentscheidungen, Konflikten",
           "meaningDe": "Ursache-Folge, sachlich",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         }
       ],
       "grammarPatterns": [
@@ -531,44 +531,44 @@
         {
           "expression": "ein Bündel an",
           "contextSentenceDe": "Ein großes Bündel an Fachwissen",
-          "meaningDe": "bildlich: sehr viel Stoff",
-          "registerDe": ""
+          "meaningDe": "Sehr viel Stoff",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "Prioritäten setzen",
           "contextSentenceDe": "Prioritäten zu setzen",
           "meaningDe": "Alltags- und Arbeitssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "der Lernstand",
           "contextSentenceDe": "wie der Lernstand vorher war",
           "meaningDe": "Bildungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jemanden in die Lage versetzen",
           "contextSentenceDe": "in die Lage versetzt",
-          "meaningDe": "gehobener Sachstil: ermöglichen",
-          "registerDe": ""
+          "meaningDe": "Ermöglichen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "am Ende des Tages",
           "contextSentenceDe": "am Ende des Tages",
-          "meaningDe": "umgangssprachlich: letztlich",
-          "registerDe": ""
+          "meaningDe": "Letztlich",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "die am besten funktionierende",
           "contextSentenceDe": "die am besten funktionierende Taktik",
           "meaningDe": "erweitertes Partizipialattribut",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "signifikant",
           "contextSentenceDe": "verbessern sich die Noten der Studenten signifikant",
           "meaningDe": "wissenschaftlich: deutlich messbar",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -657,43 +657,43 @@
           "expression": "eine Barriere überwinden",
           "contextSentenceDe": "die Coulomb-Barriere zu überwinden",
           "meaningDe": "naturwissenschaftlich, bildlich",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "im herkömmlichen Sinne",
           "contextSentenceDe": "im herkömmlichen Sinne verbrannt",
           "meaningDe": "Einschränkung: so wie man es normalerweise versteht",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "abgasfrei",
           "contextSentenceDe": "ein abgasfreies Verfahren",
           "meaningDe": "Wortbildung mit -frei",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ein fester Teil von",
           "contextSentenceDe": "Dieser Wechsel ist ein fester Teil auch in unserem Alltag",
           "meaningDe": "Erklärung für Laien",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "enorme Temperaturen",
           "contextSentenceDe": "Für die Kernfusion sind enorme Temperaturen notwendig",
           "meaningDe": "Intensivierung, Sachtext",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ohne Kontakt zu",
           "contextSentenceDe": "ohne Kontakt zu den Wänden zu lagern",
           "meaningDe": "technischer Ablauf",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "entsprechend + Dativ/Genitiv",
           "contextSentenceDe": "Entsprechend der berühmten Formel von Albert Einstein",
           "meaningDe": "Verknüpfung mit einer Quelle",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -782,49 +782,49 @@
           "expression": "mit Ablehnung umgehen",
           "contextSentenceDe": "wie ich besser mit Ablehnung im Berufsleben umgehen kann",
           "meaningDe": "Coaching-Sprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "das Hauptbrot",
           "contextSentenceDe": "ist es ja mein Hauptbrot, Ideen zu verkaufen",
-          "meaningDe": "umgangssprachlich: Haupteinnahmequelle",
-          "registerDe": ""
+          "meaningDe": "Haupteinnahmequelle",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "geknickt sein",
           "contextSentenceDe": "ein bisschen geknickt",
-          "meaningDe": "umgangssprachlich: niedergeschlagen",
-          "registerDe": ""
+          "meaningDe": "Niedergeschlagen",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "es geht um",
           "contextSentenceDe": "gar nicht um Sie als Mensch",
           "meaningDe": "Perspektive trennen: Person und Ergebnis",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "nicht gleich sein",
           "contextSentenceDe": "Sie sind ja nicht Ihre Texte",
           "meaningDe": "pointierte Aussage im Gespräch",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Gefühle rauslassen",
           "contextSentenceDe": "Die Gefühle müssen raus",
           "meaningDe": "umgangssprachlich, Ausruf",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "aufs Wesentliche konzentrieren",
           "contextSentenceDe": "Konzentration aufs Wesentliche",
           "meaningDe": "feste Wendung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "in der Republik",
           "contextSentenceDe": "In den Personalabteilungen der Republik",
           "meaningDe": "journalistische Übertreibung",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         }
       ],
       "grammarPatterns": [
@@ -913,43 +913,43 @@
           "expression": "eine Entscheidung treffen",
           "contextSentenceDe": "eine Fehlentscheidung getroffen",
           "meaningDe": "Kollokation",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "vermeintlich",
           "contextSentenceDe": "vermeintlich falsche Entscheidungen",
           "meaningDe": "Distanz ausdrücken",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich vorhersagen lassen",
           "contextSentenceDe": "Die Konsequenzen meiner Entscheidung lassen sich eben nicht mit Sicherheit vorhersagen",
           "meaningDe": "Passiversatz",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "mit etwas hadern",
           "contextSentenceDe": "weniger mit einer getroffenen Entscheidung zu hadern",
-          "meaningDe": "gehoben: unzufrieden sein, nicht loslassen",
-          "registerDe": ""
+          "meaningDe": "Unzufrieden sein, nicht loslassen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "sich auf etwas einlassen",
           "contextSentenceDe": "die Entscheidung, mich darauf einzulassen",
           "meaningDe": "alltagssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "sich den Kopf zerbrechen",
           "contextSentenceDe": "über einen Kuchen den Kopf zu zerbrechen",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "an etwas hängen",
           "contextSentenceDe": "Wir hängen sehr an den Konsequenzen",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -1037,50 +1037,50 @@
         {
           "expression": "zur Zielscheibe werden",
           "contextSentenceDe": "zur Zielscheibe",
-          "meaningDe": "bildlich: angegriffen werden",
-          "registerDe": ""
+          "meaningDe": "Angegriffen werden",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "an den Pranger stellen",
           "contextSentenceDe": "an den Pranger stellten",
           "meaningDe": "öffentlich beschuldigen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "vermeintlich",
           "contextSentenceDe": "vermeintlich Schuldige",
           "meaningDe": "Distanz zur Behauptung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Fakten umdeuten",
           "contextSentenceDe": "teils Fakten verleugneten oder umdeuteten",
           "meaningDe": "Medien- und Politikkritik",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Verwerfungen",
           "contextSentenceDe": "gesellschaftliche Verwerfungen",
-          "meaningDe": "gehoben: tiefe Brüche",
-          "registerDe": ""
+          "meaningDe": "Tiefe Brüche",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Vertrauensvorschuss",
           "contextSentenceDe": "Dass der Vertrauensvorschuss schnell aufgebraucht war",
           "meaningDe": "Sozialwissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "zum Tragen kommen",
           "contextSentenceDe": "in jeder großen Krise zum Tragen kommt",
-          "meaningDe": "gehoben: wirksam werden",
-          "registerDe": ""
+          "meaningDe": "Wirksam werden",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "der Befund",
           "contextSentenceDe": "Der Befund ist alarmierend",
           "meaningDe": "wissenschaftliches Ergebnis",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -1169,43 +1169,43 @@
           "expression": "Zerrbilder entstehen",
           "contextSentenceDe": "entstehen Zerrbilder",
           "meaningDe": "Bild für verfälschte Darstellung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "falsch darstellen",
           "contextSentenceDe": "absichtlich falsch dargestellt",
           "meaningDe": "Kritik an Manipulation",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jemandem etwas in den Mund legen",
           "contextSentenceDe": "den Befragten Antworten in den Mund legen",
           "meaningDe": "Redewendung: Antwort vorgeben",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "stellvertretend für",
           "contextSentenceDe": "stellvertretend für eine Grundgesamtheit",
           "meaningDe": "Fachsprache Statistik",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "durchaus",
           "contextSentenceDe": "durchaus eigenartig",
           "meaningDe": "Abtönung: tatsächlich, schon",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "widerspiegeln",
           "contextSentenceDe": "die Meinung von gut 83 Millionen widerspiegeln soll",
           "meaningDe": "Verben der Darstellung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "repräsentativ sein",
           "contextSentenceDe": "Ab wann ist eine Studie repräsentativ",
           "meaningDe": "Fachwort der Umfrageforschung",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -1293,44 +1293,44 @@
         {
           "expression": "eine Art Volkssport",
           "contextSentenceDe": "eine Art Volkssport",
-          "meaningDe": "journalistisch: sehr beliebte Beschäftigung",
-          "registerDe": ""
+          "meaningDe": "Sehr beliebte Beschäftigung",
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "Fehlertoleranz (Schwankungsbreite)",
           "contextSentenceDe": "Bei jeder Umfrage gibt es eine sogenannte Fehlertoleranz - auch Fehlergrenze oder Schwankungsbreite genannt.",
           "meaningDe": "Fachwort Statistik",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "nicht auszuschließen (sein)",
           "contextSentenceDe": "Zudem sei nicht auszuschließen, dass die Befragten bewusst oder unbewusst Falschaussagen machen.",
           "meaningDe": "gehoben, Konjunktiv I der Berichtssprache",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "unterrepräsentiert",
           "contextSentenceDe": "Unterrepräsentiert seien in vielen Telefonumfragen",
           "meaningDe": "Fachwort",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "danebenliegen",
           "contextSentenceDe": "deutlich danebenliegen können",
-          "meaningDe": "umgangssprachlich: sich irren",
-          "registerDe": ""
+          "meaningDe": "Sich irren",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "jemanden beeindrucken",
           "contextSentenceDe": "um Leute zu beeindrucken",
           "meaningDe": "kritischer Unterton",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "aus eigenem Antrieb",
           "contextSentenceDe": "aus eigenem Antrieb",
           "meaningDe": "freiwillig, ohne Aufforderung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -1419,43 +1419,43 @@
           "expression": "zur Kenntnisnahme",
           "contextSentenceDe": "zur freundlichen Kenntnisnahme",
           "meaningDe": "Amtsdeutsch, förmlich",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "im Verhinderungsfalle",
           "contextSentenceDe": "Im Verhinderungsfalle ist der Widerspruchsführer aufgefordert",
           "meaningDe": "Amtsdeutsch, Nominalstil",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "verquast",
           "contextSentenceDe": "verquast, umständlich und für die meisten unverständlich",
-          "meaningDe": "wertend: unklar und kompliziert",
-          "registerDe": ""
+          "meaningDe": "Unklar und kompliziert",
+          "registerDe": "Wertend"
         },
         {
           "expression": "Behördenpost",
           "contextSentenceDe": "Behördenpost in verständlichem Deutsch, klar strukturiert",
           "meaningDe": "Zusammensetzung, neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "die treibende Kraft",
           "contextSentenceDe": "die treibende Kraft",
           "meaningDe": "Journalismus: Initiator",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "sich zurücklehnen",
           "contextSentenceDe": "Lehnen Sie sich einfach entspannt zurück",
           "meaningDe": "Ansprache im Radiofeature",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "zu schön, um wahr zu sein",
           "contextSentenceDe": "Klingt fast zu schön, um wahr zu sein",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         }
       ],
       "grammarPatterns": [
@@ -1544,43 +1544,43 @@
           "expression": "kursieren",
           "contextSentenceDe": "kursiert ein Ausschnitt der Rede",
           "meaningDe": "Verbreitung von Gerüchten oder Videos",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "aus dem Kontext reißen",
           "contextSentenceDe": "aus dem ursprünglichen Kontext gerissen",
           "meaningDe": "Medienkritik",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich einen Schlagabtausch liefern",
           "contextSentenceDe": "liefern sich einen verbalen Schlagabtausch",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "einordnen",
           "contextSentenceDe": "Teilweise sind solche Vorgänge als Desinformation einzuordnen",
           "meaningDe": "Faktencheck-Sprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jemandem etwas unterstellen",
           "contextSentenceDe": "Ihm wurden Rassismus und Ausländerfeindlichkeit unterstellt",
           "meaningDe": "Vorwurf ohne Beleg",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Stimmung machen gegen",
           "contextSentenceDe": "macht Aiwanger Stimmung gegen",
           "meaningDe": "wertend",
-          "registerDe": ""
+          "registerDe": "Wertend"
         },
         {
           "expression": "in Arbeit bringen",
           "contextSentenceDe": "in Arbeitsprozesse bringen",
           "meaningDe": "politischer Alltag",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -1669,43 +1669,43 @@
           "expression": "kraftraubend",
           "contextSentenceDe": "kraftraubende Fähigkeit",
           "meaningDe": "Wortbildung, Sachtext",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jemandem den Verstand rauben",
           "contextSentenceDe": "Unerledigte Aufgaben rauben uns den Verstand",
           "meaningDe": "umgangssprachlich-übertrieben",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "einpreisen",
           "contextSentenceDe": "Wir müssen Unterbrechungen in unseren Arbeitsalltag einpreisen",
           "meaningDe": "Wirtschaftssprache, übertragen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "an den Kräften zerren",
           "contextSentenceDe": "zerrt an den Kräften",
-          "meaningDe": "bildlich: erschöpft",
-          "registerDe": ""
+          "meaningDe": "Erschöpft",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "etwas wegstecken",
           "contextSentenceDe": "Unterbrechungen besser wegzustecken",
-          "meaningDe": "umgangssprachlich: verkraften",
-          "registerDe": ""
+          "meaningDe": "Verkraften",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "schielen nach",
           "contextSentenceDe": "Sie schielen ständig nach Ihrem Smartphone",
-          "meaningDe": "umgangssprachlich: heimlich schauen",
-          "registerDe": ""
+          "meaningDe": "Heimlich schauen",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "ein schlechtes Gewissen haben",
           "contextSentenceDe": "ein schlechtes Gewissen zu haben",
           "meaningDe": "feste Wendung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -1793,44 +1793,44 @@
         {
           "expression": "jemandem durch den Kopf schwirren",
           "contextSentenceDe": "durch den Kopf schwirren",
-          "meaningDe": "umgangssprachlich: unruhig denken",
-          "registerDe": ""
+          "meaningDe": "Unruhig denken",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "ins Weltbild passen",
           "contextSentenceDe": "was nicht in ihr Weltbild passt",
           "meaningDe": "Bild für Überzeugungen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Filterblase",
           "contextSentenceDe": "Digitale Filterblasen",
           "meaningDe": "Medienkritik",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Wahrnehmung verzerren",
           "contextSentenceDe": "Unsere Einstellungen und Überzeugungen verzerren",
           "meaningDe": "Psychologie",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "hinterfragen",
           "contextSentenceDe": "statt sie zu hinterfragen",
           "meaningDe": "kritisches Prüfen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "es mangelt an",
           "contextSentenceDe": "mangelt es an Objektivität",
-          "meaningDe": "gehoben: es fehlt",
-          "registerDe": ""
+          "meaningDe": "Es fehlt",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "eine Diskrepanz",
           "contextSentenceDe": "eine Diskrepanz zwischen dem, wie wir die Welt sehen",
           "meaningDe": "Abstand zwischen zwei Dingen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -1918,44 +1918,44 @@
         {
           "expression": "jemandem etwas bescheinigen",
           "contextSentenceDe": "bescheinigt der deutschen Sprache dagegen Wendigkeit",
-          "meaningDe": "gehoben: bestätigen",
-          "registerDe": ""
+          "meaningDe": "Bestätigen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Reichtum an Nuancen",
           "contextSentenceDe": "Nuancenreichtum",
           "meaningDe": "Wortbildung mit -reichtum",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jemandem nicht guttun",
           "contextSentenceDe": "Das ist ein Vorurteil, das dem Deutschlernen auch nicht guttut",
           "meaningDe": "Kritik an einem Klischee",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "kinderleicht",
           "contextSentenceDe": "Das ist eben etwas, was im Deutschen kinderleicht geht.",
-          "meaningDe": "umgangssprachlich: sehr einfach",
-          "registerDe": ""
+          "meaningDe": "Sehr einfach",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "geschmeidig",
           "contextSentenceDe": "kleine geschmeidige Wörter",
-          "meaningDe": "bildlich: sanft, flexibel",
-          "registerDe": ""
+          "meaningDe": "Sanft, flexibel",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "barsch",
           "contextSentenceDe": "Es ist auch keine barsche Sprache",
           "meaningDe": "Gegenteil von höflich",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "kombinierfreudig",
           "contextSentenceDe": "Kombinierfreudigkeit",
           "meaningDe": "Wortbildung mit -freudig",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -2043,44 +2043,44 @@
         {
           "expression": "der moralische Zeigefinger",
           "contextSentenceDe": "reagiere allergisch auf den moralischen Zeigefinger",
-          "meaningDe": "bildlich: belehrend, kritisch",
-          "registerDe": ""
+          "meaningDe": "Belehrend, kritisch",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "ex cathedra",
           "contextSentenceDe": "ex cathedra",
-          "meaningDe": "gehoben, lateinisch: mit Autorität",
-          "registerDe": ""
+          "meaningDe": "Mit Autorität",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "hoch im Kurs stehen",
           "contextSentenceDe": "stehen Gefühle hoch im Kurs",
           "meaningDe": "Redewendung: beliebt sein",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "gefühlt",
           "contextSentenceDe": "gefühlte Ewigkeit",
           "meaningDe": "modisches Wort, hier kritisch",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich entziehen",
           "contextSentenceDe": "sie entziehen sich jeder Logik",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "gut überlegt sein wollen",
           "contextSentenceDe": "das will gut überlegt sein",
-          "meaningDe": "umgangssprachlich: Vorsicht ist nötig",
-          "registerDe": ""
+          "meaningDe": "Vorsicht ist nötig",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "mit etwas ist es nicht weit her",
           "contextSentenceDe": "mit der Logik nicht mehr so weit her zu sein",
-          "meaningDe": "umgangssprachlich: schlecht bestellt",
-          "registerDe": ""
+          "meaningDe": "Schlecht bestellt",
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -2169,43 +2169,43 @@
           "expression": "Berührungsängste haben",
           "contextSentenceDe": "Berührungsängste",
           "meaningDe": "Alltagssprache: Scheu vor etwas",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich erschließen",
           "contextSentenceDe": "deren Zusammenhang zur Lebenswirklichkeit der meisten Menschen sich nicht direkt erschließt",
-          "meaningDe": "gehoben: verständlich werden",
-          "registerDe": ""
+          "meaningDe": "Verständlich werden",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Handlungsempfehlung ableiten",
           "contextSentenceDe": "keine Handlungsempfehlungen für Politik und Gesellschaft ab",
           "meaningDe": "Wissenschaftsjargon",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "etwas mit jemandem zu tun haben",
           "contextSentenceDe": "Was hat das mit mir zu tun?",
           "meaningDe": "Leitfrage",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "nachvollziehbar",
           "contextSentenceDe": "transparent und nachvollziehbar machen",
           "meaningDe": "Sachlich, positiv",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "widerlegen",
           "contextSentenceDe": "diese Befürchtungen zu widerlegen",
           "meaningDe": "Argumentationssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "verdauen",
           "contextSentenceDe": "zu verstehen und zu verdauen",
-          "meaningDe": "bildlich: gedanklich verarbeiten",
-          "registerDe": ""
+          "meaningDe": "Gedanklich verarbeiten",
+          "registerDe": "Bildlich"
         }
       ],
       "grammarPatterns": [
@@ -2293,44 +2293,44 @@
         {
           "expression": "sich speisen aus",
           "contextSentenceDe": "speist sich aus",
-          "meaningDe": "gehoben: stammen aus",
-          "registerDe": ""
+          "meaningDe": "Stammen aus",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "rechtlich bindend",
           "contextSentenceDe": "rechtlich bindende Entscheidungen",
           "meaningDe": "Rechtssprache",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "lückenlos",
           "contextSentenceDe": "lückenlose Vollständigkeit und Genauigkeit",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "eine Genehmigung erteilen",
           "contextSentenceDe": "eine Genehmigung erteilen",
           "meaningDe": "Funktionsverbgefüge",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "in Erfahrung bringen",
           "contextSentenceDe": "in Erfahrung bringen",
           "meaningDe": "Funktionsverbgefüge",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "zur Unterzeichnung schreiten",
           "contextSentenceDe": "zur Unterzeichnung schreiten",
           "meaningDe": "amtlich, gehoben",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "Schattierungen",
           "contextSentenceDe": "Schattierungen ausdrücken",
-          "meaningDe": "bildlich: feine Unterschiede",
-          "registerDe": ""
+          "meaningDe": "Feine Unterschiede",
+          "registerDe": "Bildlich"
         }
       ],
       "grammarPatterns": [
@@ -2419,43 +2419,43 @@
           "expression": "an etwas führt kein Weg vorbei",
           "contextSentenceDe": "Am Streit führt kein Weg vorbei",
           "meaningDe": "Redewendung: unvermeidlich",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "vorprogrammiert",
           "contextSentenceDe": "Missverständnisse sind oft vorprogrammiert",
           "meaningDe": "Sachlich-kritisch",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "aufeinanderprallen",
           "contextSentenceDe": "Meinungen prallen aufeinander",
-          "meaningDe": "bildlich: heftiger Gegensatz",
-          "registerDe": ""
+          "meaningDe": "Heftiger Gegensatz",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "jemandem/etwas beikommen",
           "contextSentenceDe": "einer Meinung nicht mit bloßen Fakten beizukommen",
-          "meaningDe": "gehoben: erreichen",
-          "registerDe": ""
+          "meaningDe": "Erreichen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "müßig",
           "contextSentenceDe": "Ist der Meinungsstreit deshalb müßig",
-          "meaningDe": "gehoben: sinnlos",
-          "registerDe": ""
+          "meaningDe": "Sinnlos",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "und dennoch",
           "contextSentenceDe": "und dennoch eine einzelne Politikerin hoch schätzen",
           "meaningDe": "Konzession mit dennoch",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Denunziation",
           "contextSentenceDe": "Meinungen nicht als Denunziation",
           "meaningDe": "Wertung: Anschwärzung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -2543,44 +2543,44 @@
         {
           "expression": "von etwas geplagt sein",
           "contextSentenceDe": "von Ängsten geplagt",
-          "meaningDe": "gehoben: belastet",
-          "registerDe": ""
+          "meaningDe": "Belastet",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "vertraut machen mit",
           "contextSentenceDe": "mit einer Eigensprache vertraut gemacht",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "ein Stück Wohlfühlen",
           "contextSentenceDe": "so ein Stück Wohlfühlen",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "verfügen über",
           "contextSentenceDe": "nicht jeder verfügt über so eine Sprachsouveränität",
-          "meaningDe": "gehoben: besitzen",
-          "registerDe": ""
+          "meaningDe": "Besitzen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "ins Mündliche übertragen",
           "contextSentenceDe": "Schriftsprache ins Mündliche zu transportieren",
           "meaningDe": "Sprachwissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich durchsetzen",
           "contextSentenceDe": "hat sich nie durchgesetzt",
           "meaningDe": "feste Wendung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ein Schuss",
           "contextSentenceDe": "ein Schuss Preußisch",
-          "meaningDe": "umgangssprachlich: eine kleine Menge",
-          "registerDe": ""
+          "meaningDe": "Eine kleine Menge",
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -2669,43 +2669,43 @@
           "expression": "Eckpunkte übernehmen",
           "contextSentenceDe": "die Eckpunkte für den Freistaat übernommen",
           "meaningDe": "Verhandlungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "sich auf etwas verständigen",
           "contextSentenceDe": "einen Pilotabschluss verständigt",
-          "meaningDe": "gehoben: einigen",
-          "registerDe": ""
+          "meaningDe": "Einigen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "abweichen von",
           "contextSentenceDe": "von Tarifstandards abweichen können",
           "meaningDe": "Rechtssprache",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "schmerzhaft",
           "contextSentenceDe": "hoch und schmerzhaft",
           "meaningDe": "wertend, aus der Verhandlungspraxis",
-          "registerDe": ""
+          "registerDe": "Wertend"
         },
         {
           "expression": "Planungssicherheit",
           "contextSentenceDe": "Planungssicherheit verschaffe",
           "meaningDe": "Wirtschaftssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "im Gegenzug",
           "contextSentenceDe": "Im Gegenzug",
           "meaningDe": "Austausch von Zusagen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "verbindliche Zusage",
           "contextSentenceDe": "verbindliche Zusagen",
           "meaningDe": "Verpflichtungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -2793,44 +2793,44 @@
         {
           "expression": "sich zoffen",
           "contextSentenceDe": "zoffen sich",
-          "meaningDe": "umgangssprachlich: streiten",
-          "registerDe": ""
+          "meaningDe": "Streiten",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "an die Decke gehen",
           "contextSentenceDe": "an die Decke geht",
           "meaningDe": "Redewendung: wütend werden",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "die Fetzen fliegen",
           "contextSentenceDe": "fliegen die Fetzen",
           "meaningDe": "Redewendung: heftiger Streit",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "zutage treten",
           "contextSentenceDe": "heftige Differenzen zutage treten lassen",
-          "meaningDe": "gehoben: sichtbar werden",
-          "registerDe": ""
+          "meaningDe": "Sichtbar werden",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Ecken und Kanten haben",
           "contextSentenceDe": "Ecken und Kanten",
           "meaningDe": "Redewendung: Persönlichkeit mit Schwächen",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "zickig",
           "contextSentenceDe": "ein bisschen zickiger",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "das Natürlichste der Welt",
           "contextSentenceDe": "das natürlichste der Welt",
           "meaningDe": "Betonung: ganz normal",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -2918,50 +2918,50 @@
         {
           "expression": "Moralapostel",
           "contextSentenceDe": "Moralapostel",
-          "meaningDe": "wertend: belehrender Mensch",
-          "registerDe": ""
+          "meaningDe": "Belehrender Mensch",
+          "registerDe": "Wertend"
         },
         {
           "expression": "an den Pranger stellen",
           "contextSentenceDe": "an den Pranger stellen",
           "meaningDe": "öffentlich beschuldigen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "mundtot machen",
           "contextSentenceDe": "mundtot gemacht",
-          "meaningDe": "gehoben: zum Schweigen bringen",
-          "registerDe": ""
+          "meaningDe": "Zum Schweigen bringen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "im Vorfeld",
           "contextSentenceDe": "schon im Vorfeld abgeblockt",
           "meaningDe": "vorher, Journalistensprache",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "Prinzipienreiter",
           "contextSentenceDe": "Prinzipienreiterei",
-          "meaningDe": "abwertend: starr an Regeln festhalten",
-          "registerDe": ""
+          "meaningDe": "Starr an Regeln festhalten",
+          "registerDe": "Abwertend"
         },
         {
           "expression": "Nabelschau",
           "contextSentenceDe": "moralische Nabelschau",
-          "meaningDe": "abwertend: Selbstbezogenheit",
-          "registerDe": ""
+          "meaningDe": "Selbstbezogenheit",
+          "registerDe": "Abwertend"
         },
         {
           "expression": "sich überhöhen",
           "contextSentenceDe": "sich selbst zu überhöhen",
-          "meaningDe": "gehoben: sich besser darstellen",
-          "registerDe": ""
+          "meaningDe": "Sich besser darstellen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "zur Schau tragen",
           "contextSentenceDe": "öffentlich zur Schau getragen",
-          "meaningDe": "gehoben: zeigen",
-          "registerDe": ""
+          "meaningDe": "Zeigen",
+          "registerDe": "Gehoben"
         }
       ],
       "grammarPatterns": [
@@ -3050,43 +3050,43 @@
           "expression": "ans Ziel kommen",
           "contextSentenceDe": "in Verhandlungen am besten ans Ziel kommen",
           "meaningDe": "Alltags- und Berufssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "hinter die Kulissen blicken",
           "contextSentenceDe": "hinter die Kulissen geblickt",
           "meaningDe": "Redewendung: Einblick bekommen",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "das Schlimmste verhindern",
           "contextSentenceDe": "gerade noch das Schlimmste verhindert",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "aus der Ruhe bringen",
           "contextSentenceDe": "sich bei Verhandlungen nicht aus der Ruhe bringen zu lassen",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "es kommt auf etwas an",
           "contextSentenceDe": "auf das Verhandlungsgeschick ankommt",
           "meaningDe": "Betonung der Bedeutung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "nichts verloren haben",
           "contextSentenceDe": "Das hat in den Verhandlungen nichts verloren",
-          "meaningDe": "umgangssprachlich: unpassend sein",
-          "registerDe": ""
+          "meaningDe": "Unpassend sein",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "Ruhe reinbringen",
           "contextSentenceDe": "eine gewisse Ruhe reinzubringen",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -3174,44 +3174,44 @@
         {
           "expression": "fies",
           "contextSentenceDe": "Sprachlos nach der fiesen Bemerkung",
-          "meaningDe": "umgangssprachlich: gemein",
-          "registerDe": ""
+          "meaningDe": "Gemein",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "Sprüche klopfen",
           "contextSentenceDe": "lockere Sprüche klopfen",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "sich einen Schuh anziehen",
           "contextSentenceDe": "sich nicht jeden Schuh anzuziehen",
           "meaningDe": "Redewendung: sich angesprochen fühlen",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "locker flockig",
           "contextSentenceDe": "locker flockig durch die Hose atmen",
           "meaningDe": "umgangssprachlich, humorvoll",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "im Nachgang",
           "contextSentenceDe": "im Nachgang zu ärgern",
-          "meaningDe": "gehoben/verwaltungsnah: nachher",
-          "registerDe": ""
+          "meaningDe": "Nachher",
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "der Ton macht die Musik",
           "contextSentenceDe": "Der Ton macht die Musik",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "verbrannte Erde hinterlassen",
           "contextSentenceDe": "verbrannte Erde",
           "meaningDe": "Redewendung: Beziehungen zerstören",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         }
       ],
       "grammarPatterns": [
@@ -3299,44 +3299,44 @@
         {
           "expression": "Sorge tragen für",
           "contextSentenceDe": "für ihre eigene Gesundheit Sorge zu tragen",
-          "meaningDe": "gehoben: sich kümmern",
-          "registerDe": ""
+          "meaningDe": "Sich kümmern",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "die Schere klafft auf",
           "contextSentenceDe": "klafft die soziale Schere immer weiter auf",
           "meaningDe": "Metapher: Ungleichheit wächst",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "einordnen",
           "contextSentenceDe": "Gesundheitsinformationen aus Sozialen Medien einordnen",
           "meaningDe": "Medien- und Gesundheitssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "gezielt",
           "contextSentenceDe": "gezielte Falschinformationen",
           "meaningDe": "absichtlich, Faktencheck",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "im Hinterkopf behalten",
           "contextSentenceDe": "im Hinterkopf behalten",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "gravierend",
           "contextSentenceDe": "Die Erkenntnisse sind besonders gravierend",
-          "meaningDe": "gehoben: schwerwiegend",
-          "registerDe": ""
+          "meaningDe": "Schwerwiegend",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "eine Investition sein",
           "contextSentenceDe": "Ein großer Korb frisches Gemüse ist mittlerweile durchaus eine Investition",
           "meaningDe": "umgangssprachlich-ironisch",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -3425,43 +3425,43 @@
           "expression": "Hiatus",
           "contextSentenceDe": "den Hiatus zwischen dem Eigenen und dem Fremden",
           "meaningDe": "akademisch: Kluft, hier ironisch gebraucht",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "hinreichend präzise",
           "contextSentenceDe": "nur mit Fachjargon könne man hinreichend präzise formulieren",
           "meaningDe": "wissenschaftliche Wendung",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "Fachjargon",
           "contextSentenceDe": "Aber so klingt sie auch, die Wissenschaftssprache, und viele Forscher beharren darauf, denn nur mit Fachjargon könne man hinreichend präzise formulieren.",
-          "meaningDe": "wertend: Spezialsprache",
-          "registerDe": ""
+          "meaningDe": "Spezialsprache",
+          "registerDe": "Wertend"
         },
         {
           "expression": "Blasen machen",
           "contextSentenceDe": "solche, die Blasen macht",
-          "meaningDe": "bildlich: aufgeblasene Sprache",
-          "registerDe": ""
+          "meaningDe": "Aufgeblasene Sprache",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "wolkig",
           "contextSentenceDe": "die wolkigen, die flauschigen, die ungenauen",
-          "meaningDe": "bildlich: vage",
-          "registerDe": ""
+          "meaningDe": "Vage",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "gut daran tun",
           "contextSentenceDe": "Ich glaube, dass wissenschaftliche Autoren gut dran tun, über Zeitfaktoren nachzudenken.",
-          "meaningDe": "umgangssprachlich: es ist ratsam",
-          "registerDe": ""
+          "meaningDe": "Es ist ratsam",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "Hausarbeiten-Deutsch",
           "contextSentenceDe": "Hausarbeiten-Deutsch",
           "meaningDe": "Zusammensetzung, ironisch",
-          "registerDe": ""
+          "registerDe": "Ironisch"
         }
       ],
       "grammarPatterns": [
@@ -3550,43 +3550,43 @@
           "expression": "die Gemüter erhitzen",
           "contextSentenceDe": "die Gemüter zu erhitzen",
           "meaningDe": "Redewendung: Emotionen anheizen",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "den Finger am Puls der Zeit haben",
           "contextSentenceDe": "den Finger am Puls der Zeit zu haben",
           "meaningDe": "Redewendung: aktuell informiert sein",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "das Unbehagen an",
           "contextSentenceDe": "Unbehagens an der innerdeutschen Grenzziehung",
           "meaningDe": "gehoben, essayistisch",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "sich verorten",
           "contextSentenceDe": "sich irgendwo dazwischen verorten",
-          "meaningDe": "gehoben: einordnen",
-          "registerDe": ""
+          "meaningDe": "Einordnen",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "prekäre Verhältnisse",
           "contextSentenceDe": "in prekäre Verhältnisse absteigen",
           "meaningDe": "Sozialwissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ermüdend",
           "contextSentenceDe": "ermüdenden Talkshows",
           "meaningDe": "wertend, ironisch",
-          "registerDe": ""
+          "registerDe": "Ironisch"
         },
         {
           "expression": "weit entfernt sein von",
           "contextSentenceDe": "von einer Gesellschaft ökonomischer Spaltung sind wir weit entfernt",
           "meaningDe": "Distanzierung von einer These",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -3675,43 +3675,43 @@
           "expression": "keine Wissenschaft sein",
           "contextSentenceDe": "Wirtschaftspolitik ist keine Wissenschaft",
           "meaningDe": "Abgrenzung, sachlich",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "sich orientieren an",
           "contextSentenceDe": "orientiert sich aber an dem einen oder anderen Paradigma",
           "meaningDe": "Wissenschaftssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "synthetisieren",
           "contextSentenceDe": "vermischt oder synthetisiert",
           "meaningDe": "wissenschaftlich: verbinden",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "vereinfachende Modelle",
           "contextSentenceDe": "vereinfachende Modelle",
           "meaningDe": "Fachsprache Ökonomie",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "Werturteile einfließen lassen",
           "contextSentenceDe": "Werturteile einfließen",
           "meaningDe": "Sozialwissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "vermeintlich",
           "contextSentenceDe": "dem vermeintlichen Verhalten",
           "meaningDe": "Distanz zur Annahme",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Aggregation",
           "contextSentenceDe": "aus der Aggregation der mikroökonomischen Aussagen",
           "meaningDe": "Fachwort: Zusammenfassung",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -3799,44 +3799,44 @@
         {
           "expression": "schier unlösbar",
           "contextSentenceDe": "Ein schier unlösbares Dilemma",
-          "meaningDe": "gehoben: geradezu",
-          "registerDe": ""
+          "meaningDe": "Geradezu",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "ringen um",
           "contextSentenceDe": "alle Ringen um Einschätzungen",
           "meaningDe": "gehoben, bildlich",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "sich strafbar machen",
           "contextSentenceDe": "sich strafbar machen wegen eines Totschlages durch Unterlassen",
           "meaningDe": "juristisch",
-          "registerDe": ""
+          "registerDe": "Rechtssprache"
         },
         {
           "expression": "einen Vorwurf machen",
           "contextSentenceDe": "Das Recht kann mir keinen Vorwurf machen",
           "meaningDe": "formell",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "aussortieren",
           "contextSentenceDe": "Man muss wählen, aussortieren, ablehnen.",
           "meaningDe": "starke, nüchterne Wortwahl",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "unausweichlich",
           "contextSentenceDe": "tragisch, aber unausweichlich",
-          "meaningDe": "gehoben: nicht vermeidbar",
-          "registerDe": ""
+          "meaningDe": "Nicht vermeidbar",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "nicht neutral sein",
           "contextSentenceDe": "Der Autor dieser Sendung ist nicht neutral",
           "meaningDe": "Position offenlegen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -3925,43 +3925,43 @@
           "expression": "Empfehlungen erarbeiten",
           "contextSentenceDe": "Empfehlungen für die Politik",
           "meaningDe": "Verwaltungssprache",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         },
         {
           "expression": "abbilden",
           "contextSentenceDe": "Vielfalt der Gesellschaft abbilden",
-          "meaningDe": "gehoben: repräsentieren",
-          "registerDe": ""
+          "meaningDe": "Repräsentieren",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "praxisnah",
           "contextSentenceDe": "praxisnahe Ratschläge",
           "meaningDe": "Beratungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "setzen auf",
           "contextSentenceDe": "immer öfter auf losbasierte Bürgerräte",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "unterrepräsentiert",
           "contextSentenceDe": "in politischen Debatten unterrepräsentiert sind",
           "meaningDe": "Politikwissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ergebnisoffen",
           "contextSentenceDe": "ergebnisoffene Beratung",
           "meaningDe": "Moderationssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "jenseits von",
           "contextSentenceDe": "jenseits von Lobbyismus",
           "meaningDe": "gehoben, präpositional",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         }
       ],
       "grammarPatterns": [
@@ -4050,43 +4050,43 @@
           "expression": "benoten",
           "contextSentenceDe": "klassisch per Ziffer zu benoten",
           "meaningDe": "Schulsprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "die Wahl haben",
           "contextSentenceDe": "die Wahl haben",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "differenziert",
           "contextSentenceDe": "differenzierter zu formulieren",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "sprechen mit",
           "contextSentenceDe": "Darüber sprachen wir mit",
           "meaningDe": "Interviewsprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "potentiell",
           "contextSentenceDe": "der potentiell verletzend ist",
           "meaningDe": "Fremdwort",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "resignieren",
           "contextSentenceDe": "resignieren schon in der Grundschulzeit",
-          "meaningDe": "gehoben: aufgeben",
-          "registerDe": ""
+          "meaningDe": "Aufgeben",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "auffangen",
           "contextSentenceDe": "pädagogisch auffangen",
           "meaningDe": "Pädagogik",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -4175,43 +4175,43 @@
           "expression": "vor eine Wand laufen",
           "contextSentenceDe": "vor eine Wand gelaufen",
           "meaningDe": "Redewendung: scheitern",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "umkrempeln",
           "contextSentenceDe": "alles umzukrempeln",
-          "meaningDe": "umgangssprachlich: radikal ändern",
-          "registerDe": ""
+          "meaningDe": "Radikal ändern",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "beim Geld hört der Spaß auf",
           "contextSentenceDe": "Hört beim Geld der Spaß auf?",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "auf Augenhöhe",
           "contextSentenceDe": "mehr auf Augenhöhe",
           "meaningDe": "Redewendung: gleichberechtigt",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "es geht um was",
           "contextSentenceDe": "Beim Thema Gehalt, da geht es um was",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "auskungeln",
           "contextSentenceDe": "in Hinterzimmern geheimnisvoll ausgekungelt",
           "meaningDe": "abwertend",
-          "registerDe": ""
+          "registerDe": "Abwertend"
         },
         {
           "expression": "Fortschreibung",
           "contextSentenceDe": "die konsequente Fortschreibung von",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -4300,43 +4300,43 @@
           "expression": "Wunschvorstellung",
           "contextSentenceDe": "eine Wunschvorstellung",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Wunderwaffe",
           "contextSentenceDe": "keine Wunderwaffe",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "dämpfen",
           "contextSentenceDe": "hat eine neue Studie aus Magdeburg gedämpft",
-          "meaningDe": "bildlich: abschwächen",
-          "registerDe": ""
+          "meaningDe": "Abschwächen",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "sich einbrennen",
           "contextSentenceDe": "sich damit in unseren Cortex brennt",
           "meaningDe": "bildlich",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "Resümee ziehen",
           "contextSentenceDe": "zieht Stenner Resümee",
-          "meaningDe": "gehoben: Fazit",
-          "registerDe": ""
+          "meaningDe": "Fazit",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "besser abschneiden",
           "contextSentenceDe": "zunächst besser ab",
           "meaningDe": "Prüfungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "pauken",
           "contextSentenceDe": "Pauken, Wiederholen, Trainieren",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         }
       ],
       "grammarPatterns": [
@@ -4425,43 +4425,43 @@
           "expression": "mit großen Schritten voranschreiten",
           "contextSentenceDe": "schreitet mit großen Schritten voran",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "statistisch signifikant",
           "contextSentenceDe": "statistisch signifikante Beschleunigung",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "herausrechnen",
           "contextSentenceDe": "Bestimmt natürliche Einflüsse herausgerechnet",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "hervortreten",
           "contextSentenceDe": "das langfristige Erwärmungssignal klarer hervor",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "eine Prognose abgeben",
           "contextSentenceDe": "eine düstere Prognose",
           "meaningDe": "Wissenschaft und Medien",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "kippen",
           "contextSentenceDe": "endgültig zu kippen",
-          "meaningDe": "bildlich: Kipppunkt",
-          "registerDe": ""
+          "meaningDe": "Kipppunkt",
+          "registerDe": "Bildlich"
         },
         {
           "expression": "paradox",
           "contextSentenceDe": "Das klingt erst einmal paradox",
           "meaningDe": "Fremdwort",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -4550,43 +4550,43 @@
           "expression": "viel Bürokratie, wenig Kapital",
           "contextSentenceDe": "Viel Bürokratie und wenig Kapital",
           "meaningDe": "knappe Gegenüberstellung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "es schwer haben",
           "contextSentenceDe": "Gründer haben es hierzulande schwer",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "zäher Kampf",
           "contextSentenceDe": "ein zäher Kampf",
           "meaningDe": "Metapher",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "aus der Not heraus",
           "contextSentenceDe": "aus der Not heraus",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "nicht mitspielen",
           "contextSentenceDe": "weil der Arbeitsmarkt gerade nicht mitspielt",
           "meaningDe": "umgangssprachlich",
-          "registerDe": ""
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "wie passt das zusammen",
           "contextSentenceDe": "Wie passt das zusammen?",
           "meaningDe": "rhetorische Frage",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "nach wie vor",
           "contextSentenceDe": "nach wie vor hoch",
           "meaningDe": "Adverb: weiterhin",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -4675,43 +4675,43 @@
           "expression": "es wird heiß",
           "contextSentenceDe": "kann es schnell sehr heiß werden",
           "meaningDe": "Alltagssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "beitragen zu",
           "contextSentenceDe": "tragen so zusätzlich zur Abkühlung bei",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "kommen auf",
           "contextSentenceDe": "auf eine Kühlleistung von bis zu",
           "meaningDe": "Messwert",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Versiegelung",
           "contextSentenceDe": "Starke Versiegelung bedeutet mehr Hitze",
           "meaningDe": "Fachwort: Boden bebaut",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "fällen",
           "contextSentenceDe": "werden in München mehr Bäume gefällt als neu gepflanzt",
           "meaningDe": "Passiv",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Nachverdichtung",
           "contextSentenceDe": "Nachverdichtung",
           "meaningDe": "Stadtplanung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Fläche beanspruchen",
           "contextSentenceDe": "Fläche, die zur Bepflanzung",
           "meaningDe": "Stadtplanung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -4800,43 +4800,43 @@
           "expression": "Tiefsinn und Plattitüde",
           "contextSentenceDe": "Tiefsinn und Plattitüde, Erhabenheit und Kitsch",
           "meaningDe": "Gegensatzpaare, essayistisch",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ins Schwarze treffen",
           "contextSentenceDe": "das trifft ins Schwarze",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "geschwollen",
           "contextSentenceDe": "geschwollen, pathetisch und nahezu lächerlich",
-          "meaningDe": "abwertend: hochtrabend",
-          "registerDe": ""
+          "meaningDe": "Hochtrabend",
+          "registerDe": "Abwertend"
         },
         {
           "expression": "kreisen um",
           "contextSentenceDe": "Heidegger kreist immer um dasselbe Thema",
           "meaningDe": "bildlich",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "sinnigerweise",
           "contextSentenceDe": "sinnigerweise",
-          "meaningDe": "ironisch: passenderweise",
-          "registerDe": ""
+          "meaningDe": "Passenderweise",
+          "registerDe": "Ironisch"
         },
         {
           "expression": "passioniert",
           "contextSentenceDe": "ein passionierter Wanderer",
-          "meaningDe": "gehoben: leidenschaftlich",
-          "registerDe": ""
+          "meaningDe": "Leidenschaftlich",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Münzen in Händen halten",
           "contextSentenceDe": "nur wertlose Münzen in Händen",
           "meaningDe": "Bild",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -4925,43 +4925,43 @@
           "expression": "in Aufruhr sein",
           "contextSentenceDe": "Die Mathematik-Welt ist in Aufruhr",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "Heiliger Gral",
           "contextSentenceDe": "als \"Heiliger Gral\" der Mathematik bezeichnet",
           "meaningDe": "Metapher",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "sich erstrecken auf",
           "contextSentenceDe": "erstreckten sich auf die gesamte Mathematik",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "einen Schritt weitergehen",
           "contextSentenceDe": "geht sogar noch einen Schritt weiter",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "monumental",
           "contextSentenceDe": "monumentaler Moment",
           "meaningDe": "Steigerung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "ausloben",
           "contextSentenceDe": "als Preisgeld ausgelobt",
           "meaningDe": "formell",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "derzeit",
           "contextSentenceDe": "wird derzeit noch geprüft",
           "meaningDe": "Amtssprache",
-          "registerDe": ""
+          "registerDe": "Amtssprache"
         }
       ],
       "grammarPatterns": [
@@ -5049,44 +5049,44 @@
         {
           "expression": "aus der Dose",
           "contextSentenceDe": "Musik aus der Dose",
-          "meaningDe": "umgangssprachlich: Konserve",
-          "registerDe": ""
+          "meaningDe": "Konserve",
+          "registerDe": "Umgangssprachlich"
         },
         {
           "expression": "nachweisen",
           "contextSentenceDe": "wissenschaftlich nachgewiesen",
           "meaningDe": "Wissenschaft",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "aufwändig",
           "contextSentenceDe": "ein aufwändiges Experiment",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "beflügeln",
           "contextSentenceDe": "beflügelten sich sozusagen gegenseitig",
           "meaningDe": "bildlich",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "Rausch",
           "contextSentenceDe": "diesen Rausch auf einem Konzert",
           "meaningDe": "gehoben, emotional",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "gleichmäßig",
           "contextSentenceDe": "eine viel höhere und gleichmäßigere Aktivität",
           "meaningDe": "Steigerung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Wurzel",
           "contextSentenceDe": "evolutionäre Wurzel der Musik",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         }
       ],
       "grammarPatterns": [
@@ -5175,43 +5175,43 @@
           "expression": "einzahlen auf",
           "contextSentenceDe": "auf die Unternehmenskultur einzahlt",
           "meaningDe": "Businesssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "bereichsübergreifend",
           "contextSentenceDe": "bereichsübergreifende und wertschätzende Zusammenarbeit",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "ineinandergreifen",
           "contextSentenceDe": "perfekt ineinandergreifen",
           "meaningDe": "Bild: passen zusammen",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "zusammenbinden",
           "contextSentenceDe": "im Idealfall alles zusammenbinden kann",
           "meaningDe": "bildlich",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         },
         {
           "expression": "Anspruch auf Perfektion",
           "contextSentenceDe": "unseren Anspruch auf Perfektion",
           "meaningDe": "formell",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Fehlerkultur",
           "contextSentenceDe": "Welche Fehlerkultur haben wir in der Direktion?",
           "meaningDe": "Fachwort Organisation",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "einen Rahmen setzen",
           "contextSentenceDe": "einen guten Rahmen setzen",
           "meaningDe": "Führungssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -5300,43 +5300,43 @@
           "expression": "gegen Widrigkeiten ankämpfen",
           "contextSentenceDe": "gegen alle Widrigkeiten und alles angekämpft",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "geradliniger Weg",
           "contextSentenceDe": "nie ein geradliniger Weg",
           "meaningDe": "Bild",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Durchhaltevermögen",
           "contextSentenceDe": "Absolutes Durchhaltevermögen",
           "meaningDe": "Nomen für Ausdauer",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "gepflastert von",
           "contextSentenceDe": "Weg zu Olympia häufig gepflastert von Rückschlägen",
           "meaningDe": "Bild",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "einen Einfluss haben auf",
           "contextSentenceDe": "Selbst die Genetik scheint darauf einen Einfluss zu haben",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "bis zu einem gewissen Grad",
           "contextSentenceDe": "bis zu einem gewissen Grad",
           "meaningDe": "Einschränkung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Finale",
           "contextSentenceDe": "In so einem 100-Meter-Finale",
           "meaningDe": "Sport",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -5424,44 +5424,44 @@
         {
           "expression": "Ode an",
           "contextSentenceDe": "Eine Ode an die kleine Unterbrechung",
-          "meaningDe": "gehoben: Lobrede",
-          "registerDe": ""
+          "meaningDe": "Lobrede",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "gelten als",
           "contextSentenceDe": "Pausen gelten als Luxus",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "Bruch mit",
           "contextSentenceDe": "einen kurzen Bruch mit dem Rhythmus des Alltags",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "widerspiegeln",
           "contextSentenceDe": "Diese Bilder spiegeln eine Sehnsucht wider",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "nachwirken",
           "contextSentenceDe": "Diese Vorstellung wirkt bis heute nach",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "aus dem System fallen",
           "contextSentenceDe": "fällt damit aus dem System",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "sich etwas gönnen",
           "contextSentenceDe": "Wer sich Ruhe gönnen wollte",
           "meaningDe": "Alltagssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -5550,43 +5550,43 @@
           "expression": "zur Normalität werden",
           "contextSentenceDe": "zur Normalität geworden",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "ein Fremdwort sein",
           "contextSentenceDe": "Homeoffice für die meisten Menschen ein Fremdwort",
           "meaningDe": "Redewendung",
-          "registerDe": ""
+          "registerDe": "Redewendung"
         },
         {
           "expression": "missen",
           "contextSentenceDe": "wollen es nicht mehr missen",
-          "meaningDe": "gehoben: entbehren",
-          "registerDe": ""
+          "meaningDe": "Entbehren",
+          "registerDe": "Gehoben"
         },
         {
           "expression": "infrage kommen",
           "contextSentenceDe": "kommt nicht für alle Berufe und Branchen infrage",
           "meaningDe": "Alltagssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "verankert sein",
           "contextSentenceDe": "stark verankert",
           "meaningDe": "Fachsprache",
-          "registerDe": ""
+          "registerDe": "Fach-/Wissenschaftssprache"
         },
         {
           "expression": "gefühlter Kontrollverlust",
           "contextSentenceDe": "ein Ausdruck eines gefühlten Kontrollverlusts",
           "meaningDe": "Zusammensetzung",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Präsenztage",
           "contextSentenceDe": "fordern mehr Präsenztage",
           "meaningDe": "Businesssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         }
       ],
       "grammarPatterns": [
@@ -5675,43 +5675,43 @@
           "expression": "im Umbruch sein",
           "contextSentenceDe": "Der deutsche Arbeitsmarkt ist im Umbruch",
           "meaningDe": "journalistisch",
-          "registerDe": ""
+          "registerDe": "Journalistisch"
         },
         {
           "expression": "warnen vor",
           "contextSentenceDe": "Seit Jahren warnen Experten vor Fachkräftemangel",
           "meaningDe": "Wirtschaftssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Stellen abbauen",
           "contextSentenceDe": "bauen zahlreiche Unternehmen Arbeitsplätze ab",
           "meaningDe": "Wirtschaftssprache",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Einbußen erleiden",
           "contextSentenceDe": "hat an Wettbewerbsfähigkeit eingebüßt",
           "meaningDe": "gehoben",
-          "registerDe": ""
+          "registerDe": "Gehoben"
         },
         {
           "expression": "in Frage stellen",
           "contextSentenceDe": "in Frage gestellt",
           "meaningDe": "neutral",
-          "registerDe": ""
+          "registerDe": "Neutral-sachlich"
         },
         {
           "expression": "kompensieren",
           "contextSentenceDe": "zu kompensieren",
           "meaningDe": "Fremdwort",
-          "registerDe": ""
+          "registerDe": "Neutral"
         },
         {
           "expression": "Flaute",
           "contextSentenceDe": "Wen trifft die Flaute am Arbeitsmarkt besonders hart?",
           "meaningDe": "Metapher",
-          "registerDe": ""
+          "registerDe": "Bildlich"
         }
       ],
       "grammarPatterns": [
