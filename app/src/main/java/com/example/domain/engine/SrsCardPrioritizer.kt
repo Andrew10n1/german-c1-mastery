@@ -5,7 +5,7 @@ import com.example.data.local.MistakeLedgerEntity
 import com.example.data.local.SrsCardStateEntity
 import com.example.domain.model.C1VocabCard
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
-import com.example.domain.vocabulary.VocabularyMasteryPolicy
+import kotlin.math.roundToInt
 
 internal data class SrsCardProjection(
     val orderedSrs: List<PrioritizedSrsCard>,
