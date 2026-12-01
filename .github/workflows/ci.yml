@@ -119,6 +119,10 @@ jobs:
           restore-keys: |
             kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-
 
+      # --build-cache (1 Dec 2026, Instinct): explicit task-output build cache;
+      # org.gradle.caching=true in gradle.properties already enables it, this
+      # flag guards the CI gate against an accidental -P/-D override.
+      # setup-gradle@v4 above persists ~/.gradle (incl. build-cache) between runs.
       # -PmaxTestForks raises the number of test JVMs the build script allows
       # (default 1, for memory-constrained desktops); -Dorg.gradle.workers.max is
       # the cap Gradle itself enforces on concurrent worker actions. --profile
@@ -126,7 +130,7 @@ jobs:
       # round is measured; it runs with --no-configuration-cache, which profiling
       # cannot use, and only this job pays that cost.
       - name: Run unit tests and androidTest compile
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.workers.max=2 testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.workers.max=2 --build-cache testDebugUnitTest compileDebugAndroidTestKotlin --profile --no-configuration-cache
 
       - name: Generate failure diagnosis
         if: always()
@@ -203,7 +207,7 @@ jobs:
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
       - name: Run Android lint
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.workers.max=4 lintDebug
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.workers.max=4 --build-cache lintDebug
 
       - name: Generate failure diagnosis
         if: always()
@@ -263,7 +267,7 @@ jobs:
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
 
       - name: Run macrobenchmark R8 gate
-        run: scripts/ci-gradle-retry.sh -PskipWhisperClone :macrobenchmark:assembleBenchmark --stacktrace
+        run: scripts/ci-gradle-retry.sh -PskipWhisperClone --build-cache :macrobenchmark:assembleBenchmark --stacktrace
 
       - name: Generate failure diagnosis
         if: always()

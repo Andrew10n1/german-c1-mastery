@@ -44,6 +44,11 @@ jobs:
         run: |
           sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools' 'cmake;3.22.1' 'ndk;27.0.12077973'
 
+      - name: Set up Gradle 9.3.1 (build cache, 1 Dec 2026, Instinct)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
       - name: Create temporary CI signing key
         run: |
           KEYSTORE_PATH="$RUNNER_TEMP/ci-upload-key.jks"
