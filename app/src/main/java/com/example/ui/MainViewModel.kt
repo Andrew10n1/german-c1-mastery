@@ -25,7 +25,6 @@ import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
-import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
@@ -40,7 +39,6 @@ import com.example.domain.engine.ProgressionReportMapper
 import com.example.domain.engine.SessionQueueEditor
 import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.engine.ControllerDecisionEvent
-import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
@@ -54,10 +52,7 @@ import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.domain.model.RepoCurriculumUnit
-import com.example.domain.model.SituationAiFeedback
-import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualLessonModule
-import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.engine.DiscussionTopic
