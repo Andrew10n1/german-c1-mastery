@@ -647,7 +647,7 @@ class ExampleRobolectricTest {
         val repairBeat = stateAfterMistake.dailySessionQueue.firstOrNull {
             it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST
         }
-        assertNotNull("Surgical repair beat must be present after a logged mistake; queue=" + stateAfterMistake.dailySessionQueue.map { "${it.id}:${it.beatType}:${it.sessionPhase}" } + " mistakes=" + dao.getMistakeLedgerOnce().size, repairBeat)
+        assertNotNull("Surgical repair beat must be present after a logged mistake; queue=" + stateAfterMistake.dailySessionQueue.map { "${it.id}:${it.beatType}:${it.sessionPhase}" } + " available=" + stateAfterMistake.availableSessionBeats.map { "${it.id}:${it.beatType}" } + " headline=" + stateAfterMistake.dailySessionQueue.size + " mistakes=" + dao.getMistakeLedgerOnce().size, repairBeat)
         assertEquals(
             "Urgent repair must be lifted to Sector 1",
             0,

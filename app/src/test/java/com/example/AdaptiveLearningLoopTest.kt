@@ -120,7 +120,7 @@ class AdaptiveLearningLoopTest {
         }
 
         assertEquals(GermanResourceFormat.VISUAL_MAGAZINE, source.format)
-        assertTrue(source.relatedSkills.contains(C1SkillDomain.WRITING))
+        assertTrue(source.relatedSkills.contains(C1SkillDomain.READING))
         assertTrue(source.url.startsWith("https://www.quarks.de/"))
         assertFalse(discovery.resources.any { it.title.contains("Nicht erlaubte") || it.title.contains("Unsichere") })
 

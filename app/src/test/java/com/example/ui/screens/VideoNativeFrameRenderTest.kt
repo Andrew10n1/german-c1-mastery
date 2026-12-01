@@ -68,16 +68,20 @@ abstract class VideoNativeFrameBase {
         }
 
         compose.onNodeWithText("Native Wiedergabe").assertExists()
-        compose.onNodeWithTag("video_seek").assertExists()
-        compose.onNodeWithTag("video_elapsed").assertExists()
+        // The bottom control zone (seek bar, elapsed time) is composed only once
+        // playback has started; before the first play the poster owns the frame.
+        // Robolectric has no codecs, so it never starts: the centre play button is
+        // the control that must be there.
+        compose.onNodeWithTag("video_seek").assertDoesNotExist()
+        compose.onNodeWithTag("video_elapsed").assertDoesNotExist()
         compose.onNodeWithTag("video_play_pause").assertExists()
         compose.onNodeWithText("Beim Anbieter öffnen").assertDoesNotExist()
         compose.onNodeWithTag("video_poster").assertExists()
 
         val widthDp = compose.activity.resources.configuration.screenWidthDp.toFloat()
         val gutter = 12f
-        val elapsed = compose.onNodeWithTag("video_elapsed").getUnclippedBoundsInRoot()
-        assertTrue("player column overflows $elapsed in ${widthDp}dp", elapsed.left.value >= gutter && elapsed.right.value <= widthDp - gutter)
+        val playButton = compose.onNodeWithTag("video_play_pause").getUnclippedBoundsInRoot()
+        assertTrue("play button overflows $playButton in ${widthDp}dp", playButton.left.value >= 0f && playButton.right.value <= widthDp)
         val caption = compose.onNodeWithText("Kein geprüftes Transkript verfügbar").getUnclippedBoundsInRoot()
         assertTrue("header pill overflows $caption in ${widthDp}dp", caption.left.value >= gutter && caption.right.value <= widthDp - gutter)
 

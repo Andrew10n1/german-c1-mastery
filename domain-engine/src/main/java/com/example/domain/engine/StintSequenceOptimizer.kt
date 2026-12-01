@@ -1055,17 +1055,27 @@ object StintSequenceOptimizer {
         if (discussionBeat != null && topSelected.size >= 4 &&
             topSelected.none { it.id == discussionBeat.id }
         ) {
+            // A beat that is the only one of its learning-loop phase (e.g. the sole
+            // Refine activity) is not displaced: the loop would lose that phase.
+            fun phaseOf(b: DailySessionBeat) = b.sessionPhase ?: naturalPhase(b)
             val discussionReplaceIdx = topSelected
                 .filter {
                     it.remediationPlan == null &&
                         it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
                         it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
-                        it.sessionPhase != SessionPhase.DISCOVER
+                        it.sessionPhase != SessionPhase.DISCOVER &&
+                        topSelected.count { other -> phaseOf(other) == phaseOf(it) } > 1
                 }
                 .minByOrNull { it.evPerMinute }
                 ?.let { topSelected.indexOf(it) }
             if (discussionReplaceIdx != null && discussionReplaceIdx >= 0) {
                 topSelected[discussionReplaceIdx] = discussionBeat
+            } else if (topSelected.map { phaseOf(it) }.toSet().size == topSelected.size &&
+                topSelected.size < SessionPhase.LOOP.size + 1
+            ) {
+                // Every phase is represented once: add the discussion beat on top
+                // instead of removing a phase; the phase budgets trim it downstream.
+                topSelected.add(discussionBeat)
             }
         }
 
@@ -1296,8 +1306,16 @@ object StintSequenceOptimizer {
         // Candidate beats already carry the interest-ranked sources chosen above.
         // Resolve the anchor from those concrete sources rather than inventing a
         // separate source identity that the player queue cannot actually contain.
+        // A short budget can cut the reading and listening beats while the guaranteed
+        // Discover beat (grounded in the interest-ranked source) survives. The anchor
+        // then falls back to that Discover source instead of an unanchored session.
+        val discoverSourceId = ordered
+            .firstOrNull { it.sessionPhase == SessionPhase.DISCOVER }
+            ?.adaptiveProductionPrompts?.firstOrNull()?.sourceResourceId
         val selectedPassage = ordered.firstNotNullOfOrNull { it.readingPassage }
+            ?: readingPassages.firstOrNull { it.id == discoverSourceId }
         val selectedMission = ordered.firstNotNullOfOrNull { it.authenticListeningMission }
+            ?: authenticListeningMissions.firstOrNull { it.id == discoverSourceId }
         // Choose one anchor by the session focus. A listening-focused session uses
         // authentic audio; otherwise the reading source leads, with honest fallback.
         val prefersListening = weeklyProfile == SessionProfile.LISTENING || weeklyProfile == SessionProfile.IMMERSION
