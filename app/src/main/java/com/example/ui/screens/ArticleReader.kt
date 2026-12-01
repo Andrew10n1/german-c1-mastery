@@ -403,7 +403,7 @@ private fun ArticleReaderBody(
     onRetry: (() -> Unit)?
 ) {
     val accent = palette.accentFor(DsMood.PRIMARY)
-                    when (state) {
+    when (state) {
                         is ArticleReaderUiState.Loading -> {
                             DsStateView(
                                 kind = DsStateKind.EMPTY,

@@ -355,7 +355,7 @@ jobs:
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
-            '*/build/reports/lint-results-debug.xml'
+            '**/build/reports/lint-results-debug.xml'
           if-no-files-found: warn
 
   benchmark:

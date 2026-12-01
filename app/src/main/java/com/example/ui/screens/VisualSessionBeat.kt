@@ -1873,7 +1873,7 @@ private fun MediaBeatSpeakingCard(
     onRecordMission: (String, Boolean) -> Unit
 ) {
     val palette = LocalVibePalette.current
-        Surface(
+    Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
             color = palette.elevatedSurface,
