@@ -92,8 +92,8 @@ class ContentDropManagerTest {
         // restorable when the installed-manifest write fails, and the failure
         // must be reported instead of a Success that never landed on disk.
         val dir = tmp.newFolder("drops4")
-        val oldBody = """{"module":"m","lessons":["Alte Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":1}""".toByteArray()
-        val newBody = """{"module":"m","lessons":["Neue Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":2}""".toByteArray()
+        val oldBody = """{"module":"m","lessons":["Alte Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":1,"note":"padding so the body passes the realistic minimum pack size check of one hundred twenty eight bytes"}""".toByteArray()
+        val newBody = """{"module":"m","lessons":["Neue Version mit genug Text um die Mindestgröße zu erreichen, wirklich."],"version":2,"note":"padding so the body passes the realistic minimum pack size check of one hundred twenty eight bytes"}""".toByteArray()
         val oldManifest = """{"version":1,"packs":[{"id":"m","file":"m.json","sha256":"${sha(oldBody)}"}]}"""
         val newManifest = """{"version":1,"packs":[{"id":"m","file":"m.json","sha256":"${sha(newBody)}"}]}"""
         val firstMap = mapOf(

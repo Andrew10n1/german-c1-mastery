@@ -27,6 +27,13 @@ object PodcastRssClient {
         return uri.toString()
     }
 
+    /**
+     * DNS lookup used for hostname checks. Production uses the system resolver;
+     * unit tests replace it so fake feed hosts resolve deterministically offline.
+     */
+    @Volatile
+    var hostResolver: (String) -> Array<InetAddress> = { InetAddress.getAllByName(it) }
+
     private fun isPublicLiteralAddress(host: String): Boolean {
         val literal = host.removePrefix("[").removeSuffix("]")
         val isIpv4Literal = literal.matches(Regex("\\d{1,3}(\\.\\d{1,3}){3}"))
@@ -36,7 +43,7 @@ object PodcastRssClient {
             // (e.g. metadata.google.internal) passed as "public". Resolve it
             // and require EVERY resolved address to be public; fail closed
             // when resolution fails.
-            val addresses = runCatching { InetAddress.getAllByName(host) }.getOrNull()
+            val addresses = runCatching { hostResolver(host) }.getOrNull()
                 ?: return false
             if (addresses.isEmpty()) return false
             return addresses.all { isPublicAddress(it) }

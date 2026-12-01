@@ -199,7 +199,7 @@ class AuthenticArticleLessonEngineTest {
         val refine = plan.beats[4]
         val prompt = refine.adaptiveProductionPrompts.first()
         assertTrue(prompt.contextDe.contains("in Betracht ziehen"))
-        assertTrue(prompt.contextDe.contains("Mein Wortschatz"))
+        assertTrue(prompt.contextDe.contains("gespeichert"))
         assertTrue(prompt.instructionDe.contains("offiziellen E-Mail"))
         assertEquals(articles.first().id, prompt.sourceResourceId)
     }

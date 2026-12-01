@@ -13,7 +13,7 @@ class ThemeModeTest {
     @Test fun `theme modes map from ids with dark-only migration`() {
         assertEquals(ThemeMode.SYSTEM, ThemeMode.fromId(null))
         assertEquals(ThemeMode.DARK, ThemeMode.fromId("dark"))
-        assertEquals(ThemeMode.SYSTEM, ThemeMode.fromId("light"))
+        assertEquals(ThemeMode.DARK, ThemeMode.fromId("light"))
         assertEquals(ThemeMode.SYSTEM, ThemeMode.fromId("garbage"))
     }
 

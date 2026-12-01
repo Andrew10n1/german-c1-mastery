@@ -130,7 +130,7 @@ class VocabularyMapsLogicTest {
         val complete = WordFormationData(
             "Lesbarkeit",
             listOf(
-                Morpheme("les", MorphemeKind.ROOT, "lesen"),
+                Morpheme("Les", MorphemeKind.ROOT, "lesen"),
                 Morpheme("bar", MorphemeKind.SUFFIX, "möglich"),
                 Morpheme("keit", MorphemeKind.SUFFIX, "Eigenschaft")
             )

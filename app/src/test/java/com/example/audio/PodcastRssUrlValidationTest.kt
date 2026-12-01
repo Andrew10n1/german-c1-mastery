@@ -10,6 +10,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class PodcastRssUrlValidationTest {
+    @org.junit.Before
+    fun installOfflineDns() = com.example.TestDns.install()
+
     @Test
     fun acceptsHttpsMediaUrl() {
         assertEquals("https://cdn.example.org/audio.mp3", PodcastRssClient.validHttpsUrl("https://cdn.example.org/audio.mp3"))

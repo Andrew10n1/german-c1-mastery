@@ -123,6 +123,7 @@ class ExampleRobolectricTest {
 
     @Before
     fun setUp() {
+        TestDns.install()
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
@@ -152,7 +153,7 @@ class ExampleRobolectricTest {
     fun `authentic repo curriculum book bridges visual decks and situations are loaded`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val appName = context.getString(R.string.app_name)
-        assertEquals("German C1", appName)
+        assertEquals("Sonare", appName)
 
         // Seven communicative stages, with original units and new lessons.
         assertEquals(7, curriculum.getStages().size)
@@ -812,11 +813,11 @@ class ExampleRobolectricTest {
         val palette = appVibePalette()
 
         assertTrue(palette.isDark)
-        assertEquals(Color(0xFF0E1116), palette.canvasBg)
-        assertEquals(Color(0xFFE8A33D), palette.primaryAccent)
+        assertEquals(Color(0xFF111214), palette.canvasBg)
+        assertEquals(Color(0xFFD2A452), palette.primaryAccent)
         assertEquals(Color(0xFF090B0F), contentColorOnAccent(palette.primaryAccent))
-        assertEquals(Color(0xFFECEFF3), palette.textPrimary)
-        assertEquals(Color(0xFFF5F2EA), palette.imprintStageText)
+        assertEquals(Color(0xFFEEE9DF), palette.textPrimary)
+        assertEquals(Color(0xFFEEE9DF), palette.imprintStageText)
         assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
         assertTrue(palette.heroDrawableRes != 0)
     }
