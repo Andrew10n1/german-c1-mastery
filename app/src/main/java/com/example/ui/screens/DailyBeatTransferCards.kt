@@ -75,25 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.audio.GeminiLiveVoiceController
-import com.example.audio.HybridC1AudioController
-import com.example.audio.LiveConnectionState
-import com.example.audio.LiveRoleplayPersona
-import com.example.audio.PodcastEpisodeItem
-import com.example.audio.PodcastRssClient
-import com.example.audio.rememberGeminiLiveVoiceController
-import com.example.domain.engine.DailySessionBeat
-import com.example.domain.model.C1Pillar
-import com.example.domain.model.ContextTrack
-import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.ui.SituationEvalUiState
-import com.example.ui.components.ImprintMentalModelCanvas
-import com.example.ui.components.InteractiveTacticalPitchCanvas
-import com.example.ui.components.LiveVoiceRoleplayDeck
-import com.example.ui.components.VisualMediationFunnelCard
-import com.example.ui.components.pillarAccentColor
-import com.example.ui.components.visualIllustrationResFor
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsAmberAnnotation
@@ -111,7 +93,6 @@ import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.contentColorOnAccent
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

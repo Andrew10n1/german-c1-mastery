@@ -39,9 +39,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.domain.engine.C1AssessmentRubric
 import com.example.domain.engine.ExamSimulationEngine
-import com.example.domain.engine.ListeningReconstructionEngine
 import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
 import com.example.ui.ds.DsCard
@@ -52,7 +50,6 @@ import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
