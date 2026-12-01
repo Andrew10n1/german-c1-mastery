@@ -94,6 +94,9 @@ import com.example.ui.ds.DsStateView
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
+import com.example.ui.theme.PlusJakartaSansFamily
+import com.example.ui.theme.SpaceGroteskFamily
+import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.paperVibePalette
@@ -733,6 +736,12 @@ fun ArticleReaderOverlay(
     // preference before DataStore has returned it.
     var textScale by remember { mutableStateOf(1f) }
     var textScaleLoaded by remember(articleKey) { mutableStateOf(false) }
+    // Reader typography + comfort (1 Dec 2026, owner refs 4-5): named
+    // typeface, line-height measure and a dim level, all persisted across
+    // reading sessions like textScale.
+    var readerFontChoice by remember { mutableStateOf("spectral") }
+    var readerLineHeight by remember { mutableStateOf(1.15f) }
+    var readerDim by remember { mutableStateOf(0f) }
     LaunchedEffect(articleKey) {
         val prefs = try {
             readerDataStore.data.first()
@@ -740,6 +749,9 @@ fun ArticleReaderOverlay(
             emptyPreferences()
         }
         textScale = (prefs[ReaderPrefs.textScale] ?: 1f).coerceIn(0.8f, 1.6f)
+        readerFontChoice = prefs[ReaderPrefs.fontFamily] ?: "spectral"
+        readerLineHeight = (prefs[ReaderPrefs.lineHeightScale] ?: 1.15f).coerceIn(0.95f, 1.4f)
+        readerDim = (prefs[ReaderPrefs.dimLevel] ?: 0f).coerceIn(0f, 0.6f)
         textScaleLoaded = true
     }
     LaunchedEffect(textScale, textScaleLoaded) {
@@ -749,6 +761,30 @@ fun ArticleReaderOverlay(
             }
         }
     }
+    LaunchedEffect(readerFontChoice, readerLineHeight, readerDim, textScaleLoaded) {
+        if (textScaleLoaded) {
+            readerDataStore.edit {
+                it[ReaderPrefs.fontFamily] = readerFontChoice
+                it[ReaderPrefs.lineHeightScale] = readerLineHeight.coerceIn(0.95f, 1.4f)
+                it[ReaderPrefs.dimLevel] = readerDim.coerceIn(0f, 0.6f)
+            }
+        }
+    }
+    // Effective reading styles: chosen family + line-height measure applied
+    // on top of the theme defaults; textScale still applies downstream.
+    val readerFamily = when (readerFontChoice) {
+        "jakarta" -> PlusJakartaSansFamily
+        "grotesk" -> SpaceGroteskFamily
+        else -> SpectralReadingFamily
+    }
+    val readerTitleStyle = titleStyle.copy(
+        fontFamily = readerFamily,
+        lineHeight = titleStyle.lineHeight * readerLineHeight
+    )
+    val readerBodyStyle = bodyStyle.copy(
+        fontFamily = readerFamily,
+        lineHeight = bodyStyle.lineHeight * readerLineHeight
+    )
     // Contextual drawer (§3.4): analysis beside the text, pulled out when
     // wanted and dismissed when not. The drawer never moves the article —
     // scroll state is untouched — so the reader returns to the same line.
@@ -1083,9 +1119,9 @@ fun ArticleReaderOverlay(
                     ArticleOpeningStage(
                         title = readyState.article.title,
                         kicker = articleKicker.orEmpty(),
-                        titleStyle = titleStyle.copy(
-                            fontSize = titleStyle.fontSize * textScale,
-                            lineHeight = titleStyle.lineHeight * textScale
+                        titleStyle = readerTitleStyle.copy(
+                            fontSize = readerTitleStyle.fontSize * textScale,
+                            lineHeight = readerTitleStyle.lineHeight * textScale
                         ),
                         visual = stageVisual,
                         fallbackHero = editorialHeroFor(
@@ -1114,8 +1150,8 @@ fun ArticleReaderOverlay(
                         articleKicker = articleKicker,
                         recordParagraphBounds = recordParagraphBounds,
                         palette = palette,
-                        titleStyle = titleStyle,
-                        bodyStyle = bodyStyle,
+                        titleStyle = readerTitleStyle,
+                        bodyStyle = readerBodyStyle,
                         onWordTapped = onWordTapped,
                         onReaderWordTapped = onReaderWordTapped,
                         onOpenOriginal = onOpenOriginal,
@@ -1128,6 +1164,16 @@ fun ArticleReaderOverlay(
             // tools beside the text. The word sheet above stays the tap
             // target; the drawer is where the analysis lives on after the
             // sheet is dismissed.
+            // Dim comfort layer (1 Dec 2026, owner ref 5): a plain overlay
+            // without pointer input — it darkens visually and lets every
+            // touch fall through to the article. Sits under the drawer.
+            if (readerDim > 0f) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = readerDim))
+                )
+            }
             ArticleContextDrawer(
                 open = contextDrawerOpen,
                 wordLookupState = wordLookupState,
@@ -1135,6 +1181,12 @@ fun ArticleReaderOverlay(
                 lastSentence = lastTappedSentence,
                 textScale = textScale,
                 onTextScaleChange = { textScale = it },
+                fontChoice = readerFontChoice,
+                onFontChoiceChange = { readerFontChoice = it },
+                lineHeightScale = readerLineHeight,
+                onLineHeightScaleChange = { readerLineHeight = it },
+                dimLevel = readerDim,
+                onDimLevelChange = { readerDim = it },
                 bookmarked = bookmarked,
                 onBookmarkToggle = {
                     bookmarked = !bookmarked
@@ -1402,6 +1454,12 @@ private fun DrawerSatzSection(
 private fun DrawerLesenSection(
     textScale: Float,
     onTextScaleChange: (Float) -> Unit,
+    fontChoice: String = "spectral",
+    onFontChoiceChange: (String) -> Unit = {},
+    lineHeightScale: Float = 1.15f,
+    onLineHeightScaleChange: (Float) -> Unit = {},
+    dimLevel: Float = 0f,
+    onDimLevelChange: (Float) -> Unit = {},
     bookmarked: Boolean,
     onBookmarkToggle: () -> Unit,
     showNotes: Boolean,
@@ -1448,6 +1506,89 @@ private fun DrawerLesenSection(
                                 .width(48.dp)
                                 .heightIn(min = 48.dp),
                             testTag = "article_font_increase_btn"
+                        )
+                    }
+                    // Typeface + measure + dim (1 Dec 2026, owner refs 4-5:
+                    // the reading settings panel carries a named font picker,
+                    // spacing and a dim control, like the reference readers).
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        Text(
+                            text = "Schriftart",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        listOf("spectral" to "Serif", "jakarta" to "Jakarta", "grotesk" to "Grotesk").forEach { (key, label) ->
+                            DsGhostAction(
+                                text = if (fontChoice == key) "• " + label else label,
+                                onClick = { onFontChoiceChange(key) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                testTag = "article_font_family_" + key + "_btn"
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        Text(
+                            text = "Zeilenabstand",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        listOf(0.95f to "Eng", 1.15f to "Normal", 1.4f to "Weit").forEach { (value, label) ->
+                            DsGhostAction(
+                                text = if (kotlin.math.abs(lineHeightScale - value) < 0.01f) "• " + label else label,
+                                onClick = { onLineHeightScaleChange(value) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                testTag = "article_line_height_" + label.lowercase() + "_btn"
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Text(
+                            text = "Dimmen",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsGhostAction(
+                            text = "−",
+                            onClick = { onDimLevelChange((dimLevel - 0.1f).coerceAtLeast(0f)) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_dim_decrease_btn"
+                        )
+                        Text(
+                            text = (dimLevel * 100).toInt().toString() + "%",
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("article_dim_label")
+                        )
+                        DsGhostAction(
+                            text = "+",
+                            onClick = { onDimLevelChange((dimLevel + 0.1f).coerceAtMost(0.6f)) },
+                            modifier = Modifier
+                                .width(48.dp)
+                                .heightIn(min = 48.dp),
+                            testTag = "article_dim_increase_btn"
                         )
                     }
                     Row(
@@ -1505,6 +1646,12 @@ private fun ArticleContextDrawer(
     lastSentence: String?,
     textScale: Float,
     onTextScaleChange: (Float) -> Unit,
+    fontChoice: String = "spectral",
+    onFontChoiceChange: (String) -> Unit = {},
+    lineHeightScale: Float = 1.15f,
+    onLineHeightScaleChange: (Float) -> Unit = {},
+    dimLevel: Float = 0f,
+    onDimLevelChange: (Float) -> Unit = {},
     bookmarked: Boolean,
     onBookmarkToggle: () -> Unit,
     showNotes: Boolean,
@@ -1600,6 +1747,12 @@ private fun ArticleContextDrawer(
                     DrawerLesenSection(
                         textScale = textScale,
                         onTextScaleChange = onTextScaleChange,
+                        fontChoice = fontChoice,
+                        onFontChoiceChange = onFontChoiceChange,
+                        lineHeightScale = lineHeightScale,
+                        onLineHeightScaleChange = onLineHeightScaleChange,
+                        dimLevel = dimLevel,
+                        onDimLevelChange = onDimLevelChange,
                         bookmarked = bookmarked,
                         onBookmarkToggle = onBookmarkToggle,
                         showNotes = showNotes,
