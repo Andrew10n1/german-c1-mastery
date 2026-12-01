@@ -22,8 +22,8 @@ ksp {
 }
 
 dependencies {
-  implementation(libs.androidx.room.runtime)
-  implementation(libs.androidx.room.ktx)
+  api(libs.androidx.room.runtime)
+  api(libs.androidx.room.ktx)
   implementation(libs.kotlinx.coroutines.core)
   "ksp"(libs.androidx.room.compiler)
 }

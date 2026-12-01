@@ -24,7 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette

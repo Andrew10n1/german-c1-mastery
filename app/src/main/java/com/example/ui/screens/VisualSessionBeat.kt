@@ -71,7 +71,7 @@ import com.example.domain.model.VisualLessonModule
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.AuthenticAssessmentUiState
 import com.example.ui.SituationEvalUiState
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.audio.HybridC1AudioController
 import com.example.audio.DialogueTtsController
 import com.example.audio.PodcastEpisodeItem
@@ -127,6 +127,8 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.SourceGenreVisualCard

@@ -34,6 +34,8 @@ import kotlinx.coroutines.withContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -179,13 +181,13 @@ fun ExploreScreen(
     isSaved: (GermanLearningResource) -> Boolean,
     onToggleCompleted: (GermanLearningResource) -> Unit = {},
     articleReaderState: com.example.ui.ArticleReaderUiState = com.example.ui.ArticleReaderUiState.Idle,
-    wordLookupState: com.example.ui.WordLookupUiState = com.example.ui.WordLookupUiState.Idle,
+    wordLookupState: com.example.ui.components.WordLookupUiState = com.example.ui.components.WordLookupUiState.Idle,
     onOpenArticle: (GermanLearningResource) -> Unit = {},
     onDismissArticle: () -> Unit = {},
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState? = null,
     onTranslateSentence: () -> Unit = {},
     onSpeakWord: ((String) -> Unit)? = null,
     /** Resource selected in Bibliothek; opened once after Entdecken is composed. */
@@ -673,11 +675,11 @@ fun ExploreScreen(
 @Composable
 private fun ResourceStudyCard(
     resource: GermanLearningResource,
-    wordLookupState: com.example.ui.WordLookupUiState,
+    wordLookupState: com.example.ui.components.WordLookupUiState,
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState? = null,
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onOpenOriginal: () -> Unit,

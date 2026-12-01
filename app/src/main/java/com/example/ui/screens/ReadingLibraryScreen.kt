@@ -41,6 +41,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,7 +63,7 @@ import com.example.R
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.ReadingComprehensionTask
-import com.example.ui.WordLookupUiState
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsCard

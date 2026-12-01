@@ -1,5 +1,7 @@
 package com.example.ui
 
+import com.example.ui.components.SentenceTranslationUiState
+import com.example.ui.components.WordLookupUiState
 import android.app.Application
 import android.content.Context
 import java.io.File
