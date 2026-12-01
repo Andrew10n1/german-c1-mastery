@@ -326,6 +326,16 @@ fun PodcastPlayerCard(
     }
 
     val episode = episodeOverride ?: episodes.firstOrNull()
+    // Hoisted once: each repeated `episode?.x` safe call adds K2 data-flow
+    // implications to a ~1100-line body (FIR DFA blow-up, OOM after ~55 min).
+    val episodeAudioUrl = episode?.audioUrl
+    val episodeTitle = episode?.title
+    val episodeSourceUrl = episode?.sourceUrl
+    val episodeSourceName = episode?.sourceName
+    val episodeDurationLabel = episode?.durationLabel
+    val episodePubDate = episode?.pubDate
+    val episodeFeedId = episode?.feedId
+    val episodeArtworkUrl = episode?.artworkUrl
     val podKey = episode?.let { "pod_${it.audioUrl.hashCode()}" }
     val isActive = audioController.activeKey == podKey && podKey != null
     val isPlaying = isActive && audioController.isPlaying
@@ -351,13 +361,13 @@ fun PodcastPlayerCard(
         }
     }
 
-    var seekPositionMs by remember(episode?.audioUrl) { mutableFloatStateOf(0f) }
-    var isSeeking by remember(episode?.audioUrl) { mutableStateOf(false) }
+    var seekPositionMs by remember(episodeAudioUrl) { mutableFloatStateOf(0f) }
+    var isSeeking by remember(episodeAudioUrl) { mutableStateOf(false) }
     // Seek queued while the duration is unknown (D-45); -1 = none. Keyed per
     // episode so a stale queue never fires into the next episode.
-    var pendingSeekMs by remember(episode?.audioUrl) { mutableIntStateOf(-1) }
-    var segmentLoopEndMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
-    var workflowMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
+    var pendingSeekMs by remember(episodeAudioUrl) { mutableIntStateOf(-1) }
+    var segmentLoopEndMs by rememberSaveable(episodeAudioUrl) { mutableIntStateOf(-1) }
+    var workflowMode by rememberSaveable(episodeAudioUrl) { mutableIntStateOf(0) }
     // §04 LISTEN — two listen modes (29 Nov 2026): 0 = transcript-following
     // ("Transkript"), 1 = expression discovery ("Schlüsselstellen"). The
     // doc's literal labels ("Mit Text lernen" / "Ausdrücke entdecken") do
@@ -367,36 +377,36 @@ fun PodcastPlayerCard(
     // episode like workflowMode. expressionsRevealed is the ListeningSupport
     // key-phrase gate applied here: expressions are discovered after
     // listening, not given away before it.
-    var listenMode by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(0) }
-    var expressionsRevealed by rememberSaveable(episode?.audioUrl) { mutableStateOf(false) }
-    var mainIdeaDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    var summaryDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    var argumentDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    var evidenceDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    var counterDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    var responseDraft by rememberSaveable(episode?.audioUrl) { mutableStateOf("") }
-    val selectedAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
-    val firstAnswers = remember(episode?.audioUrl) { mutableStateMapOf<Int, Int>() }
-    var workflowQuizReported by rememberSaveable(episode?.audioUrl) { mutableStateOf(false) }
+    var listenMode by rememberSaveable(episodeAudioUrl) { mutableIntStateOf(0) }
+    var expressionsRevealed by rememberSaveable(episodeAudioUrl) { mutableStateOf(false) }
+    var mainIdeaDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    var summaryDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    var argumentDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    var evidenceDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    var counterDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    var responseDraft by rememberSaveable(episodeAudioUrl) { mutableStateOf("") }
+    val selectedAnswers = remember(episodeAudioUrl) { mutableStateMapOf<Int, Int>() }
+    val firstAnswers = remember(episodeAudioUrl) { mutableStateMapOf<Int, Int>() }
+    var workflowQuizReported by rememberSaveable(episodeAudioUrl) { mutableStateOf(false) }
 
     // Restore the last listening position when this episode is opened again.
     // The controller owns live playback; this map survives episode switches
     // inside the same screen without resetting learner data.
     val lastPositions = remember(mission.id) { mutableStateMapOf<String, Int>() }
-    LaunchedEffect(episode?.audioUrl, positionMs) {
+    LaunchedEffect(episodeAudioUrl, positionMs) {
         episode?.let { ep -> if (isActive && positionMs > 0) lastPositions[ep.audioUrl] = positionMs }
     }
     // Resume across restarts (30 Nov 2026, Instinct): the in-memory map above
     // covers episode switches on this screen; DataStore covers process death
     // and re-entry days later. Load once per episode, write back every few
     // seconds while a newer position exists.
-    LaunchedEffect(episode?.audioUrl) {
-        val url = episode?.audioUrl ?: return@LaunchedEffect
+    LaunchedEffect(episodeAudioUrl) {
+        val url = episodeAudioUrl ?: return@LaunchedEffect
         val stored = PodcastPlaybackPrefs.read(context.podcastDataStore, url).toInt()
         if (stored > 0 && (lastPositions[url] ?: 0) <= 0) lastPositions[url] = stored
     }
-    LaunchedEffect(episode?.audioUrl) {
-        val url = episode?.audioUrl ?: return@LaunchedEffect
+    LaunchedEffect(episodeAudioUrl) {
+        val url = episodeAudioUrl ?: return@LaunchedEffect
         var lastWritten = -1
         while (true) {
             delay(3000)
@@ -409,23 +419,23 @@ fun PodcastPlayerCard(
     }
     val restoredPositionMs = episode?.let { lastPositions[it.audioUrl] }?.takeIf { it > 0 && !isActive } ?: 0
 
-    var wordContextMs by rememberSaveable(episode?.audioUrl) { mutableIntStateOf(-1) }
+    var wordContextMs by rememberSaveable(episodeAudioUrl) { mutableIntStateOf(-1) }
 
     // Saved moment: this episode + position + the cue spoken there, persisted
     // in DataStore (PodcastMomentPrefs) so it survives re-entry. One moment
     // per episode; re-saving overwrites it. No moment exists until the
     // learner saves one — nothing is invented here.
-    var savedMoment by remember(episode?.audioUrl) { mutableStateOf<PodcastSavedMoment?>(null) }
-    LaunchedEffect(episode?.audioUrl) {
-        val key = episode?.audioUrl ?: return@LaunchedEffect
+    var savedMoment by remember(episodeAudioUrl) { mutableStateOf<PodcastSavedMoment?>(null) }
+    LaunchedEffect(episodeAudioUrl) {
+        val key = episodeAudioUrl ?: return@LaunchedEffect
         savedMoment = PodcastMomentPrefs.read(context.podcastDataStore, key)
     }
 
     // Sleep timer: a real deadline, not an animated countdown. One LaunchedEffect
     // owns the wait and is cancelled automatically on dispose or re-selection.
-    var sleepTimer by rememberSaveable(episode?.audioUrl, stateSaver = sleepTimerSaver) { mutableStateOf<SleepTimerState?>(null) }
+    var sleepTimer by rememberSaveable(episodeAudioUrl, stateSaver = sleepTimerSaver) { mutableStateOf<SleepTimerState?>(null) }
     var sleepNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var sleepNoticeDe by rememberSaveable(episode?.audioUrl) { mutableStateOf<String?>(null) }
+    var sleepNoticeDe by rememberSaveable(episodeAudioUrl) { mutableStateOf<String?>(null) }
     var showSleepPicker by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(sleepTimer?.deadlineMs) {
         val timer = sleepTimer ?: return@LaunchedEffect
@@ -491,7 +501,7 @@ fun PodcastPlayerCard(
         }
     }
 
-    var transcriptState by remember(episode?.audioUrl) { mutableStateOf<TranscriptUi>(TranscriptUi.Loading) }
+    var transcriptState by remember(episodeAudioUrl) { mutableStateOf<TranscriptUi>(TranscriptUi.Loading) }
     var reloadTick by remember { mutableIntStateOf(0) }
     // Transcript scroll + auto-follow live here, above the transcript `when`
     // (D-46): declared inside the Ready branch they were recreated on every
@@ -500,11 +510,11 @@ fun PodcastPlayerCard(
     // saveable (survives process death, like rememberLazyListState);
     // autoFollow is keyed per mission, as before.
     val transcriptListState = rememberSaveable(
-        episode?.audioUrl,
+        episodeAudioUrl,
         saver = LazyListState.Saver
     ) { LazyListState() }
     var autoFollow by remember(mission.id) { mutableStateOf(true) }
-    LaunchedEffect(episode?.audioUrl, reloadTick, showTranscript) {
+    LaunchedEffect(episodeAudioUrl, reloadTick, showTranscript) {
         if (!showTranscript) return@LaunchedEffect
         val ep = episode ?: return@LaunchedEffect
         transcriptState = TranscriptUi.Loading
@@ -523,12 +533,12 @@ fun PodcastPlayerCard(
     var modelReady by remember { mutableStateOf(asr.modelReady) }
     LaunchedEffect(asrStatus.phase) {
         modelReady = asr.modelReady
-        if (asrStatus.phase == "READY" && asrStatus.audioUrl == episode?.audioUrl) reloadTick++
+        if (asrStatus.phase == "READY" && asrStatus.audioUrl == episodeAudioUrl) reloadTick++
     }
 
     var showModelDownloadConfirm by rememberSaveable { mutableStateOf(false) }
-    var createErrorDe by rememberSaveable(episode?.audioUrl) { mutableStateOf<String?>(null) }
-    var autoTranscriptionStarted by remember(episode?.audioUrl) { mutableStateOf(false) }
+    var createErrorDe by rememberSaveable(episodeAudioUrl) { mutableStateOf<String?>(null) }
+    var autoTranscriptionStarted by remember(episodeAudioUrl) { mutableStateOf(false) }
     var transcriptionRetryTick by remember { mutableIntStateOf(0) }
     var asrJob by remember { mutableStateOf<Job?>(null) }
     DisposableEffect(Unit) {
@@ -536,7 +546,7 @@ fun PodcastPlayerCard(
     }
 
     LaunchedEffect(
-        episode?.audioUrl,
+        episodeAudioUrl,
         showTranscript,
         transcriptState,
         modelReady,
@@ -597,7 +607,7 @@ fun PodcastPlayerCard(
             // visible before the first play (0 when the label is not a
             // duration — then the strip stays empty, honestly).
             val timelineDurationMs = durationMs.takeIf { it > 0 }
-                ?: parseDurationLabelMs(episode?.durationLabel.orEmpty())
+                ?: parseDurationLabelMs(episodeDurationLabel.orEmpty())
             val cueWaveform = remember(readyTranscript, timelineDurationMs) {
                 cueWaveformAmplitudes(
                     readyTranscript?.transcript?.cues ?: emptyList(),
@@ -616,7 +626,7 @@ fun PodcastPlayerCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "PODCAST · ${(episode?.sourceName ?: mission.sourceName).uppercase()}",
+                    text = "PODCAST · ${(episodeSourceName ?: mission.sourceName).uppercase()}",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY),
                     maxLines = 1,
@@ -644,11 +654,11 @@ fun PodcastPlayerCard(
                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
                 EditorialCoverPanel(
-                    title = episode?.title ?: mission.title,
-                    pubDate = episode?.pubDate.orEmpty(),
-                    durationLabel = episode?.durationLabel.orEmpty(),
-                    artworkUrl = episode?.artworkUrl,
-                    artworkPublisher = episode?.sourceName ?: mission.sourceName,
+                    title = episodeTitle ?: mission.title,
+                    pubDate = episodePubDate.orEmpty(),
+                    durationLabel = episodeDurationLabel.orEmpty(),
+                    artworkUrl = episodeArtworkUrl,
+                    artworkPublisher = episodeSourceName ?: mission.sourceName,
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f)
                 )
                 EpisodeMetaLine(
@@ -659,7 +669,7 @@ fun PodcastPlayerCard(
             }
 
             // Feed-level access terms (e.g. BR no-archive) + official companion link
-            val feedSpec = remember(episode?.feedId) {
+            val feedSpec = remember(episodeFeedId) {
                 episode?.let { PodcastRssClient.feedForId(it.feedId) }
             }
             feedSpec?.accessNoteDe?.let { note ->
@@ -1176,8 +1186,8 @@ fun PodcastPlayerCard(
                         onWordTapped(
                             word,
                             sentence,
-                            episode?.title ?: mission.title,
-                            episode?.sourceUrl ?: episode?.audioUrl
+                            episodeTitle ?: mission.title,
+                            episodeSourceUrl ?: episodeAudioUrl
                         )
                     },
                     onSeekToCue = { startMs -> playCueAt(startMs) },
@@ -1209,8 +1219,8 @@ fun PodcastPlayerCard(
                             onWordTapped(
                                 word,
                                 sentence,
-                                episode?.title ?: mission.title,
-                                episode?.sourceUrl ?: episode?.audioUrl
+                                episodeTitle ?: mission.title,
+                                episodeSourceUrl ?: episodeAudioUrl
                             )
                         },
                         onSeekToCue = { playCueAt(it) },
@@ -1225,7 +1235,7 @@ fun PodcastPlayerCard(
                     )
 
                     // ASR progress / failure for THIS episode
-                    val forThisEpisode = asrStatus.audioUrl == null || asrStatus.audioUrl == episode?.audioUrl
+                    val forThisEpisode = asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl
                     if (forThisEpisode) {
                         when (asrStatus.phase) {
                             "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING" -> {
