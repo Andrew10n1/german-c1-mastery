@@ -6,11 +6,11 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
+import kotlin.math.roundToInt
 
 internal fun enrichVisualModule(
     curriculum: C1CurriculumRepository,
-
-        pillar: C1Pillar,
+    pillar: C1Pillar,
         aiSlides: List<AiGeneratedSlideEntity>,
         prunedIds: Set<String>,
         snapshotVisits: Int = 0
