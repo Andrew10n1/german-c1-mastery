@@ -443,3 +443,79 @@ internal suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard,
             dao.upsertControllerConfig(updateDailyActivity(config, rating * 4, 1, config.diagnosticCalibrated))
         }
     }
+
+internal suspend fun DiagnosticController.saveWritingSubmissionImpl(
+        promptId: String,
+        writingType: String,
+        draftText: String,
+        rewrittenText: String?,
+        result: WritingDiagnosticResult
+    ) {
+        ensureInitialized()
+        val existing = dao.getWritingSubmissionsForPrompt(promptId)
+        val previousRuleTags = existing.flatMap { submission ->
+            runCatching {
+                val json = JSONObject(submission.feedbackJson)
+                val array = json.optJSONArray("transformations") ?: org.json.JSONArray()
+                (0 until array.length()).mapNotNull { index ->
+                    array.optJSONObject(index)?.optString("ruleTag")?.takeIf { it.isNotBlank() }
+                }
+            }.getOrDefault(emptyList())
+        }
+        val previousArchetypes = existing.flatMap { submission ->
+            runCatching {
+                val json = JSONObject(submission.feedbackJson)
+                val array = json.optJSONArray("archetypes") ?: org.json.JSONArray()
+                (0 until array.length()).map { array.getString(it) }
+            }.getOrDefault(emptyList())
+        }
+        val currentRuleTags = result.transformations
+            .filter {
+                it.category == com.example.domain.model.WritingFeedbackCategory.ERROR ||
+                    it.category == com.example.domain.model.WritingFeedbackCategory.IMPROVEMENT
+            }
+            .map { it.ruleTag }
+        val currentArchetypes = result.detectedArchetypes.map { it.id }
+        val attemptNumber = existing.size + 1
+        val recurring = WritingAttemptLoop.summarize(
+            attemptNumber = attemptNumber,
+            rewrittenText = rewrittenText,
+            previousRuleTags = previousRuleTags,
+            previousArchetypes = previousArchetypes,
+            currentRuleTags = currentRuleTags,
+            currentArchetypes = currentArchetypes
+        )
+        val feedbackJson = JSONObject().apply {
+            put("scorePercent", result.c1Score)
+            put("estimatedLevel", result.estimatedLevel)
+            put("feedback", result.diagnosticFeedback)
+            put("dimensionScores", JSONObject(result.dimensionScores))
+            put("archetypes", org.json.JSONArray(result.detectedArchetypes.map { it.id }))
+            put("recurringRuleTags", org.json.JSONArray(recurring.recurringRuleTags))
+            put("recurringArchetypes", org.json.JSONArray(recurring.recurringArchetypes))
+            put("attemptNumber", recurring.attemptNumber)
+            put("rewriteSaved", recurring.rewriteSaved)
+            put("transformations", org.json.JSONArray(result.transformations.map {
+                JSONObject().apply {
+                    put("ruleTag", it.ruleTag)
+                    put("originalPhrase", it.originalPhrase)
+                    put("upgradedPhrase", it.upgradedPhrase)
+                    put("category", it.category.name)
+                }
+            }))
+        }.toString()
+        val now = System.currentTimeMillis()
+        dao.upsertWritingSubmission(
+            WritingSubmissionEntity(
+                submissionId = "writing_${promptId}_$now",
+                promptId = promptId,
+                writingType = writingType,
+                draftText = draftText,
+                feedbackJson = feedbackJson,
+                rewrittenText = rewrittenText,
+                scorePercent = result.c1Score,
+                attemptNumber = attemptNumber,
+                createdAt = now
+            )
+        )
+    }

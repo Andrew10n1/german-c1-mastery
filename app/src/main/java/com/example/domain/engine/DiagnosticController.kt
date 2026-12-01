@@ -627,75 +627,8 @@ class DiagnosticController(
         draftText: String,
         rewrittenText: String?,
         result: WritingDiagnosticResult
-    ) {
-        ensureInitialized()
-        val existing = dao.getWritingSubmissionsForPrompt(promptId)
-        val previousRuleTags = existing.flatMap { submission ->
-            runCatching {
-                val json = JSONObject(submission.feedbackJson)
-                val array = json.optJSONArray("transformations") ?: org.json.JSONArray()
-                (0 until array.length()).mapNotNull { index ->
-                    array.optJSONObject(index)?.optString("ruleTag")?.takeIf { it.isNotBlank() }
-                }
-            }.getOrDefault(emptyList())
-        }
-        val previousArchetypes = existing.flatMap { submission ->
-            runCatching {
-                val json = JSONObject(submission.feedbackJson)
-                val array = json.optJSONArray("archetypes") ?: org.json.JSONArray()
-                (0 until array.length()).map { array.getString(it) }
-            }.getOrDefault(emptyList())
-        }
-        val currentRuleTags = result.transformations
-            .filter {
-                it.category == com.example.domain.model.WritingFeedbackCategory.ERROR ||
-                    it.category == com.example.domain.model.WritingFeedbackCategory.IMPROVEMENT
-            }
-            .map { it.ruleTag }
-        val currentArchetypes = result.detectedArchetypes.map { it.id }
-        val attemptNumber = existing.size + 1
-        val recurring = WritingAttemptLoop.summarize(
-            attemptNumber = attemptNumber,
-            rewrittenText = rewrittenText,
-            previousRuleTags = previousRuleTags,
-            previousArchetypes = previousArchetypes,
-            currentRuleTags = currentRuleTags,
-            currentArchetypes = currentArchetypes
-        )
-        val feedbackJson = JSONObject().apply {
-            put("scorePercent", result.c1Score)
-            put("estimatedLevel", result.estimatedLevel)
-            put("feedback", result.diagnosticFeedback)
-            put("dimensionScores", JSONObject(result.dimensionScores))
-            put("archetypes", org.json.JSONArray(result.detectedArchetypes.map { it.id }))
-            put("recurringRuleTags", org.json.JSONArray(recurring.recurringRuleTags))
-            put("recurringArchetypes", org.json.JSONArray(recurring.recurringArchetypes))
-            put("attemptNumber", recurring.attemptNumber)
-            put("rewriteSaved", recurring.rewriteSaved)
-            put("transformations", org.json.JSONArray(result.transformations.map {
-                JSONObject().apply {
-                    put("ruleTag", it.ruleTag)
-                    put("originalPhrase", it.originalPhrase)
-                    put("upgradedPhrase", it.upgradedPhrase)
-                    put("category", it.category.name)
-                }
-            }))
-        }.toString()
-        val now = System.currentTimeMillis()
-        dao.upsertWritingSubmission(
-            WritingSubmissionEntity(
-                submissionId = "writing_${promptId}_$now",
-                promptId = promptId,
-                writingType = writingType,
-                draftText = draftText,
-                feedbackJson = feedbackJson,
-                rewrittenText = rewrittenText,
-                scorePercent = result.c1Score,
-                attemptNumber = attemptNumber,
-                createdAt = now
-            )
-        )
-    }
+    ) =
+        saveWritingSubmissionImpl(promptId, writingType, draftText, rewrittenText, result)
 
     internal suspend fun recordControllerDecision(
         decisionType: String,
@@ -1673,84 +1606,6 @@ class DiagnosticController(
         retryOfflineProductionAssessmentLocked(queueId, diagnosticBriefing)
     }
 
-    private suspend fun retryOfflineProductionAssessmentLocked(
-        queueId: String,
-        diagnosticBriefing: String
-    ): Result<Unit> {
-        val queued = dao.getOfflineAssessmentQueueItem(queueId)
-            ?: return Result.failure(IllegalStateException("Queued assessment was not found."))
-        val task = dao.getAdaptiveLearningTask(queued.taskId)
-        if (
-            task == null || task.status != ADAPTIVE_TASK_PENDING ||
-            task.stage != queued.stage || task.cycleNumber != queued.cycleNumber
-        ) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(
-                IllegalStateException("The saved response belongs to a task that is no longer active.")
-            )
-        }
-        val storedPrompt = dao.getAdaptiveTaskPrompts(task.taskId, task.stage, task.cycleNumber)
-            .singleOrNull { it.promptId == queued.promptId }
-        if (storedPrompt == null) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(IllegalStateException("The saved assessment prompt is no longer available."))
-        }
-        val skill = C1SkillDomain.fromId(storedPrompt.skillId)
-        if (skill == null) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(IllegalStateException("The saved assessment has an unknown skill."))
-        }
-        val prompt = AdaptiveProductionPrompt(
-            promptId = storedPrompt.promptId,
-            promptIndex = storedPrompt.promptIndex,
-            skill = skill,
-            titleDe = storedPrompt.titleDe,
-            contextDe = storedPrompt.contextDe,
-            instructionDe = storedPrompt.instructionDe,
-            targetObjectiveDe = storedPrompt.targetObjectiveDe,
-            sourceResourceTitle = storedPrompt.sourceResourceTitle,
-            sourceResourceUrl = storedPrompt.sourceResourceUrl
-        )
-        val plan = AdaptiveRemediationPlanner.toPlan(task)
-        if (plan == null) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(IllegalStateException("The saved adaptive plan is no longer available."))
-        }
-        val assessment = try {
-            geminiService.evaluateAdaptiveProductionResponse(
-                plan = plan,
-                prompt = prompt,
-                response = queued.response,
-                diagnosticBriefing = diagnosticBriefing
-            )
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(error)
-        }
-        val assessmentFailure = assessment.exceptionOrNull()
-        if (assessmentFailure is CancellationException) throw assessmentFailure
-        if (assessmentFailure != null) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            return Result.failure(assessmentFailure)
-        }
-        return try {
-            recordAdaptiveProductionAssessment(
-                task = task,
-                prompt = prompt,
-                response = queued.response,
-                assessment = assessment.getOrThrow()
-            )
-            dao.deleteOfflineAssessmentQueueItem(queueId)
-            Result.success(Unit)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            dao.incrementOfflineAssessmentAttempt(queueId)
-            Result.failure(error)
-        }
-    }
 
     suspend fun rejectGeneratedContentVersion(versionId: String, reason: String): Boolean {
         ensureInitialized()
@@ -1821,77 +1676,8 @@ class DiagnosticController(
         coveredPillarsInSession: Set<C1Pillar>,
         pinnedPillar: C1Pillar? = null,
         mistakeRepairMode: Boolean = false
-    ): C1QuizItem? {
-        val candidates = pool.filterNot { it.id in alreadyAskedIds }.ifEmpty { pool }
-        val pillarMap = state.pillarSnapshots.associateBy { it.pillar }
-        val activeMistakeSourceIds = state.unresolvedMistakes.map { it.sourceItemId }.toSet()
-        val activeMistakeArchetypes = state.unresolvedMistakes.map { it.archetypeId }.toSet()
-
-        val prioritizedCandidates = if (mistakeRepairMode) {
-            candidates.filter { it.id in activeMistakeSourceIds }.ifEmpty { candidates }
-        } else {
-            candidates
-        }
-
-        return prioritizedCandidates.maxByOrNull { item ->
-            val snap = pillarMap[item.pillar]
-            val mastery = snap?.mastery ?: 50f
-            val sigma = snap?.confidenceSigma ?: 20f
-            val currentTier = snap?.targetDifficultyTier ?: 2
-            val targetTier = PsychometricMathEngine.selectDifficultyTier(
-                mastery = mastery,
-                sigma = sigma,
-                currentTier = currentTier,
-                challengeBias = state.strategyMode.targetDifficultyBias
-            )
-
-            val theta = PsychometricMathEngine.masteryToTheta(mastery) + state.strategyMode.targetDifficultyBias
-            val adjustedTheta = if (recentConsecutiveErrors >= 2 || state.cognitiveLoad == CognitiveLoadLevel.FATIGUED) {
-                theta - 0.78f
-            } else {
-                theta
-            }
-
-            val a = PsychometricMathEngine.difficultyToDiscrimination(item.difficulty, item.isAiGenerated)
-            val b = PsychometricMathEngine.difficultyToBeta(item.difficulty)
-            val fisher3Pl = PsychometricMathEngine.fisherInformation3Pl(adjustedTheta, a, b, PsychometricMathEngine.GUESSING_FLOOR)
-
-            val targetSuccess = (
-                0.72f + state.strategyMode.targetDifficultyBias * 0.06f -
-                    (sigma / 100f) * 0.08f
-                )
-                .coerceIn(0.55f, 0.82f)
-            val predictedSuccess = PsychometricMathEngine.predictedSuccess(
-                mastery, sigma, item.difficulty, item.isAiGenerated
-            )
-            val challengeFit = (1f - kotlin.math.abs(targetSuccess - predictedSuccess)).coerceAtLeast(0.25f)
-            val tierAlignment = if (item.difficulty == targetTier) 1.1f else 1.0f
-            val ucbExplore = 1f + (sigma / 32f)
-
-            val roiMultiplier = when {
-                pinnedPillar != null && item.pillar == pinnedPillar -> 3.6f
-                pinnedPillar != null -> 0.18f
-                calibrationMode && item.pillar !in coveredPillarsInSession -> 3.2f
-                snap?.isParetoVital20 == true -> 1.92f
-                snap?.statusTag == PillarStatusTag.MASTERED -> 0.30f
-                else -> ((snap?.roiScore ?: 25f) / 28f).coerceIn(0.55f, 2.1f)
-            }
-
-            val mistakeBoost = when {
-                mistakeRepairMode && item.id in activeMistakeSourceIds -> 5.5f
-                mistakeRepairMode && item.archetype.id in activeMistakeArchetypes -> 2.8f
-                item.id in activeMistakeSourceIds -> 2.6f
-                item.archetype == state.dominantErrorArchetype -> 1.48f
-                else -> 1.0f
-            }
-
-            // Unreviewed AI items get no selection advantage over curated items; targeted repair
-            // already earns its weight through mistakeBoost.
-            val aiCustomBoost = 1.0f
-
-            fisher3Pl * challengeFit * tierAlignment * ucbExplore * roiMultiplier * mistakeBoost * aiCustomBoost
-        }
-    }
+    ) =
+        selectNextAdaptiveItemImpl(pool, state, alreadyAskedIds, recentConsecutiveErrors, calibrationMode, coveredPillarsInSession, pinnedPillar, mistakeRepairMode)
 
     /**
      * Records a quiz response using Bayesian 3PL + Response-Time IRT posterior updating.
