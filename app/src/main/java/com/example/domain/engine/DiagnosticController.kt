@@ -866,35 +866,8 @@ class DiagnosticController(
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
-        // EVPM feedback loop: calibrate the optimizer's own predictions against realized,
-        // valid scored observations before selection (bounded multipliers, shrink to 1).
-        // V2: recency-weighted (14-day half-life), per-learner expected-score anchor, and a
-        // multiplier is only applied when its confidence interval excludes 1.0 or the paired
-        // sample is comfortably large.
-        val meanMastery = pillars.map { it.masteryScore }.average().takeUnless { it.isNaN() } ?: 60.0
-        val evpmCalibrationV2 = EvpmCalibrationV2.calibrate(
-            predictions = EvpmCalibrationEngine.parsePredictions(evpmPredictions),
-            outcomes = learningObservations.filter { it.isValid && it.scorePercent != null }.map {
-                EvpmCalibrationEngine.ScoredOutcome(
-                    taskType = it.taskType,
-                    scorePercent = it.scorePercent!!,
-                    createdAt = it.createdAt
-                )
-            },
-            learnerAnchor = meanMastery.toFloat(),
-            nowMs = now
-        )
-        val evpmCalibration = EvpmCalibrationEngine.Calibration(
-            multipliersByBeatType = evpmCalibrationV2.multipliersByBeatType,
-            pairedSampleCount = evpmCalibrationV2.pairedSampleCount
-        )
-        val activeEpochDays = dailyActivity.asSequence()
-            .filter { it.activityCount > 0 }
-            .map { it.epochDay }
-            .toSet()
-        val recentStudyDaysActive = (6 downTo 0).map { daysAgo ->
-            todayEpochDay - daysAgo in activeEpochDays
-        }
+        val evpmCalibration = computeEvpmCalibration(pillars, evpmPredictions, learningObservations, now)
+        val recentStudyDaysActive = computeRecentStudyDays(dailyActivity, todayEpochDay)
         val config = configEntity ?: ControllerConfigEntity(
             1, ControllerStrategyMode.PARETO_80_20.id, 15, 0, 0, 0, currentEpochDay(), true, CONTEXT_TRACK_AUTO
         )
@@ -952,20 +925,7 @@ class DiagnosticController(
                 }
         }.orEmpty()
 
-        val errorMap = errorPatterns.associateBy { it.archetypeId }
-        val errorSnapshots = ErrorArchetype.entries.map { arch ->
-            val entity = errorMap[arch.id]
-            val errs = entity?.errorCount ?: 0
-            val rems = entity?.remediationCount ?: 0
-            val recencyBoost = if (entity != null && entity.lastTriggeredAt > 0L) {
-                val hoursAgo = ((now - entity.lastTriggeredAt).coerceAtLeast(0L) / 3_600_000f)
-                if (hoursAgo < 24f) 1.8f else 0f
-            } else 0f
-            val severity = max(0f, errs * 1.65f - rems * 0.65f + recencyBoost)
-            ErrorArchetypeSnapshot(arch, errs, rems, severity)
-        }.sortedByDescending { it.severityScore }
-
-        val dominantError = errorSnapshots.firstOrNull { it.errorCount > 0 }?.archetype
+        val (errorSnapshots, dominantError) = buildErrorSnapshots(errorPatterns, now)
 
         val aiSlidesByPillar = aiSlides.groupBy { it.pillarId }
         val pillarMap = pillars.associateBy { it.pillarId }
@@ -1083,15 +1043,7 @@ class DiagnosticController(
             .map { it.unitId.removePrefix("media_") }
             .toSet()
 
-        // Durable discussion progression (completion run; MASTER-SPEC §19):
-        // skip topics the learner already completed (stored discussion turns,
-        // Room v25) so the generator rotates past them. A failed read keeps
-        // the previous behaviour (empty completed set) instead of failing
-        // the whole daily-plan build.
-        val completedDiscussionTopicIds = runCatching {
-            dao.getDiscussionTurnsOnce().completedDiscussionTopicIds()
-        }.getOrDefault(emptySet())
-
+        val completedDiscussionTopicIds = loadCompletedDiscussionTopicIds()
         val stintPlan = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
