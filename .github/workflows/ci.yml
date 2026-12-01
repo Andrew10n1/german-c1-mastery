@@ -74,11 +74,13 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 21
+      - name: Set up Java 25 (daemon criteria) + 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: |
+            25
+            21
 
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v4
@@ -96,6 +98,9 @@ jobs:
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
+        run: ./gradlew --version
 
       - name: Restore Robolectric jar cache
         id: m2cache
@@ -184,11 +189,13 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 21
+      - name: Set up Java 25 (daemon criteria) + 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: |
+            25
+            21
 
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v4
@@ -206,6 +213,9 @@ jobs:
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
+        run: ./gradlew --version
 
       # Lint fans its per-variant analyses out to worker actions, so this job is
       # the one that benefits from more workers; the compile itself stays one task.
@@ -246,11 +256,13 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 21
+      - name: Set up Java 25 (daemon criteria) + 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: |
+            25
+            21
 
       - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v4
@@ -268,6 +280,9 @@ jobs:
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
+        run: ./gradlew --version
 
       - name: Run macrobenchmark R8 gate
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :macrobenchmark:assembleBenchmark --stacktrace
