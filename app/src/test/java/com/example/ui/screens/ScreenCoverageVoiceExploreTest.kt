@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -43,7 +42,7 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
                         controlState = state,
                         naturalnessState = NaturalnessCoachUiState.Idle,
                         onCoachNaturalness = { _, _ -> },
-                        onSaveCorrection = {},
+                        onSaveCorrection = { _, _ -> },
                         onResetCoach = {}
                     )
                 }
@@ -68,7 +67,7 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
                         controlState = state,
                         naturalnessState = NaturalnessCoachUiState.Idle,
                         onCoachNaturalness = { _, _ -> },
-                        onSaveCorrection = {},
+                        onSaveCorrection = { _, _ -> },
                         onResetCoach = {}
                     )
                 }

@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -31,7 +30,7 @@ class FirstInstallHomeSmokeTest {
         try {
             val viewModel = MainViewModel(context as android.app.Application, db)
             compose.setContent {
-                GermanC1Theme(darkTheme = true) {
+                GermanC1Theme() {
                     GermanC1AppRoot(viewModel = viewModel)
                 }
             }

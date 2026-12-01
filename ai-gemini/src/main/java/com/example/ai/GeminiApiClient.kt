@@ -497,7 +497,7 @@ object GeminiApiClient {
 
 class GeminiApiException(val statusCode: Int, message: String) : IOException(message)
 
-class GeminiLiveSession internal constructor(queueCapacity: Int = 64) {
+class GeminiLiveSession(queueCapacity: Int = 64) {
     private val incoming = Channel<JSONObject>(capacity = queueCapacity)
 
     @Volatile

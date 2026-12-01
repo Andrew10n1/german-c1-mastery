@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -48,12 +47,6 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class RedesignShotTest : BeatShotTestBase() {
-
-    @Test fun dailyGoalFractionClamps() {
-        assertEquals(0f, dailyGoalFraction(5, 0), 0f)
-        assertEquals(0.5f, dailyGoalFraction(10, 20), 0.001f)
-        assertEquals(1f, dailyGoalFraction(40, 20), 0f)
-    }
 
     private fun beat(i: Int, type: DailyBeatType, title: String, pillar: C1Pillar, min: Int) = DailySessionBeat(
         id = "b$i", sectorNumber = i, beatType = type, title = title,

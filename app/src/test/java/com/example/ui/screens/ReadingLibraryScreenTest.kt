@@ -3,7 +3,6 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,13 +11,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.C1ReadingPassage
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.example.ui.components.WordLookupUiState
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])

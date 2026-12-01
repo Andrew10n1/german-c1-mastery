@@ -3,9 +3,6 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -21,13 +18,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.vocabulary.ContextualWordMeaning
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import com.example.ui.components.WordLookupUiState
 
 /** Deep interaction tests for the reader: word lookup, marginale answering, close flow. */
 @RunWith(AndroidJUnit4::class)

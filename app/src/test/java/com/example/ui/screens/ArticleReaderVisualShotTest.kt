@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
@@ -8,13 +7,13 @@ import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.NativeArticle
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.ArticleReaderUiState
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import com.example.ui.components.WordLookupUiState
 
 /**
  * Rendered evidence for the editorial reader at a realistic phone width.

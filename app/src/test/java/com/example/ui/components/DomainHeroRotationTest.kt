@@ -122,13 +122,13 @@ class DomainHeroRotationTest {
         assertEquals(SECONDARY_HEROES, SECONDARY_HERO_LIST)
         assertEquals(
             listOf(
-                com.example.R.drawable.chapter_stage0,
-                com.example.R.drawable.chapter_stage1,
-                com.example.R.drawable.chapter_stage2,
-                com.example.R.drawable.chapter_stage3,
-                com.example.R.drawable.chapter_stage4,
-                com.example.R.drawable.chapter_stage5,
-                com.example.R.drawable.chapter_stage6
+                com.example.uicomponents.R.drawable.chapter_stage0,
+                com.example.uicomponents.R.drawable.chapter_stage1,
+                com.example.uicomponents.R.drawable.chapter_stage2,
+                com.example.uicomponents.R.drawable.chapter_stage3,
+                com.example.uicomponents.R.drawable.chapter_stage4,
+                com.example.uicomponents.R.drawable.chapter_stage5,
+                com.example.uicomponents.R.drawable.chapter_stage6
             ),
             SECONDARY_HERO_LIST.map { it.resId }
         )

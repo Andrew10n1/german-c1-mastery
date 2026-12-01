@@ -21,6 +21,6 @@ class ThemeModeTest {
         val p = appVibePalette()
         assertTrue(p.isDark)
         assertEquals(darkVibePalette().canvasBg, p.canvasBg)
-        assertTrue(appVibePalette(false).isDark)
+        assertTrue(appVibePalette().isDark)
     }
 }

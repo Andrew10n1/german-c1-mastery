@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -71,7 +70,7 @@ class ExploreTabsShotTest : BeatShotTestBase() {
     @Test fun featuredResourceUsesCreditedPublisherPhotoBeforeDomainFallback() {
         val featured = res("publisher-photo", "Ein eigener Bildbericht", GermanResourceFormat.ARTICLE).copy(
             heroDomain = "SCIENCE_TECHNOLOGY",
-            imageUrl = "android.resource://${context.packageName}/${R.drawable.img_reader_hero_environment}",
+            imageUrl = "android.resource://${context.packageName}/${com.example.uicomponents.R.drawable.img_reader_hero_environment}",
             imageCreditDe = "Foto: Deutschlandfunk · Quelle"
         )
         compose.setContent {

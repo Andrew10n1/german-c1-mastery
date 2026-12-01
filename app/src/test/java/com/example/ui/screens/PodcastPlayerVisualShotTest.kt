@@ -4,7 +4,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -81,7 +80,7 @@ class PodcastPlayerVisualShotTest {
             audioUrl = "https://example.org/podcast-shot.mp3",
             pubDate = "Mi, 25 Nov 2026", durationLabel = "6:00",
             summaryDe = "Echte Metadaten aus dem Feed.", sourceUrl = "https://example.org/podcast-shot",
-            artworkUrl = "android.resource://${context.packageName}/${R.drawable.img_reader_hero_science}"
+            artworkUrl = "android.resource://${context.packageName}/${com.example.uicomponents.R.drawable.img_reader_hero_science}"
         )
         compose.setContent {
             GermanC1Theme {

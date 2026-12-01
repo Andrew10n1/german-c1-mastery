@@ -375,7 +375,7 @@ class AdaptiveLoopSimulationTest {
         val strongButThin = gaps.first { it.skill == C1SkillDomain.SPEAKING }
         assertTrue(
             "SPEAKING=50 on 2 assessments must still be a gap: $strongButThin",
-            strongButThin.averageScore == null || strongButThin.averageScore < SkillGapPlanner.TARGET_SCORE
+            strongButThin.averageScore.let { it == null || it < SkillGapPlanner.TARGET_SCORE }
         )
     }
 

@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.data.local.SpeakingRecordingEntity
@@ -56,7 +55,7 @@ class SpeakRecordingsReviewTest : RealContentBase() {
                         controlState = state,
                         naturalnessState = NaturalnessCoachUiState.Idle,
                         onCoachNaturalness = { _, _ -> },
-                        onSaveCorrection = {},
+                        onSaveCorrection = { _, _ -> },
                         onResetCoach = {},
                         speakingRecordings = listOf(recording("rec-1"), recording("rec-2")),
                         onToggleRecordingPlayback = { toggled += it.recordingId },
@@ -83,7 +82,7 @@ class SpeakRecordingsReviewTest : RealContentBase() {
                         controlState = state,
                         naturalnessState = NaturalnessCoachUiState.Idle,
                         onCoachNaturalness = { _, _ -> },
-                        onSaveCorrection = {},
+                        onSaveCorrection = { _, _ -> },
                         onResetCoach = {},
                         speakingRecordings = listOf(recording("rec-1")),
                         playingRecordingId = "rec-1"
@@ -104,7 +103,7 @@ class SpeakRecordingsReviewTest : RealContentBase() {
                         controlState = state,
                         naturalnessState = NaturalnessCoachUiState.Idle,
                         onCoachNaturalness = { _, _ -> },
-                        onSaveCorrection = {},
+                        onSaveCorrection = { _, _ -> },
                         onResetCoach = {},
                         speakingRecordings = listOf(recording("rec-muted", withAudio = false))
                     )

@@ -7,8 +7,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.assertWidthIsAtLeast
@@ -17,7 +15,6 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -38,8 +35,6 @@ import com.example.data.resource.NativeArticle
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.vocabulary.ContextualWordMeaning
 import com.example.ui.ArticleReaderUiState
-import com.example.ui.SentenceTranslationUiState
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -50,6 +45,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import com.example.ui.components.WordLookupUiState
+import com.example.ui.components.SentenceTranslationUiState
 
 /**
  * Outcome tests for the editorial article reader: real taps/callbacks, reading
@@ -303,7 +300,7 @@ class ArticleReaderInteractionTest {
         compose.waitForIdle()
         compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
         runBlocking {
-            readerDataStore.data.first { it[ReaderPrefs.textScale] == 1.2f }
+            ApplicationProvider.getApplicationContext<Context>().readerDataStore.data.first { it[ReaderPrefs.textScale] == 1.2f }
         }
 
         // Replacing the overlay simulates leaving and reopening the reader.

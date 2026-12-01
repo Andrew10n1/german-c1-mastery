@@ -10,13 +10,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
 import com.example.ui.TutorStreamUiState
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import com.example.ui.components.WordLookupUiState
 
 /**
  * Robolectric interaction tests for the 29 Nov 2026 visual pass (worker E):

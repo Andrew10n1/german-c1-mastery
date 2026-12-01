@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -24,8 +22,6 @@ import com.example.data.resource.NativeArticle
 import com.example.data.settings.readerDataStore
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.ArticleReaderUiState
-import com.example.ui.SentenceTranslationUiState
-import com.example.ui.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.runBlocking
@@ -39,6 +35,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.FileOutputStream
+import com.example.ui.components.WordLookupUiState
+import com.example.ui.components.SentenceTranslationUiState
 
 /**
  * The reference article surface opens on an atmospheric full-bleed photograph even

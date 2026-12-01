@@ -2,7 +2,6 @@ package com.example.ui.ds
 
 import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.example.ui.theme.GermanC1Theme
