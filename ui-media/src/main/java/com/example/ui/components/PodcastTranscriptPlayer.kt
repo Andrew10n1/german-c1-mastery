@@ -277,7 +277,15 @@ fun PodcastPlayerCard(
     /** Optional host hook for persisting/restoring the last listening position. */
     onSeekRequested: ((Int) -> Unit)? = null,
     /** Host hook for "Weiter entdecken": null hides the button — never a no-op. */
-    onExploreThis: (() -> Unit)? = null
+    onExploreThis: (() -> Unit)? = null,
+    /**
+     * Host hook for listening-workflow free responses (§11.4): fires with the
+     * mission id, the mode name and the draft text when the learner leaves a
+     * free-response mode with non-blank text (or the card leaves composition).
+     * Responses are production evidence, never auto-graded. Null = drafts
+     * stay local to the card (previous behavior).
+     */
+    onFreeResponse: ((missionId: String, mode: String, text: String) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -383,6 +391,41 @@ fun PodcastPlayerCard(
     val selectedAnswers = remember(episodeAudioUrl) { mutableStateMapOf<Int, Int>() }
     val firstAnswers = remember(episodeAudioUrl) { mutableStateMapOf<Int, Int>() }
     var workflowQuizReported by rememberSaveable(episodeAudioUrl) { mutableStateOf(false) }
+
+    // Free responses become learner evidence (§11.4, 1 Dec 2026): when the
+    // learner leaves a free-response mode with text in its draft — or the
+    // card leaves composition — the host is told once per distinct text.
+    // No auto-grading happens anywhere in this path.
+    val reportedResponseKeys = remember(episode?.audioUrl) { mutableStateOf(setOf<String>()) }
+    val hostFreeResponse by androidx.compose.runtime.rememberUpdatedState(onFreeResponse)
+    fun freeResponseDraftFor(mode: Int): Pair<String, String>? = when (mode) {
+        0 -> "hauptaussage" to mainIdeaDraft
+        3 -> "zusammenfassung" to summaryDraft
+        4 -> "argumentation" to listOf(argumentDraft, evidenceDraft, counterDraft)
+            .map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n")
+        5 -> "reaktion" to responseDraft
+        else -> null
+    }
+    fun reportFreeResponse(mode: Int) {
+        val host = hostFreeResponse ?: return
+        val draft = freeResponseDraftFor(mode) ?: return
+        val text = draft.second.trim()
+        if (text.isEmpty()) return
+        val key = "${draft.first}:${text.hashCode()}"
+        if (key in reportedResponseKeys.value) return
+        reportedResponseKeys.value = reportedResponseKeys.value + key
+        host(mission.id, draft.first, text)
+    }
+    var previousWorkflowMode by remember(episode?.audioUrl) { mutableIntStateOf(workflowMode) }
+    LaunchedEffect(workflowMode) {
+        if (previousWorkflowMode != workflowMode) {
+            reportFreeResponse(previousWorkflowMode)
+            previousWorkflowMode = workflowMode
+        }
+    }
+    DisposableEffect(episode?.audioUrl) {
+        onDispose { reportFreeResponse(previousWorkflowMode) }
+    }
 
     // Restore the last listening position when this episode is opened again.
     // The controller owns live playback; this map survives episode switches

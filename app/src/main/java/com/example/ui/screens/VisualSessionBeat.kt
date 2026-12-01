@@ -176,6 +176,7 @@ fun VisualSessionBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
@@ -309,7 +310,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onListeningFreeResponse, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -349,7 +350,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords, onListeningFreeResponse) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -474,6 +475,7 @@ internal fun renderVisualLessonBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
@@ -893,7 +895,8 @@ internal fun renderVisualLessonBeat(
                                 episode.quiz.size
                             )
                         }
-                    }
+                    },
+                    onFreeResponse = onListeningFreeResponse
                 )
             }
             DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
@@ -1935,6 +1938,7 @@ internal fun renderVisualMediaBeat(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     audioController: HybridC1AudioController? = null,
     savedVocabularyWords: List<String> = emptyList(),
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -2032,7 +2036,8 @@ internal fun renderVisualMediaBeat(
                     modifier = Modifier.fillMaxWidth(),
                     segmentStartSec = mission.segmentStartSec,
                     segmentEndSec = mission.segmentEndSec,
-                    highlightedWords = savedVocabularyWords
+                    highlightedWords = savedVocabularyWords,
+                    onFreeResponse = onListeningFreeResponse
                 )
             }
         }

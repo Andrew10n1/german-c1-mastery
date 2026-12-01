@@ -899,6 +899,9 @@ fun GermanC1AppRoot(
                             onPilotMediaQuizResult = { unitId, mediaKind, firstChoice, total ->
                                 viewModel.recordPilotMediaQuizResult(unitId, mediaKind, firstChoice, total)
                             },
+                            onListeningFreeResponse = { missionId, mode, text ->
+                                viewModel.recordListeningFreeResponse(missionId, mode, text)
+                            },
                             onPilotPuzzleFirstWrong = { unitId, pillarId, submitted, target, rule ->
                                 viewModel.recordPilotPuzzleFirstWrong(unitId, pillarId, submitted, target, rule)
                             },

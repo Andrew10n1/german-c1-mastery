@@ -2559,6 +2559,50 @@ class DiagnosticController(
     }
 
     /**
+     * Listening workflow free responses (MASTER-SPEC §11.4: Hauptaussage,
+     * Zusammenfassung, Argumentation, Reaktion). These are learner PRODUCTION,
+     * not auto-graded answers: recorded with scorePercent = null and
+     * isValid = false (reason UNGRADED_FREE_RESPONSE) so no scoring analytic
+     * ever treats them as assessments — every analytics query filters
+     * isValid && scorePercent != null, so the raw record is preserved without
+     * a fabricated score. The daily-activity gain DOES feed the learner model
+     * (minutes/xp drive goal progress and post-session adaptation).
+     */
+    suspend fun recordListeningFreeResponse(missionId: String, mode: String, responseText: String) {
+        val trimmed = responseText.trim()
+        if (trimmed.isEmpty()) return
+        ensureInitialized()
+        val now = System.currentTimeMillis()
+        val mission = curriculum.getMediaImmersionMissionById(missionId)
+        val pillar = mission?.mappedPillar ?: C1Pillar.MODALPARTIKELN
+        val wordCount = trimmed.split(Regex("\\s+")).size
+        val nonBinaryEvidence = LearningEvidenceRules.buildRawEvidence(
+            automaticityIndex = 0.5f,
+            confidenceRating = 0.5f
+        )
+        recordLearningObservation(
+            observationId = "media_fr_${missionId}_${mode}_$now",
+            sessionId = null,
+            taskType = "MEDIA_FREE_RESPONSE",
+            itemVersion = missionId,
+            pillar = pillar,
+            scorePercent = null,
+            dimensionsJson = JSONObject(mapOf("mode" to mode, "wordCount" to wordCount, "chars" to trimmed.length)).toString(),
+            rawEvidenceJson = nonBinaryEvidence,
+            evaluatorVersion = "listening-free-response-v1",
+            confidence = 0.4f,
+            isValid = false,
+            validityReason = "UNGRADED_FREE_RESPONSE",
+            promptId = missionId
+        )
+        dao.getControllerConfigOnce()?.let { cfg ->
+            dao.upsertControllerConfig(
+                updateDailyActivity(cfg, xpGain = 8, minutesGain = 2, calibrated = true)
+            )
+        }
+    }
+
+    /**
      * State-of-the-Art Active Post-Session Adaptation:
      * Runs immediately when the user finishes a Daily Stint (no initial assessment needed):
      * 1) Computes empirical accuracy & RT latency across recent attempts
