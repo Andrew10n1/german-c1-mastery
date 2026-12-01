@@ -38,6 +38,9 @@ android {
       isDebuggable = true
       isMinifyEnabled = false
       isShrinkResources = false
+      // The new library modules only publish debug/release variants; fall
+      // back to release when resolving them for the benchmark build type.
+      matchingFallbacks += listOf("release")
     }
   }
 }
