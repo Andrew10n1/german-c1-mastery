@@ -53,14 +53,9 @@ import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.PersonalizationErrorCategory11
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.domain.model.PrioritizedPersonalizedExercise
 import com.example.domain.model.PrioritizedRepoUnit
-import com.example.domain.model.RoadmapStageGroup
-import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.SituationAiFeedback
 import com.example.domain.model.SpontaneousCoachingEvaluation
-import com.example.domain.model.VisualDiagramType
-import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.model.WritingFeedbackCategory
