@@ -741,7 +741,7 @@ fun ArticleReaderOverlay(
     // typeface, line-height measure and a dim level, all persisted across
     // reading sessions like textScale.
     var readerFontChoice by remember { mutableStateOf("spectral") }
-    var readerLineHeight by remember { mutableStateOf(1.15f) }
+    var readerLineHeight by remember { mutableStateOf(1f) }
     var readerDim by remember { mutableStateOf(0f) }
     LaunchedEffect(articleKey) {
         val prefs = try {
@@ -751,7 +751,7 @@ fun ArticleReaderOverlay(
         }
         textScale = (prefs[ReaderPrefs.textScale] ?: 1f).coerceIn(0.8f, 1.6f)
         readerFontChoice = prefs[ReaderPrefs.fontFamily] ?: "spectral"
-        readerLineHeight = (prefs[ReaderPrefs.lineHeightScale] ?: 1.15f).coerceIn(0.95f, 1.4f)
+        readerLineHeight = (prefs[ReaderPrefs.lineHeightScale] ?: 1f).coerceIn(0.9f, 1.4f)
         readerDim = (prefs[ReaderPrefs.dimLevel] ?: 0f).coerceIn(0f, 0.6f)
         textScaleLoaded = true
     }
@@ -766,7 +766,7 @@ fun ArticleReaderOverlay(
         if (textScaleLoaded) {
             readerDataStore.edit {
                 it[ReaderPrefs.fontFamily] = readerFontChoice
-                it[ReaderPrefs.lineHeightScale] = readerLineHeight.coerceIn(0.95f, 1.4f)
+                it[ReaderPrefs.lineHeightScale] = readerLineHeight.coerceIn(0.9f, 1.4f)
                 it[ReaderPrefs.dimLevel] = readerDim.coerceIn(0f, 0.6f)
             }
         }
@@ -1457,7 +1457,7 @@ private fun DrawerLesenSection(
     onTextScaleChange: (Float) -> Unit,
     fontChoice: String = "spectral",
     onFontChoiceChange: (String) -> Unit = {},
-    lineHeightScale: Float = 1.15f,
+    lineHeightScale: Float = 1f,
     onLineHeightScaleChange: (Float) -> Unit = {},
     dimLevel: Float = 0f,
     onDimLevelChange: (Float) -> Unit = {},
@@ -1547,7 +1547,7 @@ private fun DrawerLesenSection(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
-                        listOf(0.95f to "Eng", 1.15f to "Normal", 1.4f to "Weit").forEach { (value, label) ->
+                        listOf(0.9f to "Eng", 1f to "Normal", 1.25f to "Weit").forEach { (value, label) ->
                             DsGhostAction(
                                 text = if (kotlin.math.abs(lineHeightScale - value) < 0.01f) "• " + label else label,
                                 onClick = { onLineHeightScaleChange(value) },
@@ -1649,7 +1649,7 @@ private fun ArticleContextDrawer(
     onTextScaleChange: (Float) -> Unit,
     fontChoice: String = "spectral",
     onFontChoiceChange: (String) -> Unit = {},
-    lineHeightScale: Float = 1.15f,
+    lineHeightScale: Float = 1f,
     onLineHeightScaleChange: (Float) -> Unit = {},
     dimLevel: Float = 0f,
     onDimLevelChange: (Float) -> Unit = {},
