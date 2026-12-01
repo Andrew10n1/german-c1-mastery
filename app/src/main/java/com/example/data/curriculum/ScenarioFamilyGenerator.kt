@@ -228,7 +228,23 @@ object ScenarioFamilyGenerator {
         val pillars = template.defaultPillars.shuffled(stableRandom(mission.id, family.id))
 
         // Exercise 1: Goethe Speaking T1 Transfer
-        exercises.add(PersonalizedExercise(
+        exercises.add(buildSpeakingT1Exercise(mission, family))
+
+        // Exercise 2: Goethe Writing T1 Transfer
+        exercises.add(buildWritingT1Exercise(mission, family))
+
+        // Exercise 3: Goethe Speaking T2 Transfer (if context allows)
+        if (mission.contextTrack != ContextTrack.SOCIAL) {
+            exercises.add(buildSpeakingT2Exercise(mission, family))
+        }
+
+        return exercises
+    }
+
+    private fun buildSpeakingT1Exercise(
+        mission: AuthenticListeningMission,
+        family: ScenarioFamily
+    ): PersonalizedExercise = PersonalizedExercise(
             id = "${family.id}_ex01_speaking_t1",
             scenarioFamilyId = family.id,
             title = "Goethe Sprechen T1: Monolog aus Gehörtem entwickeln",
@@ -291,10 +307,12 @@ object ScenarioFamilyGenerator {
             transferTask = "Wenden Sie dieselbe Struktur auf ein neues Thema an (Tagesschau 100s vom Vortag). Keine Vorbereitung – cold start.",
             delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [X] lässt sich [Y] nicht von der Hand weisen. Zwar [Z] – allerdings [A]. Infolge [B] [C]. Unter dem Strich [D].‘",
             reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
-        ))
+        )
 
-        // Exercise 2: Goethe Writing T1 Transfer
-        exercises.add(PersonalizedExercise(
+    private fun buildWritingT1Exercise(
+        mission: AuthenticListeningMission,
+        family: ScenarioFamily
+    ): PersonalizedExercise = PersonalizedExercise(
             id = "${family.id}_ex02_writing_t1",
             scenarioFamilyId = family.id,
             title = "Goethe Schreiben T1: Leserbrief/Stellungnahme aus Gehörtem",
@@ -361,11 +379,12 @@ object ScenarioFamilyGenerator {
             transferTask = "Schreiben Sie zu einem Tagesschau-Thema vom Vortag einen Leserbrief (180 Wörter). Zeitlimit: 25 Min. Danach WritingDiagnostic.",
             delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [X] lässt sich [Y] nicht von der Hand weisen. Zwar [Z] – allerdings [A]. Infolge [B] [C]. Rechnung tragen [D]. Unter dem Strich [E].‘",
             reviewSchedule = "10 Min. → 1 Tag → 3 Tage → 7 Tage → 21 Tage"
-        ))
+        )
 
-        // Exercise 3: Goethe Speaking T2 Transfer (if context allows)
-        if (mission.contextTrack != ContextTrack.SOCIAL) {
-            exercises.add(PersonalizedExercise(
+    private fun buildSpeakingT2Exercise(
+        mission: AuthenticListeningMission,
+        family: ScenarioFamily
+    ): PersonalizedExercise = PersonalizedExercise(
                 id = "${family.id}_ex03_speaking_t2",
                 scenarioFamilyId = family.id,
                 title = "Goethe Sprechen T2: Verhandlung aus Gehörtem",
@@ -439,11 +458,8 @@ object ScenarioFamilyGenerator {
                 transferTask = "Nehmen Sie ein aktuelles Konflikt-Thema aus Ihrem Arbeitsalltag (Projektverzögerung, Ressourcenkonflikt, Terminverschiebung). Führen Sie dieselbe Verhandlung.",
                 delayedRetrievalTarget = "Abruf-Anker: ‚Angesichts [Fakten] [Anliegen]. Zwar [Gegenposition] – allerdings [Eigene Position]. Wäre [Kompromiss] denkbar? Unter der Voraussetzung, dass [Bedingung] [Zugeständnis].‘",
                 reviewSchedule = "10 Min. → 1 Tag → 4 Tage → 14 Tage"
-            ))
-        }
+            )
 
-        return exercises
-    }
 
     private fun extractReductions(transcript: String): List<com.example.domain.model.SpeechReductionPair> {
         val reductions = mutableListOf<com.example.domain.model.SpeechReductionPair>()
