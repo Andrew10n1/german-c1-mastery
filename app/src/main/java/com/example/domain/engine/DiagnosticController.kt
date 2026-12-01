@@ -89,14 +89,14 @@ typealias AdaptiveDiagnosticController = DiagnosticController
  * - Real-Time On-the-Fly Content Adaptation + Closed-Loop Gemini Curriculum Mutation
  */
 class DiagnosticController(
-    private val dao: DiagnosticDao,
+    internal val dao: DiagnosticDao,
     private val curriculum: C1CurriculumRepository,
     private val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
     private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
     private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
     private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
-    private val savedVocabularyDao: SavedVocabularyDao? = null,
+    internal val savedVocabularyDao: SavedVocabularyDao? = null,
     private val contentAssetDao: com.example.data.local.ContentAssetDao? = null,
     private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null
 ) {
@@ -697,7 +697,7 @@ class DiagnosticController(
         )
     }
 
-    private suspend fun recordControllerDecision(
+    internal suspend fun recordControllerDecision(
         decisionType: String,
         selectedAction: String,
         rationale: String,
@@ -3874,160 +3874,8 @@ class DiagnosticController(
         plannedDurationMinutes: Int,
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
         lastSessionPillars: Set<C1Pillar> = emptySet()
-    ): PostSessionAdaptationSummary {
-        ensureInitialized()
-        require(sessionStartedAtMs > 0L) { "Session start time must be valid." }
-        require(plannedDurationMinutes in 5..60) { "Session duration must be between 5 and 60 minutes." }
-        val now = System.currentTimeMillis()
-        val stintLogs = dao.getSessionLogsSince(sessionStartedAtMs)
-        val sessionAcc = stintLogs.takeIf { it.isNotEmpty() }?.let {
-            ((it.count { log -> log.isCorrect }.toFloat() / it.size) * 100f).roundToInt()
-        }
-
-        val sortedRt = stintLogs.map { it.responseTimeMs }.filter { it > 0L }.sorted()
-        val medianSec = sortedRt.takeIf { it.isNotEmpty() }?.let {
-            val middle = if (it.size % 2 == 1) {
-                it[it.size / 2].toFloat()
-            } else {
-                (it[it.size / 2 - 1] + it[it.size / 2]) / 2f
-            }
-            ((middle / 100f).roundToInt() / 10f).coerceIn(0.1f, 120.0f)
-        }
-        val scoredObservations = dao.getScoredLearningObservationsSince(sessionStartedAtMs)
-            .filter { it.isValid && it.scorePercent != null }
-        val sessionAverageScore = scoredObservations
-            .mapNotNull { it.scorePercent }
-            .takeIf { it.isNotEmpty() }
-            ?.average()
-            ?.roundToInt()
-        val comparablePairs = mutableListOf<Pair<Int, Int>>()
-        scoredObservations
-            .groupBy { it.taskType to it.itemVersion }
-            .forEach { (key, sessionItems) ->
-                val previous = dao.getPreviousComparableLearningObservation(
-                    taskType = key.first,
-                    itemVersion = key.second,
-                    beforeTime = sessionStartedAtMs
-                )?.scorePercent ?: return@forEach
-                val current = sessionItems.mapNotNull { it.scorePercent }.average().roundToInt()
-                comparablePairs += previous to current
-            }
-        val previousComparableScore = comparablePairs
-            .takeIf { it.isNotEmpty() }
-            ?.map { it.first }
-            ?.average()
-            ?.roundToInt()
-        val comparableChange = comparablePairs
-            .takeIf { it.isNotEmpty() }
-            ?.let { pairs ->
-                pairs.map { it.second }.average().roundToInt() -
-                    pairs.map { it.first }.average().roundToInt()
-            }
-        val retentionObservations = scoredObservations.filter { it.taskType == "SRS_RECALL" }
-        val retentionAccuracy = retentionObservations
-            .takeIf { it.isNotEmpty() }
-            ?.let { group -> group.mapNotNull { it.scorePercent }.average().roundToInt() }
-        val transferObservations = scoredObservations.filter {
-            it.taskType == "SITUATION_SPEAKING" || it.taskType == "SPONTANEOUS_SPEAKING"
-        }
-        val transferAverage = transferObservations
-            .takeIf { it.isNotEmpty() }
-            ?.let { group -> group.mapNotNull { it.scorePercent }.average().roundToInt() }
-        val elapsedMinutes = ((now - sessionStartedAtMs).coerceAtLeast(0L) / 60_000f)
-            .roundToInt()
-        val pillarEntities = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
-        val adjustmentNotes = buildAdjustmentNotes(sessionAcc, stintLogs, comparableChange, retentionObservations, transferObservations)
-
-        val (prevMode, nextMode, unresolvedCount) = evaluateAndApplyStrategyMode(pillarEntities)
-
-        val prunedDelta = runParetoPruneSweep()
-
-        val nextControlState = buildMasterControlState(
-            pillars = dao.getAllPillarMasteryOnce(),
-            errorPatterns = dao.getErrorPatternsOnce(),
-            srsStates = dao.getAllSrsStatesOnce(),
-            recentLogs = dao.getRecentLogsOnce(),
-            configEntity = dao.getControllerConfigOnce(),
-            mistakes = dao.getMistakeLedgerOnce(),
-            prunedItems = dao.getPrunedContentOnce(),
-            aiSlides = dao.getAiSlidesOnce(),
-            aiVocab = dao.getAiVocabOnce(),
-            aiQuiz = dao.getAiQuizOnce(),
-            unitProgress = dao.getRepoUnitProgressOnce(),
-            savedWords = savedVocabularyDao?.getAllOnce().orEmpty(),
-            stintOffset = nextStintOffset,
-            evpmPredictions = dao.getControllerDecisionRecords().filter { it.decisionType == EvpmCalibrationEngine.DECISION_TYPE }
-        )
-
-        val focusSnap = nextControlState.pillarSnapshots.firstOrNull()
-        val strongestSnap = nextControlState.pillarSnapshots.maxByOrNull { it.mastery }
-        val focusPillar = focusSnap?.pillar?.shortLabel ?: "Nominalisierung"
-        val weakestLabel = focusSnap?.let { "${it.pillar.shortLabel} (${it.mastery.roundToInt()}% · L${it.targetDifficultyTier})" } ?: focusPillar
-        val strongestLabel = strongestSnap?.let { "${it.pillar.shortLabel} (${it.mastery.roundToInt()}%)" } ?: "Konjunktiv II"
-
-        val automaticityVerdictDe = medianSec?.let { median ->
-            "Median der gemessenen Quiz-Antwortzeit: ${median}s (${stintLogs.size} Antworten)."
-        } ?: "Keine bewerteten Quizantworten in dieser Sitzung; keine Antwortzeitaussage."
-
-        val decisionHeadlineDe = buildString {
-            append("${nextMode.title} · Fokus auf $focusPillar")
-            if (unresolvedCount > 0) {
-                append(" ($unresolvedCount Repair)")
-            }
-        }
-
-        val rationaleDe = buildAdaptationRationaleDe(completedSectorsCount, sessionAcc, medianSec, scoredObservations, prevMode, nextMode, focusPillar, unresolvedCount, nextControlState)
-recordControllerDecision(
-            decisionType = "NEXT_STINT",
-            selectedAction = buildString {
-                append(nextMode.id)
-                nextControlState.dailySessionQueue.firstOrNull()?.let { append(":${it.id}") }
-                nextControlState.remediationPlan?.let { append(":${it.skill.id}") }
-            },
-            rationale = rationaleDe,
-            observationIds = scoredObservations.map { it.observationId },
-            createdAt = now
-        )
-
-        // --- AI Coach Debrief (owner spec 24 Nov, §7.15-7.20) ---
-        val debrief = buildSessionCoachDebrief(scoredObservations, retentionObservations, sessionStartedAtMs, focusPillar, plannedDurationMinutes, nextControlState)
-
-        return PostSessionAdaptationSummary(
-            coachDebrief = debrief,
-            coachAdjustmentSummaryDe = CoachFeedbackPolicy
-                .adjustments(coachFeedbackRequests, System.currentTimeMillis())
-                .summaryDe(plannedDurationMinutes),
-            completedSectorsCount = completedSectorsCount,
-            sessionAccuracyPercent = sessionAcc,
-            medianLatencySeconds = medianSec,
-            strategyModeAfter = nextMode,
-            strategyChanged = nextMode != prevMode,
-            adjustedPillarsSummary = adjustmentNotes.ifEmpty { listOf("$focusPillar (Optimal-Tier gehalten)") },
-            prunedLowRoiCount = prunedDelta,
-            primaryAdaptationReasonDe = rationaleDe,
-            nextStintPreviewTitles = nextControlState.dailySessionQueue.take(4).map { "${it.beatType.shortSectorLabel}: ${it.title}" },
-            aiOptimizationTriggered = false,
-            plannedDurationMinutes = plannedDurationMinutes,
-            elapsedDurationMinutes = elapsedMinutes,
-            scoredAssessmentCount = scoredObservations.size,
-            averageScorePercent = sessionAverageScore,
-            previousComparableScorePercent = previousComparableScore,
-            comparableScoreChangePoints = comparableChange,
-            retentionReviewCount = retentionObservations.size,
-            retentionAccuracyPercent = retentionAccuracy,
-            transferAssessmentCount = transferObservations.size,
-            transferAverageScorePercent = transferAverage,
-            c1TrajectoryPercent = nextControlState.overallC1Index.roundToInt(),
-            functionalC1AfterPercent = nextControlState.functionalC1ReadinessPercent,
-            examReadinessAfterPercent = nextControlState.examReadinessPercent,
-            cefrLevelAfter = nextControlState.cefrLevel,
-            weakestPillarLabel = weakestLabel,
-            strongestPillarLabel = strongestLabel,
-            unresolvedMistakesCount = unresolvedCount,
-            automaticityVerdictDe = automaticityVerdictDe,
-            controllerDecisionHeadlineDe = decisionHeadlineDe
-        )
-    }
+    ) =
+        concludeDailyStintAndAdaptImpl(completedSectorsCount, nextStintOffset, sessionStartedAtMs, plannedDurationMinutes, coachFeedbackRequests)
 
 
     // §7.9 duration calibration (record-only): persist the observed elapsed
@@ -4057,7 +3905,7 @@ recordControllerDecision(
     // Rolling window over the last 30 answers (not one session) plus hysteresis in the policy,
     // so the plan does not flip on a single bad day. Decision logic lives in
     // StrategyModeEvaluator (extracted seam); this call loads data and persists the outcome.
-    private suspend fun evaluateAndApplyStrategyMode(
+    internal suspend fun evaluateAndApplyStrategyMode(
         pillarEntities: Map<String, PillarMasteryEntity>
     ): StrategyModeOutcome {
         val unresolvedCount = dao.getMistakeLedgerOnce().count { !it.isResolved }
@@ -4117,7 +3965,7 @@ recordControllerDecision(
 
     // AI Coach Debrief: built only from this session's real scored observations. Skills with
     // no evidence are absent — the coach never invents an assessment.
-    private suspend fun buildSessionCoachDebrief(
+    internal suspend fun buildSessionCoachDebrief(
         scoredObservations: List<LearningObservationEntity>,
         retentionObservations: List<LearningObservationEntity>,
         sessionStartedAtMs: Long,
