@@ -93,7 +93,7 @@ class DiagnosticController(
     internal val curriculum: C1CurriculumRepository,
     internal val geminiService: GeminiC1Service = GeminiC1Service(),
     private val learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
-    private val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
+    internal val lessonDao: com.example.data.local.AuthenticLessonDao? = null,
     private val articleResourcesProvider: () -> List<com.example.data.resource.GermanLearningResource> = { emptyList() },
     private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
     internal val savedVocabularyDao: SavedVocabularyDao? = null,
@@ -147,66 +147,8 @@ class DiagnosticController(
         validatedArticleResourceId: String? = null,
         validatedPublisherArticleBody: String? = null,
         publisherArticleWasCached: Boolean = false
-    ): com.example.data.local.AuthenticLessonEntity? {
-        val owner = lessonDao ?: return null
-        val store = AuthenticLessonStore(owner)
-        val day = currentEpochDay()
-        val brief = state.pillarSnapshots.sortedBy { it.pillar.id }
-            .joinToString(";") { "${it.pillar.id}:${it.mastery.roundToInt()}:${it.unresolvedMistakesCount}" }
-        val existing = owner.forDay(day)
-        // A persisted article journey owns its day until completion. Never
-        // replace it with a different source after process recreation.
-        if (existing?.provenance == "AUTHENTIC_ARTICLE") return existing
-
-        val focusSkills = WeeklyRhythm.focusSkillsForEpochDay(day)
-        val weakPillars = state.pillarSnapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet()
-        // Reading days use a live publisher article as the lesson anchor.
-        // The article body stays in the native reader; no generated passage is
-        // substituted when the article cannot be extracted.
-        if (existing == null && state.dailyGoalMinutes >= 23 &&
-            AuthenticArticleLessonEngine.articleTrackOwnsDay(day)
-        ) {
-            val article = AuthenticArticleLessonEngine.selectArticle(
-                com.example.data.resource.LiveResourcePool.snapshot(),
-                focusSkills,
-                day,
-                declaredInterestTopics
-            )
-            val verifiedBody = validatedPublisherArticleBody?.takeIf {
-                it.length >= 300 && validatedArticleResourceId == article?.id
-            }
-            if (article != null && verifiedBody != null) {
-                return store.ensureArticleDay(
-                    article = article,
-                    weakPillars = weakPillars,
-                    epochDay = day,
-                    learnerBrief = brief,
-                    now = System.currentTimeMillis(),
-                    publisherArticleBody = verifiedBody,
-                    sourceWasCached = publisherArticleWasCached,
-                    requestedMinutes = state.dailyGoalMinutes
-                )
-            }
-        }
-
-        // Listening days and honest no-article fallback keep the original
-        // seven-stage audio lesson and its generation safeguards.
-        val lesson = store.ensureDay(
-            curriculum.getAuthenticListeningMissions(),
-            focusSkills,
-            weakPillars,
-            day,
-            brief,
-            System.currentTimeMillis(),
-            state.dailyGoalMinutes
-        ) ?: return null
-        curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }?.let { mission ->
-            ingestMissionAsset(mission, day)
-        }
-        if (!generate) return lesson
-        val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId } ?: return lesson
-        return store.generateOnce(lesson.lessonId, mission, brief, geminiService.authenticLessonGenerator())
-    }
+    ) =
+        prepareAuthenticLessonImpl(state, generate, declaredInterestTopics, validatedArticleResourceId, validatedPublisherArticleBody, publisherArticleWasCached)
 
     suspend fun beginAuthenticLessonStage(lessonId: String, stageId: String): Boolean =
         lessonDao?.activateNext(lessonId, stageId) != null
@@ -237,7 +179,7 @@ class DiagnosticController(
     }
 
     /** Mission sources enter the same reusable library through their external URL. */
-    private suspend fun ingestMissionAsset(
+    internal suspend fun ingestMissionAsset(
         mission: com.example.domain.model.AuthenticListeningMission,
         epochDay: Long
     ) {
@@ -274,72 +216,6 @@ class DiagnosticController(
         finally { lessonAssessmentMutex.unlock() }
     }
 
-    private suspend fun assessAuthenticLessonStageLocked(lessonId: String, stageId: String, response: String): Result<AdaptiveProductionAssessment> {
-        val owner = lessonDao ?: return Result.failure(IllegalStateException("Lesson storage is unavailable"))
-        val lesson = owner.get(lessonId) ?: return Result.failure(IllegalArgumentException("Unknown lesson"))
-        val stage = owner.activateNext(lessonId, stageId)
-            ?: return Result.failure(IllegalStateException("Lesson is already complete"))
-        if (stage.stageId != stageId) return Result.failure(IllegalStateException("Complete the preceding stage first"))
-        // Recover the narrow crash window after scored evidence committed but before
-        // the completion link did. A stable evidence ID prevents duplicate mastery.
-        val saved = owner.evidence("lesson-evidence:$stageId")
-        if (saved != null && saved.isValid && saved.promptId == stageId && saved.skillId == stage.skillId) {
-            val raw = JSONObject(saved.rawEvidenceJson)
-            val dims = JSONObject(saved.dimensionsJson)
-            val scores = dims.keys().asSequence().filter { dims.opt(it) is Number }
-                .associateWith { dims.getInt(it) }
-            if (owner.completeNext(lessonId, stageId, saved.observationId, System.currentTimeMillis())) {
-                return Result.success(AdaptiveProductionAssessment(requireNotNull(saved.scorePercent), scores,
-                    raw.optString("feedbackDe"), raw.optString("nextStepDe"), saved.confidence, saved.evaluatorVersion))
-            }
-        }
-        val json = JSONObject(stage.payloadJson)
-        val skill = C1SkillDomain.fromId(stage.skillId)
-            ?: return Result.failure(IllegalStateException("Unknown stage skill"))
-        val prompt = AdaptiveProductionPrompt(
-            stage.stageId,
-            stage.ordinal,
-            skill,
-            json.getString("titleDe"),
-            json.getString("contextDe"),
-            json.getString("instructionDe"),
-            json.getString("objectiveDe"),
-            lesson.sourceTitle,
-            lesson.sourceUrl,
-            json.optString("sourceResourceAccessNote").ifBlank { null },
-            json.optString("sourceResourceId").ifBlank { null } ?: lesson.resourceId
-        )
-        val assessed = geminiService.evaluateProductionPrompt(prompt, response, "Original lesson-stage assessment; do not infer pronunciation from text.")
-        if (assessed.isFailure) return assessed
-        return try {
-            val result = assessed.getOrThrow()
-            val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
-            val targetPillar = C1Pillar.entries.firstOrNull { it.id == json.optString("targetPillar") }
-            val observationId = "lesson-evidence:$stageId"
-            recordLearningObservation(
-                observationId = observationId, taskType = "AUTHENTIC_LESSON_STAGE",
-                itemVersion = "lesson-v1#${AuthenticLessonStore.fingerprint(stage.payloadJson)}",
-                pillar = mission?.mappedPillar ?: targetPillar, scorePercent = result.scorePercent,
-                dimensionsJson = JSONObject(result.dimensionScores).toString(),
-                rawEvidenceJson = JSONObject().put("lessonId", lessonId).put("stageId", stageId)
-                    .put("response", response).put("feedbackDe", result.feedbackDe)
-                    .put("nextStepDe", result.nextStepDe)
-                    .put("sourceTitle", lesson.sourceTitle).put("sourceUrl", lesson.sourceUrl)
-                    .put("sourceResourceId", json.optString("sourceResourceId").ifBlank { lesson.resourceId })
-                    .put("sourceEvidenceType", json.optString("sourceEvidenceType"))
-                    .put("publisherExcerptWasCached", json.optBoolean("sourceExcerptWasCached"))
-                    .toString(),
-                evaluatorVersion = result.evaluatorVersion, confidence = result.confidence,
-                isValid = true, promptId = stageId, skillDomain = skill
-            )
-            check(owner.completeNext(lessonId, stageId, observationId, System.currentTimeMillis()))
-            Result.success(result)
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            Result.failure(error)
-        }
-    }
 
     private val currentProcessSessionId = UUID.randomUUID().toString()
 
@@ -3085,7 +2961,7 @@ class DiagnosticController(
         )
     }
 
-    private fun currentEpochDay(): Long = epochDayProvider()
+    internal fun currentEpochDay(): Long = epochDayProvider()
 
     /** Epoch day for a millisecond timestamp, same local-time convention as the provider. */
     private fun epochDayOf(timestampMs: Long): Long =
