@@ -48,6 +48,99 @@ import kotlin.math.roundToInt
  * screen reader via custom increase/decrease actions.
  */
 @Composable
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGoalKnob(
+    options: List<Int>,
+    safeIndex: Int,
+    knobFraction: Float,
+    palette: VibePalette
+) {
+                val sizePx = size.width
+                val center = Offset(sizePx / 2f, sizePx / 2f)
+                val outerRadius = sizePx * 0.46f
+                val startAngle = 135f
+                val sweep = 270f
+                val accent = palette.primaryAccent
+                val dim = palette.textSecondary.copy(alpha = 0.35f)
+
+                // Track arc + accent arc up to the selected option.
+                drawArc(
+                    color = dim,
+                    startAngle = startAngle,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
+                    size = androidx.compose.ui.geometry.Size(outerRadius * 2f, outerRadius * 2f),
+                    style = Stroke(width = sizePx * 0.015f, cap = StrokeCap.Round)
+                )
+                if (knobFraction > 0f) {
+                    drawArc(
+                        color = accent,
+                        startAngle = startAngle,
+                        sweepAngle = sweep * knobFraction,
+                        useCenter = false,
+                        topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
+                        size = androidx.compose.ui.geometry.Size(outerRadius * 2f, outerRadius * 2f),
+                        style = Stroke(width = sizePx * 0.015f, cap = StrokeCap.Round)
+                    )
+                }
+
+                // One tick per option on the arc.
+                options.indices.forEach { i ->
+                    val tickAngle = startAngle + sweep * (i / stepCount.toFloat())
+                    rotate(degrees = tickAngle, pivot = center) {
+                        val active = i <= safeIndex
+                        drawLine(
+                            color = if (active) accent else dim,
+                            start = Offset(center.x + outerRadius - sizePx * 0.045f, center.y),
+                            end = Offset(center.x + outerRadius + sizePx * 0.025f, center.y),
+                            strokeWidth = if (i == safeIndex) sizePx * 0.014f else sizePx * 0.009f,
+                            cap = StrokeCap.Round
+                        )
+                    }
+                }
+
+                // Knurled grip ring.
+                val gripRadius = sizePx * 0.375f
+                rotate(degrees = startAngle + sweep * knobFraction, pivot = center) {
+                    drawArc(
+                        color = palette.textSecondary.copy(alpha = 0.5f),
+                        startAngle = 0f,
+                        sweepAngle = 359f,
+                        useCenter = false,
+                        topLeft = Offset(center.x - gripRadius, center.y - gripRadius),
+                        size = androidx.compose.ui.geometry.Size(gripRadius * 2f, gripRadius * 2f),
+                        style = Stroke(
+                            width = sizePx * 0.022f,
+                            cap = StrokeCap.Butt,
+                            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
+                                floatArrayOf(sizePx * 0.012f, sizePx * 0.028f)
+                            )
+                        )
+                    )
+                }
+
+                // Knob face: dark disc with a subtle top light.
+                val faceRadius = sizePx * 0.34f
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            palette.elevatedSurface.copy(alpha = 0.98f),
+                            palette.cardSurface
+                        ),
+                        center = Offset(center.x, center.y - faceRadius * 0.4f),
+                        radius = faceRadius * 1.6f
+                    ),
+                    radius = faceRadius,
+                    center = center
+                )
+                drawCircle(
+                    color = palette.borderStroke,
+                    radius = faceRadius,
+                    center = center,
+                    style = Stroke(width = 1.dp.toPx())
+                )
+}
+
 fun DsGoalKnob(
     options: List<Int>,
     selectedIndex: Int,
@@ -144,90 +237,11 @@ fun DsGoalKnob(
                         }
                     }
             ) {
-                val sizePx = size.width
-                val center = Offset(sizePx / 2f, sizePx / 2f)
-                val outerRadius = sizePx * 0.46f
-                val startAngle = 135f
-                val sweep = 270f
-                val accent = palette.primaryAccent
-                val dim = palette.textSecondary.copy(alpha = 0.35f)
-
-                // Track arc + accent arc up to the selected option.
-                drawArc(
-                    color = dim,
-                    startAngle = startAngle,
-                    sweepAngle = sweep,
-                    useCenter = false,
-                    topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
-                    size = androidx.compose.ui.geometry.Size(outerRadius * 2f, outerRadius * 2f),
-                    style = Stroke(width = sizePx * 0.015f, cap = StrokeCap.Round)
-                )
-                if (knobFraction > 0f) {
-                    drawArc(
-                        color = accent,
-                        startAngle = startAngle,
-                        sweepAngle = sweep * knobFraction,
-                        useCenter = false,
-                        topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
-                        size = androidx.compose.ui.geometry.Size(outerRadius * 2f, outerRadius * 2f),
-                        style = Stroke(width = sizePx * 0.015f, cap = StrokeCap.Round)
-                    )
-                }
-
-                // One tick per option on the arc.
-                options.indices.forEach { i ->
-                    val tickAngle = startAngle + sweep * (i / stepCount.toFloat())
-                    rotate(degrees = tickAngle, pivot = center) {
-                        val active = i <= safeIndex
-                        drawLine(
-                            color = if (active) accent else dim,
-                            start = Offset(center.x + outerRadius - sizePx * 0.045f, center.y),
-                            end = Offset(center.x + outerRadius + sizePx * 0.025f, center.y),
-                            strokeWidth = if (i == safeIndex) sizePx * 0.014f else sizePx * 0.009f,
-                            cap = StrokeCap.Round
-                        )
-                    }
-                }
-
-                // Knurled grip ring.
-                val gripRadius = sizePx * 0.375f
-                rotate(degrees = startAngle + sweep * knobFraction, pivot = center) {
-                    drawArc(
-                        color = palette.textSecondary.copy(alpha = 0.5f),
-                        startAngle = 0f,
-                        sweepAngle = 359f,
-                        useCenter = false,
-                        topLeft = Offset(center.x - gripRadius, center.y - gripRadius),
-                        size = androidx.compose.ui.geometry.Size(gripRadius * 2f, gripRadius * 2f),
-                        style = Stroke(
-                            width = sizePx * 0.022f,
-                            cap = StrokeCap.Butt,
-                            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
-                                floatArrayOf(sizePx * 0.012f, sizePx * 0.028f)
-                            )
-                        )
-                    )
-                }
-
-                // Knob face: dark disc with a subtle top light.
-                val faceRadius = sizePx * 0.34f
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            palette.elevatedSurface.copy(alpha = 0.98f),
-                            palette.cardSurface
-                        ),
-                        center = Offset(center.x, center.y - faceRadius * 0.4f),
-                        radius = faceRadius * 1.6f
-                    ),
-                    radius = faceRadius,
-                    center = center
-                )
-                drawCircle(
-                    color = palette.borderStroke,
-                    radius = faceRadius,
-                    center = center,
-                    style = Stroke(width = 1.dp.toPx())
+                drawGoalKnob(
+                    options = options,
+                    safeIndex = safeIndex,
+                    knobFraction = knobFraction,
+                    palette = palette
                 )
             }
 
