@@ -30,6 +30,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "app/src/main/assets/c1_repo_bundle.json"
+ANCHORS = ROOT / "app/src/main/assets/c1_authentic_readings.json"
 FREQ = ROOT / "app/src/main/assets/de_frequency_ranks.json"
 REPORT = ROOT / "docs/content/editorial-review-report.json"
 READING_FILES = [
@@ -145,6 +146,19 @@ def collect_texts() -> list[dict[str, str]]:
         path = ROOT / "app/src/main/assets" / filename
         for passage in json.loads(path.read_text(encoding="utf-8"))["readingPassages"]:
             items.append({"id": passage["id"], "text": passage["text"]})
+    # 1 Dec 2026 (Instinct): the authentic anchor layer (46 units) carries its
+    # own curated German (summaries, vocabulary, comprehension, prompts) and
+    # was never swept - include it.
+    if ANCHORS.is_file():
+        for unit in json.loads(ANCHORS.read_text(encoding="utf-8"))["units"]:
+            parts = [unit.get("summaryDe", "")]
+            for v in unit.get("vocabulary", []):
+                parts += [v.get("expression", ""), v.get("contextSentenceDe", ""), v.get("meaningDe", "")]
+            for c in unit.get("comprehension", []):
+                parts += [c.get("question", ""), *c.get("options", []), c.get("explanationDe", "")]
+            parts += [unit.get("speakingPromptDe", ""), unit.get("writingPromptDe", "")]
+            parts += [g.get("patternDe", "") for g in unit.get("grammarPatterns", [])]
+            items.append({"id": unit["unitId"] + ":anchor", "text": "\n".join(p for p in parts if p)})
     return items
 
 

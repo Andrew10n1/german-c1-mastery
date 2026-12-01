@@ -1,6 +1,6 @@
 {
   "note": "Automated triage only; not a human editorial sign-off.",
-  "itemCount": 108,
+  "itemCount": 154,
   "items": [
     {
       "id": "s0-diagnose:reading",
@@ -796,7 +796,7 @@
     },
     {
       "id": "rp_environment_08",
-      "wordCount": 734,
+      "wordCount": 735,
       "avgWordsPerSentence": 25.3,
       "c1Markers": 0,
       "veryFrequentWordRatio": 0.661,
@@ -804,8 +804,8 @@
     },
     {
       "id": "rp_long_work_01",
-      "wordCount": 730,
-      "avgWordsPerSentence": 19.7,
+      "wordCount": 732,
+      "avgWordsPerSentence": 19.8,
       "c1Markers": 1,
       "veryFrequentWordRatio": 0.571,
       "c1GateScore": 62
@@ -847,7 +847,7 @@
       "wordCount": 340,
       "avgWordsPerSentence": 17.0,
       "c1Markers": 2,
-      "veryFrequentWordRatio": 0.576,
+      "veryFrequentWordRatio": 0.579,
       "c1GateScore": 46
     },
     {
@@ -865,6 +865,374 @@
       "c1Markers": 1,
       "veryFrequentWordRatio": 0.577,
       "c1GateScore": 45
+    },
+    {
+      "id": "s0-diagnose:anchor",
+      "wordCount": 295,
+      "avgWordsPerSentence": 24.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.624,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s0-profile:anchor",
+      "wordCount": 248,
+      "avgWordsPerSentence": 19.1,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.597,
+      "c1GateScore": 48
+    },
+    {
+      "id": "c1x-explain-passive:anchor",
+      "wordCount": 231,
+      "avgWordsPerSentence": 16.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.576,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s0-repair:anchor",
+      "wordCount": 240,
+      "avgWordsPerSentence": 15.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.617,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s0-retrieve:anchor",
+      "wordCount": 224,
+      "avgWordsPerSentence": 18.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.621,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s1-explain:anchor",
+      "wordCount": 249,
+      "avgWordsPerSentence": 22.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.566,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s1-feedback:anchor",
+      "wordCount": 235,
+      "avgWordsPerSentence": 21.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.626,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s1-justify:anchor",
+      "wordCount": 217,
+      "avgWordsPerSentence": 19.7,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.696,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s1-uncertainty:anchor",
+      "wordCount": 214,
+      "avgWordsPerSentence": 19.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.505,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-data-evidence:anchor",
+      "wordCount": 222,
+      "avgWordsPerSentence": 15.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.563,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-data-percent:anchor",
+      "wordCount": 221,
+      "avgWordsPerSentence": 15.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.525,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-explain-participles:anchor",
+      "wordCount": 215,
+      "avgWordsPerSentence": 19.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.567,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-summarise-attribution:anchor",
+      "wordCount": 211,
+      "avgWordsPerSentence": 19.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.502,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s2-psy-attention:anchor",
+      "wordCount": 203,
+      "avgWordsPerSentence": 16.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.591,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s4-challenge:anchor",
+      "wordCount": 229,
+      "avgWordsPerSentence": 19.1,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.62,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s5-nuance:anchor",
+      "wordCount": 201,
+      "avgWordsPerSentence": 15.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.522,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s4-argument:anchor",
+      "wordCount": 220,
+      "avgWordsPerSentence": 18.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.605,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s4-present:anchor",
+      "wordCount": 229,
+      "avgWordsPerSentence": 15.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.594,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s5-revise:anchor",
+      "wordCount": 192,
+      "avgWordsPerSentence": 19.2,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.51,
+      "c1GateScore": 50
+    },
+    {
+      "id": "c1x-argument-concession:anchor",
+      "wordCount": 224,
+      "avgWordsPerSentence": 18.7,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.567,
+      "c1GateScore": 48
+    },
+    {
+      "id": "s2-register:anchor",
+      "wordCount": 194,
+      "avgWordsPerSentence": 14.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.536,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s3-agree:anchor",
+      "wordCount": 198,
+      "avgWordsPerSentence": 18.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.54,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s3-deescalate:anchor",
+      "wordCount": 206,
+      "avgWordsPerSentence": 17.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.597,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s3-disagree:anchor",
+      "wordCount": 210,
+      "avgWordsPerSentence": 17.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.533,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s3-negotiate:anchor",
+      "wordCount": 228,
+      "avgWordsPerSentence": 19.0,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.636,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s5-spontaneous:anchor",
+      "wordCount": 197,
+      "avgWordsPerSentence": 16.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.569,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-mediate-health:anchor",
+      "wordCount": 222,
+      "avgWordsPerSentence": 18.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.581,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-revise-cohesion:anchor",
+      "wordCount": 257,
+      "avgWordsPerSentence": 21.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.576,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s2-mediate:anchor",
+      "wordCount": 238,
+      "avgWordsPerSentence": 23.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.601,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s2-summarise:anchor",
+      "wordCount": 164,
+      "avgWordsPerSentence": 16.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.463,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s4-ethics:anchor",
+      "wordCount": 214,
+      "avgWordsPerSentence": 19.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.575,
+      "c1GateScore": 40
+    },
+    {
+      "id": "s5-facilitate:anchor",
+      "wordCount": 157,
+      "avgWordsPerSentence": 14.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.471,
+      "c1GateScore": 25
+    },
+    {
+      "id": "s6-checkpoint:anchor",
+      "wordCount": 177,
+      "avgWordsPerSentence": 16.1,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.548,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s6-general:anchor",
+      "wordCount": 192,
+      "avgWordsPerSentence": 17.5,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.599,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s6-retention:anchor",
+      "wordCount": 183,
+      "avgWordsPerSentence": 16.6,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.579,
+      "c1GateScore": 35
+    },
+    {
+      "id": "s6-specialist:anchor",
+      "wordCount": 174,
+      "avgWordsPerSentence": 17.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.471,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-01:anchor",
+      "wordCount": 189,
+      "avgWordsPerSentence": 12.6,
+      "c1Markers": 1,
+      "veryFrequentWordRatio": 0.561,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-02:anchor",
+      "wordCount": 186,
+      "avgWordsPerSentence": 16.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.565,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-03:anchor",
+      "wordCount": 178,
+      "avgWordsPerSentence": 16.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.522,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-04:anchor",
+      "wordCount": 170,
+      "avgWordsPerSentence": 14.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.476,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-05:anchor",
+      "wordCount": 158,
+      "avgWordsPerSentence": 14.4,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.475,
+      "c1GateScore": 25
+    },
+    {
+      "id": "c1x-exp-06:anchor",
+      "wordCount": 179,
+      "avgWordsPerSentence": 16.3,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.553,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-07:anchor",
+      "wordCount": 197,
+      "avgWordsPerSentence": 17.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.579,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-08:anchor",
+      "wordCount": 186,
+      "avgWordsPerSentence": 16.9,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.618,
+      "c1GateScore": 35
+    },
+    {
+      "id": "c1x-exp-09:anchor",
+      "wordCount": 182,
+      "avgWordsPerSentence": 18.2,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.577,
+      "c1GateScore": 40
+    },
+    {
+      "id": "c1x-exp-10:anchor",
+      "wordCount": 180,
+      "avgWordsPerSentence": 13.8,
+      "c1Markers": 0,
+      "veryFrequentWordRatio": 0.528,
+      "c1GateScore": 25
     }
   ]
 }
