@@ -2904,39 +2904,7 @@ class DiagnosticController(
         }
         val now = System.currentTimeMillis()
         if (isAssisted) {
-            val skill = C1SkillDomain.fromId(item.assessedSkillId)
-                ?: AdaptiveRemediationPlanner.skillFor("QUIZ", item.pillar.id)
-            recordLearningObservation(
-                observationId = "assisted_quiz_${item.id}_$now",
-                taskType = if (skill == C1SkillDomain.READING) "READING_COMPREHENSION" else "QUIZ",
-                itemVersion = "assisted-${skill?.id?.lowercase() ?: "general"}-v1",
-                pillar = item.pillar,
-                scorePercent = null,
-                dimensionsJson = JSONObject(mapOf("assisted" to true, "correct" to isCorrect)).toString(),
-                rawEvidenceJson = JSONObject(
-                    mapOf(
-                        "selectedIndex" to selectedIndex,
-                        "itemId" to item.id,
-                        "assisted" to true,
-                        "source" to "quiz_response"
-                    )
-                ).toString(),
-                evaluatorVersion = "assisted-practice-v1",
-                confidence = 0f,
-                isValid = false,
-                validityReason = "Assisted responses are practice evidence only.",
-                skillDomain = skill
-            )
-            dao.getControllerConfigOnce()?.let { config ->
-                dao.upsertControllerConfig(
-                    updateDailyActivity(
-                        config,
-                        xpGain = 5,
-                        minutesGain = 1,
-                        calibrated = config.diagnosticCalibrated
-                    )
-                )
-            }
+            recordAssistedQuizAnswer(item, selectedIndex, isCorrect, now)
             return false
         }
         val skill = C1SkillDomain.fromId(item.assessedSkillId)
@@ -2985,59 +2953,7 @@ class DiagnosticController(
         )
 
         // Precision Mistake Ledger & Automaticity-Gated Auto-Pruning
-        val mistakeKey = "quiz_${item.id}"
-        val existingMistake = dao.getMistakeByKey(mistakeKey)
-        if (!isCorrect) {
-            val chosenText = item.options.getOrElse(selectedIndex) { "Incorrect option" }
-            val correctText = item.options[item.correctIndex]
-            dao.upsertMistake(
-                MistakeLedgerEntity(
-                    mistakeKey = mistakeKey,
-                    sourceItemId = item.id,
-                    pillarId = item.pillar.id,
-                    archetypeId = item.archetype.id,
-                    contextSnippet = item.contextSnippet,
-                    wrongChoice = chosenText,
-                    correctForm = correctText,
-                    explanationDe = item.explanationDe,
-                    occurrences = (existingMistake?.occurrences ?: 0) + 1,
-                    remediationPasses = 0,
-                    isResolved = false,
-                    lastSeenAt = now
-                )
-            )
-        } else if (existingMistake != null && !existingMistake.isResolved) {
-            val passes = existingMistake.remediationPasses + 1
-            // Recurring errors (occurrences >= 2) demand 2 clean passes before full resolution!
-            val requiredPasses = if (existingMistake.occurrences >= 2) 2 else 1
-            dao.upsertMistake(
-                existingMistake.copy(
-                    remediationPasses = passes,
-                    isResolved = passes >= requiredPasses,
-                    lastSeenAt = now
-                )
-            )
-        } else if (
-            isCorrect &&
-            isNewTemplate &&
-            posterior.automaticity == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
-            item.difficulty <= 2 &&
-            posterior.updatedMastery >= 78f &&
-            existing.recentStreak >= 3
-        ) {
-            // Require repeated fast correct evidence; one rapid response is not proof of mastery.
-            dao.upsertPrunedContent(
-                PrunedContentEntity(
-                    contentId = item.id,
-                    contentType = "QUIZ",
-                    pillarId = item.pillar.id,
-                    titleLabel = item.contextSnippet.take(48),
-                    reason = "Repeated fast correct responses (RT evidence); streak=${existing.recentStreak + 1}, posterior mastery=${posterior.updatedMastery.roundToInt()}%.",
-                    minutesSaved = 2,
-                    prunedAt = now
-                )
-            )
-        }
+        updateMistakeLedgerForQuiz(item, selectedIndex, isCorrect, isNewTemplate, posterior, existing, now)
 
         val errorMap = dao.getErrorPatternsOnce().associateBy { it.archetypeId }
         val errEntity = errorMap[item.archetype.id] ?: ErrorPatternEntity(item.archetype.id, 0, 0, 0L)
@@ -3097,6 +3013,135 @@ class DiagnosticController(
             pillar = item.pillar.takeIf { isNewTemplate },
             masteryUpdate = updatedPillar.takeIf { isNewTemplate }
         )
+        recordQuizTransferEvidence(item, isCorrect, responseTimeMs, isLastInBurst, assessmentVersion, posterior, now)
+
+        dao.getControllerConfigOnce()?.let { config ->
+            val xpGain = if (isCorrect) 15 + item.difficulty * 5 else 5
+            dao.upsertControllerConfig(
+                updateDailyActivity(config, xpGain, 1, config.diagnosticCalibrated || markCalibrated)
+            )
+        }
+
+        // Check if unresolved mistakes in this pillar warrant autonomous AI content synthesis
+        val pillarUnresolved = dao.getMistakeLedgerOnce().count { !it.isResolved && it.pillarId == item.pillar.id }
+        val existingAiForPillar = dao.getAiQuizOnce().count { it.pillarId == item.pillar.id }
+        return !isCorrect && pillarUnresolved >= 2 && existingAiForPillar < 6
+    }
+
+    private suspend fun recordAssistedQuizAnswer(
+        item: C1QuizItem,
+        selectedIndex: Int,
+        isCorrect: Boolean,
+        now: Long
+    ) {
+        val skill = C1SkillDomain.fromId(item.assessedSkillId)
+            ?: AdaptiveRemediationPlanner.skillFor("QUIZ", item.pillar.id)
+        recordLearningObservation(
+            observationId = "assisted_quiz_${item.id}_$now",
+            taskType = if (skill == C1SkillDomain.READING) "READING_COMPREHENSION" else "QUIZ",
+            itemVersion = "assisted-${skill?.id?.lowercase() ?: "general"}-v1",
+            pillar = item.pillar,
+            scorePercent = null,
+            dimensionsJson = JSONObject(mapOf("assisted" to true, "correct" to isCorrect)).toString(),
+            rawEvidenceJson = JSONObject(
+                mapOf(
+                    "selectedIndex" to selectedIndex,
+                    "itemId" to item.id,
+                    "assisted" to true,
+                    "source" to "quiz_response"
+                )
+            ).toString(),
+            evaluatorVersion = "assisted-practice-v1",
+            confidence = 0f,
+            isValid = false,
+            validityReason = "Assisted responses are practice evidence only.",
+            skillDomain = skill
+        )
+        dao.getControllerConfigOnce()?.let { config ->
+            dao.upsertControllerConfig(
+                updateDailyActivity(
+                    config,
+                    xpGain = 5,
+                    minutesGain = 1,
+                    calibrated = config.diagnosticCalibrated
+                )
+            )
+        }
+    }
+
+    private suspend fun updateMistakeLedgerForQuiz(
+        item: C1QuizItem,
+        selectedIndex: Int,
+        isCorrect: Boolean,
+        isNewTemplate: Boolean,
+        posterior: Bayesian3PlPosterior,
+        existing: PillarMasteryEntity,
+        now: Long
+    ) {
+        val mistakeKey = "quiz_${item.id}"
+        val existingMistake = dao.getMistakeByKey(mistakeKey)
+        if (!isCorrect) {
+            val chosenText = item.options.getOrElse(selectedIndex) { "Incorrect option" }
+            val correctText = item.options[item.correctIndex]
+            dao.upsertMistake(
+                MistakeLedgerEntity(
+                    mistakeKey = mistakeKey,
+                    sourceItemId = item.id,
+                    pillarId = item.pillar.id,
+                    archetypeId = item.archetype.id,
+                    contextSnippet = item.contextSnippet,
+                    wrongChoice = chosenText,
+                    correctForm = correctText,
+                    explanationDe = item.explanationDe,
+                    occurrences = (existingMistake?.occurrences ?: 0) + 1,
+                    remediationPasses = 0,
+                    isResolved = false,
+                    lastSeenAt = now
+                )
+            )
+        } else if (existingMistake != null && !existingMistake.isResolved) {
+            val passes = existingMistake.remediationPasses + 1
+            // Recurring errors (occurrences >= 2) demand 2 clean passes before full resolution!
+            val requiredPasses = if (existingMistake.occurrences >= 2) 2 else 1
+            dao.upsertMistake(
+                existingMistake.copy(
+                    remediationPasses = passes,
+                    isResolved = passes >= requiredPasses,
+                    lastSeenAt = now
+                )
+            )
+        } else if (
+            isCorrect &&
+            isNewTemplate &&
+            posterior.automaticity == AutomaticityClassification.FAST_CORRECT_RESPONSE &&
+            item.difficulty <= 2 &&
+            posterior.updatedMastery >= 78f &&
+            existing.recentStreak >= 3
+        ) {
+            // Require repeated fast correct evidence; one rapid response is not proof of mastery.
+            dao.upsertPrunedContent(
+                PrunedContentEntity(
+                    contentId = item.id,
+                    contentType = "QUIZ",
+                    pillarId = item.pillar.id,
+                    titleLabel = item.contextSnippet.take(48),
+                    reason = "Repeated fast correct responses (RT evidence); streak=${existing.recentStreak + 1}, posterior mastery=${posterior.updatedMastery.roundToInt()}%.",
+                    minutesSaved = 2,
+                    prunedAt = now
+                )
+            )
+        }
+    }
+
+    private suspend fun recordQuizTransferEvidence(
+        item: C1QuizItem,
+        isCorrect: Boolean,
+        responseTimeMs: Long,
+        isLastInBurst: Boolean,
+        assessmentVersion: String,
+        posterior: Bayesian3PlPosterior,
+        now: Long
+    ) {
         val taskId = item.remediationTaskId
         val stage = item.remediationStage
         val cycle = item.remediationCycle
@@ -3133,18 +3178,6 @@ class DiagnosticController(
                 now = now
             )
         }
-
-        dao.getControllerConfigOnce()?.let { config ->
-            val xpGain = if (isCorrect) 15 + item.difficulty * 5 else 5
-            dao.upsertControllerConfig(
-                updateDailyActivity(config, xpGain, 1, config.diagnosticCalibrated || markCalibrated)
-            )
-        }
-
-        // Check if unresolved mistakes in this pillar warrant autonomous AI content synthesis
-        val pillarUnresolved = dao.getMistakeLedgerOnce().count { !it.isResolved && it.pillarId == item.pillar.id }
-        val existingAiForPillar = dao.getAiQuizOnce().count { it.pillarId == item.pillar.id }
-        return !isCorrect && pillarUnresolved >= 2 && existingAiForPillar < 6
     }
 
     private suspend fun recordAdaptiveTaskResponse(
