@@ -1070,12 +1070,36 @@ object StintSequenceOptimizer {
                 ?.let { topSelected.indexOf(it) }
             if (discussionReplaceIdx != null && discussionReplaceIdx >= 0) {
                 topSelected[discussionReplaceIdx] = discussionBeat
-            } else if (topSelected.map { phaseOf(it) }.toSet().size == topSelected.size &&
-                topSelected.size < SessionPhase.LOOP.size + 1
-            ) {
-                // Every phase is represented once: add the discussion beat on top
-                // instead of removing a phase; the phase budgets trim it downstream.
-                topSelected.add(discussionBeat)
+            }
+        }
+
+        // Guaranteed Refine slot for full-length sessions (seven slots = seven loop
+        // phases): the Refine phase has one candidate (mediation / tactical transfer)
+        // that ranks lowest on EVPM, so it never survived the cut and the loop lost
+        // its sixth phase. When the queue has no Refine beat and one exists, it
+        // replaces the lowest-EVPM beat whose phase is held by another beat too.
+        // Never displaces remediation, assessed production, translation-risk
+        // response or Discover.
+        if (targetSectorCount >= SessionPhase.LOOP.size &&
+            topSelected.none { (it.sessionPhase ?: naturalPhase(it)) == SessionPhase.REFINE }
+        ) {
+            val refineBeat = adaptiveWeighted
+                .filter { (it.sessionPhase ?: naturalPhase(it)) == SessionPhase.REFINE }
+                .maxByOrNull { it.evPerMinute }
+            if (refineBeat != null) {
+                val refineReplaceIdx = topSelected
+                    .filter {
+                        it.remediationPlan == null &&
+                            it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
+                            it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
+                            it.sessionPhase != SessionPhase.DISCOVER &&
+                            topSelected.count { other ->
+                                (other.sessionPhase ?: naturalPhase(other)) == (it.sessionPhase ?: naturalPhase(it))
+                            } > 1
+                    }
+                    .minByOrNull { it.evPerMinute }
+                    ?.let { topSelected.indexOf(it) }
+                if (refineReplaceIdx != null && refineReplaceIdx >= 0) topSelected[refineReplaceIdx] = refineBeat
             }
         }
 
