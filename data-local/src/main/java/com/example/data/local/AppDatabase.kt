@@ -659,7 +659,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        internal val migrations: List<Migration> = listOf(
+        val migrations: List<Migration> = listOf(
             MIGRATION_3_4,
             MIGRATION_4_5,
             MIGRATION_5_6,

@@ -13,7 +13,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   sourceSets {
-    getByName("androidTest").assets.directories.add("$projectDir/schemas")
+    getByName("androidTest").assets.directories.add("$rootDir/data-local/schemas")
   }
 
   defaultConfig {
@@ -205,6 +205,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 dependencies {
   implementation(project(":core-model"))
   implementation(project(":core-diagnostics"))
+  implementation(project(":data-local"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
