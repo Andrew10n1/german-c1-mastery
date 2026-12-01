@@ -384,6 +384,269 @@ private fun ArticleReaderHeader(
 }
 
 @Composable
+private fun ArticleReaderBody(
+    state: ArticleReaderUiState,
+    textScale: Float,
+    articleParagraphs: List<String>,
+    stageVisual: ArticleStageVisual?,
+    palette: VibePalette,
+    titleStyle: androidx.compose.ui.text.TextStyle,
+    bodyStyle: androidx.compose.ui.text.TextStyle,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    onReaderWordTapped: (String, String) -> Unit,
+    onOpenOriginal: (String) -> Unit,
+    onRetry: (() -> Unit)?
+) {
+                    when (state) {
+                        is ArticleReaderUiState.Loading -> {
+                            DsStateView(
+                                kind = DsStateKind.EMPTY,
+                                title = "Artikel wird geladen …",
+                                body = state.resource.title,
+                                modifier = Modifier.testTag("article_loading_state")
+                            )
+                        }
+                        is ArticleReaderUiState.Failed -> {
+                            Column(
+                                modifier = Modifier.testTag("article_failed_state"),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                            ) {
+                                DsStateView(
+                                    kind = DsStateKind.ERROR,
+                                    title = "Nicht als Volltext verfügbar",
+                                    body = state.resource.summaryDe.ifBlank {
+                                        "Die Quelle erlaubt keinen Abruf in der App."
+                                    }.take(220)
+                                )
+                                // 30 Nov 2026: blocked sources still open inside the app.
+                                com.example.ui.components.InAppWebArticle(url = state.resource.url)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                ) {
+                                    DsGhostAction(
+                                        text = "Original im Browser öffnen",
+                                        onClick = { onOpenOriginal(state.resource.url) },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 48.dp),
+                                        testTag = "article_failed_open_original_btn"
+                                    )
+                                    if (onRetry != null) {
+                                        DsGhostAction(
+                                            text = "Erneut versuchen",
+                                            onClick = onRetry,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .heightIn(min = 48.dp),
+                                            testTag = "article_retry_btn"
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        is ArticleReaderUiState.Ready -> {
+                            val article = state.article
+                            // Split once, hoisted to the overlay scope: the
+                            // header progress line needs the paragraph list
+                            // before this branch renders. First paragraph
+                            // becomes the lede, the rest breathes as
+                            // separate blocks with section markers.
+                            val paragraphs = articleParagraphs
+                            val readingMinutes = remember(article.text) {
+                                val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
+                                maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
+                            }
+                            // Hoisted handler: records the word/sentence for
+                            // the contextual drawer, then the host lookup.
+                            // Tap detection itself is unchanged (b33b785d).
+                            val tap: (String, String) -> Unit = onReaderWordTapped
+                            // Masthead: kicker + serif headline + honest source line.
+                            // ReadingContext owns the editorial title block; the body
+                            // below it is composed here for the drop cap and measure.
+                            ReadingContext(
+                                title = article.title,
+                                kicker = articleKicker.takeIf { stageVisual == null },
+                                showTitle = stageVisual == null,
+                                kickerColor = accent,
+                                sourceLine = listOfNotNull(
+                                    state.resource.sourceName.takeIf { it.isNotBlank() },
+                                    state.resource.publishedAt,
+                                    "~$readingMinutes Min Lesezeit"
+                                ).joinToString(" · ").ifBlank { null },
+                                onWordTapped = tap,
+                                bodyParagraphs = emptyList(),
+                                titleStyle = titleStyle.copy(
+                                    fontSize = titleStyle.fontSize * textScale,
+                                    lineHeight = titleStyle.lineHeight * textScale
+                                ),
+                                wrapInStageSurface = false,
+                                modifier = Modifier.testTag("article_masthead"),
+                                headerExtra = {
+                                    // Only real status survives under the
+                                    // masthead: the reading time already lives
+                                    // in the source line, and the words are
+                                    // tappable without a pill saying so.
+                                    if (state.fromCache) {
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                        ) {
+                                            DsPill(
+                                                text = "Offline gespeichert",
+                                                mood = DsMood.SECONDARY,
+                                                modifier = Modifier.weight(1f, fill = false)
+                                            )
+                                        }
+                                    }
+                                    Text(
+                                        text = article.noticeDe,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = palette.textSecondary,
+                                        modifier = Modifier.testTag("article_notice")
+                                    )
+                                    // The opening photograph (publisher artwork or the
+                                    // app's own, with its credit) is the full-bleed
+                                    // stage above; the body never repeats it.
+                                    // The publisher's own lead image may differ from the
+                                    // resource hero; when it is the same, the credited
+                                    // stage above already renders it — never duplicate.
+                                    article.imageUrl?.takeIf { it != state.resource.imageUrl }?.let { imageUrl ->
+                                        // The publisher's own lead image, shown
+                                        // bare: the full-bleed stage above
+                                        // already carries the credit, and the
+                                        // image needs no caption explaining it.
+                                        coil.compose.AsyncImage(
+                                            model = imageUrl,
+                                            contentDescription = "Titelbild des Originalartikels: ${article.title}",
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+                            )
+                            // Immersion detail: the lede opens with a serif drop cap
+                            // in the amber signal — the editorial signature of the
+                            // reading stage. The initial stays tappable as the first
+                            // word so no lookup target is lost from the lede.
+                            val lede = paragraphs.firstOrNull()?.removePrefix("## ")
+                            val ledeBody = lede?.drop(1).orEmpty()
+                            if (lede != null && ledeBody.isNotEmpty()) {
+                                val firstWord = lede.takeWhile { !it.isWhitespace() }
+                                val ledeStyle = bodyStyle.copy(
+                                    fontSize = bodyStyle.fontSize * 1.18f * textScale,
+                                    lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
+                                    fontWeight = FontWeight.Medium
+                                )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .onGloballyPositioned { recordParagraphBounds(0, it) },
+                                    verticalAlignment = Alignment.Top
+                                ) {
+                                    Text(
+                                        text = lede.first().uppercase(),
+                                        style = ledeStyle.copy(
+                                            fontSize = bodyStyle.fontSize * 3.2f * textScale,
+                                            fontWeight = FontWeight.Bold,
+                                            lineHeight = bodyStyle.fontSize * 3.2f * textScale
+                                        ),
+                                        color = accent,
+                                        modifier = Modifier
+                                            .padding(end = DsSpace.sm)
+                                            .clickable { tap(firstWord, lede) }
+                                            .semantics { contentDescription = "Wort erklären: $firstWord" }
+                                            .testTag("article_drop_cap")
+                                    )
+                                    TappableGermanText(
+                                        text = ledeBody,
+                                        onWordTapped = tap,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("article_lede"),
+                                        style = ledeStyle,
+                                        color = palette.textPrimary
+                                    )
+                                }
+                            }
+                            // Annotated-reader flow: continuous prose, no card chrome.
+                            // Each paragraph carries a thin margin rail (the annotation
+                            // track) so the eye reads one column, not a stack of boxes.
+                            // A paragraph that is a real section heading — "## "-marked
+                            // by extraction, or a short standalone line — renders as a
+                            // subhead instead: Spectral SemiBold one step above body,
+                            // amber rule above it, words still tappable so a
+                            // misclassified line loses no lookup target.
+                            paragraphs.drop(1).forEachIndexed { index, paragraph ->
+                                if (isSectionHeading(paragraph)) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
+                                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.28f)
+                                                .height(2.dp)
+                                                .background(accent)
+                                        )
+                                        TappableGermanText(
+                                            text = headingText(paragraph),
+                                            onWordTapped = tap,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .semantics { heading() }
+                                                .testTag("article_section_heading_$index"),
+                                            style = MaterialTheme.typography.headlineSmall.copy(
+                                                fontSize = MaterialTheme.typography.headlineSmall.fontSize * textScale,
+                                                lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * textScale
+                                            ),
+                                            color = palette.textPrimary
+                                        )
+                                    }
+                                } else {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
+                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .padding(top = 8.dp)
+                                                .size(width = 3.dp, height = 44.dp)
+                                                .background(accent.copy(alpha = 0.5f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                                        )
+                                        TappableGermanText(
+                                            text = paragraph,
+                                            onWordTapped = tap,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .testTag("article_body_paragraph_$index"),
+                                            style = bodyStyle.copy(
+                                                fontSize = bodyStyle.fontSize * 1.06f * textScale,
+                                                lineHeight = bodyStyle.lineHeight * 1.1f * textScale
+                                            ),
+                                            color = palette.textPrimary
+                                        )
+                                    }
+                                    if (index == 0) {
+                                        // Section marker between lede and body: a quiet rule,
+                                        // not a heading — the text is the lesson.
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.28f)
+                                                .height(1.dp)
+                                                .background(palette.textSecondary.copy(alpha = 0.35f))
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        ArticleReaderUiState.Idle -> Unit
+                    }
+}
+
+@Composable
 fun ArticleReaderOverlay(
     state: ArticleReaderUiState,
     wordLookupState: WordLookupUiState,
@@ -840,253 +1103,19 @@ fun ArticleReaderOverlay(
                         .onGloballyPositioned { measureColumnCoords = it },
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xl)
                 ) {
-                    when (state) {
-                        is ArticleReaderUiState.Loading -> {
-                            DsStateView(
-                                kind = DsStateKind.EMPTY,
-                                title = "Artikel wird geladen …",
-                                body = state.resource.title,
-                                modifier = Modifier.testTag("article_loading_state")
-                            )
-                        }
-                        is ArticleReaderUiState.Failed -> {
-                            Column(
-                                modifier = Modifier.testTag("article_failed_state"),
-                                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-                            ) {
-                                DsStateView(
-                                    kind = DsStateKind.ERROR,
-                                    title = "Nicht als Volltext verfügbar",
-                                    body = state.resource.summaryDe.ifBlank {
-                                        "Die Quelle erlaubt keinen Abruf in der App."
-                                    }.take(220)
-                                )
-                                // 30 Nov 2026: blocked sources still open inside the app.
-                                com.example.ui.components.InAppWebArticle(url = state.resource.url)
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                ) {
-                                    DsGhostAction(
-                                        text = "Original im Browser öffnen",
-                                        onClick = { onOpenOriginal(state.resource.url) },
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .heightIn(min = 48.dp),
-                                        testTag = "article_failed_open_original_btn"
-                                    )
-                                    if (onRetry != null) {
-                                        DsGhostAction(
-                                            text = "Erneut versuchen",
-                                            onClick = onRetry,
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .heightIn(min = 48.dp),
-                                            testTag = "article_retry_btn"
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        is ArticleReaderUiState.Ready -> {
-                            val article = state.article
-                            // Split once, hoisted to the overlay scope: the
-                            // header progress line needs the paragraph list
-                            // before this branch renders. First paragraph
-                            // becomes the lede, the rest breathes as
-                            // separate blocks with section markers.
-                            val paragraphs = articleParagraphs
-                            val readingMinutes = remember(article.text) {
-                                val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
-                                maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
-                            }
-                            // Hoisted handler: records the word/sentence for
-                            // the contextual drawer, then the host lookup.
-                            // Tap detection itself is unchanged (b33b785d).
-                            val tap: (String, String) -> Unit = onReaderWordTapped
-                            // Masthead: kicker + serif headline + honest source line.
-                            // ReadingContext owns the editorial title block; the body
-                            // below it is composed here for the drop cap and measure.
-                            ReadingContext(
-                                title = article.title,
-                                kicker = articleKicker.takeIf { stageVisual == null },
-                                showTitle = stageVisual == null,
-                                kickerColor = accent,
-                                sourceLine = listOfNotNull(
-                                    state.resource.sourceName.takeIf { it.isNotBlank() },
-                                    state.resource.publishedAt,
-                                    "~$readingMinutes Min Lesezeit"
-                                ).joinToString(" · ").ifBlank { null },
-                                onWordTapped = tap,
-                                bodyParagraphs = emptyList(),
-                                titleStyle = titleStyle.copy(
-                                    fontSize = titleStyle.fontSize * textScale,
-                                    lineHeight = titleStyle.lineHeight * textScale
-                                ),
-                                wrapInStageSurface = false,
-                                modifier = Modifier.testTag("article_masthead"),
-                                headerExtra = {
-                                    // Only real status survives under the
-                                    // masthead: the reading time already lives
-                                    // in the source line, and the words are
-                                    // tappable without a pill saying so.
-                                    if (state.fromCache) {
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                        ) {
-                                            DsPill(
-                                                text = "Offline gespeichert",
-                                                mood = DsMood.SECONDARY,
-                                                modifier = Modifier.weight(1f, fill = false)
-                                            )
-                                        }
-                                    }
-                                    Text(
-                                        text = article.noticeDe,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textSecondary,
-                                        modifier = Modifier.testTag("article_notice")
-                                    )
-                                    // The opening photograph (publisher artwork or the
-                                    // app's own, with its credit) is the full-bleed
-                                    // stage above; the body never repeats it.
-                                    // The publisher's own lead image may differ from the
-                                    // resource hero; when it is the same, the credited
-                                    // stage above already renders it — never duplicate.
-                                    article.imageUrl?.takeIf { it != state.resource.imageUrl }?.let { imageUrl ->
-                                        // The publisher's own lead image, shown
-                                        // bare: the full-bleed stage above
-                                        // already carries the credit, and the
-                                        // image needs no caption explaining it.
-                                        coil.compose.AsyncImage(
-                                            model = imageUrl,
-                                            contentDescription = "Titelbild des Originalartikels: ${article.title}",
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    }
-                                }
-                            )
-                            // Immersion detail: the lede opens with a serif drop cap
-                            // in the amber signal — the editorial signature of the
-                            // reading stage. The initial stays tappable as the first
-                            // word so no lookup target is lost from the lede.
-                            val lede = paragraphs.firstOrNull()?.removePrefix("## ")
-                            val ledeBody = lede?.drop(1).orEmpty()
-                            if (lede != null && ledeBody.isNotEmpty()) {
-                                val firstWord = lede.takeWhile { !it.isWhitespace() }
-                                val ledeStyle = bodyStyle.copy(
-                                    fontSize = bodyStyle.fontSize * 1.18f * textScale,
-                                    lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
-                                    fontWeight = FontWeight.Medium
-                                )
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .onGloballyPositioned { recordParagraphBounds(0, it) },
-                                    verticalAlignment = Alignment.Top
-                                ) {
-                                    Text(
-                                        text = lede.first().uppercase(),
-                                        style = ledeStyle.copy(
-                                            fontSize = bodyStyle.fontSize * 3.2f * textScale,
-                                            fontWeight = FontWeight.Bold,
-                                            lineHeight = bodyStyle.fontSize * 3.2f * textScale
-                                        ),
-                                        color = accent,
-                                        modifier = Modifier
-                                            .padding(end = DsSpace.sm)
-                                            .clickable { tap(firstWord, lede) }
-                                            .semantics { contentDescription = "Wort erklären: $firstWord" }
-                                            .testTag("article_drop_cap")
-                                    )
-                                    TappableGermanText(
-                                        text = ledeBody,
-                                        onWordTapped = tap,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .testTag("article_lede"),
-                                        style = ledeStyle,
-                                        color = palette.textPrimary
-                                    )
-                                }
-                            }
-                            // Annotated-reader flow: continuous prose, no card chrome.
-                            // Each paragraph carries a thin margin rail (the annotation
-                            // track) so the eye reads one column, not a stack of boxes.
-                            // A paragraph that is a real section heading — "## "-marked
-                            // by extraction, or a short standalone line — renders as a
-                            // subhead instead: Spectral SemiBold one step above body,
-                            // amber rule above it, words still tappable so a
-                            // misclassified line loses no lookup target.
-                            paragraphs.drop(1).forEachIndexed { index, paragraph ->
-                                if (isSectionHeading(paragraph)) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
-                                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth(0.28f)
-                                                .height(2.dp)
-                                                .background(accent)
-                                        )
-                                        TappableGermanText(
-                                            text = headingText(paragraph),
-                                            onWordTapped = tap,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .semantics { heading() }
-                                                .testTag("article_section_heading_$index"),
-                                            style = MaterialTheme.typography.headlineSmall.copy(
-                                                fontSize = MaterialTheme.typography.headlineSmall.fontSize * textScale,
-                                                lineHeight = MaterialTheme.typography.headlineSmall.lineHeight * textScale
-                                            ),
-                                            color = palette.textPrimary
-                                        )
-                                    }
-                                } else {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .onGloballyPositioned { recordParagraphBounds(index + 1, it) },
-                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .padding(top = 8.dp)
-                                                .size(width = 3.dp, height = 44.dp)
-                                                .background(accent.copy(alpha = 0.5f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-                                        )
-                                        TappableGermanText(
-                                            text = paragraph,
-                                            onWordTapped = tap,
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .testTag("article_body_paragraph_$index"),
-                                            style = bodyStyle.copy(
-                                                fontSize = bodyStyle.fontSize * 1.06f * textScale,
-                                                lineHeight = bodyStyle.lineHeight * 1.1f * textScale
-                                            ),
-                                            color = palette.textPrimary
-                                        )
-                                    }
-                                    if (index == 0) {
-                                        // Section marker between lede and body: a quiet rule,
-                                        // not a heading — the text is the lesson.
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth(0.28f)
-                                                .height(1.dp)
-                                                .background(palette.textSecondary.copy(alpha = 0.35f))
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        ArticleReaderUiState.Idle -> Unit
-                    }
+                    ArticleReaderBody(
+                        state = state,
+                        textScale = textScale,
+                        articleParagraphs = articleParagraphs,
+                        stageVisual = stageVisual,
+                        palette = palette,
+                        titleStyle = titleStyle,
+                        bodyStyle = bodyStyle,
+                        onWordTapped = onWordTapped,
+                        onReaderWordTapped = onReaderWordTapped,
+                        onOpenOriginal = onOpenOriginal,
+                        onRetry = onRetry
+                    )
                 }
             }
         }
