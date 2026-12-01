@@ -16,7 +16,7 @@ import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PrioritizedPersonalizedExercise
 import com.example.domain.model.PrioritizedRepoUnit
-import com.example.domain.model.PrioritizedSrsCard
+import com.example.domain.engine.PrioritizedSrsCard
 import com.example.domain.model.ReadingComprehensionTask
 import com.example.domain.model.RegisterAlternative
 import com.example.domain.model.RepoCurriculumUnit

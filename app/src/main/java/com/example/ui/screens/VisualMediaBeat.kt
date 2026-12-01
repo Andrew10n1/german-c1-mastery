@@ -27,7 +27,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.domain.engine.AuthenticListeningMission
+import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.engine.DailySessionBeat
 import com.example.audio.HybridC1AudioController
 import com.example.ui.components.PodcastPlayerCard

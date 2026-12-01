@@ -53,7 +53,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.VisualSupportKind
-import com.example.domain.engine.AuthenticListeningMission
+import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
