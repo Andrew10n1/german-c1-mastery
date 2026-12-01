@@ -9,6 +9,7 @@ import com.example.ui.screens.defaultExploreTab
 import com.example.ui.screens.exploreCategoryFor
 import com.example.ui.screens.filterForExploreTab
 import com.example.ui.screens.sourceTagLabelDe
+import com.example.ui.screens.exploreInterestScore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -37,6 +38,17 @@ class ExploreTabsTest {
         assertEquals(emptyList<String>(), names(ExploreTab.PODCASTS))
     }
 
+    @Test fun interestScoreUsesTitleSummarySourceAndPrefixMatching() {
+        val item = resource("score", GermanResourceFormat.ARTICLE).copy(
+            title = "Wissenschaft und Technik",
+            sourceName = "Deutschlandfunk",
+            summaryDe = "Künstliche Intelligenz verändert Arbeit."
+        )
+
+        assertEquals(4, exploreInterestScore(item, setOf("Wissenschaft", "Künstliche Intelligenz", "Deutschlandfunk")))
+        assertEquals(1, exploreInterestScore(item, setOf("Künst")))
+        assertEquals(0, exploreInterestScore(item, setOf("Sport")))
+    }
     @Test fun completedTabShowsOnlyCompletedAcrossFormats() {
         assertEquals(listOf("b", "p"), names(ExploreTab.ABGESCHLOSSEN))
     }

@@ -128,9 +128,25 @@ internal fun moodForFormat(format: GermanResourceFormat): DsMood = when (format)
     else -> DsMood.NEUTRAL
 }
 
+private val exploreInterestTokenSeparator = Regex("[^\\p{L}\\p{M}]+")
+
+/** Scores a resource using the existing title/summary/source prefix-match rules. */
+internal fun exploreInterestScore(resource: GermanLearningResource, interestTopics: Set<String>): Int {
+    val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
+        .lowercase()
+        .split(exploreInterestTokenSeparator)
+        .filter(String::isNotBlank)
+    return interestTopics.sumOf { topic ->
+        val topicTerms = topic.lowercase().split(exploreInterestTokenSeparator)
+        topicTerms.count { target ->
+            contentTerms.any { content -> content.startsWith(target) || target.startsWith(content) }
+        }
+    }
+}
+
 internal fun estimateReadingTime(text: String): Int {
     val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
-    return maxOf(1, kotlin.math.ceil(words / 200.0).toInt()) // ~200 words/min for C1 German
+    return maxOf(1, ceil(words / 200.0).toInt()) // ~200 words/min for C1 German
 }
 
 internal fun GermanResourceFormat.displayLabel(): String = when (this) {
