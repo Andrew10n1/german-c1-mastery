@@ -1018,8 +1018,8 @@ class MainViewModel internal constructor(
 
     internal var activeAiDrills: List<C1QuizItem> = emptyList()
     private var lastAutoAiMutationMs: Long = 0L
-    private var preparedAdaptiveTaskKey: String? = null
-    private var creatingAdaptivePlanKey: String? = null
+    internal var preparedAdaptiveTaskKey: String? = null
+    internal var creatingAdaptivePlanKey: String? = null
 
     init {
         startPreferenceHydration()
@@ -1099,82 +1099,8 @@ class MainViewModel internal constructor(
         }
     }
 
-    private suspend fun observeRemediationPlansForAdaptiveTasks() {
-        controlState.filterNotNull().collect { state ->
-            val plan = state.remediationPlan ?: return@collect
-            val activeTask = state.activeAdaptiveTask
-            if (activeTask == null) {
-                if (creatingAdaptivePlanKey == plan.planId) return@collect
-                if (diagnosticController.getPendingAdaptiveTaskForSkill(plan.skill.id) != null) return@collect
-                creatingAdaptivePlanKey = plan.planId
-                try {
-                    val resource = discoverResource(plan)
-                    diagnosticController.createAdaptiveLearningTask(plan, resource)
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (error: Exception) {
-                    _drillGenState.value = DrillGenUiState.Error(
-                        error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
-                    )
-                } finally {
-                    creatingAdaptivePlanKey = null
-                }
-                return@collect
-            }
 
-            val taskKey = "${activeTask.taskId}:${activeTask.stage}:${activeTask.cycleNumber}"
-            if (preparedAdaptiveTaskKey == taskKey) return@collect
-            preparedAdaptiveTaskKey = taskKey
-            try {
-                val taskPlan = AdaptiveRemediationPlanner.toPlan(activeTask) ?: return@collect
-                if (taskPlan.skill == C1SkillDomain.SPEAKING || taskPlan.skill == C1SkillDomain.WRITING) {
-                    prepareAdaptiveProductionTask(state, activeTask, taskPlan)
-                    return@collect
-                }
-                val storedItems = diagnosticController.getAiQuizOnce().filter {
-                    it.remediationTaskId == activeTask.taskId &&
-                        it.remediationStage == activeTask.stage &&
-                        it.remediationCycle == activeTask.cycleNumber
-                }
-                if (storedItems.size >= 3) return@collect
-                val resource = discoverResource(taskPlan, activeTask)
-                _drillGenState.value = DrillGenUiState.Loading
-                var generationResult: Result<List<C1QuizItem>>? = null
-                for (attempt in 0..1) {
-                    val result = geminiService.generateAdaptiveDrills(
-                        diagnosticBriefing = state.aiDiagnosticBriefing,
-                        targetPillar = taskPlan.targetPillar,
-                        targetArchetype = state.dominantErrorArchetype,
-                        remediationPlan = taskPlan,
-                        sourceResource = resource
-                    )
-                    generationResult = result
-                    if (result.isSuccess || attempt == 1) break
-                    delay(1_500L)
-                }
-                requireNotNull(generationResult).fold(
-                    onSuccess = { generated ->
-                        val tagged = diagnosticController.persistAdaptiveTaskDrills(activeTask, generated)
-                        activeAiDrills = tagged
-                        _drillGenState.value = DrillGenUiState.Success(tagged)
-                    },
-                    onFailure = { error ->
-                        _drillGenState.value = DrillGenUiState.Error(
-                            error.localizedMessage ?: "Adaptive Aufgaben konnten nicht erstellt werden."
-                        )
-                    }
-                )
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                _drillGenState.value = DrillGenUiState.Error(
-                    error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
-                )
-            }
-        }
-    }
-
-    private suspend fun prepareAdaptiveProductionTask(
+    internal suspend fun prepareAdaptiveProductionTask(
         state: MasterControlState,
         task: AdaptiveLearningTaskEntity,
         plan: com.example.domain.model.AdaptiveRemediationPlan
@@ -1220,7 +1146,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    private suspend fun discoverResource(
+    internal suspend fun discoverResource(
         plan: com.example.domain.model.AdaptiveRemediationPlan,
         task: AdaptiveLearningTaskEntity? = null
     ): GermanLearningResource? {
