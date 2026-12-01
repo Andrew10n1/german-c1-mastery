@@ -1855,7 +1855,7 @@
     },
     {
      "expression": "kinderleicht",
-     "contextSentenceDe": "kinderleicht",
+     "contextSentenceDe": "Das ist eben etwas, was im Deutschen kinderleicht geht.",
      "meaningDe": "umgangssprachlich: sehr einfach",
      "registerDe": ""
     },
@@ -3295,7 +3295,7 @@
     },
     {
      "expression": "Fachjargon",
-     "contextSentenceDe": "Fachjargon",
+     "contextSentenceDe": "Aber so klingt sie auch, die Wissenschaftssprache, und viele Forscher beharren darauf, denn nur mit Fachjargon könne man hinreichend präzise formulieren.",
      "meaningDe": "wertend: Spezialsprache",
      "registerDe": ""
     },
@@ -3313,7 +3313,7 @@
     },
     {
      "expression": "gut daran tun",
-     "contextSentenceDe": "gut dran tun",
+     "contextSentenceDe": "Ich glaube, dass wissenschaftliche Autoren gut dran tun, über Zeitfaktoren nachzudenken.",
      "meaningDe": "umgangssprachlich: es ist ratsam",
      "registerDe": ""
     },
