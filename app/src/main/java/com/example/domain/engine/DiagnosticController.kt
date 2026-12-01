@@ -1327,7 +1327,7 @@ class DiagnosticController(
         val overallIndex = pillarProjection.overallIndex
         val cefrLevel = pillarProjection.cefrLevel
         val hasScoredSkillEvidence = pillarProjection.hasScoredSkillEvidence
-        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, savedWords, curriculum, geminiService)
+        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, curriculum, geminiService, savedWords)
         val srsProjection = prioritizeSrsCards(
             mergedVocab = mergedVocab,
             srsStates = srsStates,
