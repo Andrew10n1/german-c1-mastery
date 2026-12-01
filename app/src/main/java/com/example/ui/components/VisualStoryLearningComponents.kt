@@ -689,39 +689,19 @@ fun InteractiveRegisterSpectrumDial(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun VisualChunkBlueprintBoard(
+@Composable
+private fun ChunkBlueprintSection(
     expressions: List<String>,
+    selectedExprIdx: Int,
+    onSelectExpr: (Int) -> Unit,
+    activeExpr: String,
+    slot1: String,
+    slot2: String,
+    slot3: String,
     collocations: List<String>,
-    grammarPatterns: List<String>,
     onSpeakChunk: (String) -> Unit,
-    modifier: Modifier = Modifier
+    palette: VibePalette
 ) {
-    var selectedExprIdx by remember(expressions) { mutableIntStateOf(0) }
-    var selectedParticleIdx by remember { mutableIntStateOf(0) }
-
-    val particles = remember {
-        listOf(
-            Triple("doch mal", Triple(0.88f, 0.42f, 0.75f), "Warm & einladend abmildern"),
-            Triple("wohl", Triple(0.62f, 0.35f, 0.90f), "Höfliche Vermutung ohne Vorwurf"),
-            Triple("halt / eben", Triple(0.50f, 0.72f, 0.84f), "Pragmatische Akzeptanz im Alltag"),
-            Triple("eigentlich", Triple(0.74f, 0.48f, 0.86f), "Sanfter Themenwechsel / Nachfrage"),
-            Triple("fei (Schwäb.)", Triple(0.78f, 0.68f, 0.94f), "Süddeutscher Nachdruck: ‚Achtung, wichtig!‘")
-        )
-    }
-
-    val activeExpr = expressions.getOrElse(selectedExprIdx) { "" }
-    val words = activeExpr.split(" ").filter { it.isNotBlank() }
-    val third = (words.size / 3).coerceAtLeast(1)
-    val slot1 = words.take(third).joinToString(" ")
-    val slot2 = words.drop(third).take(third.coerceAtLeast(1)).joinToString(" ")
-    val slot3 = words.drop(third * 2).joinToString(" ").ifBlank { "…" }
-
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        val palette = LocalVibePalette.current
-        // 1. Interactive 3-Slot Sentence Architecture Diagram
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
             color = palette.imprintStageBg,
@@ -749,7 +729,7 @@ fun VisualChunkBlueprintBoard(
                                     .size(48.dp)
                                     .clip(CircleShape)
                                     .clickable {
-                                        selectedExprIdx = idx
+                                        onSelectExpr(idx)
                                         onSpeakChunk(expressions[idx])
                                     }
                             ) {
@@ -819,8 +799,16 @@ fun VisualChunkBlueprintBoard(
                 }
             }
         }
+}
 
-        // 2. Interactive Modal-Particle Tone Equalizer
+@Composable
+private fun ChunkParticleGrammarSection(
+    particles: List<Triple<String, Triple<Float, Float, Float>, String>>,
+    selectedParticleIdx: Int,
+    onSelectParticle: (Int) -> Unit,
+    grammarPatterns: List<String>,
+    palette: VibePalette
+) {
         val (pName, meters, pCue) = particles[selectedParticleIdx]
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
@@ -849,7 +837,7 @@ fun VisualChunkBlueprintBoard(
                                 .heightIn(min = 48.dp)
                                 .clip(DsShape.pill)
                                 .clickable {
-                                    selectedParticleIdx = idx
+                                    onSelectParticle(idx)
                                     onSpeakChunk(item.first.substringBefore(" "))
                                 },
                             shape = DsShape.pill,
@@ -901,6 +889,62 @@ fun VisualChunkBlueprintBoard(
                 }
             }
         }
+}
+
+fun VisualChunkBlueprintBoard(
+    expressions: List<String>,
+    collocations: List<String>,
+    grammarPatterns: List<String>,
+    onSpeakChunk: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var selectedExprIdx by remember(expressions) { mutableIntStateOf(0) }
+    var selectedParticleIdx by remember { mutableIntStateOf(0) }
+
+    val particles = remember {
+        listOf(
+            Triple("doch mal", Triple(0.88f, 0.42f, 0.75f), "Warm & einladend abmildern"),
+            Triple("wohl", Triple(0.62f, 0.35f, 0.90f), "Höfliche Vermutung ohne Vorwurf"),
+            Triple("halt / eben", Triple(0.50f, 0.72f, 0.84f), "Pragmatische Akzeptanz im Alltag"),
+            Triple("eigentlich", Triple(0.74f, 0.48f, 0.86f), "Sanfter Themenwechsel / Nachfrage"),
+            Triple("fei (Schwäb.)", Triple(0.78f, 0.68f, 0.94f), "Süddeutscher Nachdruck: ‚Achtung, wichtig!‘")
+        )
+    }
+
+    val activeExpr = expressions.getOrElse(selectedExprIdx) { "" }
+    val words = activeExpr.split(" ").filter { it.isNotBlank() }
+    val third = (words.size / 3).coerceAtLeast(1)
+    val slot1 = words.take(third).joinToString(" ")
+    val slot2 = words.drop(third).take(third.coerceAtLeast(1)).joinToString(" ")
+    val slot3 = words.drop(third * 2).joinToString(" ").ifBlank { "…" }
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        val palette = LocalVibePalette.current
+        // 1. Interactive 3-Slot Sentence Architecture Diagram
+        ChunkBlueprintSection(
+            expressions = expressions,
+            selectedExprIdx = selectedExprIdx,
+            onSelectExpr = { selectedExprIdx = it },
+            activeExpr = activeExpr,
+            slot1 = slot1,
+            slot2 = slot2,
+            slot3 = slot3,
+            collocations = collocations,
+            onSpeakChunk = onSpeakChunk,
+            palette = palette
+        )
+
+        // 2. Interactive Modal-Particle Tone Equalizer
+        ChunkParticleGrammarSection(
+            particles = particles,
+            selectedParticleIdx = selectedParticleIdx,
+            onSelectParticle = { selectedParticleIdx = it },
+            grammarPatterns = grammarPatterns,
+            palette = palette
+        )
     }
 }
 
