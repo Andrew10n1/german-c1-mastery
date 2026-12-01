@@ -37,13 +37,13 @@ import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.theme.VibePalette
 
 /**
  * Sonare placement: a short editorial assessment, not a generic quiz form.
  * It remains an orientation signal for the six assessed grammar pillars only.
  * Answers still flow through PlacementEngine and the existing diagnostic model.
  */
-@Composable
 @Composable
 private fun PlacementResultScreen(
     r: PlacementEngine.PlacementResult,
@@ -293,6 +293,7 @@ private fun PlacementQuestionContent(
         }
 }
 
+@Composable
 fun PlacementScreen(
     viewModel: MainViewModel,
     onFinished: () -> Unit
@@ -303,9 +304,10 @@ fun PlacementScreen(
 
     val r = result
     if (r != null) {
-DsScreen {
+        DsScreen {
             PlacementResultScreen(r = r, palette = palette, onFinished = onFinished)
-        }        return
+        }
+        return
     }
 
     // Index and answers survive process death. Answers are rebuilt from the
@@ -314,14 +316,15 @@ DsScreen {
     var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
 
     if (items.isEmpty()) {
-DsScreen {
+        DsScreen {
             PlacementLoadingScreen(palette)
-        }        return
+        }
+        return
     }
 
     val item = items.getOrNull(index)
     if (item == null) {
-DsScreen {
+        DsScreen {
             PlacementStaleScreen(
                 palette = palette,
                 onRestart = {
@@ -329,12 +332,13 @@ DsScreen {
                     index = 0
                 }
             )
-        }        return
+        }
+        return
     }
 
     val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
     DsScreen {
-PlacementQuestionContent(
+        PlacementQuestionContent(
             item = item,
             itemCount = items.size,
             index = index,
@@ -361,5 +365,6 @@ PlacementQuestionContent(
                     )
                 }
             }
-        )    }
+        )
+    }
 }
