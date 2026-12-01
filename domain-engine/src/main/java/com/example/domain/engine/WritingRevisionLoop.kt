@@ -153,8 +153,13 @@ class WritingRevisionLoop(
         text.trim().replace(Regex("\\s+"), " ").lowercase()
 
     companion object {
+        /** Default round cap for the writing revision loop. The UI reads this
+         *  to show an honest cap state instead of letting the domain's
+         *  require() reject a further round as a generic error. */
+        const val DEFAULT_MAX_ROUNDS = 3
+
         /** Loop targets follow the learner's difficulty profile (doc 1 §9 P2). */
-        fun forProfile(profile: C1DifficultyProfile, maxRounds: Int = 3): WritingRevisionLoop =
+        fun forProfile(profile: C1DifficultyProfile, maxRounds: Int = DEFAULT_MAX_ROUNDS): WritingRevisionLoop =
             WritingRevisionLoop(
                 maxRounds = maxRounds,
                 targetScorePercent = profile.sessionTargetPercent,
