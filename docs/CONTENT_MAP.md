@@ -1,6 +1,27 @@
 # Content map (source-read; existence vs connection vs pedagogical integration)
 
 
+## Update — 1 Dec 2026 (authentic-content-first migration, HEAD `addedf83`, UNCOMPILED)
+
+- **The "Reading + questions" row below is superseded for the primary text.** As of asset v2
+  (`c7a7d27b` + `e815427d`), all 46 units carry a verified authentic German primary reading
+  (publisher article, with source URL, source vocabulary and source comprehension) that leads
+  the unit reading beat and the Lesesaal; the AI passage remains in the unit as an explicitly
+  labeled `KI-Lerntext` support. Integration: `AuthenticReadingLoader` (fail-closed bundled
+  asset), `C1CurriculumRepository.getAuthenticAnchor`, `AuthenticAnchorCard`,
+  `SourceVocabularySection`, `SourceComprehensionSection`. See
+  [authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md).
+- **Provenance of the 46 primaries:** each was chosen and quote-verified against the live
+  publisher page during the 1 Dec research pass; 4 were re-verified live again at integration
+  time (WDR, 2x BR24, DLF Kultur — HTTP 200, quotes verbatim on-page). 7 short vocabulary
+  quotes stand on the research pass only. Source linking stays in-app (reader / same-site
+  WebView), never external browser; publisher content is linked and excerpted, not copied
+  wholesale, and credits/licensing notes travel with the asset.
+- **Verification state:** offline integrity gates pass (shape, 46/46 coverage, substring
+  checks). NOT verified: compile, tests, rendering, device. Do not treat the migration as
+  runtime-proven until a green CI run exists.
+
+
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 
 - **"Last status (27 Nov 2026)" is a frozen snapshot.** Content changed on 28 Nov 2026: the

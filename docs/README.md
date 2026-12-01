@@ -1,8 +1,13 @@
 # Project documentation
 
-## Current authoritative status (30 Nov 2026)
+## Current authoritative status (1 Dec 2026)
 
-- **[Current product and implementation truth](CURRENT-STATE-2026-11-30.md)** consolidates the live four-destination shell, route ownership, immersive screen expectations, design direction, source-verified work, unverified status and ranked backlog. Read it before relying on older snapshots.
+- **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
+- **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the Kotlin 2.2.10 K2 data-flow analysis of the grown module peaks past the 7 GB RAM of the free GitHub runners; every 1 Dec CI failure is memory/timeout, none is a code failure. Staged complexity reduction is in flight; permanent-fix options are ranked in that note.
+
+## 30 Nov 2026 status (historical)
+
+- **30 Nov snapshot:** [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) consolidates the live four-destination shell, route ownership, immersive screen expectations, design direction, source-verified work, unverified status and ranked backlog as of 30 Nov.
 - **[README](../README.md)** has been rewritten as the current project entry point and status guide.
 - Story Mode now has a publisher-source entry from the Article Reader: the original excerpt is verbatim, while follow-on character dialogue and reactions are visibly marked as simulation. The old authored roleplay stories remain separate. See [publisher-source Story Mode](changes/2026-11-30-publisher-source-story-mode.md).
 - Saved vocabulary retains its original article title/URL on the SRS practice card. When due, only cards whose URL matches the day's article are appended as that lesson's Retain phase; the card UI shows the recorded origin. No schema migration was needed.
