@@ -228,6 +228,40 @@ object AuthenticArticleLessonEngine {
             )
         )
 
+        // LANGUAGE stage (1 Dec 2026): the article track skipped SPRACHGEFÜHL.
+        // The prompts reference the anchor's real expression list (rendered with
+        // context sentence, meaning and register under the article and in the
+        // reader) instead of inventing a word list here — the engine has no
+        // vocabulary payload in scope, and a fabricated list would violate the
+        // no-fake-content rule.
+        val language = stageBeat(
+            ordinal = SessionPhase.LANGUAGE.ordinal,
+            phase = SessionPhase.LANGUAGE,
+            beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
+            title = "Sprachgefühl: ${article.title}",
+            reason = "Hochwertige Ausdrücke der Quelle vom Erkennen zum verdeckten Abruf",
+            minutes = 6,
+            evpm = 16f,
+            badge = "AUTHENTIC LESSON · SPRACHGEFÜHL",
+            constraintDe = "Erst mit Blick auf die Ausdrucksliste, dann verdeckt abrufen, zuletzt im eigenen Satz.",
+            prompt = AdaptiveProductionPrompt(
+                promptId = "artlanguage_${article.id}_$epochDay",
+                promptIndex = 0,
+                skill = C1SkillDomain.VOCABULARY,
+                titleDe = "Sprachgefühl: ${article.title}",
+                contextDe = "Die Ausdrucksliste zur Quelle (unter dem Artikel und in der Lesansicht) " +
+                    "enthält die markierten Wendungen mit Kontextsatz, Bedeutung und Register.",
+                instructionDe = "Wähle drei Ausdrücke aus der Ausdrucksliste zur Quelle. Lies Kontextsatz " +
+                    "und Bedeutung aufmerksam, decke die Liste dann ab und rufe alle drei aus dem Gedächtnis " +
+                    "ab. Bilde danach zu jedem Ausdruck einen eigenen Satz aus deinem Alltag.",
+                targetObjectiveDe = "Verstehen, verdeckt abrufen, eigenständig produzieren — der volle Erwerbspfad pro Ausdruck.",
+                sourceResourceTitle = article.title,
+                sourceResourceUrl = article.url,
+                sourceResourceAccessNote = article.accessNoteDe,
+                sourceResourceId = article.id
+            )
+        )
+
         val listen = mission?.let { m ->
             DailySessionBeat(
                 id = "beat_${lessonKey}_${SessionPhase.LISTEN.ordinal}",
@@ -335,6 +369,39 @@ object AuthenticArticleLessonEngine {
             )
         )
 
+        // RETAIN stage (1 Dec 2026): the article track ended at REFINE and never
+        // asked for delayed retrieval. The prompt re-uses the expressions the
+        // learner worked with in the LANGUAGE stage; saved words independently
+        // enter the real SRS queue via saveTappedWord, so the cross-unit
+        // recurrence the prompt names actually happens in the Üben-Hub.
+        val retain = stageBeat(
+            ordinal = SessionPhase.RETAIN.ordinal,
+            phase = SessionPhase.RETAIN,
+            beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
+            title = "Behalten: ${article.title}",
+            reason = "Verzögerter Abruf der heutigen Ausdrücke · Wiederholung über den SRS-Plan",
+            minutes = 4,
+            evpm = 14f,
+            badge = "AUTHENTIC LESSON · BEHALTEN",
+            constraintDe = "Ohne Blick in die Ausdrucksliste; Notizen aus dem Hören sind erlaubt.",
+            prompt = AdaptiveProductionPrompt(
+                promptId = "artretain_${article.id}_$epochDay",
+                promptIndex = 0,
+                skill = C1SkillDomain.VOCABULARY,
+                titleDe = "Behalten: ${article.title}",
+                contextDe = "Abschluss der heutigen Lektion aus ${article.sourceName}. " +
+                    "Gespeicherte Ausdrücke kehren automatisch in deinen Wiederholungen im Üben-Hub wieder.",
+                instructionDe = "Rufe die drei Ausdrücke aus dem Sprachgefühl-Schritt noch einmal verdeckt " +
+                    "ab — schriftlich oder laut. Erkläre danach für jeden Ausdruck eine konkrete Situation " +
+                    "aus deiner Woche, in der du ihn verwenden wirst.",
+                targetObjectiveDe = "Verzögerter Abruf und persönliche Verankerung sichern die Aufnahme in den Langzeitspeicher.",
+                sourceResourceTitle = article.title,
+                sourceResourceUrl = article.url,
+                sourceResourceAccessNote = article.accessNoteDe,
+                sourceResourceId = article.id
+            )
+        )
+
         // Busy-day mode (doc: "the minimum should be 20 minutes, not zero;
         // preserve speaking, listening and vocabulary retrieval first"):
         // drop the visual-discovery and full-reading beats and compress the
@@ -344,7 +411,7 @@ object AuthenticArticleLessonEngine {
                 it.copy(controllerReason = "Kurztag-Version (20 Minuten) · ${it.controllerReason}")
             }
         } else {
-            listOfNotNull(discover, understand, listen, produce, refine)
+            listOfNotNull(discover, understand, language, listen, produce, refine, retain)
         }
 
         return ArticleLessonPlan(
