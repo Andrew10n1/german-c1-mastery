@@ -127,6 +127,8 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.settings.DraftPrefs
 import com.example.data.settings.draftsDataStore
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.aspectRatio
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.SourceGenreVisualCard
