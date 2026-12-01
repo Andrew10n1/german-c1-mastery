@@ -1042,100 +1042,14 @@ fun PodcastPlayerCard(
                         )
                     }
                     1 -> {
-                        if (workflowQuestions.isEmpty()) {
-                            Text(
-                                "Für diese Folge liegt keine redaktionell geprüfte Frage vor.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        } else {
-                            workflowQuestions.forEachIndexed { questionIndex, question ->
-                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    Text(
-                                        question.question,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = palette.textPrimary
-                                    )
-                                    question.options.forEachIndexed { optionIndex, option ->
-                                        val chosen = selectedAnswers[questionIndex] == optionIndex
-                                        val correct = optionIndex == question.correctIndex
-                                        Surface(
-                                            shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                                            color = when {
-                                                selectedAnswers[questionIndex] == null -> palette.elevatedSurface
-                                                correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
-                                                chosen -> palette.warningRed.copy(alpha = 0.14f)
-                                                else -> palette.elevatedSurface
-                                            },
-                                            border = BorderStroke(
-                                                1.dp,
-                                                when {
-                                                    selectedAnswers[questionIndex] == null -> palette.borderStroke
-                                                    correct -> palette.tertiaryAccent
-                                                    chosen -> palette.warningRed
-                                                    else -> palette.borderStroke
-                                                }
-                                            ),
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                                                .testTag("pilot_media_quiz_${questionIndex}_${optionIndex}")
-                                                .clickable {
-                                                    if (selectedAnswers[questionIndex] == null) {
-                                                        selectedAnswers[questionIndex] = optionIndex
-                                                        firstAnswers[questionIndex] = optionIndex
-                                                        if (
-                                                            !workflowQuizReported &&
-                                                            firstAnswers.size == workflowQuestions.size
-                                                        ) {
-                                                            onWorkflowQuizResult(
-                                                                firstAnswers.mapValues { (index, answer) ->
-                                                                    answer == workflowQuestions[index].correctIndex
-                                                                }
-                                                            )
-                                                            workflowQuizReported = true
-                                                        }
-                                                    }
-                                                }
-                                        ) {
-                                            Text(
-                                                text = option,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = palette.textPrimary,
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
-                                            )
-                                        }
-                                    }
-                                    if (selectedAnswers[questionIndex] != null) {
-                                        Text(
-                                            question.explanation,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = palette.textSecondary
-                                        )
-                                    }
-                                }
-                            }
-                            // §04 LISTEN, further move 8 — the record shows what
-                            // was actually understood, never a play count (29 Nov
-                            // 2026). First-attempt answers only: the count is the
-                            // learner's first choices, already reported to the
-                            // host via onWorkflowQuizResult (recorded by the
-                            // session host with recordPilotMediaQuizResult).
-                            // The wording follows the repo's own count pattern
-                            // (ExamSimulationEngine.kt: "${s.correct} von
-                            // ${s.total} Aufgaben richtig.").
-                            if (workflowQuizReported) {
-                                val correctCount = firstAnswers.entries.count { (questionIndex, answer) ->
-                                    answer == workflowQuestions[questionIndex].correctIndex
-                                }
-                                Text(
-                                    text = "$correctCount von ${workflowQuestions.size} Fragen richtig.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = palette.textPrimary,
-                                    modifier = Modifier.testTag("podcast_workflow_quiz_result")
-                                )
-                            }
-                        }
+                        PodcastWorkflowQuestionStage(
+                            questions = workflowQuestions,
+                            selectedAnswers = selectedAnswers,
+                            firstAnswers = firstAnswers,
+                            workflowQuizReported = workflowQuizReported,
+                            onWorkflowQuizReported = { workflowQuizReported = true },
+                            onWorkflowQuizResult = onWorkflowQuizResult
+                        )
                     }
                     3 -> {
                         OutlinedTextField(
@@ -1193,84 +1107,7 @@ fun PodcastPlayerCard(
             }
         }
 
-        // Immersion self-check: shown only when the mission carries a real
-        // question with options; the sample reaction is revealed on demand.
-        if (mission.checkQuestionDe.isNotBlank() && mission.checkOptions.size >= 2) {
-            var selected by remember(mission.id) { mutableIntStateOf(-1) }
-            var showSample by remember(mission.id) { mutableStateOf(false) }
-            DsCard {
-                DsSectionHeader(title = "Hör-Check")
-                Text(
-                    text = mission.checkQuestionDe,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
-                )
-                mission.checkOptions.forEachIndexed { index, option ->
-                    val chosen = selected == index
-                    Surface(
-                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                        color = when {
-                            selected < 0 -> palette.elevatedSurface
-                            index == mission.correctOptionIndex -> palette.tertiaryAccent.copy(alpha = 0.18f)
-                            chosen -> palette.warningRed.copy(alpha = 0.14f)
-                            else -> palette.elevatedSurface
-                        },
-                        border = BorderStroke(
-                            1.dp,
-                            when {
-                                selected < 0 -> palette.borderStroke
-                                index == mission.correctOptionIndex -> palette.tertiaryAccent
-                                chosen -> palette.warningRed
-                                else -> palette.borderStroke
-                            }
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                            .clickable { selected = index }
-                    ) {
-                        Text(
-                            text = option,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
-                        )
-                    }
-                }
-                if (selected >= 0) {
-                    if (mission.checkExplanationDe.isNotBlank()) {
-                        Text(
-                            text = mission.checkExplanationDe,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                    if (mission.activeReactionPromptDe.isNotBlank()) {
-                        Text(
-                            text = mission.activeReactionPromptDe,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary
-                        )
-                    }
-                    if (mission.sampleSovereignReactionDe.isNotBlank()) {
-                        if (!showSample) {
-                            Text(
-                                text = "Eigenes Beispiel vorschlagen",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY),
-                                modifier = Modifier.clickable { showSample = true }
-                            )
-                        } else {
-                            Text(
-                                text = mission.sampleSovereignReactionDe,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        PodcastImmersionSelfCheck(mission)
 
         if (!showTranscript || (showWorkflowControls && workflowMode != 2)) return@Column
 
@@ -1358,239 +1195,27 @@ fun PodcastPlayerCard(
                     )
                 }
                 is TranscriptUi.Ready -> {
-                    val transcript = state.transcript
-                    // Provenance notice: mandatory for AI, shown for publisher too
-                    Text(
-                        text = transcript.noticeDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
+                    PodcastTranscriptReadyContent(
+                        transcript = state.transcript,
+                        activeCueIndex = activeCueIndex,
+                        isActive = isActive,
+                        transcriptListState = transcriptListState,
+                        autoFollow = autoFollow,
+                        onAutoFollowChanged = { autoFollow = it },
+                        wordContextMs = wordContextMs,
+                        onWordContextSeek = { commitSeek(it) },
+                        onWordTapped = { word, sentence ->
+                            wordContextMs = positionMs
+                            onWordTapped(
+                                word,
+                                sentence,
+                                episode?.title ?: mission.title,
+                                episode?.sourceUrl ?: episode?.audioUrl
+                            )
+                        },
+                        onSeekToCue = { playCueAt(it) },
+                        highlightedWords = highlightedWords
                     )
-                    // §04 LISTEN — the current phrase is the visual centre
-                    // (29 Nov 2026): the active cue in large serif, with the
-                    // neighbouring cues as context, above the following list.
-                    // Words stay tappable here without stopping playback
-                    // (same handler as the list rows). Nothing renders before
-                    // the first cue is active, so no phrase is invented and
-                    // the cue text never appears twice while paused.
-                    if (activeCueIndex >= 0) {
-                        val activeCue = transcript.cues.getOrNull(activeCueIndex)
-                        if (activeCue != null) {
-                            Column(
-                                modifier = Modifier.testTag("podcast_current_phrase"),
-                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                            ) {
-                                transcript.cues.getOrNull(activeCueIndex - 1)?.let { prev ->
-                                    Text(
-                                        text = prev.text,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                TappableGermanText(
-                                    text = activeCue.text,
-                                    onWordTapped = { word, sentence ->
-                                        wordContextMs = positionMs
-                                        onWordTapped(
-                                            word,
-                                            sentence,
-                                            episode?.title ?: mission.title,
-                                            episode?.sourceUrl ?: episode?.audioUrl
-                                        )
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    style = DsArticleTitle,
-                                    color = palette.textPrimary,
-                                    highlightedWords = highlightedWords
-                                )
-                                transcript.cues.getOrNull(activeCueIndex + 1)?.let { next ->
-                                    Text(
-                                        text = next.text,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    // Auto-follow (§13.4): while audio plays, the transcript scrolls
-                    // the active cue into view. User-toggleable; manual scrolling in
-                    // the list pauses following until re-enabled or replay.
-                    val reducedMotion = LocalReducedMotion.current
-                    val isDraggingTranscript by transcriptListState.interactionSource
-                        .collectIsDraggedAsState()
-                    LaunchedEffect(isDraggingTranscript) {
-                        if (isDraggingTranscript) autoFollow = false
-                    }
-                    LaunchedEffect(activeCueIndex, autoFollow, reducedMotion, isActive) {
-                        if (autoFollow && isActive && activeCueIndex >= 0) {
-                            if (reducedMotion) {
-                                transcriptListState.scrollToItem(activeCueIndex)
-                            } else {
-                                transcriptListState.animateScrollToItem(activeCueIndex)
-                            }
-                        }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .clickable(role = Role.Button) { autoFollow = !autoFollow }
-                                .testTag("podcast_autofollow")
-                        ) {
-                            DsPill(
-                                text = if (autoFollow) "Mitfolgen: an" else "Mitfolgen: aus",
-                                mood = if (autoFollow) DsMood.PRIMARY else DsMood.NEUTRAL
-                            )
-                        }
-                    }
-                    Text(
-                        text = "Tippe ein Wort für Bedeutung, Beispiel und Satzübersetzung.",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                    if (wordContextMs >= 0) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            DsPill(
-                                text = "Wort bei ${formatMs(wordContextMs)}",
-                                mood = DsMood.GOLD,
-                                modifier = Modifier.testTag("podcast_word_context")
-                            )
-                            TextButton(
-                                onClick = { commitSeek(wordContextMs) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("podcast_word_context_seek")
-                            ) { Text("Zur Stelle") }
-                        }
-                    }
-                    LazyColumn(
-                        state = transcriptListState,
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
-                    ) {
-                    itemsIndexed(
-                        items = transcript.cues,
-                        // Stable keys keep scroll position and skip recomposition
-                        // of off-screen cues when the active cue changes.
-                        key = { _, cue -> "${cue.startMs}-${cue.text.hashCode()}" },
-                        contentType = { _, _ -> "transcript-cue" }
-                    ) { index, cue ->
-                        val start = cue.startMs
-                        val isActiveCue = index == activeCueIndex
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-                                .background(
-                                    if (isActiveCue) {
-                                        palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
-                                    } else {
-                                        androidx.compose.ui.graphics.Color.Transparent
-                                    }
-                                )
-                                .testTag("podcast_cue_$index")
-                                .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs),
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            // The current sentence — one cue, not a paragraph:
-                            // a fixed amber rail (the article reader's
-                            // margin-rail motif) marks it, on top of the wash
-                            // and semibold that were already there. The rail
-                            // is always composed, transparent when inactive,
-                            // so the text never shifts when the highlight
-                            // moves with the audio.
-                            Box(
-                                modifier = Modifier
-                                    .padding(top = 8.dp)
-                                    .size(width = 3.dp, height = 44.dp)
-                                    .background(
-                                        if (isActiveCue) {
-                                            palette.accentFor(DsMood.PRIMARY)
-                                        } else {
-                                            androidx.compose.ui.graphics.Color.Transparent
-                                        },
-                                        RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp)
-                                    )
-                            )
-                            if (start != null) {
-                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier = Modifier
-                                            .heightIn(min = 48.dp)
-                                            .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
-                                            .background(
-                                                palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
-                                            )
-                                            .clickable(role = Role.Button) { playCueAt(start.toInt()) }
-                                            .semantics {
-                                                contentDescription = "An ${formatMs(start.toInt())} abspielen"
-                                            }
-                                            .testTag("podcast_cue_seek_$index")
-                                    ) {
-                                        Text(
-                                            text = "▶",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = palette.accentFor(DsMood.PRIMARY)
-                                        )
-                                    }
-                                    Box(
-                                        contentAlignment = Alignment.TopCenter,
-                                        modifier = Modifier
-                                            .heightIn(min = 48.dp)
-                                            .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
-                                            .clickable(role = Role.Button) { playCueAt(start.toInt()) }
-                                            .padding(horizontal = 4.dp, vertical = 3.dp)
-                                    ) {
-                                        Text(
-                                            text = formatMs(start.toInt()),
-                                            style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-                                            color = if (isActiveCue) {
-                                                palette.accentFor(DsMood.PRIMARY)
-                                            } else {
-                                                palette.textSecondary
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                            TappableGermanText(
-                                text = cue.text,
-                                onWordTapped = { word, sentence ->
-                                    // Snapshot the listening position BEFORE the host
-                                    // opens meaning/save actions, so context survives.
-                                    wordContextMs = positionMs
-                                    onWordTapped(
-                                        word,
-                                        sentence,
-                                        episode?.title ?: mission.title,
-                                        episode?.sourceUrl ?: episode?.audioUrl
-                                    )
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("podcast_cue_text_$index"),
-                                style = if (isActiveCue) {
-                                    MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
-                                } else {
-                                    MaterialTheme.typography.bodyMedium
-                                },
-                                color = palette.textPrimary,
-                                highlightedWords = highlightedWords
-                            )
-                        }
-                    }
-                    }
                 }
                 is TranscriptUi.Unavailable -> {
                     Text(
@@ -1764,6 +1389,413 @@ fun PodcastPlayerCard(
             dismissButton = {
                 TextButton(onClick = { showModelDownloadConfirm = false }) { Text("Abbrechen") }
             }
+        )
+    }
+}
+
+@Composable
+private fun PodcastWorkflowQuestionStage(
+    questions: List<MediaQuizQuestion>,
+    selectedAnswers: MutableMap<Int, Int>,
+    firstAnswers: MutableMap<Int, Int>,
+    workflowQuizReported: Boolean,
+    onWorkflowQuizReported: () -> Unit,
+    onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    if (questions.isEmpty()) {
+        Text(
+            "Für diese Folge liegt keine redaktionell geprüfte Frage vor.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
+        )
+    } else {
+        questions.forEachIndexed { questionIndex, question ->
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Text(
+                    question.question,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+                question.options.forEachIndexed { optionIndex, option ->
+                    val chosen = selectedAnswers[questionIndex] == optionIndex
+                    val correct = optionIndex == question.correctIndex
+                    Surface(
+                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                        color = when {
+                            selectedAnswers[questionIndex] == null -> palette.elevatedSurface
+                            correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
+                            chosen -> palette.warningRed.copy(alpha = 0.14f)
+                            else -> palette.elevatedSurface
+                        },
+                        border = BorderStroke(
+                            1.dp,
+                            when {
+                                selectedAnswers[questionIndex] == null -> palette.borderStroke
+                                correct -> palette.tertiaryAccent
+                                chosen -> palette.warningRed
+                                else -> palette.borderStroke
+                            }
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                            .testTag("pilot_media_quiz_${questionIndex}_${optionIndex}")
+                            .clickable {
+                                if (selectedAnswers[questionIndex] == null) {
+                                    selectedAnswers[questionIndex] = optionIndex
+                                    firstAnswers[questionIndex] = optionIndex
+                                    if (
+                                        !workflowQuizReported &&
+                                        firstAnswers.size == questions.size
+                                    ) {
+                                        onWorkflowQuizResult(
+                                            firstAnswers.mapValues { (index, answer) ->
+                                                answer == questions[index].correctIndex
+                                            }
+                                        )
+                                        onWorkflowQuizReported()
+                                    }
+                                }
+                            }
+                    ) {
+                        Text(
+                            text = option,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                        )
+                    }
+                }
+                if (selectedAnswers[questionIndex] != null) {
+                    Text(
+                        question.explanation,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+        }
+        if (workflowQuizReported) {
+            val correctCount = firstAnswers.entries.count { (questionIndex, answer) ->
+                answer == questions[questionIndex].correctIndex
+            }
+            Text(
+                text = "$correctCount von ${questions.size} Fragen richtig.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textPrimary,
+                modifier = Modifier.testTag("podcast_workflow_quiz_result")
+            )
+        }
+    }
+}
+
+@Composable
+private fun PodcastImmersionSelfCheck(mission: MediaImmersionMission) {
+    if (mission.checkQuestionDe.isBlank() || mission.checkOptions.size < 2) return
+
+    val palette = LocalVibePalette.current
+    var selected by remember(mission.id) { mutableIntStateOf(-1) }
+    var showSample by remember(mission.id) { mutableStateOf(false) }
+    DsCard {
+        DsSectionHeader(title = "Hör-Check")
+        Text(
+            text = mission.checkQuestionDe,
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textPrimary
+        )
+        mission.checkOptions.forEachIndexed { index, option ->
+            val chosen = selected == index
+            Surface(
+                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                color = when {
+                    selected < 0 -> palette.elevatedSurface
+                    index == mission.correctOptionIndex -> palette.tertiaryAccent.copy(alpha = 0.18f)
+                    chosen -> palette.warningRed.copy(alpha = 0.14f)
+                    else -> palette.elevatedSurface
+                },
+                border = BorderStroke(
+                    1.dp,
+                    when {
+                        selected < 0 -> palette.borderStroke
+                        index == mission.correctOptionIndex -> palette.tertiaryAccent
+                        chosen -> palette.warningRed
+                        else -> palette.borderStroke
+                    }
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                    .clickable { selected = index }
+            ) {
+                Text(
+                    text = option,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                )
+            }
+        }
+        if (selected >= 0) {
+            if (mission.checkExplanationDe.isNotBlank()) {
+                Text(
+                    text = mission.checkExplanationDe,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
+                )
+            }
+            if (mission.activeReactionPromptDe.isNotBlank()) {
+                Text(
+                    text = mission.activeReactionPromptDe,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textPrimary
+                )
+            }
+            if (mission.sampleSovereignReactionDe.isNotBlank()) {
+                if (!showSample) {
+                    Text(
+                        text = "Eigenes Beispiel vorschlagen",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.PRIMARY),
+                        modifier = Modifier.clickable { showSample = true }
+                    )
+                } else {
+                    Text(
+                        text = mission.sampleSovereignReactionDe,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PodcastTranscriptReadyContent(
+    transcript: PublishedTranscript,
+    activeCueIndex: Int,
+    isActive: Boolean,
+    transcriptListState: LazyListState,
+    autoFollow: Boolean,
+    onAutoFollowChanged: (Boolean) -> Unit,
+    wordContextMs: Int,
+    onWordContextSeek: (Int) -> Unit,
+    onWordTapped: (String, String) -> Unit,
+    onSeekToCue: (Int) -> Unit,
+    highlightedWords: List<String>
+) {
+    val palette = LocalVibePalette.current
+    Text(
+        text = transcript.noticeDe,
+        style = MaterialTheme.typography.labelSmall,
+        color = palette.textSecondary
+    )
+    if (activeCueIndex >= 0) {
+        val activeCue = transcript.cues.getOrNull(activeCueIndex)
+        if (activeCue != null) {
+            Column(
+                modifier = Modifier.testTag("podcast_current_phrase"),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                transcript.cues.getOrNull(activeCueIndex - 1)?.let { previous ->
+                    Text(
+                        text = previous.text,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                TappableGermanText(
+                    text = activeCue.text,
+                    onWordTapped = onWordTapped,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = DsArticleTitle,
+                    color = palette.textPrimary,
+                    highlightedWords = highlightedWords
+                )
+                transcript.cues.getOrNull(activeCueIndex + 1)?.let { next ->
+                    Text(
+                        text = next.text,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+
+    val reducedMotion = LocalReducedMotion.current
+    val isDraggingTranscript by transcriptListState.interactionSource.collectIsDraggedAsState()
+    LaunchedEffect(isDraggingTranscript) {
+        if (isDraggingTranscript) onAutoFollowChanged(false)
+    }
+    LaunchedEffect(activeCueIndex, autoFollow, reducedMotion, isActive) {
+        if (autoFollow && isActive && activeCueIndex >= 0) {
+            if (reducedMotion) {
+                transcriptListState.scrollToItem(activeCueIndex)
+            } else {
+                transcriptListState.animateScrollToItem(activeCueIndex)
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End
+    ) {
+        Box(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { onAutoFollowChanged(!autoFollow) }
+                .testTag("podcast_autofollow")
+        ) {
+            DsPill(
+                text = if (autoFollow) "Mitfolgen: an" else "Mitfolgen: aus",
+                mood = if (autoFollow) DsMood.PRIMARY else DsMood.NEUTRAL
+            )
+        }
+    }
+    Text(
+        text = "Tippe ein Wort für Bedeutung, Beispiel und Satzübersetzung.",
+        style = MaterialTheme.typography.labelSmall,
+        color = palette.textSecondary
+    )
+    if (wordContextMs >= 0) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DsPill(
+                text = "Wort bei ${formatMs(wordContextMs)}",
+                mood = DsMood.GOLD,
+                modifier = Modifier.testTag("podcast_word_context")
+            )
+            TextButton(
+                onClick = { onWordContextSeek(wordContextMs) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("podcast_word_context_seek")
+            ) { Text("Zur Stelle") }
+        }
+    }
+    LazyColumn(
+        state = transcriptListState,
+        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
+    ) {
+        itemsIndexed(
+            items = transcript.cues,
+            key = { _, cue -> "${cue.startMs}-${cue.text.hashCode()}" },
+            contentType = { _, _ -> "transcript-cue" }
+        ) { index, cue ->
+            PodcastTranscriptCueRow(
+                cue = cue,
+                index = index,
+                isActiveCue = index == activeCueIndex,
+                onSeekToCue = onSeekToCue,
+                onWordTapped = onWordTapped,
+                highlightedWords = highlightedWords
+            )
+        }
+    }
+}
+
+@Composable
+private fun PodcastTranscriptCueRow(
+    cue: PublishedTranscriptCue,
+    index: Int,
+    isActiveCue: Boolean,
+    onSeekToCue: (Int) -> Unit,
+    onWordTapped: (String, String) -> Unit,
+    highlightedWords: List<String>
+) {
+    val palette = LocalVibePalette.current
+    val startMs = cue.startMs
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
+            .background(
+                if (isActiveCue) {
+                    palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f)
+                } else {
+                    androidx.compose.ui.graphics.Color.Transparent
+                }
+            )
+            .testTag("podcast_cue_$index")
+            .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(top = 8.dp)
+                .size(width = 3.dp, height = 44.dp)
+                .background(
+                    if (isActiveCue) {
+                        palette.accentFor(DsMood.PRIMARY)
+                    } else {
+                        androidx.compose.ui.graphics.Color.Transparent
+                    },
+                    RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp)
+                )
+        )
+        if (startMs != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
+                        .background(palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f))
+                        .clickable(role = Role.Button) { onSeekToCue(startMs.toInt()) }
+                        .semantics {
+                            contentDescription = "An ${formatMs(startMs.toInt())} abspielen"
+                        }
+                        .testTag("podcast_cue_seek_$index")
+                ) {
+                    Text(
+                        text = "▶",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = palette.accentFor(DsMood.PRIMARY)
+                    )
+                }
+                Box(
+                    contentAlignment = Alignment.TopCenter,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(palette.visualStyle.miniRadiusDp.dp))
+                        .clickable(role = Role.Button) { onSeekToCue(startMs.toInt()) }
+                        .padding(horizontal = 4.dp, vertical = 3.dp)
+                ) {
+                    Text(
+                        text = formatMs(startMs.toInt()),
+                        style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+                        color = if (isActiveCue) {
+                            palette.accentFor(DsMood.PRIMARY)
+                        } else {
+                            palette.textSecondary
+                        }
+                    )
+                }
+            }
+        }
+        TappableGermanText(
+            text = cue.text,
+            onWordTapped = onWordTapped,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("podcast_cue_text_$index"),
+            style = if (isActiveCue) {
+                MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+            } else {
+                MaterialTheme.typography.bodyMedium
+            },
+            color = palette.textPrimary,
+            highlightedWords = highlightedWords
         )
     }
 }
