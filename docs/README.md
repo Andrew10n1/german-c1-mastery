@@ -4,7 +4,7 @@
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
 - **[Gradle build cache in CI](changes/2026-12-01-gradle-build-cache-ci.md)**: `--build-cache` is now explicit on every ci.yml gate invocation and `android-quality.yml` gained `setup-gradle` so its builds persist the cache too (1 Dec 2026, Instinct).
-- **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the Kotlin 2.2.10 K2 data-flow analysis of the grown module peaks past the 7 GB RAM of the free GitHub runners; every 1 Dec CI failure is memory/timeout, none is a code failure. Staged complexity reduction is in flight; permanent-fix options are ranked in that note.
+- **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the original failure is Kotlin 2.2.10 K2 data-flow memory pressure. A compiler-stability refactor is now in PR #12, extracting independent builders/projections from `DiagnosticController`; current source-size reduction is documented, but the refactor is not build-verified until Android CI finishes. See [P1 compiler refactor status](changes/2026-12-01-diagnostic-controller-compiler-refactor.md).
 
 ## 30 Nov 2026 status (historical)
 

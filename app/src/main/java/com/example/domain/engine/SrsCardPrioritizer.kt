@@ -1,0 +1,106 @@
+package com.example.domain.engine
+
+import com.example.data.local.LearningObservationEntity
+import com.example.data.local.MistakeLedgerEntity
+import com.example.data.local.SrsCardStateEntity
+import com.example.domain.model.C1VocabCard
+import com.example.domain.vocabulary.VocabularyFrequencyRanker
+import kotlin.math.roundToInt
+
+internal data class SrsCardProjection(
+    val orderedSrs: List<PrioritizedSrsCard>,
+    val dueCount: Int,
+    val reviewDueCount: Int,
+    val newCardsCount: Int
+)
+
+internal fun prioritizeSrsCards(
+    mergedVocab: List<C1VocabCard>,
+    srsStates: List<SrsCardStateEntity>,
+    snapshots: List<PillarDiagnosticSnapshot>,
+    now: Long,
+    vocabularyRanker: VocabularyFrequencyRanker?,
+    learningObservations: List<LearningObservationEntity>,
+    unresolvedMistakes: List<MistakeLedgerEntity>
+): SrsCardProjection {
+        val srsMap = srsStates.associateBy { it.cardId }
+        val pillarSnapMap = snapshots.associateBy { it.pillar }
+
+        val orderedSrs = mergedVocab.map { card ->
+            val st = srsMap[card.id]
+            val snap = pillarSnapMap[card.pillar]
+            val retrievability = PsychometricMathEngine.computeCustomSrsRetrievability(st, now)
+            val retrievabilityPct = (retrievability * 100f).roundToInt().coerceIn(5, 100)
+            val srsUrgency = PsychometricMathEngine.computeCustomSrsUrgency(st, retrievability)
+            val isDue = st == null || st.nextReviewAt <= now || retrievability <= 0.90f
+
+            val pillarRoi = snap?.roiScore ?: 20f
+            val aiBoost = if (card.isAiGenerated) 24f else 0f
+            val vitalBoost = if (snap?.isParetoVital20 == true) 22f else 0f
+            // Frequency backbone: only NEW cards (st == null) get the boost,
+            // so due cards keep outranking introduction candidates.
+            val freqBoost = if (st == null) {
+                vocabularyRanker?.introductionBoost(card.expression) ?: 0f
+            } else 0f
+            // Module 1 is Critical priority: typed collocation cards enter
+            // slightly before other new cards of the same frequency. Total
+            // new-card boost stays below any due card's urgency (48f).
+            val collocationBoost = if (st == null &&
+                card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+            ) 2f else 0f
+            // Due reviews outrank introductions STRUCTURALLY, not by numeric
+            // coincidence: tier 1 is every scheduled card due now, tier 2 the new
+            // introductions (base 38 + frequency <= 8 + collocation 2), tier 3 the
+            // scheduled cards not yet due. Pillar ROI, vital and AI boosts reorder
+            // only within a tier. A pure numeric cap was not enough: adding pillarRoi
+            // to new cards let high-ROI-pillar introductions leapfrog due reviews of
+            // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
+            // exact-48 tie would have kept a new card ahead by list order.
+            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
+            val priority = when {
+                scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+                st == null -> 38f + freqBoost + collocationBoost
+                else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
+            }
+
+            val tag = when {
+                card.isAiGenerated -> "AI Custom ROI"
+                (st?.lapses ?: 0) >= 2 || (st != null && retrievabilityPct < 75) -> "Retention Rescue ($retrievabilityPct% R)"
+                snap?.isParetoVital20 == true -> "80/20 Vital ($retrievabilityPct% R)"
+                st == null -> "High-Yield C1"
+                isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
+                else -> "Stabil ($retrievabilityPct% R)"
+            }
+            val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)
+            PrioritizedSrsCard(
+                card = card,
+                state = st,
+                isDue = isDue,
+                retrievabilityPercent = retrievabilityPct,
+                roiScore = pillarRoi,
+                priorityScore = priority,
+                controllerTag = tag,
+                masteryStage = masteryStage,
+                reviewPriorityTier = com.example.domain.vocabulary.VocabularyMasteryPolicy.reviewTier(
+                    st,
+                    unresolvedMistakes.any { it.sourceItemId == card.id && it.occurrences >= 2 },
+                    st != null && retrievabilityPct < 75 && snap?.isParetoVital20 == true,
+                    now,
+                    masteryStage
+                )
+            )
+        }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
+
+        val dueCount = orderedSrs.count { it.isDue }
+        // Display split (26 Nov 2026): genuinely due reviews (SRS row exists) vs
+        // first-time introductions, so fresh profiles do not surface as overdue.
+        val reviewDueCount = orderedSrs.count { it.isDue && it.state != null }
+        val newCardsCount = orderedSrs.count { it.isDue && it.state == null }
+
+    return SrsCardProjection(
+        orderedSrs = orderedSrs,
+        dueCount = dueCount,
+        reviewDueCount = reviewDueCount,
+        newCardsCount = newCardsCount
+    )
+}

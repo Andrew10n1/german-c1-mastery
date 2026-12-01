@@ -53,14 +53,9 @@ import com.example.domain.model.ErrorArchetype
 import com.example.domain.model.PersonalizationErrorCategory11
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.domain.model.PrioritizedPersonalizedExercise
 import com.example.domain.model.PrioritizedRepoUnit
-import com.example.domain.model.RoadmapStageGroup
-import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.SituationAiFeedback
 import com.example.domain.model.SpontaneousCoachingEvaluation
-import com.example.domain.model.VisualDiagramType
-import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.model.WritingFeedbackCategory
@@ -76,8 +71,6 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.pow
 import java.util.UUID
-import java.security.MessageDigest
-import java.util.Locale
 
 /** Reliability of one multiple-choice tap as evidence (a measurement property, not learner confidence). */
 private const val QUIZ_EVIDENCE_RELIABILITY = 0.5f
@@ -88,118 +81,6 @@ private const val ADAPTIVE_STAGE_REMEDIATE = "REMEDIATE"
 private const val ADAPTIVE_STAGE_TRANSFER = "DELAYED_TRANSFER"
 private const val ADAPTIVE_STAGE_WEEKLY_TRANSFER = "WEEKLY_TRANSFER"
 private const val WEEKLY_TRANSFER_DELAY_HOURS = 168L
-
-private fun normalizePromptText(value: String): String =
-    value.lowercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
-
-private fun quizTemplateVersion(item: C1QuizItem, skill: C1SkillDomain?): String {
-    val canonical = listOf(
-        normalizePromptText(item.promptDe),
-        normalizePromptText(item.contextSnippet),
-        normalizePromptText(item.options[item.correctIndex]),
-        item.options.map(::normalizePromptText).sorted().joinToString("\n")
-    ).joinToString("\n---\n")
-    val fingerprint = MessageDigest.getInstance("SHA-256")
-        .digest(canonical.toByteArray(Charsets.UTF_8))
-        .joinToString("") { byte -> "%02x".format(byte) }
-    return "quiz-${skill?.id?.lowercase(Locale.ROOT) ?: "general"}-v1#template=$fingerprint"
-}
-
-private fun AiGeneratedQuizEntity.toVersionPayload(): String = JSONObject().apply {
-    put("id", id)
-    put("pillarId", pillarId)
-    put("difficulty", difficulty)
-    put("archetypeId", archetypeId)
-    put("promptDe", promptDe)
-    put("contextSnippet", contextSnippet)
-    put("option0", option0)
-    put("option1", option1)
-    put("option2", option2)
-    put("option3", option3)
-    put("correctIndex", correctIndex)
-    put("explanationDe", explanationDe)
-    put("explanationEn", explanationEn)
-    put("trapNote", trapNote)
-    put("createdAt", createdAt)
-    put("remediationTaskId", remediationTaskId)
-    put("remediationStage", remediationStage)
-    put("remediationCycle", remediationCycle)
-    put("assessedSkillId", assessedSkillId)
-    put("sourceResourceTitle", sourceResourceTitle)
-    put("sourceResourceUrl", sourceResourceUrl)
-    put("generatedContentKey", generatedContentKey)
-    put("sourceResourceAccessNote", sourceResourceAccessNote)
-}.toString()
-
-private fun String.toAiGeneratedQuizEntity(): AiGeneratedQuizEntity {
-    val json = JSONObject(this)
-    fun nullableString(key: String): String? =
-        if (!json.has(key) || json.isNull(key)) null else json.getString(key)
-    return AiGeneratedQuizEntity(
-        id = json.getString("id"),
-        pillarId = json.getString("pillarId"),
-        difficulty = json.getInt("difficulty"),
-        archetypeId = json.getString("archetypeId"),
-        promptDe = json.getString("promptDe"),
-        contextSnippet = json.getString("contextSnippet"),
-        option0 = json.getString("option0"),
-        option1 = json.getString("option1"),
-        option2 = json.getString("option2"),
-        option3 = json.getString("option3"),
-        correctIndex = json.getInt("correctIndex"),
-        explanationDe = json.getString("explanationDe"),
-        explanationEn = json.getString("explanationEn"),
-        trapNote = json.getString("trapNote"),
-        createdAt = json.getLong("createdAt"),
-        remediationTaskId = nullableString("remediationTaskId"),
-        remediationStage = nullableString("remediationStage"),
-        remediationCycle = if (json.isNull("remediationCycle")) null else json.getInt("remediationCycle"),
-        assessedSkillId = nullableString("assessedSkillId"),
-        sourceResourceTitle = nullableString("sourceResourceTitle"),
-        sourceResourceUrl = nullableString("sourceResourceUrl"),
-        generatedContentKey = nullableString("generatedContentKey"),
-        sourceResourceAccessNote = nullableString("sourceResourceAccessNote")
-    )
-}
-
-private fun AdaptiveTaskPromptEntity.toVersionPayload(): String = JSONObject()
-    .put("taskId", taskId)
-    .put("stage", stage)
-    .put("cycleNumber", cycleNumber)
-    .put("promptIndex", promptIndex)
-    .put("promptId", promptId)
-    .put("skillId", skillId)
-    .put("titleDe", titleDe)
-    .put("contextDe", contextDe)
-    .put("instructionDe", instructionDe)
-    .put("targetObjectiveDe", targetObjectiveDe)
-    .put("sourceResourceTitle", sourceResourceTitle)
-    .put("sourceResourceUrl", sourceResourceUrl)
-    .put("sourceResourceAccessNote", sourceResourceAccessNote)
-    .put("createdAt", createdAt)
-    .toString()
-
-private fun String.toAdaptiveTaskPromptEntity(): AdaptiveTaskPromptEntity {
-    val json = JSONObject(this)
-    fun nullableString(key: String): String? =
-        if (!json.has(key) || json.isNull(key)) null else json.getString(key)
-    return AdaptiveTaskPromptEntity(
-        taskId = json.getString("taskId"),
-        stage = json.getString("stage"),
-        cycleNumber = json.getInt("cycleNumber"),
-        promptIndex = json.getInt("promptIndex"),
-        promptId = json.getString("promptId"),
-        skillId = json.getString("skillId"),
-        titleDe = json.getString("titleDe"),
-        contextDe = json.getString("contextDe"),
-        instructionDe = json.getString("instructionDe"),
-        targetObjectiveDe = json.getString("targetObjectiveDe"),
-        sourceResourceTitle = nullableString("sourceResourceTitle"),
-        sourceResourceUrl = nullableString("sourceResourceUrl"),
-        sourceResourceAccessNote = nullableString("sourceResourceAccessNote"),
-        createdAt = json.getLong("createdAt")
-    )
-}
 
 typealias AdaptiveDiagnosticController = DiagnosticController
 
@@ -1430,250 +1311,36 @@ class DiagnosticController(
         val aiSlidesByPillar = aiSlides.groupBy { it.pillarId }
         val pillarMap = pillars.associateBy { it.pillarId }
 
-        // Step 1: Kalman Temporal Projection + Bayesian Pareto 80/20 Marginal ROI per Pillar
-        data class RawPillarCalc(
-            val pillar: C1Pillar,
-            val mastery: Float,
-            val sigma: Float,
-            val tier: Int,
-            val roiRaw: Float,
-            val urgency: Float,
-            val attempts: Int,
-            val accuracy: Int,
-            val slidesDone: Int,
-            val unresolvedCount: Int,
-            val aiSlidesCount: Int,
-            val calibrationSweep: CalibrationSweep
+        val pillarProjection = projectPillarDiagnostics(
+            pillars = pillars,
+            pillarMap = pillarMap,
+            mistakesByPillar = mistakesByPillar,
+            aiSlidesByPillar = aiSlidesByPillar,
+            now = now,
+            curriculum = curriculum,
+            selectedTrack = selectedTrack,
+            strategyMode = strategyMode,
+            skillEvidence = skillEvidence
         )
-
-        val rawCalcs = C1Pillar.entries.map { pillar ->
-            val entity = pillarMap[pillar.id]
-            val rawMastery = entity?.masteryScore ?: 52f
-            val rawSigma = entity?.confidenceSigma ?: 22f
-            val lastAt = entity?.lastPracticedAt ?: now
-            val (mastery, sigma) = PsychometricMathEngine.projectTemporalPrior(rawMastery, rawSigma, lastAt, now)
-
-            val tier = PsychometricMathEngine.selectDifficultyTier(
-                mastery = mastery,
-                sigma = sigma,
-                currentTier = entity?.targetDifficultyTier ?: 2
-            )
-                .coerceIn(1, 4)
-            val attempts = entity?.attemptsCount ?: 0
-            val correct = entity?.correctCount ?: 0
-            val slidesDone = entity?.visualSlidesCompleted ?: 0
-            val unresolvedCount = mistakesByPillar[pillar.id]?.size ?: 0
-            val aiSlidesCount = aiSlidesByPillar[pillar.id]?.size ?: 0
-            val daysSince = ((now - lastAt).coerceAtLeast(0L) / 86_400_000f).coerceIn(0f, 14f)
-
-            val baseModule = curriculum.getModuleForPillar(pillar)
-            val estMinutes = baseModule.estimatedMinutes.coerceAtLeast(3).toFloat()
-
-            // Context-Track Relevance Multiplier (aligns pillar ROI with active AMG/911, BVB, or Esslingen focus)
-            val trackAffinity = when (selectedTrack) {
-                ContextTrack.ENGINEERING -> when (pillar) {
-                    C1Pillar.NOMINALISIERUNG, C1Pillar.NOMEN_VERB, C1Pillar.KONJUNKTIV -> 1.18f
-                    else -> 1.0f
-                }
-                ContextTrack.COACHING -> when (pillar) {
-                    C1Pillar.MODALPARTIKELN, C1Pillar.SATZGEFUEGE, C1Pillar.RHETORIK -> 1.18f
-                    else -> 1.0f
-                }
-                ContextTrack.SOCIAL -> when (pillar) {
-                    C1Pillar.MODALPARTIKELN, C1Pillar.SATZGEFUEGE -> 1.20f
-                    else -> 1.0f
-                }
-                ContextTrack.UNIVERSITY -> when (pillar) {
-                    C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.SATZGEFUEGE -> 1.18f
-                    else -> 1.0f
-                }
-                ContextTrack.WORKPLACE -> when (pillar) {
-                    C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.RHETORIK -> 1.18f
-                    else -> 1.0f
-                }
-                ContextTrack.GENERAL -> 1.0f
-            }
-
-            val headroom = (100f - mastery).coerceAtLeast(4f).pow(1.14f)
-            // Upper Confidence Bound (UCB) exploration bonus from Bayesian posterior uncertainty sigma
-            val infoMultiplier = 1f + (sigma / 34f)
-            val mistakeMultiplier = 1f + (unresolvedCount * 0.34f)
-            val roiRaw = ((pillar.examWeight * 100f * headroom * infoMultiplier * mistakeMultiplier * trackAffinity) / (estMinutes * 18f))
-
-            val urgency = headroom * strategyMode.remediationWeight +
-                sigma * 0.92f +
-                pillar.examWeight * 45f +
-                unresolvedCount * 19f +
-                daysSince * 2.2f
-
-            val accuracy = if (attempts > 0) ((correct.toFloat() / attempts) * 100f).roundToInt() else mastery.roundToInt()
-
-            // 3-Point Calibration Sweep: Estimate ability at three difficulty points for IRT calibration
-            val calibrationPoints = listOf(
-                CalibrationPoint(1, PsychometricMathEngine.predictedSuccess(mastery, sigma, 1, false)),
-                CalibrationPoint(2, PsychometricMathEngine.predictedSuccess(mastery, sigma, 2, false)),
-                CalibrationPoint(3, PsychometricMathEngine.predictedSuccess(mastery, sigma, 3, false))
-            )
-            val calibrationSweep = CalibrationSweep(
-                pillar = pillar,
-                points = calibrationPoints,
-                estimatedTheta = PsychometricMathEngine.masteryToTheta(mastery),
-                thetaUncertainty = sigma / 22f,
-                infoAtTheta = PsychometricMathEngine.fisherInformation3Pl(
-                    PsychometricMathEngine.masteryToTheta(mastery),
-                    PsychometricMathEngine.difficultyToDiscrimination(tier, false),
-                    PsychometricMathEngine.difficultyToBeta(tier)
-                ),
-                needsCalibration = sigma > 18.5f && attempts < 5
-            )
-
-            RawPillarCalc(
-                pillar, mastery, sigma, tier, roiRaw, urgency,
-                attempts, accuracy, slidesDone, unresolvedCount, aiSlidesCount,
-                calibrationSweep = calibrationSweep
-            )
-        }.sortedByDescending {
-            if (strategyMode == ControllerStrategyMode.PARETO_80_20) it.roiRaw else it.urgency
-        }
-
-        val totalRoiSum = rawCalcs.sumOf { it.roiRaw.toDouble() }.toFloat().coerceAtLeast(1f)
-        val vitalPillarIds = rawCalcs.take(2).map { it.pillar.id }.toSet()
-
-        val snapshots = rawCalcs.map { raw ->
-            val sharePct = ((raw.roiRaw / totalRoiSum) * 100f).roundToInt().coerceIn(1, 95)
-            val isVital = raw.pillar.id in vitalPillarIds
-            val status = when {
-                isVital && raw.mastery < 82f -> PillarStatusTag.VITAL_80_20
-                raw.sigma > 18.5f && raw.attempts < 3 -> PillarStatusTag.CALIBRATING
-                raw.mastery < 60f || raw.unresolvedCount >= 2 -> PillarStatusTag.CRITICAL_GAP
-                raw.mastery >= 83f && raw.sigma <= 12f -> PillarStatusTag.MASTERED
-                else -> PillarStatusTag.DEVELOPING
-            }
-            PillarDiagnosticSnapshot(
-                pillar = raw.pillar,
-                mastery = raw.mastery,
-                confidenceSigma = raw.sigma,
-                targetDifficultyTier = raw.tier,
-                roiScore = raw.roiRaw,
-                roiSharePercent = sharePct,
-                isParetoVital20 = isVital,
-                urgencyScore = raw.urgency,
-                statusTag = status,
-                attemptsCount = raw.attempts,
-                accuracyPercent = raw.accuracy,
-                visualSlidesCompleted = raw.slidesDone,
-                unresolvedMistakesCount = raw.unresolvedCount,
-                aiSlidesAddedCount = raw.aiSlidesCount,
-                calibrationSweep = raw.calibrationSweep
-            )
-        }
-
-        val vitalShareRaw = snapshots.take(2).sumOf { it.roiSharePercent }
-        val vitalLeveragePercent = max(vitalShareRaw, snapshots.take(3).sumOf { it.roiSharePercent }.coerceAtMost(86))
-
-        val observedSkillScores = skillEvidence
-            .filter { it.skill != C1SkillDomain.TRANSFER && it.assessmentCount > 0 }
-            .mapNotNull { it.averageScorePercent }
-        val observedPillars = snapshots.filter { it.attemptsCount > 0 }
-        val hasScoredSkillEvidence = observedSkillScores.isNotEmpty() || observedPillars.isNotEmpty()
-        val overallIndex = when {
-            observedSkillScores.isNotEmpty() -> observedSkillScores.average().toFloat()
-            observedPillars.isNotEmpty() -> {
-                val totalObservedWeight = observedPillars.sumOf { it.pillar.examWeight.toDouble() }.toFloat()
-                observedPillars.sumOf {
-                    (it.mastery * it.pillar.examWeight).toDouble()
-                }.toFloat() / totalObservedWeight
-            }
-            else -> 52f
-        }.coerceIn(0f, 100f)
-
-        val cefrLevel = if (!hasScoredSkillEvidence) {
-            "Noch nicht eingestuft"
-        } else {
-            when {
-                overallIndex < 42f -> "B2.1 · interne Schätzung"
-                overallIndex < 55f -> "B2.2 · interne Schätzung"
-                overallIndex < 68f -> "C1.1 · interne Schätzung"
-                overallIndex < 82f -> "C1.2 · interne Schätzung"
-                else -> "C1+ · interne Schätzung, nicht zertifiziert"
-            }
-        }
-
-        // Step 2: Custom power-law SRS retrievability & desirable-difficulty ranking
-        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, savedWords)
-        val srsMap = srsStates.associateBy { it.cardId }
-        val pillarSnapMap = snapshots.associateBy { it.pillar }
-
-        val orderedSrs = mergedVocab.map { card ->
-            val st = srsMap[card.id]
-            val snap = pillarSnapMap[card.pillar]
-            val retrievability = PsychometricMathEngine.computeCustomSrsRetrievability(st, now)
-            val retrievabilityPct = (retrievability * 100f).roundToInt().coerceIn(5, 100)
-            val srsUrgency = PsychometricMathEngine.computeCustomSrsUrgency(st, retrievability)
-            val isDue = st == null || st.nextReviewAt <= now || retrievability <= 0.90f
-
-            val pillarRoi = snap?.roiScore ?: 20f
-            val aiBoost = if (card.isAiGenerated) 24f else 0f
-            val vitalBoost = if (snap?.isParetoVital20 == true) 22f else 0f
-            // Frequency backbone: only NEW cards (st == null) get the boost,
-            // so due cards keep outranking introduction candidates.
-            val freqBoost = if (st == null) {
-                vocabularyRanker?.introductionBoost(card.expression) ?: 0f
-            } else 0f
-            // Module 1 is Critical priority: typed collocation cards enter
-            // slightly before other new cards of the same frequency. Total
-            // new-card boost stays below any due card's urgency (48f).
-            val collocationBoost = if (st == null &&
-                card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
-            ) 2f else 0f
-            // Due reviews outrank introductions STRUCTURALLY, not by numeric
-            // coincidence: tier 1 is every scheduled card due now, tier 2 the new
-            // introductions (base 38 + frequency <= 8 + collocation 2), tier 3 the
-            // scheduled cards not yet due. Pillar ROI, vital and AI boosts reorder
-            // only within a tier. A pure numeric cap was not enough: adding pillarRoi
-            // to new cards let high-ROI-pillar introductions leapfrog due reviews of
-            // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
-            // exact-48 tie would have kept a new card ahead by list order.
-            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
-            val priority = when {
-                scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
-                st == null -> 38f + freqBoost + collocationBoost
-                else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
-            }
-
-            val tag = when {
-                card.isAiGenerated -> "AI Custom ROI"
-                (st?.lapses ?: 0) >= 2 || (st != null && retrievabilityPct < 75) -> "Retention Rescue ($retrievabilityPct% R)"
-                snap?.isParetoVital20 == true -> "80/20 Vital ($retrievabilityPct% R)"
-                st == null -> "High-Yield C1"
-                isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
-                else -> "Stabil ($retrievabilityPct% R)"
-            }
-            val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)
-            PrioritizedSrsCard(
-                card = card,
-                state = st,
-                isDue = isDue,
-                retrievabilityPercent = retrievabilityPct,
-                roiScore = pillarRoi,
-                priorityScore = priority,
-                controllerTag = tag,
-                masteryStage = masteryStage,
-                reviewPriorityTier = com.example.domain.vocabulary.VocabularyMasteryPolicy.reviewTier(
-                    st,
-                    unresolvedMistakes.any { it.sourceItemId == card.id && it.occurrences >= 2 },
-                    st != null && retrievabilityPct < 75 && snap?.isParetoVital20 == true,
-                    now,
-                    masteryStage
-                )
-            )
-        }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
-
-        val dueCount = orderedSrs.count { it.isDue }
-        // Display split (26 Nov 2026): genuinely due reviews (SRS row exists) vs
-        // first-time introductions, so fresh profiles do not surface as overdue.
-        val reviewDueCount = orderedSrs.count { it.isDue && it.state != null }
-        val newCardsCount = orderedSrs.count { it.isDue && it.state == null }
+        val snapshots = pillarProjection.snapshots
+        val vitalLeveragePercent = pillarProjection.vitalLeveragePercent
+        val overallIndex = pillarProjection.overallIndex
+        val cefrLevel = pillarProjection.cefrLevel
+        val hasScoredSkillEvidence = pillarProjection.hasScoredSkillEvidence
+        val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, curriculum, geminiService, savedWords)
+        val srsProjection = prioritizeSrsCards(
+            mergedVocab = mergedVocab,
+            srsStates = srsStates,
+            snapshots = snapshots,
+            now = now,
+            vocabularyRanker = vocabularyRanker,
+            learningObservations = learningObservations,
+            unresolvedMistakes = unresolvedMistakes
+        )
+        val orderedSrs = srsProjection.orderedSrs
+        val dueCount = srsProjection.dueCount
+        val reviewDueCount = srsProjection.reviewDueCount
+        val newCardsCount = srsProjection.newCardsCount
 
         // Step 3: Multi-Signal Drift-Diffusion Cognitive Load & Precision Diagnostics
         val trackedRetrievabilities = srsStates.map { PsychometricMathEngine.computeCustomSrsRetrievability(it, now) }
@@ -1683,52 +1350,13 @@ class DiagnosticController(
             srsRetrievabilities = trackedRetrievabilities
         )
 
-        // Step 4: Enrich Visual Modules with AI-Synthesized Slides & Pruned Filter
-        val orderedModules = snapshots.mapIndexed { index, snap ->
-            val enrichedModule = buildEnrichedModule(snap.pillar, aiSlidesByPillar[snap.pillar.id].orEmpty(), prunedIdSet, snap.attemptsCount)
-            val badge = when {
-                snap.isParetoVital20 -> "80/20 VITAL ROI"
-                snap.unresolvedMistakesCount > 0 -> "FIX ${snap.unresolvedMistakesCount} MISTAKES"
-                snap.aiSlidesAddedCount > 0 -> "AI ADAPTED"
-                snap.statusTag == PillarStatusTag.MASTERED -> "MASTERED (LOW ROI)"
-                else -> "TIER L${snap.targetDifficultyTier}"
-            }
-            val reason = buildString {
-                append("ROI ${snap.roiScore.roundToInt()} pts · Tier L${snap.targetDifficultyTier}/4 · ")
-                if (snap.unresolvedMistakesCount > 0) {
-                    append("${snap.unresolvedMistakesCount} active mistake(s) queued.")
-                } else if (snap.isParetoVital20) {
-                    append("Captures ${snap.roiSharePercent}% of immediate C1 exam upside.")
-                } else {
-                    append("Mastery ${snap.mastery.roundToInt()}% (±${snap.confidenceSigma.roundToInt()}%).")
-                }
-                // Surface the EVPM feedback loop to the learner: when calibration has
-                // enough evidence that a beat type over- or under-delivers, say so
-                // instead of keeping the multiplier invisible. A module is drilled
-                // through production beats, so its note uses the strongest deviation
-                // among the calibrated beat types.
-                val beatMultipliers = evpmCalibration.multipliersByBeatType
-                val multiplier = beatMultipliers.entries
-                    .maxByOrNull { kotlin.math.abs(it.value - 1f) }?.value
-                if (multiplier != null && multiplier >= 1.1f) {
-                    append(" · This drill type beats its prediction — rising in your plan.")
-                } else if (multiplier != null && multiplier <= 0.9f) {
-                    append(" · Underperforming vs. prediction — re-priced, not dropped.")
-                }
-            }
-            PrioritizedModule(
-                module = enrichedModule,
-                masteryPercent = snap.mastery.roundToInt(),
-                targetDifficultyTier = snap.targetDifficultyTier,
-                roiScore = snap.roiScore,
-                isParetoVital20 = snap.isParetoVital20,
-                priorityRank = index + 1,
-                badgeLabel = badge,
-                controllerReason = reason,
-                slidesCompleted = snap.visualSlidesCompleted,
-                aiSlidesCount = snap.aiSlidesAddedCount
-            )
-        }
+        val orderedModules = prioritizeVisualModules(
+            snapshots = snapshots,
+            aiSlidesByPillar = aiSlidesByPillar,
+            prunedIdSet = prunedIdSet,
+            evpmBeatMultipliers = evpmCalibration.multipliersByBeatType,
+            curriculum = curriculum
+        )
 
         val minutesSaved = prunedItems.sumOf { it.minutesSaved }
         val totalAiAdded = aiSlides.size + aiVocab.size + aiQuiz.size
@@ -1743,124 +1371,26 @@ class DiagnosticController(
             headlineSummary = "Focusing on ${snapshots[0].pillar.shortLabel} & ${snapshots[1].pillar.shortLabel} drives $vitalLeveragePercent% of your next C1 score jump."
         )
 
-        // Step 5: Dynamic Reordering of 28 Repo Units by Bayesian Pillar ROI, Mistakes & Track
-        val progressMap = unitProgress.associateBy { it.unitId }
-        val rawRepoUnits = curriculum.getAllRepoUnits().map { repoUnit ->
-            val pSnap = pillarSnapMap[repoUnit.mappedPillar]
-            val prog = progressMap[repoUnit.id]
-            val stepsCount = listOfNotNull(
-                prog?.visualDone?.takeIf { it },
-                prog?.puzzleDone?.takeIf { it },
-                prog?.bookDone?.takeIf { it },
-                prog?.situationDone?.takeIf { it }
-            ).size
-            val hasScoredEvidence = pSnap?.attemptsCount?.let { it > 0 } == true
-            val unitMastery = if (hasScoredEvidence) pSnap?.mastery ?: 0f else 0f
-            val stageWeight = when (repoUnit.stage) {
-                1, 2, 3 -> 1.28f
-                4, 5 -> 1.16f
-                else -> 0.94f
-            }
-            val incompleteSteps = 4 - stepsCount
-            val mistakeBoost = (pSnap?.unresolvedMistakesCount ?: 0) * 14f
-            val vitalBoost = if (pSnap?.isParetoVital20 == true) 20f else 0f
-            val sigmaExploreBoost = (pSnap?.confidenceSigma ?: 15f) * 0.45f
-            val unitRoi = ((100f - unitMastery).coerceAtLeast(5f) * stageWeight * (0.75f + incompleteSteps * 0.16f)) +
-                vitalBoost + mistakeBoost + sigmaExploreBoost
-            Triple(repoUnit, prog to stepsCount, unitMastery.roundToInt() to unitRoi)
-        }
+        val repoUnitProjection = projectRepoUnits(
+            unitProgress = unitProgress,
+            pillarSnapMap = pillarSnapMap,
+            curriculum = curriculum
+        )
+        val progressMap = repoUnitProjection.progressMap
+        val allPrioritizedRepoUnits = repoUnitProjection.allPrioritizedRepoUnits
+        val stagesRoadmap = repoUnitProjection.stagesRoadmap
+        val sortedRepoUnits = repoUnitProjection.sortedRepoUnits
+        val topVitalRepoUnit = repoUnitProjection.topVitalRepoUnit
 
-        val vitalUnitIds = rawRepoUnits
-            .sortedByDescending { it.third.second }
-            .take(6)
-            .map { it.first.id }
-            .toSet()
-
-        val allPrioritizedRepoUnits = rawRepoUnits.map { (u, progPair, scorePair) ->
-            val (prog, stepsDone) = progPair
-            val (masteryPct, roi) = scorePair
-            val hasScoredEvidence = pillarSnapMap[u.mappedPillar]?.attemptsCount?.let { it > 0 } == true
-            val isVital = u.id in vitalUnitIds && masteryPct < 85
-            val tier = pillarSnapMap[u.mappedPillar]?.targetDifficultyTier ?: 2
-            val badge = when {
-                stepsDone >= 4 -> "ABGESCHLOSSEN"
-                hasScoredEvidence && masteryPct >= 85 -> "STÄRKE BELEGT"
-                isVital -> "80/20 VITAL"
-                stepsDone > 0 -> "$stepsDone/4 AKTIV"
-                else -> u.bookBridge?.shortBookBadge ?: "STUFE ${u.stage}"
-            }
-            PrioritizedRepoUnit(
-                unit = u,
-                masteryPercent = masteryPct,
-                roiScore = roi,
-                isParetoVital20 = isVital,
-                targetDifficultyTier = tier,
-                visualDone = prog?.visualDone == true,
-                puzzleDone = prog?.puzzleDone == true,
-                bookDone = prog?.bookDone == true,
-                situationDone = prog?.situationDone == true,
-                completedStepsCount = stepsDone,
-                statusBadge = badge,
-                hasScoredEvidence = hasScoredEvidence
-            )
-        }
-
-        val stagesList = curriculum.getStages()
-        val stagesRoadmap = stagesList.mapIndexed { stageIdx, stageTitle ->
-            val stageUnits = allPrioritizedRepoUnits.filter { it.unit.stage == stageIdx }
-            val scoredStageUnits = stageUnits.filter { it.hasScoredEvidence }
-            RoadmapStageGroup(
-                stageIndex = stageIdx,
-                stageTitle = stageTitle,
-                averageMasteryPercent = scoredStageUnits.map { it.masteryPercent }.average().takeIf { it.isFinite() }
-                    ?.roundToInt() ?: 0,
-                hasVital20Unit = stageUnits.any { it.isParetoVital20 },
-                units = stageUnits,
-                hasScoredEvidence = scoredStageUnits.isNotEmpty()
-            )
-        }
-
-        val sortedRepoUnits = allPrioritizedRepoUnits.sortedByDescending { it.roiScore }
-        val topVitalRepoUnit = sortedRepoUnits.firstOrNull()
-
-        // Step 6: Precision-Ranked Personalized Scenarios (AMG / 911 / BVB / Esslingen)
         val personalizedLib = curriculum.getPersonalizedLibrary()
-        val familyMap = personalizedLib.scenarioFamilies.associateBy { it.id }
-        val prioritizedPersonalized = personalizedLib.exercises.map { ex ->
-            val prog = progressMap[ex.id]
-            val blindDone = prog?.visualDone == true
-            val speakDone = prog?.situationDone == true
-            val transferDone = prog?.puzzleDone == true
-            val doneCount = listOf(blindDone, speakDone, transferDone).count { it }
-            val exSnap = pillarSnapMap[ex.mappedPillar]
-
-            val skillWeight = when (ex.skill) {
-                "NATURAL_LISTENING" -> 35f
-                "SPONTANEOUS_SPEAKING" -> if (rawPrecisionTelemetry.translationRiskDetected) 42f else 33f
-                "SITUATIONAL_PRAGMATICS" -> 30f
-                "COLLOCATIONS_PARTICLES" -> 26f
-                "ENGINEERING_COMMUNICATION" -> if (selectedTrack == ContextTrack.ENGINEERING) 40f else 24f
-                "FOOTBALL_COACHING" -> if (selectedTrack == ContextTrack.COACHING) 40f else 24f
-                else -> 20f
-            }
-            val trackMatchBoost = if (ex.mappedContextTrack == selectedTrack) 22f else 0f
-            val incompleteBoost = (3 - doneCount) * 15f
-            val pillarGapBoost = ((100f - (exSnap?.mastery ?: 55f)) * 0.28f)
-            val mistakeMatchBoost = if (unresolvedMistakes.any { m ->
-                    m.pillarId == ex.mappedPillar.id ||
-                        ex.errorClassifications.any { it.startsWith(m.contextSnippet.substringBefore(":"), ignoreCase = true) }
-                }
-            ) 24f else 0f
-
-            PrioritizedPersonalizedExercise(
-                exercise = ex,
-                familyTitle = familyMap[ex.scenarioFamilyId]?.title ?: ex.subskill,
-                priorityScore = skillWeight + trackMatchBoost + incompleteBoost + pillarGapBoost + mistakeMatchBoost,
-                blindListeningDone = blindDone,
-                spontaneousSpeakingDone = speakDone,
-                transferDone = transferDone
-            )
-        }.sortedByDescending { it.priorityScore }
+        val prioritizedPersonalized = prioritizePersonalizedExercises(
+            library = personalizedLib,
+            progressMap = progressMap,
+            pillarSnapMap = pillarSnapMap,
+            translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
+            selectedTrack = selectedTrack,
+            unresolvedMistakes = unresolvedMistakes
+        )
 
         val directive = synthesizeDirective(
             calibrated = config.diagnosticCalibrated,
@@ -1877,38 +1407,14 @@ class DiagnosticController(
             overallIndex = overallIndex
         )
 
-        // Separate Functional C1 (Listening, Spontaneous Automaticity, Pragmatics) vs. Goethe Exam C1
-        val functionalSkillScores = skillEvidence
-            .filter {
-                it.skill in setOf(C1SkillDomain.LISTENING, C1SkillDomain.SPEAKING, C1SkillDomain.PRAGMATICS) &&
-                    it.assessmentCount > 0
-            }
-            .mapNotNull { it.averageScorePercent }
-            .map { it.toFloat() }
-        val functionalPillarScores = listOf(C1Pillar.MODALPARTIKELN, C1Pillar.SATZGEFUEGE, C1Pillar.NOMEN_VERB)
-            .mapNotNull { pillar ->
-                pillarSnapMap[pillar]?.takeIf { it.attemptsCount > 0 }?.mastery
-            }
-        val functionalEvidenceScores = functionalSkillScores.ifEmpty { functionalPillarScores }
-        val hasFunctionalReadinessEvidence = functionalEvidenceScores.isNotEmpty()
-        val functionalReadiness = (functionalEvidenceScores.takeIf { it.isNotEmpty() }?.average() ?: 0.0)
-            .roundToInt().coerceIn(0, 100)
-
-        val examSkillScores = skillEvidence
-            .filter {
-                it.skill in setOf(C1SkillDomain.GRAMMAR, C1SkillDomain.VOCABULARY, C1SkillDomain.READING, C1SkillDomain.WRITING) &&
-                    it.assessmentCount > 0
-            }
-            .mapNotNull { it.averageScorePercent }
-            .map { it.toFloat() }
-        val examPillarScores = listOf(C1Pillar.NOMINALISIERUNG, C1Pillar.KONJUNKTIV, C1Pillar.RHETORIK)
-            .mapNotNull { pillar ->
-                pillarSnapMap[pillar]?.takeIf { it.attemptsCount > 0 }?.mastery
-            }
-        val examEvidenceScores = examSkillScores.ifEmpty { examPillarScores }
-        val hasExamReadinessEvidence = examEvidenceScores.isNotEmpty()
-        val readiness = (examEvidenceScores.takeIf { it.isNotEmpty() }?.average() ?: 0.0)
-            .roundToInt().coerceIn(0, 100)
+        val readinessProjection = projectReadiness(
+            skillEvidence = skillEvidence,
+            pillarSnapMap = pillarSnapMap
+        )
+        val functionalReadiness = readinessProjection.functionalReadiness
+        val hasFunctionalReadinessEvidence = readinessProjection.hasFunctionalReadinessEvidence
+        val readiness = readinessProjection.readiness
+        val hasExamReadinessEvidence = readinessProjection.hasExamReadinessEvidence
 
         // Step 7: State-of-the-Art EVPM Stint Sequence Optimizer & Content Adapter
         val activeQuizSync = buildActiveQuizListSync(aiQuiz, prunedIdSet)
@@ -2011,86 +1517,33 @@ class DiagnosticController(
 
         val topBeat = stintPlan.orderedBeats.firstOrNull()
         val topVitalSnap = snapshots.first()
-        val decisionFeed = buildList {
-            add(
-                ControllerDecisionEvent(
-                    titleDe = if (commanderOverride.commanderEnabled) "Commander-Steuerung aktiv" else "Sektor-1 Sieger (EV/min)",
-                    detailDe = stintPlan.decisionHeadlineDe,
-                    metricBadge = "${topBeat?.evPerMinute?.roundToInt() ?: 18} EV/m",
-                    isOverride = commanderOverride.commanderEnabled
-                )
-            )
-            add(
-                ControllerDecisionEvent(
-                    titleDe = "Antwortzeit-Evidenz",
-                    detailDe = finalPrecisionTelemetry.medianResponseSeconds?.let { median ->
-                        if (finalPrecisionTelemetry.translationRiskDetected) {
-                            "Median ${median}s; lange Antwortzeiten erkannt. Übersetzung ist nur eine mögliche Erklärung."
-                        } else {
-                            "Median ${median}s aus bewerteten Quizantworten."
-                        }
-                    } ?: "Noch keine bewerteten Quizantworten für eine Antwortzeit-Auswertung.",
-                    metricBadge = finalPrecisionTelemetry.automaticityIndexPercent?.let { "$it% RT-Index" } ?: "Keine Daten"
-                )
-            )
-            add(
-                ControllerDecisionEvent(
-                    titleDe = "Lokaler SRS-Gedächtnisanker",
-                    detailDe = finalPrecisionTelemetry.meanRetrievabilityPercent?.let {
-                        "$dueCount Satzrahmen unter 90%-Abruf-Schwelle (Ø $it% R)."
-                    } ?: "Noch keine SRS-Karten bewertet.",
-                    metricBadge = "$dueCount fällig"
-                )
-            )
-            add(
-                ControllerDecisionEvent(
-                    titleDe = "Fehlerspeicher & 80/20 Filter",
-                    detailDe = if (unresolvedMistakes.isNotEmpty()) {
-                        "${unresolvedMistakes.size} aktive Fehler priorisiert · ${prunedItems.size} leichte Items gefiltert."
-                    } else {
-                        "0 akute Fehler · ${prunedItems.size} leichte Items entfernt (${minutesSaved}m gespart)."
-                    },
-                    metricBadge = if (unresolvedMistakes.isNotEmpty()) "${unresolvedMistakes.size} Repair" else "${minutesSaved}m+"
-                )
-            )
-            add(
-                ControllerDecisionEvent(
-                    titleDe = "Lebenswelt-Rotation",
-                    detailDe = if (isAutoRotateTrack) {
-                        "Auto-Rotation aktiv: aktuell ${selectedTrack.shortLabel} — rotiert automatisch pro Session zwischen Alltag, AMG/911, Esslingen & BVB."
-                    } else {
-                        "Manuell fixiert auf ${selectedTrack.shortLabel} (jederzeit auf Auto zurückstellbar)."
-                    },
-                    metricBadge = if (isAutoRotateTrack) "AUTO" else "PIN"
-                )
-            )
-        }
+        val decisionFeed = buildControllerDecisionFeed(
+            commanderEnabled = commanderOverride.commanderEnabled,
+            decisionHeadlineDe = stintPlan.decisionHeadlineDe,
+            topBeatEvPerMinute = topBeat?.evPerMinute,
+            finalPrecisionTelemetry = finalPrecisionTelemetry,
+            dueCount = dueCount,
+            unresolvedMistakes = unresolvedMistakes,
+            prunedItems = prunedItems,
+            minutesSaved = minutesSaved,
+            isAutoRotateTrack = isAutoRotateTrack,
+            selectedTrack = selectedTrack
+        )
 
-        val briefing = buildString {
-            append("Functional C1: $functionalReadiness% | Goethe Exam C1: $readiness% ($cefrLevel). ")
-            append("Posterior precision: ${finalPrecisionTelemetry.diagnosticPrecisionPercent}% | ")
-            append("Response-time index: ${finalPrecisionTelemetry.automaticityIndexPercent?.let { "$it% (median ${finalPrecisionTelemetry.medianResponseSeconds}s)" } ?: "not available"}. ")
-            if (finalPrecisionTelemetry.translationRiskDetected) {
-                append("Long response time observed (>12.5s; translation is only a possibility) -> Prioritize rapid German sentence-frame practice. ")
-            }
-            val trackModeTag = if (isAutoRotateTrack) "Auto-Rotation" else "Manual Lock"
-            append("Track [$trackModeTag]: ${selectedTrack.titleDe} (Mercedes-AMG Powertrain / Porsche 911 / BVB 09 & SV 1845 Esslingen). ")
-            if (unresolvedMistakes.isNotEmpty()) {
-                append("Active Mistakes (${unresolvedMistakes.size}): ")
-                append(unresolvedMistakes.take(3).joinToString("; ") { "'${it.wrongChoice}' -> '${it.correctForm}'" })
-                append(". ")
-            }
-            append("Skill evidence: ")
-            append(skillEvidence.joinToString("; ") { item ->
-                "${item.skill.id}=${item.averageScorePercent?.let { "$it% (${item.assessmentCount})" } ?: "no scored evidence"}"
-            })
-            remediationPlan?.let { plan ->
-                append(". Remediation objective [${plan.skill.id}]: ${plan.objectiveDe}; ")
-                append("constraint=${plan.taskConstraintDe}; success=${plan.successCriteriaDe}; ")
-                append("retry=${plan.retryRuleDe}; delayed transfer=${plan.delayedTransferTaskDe}. ")
-            }
-            append("Pruned Low-ROI Items: ${prunedItems.size} (${minutesSaved}m saved).")
-        }
+        val briefing = buildDiagnosticBriefing(
+            functionalReadiness = functionalReadiness,
+            readiness = readiness,
+            cefrLevel = cefrLevel,
+            finalPrecisionTelemetry = finalPrecisionTelemetry,
+            selectedTrack = selectedTrack,
+            isAutoRotateTrack = isAutoRotateTrack,
+            unresolvedMistakes = unresolvedMistakes,
+            skillEvidence = skillEvidence,
+            remediationPlan = remediationPlan,
+            prunedItems = prunedItems,
+            minutesSaved = minutesSaved
+        )
+
 
         return MasterControlState(
             overallC1Index = overallIndex,
@@ -4846,33 +4299,6 @@ recordControllerDecision(
         )
     }
 
-    private fun buildAdjustmentNotes(
-        sessionAcc: Int?,
-        stintLogs: List<DiagnosticSessionLogEntity>,
-        comparableChange: Int?,
-        retentionObservations: List<LearningObservationEntity>,
-        transferObservations: List<LearningObservationEntity>
-    ): List<String> = buildList {
-        if (sessionAcc != null) {
-            add("Sitzungsgenauigkeit $sessionAcc% aus ${stintLogs.size} bewerteten Quizantworten.")
-        }
-        if (comparableChange != null) {
-            add(
-                "Vergleichbare Leistung ${if (comparableChange >= 0) "+" else ""}$comparableChange Punkte; " +
-                    "dies ist ein Leistungs-, kein dauerhafter Masterynachweis."
-            )
-        }
-        if (retentionObservations.isNotEmpty()) {
-            add("Langzeitabruf: ${retentionObservations.size} bewertete Wiederholungen.")
-        }
-        if (transferObservations.isNotEmpty()) {
-            add("Transfer: ${transferObservations.size} bewertete Produktionsaufgaben.")
-        }
-        if (isEmpty()) {
-            add("Keine bewerteten Ergebnisse in dieser Sitzung; keine Kompetenzsteigerung abgeleitet.")
-        }
-    }
-
     private data class StrategyModeOutcome(
         val prevMode: ControllerStrategyMode,
         val nextMode: ControllerStrategyMode,
@@ -4938,46 +4364,6 @@ recordControllerDecision(
             )
         }
         return StrategyModeOutcome(prevMode, nextMode, unresolvedCount)
-    }
-
-    private fun buildAdaptationRationaleDe(
-        completedSectorsCount: Int,
-        sessionAcc: Int?,
-        medianSec: Float?,
-        scoredObservations: List<LearningObservationEntity>,
-        prevMode: ControllerStrategyMode,
-        nextMode: ControllerStrategyMode,
-        focusPillar: String,
-        unresolvedCount: Int,
-        nextControlState: MasterControlState
-    ): String = buildString {
-        append("$completedSectorsCount Trainingsschritte abgeschlossen. ")
-        if (sessionAcc != null && medianSec != null) {
-            append("$sessionAcc% Quizgenauigkeit bei ${medianSec}s medianer Antwortzeit. ")
-        } else {
-            append("Keine bewerteten Quizantworten in dieser Sitzung. ")
-        }
-        if (scoredObservations.isEmpty()) {
-            append("Es liegen keine gültigen Bewertungen vor; der Controller schreibt daher keinen Lernzuwachs gut. ")
-        } else {
-            append("${scoredObservations.size} gültige bewertete Ergebnisse fließen in die nächste Planung ein. ")
-        }
-        if (nextMode != prevMode) {
-            append("Strategiewechsel: ${prevMode.title} → ${nextMode.title}. ")
-        }
-        if (medianSec != null && medianSec > 12.5f) {
-            append("Lange Antwortzeit beobachtet → nächste Übungsphase mit kurzen, direkten Abrufaufgaben priorisiert. ")
-        } else if (sessionAcc != null && sessionAcc >= 84) {
-            append("Hohe Antwortgenauigkeit in bewerteten Aufgaben → Fokus auf $focusPillar beibehalten. ")
-        }
-        if (unresolvedCount > 0) {
-            append("$unresolvedCount offene Fehler werden als nächstes in Sektor 1 repariert. ")
-        } else {
-            append("Nächster Zyklus priorisiert $focusPillar + frischen Fach-/Alltags-Podcast. ")
-        }
-        if (nextControlState.isAutoRotateTrack) {
-            append("Kontext rotiert automatisch weiter zu: ${nextControlState.selectedContextTrack.shortLabel}.")
-        }
     }
 
     // AI Coach Debrief: built only from this session's real scored observations. Skills with
@@ -5096,170 +4482,6 @@ recordControllerDecision(
     suspend fun deleteAllLearnerData() {
         dao.deleteAllLearnerData()
         ensureInitialized()
-    }
-
-    private fun buildActiveVocabList(
-        aiVocab: List<AiGeneratedVocabEntity>,
-        prunedIds: Set<String>,
-        savedWords: List<SavedWordSenseEntity> = emptyList()
-    ): List<C1VocabCard> {
-        val dynamic = aiVocab.mapNotNull { entity ->
-            val pillar = C1Pillar.entries.find { it.id == entity.pillarId } ?: return@mapNotNull null
-            val diagram = runCatching { VisualDiagramType.valueOf(entity.diagramTypeName) }
-                .getOrElse { geminiService.diagramForPillar(pillar) }
-            C1VocabCard(
-                id = entity.id,
-                pillar = pillar,
-                expression = entity.expression,
-                grammarTag = entity.grammarTag,
-                register = entity.register,
-                meaningEn = entity.meaningEn,
-                exampleDe = entity.exampleDe,
-                trapWarning = entity.trapWarning,
-                visualHint = entity.visualHint,
-                diagramType = diagram,
-                isAiGenerated = true
-            )
-        }
-        // Saved personal vocabulary joins the same queue (item 23): its cards share
-        // the saved-word SRS state and can never collide with curriculum or AI ids.
-        val savedCards = SavedWordSessionInjection.practiceCards(savedWords)
-        val active = (dynamic + savedCards + curriculum.getAllVocabCards()).filterNot { it.id in prunedIds }
-        return active.ifEmpty { curriculum.getAllVocabCards() }
-    }
-
-    private fun buildEnrichedModule(
-        pillar: C1Pillar,
-        aiSlides: List<AiGeneratedSlideEntity>,
-        prunedIds: Set<String>,
-        snapshotVisits: Int = 0
-    ): VisualLessonModule {
-        // WS08: rotate through every module mapped to this pillar (nominalisierung, relativsatz,
-        // passiv, adjektiv, …) instead of always resolving the first, so each grammar topic
-        // actually reaches the session queue across days. The rotated module owns the slides:
-        // rotating only the shell kept serving the first module's content.
-        val pillarModules = curriculum.getModulesForPillar(pillar)
-        val base = if (pillarModules.size > 1) pillarModules[snapshotVisits % pillarModules.size]
-        else curriculum.getModuleForPillar(pillar)
-        val keptBaseSlides = base.slides.filterNot { it.id in prunedIds }.ifEmpty { base.slides }
-        val convertedAi = aiSlides.mapIndexed { idx, entity ->
-            val diagram = runCatching { VisualDiagramType.valueOf(entity.diagramTypeName) }
-                .getOrElse { base.keyVisualDiagram }
-            VisualSlide(
-                id = entity.id,
-                pillar = pillar,
-                slideIndex = keptBaseSlides.size + idx + 1,
-                totalSlides = keptBaseSlides.size + aiSlides.size,
-                headline = entity.headline,
-                subheadline = entity.subheadline,
-                diagramType = diagram,
-                formulaBefore = entity.formulaBefore,
-                formulaAfter = entity.formulaAfter,
-                highlightRule = entity.highlightRule,
-                keyInsight = entity.keyInsight,
-                microExampleDe = entity.microExampleDe,
-                microExampleGloss = entity.microExampleGloss,
-                commonTrap = entity.commonTrap,
-                checkpoint = null,
-                isAiSynthesized = true
-            )
-        }
-        val allSlides = (keptBaseSlides + convertedAi).mapIndexed { i, sl ->
-            sl.copy(slideIndex = i + 1, totalSlides = keptBaseSlides.size + convertedAi.size)
-        }
-        return base.copy(slides = allSlides)
-    }
-
-    private fun synthesizeDirective(
-        calibrated: Boolean,
-        snapshots: List<PillarDiagnosticSnapshot>,
-        orderedModules: List<PrioritizedModule>,
-        topRepoUnit: PrioritizedRepoUnit?,
-        topPersonalized: PrioritizedPersonalizedExercise?,
-        selectedTrack: ContextTrack,
-        unresolvedMistakes: List<MistakeLedgerEntity>,
-        dominantError: ErrorArchetype?,
-        cognitiveLoad: CognitiveLoadLevel,
-        strategyMode: ControllerStrategyMode,
-        dueCount: Int,
-        overallIndex: Float
-    ): ControllerDirective {
-        val topVital = snapshots.first()
-        val targetModId = orderedModules.firstOrNull { it.module.pillar == topVital.pillar }?.module?.id
-        val roiTag = "ROI +${topVital.roiScore.roundToInt()} pts · Tier L${topVital.targetDifficultyTier}"
-
-        if (unresolvedMistakes.size >= 2) {
-            val topMistakePillar = C1Pillar.entries.find { it.id == unresolvedMistakes.first().pillarId } ?: topVital.pillar
-            return ControllerDirective(
-                actionType = DirectiveActionType.FIX_CRITICAL_MISTAKES,
-                headline = "Surgical Repair: ${unresolvedMistakes.size} Active Mistakes",
-                rationale = "Fixing logged errors (${dominantError?.shortCode ?: "Register/Kasus"}) delivers 3.4× higher C1 ROI than passive reading.",
-                badgeText = "MISTAKE REPAIR",
-                roiBadgeText = "3.4× EXAM ROI",
-                targetPillar = topMistakePillar,
-                targetModuleId = targetModId,
-                targetRepoUnitId = topRepoUnit?.unit?.id,
-                estimatedMinutes = 3
-            )
-        }
-
-        if (topRepoUnit != null && topRepoUnit.completedStepsCount < 3) {
-            val bookBadge = topRepoUnit.unit.bookBridge?.shortBookBadge ?: "Stufe ${topRepoUnit.unit.stage}"
-            val ctxGoal = topRepoUnit.unit.contexts[selectedTrack].orEmpty()
-            return ControllerDirective(
-                actionType = DirectiveActionType.LAUNCH_REPO_UNIT,
-                headline = topRepoUnit.unit.title,
-                rationale = "[$bookBadge · ${selectedTrack.shortLabel}] $ctxGoal",
-                badgeText = "80/20 VITAL UNIT",
-                roiBadgeText = roiTag,
-                targetPillar = topRepoUnit.unit.mappedPillar,
-                targetModuleId = targetModId,
-                targetRepoUnitId = topRepoUnit.unit.id,
-                targetPersonalizedId = topPersonalized?.exercise?.id,
-                estimatedMinutes = 5
-            )
-        }
-
-        if (topPersonalized != null && (!topPersonalized.blindListeningDone || !topPersonalized.spontaneousSpeakingDone)) {
-            return ControllerDirective(
-                actionType = DirectiveActionType.LAUNCH_PERSONALIZED_LAB,
-                headline = topPersonalized.exercise.title,
-                rationale = topPersonalized.exercise.learningObjective,
-                badgeText = "VISUAL C1 LAB · ${topPersonalized.exercise.difficulty}",
-                roiBadgeText = "BLIND AUDIO + SPONTAN",
-                targetPillar = topPersonalized.exercise.mappedPillar,
-                targetModuleId = targetModId,
-                targetRepoUnitId = topRepoUnit?.unit?.id,
-                targetPersonalizedId = topPersonalized.exercise.id,
-                estimatedMinutes = 5
-            )
-        }
-
-        if (strategyMode == ControllerStrategyMode.EXAM_SPRINT || overallIndex >= 68f) {
-            return ControllerDirective(
-                actionType = DirectiveActionType.LAUNCH_SITUATIONS_SIMULATOR,
-                headline = "Situations-Training & Gegenwind",
-                rationale = "Train spontaneous C1 reactions under unexpected interruptions (${selectedTrack.shortLabel}).",
-                badgeText = "LIVE SITUATION",
-                roiBadgeText = roiTag,
-                targetPillar = C1Pillar.MODALPARTIKELN,
-                targetModuleId = targetModId,
-                targetRepoUnitId = topRepoUnit?.unit?.id,
-                estimatedMinutes = 5
-            )
-        }
-
-        return ControllerDirective(
-            actionType = DirectiveActionType.LAUNCH_TARGETED_DRILL,
-            headline = "80/20 High-ROI Drill: ${topVital.pillar.shortLabel}",
-            rationale = "Calibrated to Tier L${topVital.targetDifficultyTier}/4 (${topVital.roiSharePercent}% of total C1 upside).",
-            badgeText = "PARETO CAT",
-            roiBadgeText = roiTag,
-            targetPillar = topVital.pillar,
-            targetModuleId = targetModId,
-            targetRepoUnitId = topRepoUnit?.unit?.id,
-            estimatedMinutes = 4
-        )
     }
 
     private suspend fun updateDailyActivity(
