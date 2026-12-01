@@ -185,7 +185,7 @@ fun ExploreScreen(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onSaveTappedWord: () -> Unit = {},
     onDismissWordSheet: () -> Unit = {},
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState? = null,
     onTranslateSentence: () -> Unit = {},
     onSpeakWord: ((String) -> Unit)? = null,
     /** Resource selected in Bibliothek; opened once after Entdecken is composed. */
@@ -677,7 +677,7 @@ private fun ResourceStudyCard(
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState? = null,
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onOpenOriginal: () -> Unit,

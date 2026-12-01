@@ -657,7 +657,7 @@ fun ArticleReaderOverlay(
     onWordTapped: (String, String, String, String?) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState? = null,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState? = null,
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onClose: () -> Unit,
@@ -1343,7 +1343,7 @@ private fun DrawerWortschatzSection(
 private fun DrawerSatzSection(
     lastWord: String?,
     lastSentence: String?,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState?,
     onTranslateSentence: (() -> Unit)?,
     onWordTapped: (String, String) -> Unit,
     palette: VibePalette
@@ -1361,26 +1361,26 @@ private fun DrawerSatzSection(
                         if (sentenceTranslationState != null && onTranslateSentence != null) {
                             when (val ts = sentenceTranslationState) {
                                 null -> Unit
-                                is com.example.ui.SentenceTranslationUiState.Hidden -> {
+                                is com.example.ui.components.SentenceTranslationUiState.Hidden -> {
                                     Box(Modifier.clickable { onTranslateSentence() }) {
                                         DsPill(text = "Satz übersetzen", mood = DsMood.NEUTRAL)
                                     }
                                 }
-                                is com.example.ui.SentenceTranslationUiState.Loading -> {
+                                is com.example.ui.components.SentenceTranslationUiState.Loading -> {
                                     Text(
                                         text = "Wird übersetzt …",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = palette.textSecondary
                                     )
                                 }
-                                is com.example.ui.SentenceTranslationUiState.Ready -> {
+                                is com.example.ui.components.SentenceTranslationUiState.Ready -> {
                                     Text(
                                         text = ts.translation,
                                         style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
                                         color = palette.accentFor(DsMood.PRIMARY)
                                     )
                                 }
-                                is com.example.ui.SentenceTranslationUiState.Failed -> {
+                                is com.example.ui.components.SentenceTranslationUiState.Failed -> {
                                     Text(
                                         text = ts.messageDe,
                                         style = MaterialTheme.typography.labelMedium,
@@ -1514,7 +1514,7 @@ private fun ArticleContextDrawer(
     onToggleImmersive: () -> Unit,
     paperMode: Boolean,
     onTogglePaperMode: () -> Unit,
-    sentenceTranslationState: com.example.ui.SentenceTranslationUiState?,
+    sentenceTranslationState: com.example.ui.components.SentenceTranslationUiState?,
     onTranslateSentence: (() -> Unit)?,
     onSpeakWord: ((String) -> Unit)?,
     onSaveTappedWord: () -> Unit,

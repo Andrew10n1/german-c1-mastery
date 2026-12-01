@@ -14,3 +14,11 @@ sealed interface WordLookupUiState {
     ) : WordLookupUiState
     data class Failed(val word: String, val message: String) : WordLookupUiState
 }
+
+/** Sentence-level translation for the tap-vocab sheet ("Satz verstehen"). */
+sealed interface SentenceTranslationUiState {
+    data object Hidden : SentenceTranslationUiState
+    data class Loading(val sentence: String) : SentenceTranslationUiState
+    data class Ready(val sentence: String, val translation: String) : SentenceTranslationUiState
+    data class Failed(val sentence: String, val messageDe: String) : SentenceTranslationUiState
+}
