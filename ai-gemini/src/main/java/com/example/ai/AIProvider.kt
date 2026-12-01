@@ -25,7 +25,10 @@ class GeminiAIProvider(
 
     override suspend fun generate(request: AIRequest): AIResponse {
         require(request.prompt.isNotBlank()) { "AI prompt cannot be blank." }
-        require(request.audio == null || request.audio.size <= 10 * 1024 * 1024) {
+        // Local capture: 'audio' is a public API property declared in :ai-api,
+        // so smart cast is impossible across the module boundary.
+        val requestAudio = request.audio
+        require(requestAudio == null || requestAudio.size <= 10 * 1024 * 1024) {
             "Audio input exceeds the 10 MB limit."
         }
         // Multi-provider routing: delegate to a registered provider when requested.
@@ -39,7 +42,7 @@ class GeminiAIProvider(
         while (attempt <= request.maxRetries) {
             try {
                 val text = withTimeout(request.timeoutMillis) {
-                    generateJson(request.prompt, request.audio, request.model, request.temperature)
+                    generateJson(request.prompt, requestAudio, request.model, request.temperature)
                 }
                 if (text.isBlank()) throw IOException("AI returned an empty response.")
                 // §36 structured-output validation: a failed validation is retried
