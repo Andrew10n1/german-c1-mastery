@@ -758,6 +758,8 @@ internal fun renderVisualLessonBeat(
     fun hostOf(url: String) = url.substringAfter("://").substringBefore('/')
     // A unit lesson opens with the unit's OWN visual deck (same objective as its reading and check).
     if (unitDeck != null && pilotStage == 0) {
+        @Composable
+        fun pilotStageDeckPuzzle() {
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
@@ -819,9 +821,13 @@ internal fun renderVisualLessonBeat(
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = palette.elevatedSurface)
             }
         }
+        }
+        pilotStageDeckPuzzle()
         return
     }
     if (unit != null && pilotStage == 1) {
+        @Composable
+        fun pilotStageVocab() {
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
                 Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -866,9 +872,13 @@ internal fun renderVisualLessonBeat(
             }
             DsGlowButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
         }
+        }
+        pilotStageVocab()
         return
     }
     if (unit != null && pilotStage == 2) {
+        @Composable
+        fun pilotStageListening() {
         val episode = unit.listeningEpisode
         val playableEpisode = if (episode?.audioUrl != null && audioController != null) {
             PodcastEpisodeItem(
@@ -1114,9 +1124,13 @@ internal fun renderVisualLessonBeat(
             }
             DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
         }
+        }
+        pilotStageListening()
         return
     }
     if (unit != null && pilotStage == 3) {
+        @Composable
+        fun pilotStageVideo() {
         val video = unit.video
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             DsCard {
@@ -1155,9 +1169,13 @@ internal fun renderVisualLessonBeat(
             }
             DsGlowButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
         }
+        }
+        pilotStageVideo()
         return
     }
     if (unit != null && pilotStage == 5) {
+        @Composable
+        fun pilotStageRecall() {
         val deck = unit.visualDeck
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
@@ -1194,9 +1212,13 @@ internal fun renderVisualLessonBeat(
                 onComplete()
             }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
         }
+        }
+        pilotStageRecall()
         return
     }
     (beat.readingPassage ?: beat.repoUnit?.unit?.asReadingPassage())?.let { passage ->
+        @Composable
+        fun pilotReadingPassageBody() {
         // First tap per question is the only evidence; later taps (after the explanation) are not.
         val firstChoice = remember(passage.id) { mutableStateMapOf<Int, Boolean>() }
         var openGloss by rememberSaveable(passage.id) { mutableIntStateOf(-1) }
@@ -1409,6 +1431,8 @@ internal fun renderVisualLessonBeat(
             }
             if (retrievalMode && !showText) questionBlock()
         }
+        }
+        pilotReadingPassageBody()
         return
     }
     val lessonModule = module ?: return

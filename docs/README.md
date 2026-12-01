@@ -126,6 +126,7 @@ One dated file per change; evidence in each reflects the tree at its commit, not
 
 1 Dec 2026:
 - [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
+- [renderVisualLessonBeat stage split](changes/2026-12-01-visual-session-beat-stage-split.md) — the pilot stage bodies and reading-passage body of the session composable extracted into nested composables (behavior-preserving) so the Kotlin FIR data-flow analysis fits the 7 GB CI runners; heap back to 6g, swapfile kept as safety net. Uncompiled at push; CI-gated.
 
 30 Nov 2026:
 - [Sonare experience completion pass](changes/2026-11-30-sonare-experience-completion-pass.md) — aligned the dark brand palette and launcher mark, removed decorative CTA effects and the fake Studio waveform, redesigned placement / exam entry / Premium, and added a one-screen first-run welcome; build and device QA remain open.

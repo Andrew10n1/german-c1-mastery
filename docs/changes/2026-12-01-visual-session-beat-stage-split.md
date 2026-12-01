@@ -1,0 +1,41 @@
+# renderVisualLessonBeat stage split (CI build enabler)
+
+1 Dec 2026, Instinct. Pre-authorized by the owner via the coordinator
+("decide and finish, no stops... you may split VisualSessionBeat.kt without
+asking, behavior-preserving, main branch, label change in docs").
+
+## Why
+
+`compileDebugKotlin` on the 7 GB GitHub-hosted runners died in the Kotlin
+2.x FIR data-flow analysis of `renderVisualLessonBeat`
+(`app/src/main/java/com/example/ui/screens/VisualSessionBeat.kt`): first an
+out-of-heap kill at -Xmx6g (exit 143), then, with the heap raised to 10 g
+plus a 10 GB swapfile, no longer killed but 73+ minutes of swap thrash,
+cut off by the 75-minute job timeout. The DFA cost scales with the size of
+a single function body, and this composable had grown to ~730 lines with
+six staged pilot-flow blocks and the reading-passage block.
+
+## What changed
+
+Behavior-preserving extraction only: the six pilot stage bodies
+(deck/puzzle, vocabulary, listening, video, recall) and the
+reading-passage body moved into local `@Composable` functions declared at
+their original position inside the same `if`/`let` blocks and called
+immediately. All captures (`unit`, `beat`, `palette`, callbacks, local
+helpers `advanceTo`/`hostOf`, remember state) are unchanged because the
+functions stay nested at the exact site of the original code. No logic,
+ordering, test tags, or strings touched. `git diff` shows pure moves plus
+the wrapper declarations and call lines.
+
+Heap returned to -Xmx6g (fits the 7 GB runner RAM without swap thrash now
+that the DFA peak is split); the 10 GB swapfile step stays as a safety
+net.
+
+## Evidence ladder
+
+- Source-inspected: brace balance verified programmatically (581->587
+  balanced pairs, exactly the six added wrappers); no `return` statements
+  other than the terminal ones and an in-lambda `return@forEach` existed
+  in the moved ranges.
+- Uncompiled at push; CI (compileDebugKotlin + unit tests + lint) is the
+  gate.
