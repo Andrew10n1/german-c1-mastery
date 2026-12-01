@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "German C1 Master"
 
-include(":app", ":macrobenchmark")
+include(":app", ":macrobenchmark", ":core-model")

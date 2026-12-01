@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.domain.model.R as ModelR
 import com.example.domain.model.VisualSceneType
 import com.example.ui.components.ImageCredit
 import com.example.ui.theme.LocalVibePalette
@@ -46,23 +47,23 @@ import kotlin.math.sin
 /** Full key-art mapping: every scene type has its own stage base painting. */
 fun sceneKeyArtFor(sceneType: VisualSceneType): Int = when (sceneType) {
     VisualSceneType.WAVEFORM_RADAR -> R.drawable.img_vibe_eq_cyan
-    VisualSceneType.RECEIPT_REGISTER_MORPH -> R.drawable.img_visual_kasse_alltag
+    VisualSceneType.RECEIPT_REGISTER_MORPH -> ModelR.drawable.img_visual_kasse_alltag
     VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_visual_powertrain_lab
     VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_visual_funino_pitch
-    VisualSceneType.PARTICLE_TONE_DIAL -> R.drawable.img_powertrain_cockpit
-    VisualSceneType.MULTI_SPEAKER_TABLE -> R.drawable.img_visual_swabia_roundtable
+    VisualSceneType.PARTICLE_TONE_DIAL -> ModelR.drawable.img_powertrain_cockpit
+    VisualSceneType.MULTI_SPEAKER_TABLE -> ModelR.drawable.img_visual_swabia_roundtable
     VisualSceneType.ACADEMIC_PODIUM -> R.drawable.chapter_stage3
     VisualSceneType.STEERING_COMMITTEE -> R.drawable.chapter_stage0
     VisualSceneType.CONSULTATION_ROOM -> R.drawable.chapter_stage4
     VisualSceneType.PRESS_CLUB -> R.drawable.chapter_stage2
     VisualSceneType.LITERATURHAUS -> R.drawable.chapter_stage6
     VisualSceneType.ADMIN_DOCUMENT_FLOW -> R.drawable.chapter_stage5
-    VisualSceneType.TOWN_HALL -> R.drawable.img_coaching_pitch
+    VisualSceneType.TOWN_HALL -> ModelR.drawable.img_coaching_pitch
     VisualSceneType.TRANSFORMATION_WORKSHOP -> R.drawable.chapter_stage1
     // The two paintings that double for a second world are separated by a
     // distinct motif and tonal grade in [SceneStageMotif].
     VisualSceneType.ETHICS_BOARD -> R.drawable.chapter_stage0
-    VisualSceneType.ONBOARDING_LOUNGE -> R.drawable.img_visual_swabia_roundtable
+    VisualSceneType.ONBOARDING_LOUNGE -> ModelR.drawable.img_visual_swabia_roundtable
 }
 
 /**

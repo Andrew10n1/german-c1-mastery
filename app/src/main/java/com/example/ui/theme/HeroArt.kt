@@ -2,6 +2,7 @@ package com.example.ui.theme
 
 import androidx.annotation.DrawableRes
 import com.example.R
+import com.example.domain.model.R as ModelR
 
 /**
  * Theme-aware editorial hero art (§47.2): real bundled photography, never
@@ -10,10 +11,10 @@ import com.example.R
  */
 @DrawableRes
 fun heroArtFor(style: AccentStyle): Int = when (style) {
-    AccentStyle.DEFAULT -> R.drawable.ctx_hero_studio
-    AccentStyle.ZINNOBER -> R.drawable.img_powertrain_cockpit
+    AccentStyle.DEFAULT -> ModelR.drawable.ctx_hero_studio
+    AccentStyle.ZINNOBER -> ModelR.drawable.img_powertrain_cockpit
     AccentStyle.LAGUNE -> R.drawable.img_vibe_eq_cyan
-    AccentStyle.SAFRAN -> R.drawable.img_coaching_pitch
+    AccentStyle.SAFRAN -> ModelR.drawable.img_coaching_pitch
 }
 
 /** Topic art for a practice/learning category — real photography, deterministic. */
@@ -24,8 +25,8 @@ fun categoryArtFor(topic: String): Int = when {
     topic.contains("Sport", true) || topic.contains("Fußball", true) || topic.contains("BVB", true) ->
         R.drawable.img_visual_funino_pitch
     topic.contains("Alltag", true) || topic.contains("Gesellschaft", true) ->
-        R.drawable.img_visual_kasse_alltag
+        ModelR.drawable.img_visual_kasse_alltag
     topic.contains("Geschichte", true) || topic.contains("Kultur", true) ->
-        R.drawable.img_visual_swabia_roundtable
-    else -> R.drawable.ctx_hero_studio
+        ModelR.drawable.img_visual_swabia_roundtable
+    else -> ModelR.drawable.ctx_hero_studio
 }

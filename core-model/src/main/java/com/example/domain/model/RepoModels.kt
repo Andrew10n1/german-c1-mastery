@@ -1,7 +1,6 @@
 package com.example.domain.model
 
 import androidx.annotation.DrawableRes
-import com.example.R
 
 /**
  * The 4 authentic real-life C1 tracks from andrew10n/German-C1-APP,

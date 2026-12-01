@@ -203,6 +203,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 // in the Phase 4 cleanup — no code or docs referenced it, and the permission
 // flows already use the Activity Result API.
 dependencies {
+  implementation(project(":core-model"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")

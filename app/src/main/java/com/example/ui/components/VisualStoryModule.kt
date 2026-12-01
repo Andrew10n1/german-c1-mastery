@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.domain.model.R as ModelR
 import com.example.domain.model.VisualSceneType
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -130,10 +131,10 @@ fun VisualStoryModule(
 }
 
 fun visualIllustrationResFor(sceneType: VisualSceneType): Int = when (sceneType) {
-    VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_powertrain_cockpit
-    VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_coaching_pitch
-    VisualSceneType.MULTI_SPEAKER_TABLE, VisualSceneType.PARTICLE_TONE_DIAL, VisualSceneType.WAVEFORM_RADAR -> R.drawable.img_visual_swabia_roundtable
-    else -> R.drawable.img_visual_kasse_alltag
+    VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> ModelR.drawable.img_powertrain_cockpit
+    VisualSceneType.FUNINO_PITCH_SPLIT -> ModelR.drawable.img_coaching_pitch
+    VisualSceneType.MULTI_SPEAKER_TABLE, VisualSceneType.PARTICLE_TONE_DIAL, VisualSceneType.WAVEFORM_RADAR -> ModelR.drawable.img_visual_swabia_roundtable
+    else -> ModelR.drawable.img_visual_kasse_alltag
 }
 
 val VisualSceneType.displayName: String

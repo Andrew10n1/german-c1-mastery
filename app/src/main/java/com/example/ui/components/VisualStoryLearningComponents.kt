@@ -71,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.domain.model.R as ModelR
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.RegisterAlternative
 import com.example.domain.model.TranscriptTurn
@@ -88,30 +89,30 @@ fun visualIllustrationResFor(
 ): Int {
     if (familyId != null) {
         return when {
-            familyId.contains("kasse") || familyId.contains("alltag") -> R.drawable.img_visual_kasse_alltag
-            familyId.contains("swabian") || familyId.contains("colleagues") -> R.drawable.img_visual_swabia_roundtable
-            familyId.contains("powertrain") -> R.drawable.img_powertrain_cockpit
+            familyId.contains("kasse") || familyId.contains("alltag") -> ModelR.drawable.img_visual_kasse_alltag
+            familyId.contains("swabian") || familyId.contains("colleagues") -> ModelR.drawable.img_visual_swabia_roundtable
+            familyId.contains("powertrain") -> ModelR.drawable.img_powertrain_cockpit
             familyId.contains("fmea") || familyId.contains("eng") -> R.drawable.img_visual_powertrain_lab
-            familyId.contains("cotrainer") -> R.drawable.img_coaching_pitch
+            familyId.contains("cotrainer") -> ModelR.drawable.img_coaching_pitch
             familyId.contains("fjugend") || familyId.contains("coach") -> R.drawable.img_visual_funino_pitch
-            else -> R.drawable.img_visual_kasse_alltag
+            else -> ModelR.drawable.img_visual_kasse_alltag
         }
     }
     if (sceneType != null) {
         return when (sceneType) {
-            VisualSceneType.RECEIPT_REGISTER_MORPH -> R.drawable.img_visual_kasse_alltag
+            VisualSceneType.RECEIPT_REGISTER_MORPH -> ModelR.drawable.img_visual_kasse_alltag
             VisualSceneType.MULTI_SPEAKER_TABLE, VisualSceneType.PARTICLE_TONE_DIAL, VisualSceneType.WAVEFORM_RADAR ->
-                R.drawable.img_visual_swabia_roundtable
-            VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> R.drawable.img_powertrain_cockpit
-            VisualSceneType.FUNINO_PITCH_SPLIT -> R.drawable.img_coaching_pitch
-            else -> R.drawable.img_visual_kasse_alltag
+                ModelR.drawable.img_visual_swabia_roundtable
+            VisualSceneType.POWERTRAIN_SIGNAL_FLOW -> ModelR.drawable.img_powertrain_cockpit
+            VisualSceneType.FUNINO_PITCH_SPLIT -> ModelR.drawable.img_coaching_pitch
+            else -> ModelR.drawable.img_visual_kasse_alltag
         }
     }
     return when (track) {
-        ContextTrack.ENGINEERING -> R.drawable.img_powertrain_cockpit
-        ContextTrack.COACHING -> R.drawable.img_coaching_pitch
-        ContextTrack.SOCIAL -> R.drawable.img_visual_swabia_roundtable
-        else -> R.drawable.img_visual_kasse_alltag
+        ContextTrack.ENGINEERING -> ModelR.drawable.img_powertrain_cockpit
+        ContextTrack.COACHING -> ModelR.drawable.img_coaching_pitch
+        ContextTrack.SOCIAL -> ModelR.drawable.img_visual_swabia_roundtable
+        else -> ModelR.drawable.img_visual_kasse_alltag
     }
 }
 
