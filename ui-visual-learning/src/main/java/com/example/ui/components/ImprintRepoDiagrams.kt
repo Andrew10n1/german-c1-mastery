@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -225,7 +226,7 @@ private fun ClauseSnapTiles(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                            .clickable(enabled = !used) {
+                            .clickable(enabled = !used, role = Role.Button) {
                                 onUncheck()
                                 selectedIndices.add(idx)
                             }
@@ -501,7 +502,7 @@ fun SentenceSurgeryVisualCard(
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-                        .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size) { selectedStep = if (isSelected) -1 else i }
+                        .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size, role = Role.Button) { selectedStep = if (isSelected) -1 else i }
                         .background(if (isSelected) palette.goldAccent.copy(alpha = 0.12f) else Color.Transparent)
                         .padding(vertical = 8.dp, horizontal = 6.dp)
                         .testTag("surgery_step_$i")

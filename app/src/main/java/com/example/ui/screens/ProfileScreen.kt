@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
@@ -1034,7 +1035,7 @@ private fun LibraryRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = DsSpace.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
@@ -1319,7 +1320,7 @@ private fun StylePill(
                 color = if (selected) dotColor else palette.borderStroke,
                 shape = DsShape.pill
             )
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -1348,7 +1349,7 @@ private fun SelectablePill(
     Surface(
         modifier = Modifier
             .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
         color = if (selected) palette.primaryAccent else palette.elevatedSurface,
         border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke)

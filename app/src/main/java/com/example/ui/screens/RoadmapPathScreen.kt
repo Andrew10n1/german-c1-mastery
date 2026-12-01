@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -322,7 +323,7 @@ private fun RoadmapNodeCircle(
                 .size((64 * pulse).dp)
                 .testTag("roadmap_node_${item.unit.id}")
                 .semantics { contentDescription = item.unit.title }
-                .then(if (onStart != null) Modifier.clickable(onClick = onStart) else Modifier)
+                .then(if (onStart != null) Modifier.clickable(role = Role.Button, onClick = onStart) else Modifier)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 if (imageUrl != null) {

@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -217,7 +218,7 @@ fun UebenHubScreen(
                 .fillMaxWidth()
                 .height(248.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .clickable(onClick = onSpontaneousSpeaking)
+                .clickable(role = Role.Button, onClick = onSpontaneousSpeaking)
                 .testTag("uben_spontaneous_speaking")
         ) {
             Image(
@@ -294,7 +295,7 @@ fun UebenHubScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 56.dp)
-                        .clickable(onClick = category.onClick)
+                        .clickable(role = Role.Button, onClick = category.onClick)
                         .testTag(category.testTag)
                         .padding(vertical = DsSpace.xs),
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.md),

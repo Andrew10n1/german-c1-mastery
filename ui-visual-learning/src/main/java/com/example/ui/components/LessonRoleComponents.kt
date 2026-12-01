@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -272,7 +273,7 @@ fun InteractiveExercise(
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
-                .clickable(enabled = !lockAfterSelection || !answered) { onSelect(index) }
+                .clickable(enabled = !lockAfterSelection || !answered, role = Role.Button) { onSelect(index) }
                 .let { base ->
                     if (optionTestTagPrefix != null) base.testTag("${optionTestTagPrefix}$index") else base
                 }

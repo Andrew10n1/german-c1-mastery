@@ -91,7 +91,7 @@ internal fun VisualBeatTopBar(
                             role = Role.Button
                         }
                         .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
-                        .clickable(onClick = onClose),
+                        .clickable(role = Role.Button, onClick = onClose),
                     contentAlignment = Alignment.Center
                 ) {
                     DsIconChip(

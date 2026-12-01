@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -830,7 +831,7 @@ private fun ExploreSectionIndexItem(
 ) {
     val accent = palette.accentFor(DsMood.PRIMARY)
     Column(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
@@ -943,7 +944,7 @@ private fun FeaturedStory(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onOpen)
+                .clickable(role = Role.Button, onClick = onOpen)
         ) {
             if (featuredHasSourcePhoto) {
                 TopicImageWithCredit(
@@ -997,7 +998,7 @@ private fun FeaturedStory(
                 color = palette.textPrimary,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.clickable(onClick = onOpen)
+                modifier = Modifier.clickable(role = Role.Button, onClick = onOpen)
             )
         }
         if (resource.summaryDe.isNotBlank()) {
@@ -1055,7 +1056,7 @@ private fun PodcastStory(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onOpen)
+                .clickable(role = Role.Button, onClick = onOpen)
         ) {
             if (hasSourcePhoto) {
                 TopicImageWithCredit(
@@ -1211,7 +1212,7 @@ private fun VideoStory(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onOpen)
+                .clickable(role = Role.Button, onClick = onOpen)
         ) {
             if (hasSourcePhoto) {
                 TopicImageWithCredit(
@@ -1292,7 +1293,7 @@ private fun ExpressionEntry(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onOpen)
+            .clickable(role = Role.Button, onClick = onOpen)
             .padding(vertical = DsSpace.sm),
         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
@@ -1340,7 +1341,7 @@ private fun ExploreStreamEntry(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onOpen)
+            .clickable(role = Role.Button, onClick = onOpen)
             .padding(vertical = DsSpace.md)
     ) {
         Row(
@@ -1393,7 +1394,7 @@ private fun ExploreStreamEntry(
                 text = "${actionLabelFor(resource)} →",
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = palette.primaryAccent,
-                modifier = Modifier.clickable(onClick = onOpen)
+                modifier = Modifier.clickable(role = Role.Button, onClick = onOpen)
             )
             Text(
                 text = "·",
@@ -1404,7 +1405,7 @@ private fun ExploreStreamEntry(
                 text = if (completed) "Erledigt ✓" else "Als abgeschlossen markieren",
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = if (completed) palette.primaryAccent else palette.textSecondary,
-                modifier = Modifier.clickable(onClick = onToggleCompleted)
+                modifier = Modifier.clickable(role = Role.Button, onClick = onToggleCompleted)
             )
         }
         Spacer(Modifier.height(DsSpace.md))
