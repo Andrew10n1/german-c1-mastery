@@ -289,6 +289,7 @@ private fun ClauseSnapActionRow(
 
 @Composable
 private fun ClauseSnapResultCard(
+    puzzle: ClauseSnapPuzzle,
     isSolved: Boolean,
     palette: VibePalette
 ) {
@@ -420,7 +421,7 @@ fun InteractiveClauseSnapCard(
             )
 
             if (checked) {
-                ClauseSnapResultCard(isSolved = isSolved, palette = palette)
+                ClauseSnapResultCard(puzzle = puzzle, isSolved = isSolved, palette = palette)
             }
         }
     }
