@@ -2,6 +2,7 @@ package com.example.data.curriculum
 
 import android.content.Context
 import android.util.Log
+import com.example.data.json.toNonBlankStringList
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
@@ -97,7 +98,7 @@ object AuthenticReadingLoader {
                         fallback = fallback,
                         availability = availability,
                         summaryDe = o.optString("summaryDe"),
-                        objectives = o.optJSONArray("objectives").toStringList(),
+                        objectives = o.optJSONArray("objectives").toNonBlankStringList(),
                         vocabulary = o.optJSONArray("vocabulary").toVocabulary(),
                         grammarPatterns = o.optJSONArray("grammarPatterns").toGrammarPatterns(),
                         comprehension = comprehension,
@@ -118,9 +119,6 @@ object AuthenticReadingLoader {
         publishedAt = o.optString("publishedAt").takeIf { it.isNotBlank() },
         wordCount = o.optInt("wordCount", 0)
     )
-
-    private fun JSONArray?.toStringList(): List<String> =
-        if (this == null) emptyList() else (0 until length()).mapNotNull { optString(it).takeIf(String::isNotBlank) }
 
     private fun JSONArray?.toVocabulary(): List<SourceVocabularyItem> =
         if (this == null) emptyList() else (0 until length()).mapNotNull { idx ->
@@ -148,7 +146,7 @@ object AuthenticReadingLoader {
                 SourceComprehensionItem(
                     type = it.optString("type").ifBlank { "Verständnis" },
                     question = it.optString("question"),
-                    options = it.optJSONArray("options").toStringList(),
+                    options = it.optJSONArray("options").toNonBlankStringList(),
                     correctIndex = it.optInt("correctIndex", -1),
                     explanationDe = it.optString("explanationDe")
                 )

@@ -30,7 +30,14 @@ class JsonArrayExtensionsTest {
     }
 
     @Test
-    fun mapTransformsArrayEntries() {
+    fun nonBlankStringListFiltersWhitespaceAndPreservesOrderAndDuplicates() {
+        val array = JSONArray().put("first").put("").put("   ").put("first").put(" second ")
+        assertEquals(listOf("first", "first", " second "), array.toNonBlankStringList())
+        assertEquals(emptyList<String>(), null.toNonBlankStringList())
+    }
+
+    @Test
+    fun mapTransformsArrayEntries {
         val array = JSONArray().put("plain").put(JSONObject().put("value", "nested"))
         assertEquals(
             listOf("plain", "nested"),

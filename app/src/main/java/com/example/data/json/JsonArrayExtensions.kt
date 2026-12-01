@@ -10,6 +10,11 @@ internal fun JSONArray?.toStringSet(): Set<String> =
 internal fun JSONArray?.toStringList(): List<String> =
     this?.let { array -> (0 until array.length()).map { array.optString(it) } }.orEmpty()
 
+/** Converts a nullable JSON array to a list, filtering blank values while preserving order and duplicates. */
+internal fun JSONArray?.toNonBlankStringList(): List<String> =
+    this?.let { array -> (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) } }.orEmpty()
+
+
 /** Maps JSONArray entries without changing the existing non-null get() semantics. */
 internal inline fun <T> JSONArray.map(transform: (Any?) -> T): List<T> =
     (0 until length()).map { transform(get(it)) }
