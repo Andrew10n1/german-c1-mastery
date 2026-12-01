@@ -102,67 +102,7 @@ private const val MASCOT_TYPE_RESET_MS = 300L
  * code glyphs, no German UI string is invented.
  */
 @Composable
-fun MascotTyping(
-    modifier: Modifier = Modifier,
-    codeSnippet: String = "fun main() { }",
-    showTerminal: Boolean = true,
-    compact: Boolean = false
-) {
-    val reducedMotion = LocalReducedMotion.current
-    val palette = LocalVibePalette.current
-    var typedCount by remember(codeSnippet) {
-        mutableIntStateOf(if (reducedMotion) codeSnippet.length else 0)
-    }
-
-    // Typing loop — full motion only. Under reduced motion the count stays
-    // at the full length. N-B-02: the effect is hoisted out of the `if`, so
-    // turning reduced motion on while the card is open cancels the running
-    // loop and pins the complete code line instead of a half-typed one.
-    LaunchedEffect(codeSnippet, reducedMotion) {
-        if (reducedMotion) {
-            typedCount = codeSnippet.length
-            return@LaunchedEffect
-        }
-        while (true) {
-            for (i in 1..codeSnippet.length) {
-                typedCount = i
-                delay(MASCOT_TYPE_DELAY_MS)
-            }
-            delay(MASCOT_TYPE_HOLD_MS)
-            typedCount = 0
-            delay(MASCOT_TYPE_RESET_MS)
-        }
-    }
-
-    // Bob with the keystrokes: even counts rest, odd counts lift 2dp.
-    // Under reduced motion the count never changes, so he sits still.
-    val bobDp = if (typedCount % 2 == 0) 0.dp else (-2).dp
-    val shownCode = codeSnippet.take(typedCount)
-    // Blink: the eyes close while the count is at zero — the 300 ms
-    // reset gap between typing cycles. Under reduced motion the count
-    // never reaches zero, so the eyes stay open.
-    val eyesOpen = typedCount != 0
-
-    Row(
-        modifier = modifier
-            .then(if (compact) Modifier else Modifier.fillMaxWidth())
-            .testTag("mascot_typing"),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Fux, cuter and plush: round face, small rounded ears, big
-        // sparkling eyes, chubby blushed cheeks, white muzzle and
-        // chest, black headset with mic boom, round glasses, paws on
-        // the dark laptop below, bushy tail curling into a "§".
-        Box(
-            modifier = Modifier
-                .size(
-                    width = if (compact) 56.dp else 96.dp,
-                    height = if (compact) 52.dp else 88.dp
-                )
-                .offset(y = bobDp)
-        ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(eyesOpen: Boolean) {
                 val w = size.width
                 val h = size.height
 
@@ -455,6 +395,70 @@ fun MascotTyping(
                     radius = w * 0.055f,
                     center = Offset(w * 0.70f, h * 0.82f)
                 )
+}
+
+fun MascotTyping(
+    modifier: Modifier = Modifier,
+    codeSnippet: String = "fun main() { }",
+    showTerminal: Boolean = true,
+    compact: Boolean = false
+) {
+    val reducedMotion = LocalReducedMotion.current
+    val palette = LocalVibePalette.current
+    var typedCount by remember(codeSnippet) {
+        mutableIntStateOf(if (reducedMotion) codeSnippet.length else 0)
+    }
+
+    // Typing loop — full motion only. Under reduced motion the count stays
+    // at the full length. N-B-02: the effect is hoisted out of the `if`, so
+    // turning reduced motion on while the card is open cancels the running
+    // loop and pins the complete code line instead of a half-typed one.
+    LaunchedEffect(codeSnippet, reducedMotion) {
+        if (reducedMotion) {
+            typedCount = codeSnippet.length
+            return@LaunchedEffect
+        }
+        while (true) {
+            for (i in 1..codeSnippet.length) {
+                typedCount = i
+                delay(MASCOT_TYPE_DELAY_MS)
+            }
+            delay(MASCOT_TYPE_HOLD_MS)
+            typedCount = 0
+            delay(MASCOT_TYPE_RESET_MS)
+        }
+    }
+
+    // Bob with the keystrokes: even counts rest, odd counts lift 2dp.
+    // Under reduced motion the count never changes, so he sits still.
+    val bobDp = if (typedCount % 2 == 0) 0.dp else (-2).dp
+    val shownCode = codeSnippet.take(typedCount)
+    // Blink: the eyes close while the count is at zero — the 300 ms
+    // reset gap between typing cycles. Under reduced motion the count
+    // never reaches zero, so the eyes stay open.
+    val eyesOpen = typedCount != 0
+
+    Row(
+        modifier = modifier
+            .then(if (compact) Modifier else Modifier.fillMaxWidth())
+            .testTag("mascot_typing"),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Fux, cuter and plush: round face, small rounded ears, big
+        // sparkling eyes, chubby blushed cheeks, white muzzle and
+        // chest, black headset with mic boom, round glasses, paws on
+        // the dark laptop below, bushy tail curling into a "§".
+        Box(
+            modifier = Modifier
+                .size(
+                    width = if (compact) 56.dp else 96.dp,
+                    height = if (compact) 52.dp else 88.dp
+                )
+                .offset(y = bobDp)
+        ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawMascotFigure(eyesOpen = eyesOpen)
             }
         }
 
