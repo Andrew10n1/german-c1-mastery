@@ -1383,6 +1383,7 @@ class DiagnosticController(
             pillarSnapMap = pillarSnapMap,
             curriculum = curriculum
         )
+        val progressMap = repoUnitProjection.progressMap
         val allPrioritizedRepoUnits = repoUnitProjection.allPrioritizedRepoUnits
         val stagesRoadmap = repoUnitProjection.stagesRoadmap
         val sortedRepoUnits = repoUnitProjection.sortedRepoUnits

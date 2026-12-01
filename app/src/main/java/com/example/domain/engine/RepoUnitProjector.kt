@@ -8,6 +8,7 @@ import com.example.domain.model.RoadmapStageGroup
 import kotlin.math.roundToInt
 
 internal data class RepoUnitProjection(
+    val progressMap: Map<String, RepoUnitProgressEntity>,
     val allPrioritizedRepoUnits: List<PrioritizedRepoUnit>,
     val stagesRoadmap: List<RoadmapStageGroup>,
     val sortedRepoUnits: List<PrioritizedRepoUnit>,
@@ -99,6 +100,7 @@ internal fun projectRepoUnits(
         val topVitalRepoUnit = sortedRepoUnits.firstOrNull()
 
     return RepoUnitProjection(
+        progressMap = progressMap,
         allPrioritizedRepoUnits = allPrioritizedRepoUnits,
         stagesRoadmap = stagesRoadmap,
         sortedRepoUnits = sortedRepoUnits,
