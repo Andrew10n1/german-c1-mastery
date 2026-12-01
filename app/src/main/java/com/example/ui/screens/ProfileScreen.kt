@@ -1071,73 +1071,15 @@ private fun ArchiveChevron(expanded: Boolean) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SavedWordsCard(
-    savedWords: List<SavedWordReviewItem>,
+private fun SavedWordListItem(
+    item: SavedWordReviewItem,
+    showDivider: Boolean,
+    now: Long,
+    palette: VibePalette,
     onReview: (String, Int) -> Unit,
     onRemove: (String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    val now = System.currentTimeMillis()
-    val dueCount = savedWords.count { it.nextReviewAt == null || it.nextReviewAt <= now }
-    var groupIndex by remember { mutableIntStateOf(0) }
-    val grouping = com.example.domain.vocabulary.SavedVocabularyGrouping.fromIndex(groupIndex)
-    val groups = remember(savedWords, groupIndex, now) {
-        com.example.domain.vocabulary.SavedVocabularyCollections.group(savedWords, grouping, now)
-    }
-    // 29 Nov 2026 (visual-first de-text): no card chrome — the Wortschatz
-    // list sits directly on the page as quiet divider-separated rows; the
-    // empty state is one short line, not a paragraph.
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        DsSectionHeader(
-            title = "Mein Wortschatz",
-            trailing = {
-                if (savedWords.isNotEmpty()) {
-                    val totalLabel = if (savedWords.size == 1) "1 Wort" else "${savedWords.size} Wörter"
-                    Text(
-                        text = if (dueCount > 0) "$dueCount fällig" else totalLabel,
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontFeatureSettings = "tnum"
-                        ),
-                        color = if (dueCount > 0) {
-                            palette.accentFor(DsMood.PRIMARY)
-                        } else {
-                            palette.textSecondary
-                        }
-                    )
-                }
-            }
-        )
-        if (savedWords.isEmpty()) {
-            // Fux keeps the empty vocabulary company — the honest line
-            // below is unchanged; he adds no new copy. (Mascot lane,
-            // merged 29 Nov 2026 onto the visual-first base.)
-            MascotTyping(showTerminal = false, compact = true)
-            Text(
-                text = "Tippe beim Lesen oder Hören ein Wort an.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        } else {
-            // Collections view (feature review #7): group the flat list by real
-            // provenance/register/practice status. Never a fake mastery stage.
-            com.example.ui.theme.SegmentedPillMenu(
-                options = com.example.domain.vocabulary.SavedVocabularyGrouping.options,
-                selectedIndex = groupIndex,
-                onSelect = { groupIndex = it },
-                testTagPrefix = "saved_words_group"
-            )
-            groups.forEach { group ->
-                if (grouping != com.example.domain.vocabulary.SavedVocabularyGrouping.NONE) {
-                    DsSectionHeader(
-                        title = "${group.labelDe} · ${group.items.size}",
-                        modifier = Modifier.padding(top = DsSpace.sm)
-                    )
-                }
-                group.items.take(5).forEachIndexed { index, item ->
-                    if (index > 0) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
+                    if (showDivider) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
                 val isDue = item.nextReviewAt == null || item.nextReviewAt <= now
                 var expanded by remember(item.word.id) { mutableStateOf(false) }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -1267,6 +1209,83 @@ private fun SavedWordsCard(
                         }
                     }
                 }
+}
+
+@Composable
+private fun SavedWordsCard(
+    savedWords: List<SavedWordReviewItem>,
+    onReview: (String, Int) -> Unit,
+    onRemove: (String) -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val now = System.currentTimeMillis()
+    val dueCount = savedWords.count { it.nextReviewAt == null || it.nextReviewAt <= now }
+    var groupIndex by remember { mutableIntStateOf(0) }
+    val grouping = com.example.domain.vocabulary.SavedVocabularyGrouping.fromIndex(groupIndex)
+    val groups = remember(savedWords, groupIndex, now) {
+        com.example.domain.vocabulary.SavedVocabularyCollections.group(savedWords, grouping, now)
+    }
+    // 29 Nov 2026 (visual-first de-text): no card chrome — the Wortschatz
+    // list sits directly on the page as quiet divider-separated rows; the
+    // empty state is one short line, not a paragraph.
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        DsSectionHeader(
+            title = "Mein Wortschatz",
+            trailing = {
+                if (savedWords.isNotEmpty()) {
+                    val totalLabel = if (savedWords.size == 1) "1 Wort" else "${savedWords.size} Wörter"
+                    Text(
+                        text = if (dueCount > 0) "$dueCount fällig" else totalLabel,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = if (dueCount > 0) {
+                            palette.accentFor(DsMood.PRIMARY)
+                        } else {
+                            palette.textSecondary
+                        }
+                    )
+                }
+            }
+        )
+        if (savedWords.isEmpty()) {
+            // Fux keeps the empty vocabulary company — the honest line
+            // below is unchanged; he adds no new copy. (Mascot lane,
+            // merged 29 Nov 2026 onto the visual-first base.)
+            MascotTyping(showTerminal = false, compact = true)
+            Text(
+                text = "Tippe beim Lesen oder Hören ein Wort an.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        } else {
+            // Collections view (feature review #7): group the flat list by real
+            // provenance/register/practice status. Never a fake mastery stage.
+            com.example.ui.theme.SegmentedPillMenu(
+                options = com.example.domain.vocabulary.SavedVocabularyGrouping.options,
+                selectedIndex = groupIndex,
+                onSelect = { groupIndex = it },
+                testTagPrefix = "saved_words_group"
+            )
+            groups.forEach { group ->
+                if (grouping != com.example.domain.vocabulary.SavedVocabularyGrouping.NONE) {
+                    DsSectionHeader(
+                        title = "${group.labelDe} · ${group.items.size}",
+                        modifier = Modifier.padding(top = DsSpace.sm)
+                    )
+                }
+                group.items.take(5).forEachIndexed { index, item ->
+                    SavedWordListItem(
+                        item = item,
+                        showDivider = index > 0,
+                        now = now,
+                        palette = palette,
+                        onReview = onReview,
+                        onRemove = onRemove
+                    )
             }
             }
             if (savedWords.size > 5) {
