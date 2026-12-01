@@ -326,6 +326,10 @@ fun PodcastPlayerCard(
     }
 
     val episode = episodeOverride ?: episodes.firstOrNull()
+    // Hoisted once: repeating these elvis+safe-call chains inside the 1500-line
+    // body multiplied K2 data-flow implications (FIR DFA heap blow-up).
+    val shareTitle: String = episode?.title ?: mission.title
+    val shareSource: String? = episode?.sourceUrl ?: episode?.audioUrl
     val podKey = episode?.let { "pod_${it.audioUrl.hashCode()}" }
     val isActive = audioController.activeKey == podKey && podKey != null
     val isPlaying = isActive && audioController.isPlaying
@@ -1385,8 +1389,8 @@ fun PodcastPlayerCard(
                         onWordTapped(
                             word,
                             sentence,
-                            episode?.title ?: mission.title,
-                            episode?.sourceUrl ?: episode?.audioUrl
+                            shareTitle,
+                            shareSource
                         )
                     },
                     onSeekToCue = { startMs -> playCueAt(startMs) },
@@ -1441,8 +1445,8 @@ fun PodcastPlayerCard(
                                         onWordTapped(
                                             word,
                                             sentence,
-                                            episode?.title ?: mission.title,
-                                            episode?.sourceUrl ?: episode?.audioUrl
+                                            shareTitle,
+                                            shareSource
                                         )
                                     },
                                     modifier = Modifier.fillMaxWidth(),
@@ -1619,8 +1623,8 @@ fun PodcastPlayerCard(
                                     onWordTapped(
                                         word,
                                         sentence,
-                                        episode?.title ?: mission.title,
-                                        episode?.sourceUrl ?: episode?.audioUrl
+                                        shareTitle,
+                                        shareSource
                                     )
                                 },
                                 modifier = Modifier
