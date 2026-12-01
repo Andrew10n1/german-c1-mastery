@@ -2,7 +2,6 @@ package com.example.ui
 
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.ResourceDiscoveryReport
-import com.example.domain.engine.NaturalnessGuidance
 import com.example.domain.model.AiMutationReport
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -10,8 +9,6 @@ import com.example.domain.model.SituationAiFeedback
 import com.example.domain.model.SpontaneousCoachingEvaluation
 import com.example.domain.model.VisualSlide
 import com.example.domain.model.WritingDiagnosticResult
-import com.example.domain.engine.DiscussionTopic
-import com.example.domain.engine.SimulationTurn
 
 enum class ArenaMode(val title: String) {
     ADAPTIVE_CAT("80/20 Adaptive CAT"),
