@@ -44,16 +44,12 @@ import com.example.ui.theme.SpectralReadingFamily
  * Answers still flow through PlacementEngine and the existing diagnostic model.
  */
 @Composable
-fun PlacementScreen(
-    viewModel: MainViewModel,
+@Composable
+private fun PlacementResultScreen(
+    r: PlacementEngine.PlacementResult,
+    palette: VibePalette,
     onFinished: () -> Unit
 ) {
-    val items by viewModel.placementItems.collectAsState()
-    val result by viewModel.placementResult.collectAsState()
-    val palette = LocalVibePalette.current
-
-    val r = result
-    if (r != null) {
         DsScreen {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("DEIN STARTPUNKT", style = DsKickerStyle, color = palette.primaryAccent)
@@ -144,15 +140,10 @@ fun PlacementScreen(
                 )
             }
         }
-        return
-    }
+}
 
-    // Index and answers survive process death. Answers are rebuilt from the
-    // current item bank at submission time, preserving its pillar and tier data.
-    var index by rememberSaveable { mutableStateOf(0) }
-    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
-
-    if (items.isEmpty()) {
+@Composable
+private fun PlacementLoadingScreen(palette: VibePalette) {
         DsScreen {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
@@ -164,11 +155,13 @@ fun PlacementScreen(
                 DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
             }
         }
-        return
-    }
+}
 
-    val item = items.getOrNull(index)
-    if (item == null) {
+@Composable
+private fun PlacementStaleScreen(
+    palette: VibePalette,
+    onRestart: () -> Unit
+) {
         DsScreen {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
@@ -184,18 +177,22 @@ fun PlacementScreen(
                 )
                 DsGlowButton(
                     text = "Von vorn beginnen",
-                    onClick = {
-                        chosenOptions = emptyMap()
-                        index = 0
-                    }
+                    onClick = onRestart
                 )
             }
         }
-        return
-    }
+}
 
-    val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
-    DsScreen {
+@Composable
+private fun PlacementQuestionContent(
+    item: PlacementEngine.PlacementItem,
+    itemCount: Int,
+    index: Int,
+    chosenOptions: Map<String, Int>,
+    progress: Float,
+    palette: VibePalette,
+    onOptionChosen: (Int) -> Unit
+) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -204,7 +201,7 @@ fun PlacementScreen(
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
                     Text(
-                        "Aufgabe ${index + 1} von ${items.size}",
+                        "Aufgabe ${index + 1} von $itemCount",
                         style = MaterialTheme.typography.labelMedium,
                         color = palette.textSecondary
                     )
@@ -265,26 +262,7 @@ fun PlacementScreen(
                         )
                         .clickable(
                             role = Role.Button,
-                            onClick = {
-                                val updated = chosenOptions + (item.id to optionIndex)
-                                chosenOptions = updated
-                                if (index + 1 < items.size) {
-                                    index += 1
-                                } else {
-                                    viewModel.submitPlacement(
-                                        items.mapNotNull { entry ->
-                                            updated[entry.id]?.let { chosen ->
-                                                PlacementEngine.PlacementAnswer(
-                                                    itemId = entry.id,
-                                                    pillar = entry.pillar,
-                                                    difficultyTier = entry.difficultyTier,
-                                                    correct = chosen == entry.correctIndex
-                                                )
-                                            }
-                                        }
-                                    )
-                                }
-                            }
+                            onClick = { onOptionChosen(optionIndex) }
                         )
                         .testTag("placement_option_$optionIndex")
                         .padding(horizontal = DsSpace.md, vertical = DsSpace.md),
@@ -313,5 +291,75 @@ fun PlacementScreen(
                 color = palette.textSecondary
             )
         }
+}
+
+fun PlacementScreen(
+    viewModel: MainViewModel,
+    onFinished: () -> Unit
+) {
+    val items by viewModel.placementItems.collectAsState()
+    val result by viewModel.placementResult.collectAsState()
+    val palette = LocalVibePalette.current
+
+    val r = result
+    if (r != null) {
+DsScreen {
+            PlacementResultScreen(r = r, palette = palette, onFinished = onFinished)
+        }        return
     }
+
+    // Index and answers survive process death. Answers are rebuilt from the
+    // current item bank at submission time, preserving its pillar and tier data.
+    var index by rememberSaveable { mutableStateOf(0) }
+    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
+
+    if (items.isEmpty()) {
+DsScreen {
+            PlacementLoadingScreen(palette)
+        }        return
+    }
+
+    val item = items.getOrNull(index)
+    if (item == null) {
+DsScreen {
+            PlacementStaleScreen(
+                palette = palette,
+                onRestart = {
+                    chosenOptions = emptyMap()
+                    index = 0
+                }
+            )
+        }        return
+    }
+
+    val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
+    DsScreen {
+PlacementQuestionContent(
+            item = item,
+            itemCount = items.size,
+            index = index,
+            chosenOptions = chosenOptions,
+            progress = progress,
+            palette = palette,
+            onOptionChosen = { optionIndex ->
+                val updated = chosenOptions + (item.id to optionIndex)
+                chosenOptions = updated
+                if (index + 1 < items.size) {
+                    index += 1
+                } else {
+                    viewModel.submitPlacement(
+                        items.mapNotNull { entry ->
+                            updated[entry.id]?.let { chosen ->
+                                PlacementEngine.PlacementAnswer(
+                                    itemId = entry.id,
+                                    pillar = entry.pillar,
+                                    difficultyTier = entry.difficultyTier,
+                                    correct = chosen == entry.correctIndex
+                                )
+                            }
+                        }
+                    )
+                }
+            }
+        )    }
 }
