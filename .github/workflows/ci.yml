@@ -398,6 +398,10 @@ jobs:
       - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
         run: ./gradlew --version
 
+      - name: Throwaway debug keystore (CI only; repo ignores debug.keystore)
+        run: |
+          [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
       # No shared-cache handoff here: this job compiles the benchmark variant,
       # which the unit-tests job never builds, so there is nothing to reuse.
       - name: Run macrobenchmark R8 gate
