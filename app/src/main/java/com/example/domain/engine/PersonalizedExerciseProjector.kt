@@ -26,7 +26,7 @@ internal fun prioritizePersonalizedExercises(
     
                 val skillWeight = when (ex.skill) {
                     "NATURAL_LISTENING" -> 35f
-                    "SPONTANEOUS_SPEAKING" -> if (rawPrecisionTelemetry.translationRiskDetected) 42f else 33f
+                    "SPONTANEOUS_SPEAKING" -> if (translationRiskDetected) 42f else 33f
                     "SITUATIONAL_PRAGMATICS" -> 30f
                     "COLLOCATIONS_PARTICLES" -> 26f
                     "ENGINEERING_COMMUNICATION" -> if (selectedTrack == ContextTrack.ENGINEERING) 40f else 24f
