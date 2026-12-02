@@ -1,0 +1,35 @@
+package com.example.ui
+
+import android.os.Looper
+import androidx.lifecycle.viewModelScope
+import com.example.ui.MainViewModel
+import kotlinx.coroutines.Job
+import org.robolectric.Shadows.shadowOf
+
+/**
+ * Test-side teardown for MainViewModel (2 Dec 2026, Instinct, lane G).
+ *
+ * MainViewModel's init launches viewModelScope coroutines: placement state,
+ * a forever-collecting EVPM predictions Flow, story arcs, plus startup jobs
+ * on Dispatchers.IO. A test that closes its in-memory database while those
+ * still run leaks an uncaught SQLiteException into the fork's thread
+ * uncaught-exception handler, and the next runTest/TestScope test in the
+ * same JVM fork then fails with UncaughtExceptionsBeforeTest - seen as
+ * PodcastPlayerCardScrollTest failing on CI run 46973916043 after a shard
+ * reshuffle changed fork-mates. Same pattern as ExampleRobolectricTest's
+ * viewModelJobs/awaitViewModelJobs: cancel the scope, pump the main looper
+ * until the job completes, THEN close the database.
+ */
+fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 10_000L) {
+    val job = checkNotNull(viewModel.viewModelScope.coroutineContext[Job])
+    job.cancel()
+    val mainLooper = shadowOf(Looper.getMainLooper())
+    val deadline = System.nanoTime() + timeoutMs * 1_000_000L
+    while (!job.isCompleted) {
+        mainLooper.idle()
+        check(System.nanoTime() < deadline) {
+            "MainViewModel jobs did not finish within ${timeoutMs}ms after cancel"
+        }
+        Thread.yield()
+    }
+}
