@@ -70,9 +70,9 @@ class ProfileArchiveRevealTest {
         setProfile()
 
         // The archive opens with saved vocabulary. Progress reporting has
-        // its own destination; Fux keeps the empty list company.
+        // its own destination. No companion figure (2 Dec 2026, Instinct, lane F).
         compose.onNodeWithText("Mein Wortschatz").assertExists()
-        compose.onNodeWithTag("mascot_typing").assertExists()
+        compose.onNodeWithTag("mascot_typing").assertDoesNotExist()
         // The collection and the settings start closed: their rows and
         // controls are not composed at all — only the headers show.
         compose.onNodeWithText("Meine Bibliothek").assertExists()
