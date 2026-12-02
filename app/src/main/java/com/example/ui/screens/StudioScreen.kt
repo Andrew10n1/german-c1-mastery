@@ -286,8 +286,14 @@ private fun SkillBand(
         )
         Text(
             text = "${bandClock(skill)} \u00b7 ${skill.timeDe.uppercase()}",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
+            style = DaylightLabel.copy(
+                shadow = androidx.compose.ui.graphics.Shadow(
+                    color = Color.Black.copy(alpha = 0.85f),
+                    offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+                    blurRadius = 8f
+                )
+            ),
+            color = ivory,
             modifier = Modifier.offset(x = 24.dp, y = titleY + 76.dp)
         )
         Box(

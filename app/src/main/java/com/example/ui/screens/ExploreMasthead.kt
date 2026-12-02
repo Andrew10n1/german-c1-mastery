@@ -120,6 +120,12 @@ private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
     "NATIVE_GERMAN" to (R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0")
 )
 
+private val TopicFallbackPhotos: List<Int> = listOf(
+    R.drawable.photo_disc_quedlinburg,
+    R.drawable.photo_listen_speicherstadt,
+    R.drawable.photo_write_hall
+)
+
 /** Photographic topic worlds. [topics] are (tag, German label) pairs from the feed. */
 @Composable
 internal fun ExploreTopicStrip(
@@ -136,6 +142,9 @@ internal fun ExploreTopicStrip(
             items(topics) { (tag, label) ->
                 val i = topics.indexOf(tag to label).coerceAtLeast(0)
                 val photo = TopicPhotos[tag]
+                // Tags without a defensible subject photo still get a real photograph
+                // (no black tiles); the credit line is only shown for the mapped ones.
+                val fallbackRes = TopicFallbackPhotos[i % TopicFallbackPhotos.size]
                 val on = selected == tag
                 Box(
                     modifier = Modifier
@@ -148,9 +157,9 @@ internal fun ExploreTopicStrip(
                         .testTag("explore_topic_$tag")
                         .background(DaylightColors.Night)
                 ) {
-                    if (photo != null) {
+                    run {
                         Image(
-                            painter = painterResource(photo.first),
+                            painter = painterResource(photo?.first ?: fallbackRes),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()

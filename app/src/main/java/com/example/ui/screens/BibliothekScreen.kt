@@ -842,7 +842,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = "LESESAAL →",
+            text = "LESEN →",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,

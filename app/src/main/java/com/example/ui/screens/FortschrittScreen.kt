@@ -681,10 +681,10 @@ private fun FortschrittHero(
             text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
             style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = ivory,
-            modifier = Modifier.padding(start = 26.dp, top = 226.dp)
+            modifier = Modifier.padding(start = 26.dp, top = 248.dp)
         )
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(start = 24.dp, top = 290.dp),
+            modifier = Modifier.padding(start = 24.dp, top = 306.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (offset in 6 downTo 0) {
