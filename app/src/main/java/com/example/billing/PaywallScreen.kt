@@ -31,8 +31,12 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
+import com.example.ui.screens.DaylightProfileHeader
+import com.example.ui.screens.DaylightProfilePage
+import com.example.ui.screens.DaylightSectionHeader
+import com.example.ui.screens.daylightGlassSurface
+import com.example.ui.screens.daylightNightPalette
+import androidx.compose.ui.unit.sp
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
@@ -52,7 +56,7 @@ fun PaywallScreen(
     val unlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
     val pending by billing.pending.collectAsStateWithLifecycle()
     val error by billing.connectionError.collectAsStateWithLifecycle()
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
 
     LaunchedEffect(Unit) {
         billing.logPaywallShown()
@@ -64,14 +68,12 @@ fun PaywallScreen(
     val selectedOffer = offers.firstOrNull { it.productId == selectedProductId }
         ?: offers.firstOrNull()
 
-    DsScreen(modifier = modifier) {
+    DaylightProfilePage(modifier = modifier) {
+        DaylightProfileHeader(kicker = "Sonare", title = "Premium", subtitle = null)
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Text("SONARE", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
                 "Die ganze Prüfung.\nEin klarer nächster Schritt.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
             Text(
@@ -83,12 +85,11 @@ fun PaywallScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                    .background(palette.cardSurface)
+                    .daylightGlassSurface(28.dp)
                     .padding(DsSpace.lg),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text("DIE MODELLPRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("DIE MODELLPRÜFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 listOf("Lesen", "Hören", "Schreiben", "Sprechen").forEachIndexed { index, section ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -124,7 +125,7 @@ fun PaywallScreen(
                         .padding(DsSpace.lg),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    Text("PREMIUM AKTIV", style = DsKickerStyle, color = palette.primaryAccent)
+                    Text("PREMIUM AKTIV", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                     Text(
                         "Deine Modellprüfung ist freigeschaltet.",
                         style = MaterialTheme.typography.titleLarge,
@@ -132,7 +133,7 @@ fun PaywallScreen(
                     )
                 }
             } else {
-                DsSectionHeader(title = "ZUGANG WÄHLEN")
+                DaylightSectionHeader(title = "ZUGANG WÄHLEN")
                 if (offers.isEmpty()) {
                     Text(
                         error ?: "Angebote werden über Google Play geladen.",
@@ -170,7 +171,7 @@ fun PaywallScreen(
                                 )
                                 Text(
                                     if (offer.isSubscription) "ABO" else "EINMALIGER KAUF",
-                                    style = DsKickerStyle,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = palette.textSecondary
                                 )
                             }
