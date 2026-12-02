@@ -1,0 +1,53 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import com.example.domain.wordsightings.WordSighting
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class WortSichtungenScreenTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun emptyStateIsHonest() {
+        compose.setContent {
+            GermanC1Theme {
+                WortSichtungenScreen(sightings = emptyList(), onBack = {})
+            }
+        }
+        compose.onNodeWithText("Deine Wörter in der Presse.").assertExists()
+        compose.onNodeWithText("Noch keine Sichtungen.").assertExists()
+    }
+
+    @Test
+    fun sightingsRenderLemmaSentenceAndSource() {
+        val sightings = listOf(
+            WordSighting(
+                lemma = "Reform",
+                matchedForm = "Reform",
+                sentence = "Die Reform kommt erst nächstes Jahr.",
+                source = "ZEIT",
+                title = "Politik heute",
+                feedItemId = "a1",
+                publishedEpochSec = 1_764_000_000L,
+            ),
+        )
+        compose.setContent {
+            GermanC1Theme {
+                WortSichtungenScreen(sightings = sightings, onBack = {})
+            }
+        }
+        compose.onNodeWithText("Reform").assertExists()
+        compose.onNodeWithText("Die Reform kommt erst nächstes Jahr.").assertExists()
+        compose.onNodeWithText("ZEIT · Politik heute", substring = true).assertExists()
+    }
+}
