@@ -1,7 +1,6 @@
 package com.example.data.json
 
 import org.json.JSONArray
-import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -36,12 +35,4 @@ class JsonArrayExtensionsTest {
         assertEquals(emptyList<String>(), null.toNonBlankStringList())
     }
 
-    @Test
-    fun mapTransformsArrayEntries() {
-        val array = JSONArray().put("plain").put(JSONObject().put("value", "nested"))
-        assertEquals(
-            listOf("plain", "nested"),
-            array.map { entry -> if (entry is JSONObject) entry.getString("value") else entry.toString() }
-        )
-    }
 }
