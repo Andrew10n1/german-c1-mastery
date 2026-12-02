@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
 class LernprofilEvidenceTest {
 
     @get:Rule

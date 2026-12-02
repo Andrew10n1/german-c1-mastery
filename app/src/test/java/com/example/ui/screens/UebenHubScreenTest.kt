@@ -23,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
 class UebenHubScreenTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()

@@ -68,7 +68,8 @@ class ExamStageHeroTest {
         compose.onNodeWithText("C1 PRÜFUNG · MODUL 4").assertExists()
         compose.onNodeWithText("Mietpreise in Berlin").assertExists()
         compose.onNodeWithText("Konnektoren sind deine schwächste Säule.").assertExists()
-        compose.onNodeWithText("Schlüsselphrase").assertExists()
+        // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
+        // "Schlüsselphrase" label.
         compose.onNodeWithText("die Kaltmiete").assertExists()
         compose.onNodeWithText("cold rent, excluding utilities").assertExists()
         compose.onNodeWithText("0 von 25 Minuten heute").assertExists()
@@ -154,7 +155,7 @@ class ExamStageHeroTest {
         // "Geschichte entdecken".
         compose.onNodeWithText("Geschichte entdecken").assertExists()
         compose.onNodeWithText("DANACH").assertDoesNotExist()
-        compose.onNodeWithTag("start_session_btn").performClick()
+        compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle {
             assertTrue(opened.contains("explore"))
             assertEquals(0, starts)

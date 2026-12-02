@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
  * in, and every tap carrying real data back to the caller.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule
     val compose = createComposeRule()
@@ -109,7 +109,8 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("Hören", substring = true).assertExists()
         compose.onNodeWithText("Lesen", substring = true).assertExists()
         compose.onNodeWithText("Schreiben", substring = true).assertExists()
-        compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
+        // 2 Dec 2026 (Studio mockup p4): the four skill bands carry no passage title.
+        // readingPassageTitle stays a parameter but is not printed.
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
         compose.onNodeWithTag("studio_start_speaking").performSemanticsAction(SemanticsActions.OnClick)
@@ -286,7 +287,8 @@ class StudioAndBibliothekTest {
 
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
-        compose.onNodeWithText("0 gemerkte Quellen", substring = true).assertExists()
+        // Redesigned Bibliothek hero: with only starter sources the summary says so.
+        compose.onNodeWithText("Deine Startauswahl", substring = true).assertExists()
         compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 

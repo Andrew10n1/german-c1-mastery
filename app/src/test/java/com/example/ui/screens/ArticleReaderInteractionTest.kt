@@ -483,6 +483,10 @@ class ArticleReaderInteractionTest {
         // instead of resetting to dark.
         render(ready())
         compose.onNodeWithTag("article_context_btn").performClick()
+        // The persisted value loads asynchronously from DataStore.
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(hasText("Papier aus")).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText("Papier aus").assertExists()
     }
 
