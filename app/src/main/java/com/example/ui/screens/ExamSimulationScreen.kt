@@ -598,7 +598,7 @@ private fun ListeningGapsTask(
                 color = palette.textPrimary
             )
             Text(
-                text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
+                text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
                 style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
@@ -696,7 +696,7 @@ private fun WritingExamTask(
         OutlinedTextField(
             value = draft,
             onValueChange = onDraftChange,
-            label = { Text("Ihr Text (mindestens 220 Wörter empfohlen)") },
+            label = { Text("Dein Text (mindestens 220 Wörter empfohlen)") },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(220.dp)
@@ -775,19 +775,19 @@ private fun SpeakingExamTask(
         }
         DaylightCard {
             Text(
-                text = "Ihr Beitrag (Transkript)",
+                text = "Dein Beitrag (Transkript)",
                 style = MaterialTheme.typography.titleSmall,
                 color = palette.textPrimary
             )
             Text(
-                text = "Sprechen Sie die Aufgabe laut durch und übertragen Sie anschließend Ihre Kernaussagen hier — die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
+                text = "Sprich die Aufgabe laut durch und übertrage anschließend deine Kernaussagen hier. Die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )
             OutlinedTextField(
                 value = transcript,
                 onValueChange = onTranscript,
-                label = { Text("Was Sie gesagt haben") },
+                label = { Text("Was du gesagt hast") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp)
