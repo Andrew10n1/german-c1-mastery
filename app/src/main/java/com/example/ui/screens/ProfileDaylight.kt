@@ -52,9 +52,9 @@ import com.example.ui.theme.LocalVibePalette
  * follows without editing the design-system files.
  */
 
-/** Night page, ivory text, grain; first child may bleed full width (see [DaylightProfileHeader]). */
+/** Re-provides the palette and content colour with Night/Ivory tokens for everything inside. */
 @Composable
-internal fun DaylightProfilePage(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun DaylightNightScope(content: @Composable () -> Unit) {
     val base = LocalVibePalette.current
     val night = base.copy(
         isDark = true,
@@ -70,8 +70,15 @@ internal fun DaylightProfilePage(modifier: Modifier = Modifier, content: @Compos
     )
     CompositionLocalProvider(
         LocalVibePalette provides night,
-        LocalContentColor provides DaylightColors.Ivory
-    ) {
+        LocalContentColor provides DaylightColors.Ivory,
+        content = content
+    )
+}
+
+/** Night page, ivory text, grain; first child may bleed full width (see [DaylightProfileHeader]). */
+@Composable
+internal fun DaylightProfilePage(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    DaylightNightScope {
         Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 Column(
@@ -95,13 +102,15 @@ internal fun DaylightProfileHeader(
     kicker: String,
     title: String,
     subtitle: String?,
-    trailing: (@Composable () -> Unit)? = null
+    trailing: (@Composable () -> Unit)? = null,
+    bleed: androidx.compose.ui.unit.Dp = 18.dp,
+    subtitleCaps: Boolean = true
 ) {
     val ivory = DaylightColors.Ivory
     val heroSize = with(LocalDensity.current) { 56.dp.toSp() }
     Box(
         modifier = Modifier
-            .bleedWidth(18.dp)
+            .bleedWidth(bleed)
             .height(190.dp)
             .background(DaylightColors.Night)
             .drawWithCache {
@@ -140,8 +149,8 @@ internal fun DaylightProfileHeader(
             )
             if (subtitle != null) {
                 Text(
-                    text = subtitle.uppercase(),
-                    style = DaylightLabel,
+                    text = if (subtitleCaps) subtitle.uppercase() else subtitle,
+                    style = if (subtitleCaps) DaylightLabel else com.example.ui.ds.daylightSerif(20.sp, italic = true),
                     color = ivory.copy(alpha = 0.8f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
