@@ -120,8 +120,9 @@ class WorkerDVisualPassTest {
         }
         // 2 Dec 2026: the "Echtes Deutsch" section header no longer exists
         // in ExploreScreen (copy moved to SkillRouteScreens); assert the
-        // empty state that the screen actually renders with no content.
-        compose.onNodeWithText("Nichts gefunden").assertExists()
+        // empty state the merged screen renders with no content (merge of
+        // PR #6 renamed the empty title to "Noch keine Inhalte").
+        compose.onNodeWithText("Noch keine Inhalte").assertExists()
     }
 
     @Test

@@ -121,7 +121,9 @@ class ExamStageHeroTest {
         compose.onAllNodesWithText("Mietpreise in Berlin").assertCountEquals(1)
         compose.onNodeWithText("Schlüsselphrase").assertExists()
         compose.onNodeWithText("die Kaltmiete").assertExists()
-        compose.onNodeWithText("C1 PRÜFUNG · MODUL 2", substring = true).assertExists()
+        // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
+        // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
+        compose.onNodeWithText("DEIN HEUTIGER FOKUS · 2", substring = true).assertExists()
         compose.onAllNodesWithTag("start_session_btn").assertCountEquals(1)
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the
@@ -147,7 +149,9 @@ class ExamStageHeroTest {
             }
         }
 
-        compose.onNodeWithText("Heutigen Text wählen").assertExists()
+        // Merge of PR #8 (2 Dec 2026): the no-lead action is now
+        // "Geschichte entdecken".
+        compose.onNodeWithText("Geschichte entdecken").assertExists()
         compose.onNodeWithText("DANACH").assertDoesNotExist()
         compose.onNodeWithTag("start_session_btn").performClick()
         compose.runOnIdle {

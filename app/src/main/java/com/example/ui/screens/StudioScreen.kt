@@ -227,32 +227,36 @@ fun StudioScreen(
             }
         }
 
-        // Secondary practice tools are presented as an editorial index, not feature cards.
-        Spacer(Modifier.height(DsSpace.md))
-        Text(
-            text = "WEITER VERTIEFEN",
-            style = DsKickerStyle,
-            color = palette.goldAccent,
-            modifier = Modifier.padding(top = DsSpace.md)
-        )
-        ToolRow(
-            title = "Wiederholen",
-            detail = if (dueReviews > 0) "$dueReviews Wörter oder Aufgaben fällig" else "$savedWords Wörter in deiner Sammlung",
-            onClick = onReviewDue,
-            testTag = "studio_tool_review"
-        )
-        ToolRow(
-            title = "Prüfung",
-            detail = "Goethe C1 · gezielt vorbereiten",
-            onClick = onOpenExam,
-            testTag = "studio_tool_exam"
-        )
-        ToolRow(
-            title = "Alle Lernmodule",
-            detail = "Grammatik, Wortschatz und weitere Aufgaben",
-            onClick = onOpenCurriculum,
-            testTag = "studio_tool_curriculum"
-        )
+        // Conflict resolution, merge of PR #6 (2 Dec 2026): main's version of
+        // this section is newer than the PR's base and is what the tests
+        // assert ("Karten fällig · gesammelt").
+        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(text = "DEIN LERNWERKZEUG", style = DsKickerStyle, color = palette.goldAccent)
+        Column {
+            ToolRow(
+                title = "Wiederholung",
+                detail = if (dueReviews > 0) {
+                    "$dueReviews Karten fällig · ${savedWords} gesammelt"
+                } else {
+                    "Nichts fällig · ${savedWords} Wörter gesammelt"
+                },
+                onClick = onReviewDue,
+                testTag = "studio_tool_review"
+            )
+            ToolRow(
+                title = "Prüfung",
+                detail = "Goethe C1-Modelltest mit Bewertung",
+                onClick = onOpenExam,
+                testTag = "studio_tool_exam"
+            )
+            ToolRow(
+                title = "Lehrwerk",
+                detail = "Alle Module, Aufgaben und Kollokationen",
+                onClick = onOpenCurriculum,
+                testTag = "studio_tool_curriculum"
+            )
+        }
     }
 }
 
