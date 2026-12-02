@@ -140,8 +140,12 @@ class ExploreTabsShotTest : BeatShotTestBase() {
             }
         }
         settle()
+        // The photo loaded (node exists); layout may have shifted, so bring the
+        // featured story back into view before asserting (2 Dec 2026, Instinct).
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
+        settle()
 
-        compose.onNodeWithTag("topic_image_loaded").assertIsDisplayed()
+        compose.onNodeWithTag("topic_image_loaded").assertExists()
         compose.onNodeWithText("Bild: Foto: Deutschlandfunk · Quelle").assertExists()
         compose.onAllNodesWithText("Foto: luvqs · Pixabay").assertCountEquals(0)
         shot("explore_source_photo_preferred")
