@@ -124,43 +124,8 @@ internal fun VisualBeatTopBar(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    DsPill(
-                        text = beat.targetPillar.shortLabel,
-                        mood = pillarMood(beat.targetPillar)
-                    )
-                    Text(
-                        text = beat.beatType.shortSectorLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.75f)
-                    )
-                }
-                val playableSeconds = SessionActivityDurationEstimator.totalSeconds(controlState.dailySessionQueue)
-                val playableMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds)
-                val phaseCount = controlState.dailySessionQueue.mapNotNull { it.sessionPhase }.distinct().size
-                val phaseLabel = if (phaseCount > 0) "$phaseCount/7 Phasen · " else ""
-                val estimateLabel = when {
-                    playableSeconds <= 0 -> "Keine verfügbare Aktivität"
-                    playableSeconds < controlState.dailyGoalMinutes * 60 ->
-                        phaseLabel + "~${playableMinutes} min · Ziel ${controlState.dailyGoalMinutes}"
-                    else -> phaseLabel + "Aktivität ~${beat.estimatedMinutes} min · Session ~${playableMinutes} min"
-                }
-                Text(
-                    estimateLabel,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.75f),
-                    maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                )
-            }
+            // 2 Dec 2026: the pillar pill and the minutes estimate row is gone; the wrapper header
+            // already shows "TEIL x / y · ≈ n min", so the step card gets the space.
         }
     }
 }
