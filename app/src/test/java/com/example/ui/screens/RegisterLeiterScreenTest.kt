@@ -1,10 +1,13 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.example.domain.registerladder.RegisterLadder
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Rule
 import org.junit.Test
@@ -30,8 +33,9 @@ class RegisterLeiterScreenTest {
         compose.onNodeWithText("hinschmeißen").assertExists()
         compose.onNodeWithText("kündigen").assertExists()
         compose.onNodeWithText("das Arbeitsverhältnis beenden").assertExists()
-        compose.onNodeWithText("Umgangssprachlich").assertExists()
-        compose.onNodeWithText("Formell").assertExists()
+        // One level label per ladder entry (12+ ladders), never exactly one.
+        compose.onAllNodesWithText("Umgangssprachlich").assertCountEquals(RegisterLadder.entries.size)
+        compose.onAllNodesWithText("Formell").assertCountEquals(RegisterLadder.entries.size)
     }
 
     @Test

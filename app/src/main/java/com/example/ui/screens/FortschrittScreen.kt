@@ -457,7 +457,6 @@ fun FortschrittScreen(
     }
 }
 
-@Composable
 /** Lane H tool row: one feature entry point, 48dp touch target (2 Dec 2026, Instinct). */
 @Composable
 private fun FortschrittToolRow(
@@ -498,6 +497,7 @@ private fun FortschrittToolRow(
     }
 }
 
+@Composable
 private fun WeeklyProgressCard(report: WeeklyProgressReport) {
     val palette = LocalVibePalette.current
     DsCard {
