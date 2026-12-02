@@ -87,7 +87,7 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(740.dp)
+            .height(760.dp)
             .background(DaylightColors.Night)
     ) {
         DaylightPhoto(
@@ -148,16 +148,16 @@ internal fun HeuteCover(
             modifier = Modifier.offset(x = 24.dp, y = 436.dp)
         )
         Text(
-            text = "Vier Schritte. Ein Tag.",
+            text = headline,
             style = daylightSerif(21.sp, italic = true),
             color = ivory.copy(alpha = 0.92f),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.offset(x = 24.dp, y = 458.dp).width(330.dp)
         )
         DaylightGlass(
             hazeState = hazeState,
-            modifier = Modifier.offset(y = 504.dp).padding(horizontal = 18.dp).fillMaxWidth()
+            modifier = Modifier.offset(y = 524.dp).padding(horizontal = 18.dp).fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
