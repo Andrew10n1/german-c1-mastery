@@ -49,7 +49,7 @@ Inspected rendered Robolectric frames for clipping, overlap, contrast, and token
 
 ## 3. `[#18]` Saved Vocabulary C1 QA & Device Checklist
 
-- Audited saved-word presentation and copy across `VisualMemoryCard.kt`, `WordTapComponents.kt` (`TappableGermanText`, `WordMeaningSheet`), `ProfileScreen.kt` (`SavedWordsCard`), `PersonalVocabularyRepository.kt`, and `SavedWordSessionInjection.kt`:
+- Audited saved-word presentation and copy across `VisualMemoryCard.kt`, `ui-components/.../TappableGermanText.kt` (`TappableGermanText`), `ui-visual-learning/.../WordTapComponents.kt` (`WordMeaningSheet`), `ProfileScreen.kt` (`SavedWordsCard`), `PersonalVocabularyRepository.kt`, and `SavedWordSessionInjection.kt`:
   - C1 labels and explanations (`"Bedeutung & Hinweis zeigen"`, `"WORTERKLÄRUNG"`, `"BEISPIELSATZ"`, `"AUS DEINEM TEXT"`, `"Zu meinem Wortschatz"`, `"In deinem Wortschatz ✓"`, `"Mein Wortschatz"`, `"Beispiel & Kontext zeigen"`, SRS quality pills `"Nochmal / Schwer / Gut / Leicht"`, and injected card tag `"Eigenes Wort"`) use accurate idiomatic German and preserve explicit save-only persistence (never auto-saving failed/loading lookups).
   - Provenance clarity preserved: `"KI-generiert"` badge appears when `isAiGenerated == true` (`VisualMemoryCard.kt`) or `provenance.isNotBlank()` (`WordMeaningSheet`, `ProfileScreen.kt`).
 - Added an 11-step **In-session vocabulary device-test checklist (#18)** in `docs/qa/device-checklist.md` detailing exact actions and pass criteria (`PENDING-DEVICE`).
