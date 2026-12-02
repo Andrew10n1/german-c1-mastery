@@ -32,7 +32,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.delay
 
@@ -95,7 +94,7 @@ private const val MASCOT_TYPE_RESET_MS = 300L
  * small (56 dp) for greetings and inline moments; the full size is
  * 96 dp.
  *
- * Reduced motion ([LocalReducedMotion]): he sits still, the eyes stay
+ * (Reduced-motion behaviour removed 2 Dec 2026, Instinct — full motion always.)
  * open and the whole code line shows at once — no loop, no bob, no
  * blink. The composable never animates its own entrance: it is fully
  * legible on frame one.
@@ -405,21 +404,14 @@ fun MascotTyping(
     showTerminal: Boolean = true,
     compact: Boolean = false
 ) {
-    val reducedMotion = LocalReducedMotion.current
     val palette = LocalVibePalette.current
     var typedCount by remember(codeSnippet) {
-        mutableIntStateOf(if (reducedMotion) codeSnippet.length else 0)
+        mutableIntStateOf(0)
     }
 
-    // Typing loop — full motion only. Under reduced motion the count stays
-    // at the full length. N-B-02: the effect is hoisted out of the `if`, so
-    // turning reduced motion on while the card is open cancels the running
-    // loop and pins the complete code line instead of a half-typed one.
-    LaunchedEffect(codeSnippet, reducedMotion) {
-        if (reducedMotion) {
-            typedCount = codeSnippet.length
-            return@LaunchedEffect
-        }
+    // Typing loop (full motion; the reduced-motion feature was removed on
+    // 2 Dec 2026, Instinct).
+    LaunchedEffect(codeSnippet) {
         while (true) {
             for (i in 1..codeSnippet.length) {
                 typedCount = i

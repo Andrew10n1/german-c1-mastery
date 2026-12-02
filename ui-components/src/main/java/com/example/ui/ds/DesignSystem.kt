@@ -67,7 +67,6 @@ import com.example.ui.components.ImageCredit
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.edgeVignette
@@ -75,7 +74,6 @@ import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.Motion
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.tactilePressScale
 
 /**
@@ -593,7 +591,7 @@ fun DsProgressRing(
     val animated by animateFloatAsState(
         targetValue = clamped,
         animationSpec = tween(
-            reducedDuration(LocalReducedMotion.current, Motion.DRAMATIC_MS),
+            Motion.DRAMATIC_MS,
             easing = FastOutSlowInEasing
         ),
         label = "dsRing"

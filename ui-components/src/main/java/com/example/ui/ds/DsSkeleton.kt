@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -34,7 +33,6 @@ fun DsSkeletonBox(
     radiusDp: Int = 8
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val base = palette.textSecondary.copy(alpha = 0.14f)
     // The transition is created unconditionally and only the animated value
     // is gated: a remember below the reduced-motion branch would shift
@@ -52,7 +50,7 @@ fun DsSkeletonBox(
         ),
         label = "skeletonPulse"
     )
-    val pulse = if (reducedMotion) 1f else pulseAlpha
+    val pulse = pulseAlpha
     Box(
         modifier
             .clip(RoundedCornerShape(radiusDp.dp))

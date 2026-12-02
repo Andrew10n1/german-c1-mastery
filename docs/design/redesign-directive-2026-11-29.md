@@ -1,5 +1,7 @@
 # Redesign directive — German C1 Mastery (29 Nov 2026)
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 **Status: BINDING.** This document is the governing art direction for the
 full UI/UX, visual-design, immersion and learning-experience transformation of
 the app. It replaces any generic design philosophy previously in force

@@ -138,8 +138,7 @@ fun VisualSituationStoryboardBanner(
     var showDetailText by remember(fullSceneNote) { mutableStateOf(false) }
     val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "audioPulse")
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val wavePhase = if (reducedMotion) 0f else inf.animateFloat(
+    val wavePhase = inf.animateFloat(
         initialValue = 0f,
         targetValue = 6.28f,
         animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Restart),
@@ -1203,8 +1202,7 @@ fun InteractiveTacticalPitchCanvas(
 ) {
     val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "pitchAnim")
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
-    val pulse = if (reducedMotion) 1f else inf.animateFloat(
+    val pulse = inf.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),

@@ -22,7 +22,7 @@
 
 > **Last status (27 Nov 2026):** the four dark accent themes and tokens below are unchanged.
 > Added since: app-wide motion tokens (120–400 ms, easings) in `ui/theme/Motion.kt` with
-> `LocalReducedMotion` reading the system animation scale; Focus Stage session visuals
+> (Reduced-motion support removed 2 Dec 2026, Instinct — full motion always); Focus Stage session visuals
 > (scene stages, waveform hero, anchor-morph scopes, glass backdrop, launch frame, drop-cap
 > reader, draw-on charts, quiet amber celebration, power-save fallbacks, two-column stage);
 > render-verified by Robolectric shot tests (`FocusStageVisualShotTest`, `DomainHeroShotTest`,

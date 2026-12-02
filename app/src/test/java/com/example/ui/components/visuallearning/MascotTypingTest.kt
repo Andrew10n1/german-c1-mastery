@@ -8,7 +8,6 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -78,43 +77,7 @@ class MascotTypingTest {
         compose.onNodeWithTag("mascot_typing_code").assertDoesNotExist()
     }
 
-    @Test
-    fun mascotTyping_showsFullCodeInstantlyUnderReducedMotion() {
-        compose.setContent {
-            CompositionLocalProvider(LocalReducedMotion provides true) {
-                GermanC1Theme { MascotTyping() }
-            }
-        }
-        compose.mainClock.advanceTimeBy(100)
-        compose.waitForIdle()
 
-        // No loop under reduced motion: the whole line is there on
-        // frame one, and the mascot sits still.
-        compose.onNodeWithTag("mascot_typing_code").assertIsDisplayed()
-            .assertTextEquals("fun main() { }")
-        compose.onNodeWithTag("mascot_typing").assertIsDisplayed()
-    }
 
-    @Test
-    fun mascotTyping_completesTheLineWhenReducedMotionTurnsOnMidType() {
-        // N-B-02: the typing effect lived inside an `if (!reducedMotion)`, so
-        // turning reduced motion on cancelled the loop and froze the line
-        // half-typed. The effect is hoisted now and pins the full line.
-        val reducedMotion = androidx.compose.runtime.mutableStateOf(false)
-        compose.setContent {
-            CompositionLocalProvider(LocalReducedMotion provides reducedMotion.value) {
-                GermanC1Theme { MascotTyping() }
-            }
-        }
 
-        compose.mainClock.advanceTimeBy(300)
-        compose.onNodeWithText("fun main() { }", substring = false).assertDoesNotExist()
-
-        compose.runOnUiThread { reducedMotion.value = true }
-        compose.mainClock.advanceTimeBy(100)
-        compose.waitForIdle()
-
-        compose.onNodeWithTag("mascot_typing_code").assertIsDisplayed()
-            .assertTextEquals("fun main() { }")
-    }
 }

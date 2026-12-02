@@ -97,7 +97,6 @@ import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.PlusJakartaSansFamily
 import com.example.ui.theme.SpaceGroteskFamily
 import com.example.ui.theme.SpectralReadingFamily
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.paperVibePalette
 import kotlinx.coroutines.delay
@@ -701,7 +700,6 @@ fun ArticleReaderOverlay(
     // as LocalVibePalette, so the drawer, masthead, word sheet and pills —
     // which read the local, not this variable — follow it too.
     val palette = if (paperMode) paperVibePalette() else LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val accent = palette.accentFor(DsMood.PRIMARY)
     val readyState = state as? ArticleReaderUiState.Ready
     val articleKicker = readyState?.let { ready ->
@@ -1035,7 +1033,7 @@ fun ArticleReaderOverlay(
     } else 0f
     val shownProgress by animateFloatAsState(
         targetValue = progressFraction,
-        animationSpec = if (reducedMotion) snap<Float>(0) else tween<Float>(120),
+        animationSpec = tween<Float>(120),
         label = "article_progress"
     )
 
@@ -1672,9 +1670,8 @@ private fun ArticleContextDrawer(
     val palette = LocalVibePalette.current
     // Read once per function (§5.3): the slide collapses to a jump under
     // reduced motion; the scrim fades only when motion is allowed.
-    val reducedMotion = LocalReducedMotion.current
-    val slideSpec = if (reducedMotion) snap<IntOffset>() else tween<IntOffset>(220)
-    val fadeSpec = if (reducedMotion) snap<Float>() else tween<Float>(180)
+    val slideSpec = tween<IntOffset>(220)
+    val fadeSpec = tween<Float>(180)
     AnimatedVisibility(
         visible = open,
         enter = fadeIn(animationSpec = fadeSpec) +

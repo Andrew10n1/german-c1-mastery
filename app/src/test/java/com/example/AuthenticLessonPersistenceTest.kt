@@ -65,8 +65,12 @@ class AuthenticLessonPersistenceTest {
         assertEquals(article.id, first.resourceId)
         assertEquals(article.url, first.sourceUrl)
         val stages = dao.stages(first.lessonId)
-        assertEquals(listOf(0, 1, 4, 5), stages.map { it.ordinal })
-        assertEquals(28, stages.sumOf { it.estimatedMinutes })
+        // 2 Dec 2026 (content branch): the article journey now carries six
+        // phases — LANGUAGE (2) and RETAIN (6) landed; LISTEN (3) only
+        // appears for audio missions. 35 requested minutes distribute over
+        // the six base beats (5/8/6/10/5/4) as 5/7/5/9/5/4.
+        assertEquals(listOf(0, 1, 2, 4, 5, 6), stages.map { it.ordinal })
+        assertEquals(35, stages.sumOf { it.estimatedMinutes })
         val config = JSONObject(first.validatedPayloadJson)
         assertEquals("PUBLISHER_BODY_EXCERPT", config.getString("sourceEvidenceType"))
         assertTrue(config.getString("sourceExcerptDe").length >= 180)
@@ -84,7 +88,7 @@ class AuthenticLessonPersistenceTest {
             missions, emptySet(), emptySet(), 20787L, "changed", 200L, 35
         )
         assertEquals(first, laterAudioPreparation)
-        assertEquals(listOf(0, 1, 4, 5), dao.stages(first.lessonId).map { it.ordinal })
+        assertEquals(listOf(0, 1, 2, 4, 5, 6), dao.stages(first.lessonId).map { it.ordinal })
 
         val shorter = requireNotNull(
             store.ensureArticleDay(

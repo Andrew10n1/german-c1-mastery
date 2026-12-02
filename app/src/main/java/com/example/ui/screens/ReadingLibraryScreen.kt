@@ -78,9 +78,7 @@ import com.example.ui.ds.accentFor
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.reducedDuration
 import com.example.ui.theme.edgeVignette
 
 /**
@@ -136,7 +134,6 @@ fun ReadingLibraryScreen(
     val palette = LocalVibePalette.current
     // Reduced motion is read once here (directive §5.3): every animation
     // in this screen collapses to a jump when it is on.
-    val reducedMotion = LocalReducedMotion.current
     var selectedDomain by remember { mutableStateOf<String?>(null) }
     var openPassageId by remember { mutableStateOf<String?>(null) }
     var retryKey by remember { mutableStateOf(0) }
@@ -211,13 +208,13 @@ fun ReadingLibraryScreen(
                                 // page — a state resolving (list → reader), so it is
                                 // interaction-driven motion, and it collapses to a
                                 // jump under reduced motion.
-                                (fadeIn(tween(reducedDuration(reducedMotion, 320), easing = FastOutSlowInEasing)) +
-                                    scaleIn(initialScale = 0.94f, animationSpec = tween(reducedDuration(reducedMotion, 320), easing = FastOutSlowInEasing))) togetherWith
-                                    fadeOut(tween(reducedDuration(reducedMotion, 160)))
+                                (fadeIn(tween(320, easing = FastOutSlowInEasing)) +
+                                    scaleIn(initialScale = 0.94f, animationSpec = tween(320, easing = FastOutSlowInEasing))) togetherWith
+                                    fadeOut(tween(160))
                             } else {
-                                fadeIn(tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing)) togetherWith
-                                    (fadeOut(tween(reducedDuration(reducedMotion, 280))) +
-                                        scaleOut(targetScale = 0.96f, animationSpec = tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing)))
+                                fadeIn(tween(280, easing = FastOutSlowInEasing)) togetherWith
+                                    (fadeOut(tween(280)) +
+                                        scaleOut(targetScale = 0.96f, animationSpec = tween(280, easing = FastOutSlowInEasing)))
                             }
                         },
                         label = "passage_entry"
@@ -304,7 +301,6 @@ private fun DomainRail(
     onSelect: (String) -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
-    val reducedMotion = LocalReducedMotion.current
     Column(
         Modifier.semantics {
             contentDescription = "Domänen-Spuren: Passagen nach Domäne filtern"
@@ -318,7 +314,7 @@ private fun DomainRail(
                 val isSel = selected == domain
                 val chipAlpha by animateFloatAsState(
                     targetValue = if (isSel) 1f else 0.6f,
-                    animationSpec = tween(reducedDuration(reducedMotion, 180)), label = "chip_$domain"
+                    animationSpec = tween(180), label = "chip_$domain"
                 )
                 Box(
                     modifier = Modifier
@@ -600,7 +596,6 @@ private fun MarginQuestionCard(
 ) {
     val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
-    val reducedMotion = LocalReducedMotion.current
     val revealed = selectedOption != null
     val isCorrect = selectedOption == task.correctIndex
     DsCard {
@@ -626,7 +621,7 @@ private fun MarginQuestionCard(
                 }
                 val washAlpha by animateFloatAsState(
                     targetValue = if (revealed && (isAnswer || chosen)) 0.14f else 0.05f,
-                    animationSpec = tween(reducedDuration(reducedMotion, 240), easing = FastOutSlowInEasing),
+                    animationSpec = tween(240, easing = FastOutSlowInEasing),
                     label = "marginale_${index}_$optionIndex"
                 )
                 Row(
@@ -661,8 +656,8 @@ private fun MarginQuestionCard(
             }
             AnimatedVisibility(
                 visible = revealed,
-                enter = fadeIn(animationSpec = tween(reducedDuration(reducedMotion, 240))),
-                exit = fadeOut(animationSpec = tween(reducedDuration(reducedMotion, 160)))
+                enter = fadeIn(animationSpec = tween(240)),
+                exit = fadeOut(animationSpec = tween(160))
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(

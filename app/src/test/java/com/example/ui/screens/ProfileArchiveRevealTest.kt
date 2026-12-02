@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.domain.model.ContextTrack
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import org.junit.Rule
 import org.junit.Test
 import org.junit.Assert.assertTrue
@@ -42,27 +41,27 @@ class ProfileArchiveRevealTest {
         onOpenProgress: () -> Unit = {},
     ) {
         compose.setContent {
-            CompositionLocalProvider(LocalReducedMotion provides true) {
-                GermanC1Theme {
-                    ProfileScreen(
-                        dailyGoalMinutes = 20,
-                        selectedTrack = ContextTrack.GENERAL,
-                        isAutoRotateTrack = true,
-                        selectedInterests = emptySet(),
-                        learnerProfile = "",
-                        onOpenProgress = onOpenProgress,
-                        learnerDataDeletionError = null,
-                        pendingOfflineAssessmentCount = pendingOfflineAssessmentCount,
-                        offlineAssessmentQueueError = offlineAssessmentQueueError,
-                        onSelectGoal = {},
-                        onSelectTrack = {},
-                        onToggleInterest = {},
-                        onSaveLearnerProfile = {},
-                        onRetryOfflineAssessments = {},
-                        onDeleteAllLearnerData = {},
-                    )
-                }
+            
+            GermanC1Theme {
+                ProfileScreen(
+                    dailyGoalMinutes = 20,
+                    selectedTrack = ContextTrack.GENERAL,
+                    isAutoRotateTrack = true,
+                    selectedInterests = emptySet(),
+                    learnerProfile = "",
+                    onOpenProgress = onOpenProgress,
+                    learnerDataDeletionError = null,
+                    pendingOfflineAssessmentCount = pendingOfflineAssessmentCount,
+                    offlineAssessmentQueueError = offlineAssessmentQueueError,
+                    onSelectGoal = {},
+                    onSelectTrack = {},
+                    onToggleInterest = {},
+                    onSaveLearnerProfile = {},
+                    onRetryOfflineAssessments = {},
+                    onDeleteAllLearnerData = {},
+                )
             }
+        
         }
     }
 

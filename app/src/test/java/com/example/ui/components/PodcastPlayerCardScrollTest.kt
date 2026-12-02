@@ -23,7 +23,6 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -125,24 +124,24 @@ class PodcastPlayerCardScrollTest {
         // 512 MB default heap, then spun 39m25s once forks got 3 GB).
         compose.setContent {
             GermanC1Theme {
-                CompositionLocalProvider(LocalReducedMotion provides true) {
-                    // 390×700 dp: a phone viewport, not the 1400 dp box the
-                    // other suite uses. The hero alone is ~this tall, so the
-                    // workflow card starts off-screen — exactly the device
-                    // failure — and only a scrollable ancestor can reach it.
-                    Box(modifier = Modifier.requiredSize(DpSize(390.dp, 700.dp))) {
-                        PodcastPlayerCard(
-                            mission = mission(),
-                            audioController = controller,
-                            onWordTapped = { _, _, _, _ -> },
-                            episodeOverride = ep,
-                            showTranscript = showTranscript,
-                            showWorkflowControls = true,
-                            workflowQuestions = workflowQuestions,
-                            onWorkflowQuizResult = onWorkflowQuizResult
-                        )
-                    }
+                
+                // 390×700 dp: a phone viewport, not the 1400 dp box the
+                // other suite uses. The hero alone is ~this tall, so the
+                // workflow card starts off-screen — exactly the device
+                // failure — and only a scrollable ancestor can reach it.
+                Box(modifier = Modifier.requiredSize(DpSize(390.dp, 700.dp))) {
+                    PodcastPlayerCard(
+                        mission = mission(),
+                        audioController = controller,
+                        onWordTapped = { _, _, _, _ -> },
+                        episodeOverride = ep,
+                        showTranscript = showTranscript,
+                        showWorkflowControls = true,
+                        workflowQuestions = workflowQuestions,
+                        onWorkflowQuizResult = onWorkflowQuizResult
+                    )
                 }
+            
             }
         }
         compose.waitForIdle()

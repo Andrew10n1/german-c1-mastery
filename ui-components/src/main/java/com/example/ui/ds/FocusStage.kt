@@ -27,10 +27,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.SessionPhase
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 /**
  * Focus Stage signature pieces (27 Nov 2026): the phase ribbon — Discover to
@@ -55,7 +53,6 @@ fun DsPhaseRibbon(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val currentIndex = phase?.let { focusStagePhases.indexOf(it) } ?: -1
     // Sound language (item 2): a quiet tick when the session moves forward —
     // not on mount (P2-20): the effect used to fire with the initial phase,
@@ -79,7 +76,7 @@ fun DsPhaseRibbon(
     // Item 22: each segment sweeps its fill in, the label crossfades. The
     // animation duration collapses to 0 under reduced motion, which restores
     // the original static render.
-    val fillDuration = reducedDuration(reducedMotion, Motion.FEEDBACK_MS)
+    val fillDuration = Motion.FEEDBACK_MS
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(

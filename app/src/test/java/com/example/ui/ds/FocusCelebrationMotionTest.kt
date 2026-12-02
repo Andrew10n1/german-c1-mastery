@@ -28,18 +28,5 @@ class FocusCelebrationMotionTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test
-    fun verdictRendersUnderReducedMotion() {
-        val resolver = compose.activity.contentResolver
-        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
-        Settings.Global.putFloat(resolver, Settings.Global.TRANSITION_ANIMATION_SCALE, 0f)
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            GermanC1Theme {
-                FocusCelebration(headline = "Du hast Fortschritte gemacht.")
-            }
-        }
-        compose.waitForIdle()
-        compose.onNodeWithText("Du hast Fortschritte gemacht.").assertExists()
-    }
+
 }

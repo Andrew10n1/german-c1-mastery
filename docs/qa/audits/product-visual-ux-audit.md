@@ -1,5 +1,7 @@
 # Product visual & UX audit — Ä German C1 Mastery
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 Audit date: 27 Nov 2026 · Code: `main` @ `5069b49` (screens rendered on `572a363`; only a
 one-line `ExploreScreen.kt` change landed between the two heads) · Rendering evidence:
 screen-level Robolectric renders regenerated for this audit at 390 dp, 320 dp and 840 dp

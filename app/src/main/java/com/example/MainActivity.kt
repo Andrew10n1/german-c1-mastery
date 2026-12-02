@@ -94,10 +94,8 @@ import com.example.ui.ds.DsBackAction
 import com.example.ui.screens.SessionPlayerScreen
 import com.example.ui.theme.FloatingDockNavigationBar
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
-import com.example.ui.theme.reducedDuration
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -300,7 +298,6 @@ fun GermanC1AppRoot(
     // changes under reduced motion. Read once per function from the
     // CompositionLocal provided at the theme root (Theme.kt:120); do not
     // re-create the state here — the theme root is the single provider.
-    val reducedMotion = LocalReducedMotion.current
     val topDestinations = remember(palette.iconSet, state.dueSrsCount) {
         val base = topDestinationsFor(palette.iconSet)
         // Daily-return signal: the hub carries a quiet badge while reviews are due.
@@ -422,37 +419,37 @@ fun GermanC1AppRoot(
                     enterTransition = {
                         val targetRoute = targetState.destination.route
                         if (targetRoute in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            fadeIn(tween(reducedDuration(reducedMotion, 240), easing = FastOutSlowInEasing)) +
-                                scaleIn(initialScale = 0.985f, animationSpec = tween(reducedDuration(reducedMotion, 240), easing = FastOutSlowInEasing))
+                            fadeIn(tween(240, easing = FastOutSlowInEasing)) +
+                                scaleIn(initialScale = 0.985f, animationSpec = tween(240, easing = FastOutSlowInEasing))
                         } else {
-                            slideInVertically(tween(reducedDuration(reducedMotion, 340), easing = FastOutSlowInEasing)) { it / 10 } +
-                                fadeIn(tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing))
+                            slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it / 10 } +
+                                fadeIn(tween(280, easing = FastOutSlowInEasing))
                         }
                     },
                     exitTransition = {
                         val targetRoute = targetState.destination.route
                         if (targetRoute in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            fadeOut(tween(reducedDuration(reducedMotion, 150)))
+                            fadeOut(tween(150))
                         } else {
-                            fadeOut(tween(reducedDuration(reducedMotion, 220)))
+                            fadeOut(tween(220))
                         }
                     },
                     popEnterTransition = {
                         val initialRoute = initialState.destination.route
                         if (initialRoute in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            fadeIn(tween(reducedDuration(reducedMotion, 220)))
+                            fadeIn(tween(220))
                         } else {
-                            fadeIn(tween(reducedDuration(reducedMotion, 280), easing = FastOutSlowInEasing)) +
-                                scaleIn(initialScale = 0.98f, animationSpec = tween(reducedDuration(reducedMotion, 280)))
+                            fadeIn(tween(280, easing = FastOutSlowInEasing)) +
+                                scaleIn(initialScale = 0.98f, animationSpec = tween(280))
                         }
                     },
                     popExitTransition = {
                         val initialRoute = initialState.destination.route
                         if (initialRoute in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            fadeOut(tween(reducedDuration(reducedMotion, 150)))
+                            fadeOut(tween(150))
                         } else {
-                            slideOutVertically(tween(reducedDuration(reducedMotion, 260), easing = FastOutSlowInEasing)) { it / 10 } +
-                                fadeOut(tween(reducedDuration(reducedMotion, 210)))
+                            slideOutVertically(tween(260, easing = FastOutSlowInEasing)) { it / 10 } +
+                                fadeOut(tween(210))
                         }
                     },
                     modifier = Modifier.weight(1f)

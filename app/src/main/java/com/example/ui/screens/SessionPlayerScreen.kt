@@ -62,10 +62,8 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 @Composable
 fun SessionPlayerScreen(
@@ -124,7 +122,6 @@ fun SessionPlayerScreen(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val queue = controlState.dailySessionQueue
 
     // --- Controller layer (state machine moved out of UI) ---
@@ -500,18 +497,18 @@ fun SessionPlayerScreen(
                                 Crossfade(
                                     targetState = activeBeat,
                                     animationSpec = tween(
-                                        durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS),
+                                        durationMillis = Motion.LAYOUT_MS,
                                         easing = Motion.easeEnter
                                     ),
                                     label = "beatTransition"
                                 ) { beatForRender ->
                                     // Directional read: each new phase enters from the
                                     // right and settles — the session moves forward.
-                                    val slide = remember(beatForRender) { Animatable(if (reducedMotion) 0f else 1f) }
+                                    val slide = remember(beatForRender) { Animatable(1f) }
                                     LaunchedEffect(beatForRender) {
                                         slide.animateTo(
                                             0f,
-                                            tween(durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS), easing = Motion.easeEnter)
+                                            tween(durationMillis = Motion.LAYOUT_MS, easing = Motion.easeEnter)
                                         )
                                     }
                                     Box(

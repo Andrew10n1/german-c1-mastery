@@ -1,5 +1,7 @@
 # 2026-11-27 — Premium visual & UX mission (batches 1–5)
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 Implementation pass against the ten-item "requested change list" in
 [product-visual-ux-audit](../qa/audits/product-visual-ux-audit.md) and the wider visual/UX brief.
 Work was committed and pushed to `main` in two batches; the audit file now carries a per-item

@@ -58,10 +58,8 @@ import com.example.ui.components.grammarRoleColor
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 /**
  * Grammar visual-learning library — data-driven sentence diagrams, clause
@@ -93,7 +91,7 @@ import com.example.ui.theme.reducedDuration
  *   finite `AnimatedContent` transforms (a clause order changing, a
  *   focus shifting, a form morphing) plus one `animateFloatAsState`
  *   register marker — every one routed through
- *   [Motion.reducedDuration] with [LocalReducedMotion] read once per
+ *   Full motion always; the reduced-motion feature was removed 2 Dec 2026 (Instinct).
  *   function, so reduced motion shows the final state instantly.
  * - This package (`...ui.components.visuallearning`) is intentionally
  *   separate from `...ui.components`, which already owns the lesson-role
@@ -477,11 +475,10 @@ fun TransformationCompare(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     // Finite highlight fade only; under reduced motion it is instant.
     val highlightAlpha by animateColorAsState(
         targetValue = palette.primaryAccent.copy(alpha = 0.20f),
-        animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.FEEDBACK_MS)),
+        animationSpec = tween(durationMillis = Motion.FEEDBACK_MS),
         label = "transformHighlight"
     )
     Surface(
@@ -644,14 +641,14 @@ private fun AnnotatedSentenceLine(
 // invented content. No other example sentence is hard-coded here.
 // Motion rule: every animation is finite, shows a linguistic
 // transformation, and routes through [reducedDuration] with
-// [LocalReducedMotion] read once per function — under reduced motion the
+// Full motion always; the reduced-motion feature was removed 2 Dec 2026 (Instinct). The
 // end state renders instantly. There are no infinite animations in this
 // file.
 // ---------------------------------------------------------------------------
 
 /** ContentTransform for a linguistic change: the new form slides in from the direction of the change. */
-internal fun AnimatedContentTransitionScope<*>.grammarTransform(reducedMotion: Boolean): ContentTransform {
-    val ms = reducedDuration(reducedMotion, Motion.LAYOUT_MS)
+internal fun AnimatedContentTransitionScope<*>.grammarTransform(): ContentTransform {
+    val ms = Motion.LAYOUT_MS
     return (slideInHorizontally(animationSpec = tween(durationMillis = ms)) { it / 3 } +
         fadeIn(animationSpec = tween(durationMillis = ms))) togetherWith
         (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 3 } +
@@ -1350,7 +1347,6 @@ fun PassivFocusShift(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     var passive by rememberSaveable { mutableStateOf(false) }
     // Keyed on the sentence switch (B-P1-11): the index belongs to one
     // sentence only, so switching active <-> passive clears the isolation.
@@ -1383,7 +1379,7 @@ fun PassivFocusShift(
             )
             AnimatedContent(
                 targetState = passive,
-                transitionSpec = { grammarTransform(reducedMotion) },
+                transitionSpec = { grammarTransform() },
                 label = "passivShift"
             ) { isPassive ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1493,12 +1489,11 @@ fun NominalisierungMorph(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     var nominalised by rememberSaveable { mutableStateOf(false) }
     // Marker position on the register scale: 0 = spoken, 1 = written/formal.
     val markerFraction by animateFloatAsState(
         targetValue = if (nominalised) 1f else 0f,
-        animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS)),
+        animationSpec = tween(durationMillis = Motion.LAYOUT_MS),
         label = "registerMarker"
     )
     Surface(
@@ -1529,7 +1524,7 @@ fun NominalisierungMorph(
             )
             AnimatedContent(
                 targetState = nominalised,
-                transitionSpec = { grammarTransform(reducedMotion) },
+                transitionSpec = { grammarTransform() },
                 label = "nominalMorph"
             ) { isNoun ->
                 Column(

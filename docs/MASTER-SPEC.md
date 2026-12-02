@@ -2328,7 +2328,7 @@ Animations should:
 - Improve continuity
 - Be subtle
 - Be fast
-- App-specific reduced-motion behavior is descoped by owner decision (26 Nov 2026)
+- App-specific reduced-motion behavior is descoped by owner decision (26 Nov 2026); the reduced-motion feature itself (setting, LocalReducedMotion, code paths, tests) was removed app-wide 2 Dec 2026 (Berlin) by Instinct
 
 Avoid:
 
@@ -3609,7 +3609,7 @@ subtle; save vocab immediate feedback no intrusive popup; audio persistent respo
 recording dedicated state; submission clear processing; feedback progressive reveal; finish →
 debrief transition; accept plan confirmation + learner-model update; theme switch immediate
 app-wide. 150–250 ms common transitions; subtle fades/slides; no bounce; no excessive loaders;
-no decorative animation during reading; app-specific reduced-motion behavior descoped by
+no decorative animation during reading; the reduced-motion feature was removed app-wide 2 Dec 2026 (Berlin) by Instinct; app-specific reduced-motion behavior descoped by
 owner decision (26 Nov 2026); nothing blocks interaction.
 
 47.13 Light mode (DESCOPED — owner decision, 25 November 2026)
@@ -3832,7 +3832,7 @@ A. Shared design principles
 - Establish a coherent Ä visual identity through typography, composition, motion, spacing, imagery, color, hierarchy, and sound/haptic feedback where appropriate and user-controlled.
 - The content is the hero. Controls, metadata, learning overlays, and recommendations must support immersion rather than compete with it.
 - Avoid default web-view appearance, generic media-player chrome, card stacks, clutter, unnecessary controls, and decorative visual effects that do not improve comprehension or experience.
-- Motion and transitions should be purposeful, smooth, restrained, responsive, and accessible; honor reduced-motion preferences and avoid blocking playback or reading.
+- Motion and transitions should be purposeful, smooth, restrained, responsive, and accessible; avoid blocking playback or reading (the reduced-motion feature was removed 2 Dec 2026, Instinct — full motion always).
 - Deliver high-quality responsive layouts for phone and larger screens, readable typography, strong contrast, accessible control targets, keyboard/screen-reader support where applicable, and proper loading/error/offline/empty states.
 
 B. Article reader: editorial immersion
@@ -3930,7 +3930,7 @@ D. Premium feel must be earned
 
 E. Product-wide visual acceptance
 - Review all major navigation hubs and their complete journeys, not just the touched feature or showcase screen.
-- Inspect actual rendered screens at realistic sizes and states; verify typography scaling, accessibility, contrast, touch targets, motion/reduced-motion, loading, empty, error, success, interruption and recovery as relevant.
+- Inspect actual rendered screens at realistic sizes and states; verify typography scaling, accessibility, contrast, touch targets, motion (reduced-motion feature removed 2 Dec 2026, Instinct), loading, empty, error, success, interruption and recovery as relevant.
 - Identify and fix the weakest visual/UX surface rather than repeatedly polishing already-strong screens.
 - Report evidence and status honestly. Code-only review does not establish that the reference direction has been achieved.
 END OF MASTER SPECIFICATION

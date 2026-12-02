@@ -1,5 +1,7 @@
 # Build, R8 and device verification record — 29 Nov 2026
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 ## Current status addendum — 30 Nov 2026
 
 The records above are dated evidence and do not verify the subsequent Sonare redesign commits.
