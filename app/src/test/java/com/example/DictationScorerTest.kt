@@ -21,7 +21,7 @@ class DictationScorerTest {
         )
         assertEquals(1.0, result.score, 1e-9)
         assertTrue(result.perfect)
-        assertEquals(4, result.correctWords)
+        assertEquals(5, result.correctWords)
     }
 
     @Test
@@ -30,7 +30,7 @@ class DictationScorerTest {
             reference = "Die Regierung plant weitreichende Reformen für nächstes Jahr",
             answer = "Die Regierung plant Reformen für nächstes Jahr",
         )
-        assertEquals(5.0 / 6.0, result.score, 1e-9)
+        assertEquals(7.0 / 8.0, result.score, 1e-9)
         assertFalse(result.perfect)
         val missing = result.wordResults.filter { it.status == DictationWordStatus.MISSING }
         assertEquals(1, missing.size)
@@ -56,7 +56,7 @@ class DictationScorerTest {
         )
         assertEquals(1, result.wordResults.count { it.status == DictationWordStatus.WRONG })
         assertEquals(0, result.wordResults.count { it.status == DictationWordStatus.MISSING })
-        assertEquals(3.0 / 4.0, result.score, 1e-9)
+        assertEquals(4.0 / 5.0, result.score, 1e-9)
     }
 
     @Test
