@@ -1312,8 +1312,6 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_PLACEMENT ||
         route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||
-        // Spec 10: Profil takes the whole screen (G15, 2 Dec 2026, Instinct).
-        route == ROUTE_PROFILE ||
         route?.startsWith("story/") == true ||
         route == ROUTE_LESESAAL ||
         route == ROUTE_LISTENING ||

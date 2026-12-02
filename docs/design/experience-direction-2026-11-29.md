@@ -393,6 +393,6 @@ Concrete calls already made from this direction (29 Nov 2026):
 ---
 
 ## Decisions recorded 2 Dec 2026 (Instinct, audit G15, G17, G3)
-- Profil dock (G15): Profil takes the whole screen. The primary dock is hidden on the Profil route (`shouldHidePrimaryNavigation`), and Profil has its own back control.
+- Profil dock (G15): REVERSED on 2 Dec 2026, 10:56 Berlin (Instinct, on Andrew's decision: the dock stays). The earlier G15 entry that hid the primary dock on the Profil route is withdrawn; `shouldHidePrimaryNavigation` no longer lists `ROUTE_PROFILE`, so the dock stays visible on Profil.
 - Fux milestones (G17): the milestone surface is the finished-session header in the debrief (`CoachDebriefScreen`, "SESSION ABGESCHLOSSEN"), where Fux celebrates quietly with no confetti, trophy or score. No separate milestone screen exists or is planned.
 - Reduced motion (G3): the reduced-motion feature was removed on purpose on 2 Dec 2026. Fux's typing loop and bob always run. Comments that claimed otherwise were corrected.
