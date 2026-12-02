@@ -399,3 +399,4 @@ Concrete calls already made from this direction (29 Nov 2026):
 
 
 - Profil library (2 Dec 2026, Instinct, Andrew 11:04): the rows "Verlauf" and "Meine Notizen" are removed. Fortschritt already opens from "Fortschritt ansehen" at the top of Profil and from Coach; the app has no notes feature or storage. MASTER-SPEC §47.10 still lists both rows (spec gap).
+- Üben hub (2 Dec 2026, Instinct, Andrew 11:07): the "Dialoge" row is removed. It opened the same Sprechen screen as the featured speaking scene directly above it (one clear path per goal). Hören, Lesen, Schreiben and Grammatik stay: each has a distinct destination.

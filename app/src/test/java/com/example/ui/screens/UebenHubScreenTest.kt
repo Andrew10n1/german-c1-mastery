@@ -35,7 +35,6 @@ class UebenHubScreenTest {
             onSpontaneousSpeaking = { destinations += "speaking" },
             onListening = { destinations += "listening" },
             onReading = { destinations += "reading" },
-            onDialogue = { destinations += "dialogue" },
             onWriting = { destinations += "writing" },
             onGrammar = { destinations += "grammar" },
             onBack = { destinations += "back" }
@@ -45,7 +44,6 @@ class UebenHubScreenTest {
             "uben_spontaneous_speaking" to "speaking",
             "uben_listening" to "listening",
             "uben_reading" to "reading",
-            "uben_dialogue" to "dialogue",
             "uben_writing" to "writing",
             "uben_grammar" to "grammar"
         ).forEach { (tag, destination) ->
@@ -137,7 +135,6 @@ class UebenHubScreenTest {
         onReading: () -> Unit = {},
         onWriting: () -> Unit = {},
         onGrammar: () -> Unit = {},
-        onDialogue: () -> Unit = {},
         onStartDrill: () -> Unit = {},
         onBack: () -> Unit = {},
         modules: List<VisualLessonModule> = emptyList(),
@@ -153,7 +150,6 @@ class UebenHubScreenTest {
                     onReading = onReading,
                     onWriting = onWriting,
                     onGrammar = onGrammar,
-                    onDialogue = onDialogue,
                     onStartDrill = onStartDrill,
                     onBack = onBack,
                     modules = modules,

@@ -39,7 +39,6 @@ abstract class ScreenCoverageBase : RealContentBase() {
                         onReading = { opened.add("read") },
                         onWriting = { opened.add("write") },
                         onGrammar = { opened.add("grammar") },
-                        onDialogue = { opened.add("dialogue") },
                         onStartDrill = { opened.add("drill") },
                         onBack = {},
                         onQuizAnswer = { _, _ -> },

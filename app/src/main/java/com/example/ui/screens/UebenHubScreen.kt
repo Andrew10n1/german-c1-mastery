@@ -80,7 +80,6 @@ fun UebenHubScreen(
     onReading: () -> Unit,
     onWriting: () -> Unit,
     onGrammar: () -> Unit,
-    onDialogue: () -> Unit,
     onStartDrill: () -> Unit,
     onOpenExam: () -> Unit = {},
     onBack: () -> Unit,
@@ -282,7 +281,6 @@ fun UebenHubScreen(
         val categories = listOf(
             Category("Hören", AppIcon.LISTENING, "uben_listening", onListening, "Szenen und Podcasts", "PSYCHOLOGY_SOCIETY"),
             Category("Lesen", AppIcon.READING, "uben_reading", onReading, "Texte mit Aufgaben", "ACADEMIC_RESEARCH"),
-            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue, "Gespräche durchspielen", "POLITICS_SOCIETY"),
             Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur", "LEGAL_ADMINISTRATIVE"),
             Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben", "SCIENCE_TECHNOLOGY")
         )

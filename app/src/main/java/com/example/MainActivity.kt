@@ -674,7 +674,6 @@ fun GermanC1AppRoot(
                             onReading = { openSubScreen(ROUTE_LESESAAL) },
                             onWriting = { openSubScreen(ROUTE_WRITING) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
-                            onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onBack = { popOrGoHome() },
