@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
@@ -49,7 +50,7 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
             }
         }
         settle()
-        compose.onNodeWithText("Szenarien", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Szenarien", substring = true).performScrollTo().assertIsDisplayed()
         shot("redesign_sprechen_real_390")
     }
 
@@ -78,7 +79,9 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
         compose.onNodeWithText("Dein Beitrag zur Diskussion").assertDoesNotExist()
         compose.onNodeWithText("Deine Reaktion auf Deutsch").assertDoesNotExist()
         compose.onNodeWithText("Deine Vermittlung für den Adressaten").assertDoesNotExist()
-        compose.onNodeWithText("Natürlichkeits-Coach", substring = true).assertIsDisplayed()
+        // 2 Dec 2026: the coach section sits below the fold on the redesigned
+        // Sprechen screen — scroll it into view before the displayed check.
+        compose.onNodeWithText("Natürlichkeits-Coach", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("speak_back_btn").assertIsDisplayed()
     }
 

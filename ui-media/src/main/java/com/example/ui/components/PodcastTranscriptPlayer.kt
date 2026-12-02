@@ -630,8 +630,14 @@ fun PodcastPlayerCard(
     // The workflow section grows well past a phone viewport. A scrollable root
     // keeps every control reachable; the nested transcript LazyColumn has a
     // bounded max height, so it remains safe inside this scroll container.
+    // 2 Dec 2026 (Instinct): heightIn BEFORE verticalScroll — embedded in a
+    // host that already scrolls (the beat's weighted scroll column), the bare
+    // scroll root received an infinite max height and crashed measure
+    // (BeatCardScreenshotTest/BeatPilotStageShotTest, shots run 46830434876).
+    // Bounded hosts are unaffected (viewport is far below the cap); unbounded
+    // hosts get a formally bounded, effectively full-height card.
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState()),
+        modifier = modifier.heightIn(max = 5000.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         // Immersive listening stage: real metadata is the artwork, real cue

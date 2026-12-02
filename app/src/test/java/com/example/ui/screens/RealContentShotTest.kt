@@ -84,8 +84,12 @@ abstract class RealContentBase : BeatShotTestBase() {
         val state = realState(returning)
         assertTrue("queue must not be empty", state.dailySessionQueue.isNotEmpty())
         showHome(state)
-        compose.onNodeWithTag("daily_goal_ring").assertIsDisplayed()
-        compose.onNodeWithTag("today_path_node_0").assertIsDisplayed()
+        // 2 Dec 2026 (redesign, owner refs 1 Dec): home is the Heute cover;
+        // the goal ring and journey path were deliberately removed from home
+        // ("goal progress lives in Fortschritt"). The redesign's home surface:
+        // cover CTA + duration choice.
+        compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
+        compose.onNodeWithTag("duration_25").assertExists()
         shot("redesign_home_real_$tag")
     }
 
