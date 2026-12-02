@@ -36,10 +36,8 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.SceneStageBackdrop
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 /**
  * Weakness-led editorial cover — the session opening (29 Nov 2026,
@@ -85,7 +83,6 @@ fun SessionCover(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val sceneType = beat.personalizedExercise?.visualSceneType
     val hasAnchorArt = !beat.anchorImageUrl.isNullOrBlank() && !beat.anchorImageCreditDe.isNullOrBlank()
     // Anchor art first; the scene's key art is the alternative, not a layer
@@ -96,13 +93,13 @@ fun SessionCover(
     // Non-text chrome only: the art layer settles once, briefly. The hero
     // sentence and the button never animate; under reduced motion there is
     // no entrance animation at all (alpha starts at its target).
-    val artAlpha = remember(hasArt) { Animatable(if (reducedMotion || !hasArt) 1f else 0f) }
+    val artAlpha = remember(hasArt) { Animatable(if (!hasArt) 1f else 0f) }
     LaunchedEffect(hasArt) {
-        if (!reducedMotion && hasArt) {
+        if (hasArt) {
             artAlpha.animateTo(
                 1f,
                 tween(
-                    durationMillis = reducedDuration(reducedMotion, Motion.ENTER_MS),
+                    durationMillis = Motion.ENTER_MS,
                     easing = Motion.easeEnter
                 )
             )

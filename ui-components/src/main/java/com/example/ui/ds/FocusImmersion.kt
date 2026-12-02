@@ -50,10 +50,8 @@ import android.content.pm.PackageManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 import kotlin.math.sqrt
 
 /**
@@ -70,8 +68,7 @@ val LocalNavAnimatedVisibilityScope = androidx.compose.runtime.compositionLocalO
 fun Modifier.anchorMorph(key: String): Modifier {
     val shared = LocalSharedTransitionScope.current
     val navScope = LocalNavAnimatedVisibilityScope.current
-    val reduced = LocalReducedMotion.current
-    if (shared == null || navScope == null || reduced) return this
+    if (shared == null || navScope == null) return this
     return with(shared) {
         this@anchorMorph.sharedElement(
             rememberSharedContentState(key = key),
@@ -178,7 +175,6 @@ fun AnchorWaveformHero(
     barCount: Int = 48
 ) {
     val palette = LocalVibePalette.current
-    val reduced = LocalReducedMotion.current
     // Guard barCount < 2 (P2-26): barCount = 1 divides by zero in the
     // envelope (sin(±Inf) -> NaN -> NaN bar height); a single bar is the
     // honest minimum.
@@ -190,7 +186,7 @@ fun AnchorWaveformHero(
             (envelope * texture).coerceIn(0.08f, 1f)
         }
     }
-    val live = playing && metering && !reduced
+    val live = playing && metering
     val liveLevel = if (live) WaveformMeter.level else 0f
     Canvas(modifier = modifier) {
         val gap = 2.dp.toPx()
@@ -201,7 +197,7 @@ fun AnchorWaveformHero(
                 // bars react more, like a real waveform.
                 val centreBias = 1f - kotlin.math.abs(index - safeBarCount / 2f) / safeBarCount
                 (base * (0.7f + 1.3f * liveLevel * (0.4f + centreBias))).coerceIn(0.06f, 1f)
-            } else if (playing && !reduced) {
+            } else if (playing) {
                 base * 0.9f
             } else {
                 base * 0.7f
@@ -281,12 +277,11 @@ fun DsDrawOnBars(
     // Negative values draw off-canvas; clamp them away (P2-14).
     val safeValues = values.map { it.coerceAtLeast(0f) }
     val palette = LocalVibePalette.current
-    val reduced = LocalReducedMotion.current
     val progress by animateFloatAsState(
         targetValue = 1f,
         // Draw-on over Motion.LAYOUT_MS (P2-1): was a hardcoded 700 ms plus a
         // 120 ms start delay, over the Motion maximum and no token.
-        animationSpec = if (reduced) tween(0) else tween(Motion.LAYOUT_MS),
+        animationSpec = tween(Motion.LAYOUT_MS),
         label = "drawOn"
     )
     Column(modifier = modifier) {
@@ -463,20 +458,6 @@ fun FocusCelebration(
     onFinished: () -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
-    val reduced = LocalReducedMotion.current
-    if (reduced) {
-        LaunchedEffect(Unit) { onFinished() }
-        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(
-                text = headline,
-                style = MaterialTheme.typography.headlineSmall,
-                color = palette.textPrimary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(DsSpace.lg)
-            )
-        }
-        return
-    }
     val density = androidx.compose.ui.platform.LocalDensity.current
     val maxDistance = remember(density) { with(density) { 180.dp.toPx() } }
     val progress = remember { androidx.compose.runtime.mutableStateOf(0f) }
@@ -486,7 +467,7 @@ fun FocusCelebration(
         // verdict used to fade out over a hardcoded 1.4 s even under
         // reduced motion. Under reduced motion the animation is instant, so
         // progress jumps to 1f, nothing renders, and onFinished still fires.
-        anim.animateTo(1f, tween(reducedDuration(reduced, Motion.DRAMATIC_MS))) {
+        anim.animateTo(1f, tween(Motion.DRAMATIC_MS)) {
             progress.value = anim.value
         }
         progress.value = 1f
@@ -495,24 +476,22 @@ fun FocusCelebration(
     val visible = progress.value > 0f && progress.value < 1f
     if (!visible) return
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        if (!reduced) {
-            val seed = remember { (0..23).toList() }
-            seed.forEach { i ->
-                val angle = (i / 24f) * 2f * Math.PI.toFloat()
-                val distance = (0.35f + 0.65f * ((i % 5) / 4f)) * maxDistance * progress.value
-                val fade = (1f - progress.value).coerceIn(0f, 1f)
-                Box(
-                    modifier = Modifier
-                        .graphicsLayer {
-                            translationX = kotlin.math.cos(angle) * distance
-                            translationY = kotlin.math.sin(angle) * distance
-                        }
-                        .size(5.dp)
-                        .alpha(fade)
-                        .clip(DsShape.pill)
-                        .background(palette.accentFor(DsMood.PRIMARY))
-                )
-            }
+        val seed = remember { (0..23).toList() }
+        seed.forEach { i ->
+            val angle = (i / 24f) * 2f * Math.PI.toFloat()
+            val distance = (0.35f + 0.65f * ((i % 5) / 4f)) * maxDistance * progress.value
+            val fade = (1f - progress.value).coerceIn(0f, 1f)
+            Box(
+                modifier = Modifier
+                    .graphicsLayer {
+                        translationX = kotlin.math.cos(angle) * distance
+                        translationY = kotlin.math.sin(angle) * distance
+                    }
+                    .size(5.dp)
+                    .alpha(fade)
+                    .clip(DsShape.pill)
+                    .background(palette.accentFor(DsMood.PRIMARY))
+            )
         }
         Text(
             text = headline,
@@ -540,7 +519,6 @@ fun DsSkeletonLine(
     corner: androidx.compose.ui.unit.Dp = 6.dp
 ) {
     val palette = com.example.ui.theme.LocalVibePalette.current
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     // The transition is created unconditionally and only the animated value
     // is gated: a remember below the reduced-motion branch would shift
     // slots if the flag ever flipped at runtime (P2-5).
@@ -554,7 +532,7 @@ fun DsSkeletonLine(
         ),
         label = "skeletonPulse"
     )
-    val alpha = if (reducedMotion) 0.4f else pulse
+    val alpha = pulse
     Box(
         modifier = modifier
             .fillMaxWidth(widthFraction.coerceIn(0.05f, 1f))

@@ -4,11 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
-import com.example.domain.engine.C1SkillDomain
+import com.example.domain.model.C1SkillDomain
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachFeedback
 import com.example.domain.engine.CoachPlanItem

@@ -67,7 +67,6 @@ import androidx.core.content.ContextCompat
 import com.example.audio.GermanPhonemeAnalyzer
 import com.example.audio.GermanSpeechRecognizerController
 import com.example.audio.SpeechDurationSource
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -90,11 +89,7 @@ fun LiveMicrophoneWaveformCanvas(
     // (same pattern as DsSkeletonBox: static fallback, no infinite
     // transition). The bars still follow the live rmsLevel while listening —
     // that is data, not decoration — and hold a static breathing line idle.
-    val reducedMotion = LocalReducedMotion.current
-    val phase = if (reducedMotion) {
-        0f
-    } else {
-        val inf = rememberInfiniteTransition(label = "micWaveInf")
+    val phase =         val inf = rememberInfiniteTransition(label = "micWaveInf")
         inf.animateFloat(
             initialValue = 0f,
             targetValue = 6.283f,
@@ -104,7 +99,7 @@ fun LiveMicrophoneWaveformCanvas(
             ),
             label = "micPhase"
         ).value
-    }
+    
 
     Canvas(modifier = modifier.fillMaxWidth().height(56.dp)) {
         val barCount = 22
@@ -294,18 +289,14 @@ fun GermanVoiceInputDeck(
     // decorative motion, so it holds a static scale under reduced motion
     // (same pattern as DsSkeletonBox). The red/listening state itself is
     // unchanged — only the 800 ms scale loop stops.
-    val reducedMotion = LocalReducedMotion.current
-    val pulseScale = if (reducedMotion) {
-        1f
-    } else {
-        val inf = rememberInfiniteTransition(label = "pulseRing")
+    val pulseScale =         val inf = rememberInfiniteTransition(label = "pulseRing")
         inf.animateFloat(
             initialValue = 1f,
             targetValue = 1.28f,
             animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
             label = "micScale"
         ).value
-    }
+    
 
     Surface(
         modifier = modifier

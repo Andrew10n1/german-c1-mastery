@@ -1,5 +1,7 @@
 # Bug-scan hardening: P1 timeouts, P2 screens/components/data/domain, workflows (30 Nov 2026)
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 Owner request: work through a 42-finding bug scan — four P1 items first, then 15
 screen, 7 component, 3 data, 5 domain and 8 app/build findings — check each one
 against the code, fix the real ones, and leave the rest documented.

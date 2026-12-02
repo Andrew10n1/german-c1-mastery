@@ -1,5 +1,7 @@
 # Premium profile controls: rotary goal knob + interest image cards
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 What: applies the two interaction upgrades discussed for the profile
 screen, in the existing Annotated Reader design language (obsidian
 surface, lime accent, existing token system — no new tokens).

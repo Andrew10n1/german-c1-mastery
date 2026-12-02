@@ -33,7 +33,6 @@ import androidx.compose.runtime.getValue
 @Composable
 fun AppStartupSkeleton(modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "startupSkeleton")
     val animatedPulse by transition.animateFloat(
         initialValue = 0.45f,
@@ -43,7 +42,7 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier) {
     )
     // The first frame in the app is decorative motion; under reduced motion the
     // bars hold one readable alpha instead of breathing.
-    val pulse = if (reducedMotion) 0.7f else animatedPulse
+    val pulse = animatedPulse
 
     @Composable
     // No token (28 Nov 2026): default 8.dp equals smallRadiusDp, but a Dp parameter default cannot read the palette.

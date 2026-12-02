@@ -101,10 +101,8 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.auroraWash
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -1724,18 +1722,14 @@ private fun PodcastTranscriptReadyContent(
         }
     }
 
-    val reducedMotion = LocalReducedMotion.current
     val isDraggingTranscript by transcriptListState.interactionSource.collectIsDraggedAsState()
     LaunchedEffect(isDraggingTranscript) {
         if (isDraggingTranscript) onAutoFollowChanged(false)
     }
-    LaunchedEffect(activeCueIndex, autoFollow, reducedMotion, isActive) {
+    LaunchedEffect(activeCueIndex, autoFollow, isActive) {
         if (autoFollow && isActive && activeCueIndex >= 0) {
-            if (reducedMotion) {
-                transcriptListState.scrollToItem(activeCueIndex)
-            } else {
-                transcriptListState.animateScrollToItem(activeCueIndex)
-            }
+                            transcriptListState.animateScrollToItem(activeCueIndex)
+            
         }
     }
 
@@ -2268,11 +2262,10 @@ fun ListeningTimeline(
     cueWaveform: List<Float> = emptyList()
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     val accent = palette.accentFor(DsMood.PRIMARY)
     val fraction by animateFloatAsState(
         targetValue = timelineFraction(positionMs, durationMs),
-        animationSpec = tween(reducedDuration(reducedMotion, Motion.FAST_MS)),
+        animationSpec = tween(Motion.FAST_MS),
         label = "podcastPlayhead"
     )
     val description = if (durationMs > 0) {

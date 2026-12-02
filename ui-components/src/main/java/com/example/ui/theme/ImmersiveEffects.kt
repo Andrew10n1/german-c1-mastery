@@ -33,7 +33,6 @@ fun Modifier.auroraWash(
     // as a calm static wash instead of an infinite drift.
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
-    val reducedMotion = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "aurora")
     val animatedPhase by transition.animateFloat(
         initialValue = 0f,
@@ -45,7 +44,7 @@ fun Modifier.auroraWash(
         label = "auroraPhase"
     )
     val staticPhase = rememberStaticPhase(0.9f)
-    val phase = if (reducedMotion) staticPhase else animatedPhase
+    val phase = animatedPhase
     drawWithContent {
         val w = size.width
         val h = size.height
@@ -88,7 +87,6 @@ fun Modifier.particleDrift(
     // Reduced motion: a fixed sprinkle of particles, no drift.
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
-    val reducedMotion = LocalReducedMotion.current
     val transition = rememberInfiniteTransition(label = "drift")
     val animatedT by transition.animateFloat(
         initialValue = 0f,
@@ -99,7 +97,7 @@ fun Modifier.particleDrift(
         label = "driftT"
     )
     val staticT = rememberStaticPhase(0.35f)
-    val t = if (reducedMotion) staticT else animatedT
+    val t = animatedT
     // Keyed on seed AND count (P2-19): a count change used to keep the stale
     // list, so the surface showed the old particle count.
     val rnd = androidx.compose.runtime.remember(seed, count) { Random(seed) }
@@ -133,10 +131,7 @@ fun Modifier.shimmerSheen(
     durationMillis: Int = 5_200,
     alpha: Float = 0.10f
 ): Modifier = composed {
-    // Reduced motion: no travelling sheen at all. The transition is
-    // remembered BEFORE the early return (P2-5): returning first meant the
-    // remember slot count changed if reduced motion flipped.
-    val reducedMotion = LocalReducedMotion.current
+    // 2 Dec 2026 (Instinct): reduced-motion feature removed; the sheen always runs.
     val transition = rememberInfiniteTransition(label = "sheen")
     val t by transition.animateFloat(
         initialValue = -1f,
@@ -147,7 +142,6 @@ fun Modifier.shimmerSheen(
         ),
         label = "sheenT"
     )
-    if (reducedMotion) return@composed Modifier
     drawWithContent {
         drawContent()
         val w = size.width

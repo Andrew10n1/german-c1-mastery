@@ -21,7 +21,6 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.GrammarRole
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,6 +48,15 @@ class ReusableLessonRolesTest {
             .getRepoUnitById("s4-argument")!!
             .visualDeck!!
 
+    @androidx.compose.ui.test.ExperimentalTestApi
+    @org.junit.Before
+    fun freezeClock() {
+        // 2 Dec 2026 (Instinct): reduced-motion removed app-wide; every
+        // DsScreen's AmbientVibeBackdrop now always pumps its drift, so the
+        // clock is frozen and advanced by hand or the test never idles.
+        compose.mainClock.autoAdvance = false
+    }
+
     @Test
     fun allSevenNamedLessonRolesRenderAndRespond() {
         val deck = funinoDeck()
@@ -65,91 +73,93 @@ class ReusableLessonRolesTest {
         // ShadowTrace spans OOM'd the fork after 32 min of GC thrash (2 Dec CI).
         compose.setContent {
             GermanC1Theme {
-                CompositionLocalProvider(LocalReducedMotion provides true) {
-                val accent = LocalVibePalette.current.primaryAccent
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    // 1. ConceptVisual (both diagram overloads)
-                    ConceptVisual(
-                        diagramType = deck.diagramType,
-                        modelTitle = deck.modelTitle,
-                        visualHook = deck.visualHook,
-                        nodes = deck.steps.first().nodes,
-                        highlightIndex = 0,
-                        motionSpec = deck.motionSpec,
-                        accent = accent,
-                        modifier = Modifier.testTag("role_concept_mental")
-                    )
-                    ConceptVisual(
-                        diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
-                        formulaBefore = "Man trainiert viel",
-                        formulaAfter = "Intensives Training führt zu Erfolg",
-                        highlightRule = "Nominalisierung",
-                        modifier = Modifier.testTag("role_concept_infographic")
-                    )
+                
+            val accent = LocalVibePalette.current.primaryAccent
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                // 1. ConceptVisual (both diagram overloads)
+                ConceptVisual(
+                    diagramType = deck.diagramType,
+                    modelTitle = deck.modelTitle,
+                    visualHook = deck.visualHook,
+                    nodes = deck.steps.first().nodes,
+                    highlightIndex = 0,
+                    motionSpec = deck.motionSpec,
+                    accent = accent,
+                    modifier = Modifier.testTag("role_concept_mental")
+                )
+                ConceptVisual(
+                    diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+                    formulaBefore = "Man trainiert viel",
+                    formulaAfter = "Intensives Training führt zu Erfolg",
+                    highlightRule = "Nominalisierung",
+                    modifier = Modifier.testTag("role_concept_infographic")
+                )
 
-                    // 2. SentenceBuilder
-                    SentenceBuilder(
-                        puzzle = deck.clausePuzzle,
-                        onSolved = { solvedCount++ },
-                        modifier = Modifier.testTag("role_sentence_builder")
-                    )
+                // 2. SentenceBuilder
+                SentenceBuilder(
+                    puzzle = deck.clausePuzzle,
+                    onSolved = { solvedCount++ },
+                    modifier = Modifier.testTag("role_sentence_builder")
+                )
 
-                    // 3. SentenceTransformation
-                    SentenceTransformation(
-                        surgery = deck.surgery,
-                        modifier = Modifier.testTag("role_sentence_transformation")
-                    )
+                // 3. SentenceTransformation
+                SentenceTransformation(
+                    surgery = deck.surgery,
+                    modifier = Modifier.testTag("role_sentence_transformation")
+                )
 
-                    // 4. GrammarHighlight + GrammarRoleLegend
-                    GrammarHighlight(
-                        text = "Obwohl das Modell klein beginnt, wächst die Übersicht.",
-                        highlightPhrase = "Obwohl",
-                        modifier = Modifier.testTag("role_grammar_highlight")
-                    )
-                    GrammarRoleLegend(
-                        roles = listOf(GrammarRole.KONNEKTOR, GrammarRole.PRAEDIKAT),
-                        modifier = Modifier.testTag("role_grammar_legend")
-                    )
+                // 4. GrammarHighlight + GrammarRoleLegend
+                GrammarHighlight(
+                    text = "Obwohl das Modell klein beginnt, wächst die Übersicht.",
+                    highlightPhrase = "Obwohl",
+                    modifier = Modifier.testTag("role_grammar_highlight")
+                )
+                GrammarRoleLegend(
+                    roles = listOf(GrammarRole.KONNEKTOR, GrammarRole.PRAEDIKAT),
+                    modifier = Modifier.testTag("role_grammar_legend")
+                )
 
-                    // 5. InteractiveExercise
-                    var choice by remember { mutableStateOf<Int?>(null) }
-                    InteractiveExercise(
-                        prompt = "Welche Struktur leitet eine Einräumung ein?",
-                        options = listOf("Obwohl + Endstellung", "Deshalb + Hauptsatz"),
-                        correctIndex = 0,
-                        selectedIndex = choice,
-                        explanation = "Konzessives Satzgefüge setzt obwohl + Verbendstellung.",
-                        optionTestTagPrefix = "role_exercise_opt_",
-                        onSelect = {
-                            choice = it
-                            selectedOption = it
-                        },
-                        modifier = Modifier.testTag("role_interactive_exercise")
-                    )
+                // 5. InteractiveExercise
+                var choice by remember { mutableStateOf<Int?>(null) }
+                InteractiveExercise(
+                    prompt = "Welche Struktur leitet eine Einräumung ein?",
+                    options = listOf("Obwohl + Endstellung", "Deshalb + Hauptsatz"),
+                    correctIndex = 0,
+                    selectedIndex = choice,
+                    explanation = "Konzessives Satzgefüge setzt obwohl + Verbendstellung.",
+                    optionTestTagPrefix = "role_exercise_opt_",
+                    onSelect = {
+                        choice = it
+                        selectedOption = it
+                    },
+                    modifier = Modifier.testTag("role_interactive_exercise")
+                )
 
-                    // 6. ReadingContext
-                    ReadingContext(
-                        kicker = "LESEKONTEXT",
-                        title = "FUNino im Jugendbereich",
-                        bodyParagraphs = listOf("Kleinfeldspiele erhöhen Ballkontakte."),
-                        highlightedWords = listOf("Ballkontakte"),
-                        onWordTapped = { word, _ -> tappedWord = word },
-                        textTestTag = "role_reading_text",
-                        modifier = Modifier.testTag("role_reading_context"),
-                        footerExtra = { Text("Glossar-Anker") }
-                    )
+                // 6. ReadingContext
+                ReadingContext(
+                    kicker = "LESEKONTEXT",
+                    title = "FUNino im Jugendbereich",
+                    bodyParagraphs = listOf("Kleinfeldspiele erhöhen Ballkontakte."),
+                    highlightedWords = listOf("Ballkontakte"),
+                    onWordTapped = { word, _ -> tappedWord = word },
+                    textTestTag = "role_reading_text",
+                    modifier = Modifier.testTag("role_reading_context"),
+                    footerExtra = { Text("Glossar-Anker") }
+                )
 
-                    // 7. LessonSummaryVisual
-                    LessonSummaryVisual(
-                        deck = deck,
-                        accent = accent,
-                        modifier = Modifier.testTag("role_lesson_summary"),
-                        visualTestTag = "role_lesson_summary_visual"
-                    )
-                }
-                }
+                // 7. LessonSummaryVisual
+                LessonSummaryVisual(
+                    deck = deck,
+                    accent = accent,
+                    modifier = Modifier.testTag("role_lesson_summary"),
+                    visualTestTag = "role_lesson_summary_visual"
+                )
+            }
+            
             }
         }
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         repeat(3) {
             compose.mainClock.advanceTimeBy(200)
@@ -181,25 +191,27 @@ class ReusableLessonRolesTest {
         // Same reduced-motion + auto-advancing clock as above.
         compose.setContent {
             GermanC1Theme {
-                CompositionLocalProvider(LocalReducedMotion provides true) {
-                val accent = LocalVibePalette.current.primaryAccent
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    UnitVisualLearningExperience(
-                        deck = deck,
-                        activeContextTrack = com.example.domain.model.ContextTrack.COACHING,
-                        accent = accent,
-                        onSpeakLine = {},
-                        onVisualStoryCompleted = {},
-                        onRecallCompleted = {}
-                    )
-                    LessonSummaryVisual(
-                        deck = deck,
-                        accent = accent
-                    )
-                }
-                }
+                
+            val accent = LocalVibePalette.current.primaryAccent
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                UnitVisualLearningExperience(
+                    deck = deck,
+                    activeContextTrack = com.example.domain.model.ContextTrack.COACHING,
+                    accent = accent,
+                    onSpeakLine = {},
+                    onVisualStoryCompleted = {},
+                    onRecallCompleted = {}
+                )
+                LessonSummaryVisual(
+                    deck = deck,
+                    accent = accent
+                )
+            }
+            
             }
         }
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         repeat(3) {
             compose.mainClock.advanceTimeBy(200)

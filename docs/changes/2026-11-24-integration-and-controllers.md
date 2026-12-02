@@ -1,5 +1,7 @@
 # Change log, 24 November 2026 (Europe/Berlin): integration gaps, controllers, TTS fallback
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 > **Historical implementation snapshot:** the 25 Nov wiring audit removed
 > `FlowController` and `ActivityController` as unused stubs. `SessionController` remains wired;
 > some transition/lifecycle logic still belongs to `SessionPlayerScreen`. See

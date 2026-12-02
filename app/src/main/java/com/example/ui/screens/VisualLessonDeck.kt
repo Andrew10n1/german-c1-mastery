@@ -60,10 +60,8 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 /**
  * Bite-sized visual lesson. One thing on screen at a time, revealed on tap or swipe:
@@ -124,7 +122,6 @@ fun VisualLessonDeck(
     val palette = LocalVibePalette.current
     // Reduced motion, read once per function (directive §5.3): the step
     // transitions below collapse to instant under reduced motion.
-    val reducedMotion = LocalReducedMotion.current
     val slides = module.slides
     if (slides.isEmpty()) return
     val steps = remember(module.id) { stepsFor(slides) }
@@ -201,7 +198,7 @@ fun VisualLessonDeck(
             targetState = index,
             transitionSpec = {
                 val dir = if (forward) 1 else -1
-                val ms = reducedDuration(reducedMotion, Motion.ENTER_MS)
+                val ms = Motion.ENTER_MS
                 // Direction kept (slide), fade on the text dropped: the new
                 // step's text is fully legible from the first frame instead
                 // of fading in over 240 ms (recon-opening-motion §B2-12, §C2).
@@ -290,8 +287,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     // into view. Every spec below routes through reducedDuration, so under
     // reduced motion the sentence renders instantly in its end state.
     // The transformation itself stays — it is the best motion in the app.
-    val reducedMotion = LocalReducedMotion.current
-    val ms = reducedDuration(reducedMotion, Motion.ENTER_MS)
+    val ms = Motion.ENTER_MS
     Text(
         if (compressed) "So klingt es auf C1" else "So sagst du es auf B2",
         style = DsArticleTitle,
@@ -386,7 +382,6 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
     val palette = LocalVibePalette.current
     // Reduced motion, read once per function: the snap-in below collapses
     // to an instant reveal under reduced motion.
-    val reducedMotion = LocalReducedMotion.current
     Text("Achtung, Falle", style = DsArticleTitle, color = palette.textPrimary)
     if (!shown) {
         // The bait: a closed trap. Warning-red frame, the dare — the
@@ -422,10 +417,10 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
         // card), the misconception large, then the rule that defuses it.
         AnimatedVisibility(
             visible = true,
-            enter = fadeIn(animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.FAST_MS))) +
+            enter = fadeIn(animationSpec = tween(durationMillis = Motion.FAST_MS)) +
                 scaleIn(
                     initialScale = 0.94f,
-                    animationSpec = tween(durationMillis = reducedDuration(reducedMotion, Motion.FAST_MS))
+                    animationSpec = tween(durationMillis = Motion.FAST_MS)
                 ),
             modifier = Modifier.testTag("visual_trap_sprung")
         ) {

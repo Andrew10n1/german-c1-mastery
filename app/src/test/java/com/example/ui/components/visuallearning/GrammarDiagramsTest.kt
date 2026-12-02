@@ -11,7 +11,6 @@ import androidx.compose.ui.test.performClick
 import com.example.domain.model.GrammarRole
 import androidx.compose.runtime.CompositionLocalProvider
 import com.example.ui.theme.GermanC1Theme
-import com.example.ui.theme.LocalReducedMotion
 import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -374,51 +373,5 @@ class GrammarDiagramsTest {
         compose.onNodeWithTag("structural_error_diff_correct_2").assertIsDisplayed()
     }
 
-    @Test
-    fun verbToEndDiagram_travellingVerbEndsAtEndSlotUnderReducedMotion() {
-        // Words reused from the sentence fixtures above: the main clause
-        // "Die Forscherin präsentiert die Ergebnisse" becomes the
-        // subordinate clause "weil die Forscherin die Ergebnisse präsentiert".
-        val model = VerbToEndModel(
-            verbText = "präsentiert",
-            mainClause = listOf(
-                DiagramWord("Die Forscherin", GrammarRole.SUBJEKT),
-                DiagramWord("präsentiert", GrammarRole.PRAEDIKAT, isFiniteVerb = true),
-                DiagramWord("die Ergebnisse", GrammarRole.OBJEKT)
-            ),
-            subordinateClause = listOf(
-                DiagramWord("weil", GrammarRole.KONNEKTOR),
-                DiagramWord("die Forscherin", GrammarRole.SUBJEKT),
-                DiagramWord("die Ergebnisse", GrammarRole.OBJEKT),
-                DiagramWord("präsentiert", GrammarRole.PRAEDIKAT, isFiniteVerb = true)
-            ),
-            conjunction = "weil"
-        )
-        compose.setContent {
-            CompositionLocalProvider(LocalReducedMotion provides true) {
-                GermanC1Theme { VerbToEndDiagram(model = model) }
-            }
-        }
-        // Frozen clock: land the first frames by hand.
-        compose.mainClock.advanceTimeBy(1000)
-        compose.waitForIdle()
-        compose.waitForIdle()
-        // Advance the reveal stepper to step 2: the subordinate clause.
-        compose.onNodeWithText("Weiter").performClick()
-        compose.mainClock.advanceTimeBy(300)
-        compose.waitForIdle()
-        compose.waitForIdle()
 
-        compose.onNodeWithTag("verb_to_end_subordinate").assertIsDisplayed()
-        // The verb is one travelling chip, not a static chip duplicated
-        // from the main clause; under reduced motion the travel is
-        // instant, so it rests in its end slot.
-        compose.onNodeWithTag("verb_to_end_travelling_verb").assertIsDisplayed()
-        compose.onNodeWithTag("verb_to_end_arrow").assertIsDisplayed()
-        // Exactly one node carries the verb text exactly: the travelling
-        // chip. (The caption mentions the verb only as a substring.)
-        assertEquals(1, compose.onAllNodesWithText("präsentiert").fetchSemanticsNodes().size)
-        // The main clause is gone after the swap.
-        compose.onNodeWithTag("verb_to_end_main").assertDoesNotExist()
-    }
 }

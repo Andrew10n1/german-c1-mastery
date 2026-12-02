@@ -1,5 +1,7 @@
 # Master-spec traceability (reconciled 26 Nov 2026; updated 30 Nov 2026)
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.

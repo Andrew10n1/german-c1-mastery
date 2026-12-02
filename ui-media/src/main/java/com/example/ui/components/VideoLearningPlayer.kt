@@ -101,7 +101,6 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 import kotlinx.coroutines.CoroutineScope
@@ -642,7 +641,6 @@ private fun VideoStage(
     fullscreenExit: Boolean = false
 ) {
     val viewRef = remember { mutableStateOf<PlayerView?>(null) }
-    val reducedMotion = LocalReducedMotion.current
     DisposableEffect(player) {
         onDispose {
             viewRef.value?.player = null
@@ -654,7 +652,7 @@ private fun VideoStage(
     val playing = state.isPlaying || (playheadMs?.value ?: state.positionMs) > 0
     val posterAlpha by animateFloatAsState(
         targetValue = if (playing) 0f else 1f,
-        animationSpec = if (reducedMotion) snap() else tween(durationMillis = 280),
+        animationSpec = tween(durationMillis = 280),
         label = "video_poster_alpha"
     )
     // On-frame controls: visible on entry, hidden ~3 s after the last interaction
@@ -671,7 +669,6 @@ private fun VideoStage(
     }
     LaunchedEffect(controlsVisible, state.isPlaying, controlsInteractionTick, state.errorMessage) {
         if (!controlsVisible || !state.isPlaying || state.errorMessage != null) return@LaunchedEffect
-        if (reducedMotion) return@LaunchedEffect
         delay(VIDEO_CONTROLS_AUTO_HIDE_MS)
         controlsVisible = false
     }
@@ -735,10 +732,10 @@ private fun VideoStage(
         AnimatedVisibility(
             visible = controlsVisible,
             enter = fadeIn(
-                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+                animationSpec = tween(durationMillis = Motion.FEEDBACK_MS)
             ),
             exit = fadeOut(
-                animationSpec = if (reducedMotion) snap() else tween(durationMillis = Motion.FEEDBACK_MS)
+                animationSpec = tween(durationMillis = Motion.FEEDBACK_MS)
             ),
             modifier = Modifier.fillMaxSize()
         ) {

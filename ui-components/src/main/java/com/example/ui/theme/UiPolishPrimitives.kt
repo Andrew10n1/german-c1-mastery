@@ -83,7 +83,6 @@ fun AmbientVibeBackdrop(
 ) {
     val palette = LocalVibePalette.current
     val glowScale = palette.visualStyle.glowAlphaScale
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     // The transition is remembered unconditionally (P2-5): it used to live
     // in the else branch only, so the slot count changed if reduced motion
     // flipped.
@@ -97,7 +96,7 @@ fun AmbientVibeBackdrop(
         ),
         label = "ambientDrift"
     )
-    val drift = if (reducedMotion) 0f else animatedDrift
+    val drift = animatedDrift
     // One glow formula for both branches (P2-19): the accent branch used to
     // hardcode 0.16f/0.08f, which duplicates the default ambientGlow alpha but
     // diverges from the dark palette's 0.102f — the same backdrop glowed
@@ -157,10 +156,9 @@ fun Modifier.tactilePressScale(
     // Reduced motion (29 Nov 2026, lane E): the press snaps to the pressed
     // scale instead of springing — feedback, not decoration, so the state
     // still changes, just without the motion.
-    val reducedMotion = LocalReducedMotion.current
     val scale by animateFloatAsState(
         targetValue = if (pressed) pressedScale else 1f,
-        animationSpec = if (reducedMotion) tween(0) else spring(
+        animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMedium
         ),
@@ -222,7 +220,6 @@ fun PulsingStatusDot(
     size: Dp = 8.dp,
     modifier: Modifier = Modifier
 ) {
-    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
     // Both animations are remembered unconditionally (P2-5): they used to
     // live in the else branch only, so the slot count changed if reduced
     // motion flipped.
@@ -245,7 +242,7 @@ fun PulsingStatusDot(
         ),
         label = "dotScale"
     )
-    val (alpha, scale) = if (reducedMotion) 1f to 1f else animatedAlpha to animatedScale
+    val (alpha, scale) = animatedAlpha to animatedScale
 
     Box(
         modifier = modifier
@@ -272,7 +269,6 @@ fun SegmentedPillMenu(
     val safeIndex = selectedIndex.coerceIn(0, count - 1)
     // Reduced motion (29 Nov 2026, lane E): the indicator and label colours
     // jump to the selected segment instead of sliding / cross-fading.
-    val reducedMotion = LocalReducedMotion.current
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -290,7 +286,7 @@ fun SegmentedPillMenu(
             val segmentWidth = maxWidth / count
             val indicatorOffset by animateDpAsState(
                 targetValue = segmentWidth * safeIndex,
-                animationSpec = if (reducedMotion) tween(0) else spring(
+                animationSpec = spring(
                     dampingRatio = Spring.DampingRatioNoBouncy,
                     stiffness = Spring.StiffnessMediumLow
                 ),
@@ -341,10 +337,9 @@ private fun RowScope.SegmentedPillOption(
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
-    val reducedMotion = LocalReducedMotion.current
     val textColor by animateColorAsState(
         targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
-        animationSpec = tween(reducedDuration(reducedMotion, 220), easing = FastOutSlowInEasing),
+        animationSpec = tween(220, easing = FastOutSlowInEasing),
         label = "segLabel"
     )
     Box(
@@ -462,20 +457,19 @@ private fun RowScope.DockItem(
     val haptic = LocalHapticFeedback.current
     // Reduced motion (29 Nov 2026, lane E): the active pill and label tints
     // switch instantly instead of cross-fading over 220–240 ms.
-    val reducedMotion = LocalReducedMotion.current
     val pillAlpha by animateFloatAsState(
         targetValue = if (selected) 1f else 0f,
-        animationSpec = tween(reducedDuration(reducedMotion, 240)),
+        animationSpec = tween(240),
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
         targetValue = if (selected) palette.primaryAccent else palette.textSecondary,
-        animationSpec = tween(reducedDuration(reducedMotion, 220)),
+        animationSpec = tween(220),
         label = "dockTint"
     )
     val labelTint by animateColorAsState(
         targetValue = if (selected) palette.textPrimary else palette.textSecondary,
-        animationSpec = tween(reducedDuration(reducedMotion, 220)),
+        animationSpec = tween(220),
         label = "dockLabel"
     )
     Column(

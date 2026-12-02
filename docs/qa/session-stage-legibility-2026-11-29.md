@@ -1,5 +1,7 @@
 # Session-stage legibility — G9 decision record (29 Nov 2026)
 
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
+
 
 ## Landing note — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 

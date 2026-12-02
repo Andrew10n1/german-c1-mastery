@@ -1,4 +1,6 @@
 ---
+
+> **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
 id: reference-comparison-2026-12-01
 type: qa
 status: source-verified

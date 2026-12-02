@@ -77,7 +77,7 @@ class AuthenticReadingMappingTest {
     }
 
 
-    @Test fun bridgeMarksPaywalledSourcesAsPreferOriginal {
+    @Test fun bridgeMarksPaywalledSourcesAsPreferOriginal() {
         val anchor = AuthenticReadingLoader.parse(fixture(availability = "paywalled")).anchors.getValue("s4-argument")
         val resource = AuthenticReadingLoader.toLearningResource(anchor)
         assertTrue(resource.preferOriginal)

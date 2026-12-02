@@ -112,7 +112,7 @@ Engineering: Kotlin + Compose + Material 3, MVVM/Clean Architecture; theme token
 | 1.2 | Editorial serif for long-form reading | PARTIAL | `ui/theme/Type.kt:32` uses Spectral (spec suggests Literata); spec says "Manrope or Inter" for UI — code uses the platform sans. Same role, different families |
 | 1.3 | Theme accents Standard/Zinnober/Lagune/Safran, accent-only changes | VERIFIED | `ui/theme/AccentStyle.kt:21-25` (lime, muted guards red, cyan, yellow); logo untouched |
 | 1.4 | Dark is default; light mode as warm-paper system; System/Dark/Light setting | WAIVED | Owner instruction 25 Nov 2026 removed light mode; app is dark-only (`ui/theme/Color.kt:16`, `MainActivity.kt:176`). Supersedes this spec section — see `docs/README.md` |
-| 1.5 | Reduced-motion respected | VERIFIED | reduce-motion handling in `ProfileScreen.kt`, `SessionPlayerScreen.kt`, `ReadingLibraryScreen.kt` |
+| 1.5 | Reduced-motion respected | REMOVED 2 Dec 2026 (Instinct) | the reduced-motion feature was deleted app-wide; full motion always |
 | 1.6 | Components define loading/empty/error/disabled/processing/saved/completed/offline states | PARTIAL | states exist per feature (see `docs/qa/offline-capability-map.md`); no single audit confirms all eight states for every shared component |
 | 1.7 | One focal point / one primary action per screen; no card overload | PARTIAL | design direction followed in hub screens (`CoachHomeScreen.kt`, `ExploreScreen.kt`); enforced by convention, not by audit |
 

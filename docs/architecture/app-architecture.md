@@ -9,8 +9,9 @@
 - **Discussion producer** (`90e6a314`) and the guaranteed discussion slot (`1c913d41`).
 - **Room is version 25** (`AppDatabase.kt:47`); migrations 23→24 (FK, `15f92e0f`) and 24→25
   (`discussion_turns`) landed 28 Nov.
-- **NavHost reduced-motion** (`04ecf9d9`): transitions route through
-  `reducedDuration(LocalReducedMotion.current, N)`.
+- **NavHost motion** (`04ecf9d9`): transitions route through shared duration
+  helpers. (Reduced-motion routing removed 2 Dec 2026, Instinct — the feature
+  no longer exists; full motion always.)
 - **`OnboardingIntroScreen` deleted** (`eb905ae3`, G11 — never wired as a first-run gate).
 - **NOT verified in this pass:** no compile, no test run, no CI, no device.
 

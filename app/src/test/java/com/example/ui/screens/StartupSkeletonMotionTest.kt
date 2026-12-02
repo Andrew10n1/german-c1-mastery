@@ -65,14 +65,7 @@ class StartupSkeletonMotionTest {
         return pixels
     }
 
-    @Test
-    fun barsHoldStillUnderReducedMotion() {
-        reduced = true
-        renderSkeleton()
-        val first = frame().copyOf()
-        val second = frame()
-        assertArrayEquals("skeleton must not animate under reduced motion", first, second)
-    }
+
 
     @Test
     fun barsPulseWithoutReducedMotion() {

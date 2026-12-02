@@ -168,7 +168,6 @@ private fun WordMeaningLoadingContent(
     palette: VibePalette
 ) {
                     // Same editorial frame as the ready state, skeleton pulsing
-                    val reducedMotion = com.example.ui.theme.LocalReducedMotion.current
                     // The transition is created unconditionally and only the
                     // animated value is gated: a remember below the
                     // reduced-motion branch would shift slots if the flag
@@ -180,7 +179,7 @@ private fun WordMeaningLoadingContent(
                         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
                         label = "sheet-pulse"
                     )
-                    val alpha = if (reducedMotion) 0.6f else pulseAlpha
+                    val alpha = pulseAlpha
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)

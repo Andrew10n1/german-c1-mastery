@@ -42,15 +42,16 @@ The shell the owner asked for on 30 Nov 2026 retires the five-tab dock: the dock
   fallback for unresolvable sources (N1, `1d676e71`).
 - **`DsStateView`** now carries SUCCESS + ACHIEVEMENT kinds (`d41435a1`) and is the skeleton
   surface for the Üben beat (`DsSkeletonLine`, `373cb4f5`).
-- **NavHost reduced-motion** (`04ecf9d9`): transitions route through
-  `reducedDuration(LocalReducedMotion.current, N)`.
+- **NavHost motion** (`04ecf9d9`): transitions route through shared duration
+  helpers. (Reduced-motion routing removed 2 Dec 2026, Instinct — the feature
+  no longer exists; full motion always.)
 - **`OnboardingIntroScreen` deleted** (`eb905ae3`, G11 — never wired as a first-run gate; no
   onboarding exists).
 - **NOT verified in this pass:** no compile, no test run, no CI, no device.
 
 > **Last status (27 Nov 2026):** the five-destination navigation below is unchanged. What is new
 > on top of it: the Focus Stage session visuals (scene stages, stage sounds with paired haptics,
-> motion tokens with system reduced-motion support — `ui/theme/Motion.kt`, `ui/components/SceneStage.kt`);
+> motion tokens (system reduced-motion support removed 2 Dec 2026, Instinct) — `ui/theme/Motion.kt`, `ui/components/SceneStage.kt`);
 > the Coach hub now meets §47.7 (Lernprofil four-part rows over ten dimensions, "Nächste 3
 > Sessions" plan, "Warum das wichtig ist" priority) via `SessionPriorityPlanner`; and the main
 > surfaces lead with photography (Entdecken full-bleed card heroes, Heute visual session cover,

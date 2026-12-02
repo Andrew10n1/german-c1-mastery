@@ -56,7 +56,6 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.auroraWash
 
@@ -74,12 +73,10 @@ fun RoadmapPathScreen(
     stageImageUrls: Map<Int, String> = emptyMap()
 ) {
     val palette = LocalVibePalette.current
-    // Shared reduced-motion source: GermanC1Theme provides LocalReducedMotion
-    // from Motion.kt's rememberReducedMotion() — both animation scales, live
+    // Reduced-motion feature removed 2 Dec 2026 (Instinct): full motion always.
     // updates, and power-save — replacing the old one-shot animator-scale-only
     // check. Downstream motionEnabled params are unchanged.
-    val reducedMotion = LocalReducedMotion.current
-    val motionEnabled = !reducedMotion
+    val motionEnabled = true
     // Draw-on reveal: the whole path draws itself in on first composition.
     var revealTarget by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { revealTarget = 1f }

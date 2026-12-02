@@ -309,11 +309,10 @@ device check.
 
 ### 4.5 Reduced motion
 
-- Enable "Remove animations" / animator scale off in Developer options.
-  **Expect:** decorative infinite animations (ambient drift, pulsing dots,
-  loading pulses, waveform animation) stop or reduce; no animation blocks
-  interaction. Known unguarded site: `VoiceWaveformVisualizer` — verify on
-  device.
+REMOVED 2 Dec 2026 (Berlin), Instinct, on the owner's directive: the
+reduced-motion feature (setting, `LocalReducedMotion`, all code paths and
+tests) no longer exists. Nothing to verify here; the app always runs full
+motion.
 
 ---
 
@@ -410,7 +409,7 @@ or "1.22 Zinnober: FAIL — known, awaiting design decision"):
   §4.2 200% font: <...>
   §4.3 rotation: <...>
   §4.4 contrast on real photos: <...> (Zinnober: <...>)
-  §4.5 reduced motion: <...>
+  §4.5 reduced motion: REMOVED 2 Dec 2026 (feature deleted app-wide, Instinct)
   §5 media feel: <...>
   §6.1 stamps: <per-stamp renders / empty state / broken>
   §6.2 wiring gaps: <...>

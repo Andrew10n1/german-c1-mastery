@@ -43,10 +43,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsShape
 import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
-import com.example.ui.theme.reducedDuration
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,7 +53,6 @@ fun VerbToEndDiagram(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val reducedMotion = LocalReducedMotion.current
     var revealed by rememberSaveable { mutableStateOf(0) }
     // The isolation index belongs to one clause only: keying it on the clause
     // switch clears it when the learner moves main -> subordinate (B-P1-11),
@@ -77,7 +74,7 @@ fun VerbToEndDiagram(
     val travelProgress by animateFloatAsState(
         targetValue = travelTarget,
         animationSpec = tween(
-            durationMillis = reducedDuration(reducedMotion, Motion.LAYOUT_MS),
+            durationMillis = Motion.LAYOUT_MS,
             easing = Motion.easeEnter
         ),
         label = "verbTravel"
@@ -110,7 +107,7 @@ fun VerbToEndDiagram(
 
             AnimatedContent(
                 targetState = subordinateShown,
-                transitionSpec = { grammarTransform(reducedMotion) },
+                transitionSpec = { grammarTransform() },
                 label = "verbToEnd"
             ) { subordinate ->
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -13,7 +13,6 @@ import com.example.domain.engine.VideoTranscriptIngestion
 import com.example.ui.components.VideoLearningPlayer
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.reducedDuration
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -113,12 +112,7 @@ class VisualResponsiveVerificationTest {
         renderFallback(autoCaptions = true)
     }
 
-    @Test
-    fun reducedMotionCollapsesDurationsButKeepsTargets() {
-        assertEquals(0, reducedDuration(reducedMotion = true, durationMs = 500))
-        assertEquals(500, reducedDuration(reducedMotion = false, durationMs = 500))
-        assertEquals(0, reducedDuration(reducedMotion = true, durationMs = 0))
-    }
+
 
     @Test
     fun fallbackWithoutLicensedImageUsesTypographyAndKeepsProviderAction() {
