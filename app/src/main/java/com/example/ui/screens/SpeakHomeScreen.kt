@@ -70,6 +70,7 @@ import com.example.domain.engine.SimulationTurn
 import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
+import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsBackAction
@@ -660,6 +661,8 @@ private fun NaturalnessCoachCard(
     var consumedTransfer by remember { mutableStateOf<String?>(null) }
     var pendingTransferToSave by remember { mutableStateOf<String?>(null) }
     DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
+        // G4 (2 Dec 2026, Instinct): Fux beside the feedback header, as in the debrief.
+        MascotTyping(showTerminal = false, compact = true)
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
             "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach beurteilt deinen Satz aus vier Blickwinkeln — Grammatik, Natürlichkeit, Präzision, C1-Alternative — getrennt, nicht als eine Note. " +
