@@ -141,21 +141,30 @@ jobs:
       - name: Pre-fetch Robolectric android-all jars
         # 2 Dec 2026 (Instinct): runs 46965619043 and 46968918760 sat 20+ min here with no
         # curl timeout. Per-request cap plus a step cap so a stalled download fails fast.
-        timeout-minutes: 10
+        timeout-minutes: 14
         # 2 Dec 2026 (Instinct, run 46869260907): a restored cache that held only
         # one variant skipped this step and left sdk-34 classes without their jar
         # (MavenArtifactFetcher IOException, 5 classes failed in shard 1). Always
         # run, but fetch only the files that are missing, so a full cache costs ~0 s.
         run: |
           set -e
-          base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
+          # 3 Dec 2026 (Instinct): Maven Central answered HTTP 429 to parallel shards and
+          # some downloads stalled. Try Central, then Google's Central mirror, with a
+          # slow retry so a rate limit can clear.
+          hosts="https://repo1.maven.org/maven2 https://maven-central.storage-download.googleapis.com/maven2"
           for v in 14-robolectric-10818077-i6 14-robolectric-10818077-i7; do
             d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
             mkdir -p "$d"
             for ext in jar pom; do
-              [ -s "$d/android-all-instrumented-$v.$ext" ] && continue
-              curl -fsSL --connect-timeout 15 --max-time 60 --retry 8 --retry-delay 3 --retry-all-errors \
-                "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
+              f="$d/android-all-instrumented-$v.$ext"
+              [ -s "$f" ] && continue
+              ok=0
+              for h in $hosts; do
+                if curl -fsSL --connect-timeout 15 --max-time 180 --retry 3 --retry-delay 10 --retry-all-errors \
+                  "$h/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.$ext" -o "$f"; then ok=1; break; fi
+                rm -f "$f"
+              done
+              [ "$ok" = 1 ] || { echo "download failed for $f"; exit 1; }
             done
           done
 
