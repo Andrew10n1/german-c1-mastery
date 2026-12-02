@@ -806,7 +806,7 @@ fun PodcastPlayerCard(
                             modifier = Modifier
                                 .size(76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(accent)
+                                .background(palette.goldAccent)
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
