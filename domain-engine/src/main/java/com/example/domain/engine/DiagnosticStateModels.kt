@@ -367,6 +367,8 @@ data class MasterControlState(
     val errorPatternDiagnoses: List<ErrorPatternDiagnosis> = emptyList(),
     val recentStudyDaysActive: List<Boolean> = List(7) { false },
     val hasScoredSkillEvidence: Boolean = false,
+    val scoredAssessmentCount: Int = 0,
+    val scoredSkillCount: Int = 0,
     val hasFunctionalReadinessEvidence: Boolean = false,
     val hasExamReadinessEvidence: Boolean = false,
     // Current, playable candidates only; never hold a stale copy of generated content.
@@ -522,9 +524,9 @@ fun MasterControlState.toProficiencyProfile(
                         append(snap.attemptsCount)
                         append(if (snap.attemptsCount == 1) " gültiger Beleg" else " gültige Belege")
                     } else {
-                        append(" · Schätzung ")
-                        append(snap.accuracyPercent)
-                        append(" % · noch keine bewerteten Belege")
+                        // 2 Dec 2026 (Instinct, audit G5): no invented estimate clause;
+                        // zero-attempt pillars carry no percentage at all.
+                        append(" · noch keine bewerteten Belege")
                     }
                 },
                 attemptsCount = snap.attemptsCount

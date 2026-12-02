@@ -36,6 +36,14 @@ import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
+/**
+ * 2 Dec 2026 (Instinct, audit G6): a proficiency percentage appears only on
+ * at least 10 scored assessments across at least 2 skills; below that the card
+ * says "noch nicht eingestuft" and shows its honest counts.
+ */
+internal fun hasEvidenceFloorForPercent(assessmentCount: Int, skillCount: Int): Boolean =
+    assessmentCount >= 10 && skillCount >= 2
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StintCompletedCard(
