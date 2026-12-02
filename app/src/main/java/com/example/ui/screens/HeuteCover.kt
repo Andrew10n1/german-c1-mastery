@@ -87,7 +87,7 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(800.dp)
+            .height(720.dp)
             .background(DaylightColors.Night)
     ) {
         DaylightPhoto(
@@ -145,19 +145,19 @@ internal fun HeuteCover(
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.8f),
             maxLines = 1,
-            modifier = Modifier.offset(x = 24.dp, y = 470.dp)
+            modifier = Modifier.offset(x = 24.dp, y = 404.dp)
         )
         Text(
             text = headline,
             style = daylightSerif(21.sp, italic = true),
             color = ivory.copy(alpha = 0.92f),
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.offset(x = 24.dp, y = 492.dp).width(330.dp)
+            modifier = Modifier.offset(x = 24.dp, y = 426.dp).width(330.dp)
         )
         DaylightGlass(
             hazeState = hazeState,
-            modifier = Modifier.offset(y = 566.dp).padding(horizontal = 18.dp).fillMaxWidth()
+            modifier = Modifier.offset(y = 474.dp).padding(horizontal = 18.dp).fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
@@ -170,9 +170,9 @@ internal fun HeuteCover(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = phrase?.german ?: standfirst ?: headline,
-                    style = daylightSerif(30.sp),
+                    style = daylightSerif(28.sp),
                     color = ivory,
-                    maxLines = 4,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(14.dp))

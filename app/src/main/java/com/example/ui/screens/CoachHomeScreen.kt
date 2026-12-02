@@ -126,7 +126,7 @@ fun CoachHomeScreen(
     // first composition — an app open across midnight or an hour boundary
     // kept showing yesterday's date and the wrong greeting. Both are cheap
     // to compute, so they are read fresh on every composition.
-    val dateline = SimpleDateFormat("EEEE · d MMMM", Locale.GERMAN).format(Date())
+    val dateline = SimpleDateFormat("EEEE · d. MMMM", Locale.GERMAN).format(Date())
     // G14 (2 Dec 2026, Instinct): the greeting and goal-minutes path was dead (the cover renders neither) and is removed.
     val directive = controlState.directive
 
@@ -157,7 +157,7 @@ fun CoachHomeScreen(
     val focusLine: String? = when {
         evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() ->
             evidenceReport.todayFocusDe
-        weakest != null -> "${weakest.pillar.shortLabel}: ${evidenceSummaryWithoutEstimate(weakest.evidenceSummaryDe)}"
+        weakest != null -> "Fokus heute: ${weakest.pillar.shortLabel}"
         directive.headline.isNotBlank() -> directive.headline
         else -> null
     }
