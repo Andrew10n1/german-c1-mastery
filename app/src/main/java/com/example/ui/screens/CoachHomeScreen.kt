@@ -200,7 +200,8 @@ fun CoachHomeScreen(
             // stage printed the subject without its Schlüsselphrase.
             phrase = stagePhrase,
             onOpenProfile = onOpenProfile,
-            onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) }
+            onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
+            onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
 
         if (dueReviewCards.isNotEmpty()) {

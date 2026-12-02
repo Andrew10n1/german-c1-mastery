@@ -74,11 +74,11 @@ internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.e
 /** Glass surface: soft shadow, Night 38% tint, white diagonal gradient 20% to 5%, 1dp white 28% border. */
 internal fun Modifier.daylightGlassSurface(
     radius: androidx.compose.ui.unit.Dp = 28.dp,
-    shadow: androidx.compose.ui.unit.Dp = 20.dp
+    shadowElevation: androidx.compose.ui.unit.Dp = 20.dp
 ): Modifier {
     val shape = RoundedCornerShape(radius)
     return this
-        .shadow(shadow, shape, ambientColor = Color.Black, spotColor = Color.Black)
+        .shadow(shadowElevation, shape, ambientColor = Color.Black, spotColor = Color.Black)
         .clip(shape)
         .background(DaylightColors.Night.copy(alpha = 0.38f))
         .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))

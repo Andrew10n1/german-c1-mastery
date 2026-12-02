@@ -559,7 +559,8 @@ fun GermanC1AppRoot(
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
                             onOpenCoach = { openSubScreen(ROUTE_COACH) },
-                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
+                            onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) }
                         )
                     }
 

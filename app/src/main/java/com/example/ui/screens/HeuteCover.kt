@@ -25,6 +25,8 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -64,6 +66,7 @@ internal fun HeuteCover(
     phrase: ExamStagePhrase? = null,
     onOpenProfile: () -> Unit,
     onOpenCoach: () -> Unit,
+    onOpenFortschritt: () -> Unit = {},
     skillsDoneToday: Set<DaylightSkill> = emptySet(),
     modifier: Modifier = Modifier
 ) {
@@ -119,7 +122,14 @@ internal fun HeuteCover(
             style = DaylightLabel.copy(textAlign = TextAlign.End),
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = (-24).dp, y = 54.dp)
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = (-12).dp, y = 42.dp)
+                .heightIn(min = 48.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenFortschritt)
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+                .semantics { contentDescription = "Fortschritt öffnen" }
+                .testTag("heute_action_fortschritt")
         )
         Text(
             text = "Heute",

@@ -464,6 +464,26 @@ object GermanLearningResourceDiscovery {
             .sortedByDescending { relevanceScore(it, plan) }
             .take(5)
 
+    /** itunes:duration as seconds: "3600", "MM:SS" or "HH:MM:SS". Null when absent or malformed. */
+    internal fun parseItunesDurationSeconds(raw: String): Int? {
+        val text = raw.trim()
+        if (text.isEmpty()) return null
+        val parts = text.split(":")
+        if (parts.size > 3) return null
+        val numbers = parts.map { it.trim().toIntOrNull() ?: return null }
+        if (numbers.any { it < 0 }) return null
+        val total = numbers.fold(0) { acc, n -> acc * 60 + n }
+        return total.takeIf { it > 0 }
+    }
+
+    /** Words of the feed's full text (content:encoded). Null when absent, short, or cut at the context cap. */
+    internal fun fullTextWordCount(rawHtml: String): Int? {
+        if (rawHtml.isBlank() || rawHtml.length >= MAX_SOURCE_CONTEXT_CHARS) return null
+        val plain = rawHtml.replace(Regex("<[^>]*>"), " ")
+        val words = plain.split(Regex("\\s+")).count { it.isNotBlank() }
+        return words.takeIf { it >= 150 }
+    }
+
     fun parseFeed(xml: String, feed: ResourceFeed): List<GermanLearningResource> {
         val factory = XmlPullParserFactory.newInstance().apply { isNamespaceAware = true }
         val parser = factory.newPullParser()
@@ -476,6 +496,7 @@ object GermanLearningResourceDiscovery {
         var summary = StringBuilder()
         var sourceText = StringBuilder()
         var publishedAt = StringBuilder()
+        var durationText = StringBuilder()
         var itemLinkAttribute = ""
         var currentTag = ""
 
@@ -491,6 +512,7 @@ object GermanLearningResourceDiscovery {
                         summary = StringBuilder()
                         sourceText = StringBuilder()
                         publishedAt = StringBuilder()
+                        durationText = StringBuilder()
                         itemLinkAttribute = parser.getAttributeValue(
                             "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
                             "about"
@@ -511,6 +533,7 @@ object GermanLearningResourceDiscovery {
                             "encoded", "content", "transcript" ->
                                 if (sourceText.length < MAX_SOURCE_CONTEXT_CHARS) sourceText.append(text)
                             "pubdate", "date", "updated" -> publishedAt.append(text)
+                            "duration" -> if (durationText.length < 16) durationText.append(text)
                         }
                     }
                 }
@@ -545,7 +568,9 @@ object GermanLearningResourceDiscovery {
                                 podcastFeedId = com.example.audio.PodcastRssClient.feedForConfigId(feed.id)?.id,
                                 sourceTextContextDe = decodeText(sourceText.toString())
                                     .take(MAX_SOURCE_CONTEXT_CHARS)
-                                    .takeIf { it.isNotBlank() }
+                                    .takeIf { it.isNotBlank() },
+                                durationSeconds = parseItunesDurationSeconds(durationText.toString()),
+                                wordCount = fullTextWordCount(sourceText.toString())
                             )
                         }
                     }

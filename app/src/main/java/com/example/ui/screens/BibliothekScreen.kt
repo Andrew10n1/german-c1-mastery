@@ -480,7 +480,7 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
-            .daylightGlassSurface(28.dp, shadow = 8.dp)
+            .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
             .clickable(role = Role.Button) {
                 onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
@@ -624,7 +624,7 @@ private fun SourcesIndex(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("library_source_${resource.id}")
-                    .daylightGlassSurface(28.dp, shadow = 8.dp)
+                    .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
                     .heightIn(min = 64.dp)
                     .clickable(role = Role.Button) { onOpenResource(resource) }
                     .padding(DsSpace.lg),
