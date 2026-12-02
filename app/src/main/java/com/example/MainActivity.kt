@@ -669,13 +669,8 @@ fun GermanC1AppRoot(
                     composable(ROUTE_UBEN) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.UebenHubScreen(
-                            onSpontaneousSpeaking = { openSubScreen(ROUTE_SPEAK) },
-                            onListening = { openSubScreen(ROUTE_LISTENING) },
-                            onReading = { openSubScreen(ROUTE_LESESAAL) },
-                            onWriting = { openSubScreen(ROUTE_WRITING) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
-                            onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
