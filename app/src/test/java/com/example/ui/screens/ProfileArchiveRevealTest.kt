@@ -76,7 +76,7 @@ class ProfileArchiveRevealTest {
         // The collection and the settings start closed: their rows and
         // controls are not composed at all — only the headers show.
         compose.onNodeWithText("Meine Bibliothek").assertExists()
-        compose.onNodeWithText("Verlauf").assertDoesNotExist()
+        compose.onNodeWithText("Geplante Wiederholungen").assertDoesNotExist()
         compose.onNodeWithText("Einstellungen").assertExists()
         compose.onNodeWithText("Gemini API").assertDoesNotExist()
         compose.onNodeWithText("Dein Stil").assertDoesNotExist()
@@ -99,13 +99,13 @@ class ProfileArchiveRevealTest {
 
         compose.onNodeWithTag("archive_library_toggle")
             .performScrollTo().performClick()
-        compose.onNodeWithText("Verlauf").assertExists()
+        compose.onNodeWithText("Verlauf").assertDoesNotExist()
         compose.onNodeWithText("Meine Notizen").assertDoesNotExist()
         compose.onNodeWithText("Wiederholung").assertExists()
 
         compose.onNodeWithTag("archive_library_toggle")
             .performScrollTo().performClick()
-        compose.onNodeWithText("Verlauf").assertDoesNotExist()
+        compose.onNodeWithText("Geplante Wiederholungen").assertDoesNotExist()
     }
 
     @Test

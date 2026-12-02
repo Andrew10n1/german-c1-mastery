@@ -123,8 +123,8 @@ abstract class ScreenCoverageBase : RealContentBase() {
         compose.onNodeWithTag("archive_library_toggle").performSemanticsAction(SemanticsActions.OnClick)
         settle()
         // Library tile callback semantics: the tile is one clickable node carrying its label.
-        compose.onNodeWithText("Verlauf").performSemanticsAction(SemanticsActions.OnClick)
-        compose.runOnIdle { assertEquals(listOf("Verlauf"), opened) }
+        compose.onNodeWithText("Wiederholung").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf("Wiederholung"), opened) }
     }
 }
 

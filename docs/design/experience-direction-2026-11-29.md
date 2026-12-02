@@ -397,4 +397,5 @@ Concrete calls already made from this direction (29 Nov 2026):
 - Fux milestones (G17): the milestone surface is the finished-session header in the debrief (`CoachDebriefScreen`, "SESSION ABGESCHLOSSEN"), where Fux celebrates quietly with no confetti, trophy or score. No separate milestone screen exists or is planned.
 - Reduced motion (G3): the reduced-motion feature was removed on purpose on 2 Dec 2026. Fux's typing loop and bob always run. Comments that claimed otherwise were corrected.
 
-- Profil library (2 Dec 2026, Instinct, Andrew 11:03): "Verlauf" now opens Fortschritt (`ROUTE_FORTSCHRITT`). "Meine Notizen" was removed because the app has no notes feature or storage; MASTER-SPEC §47.10 still lists it as a spec gap.
+
+- Profil library (2 Dec 2026, Instinct, Andrew 11:04): the rows "Verlauf" and "Meine Notizen" are removed. Fortschritt already opens from "Fortschritt ansehen" at the top of Profil and from Coach; the app has no notes feature or storage. MASTER-SPEC §47.10 still lists both rows (spec gap).
