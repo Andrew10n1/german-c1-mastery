@@ -80,10 +80,7 @@ object NativeArticleRepository {
 
     fun parse(html: String, sourceUrl: String, fallbackTitle: String): NativeArticle {
         require(html.length <= 1_500_000)
-        val structured = Regex("<script[^>]*type\\s*=\\s*[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
-            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).findAll(html).mapNotNull {
-            runCatching { org.json.JSONTokener(it.groupValues[1]).nextValue() }.getOrNull()
-        }.flatMap { articleObjects(it).asSequence() }.toList()
+        val structured = structuredArticles(html)
         require(structured.none { it.opt("isAccessibleForFree") == false || it.optString("isAccessibleForFree").equals("false", true) }) {
             "Der Anbieter kennzeichnet diesen Artikel als zugangsbeschränkt. Bitte beim Anbieter öffnen."
         }
@@ -129,10 +126,7 @@ object NativeArticleRepository {
     catch (error: Exception) { null }
 
     fun leadImageFromHtml(html: String): String? {
-        val structured = Regex("<script[^>]*type\\s*=\\s*[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
-            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).findAll(html).mapNotNull {
-            runCatching { org.json.JSONTokener(it.groupValues[1]).nextValue() }.getOrNull()
-        }.flatMap { articleObjects(it).asSequence() }.toList()
+        val structured = structuredArticles(html)
         return structured.firstNotNullOfOrNull { structuredImageUrl(it) } ?: metaImageUrl(html)
     }
 
@@ -168,6 +162,12 @@ object NativeArticleRepository {
         if (host.isBlank() || host == "localhost" || host.endsWith(".local")) return null
         return url
     }
+    private fun structuredArticles(html: String): List<JSONObject> =
+        Regex("<script[^>]*type\\s*=\\s*[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>",
+            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)).findAll(html).mapNotNull {
+            runCatching { org.json.JSONTokener(it.groupValues[1]).nextValue() }.getOrNull()
+        }.flatMap { articleObjects(it).asSequence() }.toList()
+
     private fun articleObjects(value: Any?): List<JSONObject> = when (value) {
         is JSONArray -> (0 until value.length()).flatMap { articleObjects(value.opt(it)) }
         is JSONObject -> {

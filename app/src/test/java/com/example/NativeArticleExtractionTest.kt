@@ -66,4 +66,15 @@ class NativeArticleExtractionTest {
         val html = """<script type="application/ld+json">{"@graph":[{"name":"x"},{"@type":"NewsArticle","image":"https://cdn.example.org/a.jpg"}]}</script>"""
         assertEquals("https://cdn.example.org/a.jpg", NativeArticleRepository.leadImageFromHtml(html))
     }
+    @Test fun textAndImageExtractionShareStructuredScriptTraversal() {
+        val html = """
+            <script type="application/ld+json">{"@type":"WebPage","name":"ignore"}</script>
+            <script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","headline":"Zweite Quelle","image":{"url":"https://cdn.example.org/shared.jpg"},"articleBody":"$body"}]}</script>
+        """.trimIndent()
+        val article = NativeArticleRepository.parse(html, "https://example.org/a", "Fallback")
+        assertEquals("Zweite Quelle", article.title)
+        assertEquals("https://cdn.example.org/shared.jpg", article.imageUrl)
+        assertEquals("https://cdn.example.org/shared.jpg", NativeArticleRepository.leadImageFromHtml(html))
+    }
+
 }
