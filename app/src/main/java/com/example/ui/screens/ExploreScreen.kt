@@ -362,22 +362,8 @@ fun ExploreScreen(
                             mood = DsMood.PRIMARY,
                             icon = AppIcon.SEARCH
                         )
-                        // (Entdecken resources, 29 Nov 2026.) The feed
-                        // failures used to render here as a 120-char slice
-                        // of the joined per-feed error list — a truncated
-                        // wall of feed names next to the count. Show one
-                        // honest line instead; the full per-feed errors
-                        // still surface in the empty state below when
-                        // nothing loads at all.
-                        if (state.report?.feedFailures?.isNotEmpty() == true) {
-                            Text(
-                                text = "Live-Feeds nicht erreichbar — kuratierte Inhalte",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.accentFor(DsMood.DANGER),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                        // 2 Dec 2026: feed failures are never shown on the main screen. Curated
+                        // content simply stays; the global offline banner covers true offline.
                     }
                 }
             }
