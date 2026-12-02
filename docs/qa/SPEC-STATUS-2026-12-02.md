@@ -130,3 +130,11 @@ Source: `docs/qa/master-spec-traceability.md` (rows keep their own evidence date
 | Levels in UI | spec mentions B2-C1 targeting | Owner rule 2 Dec 2026: C1 only, no level labels | consistent with owner rule |
 
 Date and author: 2 Dec 2026 (Berlin), Instinct.
+
+## Owner decisions of 2 Dec 2026 (Berlin), recorded by Instinct
+1. Accent themes (spec section 28, "Dein Stil": Standard, Safran, Zinnober, Lagune) are RETIRED. One daylight look. Accent selection and the themed app icon toggle are removed from Profil on branch `feat/editorial-local`; a saved accent is ignored. Spec sections 27.2 accent and 28 are superseded by `docs/design/DAYLIGHT-DESIGN-SYSTEM.md`. The lime #D5FF55 accent is out.
+2. Navigation: the four-item dock Heute, Entdecken, Studio, Bibliothek stays. Spec section 5 (five tabs) and section 47.1 (Heute, Entdecken, Uben, Coach, Profil) are superseded by `docs/ui/NAVIGATION-MAP.md`. Coach and Profil open from the Studio header.
+3. The product name is Sonare. The Ae logo rules (spec sections 25 and 26, row L772) are dropped and that row is closed.
+4. Row L639 and L640 (Heute recommendation order): superseded by the Heute redesign, closed (owner relay 2 Dec 2026).
+5. Row L823 (backend key holding): stays open, owner decision later.
+Code state: `59a0949c` on `feat/editorial-local`, UNCOMPILED until CI is green; not merged to main.
