@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
-import DaylightLabel
 import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
 import androidx.compose.ui.semantics.semantics
