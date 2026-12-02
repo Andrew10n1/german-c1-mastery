@@ -62,7 +62,9 @@ class CoachHomeScreenTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
-        compose.onNodeWithText("Guten", substring = true).assertExists()
+        // 1 Dec 2026 redesign (owner refs): the cover kicker is the issue's
+        // own line, no salutation — the greeting is intentionally gone.
+        compose.onNodeWithText("Guten", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Hallo, Name").assertDoesNotExist()
         // 30 Nov 2026: Heute is one cover with one action; the Sprechen link row moved
         // to Studio (the dock navigates), so Heute no longer opens "speak" itself.
