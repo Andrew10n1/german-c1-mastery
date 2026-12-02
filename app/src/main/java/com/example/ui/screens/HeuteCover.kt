@@ -54,6 +54,8 @@ internal fun HeuteCover(
     standfirst: String?,
     actionLabel: String,
     onAction: () -> Unit,
+    // The day's key phrase, quoted on the stage like the exam-stage hero does.
+    phrase: ExamStagePhrase? = null,
     minutesToday: Int,
     goalMinutes: Int,
     onOpenProfile: () -> Unit,
@@ -160,6 +162,47 @@ internal fun HeuteCover(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.width(300.dp)
                 )
+            }
+            if (phrase != null) {
+                // The phrase is a quotation on the stage, not a card: a brass
+                // margin rule, the German line in the reading serif, the
+                // meaning beneath in the quiet stone.
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .height(38.dp)
+                            .background(brass.copy(alpha = 0.85f))
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = "Schlüsselphrase",
+                            style = DsKickerStyle,
+                            color = muted
+                        )
+                        Text(
+                            text = phrase.german,
+                            style = MaterialTheme.typography.headlineSmall.copy(
+                                fontFamily = SpectralReadingFamily,
+                                fontStyle = FontStyle.Italic,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            color = brass,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (!phrase.meaning.isNullOrBlank()) {
+                            Text(
+                                text = phrase.meaning,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = muted,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
             Row(
                 modifier = Modifier

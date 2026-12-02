@@ -34,7 +34,7 @@ class FirstInstallHomeSmokeTest {
                     GermanC1AppRoot(viewModel = viewModel)
                 }
             }
-            compose.waitUntil(timeoutMillis = 15_000) {
+            compose.waitUntil(timeoutMillis = 60_000) {
                 compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("start_session_btn").assertExists()

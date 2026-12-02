@@ -1,7 +1,11 @@
 package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -9,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.ui.screens.headingText
 import com.example.ui.screens.isSectionHeading
 import com.example.ui.theme.GermanC1Theme
@@ -167,8 +172,15 @@ class ReadingStructureRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    // The accessible layer under the canvas overflows the 844dp test
+    // window; scroll so the lower rows can be revealed instead of trimming
+    // the checks.
     private fun render(content: @Composable () -> Unit) {
-        compose.setContent { GermanC1Theme { content() } }
+        compose.setContent {
+            GermanC1Theme {
+                Column(Modifier.verticalScroll(rememberScrollState())) { content() }
+            }
+        }
         compose.waitForIdle()
     }
 
@@ -204,11 +216,11 @@ class ReadingStructureRenderTest {
         compose.onNodeWithTag("argument_node_c1").assertIsDisplayed()
         compose.onNodeWithTag("argument_node_e1").assertIsDisplayed()
         compose.onNodeWithTag("argument_node_k1").assertIsDisplayed()
-        compose.onNodeWithTag("argument_link_e1_c1").assertIsDisplayed()
-        compose.onNodeWithTag("argument_link_k1_c1").assertIsDisplayed()
-        compose.onNodeWithText("stützt 1", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("widerspricht 1", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Homeoffice erhöht die Produktivität.").assertIsDisplayed()
+        compose.onNodeWithTag("argument_link_e1_c1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("argument_link_k1_c1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("stützt 1", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("widerspricht 1", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Homeoffice erhöht die Produktivität.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

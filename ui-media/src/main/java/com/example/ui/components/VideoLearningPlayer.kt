@@ -203,7 +203,10 @@ fun VideoLearningPlayer(
     val player = remember(decision.playbackUrl) {
         val streamUrl = decision.playbackUrl
         if (streamUrl == null || decision.mode != VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) null
-        else ExoPlayer.Builder(context).build().apply {
+        // Platform diagnostics only register a MediaMetricsListener; skipping
+        // them changes nothing about playback and keeps the player constructible
+        // where the media_metrics service does not exist (2 Dec 2026).
+        else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false).build().apply {
             setMediaItem(MediaItem.fromUri(streamUrl))
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {

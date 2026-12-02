@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -43,6 +44,11 @@ class FortschrittCoverageTest {
         }
         compose.mainClock.advanceTimeBy(600)
         compose.waitForIdle()
+        // The coverage report loads on Dispatchers.IO in a LaunchedEffect, so
+        // a bare waitForIdle can return before it lands; poll for the card.
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("Lehrplan-Abdeckung").fetchSemanticsNodes().isNotEmpty()
+        }
 
         compose.onNodeWithText("Lehrplan-Abdeckung").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("coverage_unit_strip").performScrollTo().assertIsDisplayed()

@@ -161,8 +161,10 @@ class AiTrainingInteractionTest {
                 )
             }
         }
-        compose.onNodeWithText("Deine Frage an den Coach …").performTextInput("Warum Genitiv hier?")
-        compose.onNodeWithText("Senden").performClick()
+        // De-text redesign (29 Nov 2026): the tutor field is the learner's
+        // answer box, not a chat input; its placeholder and button changed.
+        compose.onNodeWithText("Deine Antwort …").performTextInput("Warum Genitiv hier?")
+        compose.onNodeWithText("Antworten").performClick()
         compose.runOnIdle { assertEquals(listOf("Warum Genitiv hier?"), asked) }
     }
 
@@ -218,7 +220,9 @@ class AiTrainingInteractionTest {
                 )
             }
         }
-        compose.onNodeWithText("DEIN COACH-FEEDBACK").assertExists()
+        // Debrief overhaul (29 Nov 2026): the feedback block is headed
+        // "VIER LESARTEN DEINER SESSION", not "DEIN COACH-FEEDBACK".
+        compose.onNodeWithText("VIER LESARTEN DEINER SESSION").assertExists()
         compose.onNodeWithText("Morgen: Konnektoren variieren").assertExists()
         compose.onNodeWithText("• Wiederholung").assertExists()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus").assertExists()
@@ -305,7 +309,7 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Anhören").assertIsDisplayed()
         compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").assertDoesNotExist()
         compose.onNodeWithTag("listening_play").performScrollTo().performClick()
-        compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").assertIsDisplayed()
+        compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").performScrollTo().assertIsDisplayed()
     }
 
     // 29 Nov 2026 (lane 3a, D7 gap): the collocation pillars fell through

@@ -198,6 +198,10 @@ fun CoachHomeScreen(
             onAction = {
                 if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
             },
+            // The lead beat's key phrase belongs on the stage (30 Nov 2026,
+            // Exam Stage): it was computed here but never passed, so the
+            // stage printed the subject without its Schlüsselphrase.
+            phrase = stagePhrase,
             minutesToday = controlState.minutesToday,
             goalMinutes = controlState.dailyGoalMinutes,
             onOpenProfile = onOpenProfile,

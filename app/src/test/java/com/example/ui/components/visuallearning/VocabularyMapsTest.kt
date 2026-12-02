@@ -1,13 +1,18 @@
 package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.domain.vocabulary.CollocationEntry
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
@@ -154,8 +159,14 @@ class VocabularyMapsRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    // The web + expanded examples overflow the 844dp test window; scroll so
+    // the revealed example can be checked instead of trimming the checks.
     private fun render(content: @Composable () -> Unit) {
-        compose.setContent { GermanC1Theme { content() } }
+        compose.setContent {
+            GermanC1Theme {
+                Column(Modifier.verticalScroll(rememberScrollState())) { content() }
+            }
+        }
         compose.waitForIdle()
     }
 
@@ -226,19 +237,19 @@ class VocabularyMapsRenderTest {
         compose.onNodeWithTag("collocation_group_VERB_NOUN").assertIsDisplayed()
         compose.onNodeWithTag("collocation_group_ADJECTIVE_NOUN").assertIsDisplayed()
         compose.onNodeWithTag("collocation_node_eine Entscheidung treffen").assertIsDisplayed()
-        compose.onNodeWithTag("collocation_node_scharfe Kritik").performClick()
+        compose.onNodeWithTag("collocation_node_scharfe Kritik").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_scharfe Kritik").assertIsDisplayed()
-        compose.onNodeWithText("Er übte scharfe Kritik.", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_scharfe Kritik").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Er übte scharfe Kritik.", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun collocationNodeWithoutExampleSaysSoInsteadOfInventingOne() {
         render { CollocationWeb("Kraft", collocationNodes) }
-        compose.onNodeWithTag("collocation_node_in Kraft treten").performClick()
+        compose.onNodeWithTag("collocation_node_in Kraft treten").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_in Kraft treten").assertIsDisplayed()
-        compose.onNodeWithText("Kein Beispielsatz hinterlegt.").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_in Kraft treten").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Kein Beispielsatz hinterlegt.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

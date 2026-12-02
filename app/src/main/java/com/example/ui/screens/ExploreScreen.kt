@@ -786,7 +786,10 @@ private fun ResourceStudyCard(
                     audioController = audio,
                     onWordTapped = onWordTapped,
                     onExploreThis = onExploreThis,
-                    modifier = Modifier.fillMaxWidth()
+                    // The card scrolls its own content; inside this scrolling
+                    // page it needs a bounded height or the nested
+                    // verticalScroll crashes the measure pass.
+                    modifier = Modifier.fillMaxWidth().height(560.dp)
                 )
                 Spacer(Modifier.height(DsSpace.lg))
             }
@@ -1538,10 +1541,12 @@ private fun PodcastAudioSheet(
         onDismissRequest = onDismiss,
         containerColor = palette.cardSurface
     ) {
+        // No outer scroll here: PodcastPlayerCard scrolls its own content,
+        // and nesting it in a verticalScroll measures it with infinite
+        // height and crashes (saved-podcast launch, 2 Dec 2026).
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
                 // DsSpace tokens (29 Nov 2026, visual pass): 24/8/32dp literals.
                 .padding(horizontal = DsSpace.xxl, vertical = DsSpace.sm)
                 .padding(bottom = DsSpace.xxxl),
