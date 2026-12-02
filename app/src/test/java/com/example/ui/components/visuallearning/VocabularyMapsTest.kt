@@ -159,14 +159,6 @@ class VocabularyMapsRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @org.junit.Before
-    fun freezeClock() {
-        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
-        // auto-advancing clock; the unfrozen render suites hung shards 2 and 3
-        // (CI runs 46855520343 / 46869260907). Freeze like the other UI suites.
-        compose.mainClock.autoAdvance = false
-    }
-
     // The web + expanded examples overflow the 844dp test window; scroll so
     // the revealed example can be checked instead of trimming the checks.
     private fun render(content: @Composable () -> Unit) {

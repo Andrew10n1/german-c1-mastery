@@ -107,6 +107,12 @@ class TouchTargetAuditTest {
                 ).orEmpty().trim()
             val bounds = node.touchBoundsInRoot
             val drawn = node.boundsInRoot
+            // boundsInRoot and touchBoundsInRoot are clipped to the window, so a
+            // card that is half scrolled out of a horizontal strip reports a
+            // 19 dp sliver even though its own target is 170 dp wide. The gate
+            // measures the node's unclipped layout size for that reason.
+            val targetWidth = node.size.width.toFloat()
+            val targetHeight = node.size.height.toFloat()
             val where = "$screen tag=${tag ?: "-"} label=\"$label\""
 
             // Off-screen nodes (below the fold, collapsed sections) report a zero rect and
@@ -119,7 +125,12 @@ class TouchTargetAuditTest {
                     "%.1f".format(bounds.height / density)
                 } at ${"%.0f".format(drawn.left / density)},${"%.0f".format(drawn.top / density)} $where config=$config"
             }
-            val small = bounds.width < minPx || bounds.height < minPx
+            // Pass when either the (clipped) touch rect or the unclipped layout is
+            // large enough: small glyphs such as "COACH ↗" carry a 48 dp minimum
+            // touch rect, while wide cards half scrolled out of a strip carry a
+            // full 170 dp layout against a clipped sliver.
+            val small = (bounds.width < minPx && targetWidth < minPx) ||
+                (bounds.height < minPx && targetHeight < minPx)
             if (small && label !in INLINE_TEXT_LINKS) {
                 out += "SMALL touch=${"%.1f".format(bounds.width / density)}x${
                     "%.1f".format(bounds.height / density)

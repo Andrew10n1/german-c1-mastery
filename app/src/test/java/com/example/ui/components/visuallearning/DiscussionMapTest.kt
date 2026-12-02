@@ -6,6 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -72,14 +74,6 @@ class DiscussionMapRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @org.junit.Before
-    fun freezeClock() {
-        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
-        // auto-advancing clock; the unfrozen render suites hung shards 2 and 3
-        // (CI runs 46855520343 / 46869260907). Freeze like the other UI suites.
-        compose.mainClock.autoAdvance = false
-    }
-
     // The card is taller than the 844dp test window; scroll so every section
     // can be revealed instead of trimming the checks.
     private fun render(content: @Composable () -> Unit) {
@@ -88,6 +82,7 @@ class DiscussionMapRenderTest {
                 Column(Modifier.verticalScroll(rememberScrollState())) { content() }
             }
         }
+        compose.waitForIdle()
     }
 
     private val topic = DiscussionEngine.topics.first() // "ai"
@@ -159,17 +154,19 @@ class DiscussionMapRenderTest {
         compose.onNodeWithTag("discussion_feedback_move_COUNTER")
             .assertTextContains("Widersprechen", substring = true)
         // The four concepts lead in order: concession, counter, perspectives, moves.
-        val concessionTop = compose.onNodeWithTag("discussion_feedback_concession")
-            .fetchSemanticsNode().boundsInRoot.top
-        val counterTop = compose.onNodeWithTag("discussion_feedback_counter")
-            .fetchSemanticsNode().boundsInRoot.top
-        val perspectivesTop = compose.onNodeWithTag("discussion_feedback_perspectives")
-            .fetchSemanticsNode().boundsInRoot.top
-        val movesTop = compose.onNodeWithTag("discussion_feedback_moves")
-            .fetchSemanticsNode().boundsInRoot.top
-        assertTrue("concession leads", concessionTop < counterTop)
-        assertTrue("counter before perspectives", counterTop < perspectivesTop)
-        assertTrue("perspectives before moves", perspectivesTop < movesTop)
+        // Robolectric never places this tree (every boundsInRoot is 0), so the
+        // order is read from the semantics tree instead of from pixel offsets.
+        val sectionOrder = listOf(
+            "discussion_feedback_concession",
+            "discussion_feedback_counter",
+            "discussion_feedback_perspectives",
+            "discussion_feedback_moves"
+        )
+        val renderedOrder = compose.onNodeWithTag("discussion_feedback")
+            .fetchSemanticsNode().children
+            .mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+            .filter { it in sectionOrder }
+        assertEquals(sectionOrder, renderedOrder)
         // Next step + limitation stay; cross-topic profile is real history.
         compose.onNodeWithText("Nutze weitere Moves", substring = true).assertExists()
         compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertExists()

@@ -33,13 +33,6 @@ class ReadingFlowInteractionTest {
     @get:Rule
     val compose = createComposeRule()
 
-    @org.junit.Before
-    fun freezeClock() {
-        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
-        // auto-advancing clock (shard 3 hang, CI runs 46855520343 / 46869260907).
-        compose.mainClock.autoAdvance = false
-    }
-
     private val passage = C1ReadingPassage(
         id = "flow-passage-1",
         domain = "WISSENSCHAFT",
