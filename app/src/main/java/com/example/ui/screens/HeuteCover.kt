@@ -145,15 +145,6 @@ internal fun HeuteCover(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.offset(x = 24.dp, y = 492.dp).width(330.dp)
         )
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = (-18).dp, y = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            HeaderAction("COACH", onOpenCoach, ivory)
-            HeaderAction("PROFIL", onOpenProfile, ivory)
-        }
         DaylightGlass(
             hazeState = hazeState,
             modifier = Modifier.offset(y = 566.dp).padding(horizontal = 18.dp).fillMaxWidth()
