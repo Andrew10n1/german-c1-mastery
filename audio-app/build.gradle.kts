@@ -23,7 +23,7 @@ android {
 dependencies {
   api(project(":ai-api"))
   api(project(":core-model"))
-  api(project(":data-app"))
+  implementation(project(":data-app"))
   api(project(":ai-gemini"))
   implementation(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
