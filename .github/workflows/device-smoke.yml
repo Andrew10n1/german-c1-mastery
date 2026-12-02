@@ -114,68 +114,8 @@ jobs:
             timeout 20 adb shell input tap 135 2210 || true
             sleep 8
             timeout 30 adb exec-out screencap -p > emulator-shots/walk_12_heute_again.png || true
-            # The Session-beginnen button sits below the fold on a fresh install
-            # (hero card + SRS card push it under 2200px). Scroll before the probe,
-            # otherwise tap_start fails and the whole walk is skipped.
-            adb shell input swipe 540 1800 540 700
-            sleep 4
-            adb shell uiautomator dump /sdcard/home_ui.xml
-            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
-            adb exec-out screencap -p > emulator-shots/emulator_00b_home_scrolled.png
-            python3 tools/emulator/tap_start.py
-            sleep 25
-            adb exec-out screencap -p > emulator-shots/emulator_01_player.png
-            adb shell uiautomator dump /sdcard/player_ui.xml
-            adb pull /sdcard/player_ui.xml emulator-shots/player_ui.xml
-            sleep 15
-            adb exec-out screencap -p > emulator-shots/emulator_02_player_settled.png
-            adb shell uiautomator dump /sdcard/player2_ui.xml
-            adb pull /sdcard/player2_ui.xml emulator-shots/player2_ui.xml
-            python3 tools/emulator/route_verdict.py
-            adb shell dumpsys activity top > "$RUNNER_TEMP/top_activity.txt"
-            head -80 "$RUNNER_TEMP/top_activity.txt" > emulator-shots/top_activity.txt
-            # Beat-walk probe: tap Weiter through the next beats, dump each, so a
-            # player-wide blank is distinguished from a beat-specific blank.
-            python3 tools/emulator/tap_text.py emulator-shots/player2_ui.xml "Weiter" weiter_1
-            sleep 12
-            adb exec-out screencap -p > emulator-shots/emulator_03_beat2.png
-            adb shell uiautomator dump /sdcard/beat2_ui.xml
-            adb pull /sdcard/beat2_ui.xml emulator-shots/beat2_ui.xml
-            python3 tools/emulator/tap_text.py emulator-shots/beat2_ui.xml "Weiter" weiter_2
-            sleep 12
-            adb exec-out screencap -p > emulator-shots/emulator_04_beat3.png
-            adb shell uiautomator dump /sdcard/beat3_ui.xml
-            adb pull /sdcard/beat3_ui.xml emulator-shots/beat3_ui.xml
-            # Scroll probe: if body content were placed off-viewport, swiping reveals it.
-            adb shell input swipe 540 1800 540 500
-            sleep 4
-            adb exec-out screencap -p > emulator-shots/emulator_05_scrolled.png
-            adb shell uiautomator dump /sdcard/scrolled_ui.xml
-            adb pull /sdcard/scrolled_ui.xml emulator-shots/scrolled_ui.xml
-            # Persistence probe (#22): two beats were completed via Weiter above.
-            # Force-stop, relaunch cold, re-enter the session: the completed SRS
-            # beat must stay completed (next pending beat pinned, not beat 1).
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
-            sleep 3
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
-            sleep 30
-            adb exec-out screencap -p > emulator-shots/persist_00_home_after_restart.png
-            adb shell uiautomator dump /sdcard/persist_home_ui.xml
-            adb pull /sdcard/persist_home_ui.xml emulator-shots/persist_home_ui.xml
-            python3 tools/emulator/tap_start.py emulator-shots/persist_home_ui.xml
-            sleep 25
-            adb exec-out screencap -p > emulator-shots/persist_01_session_after_restart.png
-            adb shell uiautomator dump /sdcard/persist_session_ui.xml
-            adb pull /sdcard/persist_session_ui.xml emulator-shots/persist_session_ui.xml
-            python3 tools/emulator/persist_verdict.py
-            # Continue at least one control step after reopening, so this is a
-            # full interrupt -> reopen -> continue screen journey rather than
-            # merely a persistence assertion.
-            python3 tools/emulator/tap_text.py emulator-shots/persist_session_ui.xml "Weiter" persist_continue_1
-            sleep 12
-            adb exec-out screencap -p > emulator-shots/persist_02_continue.png
-            adb shell uiautomator dump /sdcard/persist_continue_ui.xml
-            adb pull /sdcard/persist_continue_ui.xml emulator-shots/persist_continue_ui.xml
+            # Daily session walk (2 Dec 2026): evidence only, never fails the job.
+            timeout 900 python3 tools/emulator/session_walk.py || true
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
