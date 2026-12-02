@@ -86,7 +86,6 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.variedDomainHero
-import com.example.ui.components.secondaryHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
@@ -428,7 +427,7 @@ fun ExploreScreen(
                         if (videoStory != null) {
                             ExploreFeedCard(
                                 resource = videoStory,
-                                hero = secondaryHero(videoStory.id),
+                                hero = variedDomainHero(videoStory.heroDomain, videoStory.id),
                                 saved = isSaved(videoStory),
                                 onOpen = { openResource(videoStory) },
                                 onToggleSave = { onToggleSave(videoStory) },
