@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
@@ -302,7 +303,7 @@ fun ExploreScreen(
                         onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
                     )
                     LazyRow(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

@@ -58,7 +58,10 @@ class ExamStageShotTest : BeatShotTestBase() {
     @Test
     fun phoneStageMidwayThroughTheDay() {
         home(listOf(ExamStageTestState.leadBeat()), minutesToday = 12)
-        compose.onNodeWithText("12 von 25 Minuten heute").assertExists()
+        // 2 Dec 2026 (owner refs 1 Dec): no stat line on the cover; goal
+        // progress lives in Fortschritt.
+        compose.onNodeWithText("Minuten heute", substring = true).assertDoesNotExist()
+        compose.onNodeWithTag("start_session_btn").assertExists()
         shot("exam_stage_phone_progress")
     }
 

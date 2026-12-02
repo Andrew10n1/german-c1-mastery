@@ -54,6 +54,14 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
                 GermanC1AppRoot(viewModel = viewModel)
             }
         }
+        // 2 Dec 2026 (redesign merge): first install opens on the skippable
+        // SonareWelcomeScreen — dismiss it to reach home.
+        repeat(60) {
+            settle()
+            Thread.sleep(120)
+            if (compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()) return@repeat
+        }
+        compose.onNodeWithTag("sonare_welcome_start").performClick()
         // Wait for startup seeding + the control-state flow past its 120ms debounce.
         repeat(60) {
             settle()

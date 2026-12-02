@@ -96,7 +96,9 @@ class RedesignShotTest : BeatShotTestBase() {
 
     @Test fun homeFreshNoQueue() {
         showHome(controlState(emptyList(), 0, 20, 0))
-        compose.onNodeWithTag("daily_goal_ring").assertIsDisplayed()
+        // 2 Dec 2026 (redesign, owner refs 1 Dec): the goal ring was
+        // deliberately removed from home; the cover CTA is the action.
+        compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
         shot("redesign_home_fresh")
     }
 
@@ -105,15 +107,19 @@ class RedesignShotTest : BeatShotTestBase() {
         // (StintSequenceOptimizer.buildOptimalStint), so fixture goal 37 matches the
         // 37-minute queue; 8 done leaves 29 on the ring, preset rounds to 35.
         showHome(controlState(queue6, 8, 37, 4))
-        compose.onNodeWithTag("today_path_node_0").assertIsDisplayed()
-        compose.onNodeWithTag("today_path_more").assertExists()
+        // 2 Dec 2026 (redesign): the journey path (today_path_*) was removed
+        // from home by design; the duration segments are the path decision now.
+        compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
         compose.onNodeWithTag("duration_25").assertExists()
         shot("redesign_home_path_in_progress")
     }
 
     @Test fun homeGoalReached() {
         showHome(controlState(queue6.take(3), 20, 20, 9))
-        compose.onNodeWithText("geschafft").assertIsDisplayed()
+        // 2 Dec 2026 (owner refs 1 Dec): no goal-celebration stat on the
+        // cover — goal progress lives in Fortschritt.
+        compose.onNodeWithText("geschafft", substring = true).assertDoesNotExist()
+        compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
         shot("redesign_home_goal_reached")
     }
 

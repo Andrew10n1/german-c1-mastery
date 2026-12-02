@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,6 +61,9 @@ class ExploreTabsShotTest : BeatShotTestBase() {
             }
         }
         settle()
+        // 2 Dec 2026 (editorial section index): tabs live in a LazyRow and
+        // "Abgeschlossen" (5th) starts off-viewport — scroll it in first.
+        compose.onNodeWithTag("explore_section_index").performScrollToNode(hasText("Abgeschlossen"))
         compose.onNodeWithText("Abgeschlossen").assertIsDisplayed()
         shot("explore_tabs_artikel")
         compose.onNodeWithText("Abgeschlossen").performClick()

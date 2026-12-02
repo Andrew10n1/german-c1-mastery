@@ -118,6 +118,10 @@ abstract class ScreenCoverageBase : RealContentBase() {
         settle()
         compose.onNodeWithText("Dein Profil.").assertIsDisplayed()
         shot("redesign_profile_real_$tag")
+        // 2 Dec 2026 (profile archive reveal): library areas sit behind the
+        // archive toggle; expand it first.
+        compose.onNodeWithTag("archive_library_toggle").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
         // Library tile callback semantics: the tile is one clickable node carrying its label.
         compose.onNodeWithText("Verlauf").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(listOf("Verlauf"), opened) }
