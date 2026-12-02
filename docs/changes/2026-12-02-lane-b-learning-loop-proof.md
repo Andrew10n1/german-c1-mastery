@@ -22,12 +22,11 @@ macrobenchmark job were skipped. No emulator, no APK. Nothing here is merged to 
 Each row names the test class and the run that passed it.
 
 - Evaluate, Persist, Debrief: `LearningLoopEvaluatePersistDebriefTest`, run 46969642281.
-- Start, Continue (mastery and mistakes move with performance): `LearningLoopStartContinueTest`, run 46971344091.
+- Start, Continue (mastery and mistakes move with performance): `LearningLoopStartContinueTest`, run 46971344091 (also green in 46985084942).
 - Learn (all curriculum quiz items real and answerable), Interact (wrong key and bad index rejected,
   assisted answers earn no score), debrief minutes and codec round trip:
   `LearningLoopLearnInteractTest`, run 46982837693.
-- Queue-based Learn, Interact and Continue checks: `LearningLoopQueueTest`, see the run id in the
-  report to the main agent.
+- Queue-based Learn, Interact and Continue checks: `LearningLoopQueueTest` (3 tests), run 46985084942.
 
 ## Not proven
 
