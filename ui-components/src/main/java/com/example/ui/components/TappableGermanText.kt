@@ -91,15 +91,15 @@ fun TappableGermanText(
  * scrolling root sits under two scroll containers plus the card surface, and
  * on device the tap never reached `onTap` at all — `onWordTapped` stayed
  * silent (G1, `PodcastTranscriptPlayerDeviceTest`, both devices; the same
- * component worked in the flat article-reader layout). This detector observes
- * the raw stream in the `Initial` pass and ignores consumption, so a tap is a
- * tap in every container; a drag past touch slop is still a scroll, never a
- * tap, and a hold past the long-press timeout still opens the governing
- * phrase, exactly as before. Contract unchanged: tap = single word,
+ * component worked in the flat article-reader layout). The final detector
+ * observes down/up in the `Main` pass at the leaf and does not reject consumed
+ * events. A drag past touch slop remains a scroll, never a tap, and a hold past
+ * the long-press timeout opens the governing phrase. Contract unchanged: tap
+ * = single word,
  * long-press = auto-extended collocation.
  *
- * G1 follow-up (29 Nov 2026, HEAD `fe65fe90`): the `Initial`-pass observation
- * above did NOT fix the transcript tap — `PodcastTranscriptPlayerDeviceTest`
+ * G1 follow-up (29 Nov 2026, HEAD `fe65fe90`): the earlier `Initial`-pass
+ * attempt did NOT fix the transcript tap — `PodcastTranscriptPlayerDeviceTest`
  * stayed red (`tappedWord` null on both devices). Root cause: in the `Initial`
  * pass the event flows root → leaf, so the two scroll containers observe the
  * up before this leaf does, and this detector then abandoned the tap on a
