@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -306,7 +308,7 @@ fun ExploreScreen(
                     )
                     LazyRow(
                         modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xl),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         items(
@@ -833,26 +835,27 @@ private fun ExploreSectionIndexItem(
     palette: VibePalette,
     onClick: () -> Unit
 ) {
-    val accent = palette.accentFor(DsMood.PRIMARY)
-    Column(
-        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+    // "Tageslicht" tab chip (2 Dec 2026, Instinct; UNCOMPILED): selected = cream pill, others
+    // a hairline glass pill. 48dp minimum height. Labels, order and selection are unchanged.
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(shape)
+            .background(if (selected) com.example.ui.ds.DaylightColors.Cream else Color.White.copy(alpha = 0.10f))
+            .then(
+                if (selected) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = 0.3f), shape)
+            )
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
-            ),
-            color = if (selected) accent else palette.textSecondary,
+            text = label,
+            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
-        )
-        Box(
-            modifier = Modifier
-                .width(20.dp)
-                .height(2.dp)
-                .background(if (selected) accent else Color.Transparent)
         )
     }
 }

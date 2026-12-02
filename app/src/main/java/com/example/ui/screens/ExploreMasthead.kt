@@ -32,6 +32,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPhoto
+import com.example.ui.ds.DaylightPlaces
+import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
 import androidx.compose.ui.semantics.semantics
@@ -49,71 +54,56 @@ internal fun ExploreHero(
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    val obsidian = palette.imprintStageBg
+    // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
+    // approved p4 Entdecken mockup: dusk-graded Rothenburg street (no people), giant Bodoni word.
+    val ivory = DaylightColors.Ivory
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(520.dp)
-            .clip(RoundedCornerShape(0.dp))
-            .background(obsidian)
+            .height(300.dp)
+            .background(DaylightColors.Night)
     ) {
-        Image(
-            painter = painterResource(R.drawable.photo_disc_blackforest),
-            contentDescription = "Schwarzwald, Nationalpark",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier.fillMaxSize().background(
-                Brush.verticalGradient(
-                    0f to obsidian.copy(alpha = 0.35f),
-                    0.38f to obsidian.copy(alpha = 0.18f),
-                    0.68f to obsidian.copy(alpha = 0.58f),
-                    1f to obsidian.copy(alpha = 0.98f)
-                )
-            )
+        DaylightPhoto(
+            imageRes = DaylightPlaces.rothenburg,
+            focusY = 0.6f,
+            wash = listOf(
+                0f to Color(0xFF1C1A48),
+                0.5f to Color(0xFFC2506A),
+                1f to Color(0xFFFFA064)
+            ),
+            scrim = listOf(
+                0f to Color(0xFF1C1A48).copy(alpha = 0.55f),
+                0.55f to Color(0xFF0A0814).copy(alpha = 0.35f),
+                1f to Color(0xFF0A0814)
+            ),
+            modifier = Modifier.matchParentSize()
         )
         Text(
-            text = "Ä",
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontFamily = SpectralReadingFamily,
-                fontWeight = FontWeight.SemiBold
-            ),
-            color = palette.goldAccent,
-            modifier = Modifier.align(Alignment.TopStart).padding(horizontal = 22.dp, vertical = 16.dp)
+            text = "ENTDECKEN",
+            style = DaylightLabel,
+            color = ivory,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
             text = if (isLoading) "AKTUALISIERT …" else "NEUE GESCHICHTEN",
-            style = DsKickerStyle,
-            color = palette.imprintStageText,
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.8f),
             modifier = Modifier
                 .align(Alignment.TopEnd)
+                .padding(end = 6.dp, top = 38.dp)
                 .heightIn(min = 48.dp)
                 .clickable(enabled = !isLoading, role = Role.Button, onClick = onRefresh)
-                .padding(horizontal = 22.dp, vertical = 16.dp)
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         )
-        Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 26.dp, vertical = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text("SONARE  /  EDITION 01", style = DsKickerStyle, color = palette.goldAccent)
-            Text("ENTDECKEN", style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 3.sp), color = palette.imprintStageSubtext)
-            Text(
-                text = "Geschichten,\nMenschen, Perspektiven.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = 44.sp
-                ),
-                color = palette.imprintStageText
-            )
-            Text(
-                text = "Foto: Smilla Heckel · CC BY-SA 4.0",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                color = palette.imprintStageSubtext
-            )
-        }
+        Text(
+            text = "Neu heute",
+            style = daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 22.dp)
+        )
     }
 }
 
