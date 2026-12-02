@@ -1,5 +1,7 @@
 package com.example.audio
 
+import java.net.InetAddress
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -87,4 +89,38 @@ class PodcastRssUrlValidationTest {
             PodcastRssClient.parseRssXml(xml, feed).single().artworkUrl
         )
     }
+
+    @Test
+    fun feedParserResolvesEachTranscriptAndEnclosureHostOnlyOnce() {
+        val feed = PodcastRssClient.feeds.first()
+        val previousResolver = PodcastRssClient.hostResolver
+        val lookups = mutableMapOf<String, Int>()
+        PodcastRssClient.hostResolver = { host ->
+            lookups[host] = (lookups[host] ?: 0) + 1
+            arrayOf(
+                InetAddress.getByAddress(
+                    host,
+                    byteArrayOf(93.toByte(), 184.toByte(), 216.toByte(), 34.toByte())
+                )
+            )
+        }
+        try {
+            val xml = """<rss><channel><item><title>Folge</title>
+                <enclosure url="https://audio.example.org/episode.mp3" type="audio/mpeg"/>
+                <transcript url="https://captions.example.org/episode.vtt" type="text/vtt"/>
+            </item></channel></rss>""".trimIndent()
+
+            val episode = PodcastRssClient.parseRssXml(xml, feed).single()
+
+            assertEquals("https://audio.example.org/episode.mp3", episode.audioUrl)
+            assertEquals("https://captions.example.org/episode.vtt", episode.transcriptUrl)
+            assertEquals(
+                mapOf("audio.example.org" to 1, "captions.example.org" to 1),
+                lookups
+            )
+        } finally {
+            PodcastRssClient.hostResolver = previousResolver
+        }
+    }
+
 }

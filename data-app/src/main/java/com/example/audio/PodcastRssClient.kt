@@ -215,9 +215,11 @@ object PodcastRssClient {
                     } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
                         val url = parser.getAttributeValue(null, "url").orEmpty()
                         val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
-                        if (validHttpsUrl(url) != null && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
-                            transcriptUrl = validHttpsUrl(url)
-                            transcriptMimeType = type
+                        if (type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
+                            validHttpsUrl(url)?.let { validatedUrl ->
+                                transcriptUrl = validatedUrl
+                                transcriptMimeType = type
+                            }
                         }
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()
@@ -231,8 +233,8 @@ object PodcastRssClient {
                         val encPath = runCatching { URI(encUrl.trim()) }.getOrNull()?.path
                             .orEmpty().lowercase()
                         val isAudioPath = encPath.endsWith(".mp3") || encPath.endsWith(".m4a")
-                        if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || isAudioPath)) {
-                            audioUrl = validHttpsUrl(encUrl).orEmpty()
+                        if (encType.contains("audio", true) || isAudioPath) {
+                            validHttpsUrl(encUrl)?.let { validatedUrl -> audioUrl = validatedUrl }
                         }
                     }
                 }

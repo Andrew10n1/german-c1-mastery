@@ -1,3 +1,5 @@
+- **[Phase 2 podcast URL validation reuse](changes/2026-12-02-phase2-podcast-url-validation-reuse.md)**: avoids resolving DNS twice for each accepted podcast transcript/enclosure URL by retaining the exact validated value; adds a deterministic per-host lookup regression test. URL policy is unchanged. Kotlin tests remain CI-gated.
+
 # Project documentation
 
 - **[Phase 2 redundant Android coroutine dependencies](changes/2026-12-02-phase2-android-coroutine-dependencies.md)**: removes direct `kotlinx-coroutines-android` declarations from five modules that use only core coroutine APIs; retains the dependency in `:audio-app` and `:app`, where Main-dispatcher use is present. Source audit only; Gradle resolution/compilation remains CI-gated.
