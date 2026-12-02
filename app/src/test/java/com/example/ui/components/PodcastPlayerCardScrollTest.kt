@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
@@ -21,6 +22,7 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.MediaImmersionMission
 import com.example.domain.model.MediaQuizQuestion
 import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -108,34 +110,37 @@ class PodcastPlayerCardScrollTest {
         onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit = {}
     ): HybridC1AudioController {
         val controller = HybridC1AudioController(context, scope)
-        // Same clock freeze as PodcastTranscriptPlayerTest: the hero cover
-        // runs an infinite aurora drift, so waitForIdle() never observes an
-        // idle frame with the clock auto-advancing.
-        compose.mainClock.autoAdvance = false
+        // Reduced motion makes the hero aurora static (the LocalReducedMotion
+        // branch of auroraWash), so the test clock can AUTO-ADVANCE. The
+        // alternative — the frozen clock PodcastTranscriptPlayerTest uses —
+        // deadlocks THIS suite: performScrollTo's smooth-scroll animation is
+        // driven by the main clock, so with a frozen clock the scroll never
+        // finishes and every finder spins inside waitForIdle until the suite
+        // cap kills the task (2 Dec 2026 CI: this class OOM'd at 13m47s on the
+        // 512 MB default heap, then spun 39m25s once forks got 3 GB).
         compose.setContent {
             GermanC1Theme {
-                // 390×700 dp: a phone viewport, not the 1400 dp box the
-                // other suite uses. The hero alone is ~this tall, so the
-                // workflow card starts off-screen — exactly the device
-                // failure — and only a scrollable ancestor can reach it.
-                Box(modifier = Modifier.requiredSize(DpSize(390.dp, 700.dp))) {
-                    PodcastPlayerCard(
-                        mission = mission(),
-                        audioController = controller,
-                        onWordTapped = { _, _, _, _ -> },
-                        episodeOverride = ep,
-                        showTranscript = showTranscript,
-                        showWorkflowControls = true,
-                        workflowQuestions = workflowQuestions,
-                        onWorkflowQuizResult = onWorkflowQuizResult
-                    )
+                CompositionLocalProvider(LocalReducedMotion provides true) {
+                    // 390×700 dp: a phone viewport, not the 1400 dp box the
+                    // other suite uses. The hero alone is ~this tall, so the
+                    // workflow card starts off-screen — exactly the device
+                    // failure — and only a scrollable ancestor can reach it.
+                    Box(modifier = Modifier.requiredSize(DpSize(390.dp, 700.dp))) {
+                        PodcastPlayerCard(
+                            mission = mission(),
+                            audioController = controller,
+                            onWordTapped = { _, _, _, _ -> },
+                            episodeOverride = ep,
+                            showTranscript = showTranscript,
+                            showWorkflowControls = true,
+                            workflowQuestions = workflowQuestions,
+                            onWorkflowQuizResult = onWorkflowQuizResult
+                        )
+                    }
                 }
             }
         }
-        repeat(3) {
-            compose.mainClock.advanceTimeBy(200)
-            compose.waitForIdle()
-        }
+        compose.waitForIdle()
         return controller
     }
 
