@@ -1,6 +1,10 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -108,12 +112,14 @@ class VisualSessionBeatTest {
     fun grammarDiagramBeatWithPassage_rendersKonnektorenMapInPassageBranch() {
         compose.setContent {
             GermanC1Theme {
-                renderVisualLessonBeat(
-                    beat = beat(VisualSupportKind.GRAMMAR_DIAGRAM),
-                    module = null,
-                    pillarColor = Color(0xFFE8A33D),
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualLessonBeat(
+                        beat = beat(VisualSupportKind.GRAMMAR_DIAGRAM),
+                        module = null,
+                        pillarColor = Color(0xFFE8A33D),
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()
@@ -137,12 +143,14 @@ class VisualSessionBeatTest {
         // the selector's Konnektoren map beside the passage.
         compose.setContent {
             GermanC1Theme {
-                renderVisualLessonBeat(
-                    beat = beat(null),
-                    module = null,
-                    pillarColor = Color(0xFFE8A33D),
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualLessonBeat(
+                        beat = beat(null),
+                        module = null,
+                        pillarColor = Color(0xFFE8A33D),
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()
@@ -258,15 +266,17 @@ class VisualSessionBeatTest {
     fun semanticMapMemoryBeat_rendersPartnerwahlForDecomposableCard() {
         compose.setContent {
             GermanC1Theme {
-                renderVisualMemoryBeat(
-                    beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
-                    pillarColor = Color(0xFFE8A33D),
-                    onRateCard = { _, _ -> },
-                    audioController = null,
-                    onAssessVocabulary = { _, _, _, _ -> },
-                    allCards = partnerPool,
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualMemoryBeat(
+                        beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
+                        pillarColor = Color(0xFFE8A33D),
+                        onRateCard = { _, _ -> },
+                        audioController = null,
+                        onAssessVocabulary = { _, _, _, _ -> },
+                        allCards = partnerPool,
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()
@@ -316,15 +326,17 @@ class VisualSessionBeatTest {
         // web lists the card itself, the formation splits Untersuchung.
         compose.setContent {
             GermanC1Theme {
-                renderVisualMemoryBeat(
-                    beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
-                    pillarColor = Color(0xFFE8A33D),
-                    onRateCard = { _, _ -> },
-                    audioController = null,
-                    onAssessVocabulary = { _, _, _, _ -> },
-                    allCards = partnerPool,
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualMemoryBeat(
+                        beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
+                        pillarColor = Color(0xFFE8A33D),
+                        onRateCard = { _, _ -> },
+                        audioController = null,
+                        onAssessVocabulary = { _, _, _, _ -> },
+                        allCards = partnerPool,
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()
@@ -349,15 +361,17 @@ class VisualSessionBeatTest {
         )
         compose.setContent {
             GermanC1Theme {
-                renderVisualMemoryBeat(
-                    beat = memoryBeat(card),
-                    pillarColor = Color(0xFFE8A33D),
-                    onRateCard = { _, _ -> },
-                    audioController = null,
-                    onAssessVocabulary = { _, _, _, _ -> },
-                    allCards = partnerPool + card,
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualMemoryBeat(
+                        beat = memoryBeat(card),
+                        pillarColor = Color(0xFFE8A33D),
+                        onRateCard = { _, _ -> },
+                        audioController = null,
+                        onAssessVocabulary = { _, _, _, _ -> },
+                        allCards = partnerPool + card,
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()
@@ -381,15 +395,17 @@ class VisualSessionBeatTest {
         )
         compose.setContent {
             GermanC1Theme {
-                renderVisualMemoryBeat(
-                    beat = memoryBeat(card),
-                    pillarColor = Color(0xFFE8A33D),
-                    onRateCard = { _, _ -> },
-                    audioController = null,
-                    onAssessVocabulary = { _, _, _, _ -> },
-                    allCards = partnerPool + card,
-                    onComplete = {}
-                )
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    renderVisualMemoryBeat(
+                        beat = memoryBeat(card),
+                        pillarColor = Color(0xFFE8A33D),
+                        onRateCard = { _, _ -> },
+                        audioController = null,
+                        onAssessVocabulary = { _, _, _, _ -> },
+                        allCards = partnerPool + card,
+                        onComplete = {}
+                    )
+                }
             }
         }
         compose.waitForIdle()

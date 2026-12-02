@@ -225,9 +225,9 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("VIER LESARTEN DEINER SESSION").assertExists()
         // 2 Dec 2026 (29 Nov debrief overhaul): CoachDebriefScreen renders the
         // four readings (correction/pattern/weakness/retention) plus the plan
-        // items — feedback.action ("Morgen: ...") is no longer displayed, so
+        // items ("1. Wiederholung" numbered rows) — feedback.action ("Morgen: ...") is no longer displayed, so
         // the old assert on it was stale; removed rather than weakened.
-        compose.onNodeWithText("• Wiederholung").assertExists()
+        compose.onNodeWithText("1. Wiederholung").assertExists()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus").assertExists()
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().performClick()
         compose.waitForIdle()

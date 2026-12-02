@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -13,7 +12,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
@@ -77,8 +75,9 @@ class StoryBranchSceneInteractionTest {
             }
         }
 
-        compose.onNodeWithText("Wie antwortest du?").assertIsDisplayed()
+        compose.onNodeWithText("Wie antwortest du?").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("story_branch_option_${option.id}")
+            .performScrollTo()
             .assertIsDisplayed()
             .performClick()
         // Frozen clock: the reaction only composes on a frame, then sits
@@ -113,9 +112,9 @@ class StoryBranchSceneInteractionTest {
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         // The check action sits below the fold of the scrollable scene column.
-        compose.onNodeWithTag("story_branch_${branch.id}")
-            .performScrollToNode(hasTestTag("story_branch_own_check"))
-        compose.onNodeWithTag("story_branch_own_check").performClick()
+        // performScrollTo jumps the ScrollState; performScrollToNode animates and
+        // spins the frozen clock into an OutOfMemoryError (2 Dec 2026 CI).
+        compose.onNodeWithTag("story_branch_own_check").performScrollTo().performClick()
         // Frozen clock: every click's state change needs a manual frame or
         // the next finder spins against a pending recomposition (2 Dec OOM).
         compose.mainClock.advanceTimeBy(300)
