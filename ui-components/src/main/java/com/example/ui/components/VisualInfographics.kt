@@ -419,7 +419,7 @@ private fun NominalTransformDiagram(before: String, after: String) {    val pale
             border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f))
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
-                Text("B2 VERBALSATZ", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
+                Text("VERBALSATZ", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
                 Text(before, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             }
         }
@@ -462,7 +462,7 @@ private fun NominalTransformDiagram(before: String, after: String) {    val pale
             border = BorderStroke(1.2.dp, palette.tertiaryAccent.copy(alpha = 0.5f))
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
-                Text("C1 NOMINALSTIL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
+                Text("NOMINALSTIL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.tertiaryAccent)
                 Text(
                     after,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
