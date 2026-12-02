@@ -56,13 +56,63 @@ jobs:
             # A restored AVD snapshot can keep the PREVIOUS build's process alive;
             # monkey would then bring the stale process forward and early frames
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl -c android.intent.category.LAUNCHER 1
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
             sleep 30
             mkdir -p emulator-shots
             adb exec-out screencap -p > emulator-shots/emulator_00_home.png
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            # Redesign walk (2 Dec 2026): Heute, Studio, Fortschritt, Entdecken, Bibliothek. Evidence only.
+            adb exec-out screencap -p > emulator-shots/walk_00_heute.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_01_heute_scroll1.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_02_heute_scroll2.png
+            adb shell uiautomator dump /sdcard/w.xml
+            adb pull /sdcard/w.xml emulator-shots/walk_03_tap_studio.xml
+            python3 tools/emulator/tap_text.py emulator-shots/walk_03_tap_studio.xml "Studio" walk_03_tap_studio
+            sleep 8
+            adb exec-out screencap -p > emulator-shots/walk_03_studio.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_04_studio_scroll1.png
+            adb shell uiautomator dump /sdcard/w.xml
+            adb pull /sdcard/w.xml emulator-shots/walk_05_tap_fortschritt.xml
+            python3 tools/emulator/tap_text.py emulator-shots/walk_05_tap_fortschritt.xml "Fortschritt" walk_05_tap_fortschritt
+            sleep 8
+            adb exec-out screencap -p > emulator-shots/walk_05_fortschritt.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_06_fortschritt_scroll1.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_07_fortschritt_scroll2.png
+            adb shell input keyevent 4
+            sleep 3
+            adb shell uiautomator dump /sdcard/w.xml
+            adb pull /sdcard/w.xml emulator-shots/walk_08_tap_entdecken.xml
+            python3 tools/emulator/tap_text.py emulator-shots/walk_08_tap_entdecken.xml "Entdecken" walk_08_tap_entdecken
+            sleep 8
+            adb exec-out screencap -p > emulator-shots/walk_08_entdecken.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_09_entdecken_scroll1.png
+            adb shell uiautomator dump /sdcard/w.xml
+            adb pull /sdcard/w.xml emulator-shots/walk_10_tap_bibliothek.xml
+            python3 tools/emulator/tap_text.py emulator-shots/walk_10_tap_bibliothek.xml "Bibliothek" walk_10_tap_bibliothek
+            sleep 8
+            adb exec-out screencap -p > emulator-shots/walk_10_bibliothek.png
+            adb shell input swipe 540 1900 540 700 400
+            sleep 3
+            adb exec-out screencap -p > emulator-shots/walk_11_bibliothek_scroll1.png
+            adb shell uiautomator dump /sdcard/w.xml
+            adb pull /sdcard/w.xml emulator-shots/walk_12_tap_heute.xml
+            python3 tools/emulator/tap_text.py emulator-shots/walk_12_tap_heute.xml "Heute" walk_12_tap_heute
+            sleep 8
+            adb exec-out screencap -p > emulator-shots/walk_12_heute_again.png
             # The Session-beginnen button sits below the fold on a fresh install
             # (hero card + SRS card push it under 2200px). Scroll before the probe,
             # otherwise tap_start fails and the whole walk is skipped.
@@ -104,9 +154,9 @@ jobs:
             # Persistence probe (#22): two beats were completed via Weiter above.
             # Force-stop, relaunch cold, re-enter the session: the completed SRS
             # beat must stay completed (next pending beat pinned, not beat 1).
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
             sleep 3
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
             sleep 30
             adb exec-out screencap -p > emulator-shots/persist_00_home_after_restart.png
             adb shell uiautomator dump /sdcard/persist_home_ui.xml
