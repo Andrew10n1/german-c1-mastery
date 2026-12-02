@@ -29,7 +29,6 @@ import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
-import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
@@ -152,9 +151,6 @@ internal fun StintCompletedCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                Spacer(Modifier.height(DsSpace.sm))
-                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
-                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
             }
         }
 
@@ -299,8 +295,6 @@ internal fun StintCompletedCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
-                    DsSkeletonLine(widthFraction = 0.85f)
-                    DsSkeletonLine(widthFraction = 0.6f)
                 }
             }
         }
