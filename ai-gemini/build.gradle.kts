@@ -22,7 +22,7 @@ dependencies {
   api(project(":data-local"))
   api(project(":data-resource-api"))
   api(project(":domain-engine"))
-  api(project(":data-app"))
+  implementation(project(":data-app"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.core)

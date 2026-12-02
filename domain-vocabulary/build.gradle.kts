@@ -20,8 +20,8 @@ dependencies {
   api(project(":core-model"))
   api(project(":domain-engine"))
   api(project(":data-local"))
-  api(project(":ai-api"))
+  implementation(project(":ai-api"))
   api(project(":ai-gemini"))
-  api(project(":data-app"))
+  implementation(project(":data-app"))
   implementation(libs.kotlinx.coroutines.core)
 }
