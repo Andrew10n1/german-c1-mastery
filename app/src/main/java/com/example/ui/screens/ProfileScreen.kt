@@ -318,59 +318,8 @@ fun ProfileScreen(
         )
 
         if (settingsExpanded) {
-            // Dein Stil: accent swap only — no background/font/gradient changes
-            DaylightCard {
-                DaylightSectionHeader(title = "Dein Stil")
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                ) {
-                    AccentStyle.entries.forEach { style ->
-                        StylePill(
-                            style = style,
-                            selected = accentStyle == style,
-                            onClick = { onSelectAccentStyle(style) }
-                        )
-                    }
-                }
-                // Appearance: the app is dark-only by design; no theme switcher (§47.13).
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
-                        .clickable { onThemeIconEnabledChange(!themeIconEnabled) }
-                        .testTag("theme_icon_toggle_row")
-                        .padding(vertical = DsSpace.xs),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "App-Icon",
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary
-                        )
-                        Text(
-                            text = if (themeIconError) "Das Icon konnte nicht gewechselt werden. Das Standard-Icon bleibt aktiv."
-                            else "Dein Stil als App-Icon nutzen. Der Launcher braucht danach einen Moment zum Aktualisieren.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (themeIconError) palette.warningRed else palette.textSecondary
-                        )
-                    }
-                    androidx.compose.material3.Switch(
-                        checked = themeIconEnabled,
-                        onCheckedChange = onThemeIconEnabledChange,
-                        colors = androidx.compose.material3.SwitchDefaults.colors(
-                            checkedThumbColor = palette.canvasBg,
-                            checkedTrackColor = palette.primaryAccent,
-                            uncheckedThumbColor = palette.textSecondary,
-                            uncheckedTrackColor = palette.elevatedSurface,
-                            uncheckedBorderColor = palette.borderStroke
-                        )
-                    )
-                }
-            }
-
+            // One daylight look (owner decision 2 Dec 2026): the four accent themes and the
+            // themed app icon are retired, so Profil has no accent selection.
             DaylightCard {
                 DaylightSectionHeader(title = "Optionaler Lernkontext")
                 Text(
@@ -1296,43 +1245,6 @@ private fun SavedWordsCard(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun StylePill(
-    style: AccentStyle,
-    selected: Boolean,
-    onClick: () -> Unit
-) {
-    val palette = LocalVibePalette.current
-    val dotColor = style.accent ?: palette.primaryAccent
-    Row(
-        modifier = Modifier
-            .testTag("style_pill_${style.id}")
-            .clip(DsShape.pill)
-            .background(if (selected) palette.elevatedSurface else Color.Transparent)
-            .border(
-                width = 1.dp,
-                color = if (selected) dotColor else palette.borderStroke,
-                shape = DsShape.pill
-            )
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = DsSpace.md, vertical = DsSpace.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(10.dp)
-                .clip(CircleShape)
-                .background(dotColor)
-        )
-        Text(
-            text = style.labelDe,
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = if (selected) palette.textPrimary else palette.textSecondary
-        )
     }
 }
 

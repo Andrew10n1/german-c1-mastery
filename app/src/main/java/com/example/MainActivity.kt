@@ -127,7 +127,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val rootViewModel: MainViewModel = viewModel()
             // Dein Stil: accent swap only, applied over the base palette
-            val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
+            // 2 Dec 2026 (owner decision): one daylight look, the accent themes are retired,
+            // so a previously saved accent never applies.
+            val accentStyle = com.example.ui.theme.AccentStyle.DEFAULT
             // Dark-only design: system light mode never inverts the app identity.
             GermanC1Theme {
                 val basePalette = LocalVibePalette.current
