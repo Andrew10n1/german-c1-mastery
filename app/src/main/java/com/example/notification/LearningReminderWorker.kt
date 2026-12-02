@@ -77,6 +77,17 @@ class LearningReminderWorker(
             notificationManager.createNotificationChannel(channel)
         }
 
+        // 2 Dec 2026 (Instinct): on Android 13+ notify() without the runtime
+        // permission is dropped silently; skip the work explicitly instead.
+        if (Build.VERSION.SDK_INT >= 33 &&
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                appContext,
+                android.Manifest.permission.POST_NOTIFICATIONS
+            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+
         val launchIntent = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             // Item 11: a tap lands in the due reviews, not at the app root.

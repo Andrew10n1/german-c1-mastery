@@ -142,7 +142,7 @@ class AuthenticReadingMappingTest {
     @Test fun shippedMappingWhenPresentCoversAllUnitsHonestly() {
         val file = assetFile ?: run {
             // Pre-migration state is explicit: no asset, no anchors, behavior unchanged.
-            assertTrue(true)
+            org.junit.Assert.assertNull(assetFile)
             return
         }
         val raw = file.readText()
@@ -195,7 +195,7 @@ class AuthenticReadingMappingTest {
 
     @Test fun everyVocabularyItemCarriesRegisterAndSourceContext() {
         val file = assetFile ?: run {
-            assertTrue(true)
+            org.junit.Assert.assertNull(assetFile)
             return
         }
         val report = AuthenticReadingLoader.parse(file.readText())

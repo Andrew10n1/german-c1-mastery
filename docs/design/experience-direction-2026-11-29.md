@@ -393,6 +393,10 @@ Concrete calls already made from this direction (29 Nov 2026):
 ---
 
 ## Decisions recorded 2 Dec 2026 (Instinct, audit G15, G17, G3)
-- Profil dock (G15): Profil takes the whole screen. The primary dock is hidden on the Profil route (`shouldHidePrimaryNavigation`), and Profil has its own back control.
+- Profil dock (G15): REVERSED on 2 Dec 2026, 10:56 Berlin (Instinct, on Andrew's decision: the dock stays). The earlier G15 entry that hid the primary dock on the Profil route is withdrawn; `shouldHidePrimaryNavigation` no longer lists `ROUTE_PROFILE`, so the dock stays visible on Profil.
 - Fux milestones (G17): the milestone surface is the finished-session header in the debrief (`CoachDebriefScreen`, "SESSION ABGESCHLOSSEN"), where Fux celebrates quietly with no confetti, trophy or score. No separate milestone screen exists or is planned.
 - Reduced motion (G3): the reduced-motion feature was removed on purpose on 2 Dec 2026. Fux's typing loop and bob always run. Comments that claimed otherwise were corrected.
+
+
+- Profil library (2 Dec 2026, Instinct, Andrew 11:04): the rows "Verlauf" and "Meine Notizen" are removed. Fortschritt already opens from "Fortschritt ansehen" at the top of Profil and from Coach; the app has no notes feature or storage. MASTER-SPEC §47.10 still lists both rows (spec gap).
+- Studio and Üben merged (2 Dec 2026, Instinct, Andrew 11:07 and 11:08): Studio (dock tab) is the one place for the four skill rooms (Sprechen, Hören, Lesen, Schreiben) and the Prüfung entry. The Üben hub no longer repeats them: it is the Lehrwerk behind Studio's tools rail and holds the collocation drill, Grammatik and the module checks. Removed from Üben: the Spontan-sprechen photo card, the Hören, Lesen, Schreiben and Dialoge rows and the Prüfungssimulation action. Üben still opens as the review landing (reminder deep link, Wiederholung rows). Üben screenshot baselines change.

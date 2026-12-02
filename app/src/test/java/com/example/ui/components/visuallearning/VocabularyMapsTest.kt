@@ -7,12 +7,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.example.domain.vocabulary.CollocationEntry
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
@@ -159,6 +159,14 @@ class VocabularyMapsRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @org.junit.Before
+    fun freezeClock() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock; the unfrozen render suites hung shards 2 and 3
+        // (CI runs 46855520343 / 46869260907). Freeze like the other UI suites.
+        compose.mainClock.autoAdvance = false
+    }
+
     // The web + expanded examples overflow the 844dp test window; scroll so
     // the revealed example can be checked instead of trimming the checks.
     private fun render(content: @Composable () -> Unit) {
@@ -215,60 +223,63 @@ class VocabularyMapsRenderTest {
     fun semanticMapLabelsEveryRelationAndShowsItsNodes() {
         render { SemanticMap(semanticData) }
         compose.onNodeWithTag("semantic_map_canvas").assertExists()
-        compose.onNodeWithTag("semantic_map_relation_SYNONYM").assertIsDisplayed()
-        compose.onNodeWithTag("semantic_map_relation_ANTONYM").assertIsDisplayed()
-        compose.onNodeWithTag("semantic_map_relation_WORD_FAMILY").assertIsDisplayed()
-        compose.onNodeWithTag("semantic_map_relation_REGISTER").assertIsDisplayed()
-        compose.onNodeWithTag("semantic_map_node_rasch").assertIsDisplayed()
-        compose.onNodeWithTag("semantic_map_node_langsam").assertIsDisplayed()
-        compose.onNodeWithText("umgangssprachlich", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("semantic_map_relation_SYNONYM").assertExists()
+        compose.onNodeWithTag("semantic_map_relation_ANTONYM").assertExists()
+        compose.onNodeWithTag("semantic_map_relation_WORD_FAMILY").assertExists()
+        compose.onNodeWithTag("semantic_map_relation_REGISTER").assertExists()
+        compose.onNodeWithTag("semantic_map_node_rasch").assertExists()
+        compose.onNodeWithTag("semantic_map_node_langsam").assertExists()
+        compose.onNodeWithText("umgangssprachlich", substring = true).assertExists()
     }
 
     @Test
     fun semanticMapShowsHonestEmptyState() {
         render { SemanticMap(SemanticMapData(headword = "schnell")) }
-        compose.onNodeWithTag("semantic_map_empty").assertIsDisplayed()
-        compose.onNodeWithText("Keine verwandten Wörter hinterlegt.").assertIsDisplayed()
+        compose.onNodeWithTag("semantic_map_empty").assertExists()
+        compose.onNodeWithText("Keine verwandten Wörter hinterlegt.").assertExists()
     }
 
     @Test
     fun collocationWebShowsGroupsAndTapRevealsAuthoredExample() {
         render { CollocationWeb("Entscheidung", collocationNodes) }
-        compose.onNodeWithTag("collocation_group_VERB_NOUN").assertIsDisplayed()
-        compose.onNodeWithTag("collocation_group_ADJECTIVE_NOUN").assertIsDisplayed()
-        compose.onNodeWithTag("collocation_node_eine Entscheidung treffen").assertIsDisplayed()
-        compose.onNodeWithTag("collocation_node_scharfe Kritik").performScrollTo().performClick()
+        compose.onNodeWithTag("collocation_group_VERB_NOUN").assertExists()
+        compose.onNodeWithTag("collocation_group_ADJECTIVE_NOUN").assertExists()
+        compose.onNodeWithTag("collocation_node_eine Entscheidung treffen").assertExists()
+        compose.onNodeWithTag("collocation_node_scharfe Kritik").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_scharfe Kritik", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Er übte scharfe Kritik.", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_scharfe Kritik", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Er übte scharfe Kritik.", substring = true).assertExists()
     }
 
     @Test
     fun collocationNodeWithoutExampleSaysSoInsteadOfInventingOne() {
         render { CollocationWeb("Kraft", collocationNodes) }
-        compose.onNodeWithTag("collocation_node_in Kraft treten").performScrollTo().performClick()
+        compose.onNodeWithTag("collocation_node_in Kraft treten").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_in Kraft treten", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Kein Beispielsatz hinterlegt.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_in Kraft treten", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Kein Beispielsatz hinterlegt.").assertExists()
     }
 
     @Test
     fun collocationWebShowsHonestEmptyState() {
         render { CollocationWeb("Entscheidung", emptyList()) }
-        compose.onNodeWithTag("collocation_web_empty").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_web_empty").assertExists()
     }
 
     @Test
     fun wordFormationTapRevealsMeaningAndSharedWords() {
         render { WordFormation(wordFormation) }
-        compose.onNodeWithTag("morpheme_chip_bar").assertIsDisplayed()
-        compose.onNodeWithTag("morpheme_chip_keit").assertIsDisplayed()
+        compose.onNodeWithTag("morpheme_chip_bar").assertExists()
+        compose.onNodeWithTag("morpheme_chip_keit").assertExists()
         compose.onNodeWithTag("morpheme_chip_bar").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
-        compose.onNodeWithTag("morpheme_detail").assertIsDisplayed()
-        compose.onNodeWithText("möglich, kann … werden", substring = true).assertIsDisplayed()
-        compose.onNodeWithTag("morpheme_shared_word_machbar").assertIsDisplayed()
-        compose.onNodeWithTag("morpheme_shared_word_sichtbar").assertIsDisplayed()
+        compose.onNodeWithTag("morpheme_detail").assertExists()
+        compose.onNodeWithText("möglich, kann … werden", substring = true).assertExists()
+        compose.onNodeWithTag("morpheme_shared_word_machbar").assertExists()
+        compose.onNodeWithTag("morpheme_shared_word_sichtbar").assertExists()
     }
 
     @Test
@@ -277,7 +288,7 @@ class VocabularyMapsRenderTest {
         // through a state instead of re-rendering.
         val data = mutableStateOf(WordFormationData("Lesbarkeit", emptyList<Morpheme>()))
         render { WordFormation(data.value) }
-        compose.onNodeWithTag("word_formation_empty").assertIsDisplayed()
+        compose.onNodeWithTag("word_formation_empty").assertExists()
         compose.runOnIdle {
             data.value = WordFormationData(
                 "Lesbarkeit",
@@ -285,6 +296,6 @@ class VocabularyMapsRenderTest {
             )
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("word_formation_incomplete").assertIsDisplayed()
+        compose.onNodeWithTag("word_formation_incomplete").assertExists()
     }
 }

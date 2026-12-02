@@ -26,12 +26,12 @@ class SpeakingSurfacesDeviceTest {
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithTag("nav_studio").fetchSemanticsNodes().isNotEmpty()
         }
-        // §47.1: Üben hub is the destination; spontaneous speaking is a sub-surface.
+        // §47.1: Studio is the destination; spontaneous speaking is a sub-surface.
         composeRule.onNodeWithTag("nav_studio").performClick()
         composeRule.waitUntil(timeoutMillis = 30_000) {
-            composeRule.onAllNodesWithTag("uben_spontaneous_speaking").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("studio_start_speaking").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("uben_spontaneous_speaking").performClick()
+        composeRule.onNodeWithTag("studio_start_speaking").performClick()
         composeRule.waitForIdle()
         // assertExists (not assertIsDisplayed): cards live in a scrollable column
         // and may be below the fold; existence proves the surface renders.

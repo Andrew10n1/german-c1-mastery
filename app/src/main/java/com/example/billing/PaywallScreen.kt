@@ -16,6 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -47,10 +48,10 @@ fun PaywallScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val offers by billing.offers.collectAsState()
-    val unlocked by billing.premiumUnlocked.collectAsState()
-    val pending by billing.pending.collectAsState()
-    val error by billing.connectionError.collectAsState()
+    val offers by billing.offers.collectAsStateWithLifecycle()
+    val unlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
+    val pending by billing.pending.collectAsStateWithLifecycle()
+    val error by billing.connectionError.collectAsStateWithLifecycle()
     val palette = LocalVibePalette.current
 
     LaunchedEffect(Unit) {

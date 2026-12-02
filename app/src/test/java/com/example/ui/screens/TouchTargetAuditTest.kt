@@ -52,6 +52,13 @@ class TouchTargetAuditTest {
                     GermanC1AppRoot(viewModel = viewModel)
                 }
             }
+            // 2 Dec 2026 (redesign): a fresh install opens on the skippable
+            // SonareWelcomeScreen; click through it to reach Heute, exactly
+            // like HomeToSessionNavigationTest does.
+            compose.waitUntil(timeoutMillis = 30_000) {
+                compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("sonare_welcome_start").performClick()
             compose.waitUntil(timeoutMillis = 30_000) {
                 compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
             }

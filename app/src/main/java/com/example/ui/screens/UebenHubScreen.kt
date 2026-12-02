@@ -75,14 +75,8 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun UebenHubScreen(
-    onSpontaneousSpeaking: () -> Unit,
-    onListening: () -> Unit,
-    onReading: () -> Unit,
-    onWriting: () -> Unit,
     onGrammar: () -> Unit,
-    onDialogue: () -> Unit,
     onStartDrill: () -> Unit,
-    onOpenExam: () -> Unit = {},
     onBack: () -> Unit,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modules: List<com.example.domain.model.VisualLessonModule> = emptyList(),
@@ -211,79 +205,12 @@ fun UebenHubScreen(
             HorizontalDivider(color = palette.borderStroke)
         }
 
-        // Featured speaking scene: the training hub's one immersive entry point.
-        // Other exercises remain quiet rows so this action has a clear hierarchy.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(248.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .clickable(role = Role.Button, onClick = onSpontaneousSpeaking)
-                .testTag("uben_spontaneous_speaking")
-        ) {
-            Image(
-                painter = painterResource(R.drawable.photo_speak_munich),
-                contentDescription = "Gesprächsszene in einem Münchner Café",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().height(248.dp)
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(248.dp)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color(0xB8000000), Color(0xED111214))
-                        )
-                    )
-            )
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    "DEIN TRAINING · 01",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.goldAccent
-                )
-                Text(
-                    "Spontan sprechen",
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.SemiBold
-                    ),
-                    color = Color(0xFFF7F1E6)
-                )
-                Text(
-                    "Ohne Vorbereitung · C1",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFD8CCB6)
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        "Szene beginnen",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = Color(0xFFF7F1E6),
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text("↗", style = MaterialTheme.typography.headlineSmall, color = palette.goldAccent)
-                }
-            }
-        }
-
-        DsSectionHeader(title = "Weitere Bereiche")
+        // 2 Dec 2026 (Instinct, Andrew 11:08): Studio is the one place for the four
+        // skill rooms (Sprechen, Hören, Lesen, Schreiben) and the exam. This hub no
+        // longer repeats them: it holds the collocation drill, Grammatik and the
+        // module checks, i.e. the Lehrwerk that Studio links to.
+        DsSectionHeader(title = "Lehrwerk")
         val categories = listOf(
-            Category("Hören", AppIcon.LISTENING, "uben_listening", onListening, "Szenen und Podcasts", "PSYCHOLOGY_SOCIETY"),
-            Category("Lesen", AppIcon.READING, "uben_reading", onReading, "Texte mit Aufgaben", "ACADEMIC_RESEARCH"),
-            Category("Dialoge", AppIcon.CONVERSATION, "uben_dialogue", onDialogue, "Gespräche durchspielen", "POLITICS_SOCIETY"),
-            Category("Schreiben", AppIcon.WRITING, "uben_writing", onWriting, "Entwurf und Korrektur", "LEGAL_ADMINISTRATIVE"),
             Category("Grammatik", AppIcon.GRAMMAR, "uben_grammar", onGrammar, "Strukturen gezielt üben", "SCIENCE_TECHNOLOGY")
         )
         // Dashboard grid deleted (directive §4.2): the areas are one quiet
@@ -319,14 +246,6 @@ fun UebenHubScreen(
                 }
             }
         }
-
-        // Bug-scan fix E-P1-1 (29 Nov 2026): the exam simulation was registered
-        // but reachable from nowhere in the app — this row opens it.
-        DsGhostAction(
-            text = "Prüfungssimulation starten",
-            onClick = onOpenExam,
-            testTag = "uben_exam"
-        )
 
         // Later item 3: short module check — real ability, not exam prep.
         if (checkModule != null) {

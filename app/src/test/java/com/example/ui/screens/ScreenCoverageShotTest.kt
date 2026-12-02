@@ -34,12 +34,7 @@ abstract class ScreenCoverageBase : RealContentBase() {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
                     UebenHubScreen(
-                        onSpontaneousSpeaking = { opened.add("speak") },
-                        onListening = { opened.add("listen") },
-                        onReading = { opened.add("read") },
-                        onWriting = { opened.add("write") },
                         onGrammar = { opened.add("grammar") },
-                        onDialogue = { opened.add("dialogue") },
                         onStartDrill = { opened.add("drill") },
                         onBack = {},
                         onQuizAnswer = { _, _ -> },
@@ -50,11 +45,10 @@ abstract class ScreenCoverageBase : RealContentBase() {
         }
         settle()
         compose.onNodeWithText("Wähle deinen Fokus").assertIsDisplayed()
-        compose.onNodeWithTag("uben_spontaneous_speaking").assertIsDisplayed()
+        compose.onNodeWithTag("uben_grammar").assertExists()
         shot("redesign_ueben_$tag")
-        compose.onNodeWithTag("uben_listening").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithTag("uben_spontaneous_speaking").performSemanticsAction(SemanticsActions.OnClick)
-        compose.runOnIdle { assertEquals(listOf("listen", "speak"), opened) }
+        compose.onNodeWithTag("uben_grammar").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf("grammar"), opened) }
     }
 
     protected fun checkCoach(tag: String) = runTestBlock {
@@ -123,8 +117,8 @@ abstract class ScreenCoverageBase : RealContentBase() {
         compose.onNodeWithTag("archive_library_toggle").performSemanticsAction(SemanticsActions.OnClick)
         settle()
         // Library tile callback semantics: the tile is one clickable node carrying its label.
-        compose.onNodeWithText("Verlauf").performSemanticsAction(SemanticsActions.OnClick)
-        compose.runOnIdle { assertEquals(listOf("Verlauf"), opened) }
+        compose.onNodeWithText("Wiederholung").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf("Wiederholung"), opened) }
     }
 }
 

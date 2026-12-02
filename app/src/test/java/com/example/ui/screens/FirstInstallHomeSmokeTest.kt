@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.room.Room
 import com.example.GermanC1AppRoot
 import com.example.data.local.AppDatabase
@@ -34,6 +35,13 @@ class FirstInstallHomeSmokeTest {
                     GermanC1AppRoot(viewModel = viewModel)
                 }
             }
+            // 2 Dec 2026 (redesign): a fresh install opens on the skippable
+            // SonareWelcomeScreen; click through it to reach Heute, exactly
+            // like HomeToSessionNavigationTest does.
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("sonare_welcome_start").performClick()
             compose.waitUntil(timeoutMillis = 60_000) {
                 compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
             }

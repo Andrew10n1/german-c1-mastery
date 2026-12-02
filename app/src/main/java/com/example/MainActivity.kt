@@ -212,9 +212,15 @@ fun GermanC1AppRoot(
     val pendingDestination by pendingOpenDestination.collectAsStateWithLifecycle()
     LaunchedEffect(pendingDestination) {
         if (pendingDestination == DEST_REVIEWS) {
-            navController.navigate(ROUTE_UBEN) { launchSingleTop = true }
-            onPendingDestinationConsumed()
+            // 2 Dec 2026 (Instinct): pop back to the hub first so Back from the
+            // reviews leads home instead of through whatever screen was open.
+            navController.navigate(ROUTE_UBEN) {
+                popUpTo(ROUTE_HUB)
+                launchSingleTop = true
+            }
         }
+        // Consume every handoff, also an unknown destination, so it cannot stick.
+        if (pendingDestination != null) onPendingDestinationConsumed()
     }
     // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
     // screens too — the dock must not stay visible (and navigable) mid-exam
@@ -669,14 +675,8 @@ fun GermanC1AppRoot(
                     composable(ROUTE_UBEN) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.UebenHubScreen(
-                            onSpontaneousSpeaking = { openSubScreen(ROUTE_SPEAK) },
-                            onListening = { openSubScreen(ROUTE_LISTENING) },
-                            onReading = { openSubScreen(ROUTE_LESESAAL) },
-                            onWriting = { openSubScreen(ROUTE_WRITING) },
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
-                            onDialogue = { openSubScreen(ROUTE_SPEAK) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
-                            onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onBack = { popOrGoHome() },
                             accentStyle = accentStyle,
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
@@ -1253,7 +1253,7 @@ fun GermanC1AppRoot(
                                     when (area) {
                                         "Wortschatz" -> openSubScreen(ROUTE_LESESAAL)
                                         "Wiederholung" -> openSubScreen(ROUTE_UBEN)
-                                        "Lesezeichen", "Verlauf", "Meine Notizen" -> openSubScreen(ROUTE_EXPLORE)
+                                        "Lesezeichen" -> openSubScreen(ROUTE_EXPLORE)
                                         else -> openSubScreen(ROUTE_EXPLORE)
                                     }
                                 },
@@ -1312,8 +1312,6 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_PLACEMENT ||
         route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||
-        // Spec 10: Profil takes the whole screen (G15, 2 Dec 2026, Instinct).
-        route == ROUTE_PROFILE ||
         route?.startsWith("story/") == true ||
         route == ROUTE_LESESAAL ||
         route == ROUTE_LISTENING ||

@@ -120,15 +120,22 @@ class DiagnosticController(
         epochDay: Long,
         sessionKind: String
     ) {
-        val body = try { cachedArticleDao?.get(resource.url)?.body } catch (_: Exception) { null }
+        val body = try { cachedArticleDao?.get(resource.url)?.body } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel } catch (_: Exception) { null }
         val store = contentAssetStore.value ?: return
         val asset = try {
             store.ingest(resource, body, WeeklyRhythm.focusSkillsForEpochDay(epochDay))
-        } catch (_: Exception) { null } ?: return
+        } catch (cancel: kotlinx.coroutines.CancellationException) {
+            throw cancel
+        } catch (error: Exception) {
+            Log.w("DiagnosticController", "Content ingest failed for ${resource.url}", error)
+            null
+        } ?: return
         // N-D-04: a swallowed exception here hid a broken usage counter (and
         // with it the weekly rhythm's recommendations) from every diagnosis.
         try {
             store.recordUsage(asset, epochDay, sessionKind)
+        } catch (cancel: kotlinx.coroutines.CancellationException) {
+            throw cancel
         } catch (error: Exception) {
             Log.w("DiagnosticController", "Content usage recording failed for ${resource.url}", error)
         }
@@ -1170,7 +1177,7 @@ class DiagnosticController(
             learnerEvidenceReport = learnerEvidenceReport,
             contentLibrarySummary = run {
                 val dao = contentAssetDao ?: return@run null
-                val assets = try { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } catch (_: Exception) { null } ?: return@run null
+                val assets = try { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel } catch (_: Exception) { null } ?: return@run null
                 ContentAssetPipeline.ContentAssetLibrarySummary(
                     readyCount = assets.size,
                     assets = assets.take(5).map {

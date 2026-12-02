@@ -370,8 +370,13 @@ fun LiveVoiceRoleplayDeck(
         mutableStateOf(false)
     }
     LaunchedEffect(Unit) {
-        voiceConsent = context.applicationContext.contentDataStore.data
-            .first()[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+        val savedPrefs = context.applicationContext.contentDataStore.data.first()
+        voiceConsent = savedPrefs[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+        // 2 Dec 2026 (Instinct): the Profil toggle "Aufnahmen lokal speichern" is
+        // the single source of truth; the deck switch below reads and writes it.
+        liveController.updateSpeakingRecordingConsent(
+            savedPrefs[com.example.data.settings.ContentPrefs.SAVE_RECORDINGS_LOCALLY] ?: true
+        )
     }
     var showConsentDialog by remember { mutableStateOf(false) }
     // 29 Nov 2026 (consent gate backstop): the controller refuses to connect
@@ -534,7 +539,14 @@ fun LiveVoiceRoleplayDeck(
                     }
                     Switch(
                         checked = liveController.keepSpeakingRecordings,
-                        onCheckedChange = liveController::updateSpeakingRecordingConsent
+                        onCheckedChange = { enabled ->
+                            liveController.updateSpeakingRecordingConsent(enabled)
+                            scope.launch {
+                                context.applicationContext.contentDataStore.edit {
+                                    it[com.example.data.settings.ContentPrefs.SAVE_RECORDINGS_LOCALLY] = enabled
+                                }
+                            }
+                        }
                     )
                 }
 

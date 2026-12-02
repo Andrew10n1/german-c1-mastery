@@ -409,6 +409,7 @@ class MainViewModel internal constructor(
     fun setFeedbackIntensity(intensity: String) {
         _feedbackIntensity.value = intensity
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FEEDBACK_INTENSITY] = intensity } }
+        practicePreferencesRevision.value++
     }
 
     private val _speakingIntensity = MutableStateFlow("Ausgewogen")
@@ -1215,32 +1216,12 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun setCommanderEnabled(enabled: Boolean) {
-        persistCommanderConfig(_commanderConfig.value.copy(commanderEnabled = enabled))
-    }
-
     fun pinFocusPillarInCommander(pillar: C1Pillar?) {
         val current = _commanderConfig.value
         persistCommanderConfig(
             current.copy(
                 commanderEnabled = pillar != null || current.commanderEnabled,
                 pinnedFocusPillar = pillar
-            )
-        )
-    }
-
-    fun toggleBeatTypeInCommander(beatType: DailyBeatType) {
-        val current = _commanderConfig.value
-        val nextSet = if (beatType in current.enabledBeatTypes) {
-            val reduced = current.enabledBeatTypes - beatType
-            if (reduced.isEmpty()) current.enabledBeatTypes else reduced
-        } else {
-            current.enabledBeatTypes + beatType
-        }
-        persistCommanderConfig(
-            current.copy(
-                commanderEnabled = true,
-                enabledBeatTypes = nextSet
             )
         )
     }
@@ -1269,35 +1250,6 @@ class MainViewModel internal constructor(
 
     private fun currentQueueTypes(): List<DailyBeatType> =
         controlState.value?.dailySessionQueue?.map { it.beatType }?.distinct().orEmpty()
-
-    fun moveSessionBeat(type: DailyBeatType, direction: Int) {
-        val current = currentQueueTypes()
-        if (current.isNotEmpty()) sessionQueueOrder.value = SessionQueueEditor.move(current, type, direction)
-    }
-
-    fun removeSessionBeat(type: DailyBeatType) {
-        val current = currentQueueTypes()
-        if (current.size > 1 && type in current) sessionQueueOrder.value = SessionQueueEditor.remove(current, type)
-    }
-
-    fun addSessionBeat(type: DailyBeatType) {
-        val state = controlState.value ?: return
-        val current = state.dailySessionQueue.map { it.beatType }.distinct()
-        val available = state.availableSessionBeats.map { it.beatType }.toSet()
-        val next = SessionQueueEditor.add(current, type, available)
-        if (next != current) sessionQueueOrder.value = next
-    }
-
-    fun resetSessionQueue() {
-        sessionQueueOrder.value = null
-        clearSessionBeatProgress()
-    }
-
-    fun regenerateSessionQueue() {
-        sessionQueueOrder.value = null
-        clearSessionBeatProgress()
-        stintOffsetFlow.update { it + 1 }
-    }
 
     // Session place-keeping (pilot item 22): which beats of the current daily
     // queue were already advanced past, surviving process death. Pure
@@ -1409,7 +1361,13 @@ class MainViewModel internal constructor(
                         "Could not delete ${directory.name}."
                     }
                 }
-                contentDataStore.edit { it.clear() }
+                // 2 Dec 2026 (Instinct): persist reminders OFF in the same edit as the
+                // wipe, otherwise the prefs collector re-reads the empty store and
+                // flips the toggle back to its default (true).
+                contentDataStore.edit {
+                    it.clear()
+                    it[ContentPrefs.REMINDERS_ENABLED] = false
+                }
                 // N-E-04: REMINDERS_ENABLED lived in contentDataStore, so the
                 // wipe cleared it on disk while the in-memory toggle kept
                 // reading true and the periodic reminder worker kept firing.
@@ -1576,9 +1534,6 @@ class MainViewModel internal constructor(
         return diagnosticController.getRepoUnitById(unitId)
             ?: diagnosticController.getAllRepoUnits().firstOrNull()
     }
-
-    fun getExactRepoUnitById(unitId: String): RepoCurriculumUnit? =
-        diagnosticController.getRepoUnitById(unitId)
 
     fun getAllRepoUnits(): List<RepoCurriculumUnit> = diagnosticController.getAllRepoUnits()
 
@@ -1931,22 +1886,14 @@ class MainViewModel internal constructor(
         feedback: List<com.example.audio.PhonemeWordFeedback>
     ) {
         val now = System.currentTimeMillis()
-        _pronunciationDrills.value = com.example.domain.engine.PronunciationDrillEngine.fromWordFeedback(
-            wordFeedback = feedback,
-            existing = _pronunciationDrills.value,
-            nowMs = now
-        )
-    }
-
-    fun markWordMastered(word: String, scorePercent: Int) {
-        _pronunciationDrills.value = com.example.domain.engine.PronunciationDrillEngine.markMastered(
-            _pronunciationDrills.value, word, scorePercent
-        )
-    }
-
-    fun setStrategyMode(mode: ControllerStrategyMode) {
-        viewModelScope.launch {
-            diagnosticController.updateStrategyMode(mode)
+        // 2 Dec 2026 (Instinct): atomic update, two feedback batches can no
+        // longer overwrite each other's read-modify-write.
+        _pronunciationDrills.update { existing ->
+            com.example.domain.engine.PronunciationDrillEngine.fromWordFeedback(
+                wordFeedback = feedback,
+                existing = existing,
+                nowMs = now
+            )
         }
     }
 
@@ -2026,11 +1973,6 @@ class MainViewModel internal constructor(
             diagnosticController.updateContextTrack(track)
             diagnosticController.updateDailyGoal(dailyGoalMinutes)
         }
-    }
-
-    fun skipOnboarding() {
-        viewModelScope.launch { onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = true } }
-        _onboardingCompleted.value = true
     }
 
     fun resetDiagnostics(reopenOnboarding: Boolean = true) {

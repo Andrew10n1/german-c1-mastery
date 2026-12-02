@@ -272,8 +272,9 @@ fun ProfileScreen(
         if (libraryExpanded) {
             listOf(
                 LibraryArea("Wortschatz", "${savedWords.size} gespeichert"),
-                LibraryArea("Verlauf", "Bearbeitete Inhalte"),
-                LibraryArea("Meine Notizen", "Eigene Notizen"),
+                // 2 Dec 2026 (Instinct, Andrew 11:04): "Verlauf" and "Meine Notizen" are
+                // removed. Fortschritt already opens from the top of Profil and from
+                // Coach, and the app has no notes feature or storage.
                 LibraryArea("Wiederholung", "Geplante Wiederholungen")
             ).forEachIndexed { index, area ->
                 // 29 Nov 2026 (visual-first de-text): true divider-separated

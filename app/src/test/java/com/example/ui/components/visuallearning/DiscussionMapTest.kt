@@ -6,12 +6,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
 import com.example.domain.engine.DiscussionEngine
 import com.example.domain.engine.DiscussionProgress
 import com.example.domain.engine.DiscussionTurn
@@ -74,6 +72,14 @@ class DiscussionMapRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @org.junit.Before
+    fun freezeClock() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock; the unfrozen render suites hung shards 2 and 3
+        // (CI runs 46855520343 / 46869260907). Freeze like the other UI suites.
+        compose.mainClock.autoAdvance = false
+    }
+
     // The card is taller than the 844dp test window; scroll so every section
     // can be revealed instead of trimming the checks.
     private fun render(content: @Composable () -> Unit) {
@@ -90,15 +96,15 @@ class DiscussionMapRenderTest {
     fun discussionMapShowsPerspectivesMovesAndHonestEmptyState() {
         render { DiscussionMapCard(data = discussionMapFromTopic(topic, emptyList())) }
         compose.onNodeWithTag("discussion_map").assertExists()
-        compose.onNodeWithText("Künstliche Intelligenz am Arbeitsplatz").assertIsDisplayed()
-        compose.onNodeWithTag("discussion_perspective_efficiency").assertIsDisplayed()
-        compose.onNodeWithTag("discussion_perspective_risk").assertIsDisplayed()
-        compose.onNodeWithTag("discussion_perspective_regulation").assertIsDisplayed()
-        compose.onNodeWithTag("discussion_move_CONCEDE").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("discussion_move_COUNTER").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("discussion_map_empty").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Noch keine Beiträge — wähle eine Perspektive und antworte.").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Meiner Ansicht nach …", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Künstliche Intelligenz am Arbeitsplatz").assertExists()
+        compose.onNodeWithTag("discussion_perspective_efficiency").assertExists()
+        compose.onNodeWithTag("discussion_perspective_risk").assertExists()
+        compose.onNodeWithTag("discussion_perspective_regulation").assertExists()
+        compose.onNodeWithTag("discussion_move_CONCEDE").assertExists()
+        compose.onNodeWithTag("discussion_move_COUNTER").assertExists()
+        compose.onNodeWithTag("discussion_map_empty").assertExists()
+        compose.onNodeWithText("Noch keine Beiträge — wähle eine Perspektive und antworte.").assertExists()
+        compose.onNodeWithText("Meiner Ansicht nach …", substring = true).assertExists()
     }
 
     @Test
@@ -112,12 +118,12 @@ class DiscussionMapRenderTest {
                 data = discussionMapFromTopic(topic, progress.turnsFor(topic.id), progress)
             )
         }
-        compose.onNodeWithTag("discussion_turn_efficiency_0", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("discussion_turn_risk_0", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("discussion_feedback").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("discussion_turn_efficiency_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("discussion_turn_risk_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("discussion_feedback").assertExists()
         // % demotion (29 Nov 2026): the header carries no score any more —
         // scorePercent stays computed in the evaluator, unrendered.
-        compose.onNodeWithText("Diskussions-Rückmeldung").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Diskussions-Rückmeldung").assertExists()
         compose.onNodeWithText("Diskussions-Rückmeldung · 80 %").assertDoesNotExist()
         compose.onNodeWithText("80 %").assertDoesNotExist()
         // 1 · Zugeständnis, with the verbatim CONCEDE excerpt.
@@ -165,11 +171,11 @@ class DiscussionMapRenderTest {
         assertTrue("counter before perspectives", counterTop < perspectivesTop)
         assertTrue("perspectives before moves", perspectivesTop < movesTop)
         // Next step + limitation stay; cross-topic profile is real history.
-        compose.onNodeWithText("Nutze weitere Moves", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Nutze weitere Moves", substring = true).assertExists()
+        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertExists()
         compose.onNodeWithTag("discussion_feedback_topics")
             .assertTextContains("Themen diskutiert: 1 von 1")
-        compose.onNodeWithText("Thema diskutiert").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Thema diskutiert").assertExists()
     }
 
     @Test
@@ -181,8 +187,8 @@ class DiscussionMapRenderTest {
                 data = discussionMapFromTopic(topic, progress.turnsFor(topic.id), progress)
             )
         }
-        compose.onNodeWithTag("discussion_feedback").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Diskussions-Rückmeldung").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("discussion_feedback").assertExists()
+        compose.onNodeWithText("Diskussions-Rückmeldung").assertExists()
         // One opinion turn scores 10 in the evaluator — the % never renders.
         compose.onNodeWithText("10 %").assertDoesNotExist()
         compose.onNodeWithTag("discussion_feedback_concession")
@@ -198,8 +204,8 @@ class DiscussionMapRenderTest {
         compose.onNodeWithTag("discussion_feedback_moves")
             .assertTextContains("Moves nachgewiesen: 1")
         compose.onNodeWithTag("discussion_feedback_move_EXPRESS_OPINION").assertExists()
-        compose.onNodeWithText("Versuche ein Zugeständnis", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Versuche ein Zugeständnis", substring = true).assertExists()
+        compose.onNodeWithText("nur nachgewiesene Moves", substring = true).assertExists()
         compose.onNodeWithTag("discussion_feedback_topics")
             .assertTextContains("Themen diskutiert: 0 von 1")
     }

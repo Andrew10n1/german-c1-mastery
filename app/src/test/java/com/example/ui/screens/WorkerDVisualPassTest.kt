@@ -100,6 +100,9 @@ class WorkerDVisualPassTest {
 
     @Test
     fun exploreScreenRendersAtWideWidth() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock (AppNotIdleException in CI run 46869260907).
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
                 Box(modifier = Modifier.requiredSize(DpSize(1280.dp, 900.dp))) {
@@ -127,6 +130,9 @@ class WorkerDVisualPassTest {
 
     @Test
     fun readingLibraryRendersAtWideWidth() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock (AppNotIdleException in CI run 46869260907).
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             GermanC1Theme {
                 Box(modifier = Modifier.requiredSize(DpSize(1280.dp, 900.dp))) {

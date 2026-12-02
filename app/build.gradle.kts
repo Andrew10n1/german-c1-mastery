@@ -195,6 +195,12 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // runner (plus the 14g daemon) thrashed the 2 Dec 2026 run to 1,199 tests in
   // 40 min; the 512 MB default ran 1,196 tests in 5 min.
   timeout = Duration.ofMinutes(40)
+  // 2 Dec 2026 (Instinct): log every test start so the preserved Gradle log names the
+  // class that was running when a job hangs or is cancelled (two runs hung with
+  // no way to tell which tests were stuck).
+  testLogging {
+    events(org.gradle.api.tasks.testing.logging.TestLogEvent.STARTED)
+  }
   // One test JVM by default, for memory-constrained desktops. CI passes
   // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
   // inside a single fork while three runner cores sit idle.
