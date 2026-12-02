@@ -455,14 +455,18 @@ fun SessionPlayerScreen(
                         }
                         // Item 5: the anchor's audio as the focal visual — the
                         // hero waveform follows the real playback amplitude.
-                        AnchorWaveformHero(
-                            seed = activeBeat.id.hashCode(),
-                            playing = audioController.isPlaying,
-                            metering = WaveformMeter.active,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(56.dp)
-                        )
+                        // 2 Dec 2026: the strip only shows while audio plays; on text steps it
+                        // took 56dp of a small screen and cropped the step card.
+                        if (audioController.isPlaying) {
+                            AnchorWaveformHero(
+                                seed = activeBeat.id.hashCode(),
+                                playing = audioController.isPlaying,
+                                metering = WaveformMeter.active,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(56.dp)
+                            )
+                        }
                         if (session.showHint) {
                             DsCard {
                                 Text(
