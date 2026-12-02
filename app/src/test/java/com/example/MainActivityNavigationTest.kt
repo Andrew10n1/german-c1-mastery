@@ -70,7 +70,7 @@ class MainActivityNavigationTest {
                 assertEquals(ROUTE_STUDIO, dockRouteFor(route))
                 assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
             }
-        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
     }

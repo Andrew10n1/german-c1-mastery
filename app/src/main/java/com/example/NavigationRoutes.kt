@@ -85,7 +85,9 @@ internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String
 internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
-    ROUTE_COACH, ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING, ROUTE_PROFILE -> ROUTE_HUB
+    ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_HUB
+    // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
+    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route

@@ -216,26 +216,3 @@ internal fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, 
 }
 
 
-@Composable
-private fun HeaderAction(
-    label: String,
-    onClick: () -> Unit,
-    textColor: Color
-) {
-    Row(
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(textColor.copy(alpha = 0.12f))
-            .clickable(role = Role.Button, onClick = onClick)
-            .testTag("heute_action_${label.lowercase()}")
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = DaylightLabel.copy(letterSpacing = 1.6.sp),
-            color = textColor.copy(alpha = 0.9f)
-        )
-    }
-}
