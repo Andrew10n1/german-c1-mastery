@@ -160,6 +160,7 @@ One dated file per change; evidence in each reflects the tree at its commit, not
 - **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.
 - **[Phase 2 playback-time formatting consolidation](changes/2026-12-02-phase2-playback-time-formatting-consolidation.md)**: moves identical podcast, video, and listening `M:SS` conversion into `ui-components`, retaining the listening helper as a compatibility wrapper. Regression tests added; Kotlin tests/build/lint not run.
 - **[Phase 2 transcript cue timing consolidation](changes/2026-12-02-phase2-transcript-cue-timing-consolidation.md)**: shares the timestamp interval predicate between podcast and video transcript highlighting while preserving the podcast's inactive-player guard. Added focused unit tests; Android execution remains CI-gated.
+- **[Phase 2 CI full-PR changed-path routing](changes/2026-12-02-phase2-ci-full-pr-diff-routing.md)**: routes tests from the event-time PR base through the checked-out merge head, and runs `:ui-media:testDebugUnitTest` when media sources change. Regression assertions added; execution is CI-gated.
 
 1 Dec 2026:
 - [CI changed-path routing](changes/2026-12-01-ci-changed-path-routing.md) — workflow-only edits no longer force all-module Android tests; Gradle/build-logic changes retain the broad gate, with regression coverage for both routes.
