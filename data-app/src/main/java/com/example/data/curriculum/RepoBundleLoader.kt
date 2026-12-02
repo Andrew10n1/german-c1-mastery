@@ -260,7 +260,8 @@ object RepoBundleLoader {
         return ListeningParseResult(episodesByUnit, videosByUnit)
     }
 
-    private fun parseVisualDecks(root: JSONObject): Map<String, UnitVisualDeck> {
+    /** Public so unit tests can feed a mutated bundle (audit F2/F3, 2 Dec 2026, Instinct). */
+    fun parseVisualDecks(root: JSONObject): Map<String, UnitVisualDeck> {
         // 3. Imprint Visual Lesson Decks (one per curriculum unit)
         val visualDecksByUnit = mutableMapOf<String, UnitVisualDeck>()
         val decksObj = root.optJSONObject("visualLessonDecks")

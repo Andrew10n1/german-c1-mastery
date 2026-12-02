@@ -238,6 +238,12 @@ object GermanLearningResourceDiscovery {
         val root = JSONObject(
             context.assets.open("c1_content_sources.json").bufferedReader().use { it.readText() }
         )
+        val (feeds, curated) = parseSourcesRoot(root)
+        return feeds to (curated + externalListeningResources(context))
+    }
+
+    /** Parses feeds + curated entries; one bad entry is skipped (audit F1, 2 Dec 2026, Instinct). */
+    fun parseSourcesRoot(root: JSONObject): Pair<List<ResourceFeed>, List<GermanLearningResource>> {
         val feedsArr = root.getJSONArray("feeds")
         // 2 Dec 2026 (Instinct, audit F1): one bad entry (e.g. an unknown
         // "format" token) is skipped and logged instead of discarding every
@@ -296,7 +302,7 @@ object GermanLearningResourceDiscovery {
             )
             }.onFailure { Log.w(TAG, "Skipping curated entry $i: ${it.message}") }.getOrNull()
         }
-        return parsedFeeds to (parsedCurated + externalListeningResources(context))
+        return parsedFeeds to parsedCurated
     }
 
     // The repo bundle's externalListeningSources are content-source definitions too; they join
