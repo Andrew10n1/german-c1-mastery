@@ -2,6 +2,11 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,13 +95,13 @@ fun FortschrittScreen(
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
         // header. The header leads plain.
-        DsScreenHeader(
-            kicker = "Fortschritt",
+        FortschrittHero(
+            streakDays = streakDays,
+            dailyActivity = dailyActivity,
             title = "Wo du gerade stehst.",
             subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
                 "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
-            else "Dein echtes Niveau aus bewerteten Antworten.",
-            trailing = { StyleCrest(style = accentStyle) }
+            else "Dein echtes Niveau aus bewerteten Antworten."
         )
 
         // One canonical multi-week progression report. Profile links here
@@ -604,5 +609,114 @@ private fun CoverageRatio(label: String, covered: Int, total: Int) {
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
+    }
+}
+
+
+/**
+ * "Tageslicht" progress hero (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
+ * approved p6 Fortschritt mockup: dusk Rothenburg photo (no people), giant streak number,
+ * "Tage in Folge", and the last seven days (filled = practiced, from dailyActivity).
+ * Today's session status and per-skill coverage are NOT shown yet: no data source feeds them.
+ */
+@Composable
+private fun FortschrittHero(
+    streakDays: Int,
+    dailyActivity: List<DailyActivityEntity>,
+    title: String,
+    subtitle: String
+) {
+    val ivory = com.example.ui.ds.DaylightColors.Ivory
+    val today = java.time.LocalDate.now()
+    val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.toSp() }
+    androidx.compose.foundation.layout.Box(
+        modifier = Modifier
+            .bleedWidth(18.dp)
+            .height(500.dp)
+            .background(com.example.ui.ds.DaylightColors.Night)
+    ) {
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = com.example.ui.ds.DaylightPlaces.rothenburg,
+            focusY = 0.6f,
+            saturation = 0.8f,
+            contrast = 1.2f,
+            brightness = 0.8f,
+            wash = listOf(0f to Color(0xFF5A2A6A), 1f to Color(0xFFFF9A5C)),
+            scrim = listOf(
+                0f to Color(0xFF1E0A32).copy(alpha = 0.5f),
+                0.25f to Color(0xFF0A050C).copy(alpha = 0.2f),
+                0.8f to Color(0xFF08040A).copy(alpha = 0.95f),
+                1f to Color(0xFF08040A)
+            ),
+            modifier = Modifier.matchParentSize()
+        )
+        Text(
+            text = "FORTSCHRITT",
+            style = com.example.ui.ds.DaylightLabel,
+            color = ivory,
+            modifier = Modifier.padding(start = 24.dp, top = 54.dp)
+        )
+        Text(
+            text = streakDays.toString(),
+            style = com.example.ui.ds.daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(start = 20.dp, top = 80.dp)
+        )
+        Text(
+            text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
+            style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
+            color = ivory,
+            modifier = Modifier.padding(start = 26.dp, top = 226.dp)
+        )
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.padding(start = 24.dp, top = 290.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            for (offset in 6 downTo 0) {
+                val day = today.minusDays(offset.toLong())
+                val done = day.toEpochDay() in active
+                val letter = day.dayOfWeek.getDisplayName(
+                    java.time.format.TextStyle.NARROW, java.util.Locale.GERMAN
+                ).uppercase()
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(if (done) Color(0xFFFFD9A8) else Color.Transparent)
+                        .then(
+                            if (done) Modifier else Modifier.border(
+                                1.5.dp, Color.White.copy(alpha = 0.5f), androidx.compose.foundation.shape.CircleShape
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = letter,
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
+                        color = if (done) com.example.ui.ds.DaylightColors.Ink else ivory
+                    )
+                }
+            }
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 24.dp, vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = title,
+                style = com.example.ui.ds.daylightSerif(32.sp),
+                color = ivory
+            )
+            Text(
+                text = subtitle,
+                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
+                color = ivory.copy(alpha = 0.75f)
+            )
+        }
     }
 }
