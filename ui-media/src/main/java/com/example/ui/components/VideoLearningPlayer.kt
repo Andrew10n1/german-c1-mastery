@@ -1062,7 +1062,7 @@ private fun ActiveCaption(
 ) {
     val served = outcome as? VideoTranscriptIngestion.StudyOutcome.Served ?: return
     val position = playheadMs?.value ?: positionMs
-    val cue = served.study.transcript.cues.firstOrNull { activeCue(it.startMs, it.endMs, position) } ?: return
+    val cue = served.study.transcript.cues.firstOrNull { isTranscriptCueActive(it.startMs, it.endMs, position.toLong(), true) } ?: return
     val palette = LocalVibePalette.current
     Box(
         modifier = Modifier
@@ -1101,7 +1101,7 @@ private fun TranscriptStrip(
             // on the timestamp (explicit affordance, as in the podcast
             // transcript); tapping a word only looks the word up.
             // P2-11: the active cue reads the ticking playhead here.
-            val active = activeCue(cue.startMs, cue.endMs, playheadMs?.value ?: positionMs)
+            val active = isTranscriptCueActive(cue.startMs, cue.endMs, (playheadMs?.value ?: positionMs).toLong(), true)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1137,9 +1137,6 @@ private fun TranscriptStrip(
         }
     }
 }
-
-private fun activeCue(startMs: Long?, endMs: Long?, positionMs: Int): Boolean =
-    startMs != null && endMs != null && positionMs >= startMs && positionMs < endMs
 
 private fun Context.isOffline(): Boolean {
     val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
