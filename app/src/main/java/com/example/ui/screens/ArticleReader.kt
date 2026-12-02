@@ -459,10 +459,7 @@ private fun ArticleReaderBody(
                             // becomes the lede, the rest breathes as
                             // separate blocks with section markers.
                             val paragraphs = articleParagraphs
-                            val readingMinutes = remember(article.text) {
-                                val words = article.text.split(Regex("\\s+")).count { it.isNotBlank() }
-                                maxOf(1, kotlin.math.ceil(words / 200.0).toInt())
-                            }
+                            val readingMinutes = remember(article.text) { estimateReadingTimeMinutes(article.text) }
                             // Hoisted handler: records the word/sentence for
                             // the contextual drawer, then the host lookup.
                             // Tap detection itself is unchanged (b33b785d).

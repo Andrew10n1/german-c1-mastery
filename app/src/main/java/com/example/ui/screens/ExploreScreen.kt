@@ -49,7 +49,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -226,7 +225,6 @@ fun ExploreScreen(
     }
 
     val allResources = state.report?.resources.orEmpty()
-    val savedResourceUrls = state.savedResources.map { it.url }.toSet()
 
     val resources = filterForExploreTab(
         items = (allResources + state.savedResources).distinctBy { it.url },
@@ -239,18 +237,7 @@ fun ExploreScreen(
         // Saved-only items outside the live report appear only under Abgeschlossen.
         if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
     }
-        .sortedByDescending { resource ->
-            val contentTerms = "${resource.title} ${resource.summaryDe} ${resource.sourceName}"
-                .lowercase()
-                .split(Regex("[^\\p{L}\\p{M}]+"))
-                .filter(String::isNotBlank)
-            interestTopics.sumOf { topic ->
-                val topicTerms = topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
-                topicTerms.count { target ->
-                    contentTerms.any { content -> content.startsWith(target) || target.startsWith(content) }
-                }
-            }
-        }
+        .sortedByDescending { resource -> exploreInterestScore(resource, interestTopics) }
 
     val featuredResource = resources.firstOrNull()
 
@@ -339,70 +326,6 @@ fun ExploreScreen(
                             .height(1.dp)
                             .background(palette.textPrimary.copy(alpha = 0.08f))
                     )
-                    // §47.5 second filter row: Thema and Quelle, from real
-                    // source metadata. Shown only when there is something to
-                    // filter by, so curated minimums never show empty chips.
-                    // (Experience direction §02, 29 Nov 2026.) The filter
-                    // row uses the same quiet index treatment as the tabs —
-                    // plain text labels, no pill wall. Filtering itself is
-                    // unchanged.
-                    val topicOptions = remember(allResources) {
-                        allResources.flatMap { it.sourceTags }.distinct().sorted()
-                    }
-                    val sourceOptions = remember(allResources) {
-                        allResources.map { it.sourceName }.distinct().sorted()
-                    }
-                    // 30 Nov 2026: second chip row removed (one level of navigation only).
-                    if (false && (topicOptions.isNotEmpty() || sourceOptions.isNotEmpty())) {
-                        LazyRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            if (topicOptions.isNotEmpty()) {
-                                item {
-                                    Text(
-                                        text = "THEMA",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = palette.textSecondary
-                                    )
-                                }
-                                items(
-                                    count = topicOptions.size,
-                                    key = { index -> "topic:${topicOptions[index]}" }
-                                ) { index ->
-                                    val topic = topicOptions[index]
-                                    ExploreSectionIndexItem(
-                                        label = sourceTagLabelDe(topic),
-                                        selected = selectedTopic == topic,
-                                        palette = palette,
-                                        onClick = { selectedTopic = if (selectedTopic == topic) null else topic }
-                                    )
-                                }
-                            }
-                            if (sourceOptions.isNotEmpty()) {
-                                item {
-                                    Text(
-                                        text = "QUELLE",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = palette.textSecondary
-                                    )
-                                }
-                                items(
-                                    count = sourceOptions.size,
-                                    key = { index -> "source:${sourceOptions[index]}" }
-                                ) { index ->
-                                    val source = sourceOptions[index]
-                                    ExploreSectionIndexItem(
-                                        label = source,
-                                        selected = selectedSource == source,
-                                        palette = palette,
-                                        onClick = { selectedSource = if (selectedSource == source) null else source }
-                                    )
-                                }
-                            }
-                        }
-                    }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
