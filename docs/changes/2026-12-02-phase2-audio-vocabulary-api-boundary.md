@@ -33,6 +33,6 @@ The remaining direct `:audio-app` API edges to `:ai-api`, `:core-model`, `:data-
 
 ## Validation and limits
 
-- Source/API boundary checks: **8/8** passed: vocabulary edge remains implementation-only; redundant direct domain-engine API edge is absent; both existing API re-export paths remain; factory's physical module and retained package are confirmed; private call site is traced; public signatures do not expose engine/vocabulary types; all four downstream consumers retain direct engine dependencies; remaining API edges and vocabulary consumer edges are preserved.
+- Source/API boundary checks: **9/9** passed: vocabulary edge remains implementation-only; redundant direct domain-engine API edge is absent; both existing API re-export paths remain; factory's physical module and retained package are confirmed; private call site is traced; public signatures do not expose engine/vocabulary types; all four downstream consumers retain direct engine dependencies; remaining API edges and vocabulary consumer edges are preserved.
 - GitHub source/tree inspection only. Gradle dependency resolution, Kotlin compilation, Android unit tests, and lint were not run in this GitHub-API-only environment.
 - This is a focused module-graph cleanup, not completion of the repository-wide Phase 2 audit.
