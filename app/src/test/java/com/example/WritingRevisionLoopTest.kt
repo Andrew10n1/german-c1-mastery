@@ -156,18 +156,27 @@ class WritingRevisionLoopTest {
         )
         val r2 = profileLoop.revisionRound(
             r1.round, "Entwurf zwei, deutlich veraendert.",
-            assessment = assessment(score = 62, grammar = 62, lexical = 62, coherence = 62, task = 62, naturalness = 62)
+            evaluation = com.example.domain.engine.WritingRevisionAssessment(
+                assessment(score = 62, grammar = 62, lexical = 62, coherence = 62, task = 62, naturalness = 62),
+                addressedPreviousFeedback = true
+            )
         )
         val r3 = profileLoop.revisionRound(
             r2.round, "Entwurf drei, erneut ueberarbeitet.",
-            assessment = assessment(score = 64, grammar = 64, lexical = 64, coherence = 64, task = 64, naturalness = 64)
+            evaluation = com.example.domain.engine.WritingRevisionAssessment(
+                assessment(score = 64, grammar = 64, lexical = 64, coherence = 64, task = 64, naturalness = 64),
+                addressedPreviousFeedback = true
+            )
         )
         assertEquals(3, r3.round.roundNumber)
         assertEquals(WritingRevisionOutcome.MAX_ROUNDS_REACHED, r3.outcome)
         try {
             profileLoop.revisionRound(
                 r3.round, "Entwurf vier.",
-                assessment = assessment(score = 66, grammar = 66, lexical = 66, coherence = 66, task = 66, naturalness = 66)
+                evaluation = com.example.domain.engine.WritingRevisionAssessment(
+                assessment(score = 66, grammar = 66, lexical = 66, coherence = 66, task = 66, naturalness = 66),
+                addressedPreviousFeedback = true
+            )
             )
             org.junit.Assert.fail("a fourth round must be refused")
         } catch (expected: IllegalArgumentException) {
