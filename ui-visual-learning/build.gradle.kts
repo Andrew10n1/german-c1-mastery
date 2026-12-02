@@ -28,7 +28,6 @@ dependencies {
   api(project(":domain-vocabulary"))
   api(project(":ui-components"))
   implementation(libs.androidx.core.ktx)
-  api(libs.androidx.datastore.preferences)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)
