@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.ds.DaylightButtonText
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGlass
+import com.example.ui.ds.DaylightSkill
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.haze
 import com.example.ui.ds.DaylightGrain
@@ -65,13 +66,22 @@ internal fun HeuteCover(
     phrase: ExamStagePhrase? = null,
     onOpenProfile: () -> Unit,
     onOpenCoach: () -> Unit,
+    skillsDoneToday: Set<DaylightSkill> = emptySet(),
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
     val hazeState = remember { HazeState() }
     val density = LocalDensity.current
     val heroSize = with(density) { 148.dp.toSp() }
-    val phase = remember { daylightPhaseLabel(java.time.LocalTime.now().hour) }
+    val clock = remember {
+        java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+    }
+    val nextSkill = DaylightSkill.entries.firstOrNull { it !in skillsDoneToday }
+    val stepLabel = if (nextSkill == null) {
+        "Alle vier Lichter erledigt"
+    } else {
+        "Schritt ${DaylightSkill.entries.indexOf(nextSkill) + 1} von 4 · ${nextSkill.labelDe}"
+    }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
@@ -106,7 +116,7 @@ internal fun HeuteCover(
             modifier = Modifier.offset(x = 24.dp, y = 54.dp).width(220.dp)
         )
         Text(
-            text = phase.uppercase(),
+            text = clock,
             style = DaylightLabel.copy(textAlign = TextAlign.End),
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,
@@ -120,7 +130,7 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
-        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = 1)
+        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = (skillsDoneToday.size + 1).coerceAtMost(4))
         Text(
             text = "HAMBURG · SPEICHERSTADT",
             style = DaylightLabel,
@@ -151,7 +161,7 @@ internal fun HeuteCover(
         ) {
             Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
-                    text = eyebrow.uppercase(),
+                    text = stepLabel.uppercase(),
                     style = DaylightLabel.copy(letterSpacing = 2.2.sp),
                     color = ivory.copy(alpha = 0.75f),
                     maxLines = 2,

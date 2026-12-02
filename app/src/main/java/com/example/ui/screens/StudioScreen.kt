@@ -171,7 +171,7 @@ fun StudioScreen(
                 Spacer(Modifier.height(10.dp))
                 ToolRow(
                     title = "Prüfung",
-                    detail = "Goethe C1-Modelltest mit Bewertung",
+                    detail = "C1-Modelltest mit Bewertung",
                     onClick = onOpenExam,
                     testTag = "studio_tool_exam"
                 )
@@ -270,7 +270,7 @@ private fun SkillBand(
             modifier = Modifier.offset(x = 22.dp, y = titleY)
         )
         Text(
-            text = skill.timeDe.uppercase(),
+            text = "${bandClock(skill)} \u00b7 ${skill.timeDe.uppercase()}",
             style = DaylightLabel,
             color = skill.color,
             modifier = Modifier.offset(x = 24.dp, y = titleY + 76.dp)
@@ -332,4 +332,11 @@ private fun ToolRow(
             Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ember)
         }
     }
+}
+
+private fun bandClock(skill: DaylightSkill): String = when (skill) {
+    DaylightSkill.LESEN -> "06:40"
+    DaylightSkill.HOEREN -> "12:10"
+    DaylightSkill.SPRECHEN -> "18:30"
+    DaylightSkill.SCHREIBEN -> "22:00"
 }

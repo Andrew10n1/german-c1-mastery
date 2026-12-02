@@ -124,7 +124,7 @@ class ExamStageHeroTest {
         compose.onNodeWithText("die Kaltmiete").assertExists()
         // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
         // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
-        compose.onNodeWithText("DEIN HEUTIGER FOKUS · 2", substring = true).assertExists()
+        compose.onNodeWithText("SCHRITT 1 VON 4 · LESEN", substring = true).assertExists()
         compose.onAllNodesWithTag("start_session_btn").assertCountEquals(1)
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the

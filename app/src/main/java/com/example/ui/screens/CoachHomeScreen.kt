@@ -173,7 +173,11 @@ fun CoachHomeScreen(
                 meaning = card.meaningEn.takeIf { it.isNotBlank() }
             )
         }
+        val skillsDoneToday = remember(learningObservations) {
+            DaylightProgress.doneToday(learningObservations, java.time.LocalDate.now())
+        }
         HeuteCover(
+            skillsDoneToday = skillsDoneToday,
             dateline = dateline,
             eyebrow = stageLead?.let { "DEIN HEUTIGER FOKUS · ${it.sectorNumber}" }
                 ?: "DEIN LERNMOMENT",
