@@ -207,6 +207,9 @@ fun ExploreScreen(
     // and Quelle (sourceName). Single-select; null = filter off.
     var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedSource by rememberSaveable { mutableStateOf<String?>(null) }
+    // SUCHE (2 Dec 2026): free-text filter over title, source and topic labels.
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     // In-app study card for video/podcast/reference sources: the curated German
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
@@ -237,6 +240,12 @@ fun ExploreScreen(
         isCompleted = { it.url in completedUrls }
     ).filter { r -> selectedTopic == null || r.sourceTags.contains(selectedTopic) }
         .filter { r -> selectedSource == null || r.sourceName == selectedSource }
+        .filter { r ->
+            val q = searchQuery.trim()
+            q.isEmpty() || r.title.contains(q, ignoreCase = true) ||
+                r.sourceName.contains(q, ignoreCase = true) ||
+                r.sourceTags.any { sourceTagLabelDe(it).contains(q, ignoreCase = true) }
+        }
         .let { list ->
         // Saved-only items outside the live report appear only under Abgeschlossen.
         if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
@@ -299,7 +308,20 @@ fun ExploreScreen(
                     // (Experience direction §02, 29 Nov 2026.) No subtitle:
                     // the section index below already names the categories,
                     // so the masthead is kicker + title only.
-                    ExploreHero(isLoading = state.isLoading, onRefresh = onRefresh)
+                    ExploreHero(
+                        isLoading = state.isLoading,
+                        onRefresh = onRefresh,
+                        searchOpen = searchOpen,
+                        searchQuery = searchQuery,
+                        onToggleSearch = {
+                            searchOpen = !searchOpen
+                            if (!searchOpen) searchQuery = ""
+                        },
+                        onSearchQuery = { searchQuery = it }
+                    )
+                    if (searchOpen) {
+                        ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
+                    }
                     ExploreTopicStrip(
                         topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
                             .map { it to sourceTagLabelDe(it) },

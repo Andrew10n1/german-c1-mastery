@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -50,7 +51,11 @@ import androidx.compose.ui.semantics.selected
 internal fun ExploreHero(
     isLoading: Boolean,
     onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    searchOpen: Boolean = false,
+    searchQuery: String = "",
+    onToggleSearch: () -> Unit = {},
+    onSearchQuery: (String) -> Unit = {}
 ) {
     // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
     // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
@@ -59,7 +64,7 @@ internal fun ExploreHero(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(300.dp)
+            .height(170.dp)
             .background(DaylightColors.Night)
     ) {
         Box(
@@ -87,14 +92,15 @@ internal fun ExploreHero(
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = if (isLoading) "AKTUALISIERT …" else "NEUE GESCHICHTEN",
+            text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
             style = DaylightLabel,
-            color = ivory.copy(alpha = 0.8f),
+            color = ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(end = 6.dp, top = 38.dp)
                 .heightIn(min = 48.dp)
-                .clickable(enabled = !isLoading, role = Role.Button, onClick = onRefresh)
+                .clickable(role = Role.Button, onClick = onToggleSearch)
+                .testTag("explore_search_toggle")
                 .padding(horizontal = 18.dp, vertical = 16.dp)
         )
         Text(
@@ -103,7 +109,7 @@ internal fun ExploreHero(
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 22.dp)
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 22.dp, top = 70.dp)
         )
     }
 }
@@ -190,4 +196,36 @@ internal fun ExploreTopicStrip(
             }
         }
     }
+}
+
+/** Search field shown under the masthead while SUCHE is open. Filters the feed live. */
+@Composable
+internal fun ExploreSearchField(
+    query: String,
+    onQuery: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    androidx.compose.foundation.text.BasicTextField(
+        value = query,
+        onValueChange = onQuery,
+        singleLine = true,
+        textStyle = com.example.ui.ds.daylightSerif(20.sp, italic = true).copy(color = DaylightColors.Ivory),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(DaylightColors.Ivory),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .background(DaylightColors.Night, androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+            .padding(horizontal = 18.dp, vertical = 12.dp)
+            .testTag("explore_search_field"),
+        decorationBox = { inner ->
+            if (query.isEmpty()) {
+                Text(
+                    text = "Titel, Quelle oder Thema",
+                    style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
+                    color = DaylightColors.Ivory.copy(alpha = 0.5f)
+                )
+            }
+            inner()
+        }
+    )
 }
