@@ -174,6 +174,18 @@ class StudioAndBibliothekTest {
         assertEquals("Mietpreise in Berlin", openedSource)
     }
 
+    /** The expand click lands a few frames (and some real time) later on the Daylight page. */
+    private fun pumpUntilTagExists(tag: String) {
+        var guard = 0
+        while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isEmpty() &&
+            guard++ < 40
+        ) {
+            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
+            Thread.sleep(50)
+        }
+    }
+
     @Test
     fun bibliothekExpandsSavedWordsAndSourcesWithoutChangingTheirOrder() {
         val words = (1..13).map { index ->
@@ -211,13 +223,11 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(3000)
-        compose.waitForIdle()
+        pumpUntilTagExists("library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
         compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(3000)
-        compose.waitForIdle()
+        pumpUntilTagExists("library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
