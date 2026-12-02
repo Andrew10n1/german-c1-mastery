@@ -23,7 +23,6 @@ android {
 dependencies {
   api(project(":ai-api"))
   api(project(":core-model"))
-  api(project(":domain-engine"))
   api(project(":data-app"))
   api(project(":ai-gemini"))
   implementation(project(":domain-vocabulary"))
