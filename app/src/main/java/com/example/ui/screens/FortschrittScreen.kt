@@ -253,7 +253,7 @@ fun FortschrittScreen(
             DsCard {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 Text(
-                    text = "Die Lehrplan-Abdeckung konnte nicht geladen werden.",
+                    text = "Die Lehrplan-Abdeckung erscheint, sobald sie bereit ist.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

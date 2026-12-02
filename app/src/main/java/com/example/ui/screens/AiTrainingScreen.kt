@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import com.example.ui.components.visuallearning.MascotTyping
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -200,8 +199,6 @@ private fun AiTrainingDrillSection(
                             // Möglichkeiten hier nicht funktionieren") — it
                             // is authored per item in the banks and required
                             // of AI drills, and was never rendered before.
-                            // G4 (2 Dec 2026, Instinct): Fux accompanies the feedback.
-                            MascotTyping(showTerminal = false, compact = true)
                             Text(
                                 "WARUM DAS STIMMT",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
