@@ -62,7 +62,19 @@ RAW_DIR = Path("app/src/main/res/raw")
 RES_DIR = Path("app/src/main/res")
 LICENSE_FILE = Path("LICENSE")
 CREDITS_CANDIDATES = (RAW_DIR / "CREDITS.md", RAW_DIR / "credits.md")
-QUIZ_SERVICE = Path("app/src/main/java/com/example/ai/GeminiC1Service.kt")
+def _src(*candidates: str) -> Path:
+    """Resolve a source file that may still live in :app (pre module split)."""
+    paths = [Path(c) for c in candidates]
+    for p in paths:
+        if p.is_file():
+            return p
+    return paths[0]
+
+
+QUIZ_SERVICE = _src(
+    "ai-gemini/src/main/java/com/example/ai/GeminiC1Service.kt",
+    "app/src/main/java/com/example/ai/GeminiC1Service.kt",
+)
 QUIZ_ENTITY = Path("data-local/src/main/java/com/example/data/local/DiagnosticEntities.kt")  # moved to the data-local module in the Gradle module split
 QUIZ_COUNT_RE = re.compile(r"QUIZ_OPTION_COUNT\s*=\s*(\d+)")
 QUIZ_GUARD_RE = re.compile(r"options\.size\s*(!=|>=|>|<=|<)\s*QUIZ_OPTION_COUNT")
@@ -70,7 +82,10 @@ ENTITY_OPTION_RE = re.compile(r"\boption(\d+)\s*:")
 SOURCES_CATALOG = Path("app/src/main/assets/c1_content_sources.json")
 EXPLORE_SCREEN = Path("app/src/main/java/com/example/ui/screens/ExploreResourceHelpers.kt")  # routing contract (exploreOpenRoute) lives here; ExploreScreen.kt consumes it
 ROUTED_FORMAT_RE = re.compile(r"GermanResourceFormat\.([A-Z_]+)")
-NATIVE_ARTICLE_REPOSITORY = Path("app/src/main/java/com/example/data/resource/NativeArticleRepository.kt")
+NATIVE_ARTICLE_REPOSITORY = _src(
+    "data-app/src/main/java/com/example/data/resource/NativeArticleRepository.kt",
+    "app/src/main/java/com/example/data/resource/NativeArticleRepository.kt",
+)
 PREFER_ORIGINAL_GUARD_RE = re.compile(r"require\(\s*!resource\.preferOriginal\s*\)")
 PREFER_ORIGINAL_ROUTE_RE = re.compile(
     r"if\s*\(\s*resource\.preferOriginal\s*\)\s*\{?\s*ExploreOpenRoute\.STUDY_CARD\s*\}?\s*else\s*\{?\s*ExploreOpenRoute\.READER"

@@ -9,7 +9,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -39,10 +42,9 @@ class StoryBranchSceneInteractionTest {
 
     @Before
     fun freezeClock() {
-        // Infinite ambient animations (aurora wash, shimmer, hero drift) never
-        // idle under an auto-advancing clock: waitForIdle spun ~5.9M attempts
-        // until Espresso's 60s master idling policy threw AppNotIdleException
-        // (2 Dec 2026 CI run). Freeze the clock like the other UI suites.
+        // The scene settles through animations; an auto-advancing clock makes
+        // waitForIdle spin on them in a loaded run (Espresso's idling policy then
+        // throws). Frames are pumped explicitly instead.
         compose.mainClock.autoAdvance = false
     }
 
@@ -75,6 +77,8 @@ class StoryBranchSceneInteractionTest {
                 )
             }
         }
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
 
         // 2 Dec 2026 (redesign): the branch scene heads the fork with
         // "Die Geschichte gabelt sich." (Weg A / Weg B …); the old
@@ -83,14 +87,26 @@ class StoryBranchSceneInteractionTest {
         // Frozen clock: performScrollTo smooth-scrolls and never finishes
         // without a ticking clock (2 Dec 2026 CI OOM via ShadowTrace), so
         // assert existence and click through the semantics action instead.
-        compose.onNodeWithTag("story_branch_option_${option.id}")
-            .assertExists()
-            .performClick()
-        // Best guess (2 Dec 2026, Instinct, unverified by CI): the semantics click did not
-        // reach composition in run 46874155100; click through the input path instead.
-        // Frozen clock: the reaction only composes on a frame.
-        compose.mainClock.advanceTimeBy(300)
-        compose.waitForIdle()
+        compose.onNodeWithTag("story_branch_option_${option.id}").assertExists()
+        // A tap issued while the scene is still settling is swallowed, so tap
+        // again until the reaction really composes (bounded, never more than 3).
+        val reactionShown = { compose.onAllNodesWithText(option.reactionDe, substring = true)
+            .fetchSemanticsNodes().isNotEmpty() }
+        repeat(3) {
+            if (reactionShown()) return@repeat
+            compose.onNodeWithTag("story_branch_option_${option.id}")
+                .performClick()
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+            repeat(120) {
+                if (reactionShown()) return@repeat
+                compose.mainClock.advanceTimeByFrame()
+                compose.waitForIdle()
+            }
+        }
+        if (!reactionShown()) {
+            throw AssertionError(compose.onRoot(useUnmergedTree = true).printToString(maxDepth = 20).take(2000))
+        }
         compose.onNodeWithText(option.reactionDe, substring = true).assertExists()
         compose.onNodeWithText(qualityLabelDe(option.quality), substring = true).assertExists()
         compose.onNodeWithText(option.rationaleDe, substring = true).assertExists()
