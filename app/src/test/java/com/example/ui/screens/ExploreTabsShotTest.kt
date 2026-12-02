@@ -136,16 +136,13 @@ class ExploreTabsShotTest : BeatShotTestBase() {
                 compose.mainClock.advanceTimeBy(100)
                 compose.waitForIdle()
                 Thread.sleep(50)
-                loaded = compose.onAllNodesWithTag("topic_image_loaded").fetchSemanticsNodes().isNotEmpty()
+                loaded = compose.onAllNodesWithTag("topic_image_loaded", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
         }
         settle()
-        // The photo loaded (node exists); layout may have shifted, so bring the
-        // featured story back into view before asserting (2 Dec 2026, Instinct).
-        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
-        settle()
-
-        compose.onNodeWithTag("topic_image_loaded").assertExists()
+        // The loaded-photo tag lives on the image node inside the merged story
+        // (CI 10:24: present in the unmerged tree only), so look it up unmerged.
+        compose.onNodeWithTag("topic_image_loaded", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Bild: Foto: Deutschlandfunk · Quelle").assertExists()
         compose.onAllNodesWithText("Foto: luvqs · Pixabay").assertCountEquals(0)
         shot("explore_source_photo_preferred")
