@@ -33,6 +33,13 @@ class ReadingFlowInteractionTest {
     @get:Rule
     val compose = createComposeRule()
 
+    @org.junit.Before
+    fun freezeClock() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock (shard 3 hang, CI runs 46855520343 / 46869260907).
+        compose.mainClock.autoAdvance = false
+    }
+
     private val passage = C1ReadingPassage(
         id = "flow-passage-1",
         domain = "WISSENSCHAFT",
@@ -90,6 +97,7 @@ class ReadingFlowInteractionTest {
 
     private fun openReader() {
         compose.onNodeWithTag("passage_card_${passage.id}").performClick()
+        compose.mainClock.advanceTimeBy(300)
     }
 
     @Test
@@ -97,7 +105,9 @@ class ReadingFlowInteractionTest {
         setContent(width = 1280)
         openReader()
         compose.onNodeWithTag("marginale_1_opt_0").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.onNodeWithTag("marginale_2_opt_1").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.onNodeWithText("MARGINALE · 2/2 RICHTIG").assertExists()
     }
 
@@ -106,6 +116,7 @@ class ReadingFlowInteractionTest {
         setContent(width = 1280)
         openReader()
         compose.onNodeWithTag("marginale_1_opt_1").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.onNodeWithText("Der Text nennt intensives Lesen als stärksten Faktor.").assertExists()
         compose.onNodeWithText("MARGINALE · VERSTÄNDNIS").assertExists()
     }
@@ -186,6 +197,7 @@ class ReadingFlowInteractionTest {
         setContent()
         openReader()
         compose.onNodeWithTag("passage_close_btn").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.onNodeWithTag("passage_card_${passage.id}").assertExists()
     }
 }

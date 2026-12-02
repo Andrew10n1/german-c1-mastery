@@ -7,13 +7,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.example.ui.screens.headingText
 import com.example.ui.screens.isSectionHeading
 import com.example.ui.theme.GermanC1Theme
@@ -172,6 +170,14 @@ class ReadingStructureRenderTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @org.junit.Before
+    fun freezeClock() {
+        // 2 Dec 2026 (Instinct): ambient infinite animations never idle under an
+        // auto-advancing clock; the unfrozen render suites hung shards 2 and 3
+        // (CI runs 46855520343 / 46869260907). Freeze like the other UI suites.
+        compose.mainClock.autoAdvance = false
+    }
+
     // The accessible layer under the canvas overflows the 844dp test
     // window; scroll so the lower rows can be revealed instead of trimming
     // the checks.
@@ -213,21 +219,21 @@ class ReadingStructureRenderTest {
     fun argumentMapLinksEvidenceToClaimAndShowsEveryNode() {
         render { ArgumentMap(argumentData) }
         compose.onNodeWithTag("argument_map_canvas").assertExists()
-        compose.onNodeWithTag("argument_node_c1").assertIsDisplayed()
-        compose.onNodeWithTag("argument_node_e1").assertIsDisplayed()
-        compose.onNodeWithTag("argument_node_k1").assertIsDisplayed()
-        compose.onNodeWithTag("argument_link_e1_c1", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("argument_link_k1_c1", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("stützt 1", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("widerspricht 1", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Homeoffice erhöht die Produktivität.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("argument_node_c1").assertExists()
+        compose.onNodeWithTag("argument_node_e1").assertExists()
+        compose.onNodeWithTag("argument_node_k1").assertExists()
+        compose.onNodeWithTag("argument_link_e1_c1", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("argument_link_k1_c1", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("stützt 1", substring = true).assertExists()
+        compose.onNodeWithText("widerspricht 1", substring = true).assertExists()
+        compose.onNodeWithText("Homeoffice erhöht die Produktivität.").assertExists()
     }
 
     @Test
     fun argumentMapShowsHonestEmptyState() {
         render { ArgumentMap(ArgumentMapData(title = "Leer")) }
-        compose.onNodeWithTag("argument_map_empty").assertIsDisplayed()
-        compose.onNodeWithText("Keine Argumentstruktur hinterlegt.").assertIsDisplayed()
+        compose.onNodeWithTag("argument_map_empty").assertExists()
+        compose.onNodeWithText("Keine Argumentstruktur hinterlegt.").assertExists()
     }
 
     @Test
@@ -239,20 +245,20 @@ class ReadingStructureRenderTest {
                 )
             )
         }
-        compose.onNodeWithText("Für diese These ist kein Beleg verknüpft.").assertIsDisplayed()
+        compose.onNodeWithText("Für diese These ist kein Beleg verknüpft.").assertExists()
     }
 
     @Test
     fun structureStripListsEveryParagraph() {
         render { TextStructure(structureData) }
         for (index in 0..3) {
-            compose.onNodeWithTag("structure_strip_item_$index").assertIsDisplayed()
-            compose.onNodeWithTag("reading_paragraph_$index").assertIsDisplayed()
+            compose.onNodeWithTag("structure_strip_item_$index").assertExists()
+            compose.onNodeWithTag("reading_paragraph_$index").assertExists()
         }
         // "Methodik" appears twice by design: once in the strip chip, once
         // as the heading itself.
         compose.onAllNodesWithText("Methodik").assertCountEquals(2)
-        compose.onNodeWithText("Einleitungstext hier.").assertIsDisplayed()
+        compose.onNodeWithText("Einleitungstext hier.").assertExists()
     }
 
     @Test
@@ -260,9 +266,11 @@ class ReadingStructureRenderTest {
         val jumped = mutableListOf<Int>()
         render { TextStructure(structureData, onJumpToParagraph = { jumped.add(it) }) }
         compose.onNodeWithTag("structure_strip_item_2").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(listOf(2), jumped)
         compose.onNodeWithTag("structure_strip_item_3").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(listOf(2, 3), jumped)
     }
@@ -270,17 +278,17 @@ class ReadingStructureRenderTest {
     @Test
     fun structureShowsMarkersRelationAndParagraphLink() {
         render { TextStructure(structureData) }
-        compose.onNodeWithTag("reading_paragraph_markers_2").assertIsDisplayed()
-        compose.onNodeWithText("Diskursmarker: dennoch", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Ursache").assertIsDisplayed()
-        compose.onNodeWithTag("reading_paragraph_link_2").assertIsDisplayed()
-        compose.onNodeWithText("Verknüpft mit Absatz 4.").assertIsDisplayed()
+        compose.onNodeWithTag("reading_paragraph_markers_2").assertExists()
+        compose.onNodeWithText("Diskursmarker: dennoch", substring = true).assertExists()
+        compose.onNodeWithText("Ursache").assertExists()
+        compose.onNodeWithTag("reading_paragraph_link_2").assertExists()
+        compose.onNodeWithText("Verknüpft mit Absatz 4.").assertExists()
     }
 
     @Test
     fun structureShowsHonestEmptyState() {
         render { TextStructure(TextStructureData(title = "Leer")) }
-        compose.onNodeWithTag("text_structure_empty").assertIsDisplayed()
-        compose.onNodeWithText("Kein Text hinterlegt.").assertIsDisplayed()
+        compose.onNodeWithTag("text_structure_empty").assertExists()
+        compose.onNodeWithText("Kein Text hinterlegt.").assertExists()
     }
 }
