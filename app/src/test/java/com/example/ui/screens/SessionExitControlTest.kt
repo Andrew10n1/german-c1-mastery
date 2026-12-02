@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.room.Room
@@ -96,8 +97,8 @@ abstract class SessionChromeBase {
         }
         settle()
         // The session opens on a cover (SessionCover); the chrome under test exists after "Beginnen".
-        if (compose.onAllNodesWithText("Beginnen").fetchSemanticsNodes().isNotEmpty()) {
-            compose.onNodeWithText("Beginnen").performClick()
+        if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("session_cover_begin").performClick()
             settle()
         }
     }
