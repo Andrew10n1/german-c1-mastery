@@ -190,7 +190,7 @@ fun DaylightPhoto(
                     .drawBehind {
                         drawRect(
                             brush = Brush.verticalGradient(colorStops = wash.toTypedArray()),
-                            blendMode = BlendMode.SoftLight
+                            blendMode = BlendMode.Softlight
                         )
                     }
             )
