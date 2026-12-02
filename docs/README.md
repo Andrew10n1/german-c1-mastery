@@ -8,6 +8,8 @@
 
 - **[Phase 2 data-layer API exposure cleanup](changes/2026-12-02-phase2-data-app-api-surface.md)**: changed `:data-app` from `api` to `implementation` in `:ui-components`, `:ui-media`, and `:ui-visual-learning`. The data-layer types are used inside implementations, not public composable signatures; all current consumers retain direct `:data-app` dependencies. Source-audited; Gradle resolution/compilation remains pending.
 
+- **[Phase 2 unused UI module edge removal](changes/2026-12-02-phase2-remove-unused-ui-media-visual-learning-edge.md)**: removed the unused `:ui-media -> :ui-visual-learning` Gradle API dependency. No source, generated-resource, reflection, serialization, or public-signature references from `:ui-media` to `:ui-visual-learning` were found; the app already depends on both modules directly.
+
 ## 30 Nov 2026 status (historical)
 
 - **30 Nov snapshot:** [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) consolidates the live four-destination shell, route ownership, immersive screen expectations, design direction, source-verified work, unverified status and ranked backlog as of 30 Nov.

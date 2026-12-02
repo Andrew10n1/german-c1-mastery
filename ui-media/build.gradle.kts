@@ -26,7 +26,7 @@ dependencies {
   implementation(project(":data-app"))
   api(project(":audio-app"))
   api(project(":ui-components"))
-  api(project(":ui-visual-learning"))
+
   implementation(libs.androidx.core.ktx)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.ui)
