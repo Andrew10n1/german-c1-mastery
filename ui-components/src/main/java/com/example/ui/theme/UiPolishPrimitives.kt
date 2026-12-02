@@ -402,7 +402,12 @@ fun FloatingDockNavigationBar(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(palette.dockSurface)
+            .background(
+                Brush.verticalGradient(
+                    0f to Color(0xFF15101C),
+                    1f to Color(0xFF08050C)
+                )
+            )
     ) {
         Box(
             modifier = Modifier
@@ -412,7 +417,7 @@ fun FloatingDockNavigationBar(
                     Brush.horizontalGradient(
                         listOf(
                             Color.Transparent,
-                            palette.primaryAccent.copy(alpha = 0.45f),
+                            Color(0xFFE9B96E).copy(alpha = 0.55f),
                             Color.Transparent
                         )
                     )
@@ -463,12 +468,12 @@ private fun RowScope.DockItem(
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
-        targetValue = if (selected) palette.primaryAccent else palette.textSecondary,
+        targetValue = if (selected) Color(0xFFF1C987) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockTint"
     )
     val labelTint by animateColorAsState(
-        targetValue = if (selected) palette.textPrimary else palette.textSecondary,
+        targetValue = if (selected) Color(0xFFF4EBDD) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockLabel"
     )
@@ -499,6 +504,19 @@ private fun RowScope.DockItem(
                 .height(30.dp),
             contentAlignment = Alignment.Center
         ) {
+            Box(
+                modifier = Modifier
+                    .size(46.dp, 30.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(
+                                Color(0xFFE9B96E).copy(alpha = 0.30f * pillAlpha),
+                                Color(0xFFC2506A).copy(alpha = 0.22f * pillAlpha)
+                            )
+                        )
+                    )
+            )
             Icon(
                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                 contentDescription = dest.label,
@@ -533,9 +551,9 @@ private fun RowScope.DockItem(
         Box(
             modifier = Modifier
                 .padding(top = 4.dp)
-                .width(20.dp)
-                .height(2.dp)
-                .background(palette.primaryAccent.copy(alpha = pillAlpha))
+                .size(4.dp)
+                .clip(CircleShape)
+                .background(Color(0xFFF1C987).copy(alpha = pillAlpha))
         )
     }
 }
