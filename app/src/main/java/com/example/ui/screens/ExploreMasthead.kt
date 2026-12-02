@@ -21,23 +21,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 
@@ -133,7 +131,7 @@ internal fun ExploreTopicStrip(
     if (topics.isEmpty()) return
     val palette = LocalVibePalette.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("THEMENWELTEN", style = DsKickerStyle, color = palette.textSecondary)
+        Text("THEMENWELTEN", style = com.example.ui.ds.DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(topics) { (tag, label) ->
                 val i = topics.indexOf(tag to label).coerceAtLeast(0)
@@ -144,11 +142,11 @@ internal fun ExploreTopicStrip(
                         .width(if (i % 2 == 0) 170.dp else 140.dp)
                         .height(if (i % 2 == 0) 220.dp else 190.dp)
                         .padding(top = if (i % 2 == 0) 0.dp else 30.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .clickable(role = Role.Button) { onPick(tag) }
                         .semantics { this.selected = on }
                         .testTag("explore_topic_$tag")
-                        .background(Color(0xFF282725))
+                        .background(DaylightColors.Night)
                 ) {
                     if (photo != null) {
                         Image(
@@ -161,33 +159,36 @@ internal fun ExploreTopicStrip(
                     Box(
                         modifier = Modifier.fillMaxSize().background(
                             Brush.verticalGradient(
-                                0f to Color(0x22121010),
-                                0.48f to Color(if (on) 0x66705A2C else 0x22302F2B),
-                                1f to Color(if (on) 0xF2705A2C else 0xE6121010)
+                                0f to DaylightColors.Night.copy(alpha = 0.10f),
+                                0.48f to DaylightColors.Night.copy(alpha = 0.25f),
+                                1f to DaylightColors.Night.copy(alpha = 0.92f)
                             )
                         )
                     )
-                    Column(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+                    if (on) {
+                        Box(
+                            modifier = Modifier.fillMaxSize()
+                                .border(1.5.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
+                        )
+                    }
+                    Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
                         Text(
                             text = "THEMA  /  ${(i + 1).toString().padStart(2, '0')}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                            color = Color(0xFFD2A452)
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = DaylightColors.Ivory.copy(alpha = 0.8f)
                         )
                         Text(
                             text = label,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontFamily = SpectralReadingFamily,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = Color(0xFFF7F1E6),
+                            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                            color = DaylightColors.Ivory,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (photo != null) {
                             Text(
                                 text = photo.second,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
-                                color = Color(0xB3F7F1E6),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                                 maxLines = 1
                             )
                         }
