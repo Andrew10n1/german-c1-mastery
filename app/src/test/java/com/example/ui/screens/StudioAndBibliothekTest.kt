@@ -11,6 +11,7 @@ import com.example.data.local.SavedWordSenseEntity
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.theme.GermanC1Theme
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -68,6 +69,15 @@ class StudioAndBibliothekTest {
         accessNoteDe = "Frei zugänglich"
     )
 
+    @androidx.compose.ui.test.ExperimentalTestApi
+    @org.junit.Before
+    fun freezeClock() {
+        // AmbientVibeBackdrop (inside every DsScreen) pumps an infinite drift
+        // transition; with an auto-advancing clock the composition never goes
+        // idle (2 Dec 2026, CI run 46815397225). Freeze and advance by hand.
+        compose.mainClock.autoAdvance = false
+    }
+
     @Test
     fun studioShowsFourSkillRoomsAndTheRealPassage() {
         var speakingStarts = 0
@@ -90,6 +100,9 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("Sprechen", substring = true).assertExists()
         compose.onNodeWithText("Hören", substring = true).assertExists()
@@ -99,9 +112,13 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
         compose.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         assertEquals(1, speakingStarts)
 
         compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         assertEquals(1, reviewOpens)
     }
 
@@ -137,6 +154,9 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithTag("library_word_w1").assertExists()
         compose.onNodeWithText("die Miete").assertExists()
@@ -145,6 +165,8 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_source_res-1").assertExists()
 
         compose.onNodeWithTag("library_word_w1").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         assertEquals("die Miete", openedWord)
         assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
         assertEquals("Mietpreise in Berlin", openedSource)
@@ -179,14 +201,21 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         compose.onNodeWithTag("library_words_expand").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         compose.onNodeWithTag("library_word_w13").assertExists()
 
         compose.onNodeWithTag("library_sources_expand").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
@@ -215,7 +244,12 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.onNodeWithTag("library_words_search").performTextInput("Löhne")
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         compose.onNodeWithTag("library_word_search-4").assertExists()
         compose.onNodeWithTag("library_word_search-1").assertDoesNotExist()
     }
@@ -245,6 +279,9 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
@@ -270,9 +307,14 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("Was bleibt, wenn du weiterliest.").assertExists()
         compose.onNodeWithText("Entdecken öffnen →").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         assertEquals(1, exploreOpened)
     }
 
@@ -295,9 +337,14 @@ class StudioAndBibliothekTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("Kein Zugriff auf die Sammlung").assertExists()
         compose.onNodeWithText("Erneut versuchen →").performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         assertEquals(1, retried)
     }
 

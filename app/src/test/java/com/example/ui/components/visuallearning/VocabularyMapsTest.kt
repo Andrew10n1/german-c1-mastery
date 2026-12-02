@@ -239,7 +239,7 @@ class VocabularyMapsRenderTest {
         compose.onNodeWithTag("collocation_node_eine Entscheidung treffen").assertIsDisplayed()
         compose.onNodeWithTag("collocation_node_scharfe Kritik").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_scharfe Kritik").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_scharfe Kritik", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Er übte scharfe Kritik.", substring = true).performScrollTo().assertIsDisplayed()
     }
 
@@ -248,7 +248,7 @@ class VocabularyMapsRenderTest {
         render { CollocationWeb("Kraft", collocationNodes) }
         compose.onNodeWithTag("collocation_node_in Kraft treten").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("collocation_example_in Kraft treten").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("collocation_example_in Kraft treten", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Kein Beispielsatz hinterlegt.").performScrollTo().assertIsDisplayed()
     }
 

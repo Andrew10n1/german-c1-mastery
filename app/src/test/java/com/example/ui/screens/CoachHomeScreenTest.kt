@@ -19,6 +19,7 @@ import com.example.domain.model.ContextTrack
 import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.model.PersonalizedLibraryBundle
 import com.example.ui.theme.GermanC1Theme
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -31,6 +32,15 @@ import org.robolectric.annotation.Config
 class CoachHomeScreenTest {
     @get:Rule
     val compose = createComposeRule()
+
+    @androidx.compose.ui.test.ExperimentalTestApi
+    @org.junit.Before
+    fun freezeClock() {
+        // AmbientVibeBackdrop (inside every DsScreen) pumps an infinite drift
+        // transition; with an auto-advancing clock the composition never goes
+        // idle (2 Dec 2026, CI run 46815397225). Freeze and advance by hand.
+        compose.mainClock.autoAdvance = false
+    }
 
     @Test
     fun showsGreetingAndOneActionAndNoSpeakingLinkRow() {
@@ -48,6 +58,9 @@ class CoachHomeScreenTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("Guten", substring = true).assertExists()
         compose.onNodeWithText("Hallo, Name").assertDoesNotExist()
@@ -78,6 +91,9 @@ class CoachHomeScreenTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         // 30 Nov 2026 (e114f0a7): the radar was removed from Heute.
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
@@ -104,6 +120,9 @@ class CoachHomeScreenTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
@@ -128,6 +147,9 @@ class CoachHomeScreenTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()
         compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
@@ -146,6 +168,9 @@ class CoachHomeScreenTest {
                 )
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
 
         compose.onNodeWithTag("c1RadarChart").assertDoesNotExist()
         compose.onNodeWithText("Deine Säulen").assertDoesNotExist()

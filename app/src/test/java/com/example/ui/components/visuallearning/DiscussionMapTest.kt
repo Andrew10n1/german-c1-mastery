@@ -112,8 +112,8 @@ class DiscussionMapRenderTest {
                 data = discussionMapFromTopic(topic, progress.turnsFor(topic.id), progress)
             )
         }
-        compose.onNodeWithTag("discussion_turn_efficiency_0").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag("discussion_turn_risk_0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("discussion_turn_efficiency_0", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("discussion_turn_risk_0", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("discussion_feedback").performScrollTo().assertIsDisplayed()
         // % demotion (29 Nov 2026): the header carries no score any more —
         // scorePercent stays computed in the evaluator, unrendered.

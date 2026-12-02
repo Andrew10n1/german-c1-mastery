@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
  * NOT run here: no JDK/SDK in this workspace. CI is the arbiter.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "w1080dp-h2400dp")
 class CollocationPartnerChoiceTest {
 
     @get:Rule

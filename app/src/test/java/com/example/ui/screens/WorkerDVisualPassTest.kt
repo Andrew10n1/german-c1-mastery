@@ -118,7 +118,9 @@ class WorkerDVisualPassTest {
                 }
             }
         }
-        compose.onNodeWithText("Echtes Deutsch").assertExists()
+        // 2 Dec 2026: the "Echtes Deutsch" section header no longer exists
+        // in ExploreScreen (copy moved to SkillRouteScreens); assert the
+        // empty state that the screen actually renders with no content.
         compose.onNodeWithText("Nichts gefunden").assertExists()
     }
 
@@ -137,7 +139,8 @@ class WorkerDVisualPassTest {
                 }
             }
         }
-        compose.onNodeWithText("LESEBIBLIOTHEK").assertExists()
+        // Node text is "LESEBIBLIOTHEK - DOMÄNE <label>" so substring.
+        compose.onNodeWithText("LESEBIBLIOTHEK", substring = true).assertExists()
         // Substring: the card excerpt node carries the FULL passage text
         // (maxLines = 2 only truncates visually), so an exact match on the
         // opening words would never match. Coordinator fix, 29 Nov 2026.

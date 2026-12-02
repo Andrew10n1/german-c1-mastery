@@ -12,6 +12,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
@@ -80,7 +81,11 @@ class StoryBranchSceneInteractionTest {
         compose.onNodeWithTag("story_branch_option_${option.id}")
             .assertIsDisplayed()
             .performClick()
-        compose.onNodeWithText(option.reactionDe, substring = true).assertIsDisplayed()
+        // Frozen clock: the reaction only composes on a frame, then sits
+        // below the fold of the scene column.
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
+        compose.onNodeWithText(option.reactionDe, substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(qualityLabelDe(option.quality), substring = true).assertIsDisplayed()
         compose.onNodeWithText(option.rationaleDe, substring = true).assertIsDisplayed()
     }
@@ -105,12 +110,18 @@ class StoryBranchSceneInteractionTest {
         compose.onNodeWithTag("story_branch_own_input").performTextInput(
             "Guten Tag, ich bitte Sie um eine kurze Erklärung und schlage einen Termin vor."
         )
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         // The check action sits below the fold of the scrollable scene column.
         compose.onNodeWithTag("story_branch_${branch.id}")
             .performScrollToNode(hasTestTag("story_branch_own_check"))
         compose.onNodeWithTag("story_branch_own_check").performClick()
+        // Frozen clock: every click's state change needs a manual frame or
+        // the next finder spins against a pending recomposition (2 Dec OOM).
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithText("Antwort prüfen").performClick()
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithTag("story_branch_own_feedback").assertExists()
         compose.onNodeWithText("keine CEFR-Einschätzung", substring = true).assertExists()

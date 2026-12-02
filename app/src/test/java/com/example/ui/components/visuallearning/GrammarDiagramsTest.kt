@@ -12,6 +12,7 @@ import com.example.domain.model.GrammarRole
 import androidx.compose.runtime.CompositionLocalProvider
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalReducedMotion
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -82,7 +83,19 @@ class GrammarDiagramsTest {
                 SentenceDiagram(sentence = sentence)
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
+        compose.waitForIdle()
+    }
+
+    @androidx.compose.ui.test.ExperimentalTestApi
+    @org.junit.Before
+    fun freezeClock() {
+        // AmbientVibeBackdrop (inside every DsScreen) pumps an infinite drift
+        // transition; with an auto-advancing clock the composition never goes
+        // idle (2 Dec 2026, CI run 46815397225). Freeze and advance by hand.
+        compose.mainClock.autoAdvance = false
     }
 
     @Test
@@ -138,6 +151,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { ClauseStructure(model = model) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("grammar_clause_structure").assertIsDisplayed()
@@ -181,6 +197,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { ClauseStructure(model = model) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("grammar_clause_mood_KONJUNKTIV_I").assertIsDisplayed()
@@ -218,6 +237,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { TransformationCompare(pair = pair) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("grammar_transform").assertIsDisplayed()
@@ -261,6 +283,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { TransformationCompare(pair = pair) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("grammar_transform_changed_after_1").assertIsDisplayed()
@@ -284,6 +309,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { KonnektorenArgumentMap(model = model!!) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("konnektoren_map").assertIsDisplayed()
@@ -329,6 +357,9 @@ class GrammarDiagramsTest {
         compose.setContent {
             GermanC1Theme { StructuralErrorDiagram(model = model) }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("structural_error").assertIsDisplayed()
@@ -368,9 +399,14 @@ class GrammarDiagramsTest {
                 GermanC1Theme { VerbToEndDiagram(model = model) }
             }
         }
+        // Frozen clock: land the first frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         compose.waitForIdle()
         // Advance the reveal stepper to step 2: the subordinate clause.
         compose.onNodeWithText("Weiter").performClick()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
         compose.waitForIdle()
 
         compose.onNodeWithTag("verb_to_end_subordinate").assertIsDisplayed()

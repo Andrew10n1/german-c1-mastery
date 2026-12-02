@@ -118,6 +118,23 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
+      # 2 Dec 2026 (Instinct, run 46815397225): a single Maven Central hiccup
+      # fetching an android-all-instrumented jar failed 13 whole test CLASSES
+      # at initialisation. Pre-fetch both SDK variants with curl retries so a
+      # transient network error can never masquerade as test failures again.
+      - name: Pre-fetch Robolectric android-all jars
+        run: |
+          set -e
+          base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
+          for v in 14-robolectric-10818077-i6 14-robolectric-10818077-i7; do
+            d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
+            mkdir -p "$d"
+            for ext in jar pom; do
+              curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors \
+                "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
+            done
+          done
+
       # Kotlin compile outputs, so a second run on the same branch can compile
       # incrementally instead of re-reading all 528 source files. Gradle validates
       # every restored output against its input hashes, so a stale entry costs a

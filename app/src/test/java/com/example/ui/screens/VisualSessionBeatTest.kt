@@ -122,9 +122,9 @@ class VisualSessionBeatTest {
         // The selector's Konnektoren model renders beside the passage it
         // visualises — the first grammar visual ever to render in a live
         // session path.
-        compose.onNodeWithTag("konnektoren_map").assertIsDisplayed()
-        compose.onNodeWithTag("konnektoren_block_claim_0").assertIsDisplayed()
-        compose.onNodeWithTag("konnektoren_link_deshalb").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_map").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_claim_0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_link_deshalb").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -147,9 +147,9 @@ class VisualSessionBeatTest {
         compose.waitForIdle()
 
         compose.onNodeWithTag("pilot_reading_text").assertIsDisplayed()
-        compose.onNodeWithTag("konnektoren_map").assertIsDisplayed()
-        compose.onNodeWithTag("konnektoren_block_claim_0").assertIsDisplayed()
-        compose.onNodeWithTag("konnektoren_link_deshalb").assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_map").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_block_claim_0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("konnektoren_link_deshalb").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -270,9 +270,9 @@ class VisualSessionBeatTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithTag("collocation_partner_choice").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_partner_choice").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Fällig · Abruf 62%").assertIsDisplayed()
-        compose.onNodeWithTag("collocation_partner_frame").assertIsDisplayed()
+        compose.onNodeWithTag("collocation_partner_frame").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -328,7 +328,7 @@ class VisualSessionBeatTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("semantic_map").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("collocation_web").assertIsDisplayed()
         compose.onNodeWithTag("word_formation").assertIsDisplayed()
     }
@@ -361,7 +361,7 @@ class VisualSessionBeatTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("semantic_map").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("collocation_web").assertIsDisplayed()
         compose.onNodeWithTag("word_formation_empty").assertIsDisplayed()
     }
@@ -393,7 +393,7 @@ class VisualSessionBeatTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithTag("semantic_map").assertIsDisplayed()
+        compose.onNodeWithTag("semantic_map").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("collocation_web").assertIsDisplayed()
         compose.onNodeWithTag("word_formation").assertIsDisplayed()
     }

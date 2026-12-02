@@ -17,6 +17,16 @@ for attempt in 1 2 3; do
   elapsed=$(( $(date +%s) - started ))
   echo "Gradle attempt $attempt completed in ${elapsed}s (exit ${status})" | tee -a "$log"
   if [ "$status" -eq 0 ]; then rm -f "$attempt_log"; exit 0; fi
+  # Test failures trump everything (2 Dec 2026): a failing test's stack trace
+  # can contain a network-looking string (e.g. UnknownHostException inside a
+  # fixture), and matching that used to retry the whole suite for 30+ minutes
+  # and fail identically. A FAILED test line or the Gradle failure summary
+  # means this is a real failure, never a flake.
+  if grep -qE " > .*FAILED$|tests completed, [0-9]+ failed" "$attempt_log"; then
+    rm -f "$attempt_log"
+    echo "::error::Test failures detected; not a network/dependency flake. No retry." | tee -a "$log"
+    exit "$status"
+  fi
   if grep -qE "MavenArtifactFetcher|Could not (resolve|download|GET)|Connection (reset|timed out)|SocketTimeoutException|UnknownHostException|Read timed out|HTTP/[0-9.]+ 429|status code: 429|Too Many Requests|Premature end of Content-Length|Could not resolve host|fatal: unable to access|TLS connection was non-properly terminated" "$attempt_log"; then
     rm -f "$attempt_log"
     if [ "$attempt" -lt 3 ]; then

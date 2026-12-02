@@ -3,6 +3,7 @@ package com.example.ui.components.visuallearning
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -89,7 +90,8 @@ class MascotTypingTest {
 
         // No loop under reduced motion: the whole line is there on
         // frame one, and the mascot sits still.
-        compose.onNodeWithText("fun main() { }").assertIsDisplayed()
+        compose.onNodeWithTag("mascot_typing_code").assertIsDisplayed()
+            .assertTextEquals("fun main() { }")
         compose.onNodeWithTag("mascot_typing").assertIsDisplayed()
     }
 
@@ -112,6 +114,7 @@ class MascotTypingTest {
         compose.mainClock.advanceTimeBy(100)
         compose.waitForIdle()
 
-        compose.onNodeWithText("fun main() { }").assertIsDisplayed()
+        compose.onNodeWithTag("mascot_typing_code").assertIsDisplayed()
+            .assertTextEquals("fun main() { }")
     }
 }
