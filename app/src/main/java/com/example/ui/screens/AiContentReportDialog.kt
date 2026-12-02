@@ -27,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -194,7 +195,7 @@ private fun ReportChip(label: String, selected: Boolean, palette: VibePalette, o
     Surface(
         modifier = Modifier
             .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .defaultMinSize(minHeight = 48.dp),
         shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
         color = if (selected) palette.primaryAccent else palette.elevatedSurface,

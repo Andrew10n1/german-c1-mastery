@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
@@ -93,7 +94,7 @@ fun TopicImageWithCredit(
                 text = "Bild: $creditDe",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
-                modifier = Modifier.clickable(enabled = !creditUrl.isNullOrBlank()) {
+                modifier = Modifier.clickable(enabled = !creditUrl.isNullOrBlank(), role = Role.Button) {
                     creditUrl?.let(uriHandler::openUri)
                 }
             )

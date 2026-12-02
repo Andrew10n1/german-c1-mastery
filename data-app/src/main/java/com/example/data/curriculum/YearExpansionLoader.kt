@@ -620,13 +620,30 @@ object YearExpansionLoader {
         }
     }
 
-    private fun inferWritingType(topic: String, goethePart: String): String =
-        when {
-            topic.contains("Leserbrief", ignoreCase = true) || goethePart.contains("Leserbrief", ignoreCase = true) -> "FORMAL_LETTER"
-            topic.contains("E-Mail", ignoreCase = true) || topic.contains("Email", ignoreCase = true) -> "FORMAL_EMAIL"
-            topic.contains("Zusammenfassung", ignoreCase = true) || topic.contains("Mediation", ignoreCase = true) -> "MEDIATION_SUMMARY"
+    // 1 Dec 2026 (Instinct): scan the task text (promptDe) too - the format
+    // is usually named there ("Schreiben Sie einen Leserbrief ..."), not in
+    // the topic. Explicit writingType in the asset wins; this is the fallback.
+    private fun inferWritingType(topic: String, goethePart: String, promptDe: String = ""): String {
+        val haystack = "$topic $goethePart $promptDe"
+        return when {
+            haystack.contains("Leserbrief", ignoreCase = true) -> "FORMAL_LETTER"
+            haystack.contains("E-Mail", ignoreCase = true) || haystack.contains("Email", ignoreCase = true) -> "FORMAL_EMAIL"
+            haystack.contains("Zusammenfassung", ignoreCase = true) || haystack.contains("Mediation", ignoreCase = true) -> "MEDIATION_SUMMARY"
+            haystack.contains("Positionspapier", ignoreCase = true) -> "POSITIONSPAPIER"
+            haystack.contains("Gastbeitrag", ignoreCase = true) -> "ARGUMENTATIVER_GASTBEITRAG"
+            haystack.contains("Beschwerde", ignoreCase = true) -> "FORMELLE_BESCHWERDE"
+            haystack.contains("Widerspruch", ignoreCase = true) -> "FORMELLER_WIDERSPRUCH"
+            haystack.contains("Kommentar", ignoreCase = true) -> "KOMMENTAR"
+            haystack.contains("Stellungnahme", ignoreCase = true) -> "STELLUNGNAHME"
+            haystack.contains("Fachartikel", ignoreCase = true) -> "FACHARTIKEL"
+            haystack.contains("Forumsbeitrag", ignoreCase = true) || haystack.contains("Forum", ignoreCase = true) -> "FORUMSBEITRAG"
+            haystack.contains("Erörterung", ignoreCase = true) -> "EROERTERUNG"
+            haystack.contains("Grafik", ignoreCase = true) || haystack.contains("Diagramm", ignoreCase = true) -> "GRAFIKBESCHREIBUNG"
+            haystack.contains("Essay", ignoreCase = true) -> "ESSAY"
+            haystack.contains("Antrag", ignoreCase = true) -> "FORMELLER_ANTRAG"
             else -> "ARGUMENTATIVE_ESSAY"
         }
+    }
 
     private fun parseWritingPrompts(arr: JSONArray?): List<WritingPromptSpec> {
         if (arr == null) return emptyList()
@@ -637,7 +654,7 @@ object YearExpansionLoader {
                 WritingPromptSpec(
                     id = w.getString("id"),
                     goethePart = w.optString("goethePart"),
-                    writingType = w.optString("writingType", inferWritingType(w.optString("topic"), w.optString("goethePart"))),
+                    writingType = w.optString("writingType", inferWritingType(w.optString("topic"), w.optString("goethePart"), w.optString("promptDe"))).ifBlank { inferWritingType(w.optString("topic"), w.optString("goethePart"), w.optString("promptDe")) },
                     topic = w.optString("topic"),
                     promptDe = w.optString("promptDe"),
                     requiredRegister = w.optString("requiredRegister"),

@@ -176,6 +176,7 @@ fun VisualSessionBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
@@ -309,7 +310,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onListeningFreeResponse, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -349,7 +350,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_MEDIA -> {
-                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords) {
+                        renderVisualMediaBeat(beat, pillarColor, onRecordMediaMission, onWordTapped, audioController, controlState.savedVocabularyWords, onListeningFreeResponse) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -474,6 +475,7 @@ internal fun renderVisualLessonBeat(
     pilotResumeStage: Int? = null,
     onPilotStageAdvanced: (String, Int) -> Unit = { _, _ -> },
     onPilotMediaQuizResult: (String, String, Map<Int, Boolean>, Int) -> Unit = { _, _, _, _ -> },
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onPilotPuzzleFirstWrong: (String, String, String, String, String) -> Unit = { _, _, _, _, _ -> },
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
@@ -893,7 +895,8 @@ internal fun renderVisualLessonBeat(
                                 episode.quiz.size
                             )
                         }
-                    }
+                    },
+                    onFreeResponse = onListeningFreeResponse
                 )
             }
             DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
@@ -1334,6 +1337,10 @@ internal fun renderVisualProductionBeat(
         var showModel by rememberSaveable(prompt.id) { mutableStateOf(false) }
         var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
+        /** Score of the round assessed immediately before the current one; the
+         *  displayed delta compares against this, so round 3 is measured
+         *  against round 2, not against the first draft. */
+        var previousRoundScore by remember(prompt.id) { mutableStateOf<Int?>(null) }
         /** Saved once when the learner first enters independent revision. */
         var firstDraftSaved by rememberSaveable(prompt.id) { mutableStateOf(false) }
 
@@ -1447,7 +1454,21 @@ internal fun renderVisualProductionBeat(
                 )
             }
 
+            // 1 Dec 2026 (Instinct): honest round cap. The domain loop allows
+            // DEFAULT_MAX_ROUNDS rounds; past that, revisionRound's require()
+            // would surface as a generic error. Offer completion instead.
+            val revisionSuccess = writingEvalState as? WritingEvalUiState.Success
+            val atRoundCap = rewriteMode && revisionSuccess != null && revisionSuccess.isRevision &&
+                revisionSuccess.roundNumber >= com.example.domain.engine.WritingRevisionLoop.DEFAULT_MAX_ROUNDS
+            if (atRoundCap) {
+                Text(
+                    "Maximale Überarbeitungsrunden (${com.example.domain.engine.WritingRevisionLoop.DEFAULT_MAX_ROUNDS}) erreicht – schließe den Zyklus ab oder beginne später einen neuen Text.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.textSecondary
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
+                if (!atRoundCap) {
                 DsGlowButton(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
@@ -1458,6 +1479,7 @@ internal fun renderVisualProductionBeat(
                     mood = pillarMood(beat.targetPillar),
                     enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
                 )
+                }
                 DsGhostAction(
                     text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
                     onClick = { showModel = !showModel },
@@ -1518,11 +1540,13 @@ internal fun renderVisualProductionBeat(
                 }
                 is WritingEvalUiState.Success -> {
                     val result = writingEvalState.result
+                    val scoreBeforeThisRound = previousRoundScore
                     if (!rewriteMode) {
                         initialResult = result
                     } else {
                         revisionResult = result
                     }
+                    previousRoundScore = result.c1Score
 
                     // §07 WRITE (29 Nov 2026): the correction box is gone.
                     // Feedback lives in the text: the learner's draft renders
@@ -1556,7 +1580,7 @@ internal fun renderVisualProductionBeat(
                         // checklist from the diagnostic), never as one
                         // percentage.
                         val header = if (isRevision) {
-                            "ÜBERARBEITUNG · RUNDE 2"
+                            "ÜBERARBEITUNG · RUNDE ${writingEvalState.roundNumber}"
                         } else {
                             "STRUKTUR- UND FEHLERFEEDBACK"
                         }
@@ -1564,7 +1588,7 @@ internal fun renderVisualProductionBeat(
                             // initialScore is non-null when isRevision holds,
                             // but it is a captured local (no smart cast
                             // through the boolean) — Elvis keeps this safe.
-                            val delta = result.c1Score - (initialScore ?: result.c1Score)
+                            val delta = result.c1Score - (scoreBeforeThisRound ?: result.c1Score)
                             val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
                             "Bewertung: ${result.c1Score}/100 ($deltaPrefix Pkt.) · ${result.estimatedLevel}"
                         } else {
@@ -1914,6 +1938,7 @@ internal fun renderVisualMediaBeat(
     onWordTapped: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     audioController: HybridC1AudioController? = null,
     savedVocabularyWords: List<String> = emptyList(),
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -2011,7 +2036,8 @@ internal fun renderVisualMediaBeat(
                     modifier = Modifier.fillMaxWidth(),
                     segmentStartSec = mission.segmentStartSec,
                     segmentEndSec = mission.segmentEndSec,
-                    highlightedWords = savedVocabularyWords
+                    highlightedWords = savedVocabularyWords,
+                    onFreeResponse = onListeningFreeResponse
                 )
             }
         }

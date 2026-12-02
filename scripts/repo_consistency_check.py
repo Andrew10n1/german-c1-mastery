@@ -63,12 +63,12 @@ RES_DIR = Path("app/src/main/res")
 LICENSE_FILE = Path("LICENSE")
 CREDITS_CANDIDATES = (RAW_DIR / "CREDITS.md", RAW_DIR / "credits.md")
 QUIZ_SERVICE = Path("app/src/main/java/com/example/ai/GeminiC1Service.kt")
-QUIZ_ENTITY = Path("app/src/main/java/com/example/data/local/DiagnosticEntities.kt")
+QUIZ_ENTITY = Path("data-local/src/main/java/com/example/data/local/DiagnosticEntities.kt")  # moved to the data-local module in the Gradle module split
 QUIZ_COUNT_RE = re.compile(r"QUIZ_OPTION_COUNT\s*=\s*(\d+)")
 QUIZ_GUARD_RE = re.compile(r"options\.size\s*(!=|>=|>|<=|<)\s*QUIZ_OPTION_COUNT")
 ENTITY_OPTION_RE = re.compile(r"\boption(\d+)\s*:")
 SOURCES_CATALOG = Path("app/src/main/assets/c1_content_sources.json")
-EXPLORE_SCREEN = Path("app/src/main/java/com/example/ui/screens/ExploreScreen.kt")
+EXPLORE_SCREEN = Path("app/src/main/java/com/example/ui/screens/ExploreResourceHelpers.kt")  # routing contract (exploreOpenRoute) lives here; ExploreScreen.kt consumes it
 ROUTED_FORMAT_RE = re.compile(r"GermanResourceFormat\.([A-Z_]+)")
 NATIVE_ARTICLE_REPOSITORY = Path("app/src/main/java/com/example/data/resource/NativeArticleRepository.kt")
 PREFER_ORIGINAL_GUARD_RE = re.compile(r"require\(\s*!resource\.preferOriginal\s*\)")
@@ -367,7 +367,8 @@ def check_source_internal_route(root: Path, warnings: list[Warning]) -> tuple[in
     """Every source in the content-source catalog must have an in-app route.
 
     §47.19: catalogued resources become in-app learning, not link-outs. The
-    routing in ExploreScreen is format-based (PODCAST -> audio sheet, VIDEO /
+    routing contract (exploreOpenRoute in ExploreResourceHelpers, consumed by
+    ExploreScreen) is format-based (PODCAST -> audio sheet, VIDEO /
     NEWS_BRIEF / NEWS_ANALYSIS / SCIENCE_TALK / LEARNING_REFERENCE -> study
     card, ARTICLE / VISUAL_MAGAZINE -> native reader), so a future source with
     an unknown format would fall through to the external browser. This check
@@ -394,7 +395,7 @@ def check_source_internal_route(root: Path, warnings: list[Warning]) -> tuple[in
                 section="source-routing",
                 message=(
                     "Content-source catalog has format(s) with no in-app route in "
-                    f"ExploreScreen: {', '.join(unknown)}. They would fall through to the "
+                    f"the Explore routing contract: {', '.join(unknown)}. They would fall through to the "
                     "external browser instead of opening in-app."
                 ),
                 files=[str(SOURCES_CATALOG), str(EXPLORE_SCREEN)],
@@ -442,7 +443,7 @@ def check_prefer_original_route(root: Path, warnings: list[Warning]) -> tuple[in
             Warning(
                 section="source-routing",
                 message=(
-                    "ExploreScreen has no preferOriginal branch sending article-like "
+                    "The Explore routing contract has no preferOriginal branch sending article-like "
                     "sources to the study card. The native reader refuses those "
                     "resources (NativeArticleRepository.load), so each tap would end "
                     "in its failure state instead of in-app learning."

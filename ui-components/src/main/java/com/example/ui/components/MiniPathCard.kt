@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
@@ -63,7 +64,7 @@ fun MiniPathCard(
                             .size(if (isNext) 30.dp else 24.dp)
                             .clip(CircleShape)
                             .background(color)
-                            .clickable(enabled = isNext) { onStartDay(day) }
+                            .clickable(enabled = isNext, role = Role.Button) { onStartDay(day) }
                             .testTag("mini_path_node_${day.contentId}"),
                         contentAlignment = Alignment.Center
                     ) {

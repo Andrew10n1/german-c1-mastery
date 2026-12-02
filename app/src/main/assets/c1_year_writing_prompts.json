@@ -22,7 +22,8 @@
       "modelResponse": "Angesichts der über 300 Verkehrstoten jährlich auf deutschen Autobahnen lässt sich ein generelles Tempolimit von 130 km/h nicht von der Hand weisen. Zwar argumentieren Gegner mit der individuellen Reisefreiheit, allerdings überwiegt unter dem Strich der Schutz von Leib und Leben. Infolge reduzierter Geschwindigkeitsdifferenzen sinkt die Unfallschwere nachweislich um bis zu 20 %. Ungeachtet entgegenstehender Bedenken zur Durchsetzbarkeit und zum Zeitverlust empfiehlt sich die Einführung – zumal Nachbarländer wie Frankreich oder die Niederlande positive Erfahrungen vorweisen. Rechnung zu tragen ist auch dem Klimaschutz: Eine gleichmäßigere Fahrweise senkt den CO2-Ausstoß. Unter dem Strich überwiegen Sicherheitsgewinn und gesellschaftlicher Nutzen die angeblichen Freiheitsverluste bei weitem.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMAL_LETTER"
     },
     {
       "id": "w_schreiben_t1_02",
@@ -48,7 +49,8 @@
       "modelResponse": "Angesichts der gewandelten Arbeitsrealität lässt sich ein gesetzlicher Homeoffice-Anspruch nicht von der Hand weisen. Zwar berufen sich Kritiker auf die unternehmerische Entscheidungsfreiheit, allerdings zeigt die Praxis: Freiwillige Regelungen greifen oft nicht. Ein Anspruch würde den Bedürfnissen der Beschäftigten Rechnung tragen und Produktivität sowie Klimabilanz in Einklang bringen. Zwecks Vereinbarkeit von Beruf und Familie ist planbare Flexibilität unverzichtbar. Mangels flächendeckender betrieblicher Vereinbarungen schafft der Gesetzgeber Rechtssicherheit. Ungeachtet berechtigter Bedenken bei Teamkultur, Datenschutz und Ausbildungsqualität lassen sich diese durch Kernzeiten, IT-Standards und Präsenzpflicht für Azubis adressieren. Unter dem Strich überwiegt der gesamtgesellschaftliche Nutzen – Fachkräftesicherung, Verkehrsentlastung, Gleichstellung.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "STELLUNGNAHME"
     },
     {
       "id": "w_schreiben_t1_03",
@@ -73,7 +75,8 @@
       "modelResponse": "Angesichts der systemischen Risiken generativer KI – Desinformation, Bias, Autonomieverlust – lässt sich eine europäische Regulierung nicht von der Hand weisen. Zwar warnen Verbände vor Innovationsbremsen durch Compliance-Kosten, allerdings schafft Rechtssicherheit Vertrauen – die Voraussetzung für Marktakzeptanz. Nach derzeitigem Kenntnisstand deutet vieles darauf hin, dass der risikobasierte Ansatz (verboten, hoch, begrenzt, minimal) Flexibilität wahrt. Infolge unverhältnismäßiger Bürokratie droht zwar Abwanderung, doch Reallabore (Sandboxes) und der Verhältnisgrundsatz federn das ab. Ungeachtet berechtigter Warnungen vor Überregulierung: Der Schutz der Grundrechte wiegt schwerer als kurzfristige Wettbewerbsnachteile. Unter dem Strich ist die Verordnung ein notwendiger, weil gestaltbarer Rahmen – nicht Innovationsbremse, sondern Innovationsleiter.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "ARGUMENTATIVER_GASTBEITRAG"
     },
     {
       "id": "w_schreiben_t1_04",
@@ -99,7 +102,8 @@
       "modelResponse": "Angesichts des demografischen Wandels kann die Vier-Tage-Woche den Ausschlag geben für die Arbeitgeberattraktivität im globalen Wettbewerb um Fachkräfte. Zwar sind Branchenunterschiede – Schichtbetrieb, Pflege, Handwerk – nicht von der Hand zu weisen, allerdings zeigen Pilotprojekte (Island, UK, Deutschland): Produktivität hält sich, Krankenstand sinkt, Employer Branding gewinnt. In Kauf zu nehmen sind Übergangskosten – sie amortisieren sich über geringere Fluktuation und Rekrutierungskosten. Wäre es nicht sinnvoll, statt starrer Vorgaben flexible Modelle (4-Tage-Wahl, 32h bei 40h-Lohn, 9-Tage-Fortnight) flächendeckend zu fördern? Ungeachtet berechtigter Verteilungsfragen zwischen Branchen: Je flexibler das Modell, desto höher die Akzeptanz. Unter dem Strich überwiegt der gesellschaftliche Gewinn – Gesundheit, Gleichstellung, Klimaschutz durch weniger Pendeln.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "KOMMENTAR"
     },
     {
       "id": "w_schreiben_t1_05",
@@ -126,7 +130,8 @@
       "modelResponse": "Angesichts der täglichen Todesfälle auf Wartelisten lässt sich die Widerspruchslösung nicht von der Hand weisen. Zwar wiegt das Selbstbestimmungsrecht schwer – Art. 2 GG –, allerdings rettet das spanische Modell (weiche Widerspruchslösung mit Angehörigenbefragung) nachweislich 40 % mehr Leben pro Million Einwohner. Infolge mangelnder Spendebereitschaft sterben in Deutschland jährlich über 1.000 Menschen, die transplantiert werden könnten. Wäre die Widerspruchslösung mit umfassender Aufklärung und einfacher Widerspruchsmöglichkeit (Register, Ausweis, App) eingeführt, ließen sich hunderte Leben jährlich retten – ohne die Autonomie zu verletzen, da der Wille zu Lebzeiten dokumentiert bliebe. Ungeachtet ethischer Bedenken vor stillschweigender Zustimmung: Die weiche Variante wahrt die Entscheidungsfreiheit und schafft zugleich die rettende Normalität. Unter dem Strich überwiegt der Schutz des Lebens.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "STELLUNGNAHME"
     },
     {
       "id": "w_schreiben_t1_06",
@@ -153,7 +158,8 @@
       "modelResponse": "Angesichts der verbleibenden CO2-Budgets lässt sich die Klimaneutralität 2045 nicht von der Hand weisen – doch der Pfad ist prekär. Zwar liegen die Emissionen 2023 unter dem Vorjahresniveau, allerdings verfehlen Verkehr und Gebäude ihre Sektorziele deutlich. Infolge unzureichender Sektorziele droht eine Lücke von 200 Mio. t CO2 bis 2030. Nach derzeitigem Kenntnisstand dürfte das Ziel nur bei radikaler Beschleunigung erreichbar sein: Kohleausstieg 2030, 15 Mio. E-Pkw, 6 Mio. Wärmepumpen, grünes Wasserstoff-Backbone. Je früher die Emissionen sinken, desto geringer bleibt der Anpassungsbedarf in anderen Sektoren. Ungeachtet technologischer Optionen (CCS, DAC): Verhaltungsänderung (Tempolimit, Flugticketabgabe, Fleischkonsum) bleibt unverzichtbar. Unter dem Strich: Ziel technisch machbar, politisch offen – die nächste Legislatur gibt den Ausschlag.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "ARGUMENTATIVER_GASTBEITRAG"
     },
     {
       "id": "w_schreiben_t1_07",
@@ -180,7 +186,8 @@
       "modelResponse": "Angesichts der den Entwicklungskosten 800-Volt-Architekturen, sollten wir den Kostenzuwachs dringend auf den Prüfstand stellen, bevor das BEV-Konzept in Serie geht. Zwar setzen reine E-Plattformen im Flottenschnitt den Ton an, allerdings behalten Performance-Hybride im Sportwagensegment ihre Daseinsberechtigung – vorausgesetzt, Komplexität und Mehrgewicht bleiben beherrschbar. In Einklang zu bringen sind Flotten-CO2-Ziele und Markenidentität. Wäre es nicht sinnvoll, die Plattformstrategie so dual auszulegen, dass beide Antriebsarten vom selben Baukasten profitieren? E-Fuels bleiben für Bestandsflotte und Nischenmärkte unverzichtbar, für Neuprojekte aber wirtschaftlich kaum tragfähig. Ungeachtet technologischer Offenheit: Die Akzeptanz beim Kunden findet das Thema erst bei Preisparität. Unter dem Strich überwiegt der BEV-Pfad für Volumen, der Hybrid für Marge, E-Fuels für Heritage.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "POSITIONSPAPIER"
     },
     {
       "id": "w_schreiben_t1_08",
@@ -207,7 +214,8 @@
       "modelResponse": "Die Restverteidigung abzusichern statt blind herauszustechen, bleibt die Voraussetzung für erfolgreiches Anlaufen. Zwar generiert hohes mannorientiertes Pressing Ballgewinne, allerdings lädt es diagonale Konter in den Halbraum ein. Infolge sauberer Dreiecksbildung zwischen Sechser, Achter und Außenverteidiger lassen sich Passwege zustellen und der Gegner ins Seitenaus drängen. Wäre es nicht sinnvoll, den Sechser als Anker zu definieren, der die diagonalen Passwege in den Halbraum aktiv zustellt? Provokationsregel im Training: Tor zählt doppelt nach Seitenverlagerung über den Sechser – das zwingt die Spieler fast automatisch in die richtigen Räume. Ungeachtet individueller Qualität: Kollektive Kompaktheit schlägt individuelles Pressing. Unter dem Strich überwiegt die kontrollierte Halbraum-Verdichtung das Risiko des Überspieltwerdens.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "COACHING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FACHARTIKEL"
     },
     {
       "id": "w_schreiben_t1_09",
@@ -234,7 +242,8 @@
       "modelResponse": "Angesichts der regionalen Identität am Arbeitsplatz ist nicht bloß folkloristisches Beiwerk, sondern kommunikative Ressource. Zwar dominiert Standarddeutsch in formellen Gremien, allerdings signalisiert dialektale Kompetenz (Verstehen von „fei“, „gell“, „Muggaseggele“) Nähe, Vertrauen und kulturelle Verankerung – gerade in mittelständisch geprägten Regionen wie Stuttgart/Esslingen. Infolge fehlender Dialektkompetenz entstehen Missverständnisse: „Des isch fei net ohne“ warnt vor technischem Risiko, nicht vor „Feier“. Nicht von der Hand zu weisen: Code-Switching (Kanzlei-Deutsch ↔ Werkstatt-Schwäbisch) ist echte C1-Kompetenz. Unter dem Strich bereichert dialektale Sensibilität die Unternehmenskultur – sie verbindet, nicht trennt.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "SOCIAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "ESSAY"
     },
     {
       "id": "w_schreiben_t1_10",
@@ -261,7 +270,8 @@
       "modelResponse": "Angesichts der dem Entwicklungsgedanken ist im Kinderfußball (U12) nicht verhandelbar – das schreiben die DFB-Richtlinien verbindlich vor. Zwar ist elterliches Engagement willkommen, allerdings gefährdet früher Leistungsdruck (Spielzeit nach Torquote) die langfristige Persönlichkeitsentwicklung. Nicht von der Hand zu weisen: Frühe Spezialisierung korreliert mit höherer Abbruchquote und Überlastungssyndromen. Unter der Voraussetzung, dass Trainingsinhalte (Zweikampfführung, Raumeröffnung, Entscheidungsfindung) von allen Kindern gleichermaßen umgesetzt werden, erhält jeder seine Minuten – unabhängig vom Ergebnis. In Einklang zu bringen mit dem Vereinsauftrag: Entwicklung vor Ergebnis. Ungeachtet aufstiegsorientierter Elternwünsche: Der Verein bildet Menschen aus, nicht nur Spieler. Unter dem Strich sichert gleiche Spielzeit die Basis für lebenslange Vereinsbindung.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "COACHING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "POSITIONSPAPIER"
     },
     {
       "id": "w_schreiben_t1_11",
@@ -288,7 +298,8 @@
       "modelResponse": "Angesichts der angespannten Wohnungsmärkte in Ballungsräumen lässt sich Handlungsbedarf nicht von der Hand weisen. Zwar entlastet die Mietpreisbremse Bestandsmieter kurzfristig, allerdings wirkt sie investitionshemmend und verschärft den Neubaumangel. Je höher die Mieten, desto größer die Verdrängung einkommensschwacher Haushalte – infolge fehlender Neubauanreize seit einem Jahrzehnt. Wäre es nicht sinnvoll, beides zu kombinieren: Mietpreisbremse befristet verlängern, zugleich Abschreibungsmodelle (degressive AfA, Sonder-AfA) für klimaneutralen Neubau schaffen? Ungeachtet ideologischer Gräben: Nur Angebotserweiterung löst das Verteilungsproblem strukturell. Unter dem Strich braucht es beides – Schutz und Anreiz.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMAL_LETTER"
     },
     {
       "id": "w_schreiben_t1_12",
@@ -315,7 +326,8 @@
       "modelResponse": "Angesichts der demografischen Pflegebedarfe lässt sich Akademisierung nicht von der Hand weisen – evidenzbasiertes Handeln, klinisches Reasoning, Delegationsfähigkeit erfordern Hochschulniveau. Zwar warnen Praktiker vor Theorie-Lastigkeit und Verlust manueller Routine, allerdings korreliert akademisierte Pflege international mit geringerer Mortalität und weniger Komplikationen. Infolge steigender Komplexität (Multimorbidität, Technik, Ethik) ist wissenschaftliche Urteilsfähigkeit unverzichtbar. Nach derzeitigem Kenntnisstand dürfte ein dualer Pfad (Hochschule + intensive Praxisphasen, 50/50) die Balance wahren. Rechnung zu tragen ist der Praxisnähe – nicht als Gegenpol, sondern als integrierter Bestandteil. Ungeachtet Finanzierungsfragen: Die Professionalisierung ist Patientenschutz. Unter dem Strich überwiegt der Qualitätsgewinn.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "STELLUNGNAHME"
     },
     {
       "id": "w_schreiben_t1_13",
@@ -342,7 +354,8 @@
       "modelResponse": "Angesichts der ubiquitären KI-Verfügbarkeit lässt sich ein Verbot in Prüfungen nicht von der Hand weisen – es wäre lebensfremd. Zwar wiegen Täuschungsrisiken schwer, allerdings verlagert sich die Kompetenz: Nicht Wiedergabe, sondern Prompting, Kuratieren, Validieren, Synthetisieren werden prüfungsrelevant. Infolge veränderter Kompetenzanforderungen müssten Formate transformiert werden: Offene Aufgaben, Prozessdokumentation, mündliche Verteidigung. Wäre es nicht sinnvoll, KI-Nutzung transparent zu machen (Prompt-Protokoll, Reflexion) statt sie zu verbieten? Rechnung zu tragen der neuen Realität bedeutet: KI als Werkzeug, nicht als Ersatz. Ungeachtet Urheberrechts- und Datenschutzfragen: Die Schule bildet für eine KI-Welt aus. Unter dem Strich überwiegt der pädagogische Gewinn offener Formate.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "KOMMENTAR"
     },
     {
       "id": "w_schreiben_t1_14",
@@ -369,7 +382,8 @@
       "modelResponse": "Angesichts der Importabhängigkeit bei grünem Wasserstoff lässt sich eine heimische Elektrolysekapazität nicht von der Hand weisen – Resilienz hat ihren Preis. Zwar sind Importkorridore (SüdEU, MENA, Chile) kostengünstiger, allerdings schaffen sie neue geopolitische Abhängigkeiten. Je günstiger der erneuerbare Strom, desto wettbewerbsfähiger der heimische H2 – infolge hoher Elektrolysekosten (CAPEX, OPEX, Wirkungsgrad 70 %) liegt der Break-even bei < 3 Ct/kWh. Wäre es nicht sinnvoll, Importpartnerschaften vertraglich abzusichern (Take-or-Pay, Preisdeckel) und parallel 10 GW Elektrolyse bis 2030 heimisch aufzubauen? Ungeachtet Effizienzverlusten (Well-to-Wheel): Für Stahl, Chemie, Schwerlastverkehr ist H2 unersetzlich. Unter dem Strich: Dualer Pfad – Import für Volumen, Eigenproduktion für Resilienz.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "POSITIONSPAPIER"
     },
     {
       "id": "w_schreiben_t1_15",
@@ -396,7 +410,8 @@
       "modelResponse": "Angesichts der verstrichenen OZG-Fristen lässt sich Fortschritt nicht von der Hand weisen – doch das Tempo bleibt hinter dem Anspruch zurück. Zwar melden Länder fristgerechte Umsetzung, allerdings bleibt die Nutzererfahrung fragmentiert: 575 Einzelleistungen, 16 Portale, null durchgängige Once-Only. Infolge fehlender Interoperabilität (Registermodernisierung, Identitätsmanagement) bleiben Medienbrüche die Regel. Wie es aus Verwaltungskreisen hieß, sei der „digitale Staat“ auf Kurs – Konjunktiv I markiert die Distanz zur Realität. Rechnung zu tragen der Nutzerzentrierheit hieße: Ein Portal, ein Konto, ein Postkorb. Wäre es nicht sinnvoll, das Once-Only-Prinzip technisch durchzusetzen, statt organisatorisch zu appellieren? Ungeachtet föderaler Zuständigkeiten: Der Bürger misst an Ergebnis, nicht an Zuständigkeit. Unter dem Strich: Digitalisierung ja, Potemkin nein.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "ESSAY"
     },
     {
       "id": "w_schreiben_t2_01",
@@ -424,7 +439,8 @@
       "modelResponse": "Sehr geehrte Damen und Herren,\n\nangesichts der fünfstündigen Verspätung meines Fluges LH 2145 (STU → MUC, 15.11.2024, geplant 06:50, tatsächlich 11:55) fordere ich Sie auf, mir die Ausgleichszahlung gemäß Art. 7 VO (EG) 261/2004 in Höhe von 250 € sowie die Erstattung meiner Verpflegungskosten (18,50 €, Belege beiliegend) zu überweisen.\n\nZwar sehe ich ein, dass wetterbedingte Verspätungen außergewöhnliche Umstände darstellen können, allerdings hat Ihre Bodenorganisation am Gate Stuttgart die Betreuungspflichten nach Art. 9 VO (EG) 261/2004 (Verpflegung, Kommunikation, Hotel bei Bedarf) vollständig verletzt. Infolge mangelnder Betreuung entstanden mir nachweisbare Aufwendungen.\n\nZwecks Geltendmachung meiner Rechte setze ich Ihnen eine Frist bis zum 30.11.2024. Wäre es nicht sinnvoll, die Entschädigung unaufgefordert zu überweisen, um weiteren Aufwand zu vermeiden? Unter Vorbehalt weiterer rechtlicher Schritte verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Buchungsnummer] [IBAN]",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMELLE_BESCHWERDE"
     },
     {
       "id": "w_schreiben_t2_02",
@@ -452,7 +468,8 @@
       "modelResponse": "Sehr geehrte Frau Personalchefin,\n\nangesichts der Schwerbehinderung unseres Kollegen M. (GdB 50, chronisch-entzündliche Darmerkrankung, ärztliches Attest Dr. K. v. 12.11.2024 beiliegend) beantrage ich namens der Schwerbehindertenvertretung die verbindliche Festlegung von drei Homeoffice-Tagen pro Woche (Di, Mi, Do).\n\nRechnung zu tragen ist dem AGG (§ 3 Abs. 1, § 5 AGG – Diskriminierungsverbot, angemessene Vorkehrungen) sowie der Fürsorgepflicht des Arbeitgebers (§ 618 BGB, § 164 SGB IX). Zwar besteht keine generelle Homeoffice-Pflicht, allerdings stellt die Präsenzpflicht an fünf Tagen für den Betroffenen eine unzumutbare Härte dar (häufige Toilettengänge, Infektionsrisiko, Medikamenteneinnahme). Infolge der Erkrankung sind Fehlzeiten und Produktivitätseinbußen im Präsenzbetrieb deutlich höher als im strukturierten Homeoffice.\n\nZwecks Herstellung chancengleicher Arbeitsbedingungen beantrage ich die vertragliche Fixierung bis 30.11.2024. Wäre es nicht geboten, die Regelung verbindlich zu fixieren, statt sie dem Ermessen des Vorgesetzten zu überlassen? Unter Vorbehalt der Überprüfung der betrieblichen Zumutbarkeit (§ 164 Abs. 4 SGB IX) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nSchwerbehindertenvertrauensperson",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMELLER_ANTRAG"
     },
     {
       "id": "w_schreiben_t2_03",
@@ -480,7 +497,8 @@
       "modelResponse": "Sehr geehrte Frau Vermieterin,\n\nangesichts der angekündigten Mieterhöhung um 8 % (Schreiben v. 10.11.2024) wegen Modernisierung (Fenster, Fassadendämmung, Gas-Brennwerttherme) widerspreche ich formell.\n\nRechnung zu tragen ist § 559 BGB: Nur wertsteigernde Maßnahmen (Energieeinsparung, Wohnwertverbesserung) berechtigen zur Umlage – nicht bloße Instandhaltung. Zwar waren energetische Sanierungen angezeigt, allerdings erfüllen die konkreten Maßnahmen die Wertsteigerungsvoraussetzungen nicht: Die Fenster wiesen keine Mängel auf (kein Schimmel, keine Undichtigkeit, Protokoll Hausmeister v. 03/2024 beiliegend). Die Fassadendämmung (6 cm WDVS) erzielt bei Bestandsbaujahr 1995 eine Einsparung von < 5 % (EnEV-Nachrechnung Ing. B. beiliegend) – nicht wertsteigernd. Die Gastherme (Bj. 2016, 8 Jahre) entsprach dem Stand der Technik; Austausch war nicht geboten. Infolge fehlender Wertsteigerung entfällt die Umlageberechtigung.\n\nZwecks Prüfung der Wirtschaftlichkeit fordere ich Sie auf, einen unabhängigen Gutachter (öffentlich bestellt) zu beauftragen. Wäre es nicht geboten, die Erhöhung bis zum Gutachten auszusetzen? Unter Vorbehalt der Rückforderung zu viel gezahlter Miete (§ 812 BGB) verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\n[Mietvertragsnummer]",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMELLER_WIDERSPRUCH"
     },
     {
       "id": "w_schreiben_t2_04",
@@ -508,7 +526,8 @@
       "modelResponse": "Sehr geehrter Herr Professor Weber,\n\nangesichts meines Praktikums bei Mercedes-AMG (Bereich Thermomanagement E-Achse, 03–08/2024) und der dort erarbeiteten GT-Suite-Simulationsmodelle (Lastzyklus WLTP + Nürburgring) bitte ich um Betreuung meiner Masterarbeit zum Thema: ‚Thermomanagement der E-Achse bei Performance-Hybriden unter transienten Lastsprüngen‘.\n\nRechnung zu tragen dem Forschungsschwerpunkt Ihres Lehrstuhls (elektrische Antriebe, thermische Systeme) schlage ich folgende Arbeitspakete vor: AP1: Literaturreview Thermomanagement-Strategien (Porsche T-Hybrid, AMG PHEV). AP2: Modellvalidierung – Abgleich Simulationsmodell (GT-Suite) mit Prüfstandsdaten (Mercedes, vertraulich, NDA liegt vor). AP3: Parametervariation – Kühlmittelfluss, Ölkühlung, Phasenwechselspeicher (PCM) zur Abfederung transienter Lastspitzen (> 300 kW/s).\n\nZwar sind Prüfstandsdaten vertraulich, allerdings liegt eine Kooperationsvereinbarung vor, die die wissenschaftliche Nutzung anonymisierter Datensätze zulässt. Infolge der Simulationsergebnisse erwarte ich quantifizierbare Aussagen zur PCM-Dimensionierung.\n\nZwecks Abgrenzung des Untersuchungsgegenstandes bitte ich um ein kurzes Abstimmungsgespräch. Wäre es möglich, die Betreuung zu übernehmen? Unter der Voraussetzung, dass der Zeitrahmen (Abgabe 03/2026) realistisch ist, verbleibe ich\n\nMit freundlichen Grüßen\n[Name]\nMatrikel: [Nummer]\nAnhang: Exposé (2 S.), NDA-Bestätigung, Praktikumszeugnis",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "FORMAL_EMAIL"
     },
     {
       "id": "w_schreiben_t2_05",
@@ -540,7 +559,8 @@
       "modelResponse": "Betreff: 8D-Report – Verspätung Meilenstein M3 (SOP-Vorfeld) um 6 Wochen\n\nD1 Teambildung: Interdisziplinäres Team (QS-Leitung, Strateg. Einkauf, Entwicklungsleiter Fahrwerk, Lieferanten-QM Brembo).\n\nD2 Problembeschreibung (5W2H): Wer: Brembo (Bremssattel VA). Was: Maßabweichung Kolbenbohrung +0,03 mm (Spezifikation ±0,01 mm). Wann: Entdeckt Wareneingang 14.10.2024, Charge B-2024-44. Wo: Werk Stuttgart, Linie 3. Warum: Schleifprozess instabil (Cpk 0,82). Wie: 100 % Sortierung, Nachschleifen. Wie viel: 2.400 Sätze betroffen, 6 Wochen Verzögerung M3.\n\nD3 Sofortmaßnahmen: Lieferstopp Charge B-2024-44. 100 % Sortierung vor Ort (Brembo). Nachschleifen kapazitär limitiert → Engpass. Eigene Fertigung: Pufferbestand 300 Sätze aktiviert.\n\nD4 Ursachenanalyse (5-Why): 1. Kolbenbohrung außerhalb Toleranz. 2. Schleifradverschleiß ungleichmäßig. 3. Dressierzyklus nicht an Verschleiß angepasst. 4. SPC-Regelkarte nicht geführt (Cpk < 1,0 seit 07/2024 unbemerkt). 5. Eigene Freigabe APQP Phase 3 (PPAP) ohne SPC-Nachweis erfolgt – eigenes Versäumnis.\n\nD5 Dauerhafte Korrektur: Lieferant: SPC-Pflicht (Cpk > 1,33), Dressieradaptiv, wöchentlicher Bericht. Eigenhaus: Freigaberoutine ergänzt um SPC-Nachweis, Lieferanten-Audit Q4/2024.\n\nD6 Wirksamkeitsprüfung: PPAP Level 3 neu, SPC-live im Wareneingang, Cp/Cpk > 1,33 über 3 Chargen.\n\nD7 Prävention: FMEA Bremssattel aktualisiert (RPN 120 → 45). Lessons Learned: „Keine PPAP-Freigabe ohne SPC-Reife“. Lieferantenentwicklungsprogramm Q1/2025.\n\nD8 Teamdank: Besonderer Dank an QS Wareneingang (Fr. Schmidt) für frühzeitige Entdeckung – verhinderte Serieneinbau.\n\nZwar trug der Lieferant die Hauptursache, allerdings bleibt die eigene späte Freigabe nicht von der Hand zu weisen. Rechnung zu tragen der Terminsicherung: Pufferbestand erhöht, parallele Qualifizierung Zweitquelle (Akebono) gestartet.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
-      "difficulty": "C1"
+      "difficulty": "C1",
+      "writingType": "STELLUNGNAHME"
     },
     {
       "id": "c1_texttype_health",
@@ -864,7 +884,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "UNIVERSITY",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "KOMMENTAR"
     },
     {
       "id": "w_schreiben_t1_17",
@@ -889,7 +910,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "FORMAL_LETTER"
     },
     {
       "id": "w_schreiben_t1_18",
@@ -914,7 +936,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "FORUMSBEITRAG"
     },
     {
       "id": "w_schreiben_t1_19",
@@ -939,7 +962,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "UNIVERSITY",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "KOMMENTAR"
     },
     {
       "id": "w_schreiben_t1_20",
@@ -964,7 +988,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "FORMAL_LETTER"
     },
     {
       "id": "w_schreiben_t1_21",
@@ -989,7 +1014,8 @@
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "SOCIAL",
       "difficulty": "C1",
-      "provenance": "KI-generiert, 26.11.2026"
+      "provenance": "KI-generiert, 26.11.2026",
+      "writingType": "KOMMENTAR"
     },
     {
       "id": "w_schreiben_t2_grafik_03",

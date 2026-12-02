@@ -145,4 +145,33 @@ class WritingRevisionLoopTest {
         assertEquals(-8, step.round.dimensionDeltas.getValue("grammar"))
         assertEquals(listOf("grammar"), step.focusDimensions)
     }
+
+    @Test
+    fun `default profile loop allows round three and refuses a fourth`() {
+        val profileLoop = WritingRevisionLoop.forProfile(com.example.domain.engine.C1DifficultyProfile.BRIDGE)
+        assertEquals(WritingRevisionLoop.DEFAULT_MAX_ROUNDS, 3)
+        val r1 = profileLoop.firstRound(
+            draft = "Entwurf eins.",
+            assessment = assessment(score = 60, grammar = 60, lexical = 60, coherence = 60, task = 60, naturalness = 60)
+        )
+        val r2 = profileLoop.revisionRound(
+            r1.round, "Entwurf zwei, deutlich veraendert.",
+            assessment = assessment(score = 62, grammar = 62, lexical = 62, coherence = 62, task = 62, naturalness = 62)
+        )
+        val r3 = profileLoop.revisionRound(
+            r2.round, "Entwurf drei, erneut ueberarbeitet.",
+            assessment = assessment(score = 64, grammar = 64, lexical = 64, coherence = 64, task = 64, naturalness = 64)
+        )
+        assertEquals(3, r3.round.roundNumber)
+        assertEquals(WritingRevisionOutcome.MAX_ROUNDS_REACHED, r3.outcome)
+        try {
+            profileLoop.revisionRound(
+                r3.round, "Entwurf vier.",
+                assessment = assessment(score = 66, grammar = 66, lexical = 66, coherence = 66, task = 66, naturalness = 66)
+            )
+            org.junit.Assert.fail("a fourth round must be refused")
+        } catch (expected: IllegalArgumentException) {
+            // honest cap: the UI hides the evaluate action instead of reaching this
+        }
+    }
 }

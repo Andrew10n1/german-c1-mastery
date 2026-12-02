@@ -138,20 +138,22 @@ class AuthenticArticleLessonEngineTest {
     }
 
     @Test
-    fun `assembled lesson carries the five-beat cycle`() {
+    fun `assembled lesson carries the seven-beat cycle`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
-        assertEquals(5, plan.beats.size)
-        assertEquals(listOf(0, 1, 3, 4, 5), plan.beats.map { it.authenticLessonStageOrdinal })
-        assertEquals(5, plan.beats.map { it.authenticLessonStageId }.toSet().size)
-        assertEquals(36, plan.beats.sumOf { it.estimatedMinutes })
+        assertEquals(7, plan.beats.size)
+        assertEquals(listOf(0, 1, 2, 3, 4, 5, 6), plan.beats.map { it.authenticLessonStageOrdinal })
+        assertEquals(7, plan.beats.map { it.authenticLessonStageId }.toSet().size)
+        assertEquals(46, plan.beats.sumOf { it.estimatedMinutes })
         assertTrue(plan.beats.all { it.authenticLessonId == plan.beats.first().authenticLessonId })
         assertEquals(
             listOf(
                 SessionPhase.DISCOVER,
                 SessionPhase.INPUT,
+                SessionPhase.LANGUAGE,
                 SessionPhase.LISTEN,
                 SessionPhase.PRODUCE,
-                SessionPhase.REFINE
+                SessionPhase.REFINE,
+                SessionPhase.RETAIN
             ),
             plan.beats.map { it.sessionPhase }
         )
@@ -175,7 +177,7 @@ class AuthenticArticleLessonEngineTest {
     @Test
     fun `listen beat never claims to belong to the article`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
-        val listen = plan.beats[2]
+        val listen = plan.beats[3]
         assertEquals(missions.first().id, listen.authenticListeningMission?.id)
         assertEquals(1, listen.quizProbes.size)
         assertTrue(listen.controllerReason.contains("eigenständiger Beitrag"))
@@ -186,7 +188,7 @@ class AuthenticArticleLessonEngineTest {
     @Test
     fun `produce beat carries a spontaneous challenge follow-up`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
-        val produce = plan.beats[3]
+        val produce = plan.beats[4]
         val instruction = produce.adaptiveProductionPrompts.first().instructionDe
         assertTrue(instruction.contains("Gegenfrage"))
         assertTrue(instruction.contains("ohne Vorbereitung"))
@@ -196,7 +198,7 @@ class AuthenticArticleLessonEngineTest {
     @Test
     fun `refine beat activates mission collocations and saved words`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), missions.first(), emptySet(), 20780L)
-        val refine = plan.beats[4]
+        val refine = plan.beats[5]
         val prompt = refine.adaptiveProductionPrompts.first()
         assertTrue(prompt.contextDe.contains("in Betracht ziehen"))
         assertTrue(prompt.contextDe.contains("gespeichert"))
@@ -207,9 +209,9 @@ class AuthenticArticleLessonEngineTest {
     @Test
     fun `lesson works without a paired mission`() {
         val plan = AuthenticArticleLessonEngine.assemble(articles.first(), null, emptySet(), 20780L)
-        assertEquals(4, plan.beats.size)
+        assertEquals(6, plan.beats.size)
         assertNull(plan.pairedMissionId)
-        val refine = plan.beats.last()
+        val refine = plan.beats.first { it.authenticLessonStageOrdinal == SessionPhase.REFINE.ordinal }
         assertFalse(refine.adaptiveProductionPrompts.first().contextDe.contains("Zielkollokationen aus dem Hörbeitrag"))
     }
 
@@ -217,16 +219,23 @@ class AuthenticArticleLessonEngineTest {
     fun `article-only journey uses phase ordinals and one source across every stage`() {
         val article = articles.first()
         val plan = AuthenticArticleLessonEngine.assemble(article, null, emptySet(), 20780L)
-        assertEquals(listOf(0, 1, 4, 5), plan.beats.map { it.authenticLessonStageOrdinal })
+        assertEquals(listOf(0, 1, 2, 4, 5, 6), plan.beats.map { it.authenticLessonStageOrdinal })
         assertEquals(
-            listOf(SessionPhase.DISCOVER, SessionPhase.INPUT, SessionPhase.PRODUCE, SessionPhase.REFINE),
+            listOf(
+                SessionPhase.DISCOVER,
+                SessionPhase.INPUT,
+                SessionPhase.LANGUAGE,
+                SessionPhase.PRODUCE,
+                SessionPhase.REFINE,
+                SessionPhase.RETAIN
+            ),
             plan.beats.map { it.sessionPhase }
         )
         assertTrue(plan.beats.all {
             it.adaptiveProductionPrompts.first().sourceResourceId == article.id
         })
         assertTrue(plan.beats.all { it.authenticLessonId == plan.beats.first().authenticLessonId })
-        assertEquals(28, plan.beats.sumOf { it.estimatedMinutes })
+        assertEquals(38, plan.beats.sumOf { it.estimatedMinutes })
     }
 
     @Test

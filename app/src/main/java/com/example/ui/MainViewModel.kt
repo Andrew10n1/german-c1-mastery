@@ -2434,6 +2434,13 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** Listening free responses: production evidence, ungraded by design (§11.4). */
+    fun recordListeningFreeResponse(missionId: String, mode: String, text: String) {
+        viewModelScope.launch {
+            diagnosticController.recordListeningFreeResponse(missionId, mode, text)
+        }
+    }
+
     fun concludeStintAndAdapt(
         completedSectorsCount: Int,
         sessionStartedAtMs: Long,
