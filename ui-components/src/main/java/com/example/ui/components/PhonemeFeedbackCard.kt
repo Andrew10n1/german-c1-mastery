@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.audio.GermanPhonemeReport
 import com.example.audio.PhonemeStatus
 import com.example.audio.PhonemeWordFeedback
@@ -82,7 +83,7 @@ private fun PhonemeScoreHeader(
                     Column {
                         Text(
                             text = "PHONEM-CHECK DEUTSCH",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = com.example.ui.ds.DaylightLabel,
                             color = scoreColor
                         )
                         Row(
@@ -97,7 +98,7 @@ private fun PhonemeScoreHeader(
                                 )
                                 Text(
                                     text = "Gemini Audio prüft Laute...",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = palette.secondaryAccent
                                 )
                             } else if (report.hasCloudAudioAssessment) {
@@ -110,19 +111,19 @@ private fun PhonemeScoreHeader(
                                             append(" · ${"%.1f".format(it)} dB")
                                         }
                                     },
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = palette.secondaryAccent
                                 )
                             } else if (report.acousticSummary.estimatedWpm != null) {
                                 Text(
                                     text = "${report.acousticSummary.estimatedWpm} WPM · Dauer gemessen",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = palette.textSecondary
                                 )
                             } else {
                                 Text(
                                     text = "Sprechtempo nicht messbar",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = palette.textSecondary
                                 )
                             }
@@ -138,7 +139,7 @@ private fun PhonemeScoreHeader(
                     Text(
                         text = report.overallAccuracyPercent?.let { "$it% phonetische Klarheit" }
                             ?: "Noch keine Lautbewertung",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = com.example.ui.ds.DaylightLabel,
                         color = scoreColor,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
@@ -191,7 +192,7 @@ private fun PhonemeWordHeatmapChips(
                                 )
                                 Text(
                                     text = wf.ipaSymbol,
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = com.example.ui.ds.DaylightLabel,
                                     color = chipColor
                                 )
                             }
@@ -286,7 +287,7 @@ private fun PhonemeCategoryStrip(
                     ) {
                         Text(
                             text = catScore.category.ipaBadge.substringBefore(" "),
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = com.example.ui.ds.DaylightLabel,
                             color = col,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -308,7 +309,7 @@ private fun PhonemeCategoryStrip(
                         }
                         Text(
                             text = scorePercent?.let { "$it%" } ?: "—",
-                            style = MaterialTheme.typography.labelSmall,
+                            style = com.example.ui.ds.DaylightLabel,
                             color = palette.textSecondary
                         )
                     }
@@ -343,9 +344,9 @@ fun PhonemeFeedbackVisualCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag("phoneme_feedback_card"),
-        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.2.dp, scoreColor.copy(alpha = 0.55f))
+        shape = RoundedCornerShape(28.dp),
+        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.08f),
+        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.16f))
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -382,8 +383,8 @@ fun PhonemeFeedbackVisualCard(
                     Icon(Icons.Rounded.Hearing, contentDescription = null, tint = palette.secondaryAccent, modifier = Modifier.size(15.dp))
                     Text(
                         text = geminiAudioFeedbackDe,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textPrimary
+                        style = com.example.ui.ds.daylightSerif(18.sp),
+                        color = com.example.ui.ds.DaylightColors.Ivory
                     )
                 }
             }

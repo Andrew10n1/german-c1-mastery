@@ -247,7 +247,7 @@ private fun ExamIntro(
             )
             Text(
                 "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                 color = palette.textSecondary
             )
 
@@ -280,7 +280,7 @@ private fun ExamIntro(
                             )
                             Text(
                                 "${section.taskCount} Aufgaben",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                                 color = palette.textSecondary
                             )
                         }
@@ -316,7 +316,7 @@ private fun ExamIntro(
 
             Text(
                 "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
-                style = com.example.ui.ds.daylightSerif(22.sp),
+                style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
 
@@ -396,7 +396,7 @@ private fun ExamSectionRunner(
             // S-05 empty state: no tasks in this section.
             Text(
                 text = "Für diesen Abschnitt liegen keine Aufgaben vor.",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                 color = palette.textSecondary
             )
         } else {
@@ -549,7 +549,7 @@ private fun ReadingProbesTask(
                         Spacer(Modifier.width(10.dp))
                         Text(
                             text = option,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                             color = palette.textPrimary
                         )
                     }
@@ -584,7 +584,7 @@ private fun ListeningGapsTask(
             )
             Text(
                 text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
-                style = com.example.ui.ds.daylightSerif(22.sp),
+                style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
@@ -610,7 +610,7 @@ private fun ListeningGapsTask(
                 audio.errorMessage?.let { msg ->
                     Text(
                         text = msg,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
@@ -721,7 +721,7 @@ private fun WritingExamTask(
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = dim.dimension,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                             color = palette.textSecondary,
                             modifier = Modifier.weight(1f)
                         )
@@ -766,7 +766,7 @@ private fun SpeakingExamTask(
             )
             Text(
                 text = "Sprechen Sie die Aufgabe laut durch und übertragen Sie anschließend Ihre Kernaussagen hier — die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                 color = palette.textSecondary
             )
             OutlinedTextField(
@@ -825,7 +825,7 @@ private fun ExamReportScreen(
         )
         Text(
             text = report.disclaimerDe,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
             color = palette.textSecondary
         )
 
@@ -851,13 +851,13 @@ private fun ExamReportScreen(
                 if (result.weakestDimension != null) {
                     Text(
                         text = "Schwachdimension: ${result.weakestDimension}",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
                 Text(
                     text = result.detailDe,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                     color = palette.textSecondary
                 )
             }
@@ -881,7 +881,7 @@ private fun ExamReportScreen(
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = dim.dimension,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                                 color = palette.textSecondary,
                                 modifier = Modifier.weight(1f)
                             )

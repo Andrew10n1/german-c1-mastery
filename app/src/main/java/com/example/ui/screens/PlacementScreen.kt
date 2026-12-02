@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
@@ -58,7 +57,7 @@ private fun PlacementResultScreen(
                 )
                 Text(
                     "Die Einstufung hilft Sonare, deine ersten Grammatik-Schwerpunkte zu setzen. Sie ist eine Orientierung, keine Note und keine vollständige GER-Einstufung.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                     color = palette.textSecondary
                 )
 
@@ -73,7 +72,7 @@ private fun PlacementResultScreen(
                     Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
                     Text(
                         "${r.overallGrammarMastery.toInt()} / 100",
-                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Medium),
+                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                         color = palette.textPrimary
                     )
                     Text(
@@ -82,7 +81,7 @@ private fun PlacementResultScreen(
                         } else {
                             "Vorläufig. Für eine belastbarere Kalibrierung braucht jeder der sechs Grammatikbereiche mindestens zwei beantwortete Aufgaben."
                         },
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                         color = palette.textSecondary
                     )
                 }
@@ -97,7 +96,7 @@ private fun PlacementResultScreen(
                             Text(
                                 pillar.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
                                 modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                                 color = palette.textPrimary
                             )
                             Text(
@@ -125,7 +124,7 @@ private fun PlacementResultScreen(
 
                 Text(
                     "Hören, Lesen, Schreiben und Sprechen werden durch diese Kurzeinstufung nicht bewertet.",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                     color = palette.textSecondary
                 )
                 DsGlowButton(
@@ -144,7 +143,7 @@ private fun PlacementLoadingScreen(palette: VibePalette) {
                 Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Dein Ausgangspunkt.",
-                    style = com.example.ui.ds.daylightSerif(22.sp),
+                    style = com.example.ui.ds.daylightSerif(18.sp),
                     color = palette.textPrimary
                 )
                 DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
@@ -162,12 +161,12 @@ private fun PlacementStaleScreen(
                 Text("EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Die Aufgaben haben sich geändert.",
-                    style = com.example.ui.ds.daylightSerif(22.sp),
+                    style = com.example.ui.ds.daylightSerif(18.sp),
                     color = palette.textPrimary
                 )
                 Text(
                     "Deine bisherigen Antworten wurden nicht in eine neue Aufgabenfolge übertragen. Starte die kurze Einstufung erneut.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                     color = palette.textSecondary
                 )
                 DsGlowButton(
@@ -236,7 +235,7 @@ private fun PlacementQuestionContent(
             )
             Text(
                 "Wähle die sprachlich passende Antwort.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                 color = palette.textSecondary
             )
 
@@ -269,7 +268,7 @@ private fun PlacementQuestionContent(
                     Text(
                         option,
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                         color = palette.textPrimary,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis
@@ -279,7 +278,7 @@ private fun PlacementQuestionContent(
 
             Text(
                 "Diese kurze Einstufung erfasst sechs Grammatikbereiche. Sie bewertet keine produktiven Sprachfertigkeiten.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
                 color = palette.textSecondary
             )
         }
