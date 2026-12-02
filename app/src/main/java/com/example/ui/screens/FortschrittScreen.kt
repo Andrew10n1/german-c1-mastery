@@ -791,7 +791,7 @@ private fun FortschrittHero(
                             Text(
                                 text = "${(share * 100).toInt()}%",
                                 style = com.example.ui.ds.DaylightLabel.copy(
-                                    letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
+                                    letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
                                 ),
                                 color = ivory.copy(alpha = 0.75f)
                             )

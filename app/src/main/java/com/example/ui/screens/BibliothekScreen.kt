@@ -307,7 +307,7 @@ private fun WordsWall(
                 selected = activeCollection == null,
                 onClick = { onActiveCollectionChange(null) },
                 label = { Text("Alle · ${words.size}") },
-                modifier = Modifier.testTag("library_collection_all")
+                modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_all")
             )
             collections.forEach { collection ->
                 FilterChip(
@@ -316,7 +316,7 @@ private fun WordsWall(
                         onActiveCollectionChange(if (collection.id == activeCollection?.id) null else collection.id)
                     },
                     label = { Text("${collection.name} · ${collection.wordIds.count { it in liveIds }}") },
-                    modifier = Modifier.testTag("library_collection_${collection.id}")
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_${collection.id}")
                 )
             }
             TextButton(
@@ -349,7 +349,7 @@ private fun WordsWall(
                     selected = option == sort,
                     onClick = { sortName = option.name },
                     label = { Text(option.label) },
-                    modifier = Modifier.testTag("library_sort_${option.name.lowercase()}")
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_sort_${option.name.lowercase()}")
                 )
             }
         }
@@ -363,7 +363,8 @@ private fun WordsWall(
                     FilterChip(
                         selected = title == activeSource,
                         onClick = { activeSource = if (title == activeSource) null else title },
-                        label = { Text("${title.take(28)} · $count") }
+                        label = { Text("${title.take(28)} · $count") },
+                        modifier = Modifier.heightIn(min = 48.dp)
                     )
                 }
             }
