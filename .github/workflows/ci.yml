@@ -69,9 +69,13 @@ jobs:
           bash scripts/test_ci_gradle_retry.sh
 
   unit-tests:
-    name: Unit tests and androidTest compile
+    name: Unit tests (shard ${{ matrix.shard }}/3) and androidTest compile
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -207,21 +211,66 @@ jobs:
           echo "scope: $scope" >> "$GITHUB_STEP_SUMMARY"
           echo "Selected tasks:$tasks ($scope)"
 
+      # 2 Dec 2026 (Instinct, owner directive): the 253 app test classes are
+      # split round-robin across 3 runners; sorting keeps the assignment
+      # deterministic. Every shard compiles the module itself, so classes keep
+      # their full compile classpath. Shard 1 additionally runs the small
+      # non-app suites (core-diagnostics, data-app) and the androidTest compile.
+      - name: Split app test classes into shards
+        id: split
+        run: |
+          find app/src/test -name '*Test.kt' | sed 's|app/src/test/java/||; s|/|.|g; s|\.kt$||' | sort | awk -v s="${{ matrix.shard }}" 'NR%3==s-1' > shard-tests.txt
+          echo "shard test classes: $(wc -l < shard-tests.txt)"
+          count=$(wc -l < shard-tests.txt | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
       - name: Run unit tests and androidTest compile
         # -Dorg.gradle.jvmargs: 14g on the 16 GB runner; gradle.properties keeps
         # the 12g local default. :app:compileDebugKotlin OOMed at 12g on run
         # 46659414789 (K2 FIR peak grew past the ceiling after the module split).
         run: |
-          if [ -z "${{ steps.changed.outputs.tasks }}" ]; then
+          tasks="${{ steps.changed.outputs.tasks }}"
+          if [ -z "$tasks" ]; then
             echo "No module sources changed; nothing to test."
-          else
-            scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache ${{ steps.changed.outputs.tasks }} --profile --no-configuration-cache
+            exit 0
           fi
+          run_tasks=""
+          app_tests=0
+          for t in $tasks; do
+            case "$t" in
+              testDebugUnitTest) app_tests=1; run_tasks="$run_tasks :core-diagnostics:testDebugUnitTest :data-app:testDebugUnitTest" ;;
+              :app:testDebugUnitTest) app_tests=1 ;;
+              *) run_tasks="$run_tasks $t" ;;
+            esac
+          done
+          if [ "${{ matrix.shard }}" != "1" ]; then
+            # Non-app suites and the androidTest compile run once, on shard 1.
+            run_tasks=""
+          fi
+          app_args=()
+          if [ "$app_tests" = "1" ] && [ "${{ steps.split.outputs.count }}" != "0" ]; then
+            app_args=(:app:testDebugUnitTest)
+            while IFS= read -r c; do app_args+=(--tests "$c"); done < shard-tests.txt
+          fi
+          if [ -z "$run_tasks" ] && [ ${#app_args[@]} -eq 0 ]; then
+            echo "Nothing for shard ${{ matrix.shard }}."
+            exit 0
+          fi
+          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" --profile --no-configuration-cache
+
+      # 2 Dec 2026 (Instinct, owner directive): verifies the Gradle cache is
+      # doing its job - counts FROM-CACHE tasks in this shard's log.
+      - name: Report build-cache hits
+        if: always()
+        run: |
+          hits=$(grep -c 'FROM-CACHE' "$CI_DIAGNOSTIC_LOG" 2>/dev/null || true)
+          echo "tasks FROM-CACHE in this shard: ${hits:-0}"
+          du -sh ~/.gradle/build-cache 2>/dev/null || echo "no local build-cache dir"
 
       # Shared compiled output (1 Dec 2026, Instinct): the lint job reuses this
       # run's task-output build cache instead of recompiling :app's debug variant.
       - name: Share Gradle build cache with downstream jobs
-        if: success()
+        if: success() && matrix.shard == 1
         uses: actions/upload-artifact@v4
         with:
           name: gradle-build-cache-${{ github.run_id }}
@@ -237,13 +286,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ci-diagnostics-unit-tests
+          name: ci-diagnostics-unit-tests-${{ matrix.shard }}
           path: build/ci-diagnostics/
           if-no-files-found: warn
 
 
       - name: Save Kotlin compile outputs
-        if: success()
+        if: success() && matrix.shard == 1
         uses: actions/cache/save@v4
         with:
           path: |
@@ -280,7 +329,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports
+          name: test-reports-${{ matrix.shard }}
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
@@ -290,7 +339,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gradle-profile
+          name: gradle-profile-${{ matrix.shard }}
           path: build/reports/profile/
           if-no-files-found: warn
 
