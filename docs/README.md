@@ -6,6 +6,8 @@
 
 - **[Phase 2 audio module API boundary](changes/2026-12-02-phase2-audio-vocabulary-api-boundary.md)**: narrows `:audio-app -> :domain-vocabulary` to `implementation` (the dependency remains required for a same-package cross-module factory call) and removes the redundant direct `:domain-engine` API edge. Both modules remain available through existing API paths, all four downstream consumers declare their own engine dependency, and public audio signatures expose neither type. Gradle resolution/compilation remains pending.
 
+- **[Phase 2 UI media dependency cleanup](changes/2026-12-02-phase2-ui-media-dependency-cleanup.md)**: removes three unused Activity/Compose dependencies and replaces the unused lifecycle Compose artifact with the lifecycle runtime KTX dependency actually used by the player. Public API edges remain unchanged; Gradle resolution/compilation remains CI-gated.
+
 - **[Phase 2 audio-app data-app API exposure cleanup](changes/2026-12-02-phase2-audio-app-data-app-api-boundary.md)**: changed `:audio-app -> :data-app` from `api` to `implementation`. The dependency remains for private voice-recording-consent reads/observation; no public audio signature exposes `:data-app` types. All four direct audio consumers already depend on `:data-app` directly. Source-audited; Gradle resolution/compilation remains pending.
 
 - **[Phase 2 AI and vocabulary module API exposure cleanup](changes/2026-12-02-phase2-ai-vocabulary-api-boundaries.md)**: changed implementation-only `:data-app` edges in `:ai-gemini` and `:domain-vocabulary` from `api` to `implementation`, and narrowed `:domain-vocabulary`'s direct `:ai-api` edge. Public signatures remain unchanged; downstream consumers were checked for direct `:data-app` dependencies. Gradle resolution/compilation remains pending.
@@ -153,6 +155,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
 2 Dec 2026:
+- **[Phase 2 UI media dependency cleanup](changes/2026-12-02-phase2-ui-media-dependency-cleanup.md)**: removes three unused Compose/Activity artifacts and selects the direct lifecycle runtime KTX dependency; public API edges remain unchanged.
 - **[Phase 2 redundant module dependency cleanup](changes/2026-12-02-phase2-redundant-module-dependencies.md)**: removes nine direct dependency declarations already re-exported through existing API dependencies; the transitive dependency graph is preserved. Gradle compilation remains unverified.
 - **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.
 - **[Phase 2 playback-time formatting consolidation](changes/2026-12-02-phase2-playback-time-formatting-consolidation.md)**: moves identical podcast, video, and listening `M:SS` conversion into `ui-components`, retaining the listening helper as a compatibility wrapper. Regression tests added; Kotlin tests/build/lint not run.
