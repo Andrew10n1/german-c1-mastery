@@ -188,7 +188,8 @@ abstract class BeatShotTestBase {
         // bounds every pass. Clicking a node whose center is outside the window
         // is swallowed by Robolectric, or worse lands on a neighbor control.
         var pass = 0
-        while (pass < 14) {
+        var swept = false
+        while (pass < 30) {
             pass++
             val view = scrollerNode.boundsInRoot
             val node = interaction.fetchSemanticsNode()
@@ -221,6 +222,21 @@ abstract class BeatShotTestBase {
             System.err.println("REVEAL pass=$pass ${if (probe) "probe " else ""}delta=$delta applied=$applied value=${scroll.value}")
             System.err.flush()
             if (applied == 0) {
+                // 2 Dec 2026 (Instinct, shots 46839176911): the probe walks
+                // strictly downward, so a target ABOVE the entry scroll
+                // position looks "clipped through the whole range" (the
+                // redesigned reading beat hosts anchor + vocab + passage +
+                // comprehension + structure in one scroller; the passage
+                // walk leaves the scroller near max with the retrieval
+                // button halfway up). Sweep once from the top before
+                // declaring the target unreachable.
+                if (!swept && scroll.maxValue > 0) {
+                    swept = true
+                    pass = 0
+                    compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+                    repeat(2) { settle() }
+                    continue
+                }
                 // Scroller cannot move toward the target: at the limit with the node still
                 // clipped out (never appeared through the full range) or genuinely unplaced.
                 dumpSemanticsTree(node)
