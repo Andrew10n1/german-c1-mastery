@@ -6,6 +6,8 @@
 - **[Gradle build cache in CI](changes/2026-12-01-gradle-build-cache-ci.md)**: `--build-cache` is now explicit on every ci.yml gate invocation and `android-quality.yml` gained `setup-gradle` so its builds persist the cache too (1 Dec 2026, Instinct).
 - **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the original failure is Kotlin 2.2.10 K2 data-flow memory pressure. A compiler-stability refactor is now in PR #12, extracting independent builders/projections from `DiagnosticController`; current source-size reduction is documented, but the refactor is not build-verified until Android CI finishes. See [P1 compiler refactor status](changes/2026-12-01-diagnostic-controller-compiler-refactor.md).
 
+- **[Phase 2 data-layer API exposure cleanup](changes/2026-12-02-phase2-data-app-api-surface.md)**: changed `:data-app` from `api` to `implementation` in `:ui-components`, `:ui-media`, and `:ui-visual-learning`. The data-layer types are used inside implementations, not public composable signatures; all current consumers retain direct `:data-app` dependencies. Source-audited; Gradle resolution/compilation remains pending.
+
 ## 30 Nov 2026 status (historical)
 
 - **30 Nov snapshot:** [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) consolidates the live four-destination shell, route ownership, immersive screen expectations, design direction, source-verified work, unverified status and ranked backlog as of 30 Nov.

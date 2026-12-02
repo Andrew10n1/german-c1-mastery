@@ -23,7 +23,7 @@ android {
 dependencies {
   api(project(":core-model"))
   api(project(":domain-engine"))
-  api(project(":data-app"))
+  implementation(project(":data-app"))
   api(project(":audio-app"))
   api(project(":ui-components"))
   api(project(":ui-visual-learning"))
