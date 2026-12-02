@@ -92,6 +92,17 @@ class LernprofilEvidenceTest {
         settle()
         compose.onNodeWithTag("coach_section_$sectionIndex").performSemanticsAction(SemanticsActions.OnClick)
         settle()
+        // The tab switch lands a few frames (and some real time) after the click on the
+        // Daylight coach page; pump the frozen clock until the tab reports selected.
+        val tabSelected = androidx.compose.ui.test.hasTestTag("coach_section_$sectionIndex") and
+            androidx.compose.ui.test.isSelected()
+        var guard = 0
+        while (compose.onAllNodes(tabSelected).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
+            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
+            Thread.sleep(50)
+        }
+        settle()
     }
 
     @Test
