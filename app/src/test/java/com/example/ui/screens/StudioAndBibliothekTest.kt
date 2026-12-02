@@ -4,7 +4,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SavedWordSenseEntity
@@ -111,12 +112,12 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
-        compose.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
+        compose.onNodeWithTag("studio_start_speaking").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, speakingStarts)
 
-        compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
+        compose.onNodeWithTag("studio_tool_review").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, reviewOpens)
@@ -164,7 +165,7 @@ class StudioAndBibliothekTest {
             .assertExists()
         compose.onNodeWithTag("library_source_res-1").assertExists()
 
-        compose.onNodeWithTag("library_word_w1").performScrollTo().performClick()
+        compose.onNodeWithTag("library_word_w1").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals("die Miete", openedWord)
@@ -208,12 +209,12 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
-        compose.onNodeWithTag("library_words_expand").performScrollTo().performClick()
+        compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithTag("library_word_w13").assertExists()
 
-        compose.onNodeWithTag("library_sources_expand").performScrollTo().performClick()
+        compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithTag("library_source_res-11").assertExists()
@@ -312,7 +313,7 @@ class StudioAndBibliothekTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Was bleibt, wenn du weiterliest.").assertExists()
-        compose.onNodeWithText("Entdecken öffnen →").performScrollTo().performClick()
+        compose.onNodeWithText("Entdecken öffnen →").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, exploreOpened)

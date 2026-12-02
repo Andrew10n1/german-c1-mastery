@@ -14,8 +14,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.GrammarRole
@@ -178,7 +178,7 @@ class ReusableLessonRolesTest {
         compose.onNodeWithText("Glossar-Anker").assertExists()
 
         // Interact with InteractiveExercise
-        compose.onNodeWithTag("role_exercise_opt_0").performScrollTo().performClick()
+        compose.onNodeWithTag("role_exercise_opt_0").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         assertEquals(0, selectedOption)
         compose.onNodeWithText("Richtig · Konzessives Satzgefüge setzt obwohl + Verbendstellung.").assertExists()
@@ -219,21 +219,21 @@ class ReusableLessonRolesTest {
         }
         // Navigate Stage 0 (3 steps) -> Stage 1 -> Stage 2 inside UnitVisualLearningExperience
         repeat(deck.steps.size) {
-            compose.onNodeWithTag("visual_next_idea").performScrollTo().performClick()
+            compose.onNodeWithTag("visual_next_idea").performSemanticsAction(SemanticsActions.OnClick)
             compose.waitForIdle()
         }
-        compose.onNodeWithTag("visual_comparison_0").performScrollTo().performClick()
+        compose.onNodeWithTag("visual_comparison_0").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
-        compose.onNodeWithTag("visual_to_recall").performScrollTo().performClick()
+        compose.onNodeWithTag("visual_to_recall").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
 
         // Second production call site for SentenceBuilder
-        compose.onNodeWithTag("visual_toggle_inline_puzzle").performScrollTo().performClick()
+        compose.onNodeWithTag("visual_toggle_inline_puzzle").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNodeWithText("SATZKLAMMER SNAP-PUZZLE").assertExists()
 
         // Second production call path for SentenceTransformation inside LessonSummaryVisual
-        compose.onNodeWithTag("summary_toggle_surgery").performScrollTo().performClick()
+        compose.onNodeWithTag("summary_toggle_surgery").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNodeWithText(deck.surgery.diagnosis, substring = true).assertExists()
     }

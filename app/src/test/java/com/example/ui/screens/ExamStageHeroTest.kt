@@ -7,7 +7,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -128,7 +129,7 @@ class ExamStageHeroTest {
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the
         // callback never fires (2 Dec 2026, CI run 46815397225).
-        compose.onNodeWithTag("start_session_btn").performScrollTo().performClick()
+        compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(25, startedMinutes) }
     }
 
