@@ -212,9 +212,15 @@ fun GermanC1AppRoot(
     val pendingDestination by pendingOpenDestination.collectAsStateWithLifecycle()
     LaunchedEffect(pendingDestination) {
         if (pendingDestination == DEST_REVIEWS) {
-            navController.navigate(ROUTE_UBEN) { launchSingleTop = true }
-            onPendingDestinationConsumed()
+            // 2 Dec 2026 (Instinct): pop back to the hub first so Back from the
+            // reviews leads home instead of through whatever screen was open.
+            navController.navigate(ROUTE_UBEN) {
+                popUpTo(ROUTE_HUB)
+                launchSingleTop = true
+            }
         }
+        // Consume every handoff, also an unknown destination, so it cannot stick.
+        if (pendingDestination != null) onPendingDestinationConsumed()
     }
     // Bug-scan fix E-P2-2 (29 Nov 2026): exam, paywall and debrief are focus
     // screens too — the dock must not stay visible (and navigable) mid-exam
