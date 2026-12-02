@@ -142,20 +142,26 @@ fun StudioScreen(
                     modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    listOf("COACH" to onOpenCoach to "studio_tool_coach", "PROFIL" to onOpenProfile to "studio_tool_profile")
-                        .forEach { (pair, tag) ->
-                            val (label, action) = pair
-                            Text(
-                                text = label,
-                                style = DaylightLabel,
-                                color = ivory.copy(alpha = 0.9f),
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = action)
-                                    .testTag(tag)
-                                    .padding(horizontal = 10.dp, vertical = 14.dp)
-                            )
-                        }
+                    Text(
+                        text = "COACH",
+                        style = DaylightLabel,
+                        color = ivory.copy(alpha = 0.9f),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenCoach)
+                            .testTag("studio_tool_coach")
+                            .padding(horizontal = 10.dp, vertical = 14.dp)
+                    )
+                    Text(
+                        text = "PROFIL",
+                        style = DaylightLabel,
+                        color = ivory.copy(alpha = 0.9f),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenProfile)
+                            .testTag("studio_tool_profile")
+                            .padding(horizontal = 10.dp, vertical = 14.dp)
+                    )
                 }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {

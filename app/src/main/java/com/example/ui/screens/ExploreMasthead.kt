@@ -132,7 +132,7 @@ private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
 )
 
 private val TopicFallbackPhotos: List<Int> = listOf(
-    R.drawable.photo_disc_blackforest,
+    R.drawable.photo_disc_quedlinburg,
     R.drawable.photo_listen_speicherstadt,
     R.drawable.photo_write_hall
 )
