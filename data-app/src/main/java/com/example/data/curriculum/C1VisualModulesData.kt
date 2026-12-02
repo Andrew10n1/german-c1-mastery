@@ -7,7 +7,9 @@ import com.example.domain.model.VisualLessonModule
 import com.example.domain.model.VisualSlide
 
 object C1VisualModulesData {
-    val modules: List<VisualLessonModule> = listOf(
+    val modules: List<VisualLessonModule> by lazy { baseModules + C1GrammarTopicModulesData.modules }
+
+    private val baseModules: List<VisualLessonModule> = listOf(
         VisualLessonModule(
             id = "mod_nominalisierung",
             pillar = C1Pillar.NOMINALISIERUNG,
