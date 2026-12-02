@@ -272,16 +272,8 @@ private fun SkillBand(
         Text(
             text = "${bandClock(skill)} \u00b7 ${skill.timeDe.uppercase()}",
             style = DaylightLabel,
-            color = skill.color,
+            color = ivory.copy(alpha = 0.85f),
             modifier = Modifier.offset(x = 24.dp, y = titleY + 76.dp)
-        )
-        Text(
-            text = subline,
-            style = daylightSerif(18.sp, italic = true),
-            color = ivory.copy(alpha = 0.9f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.offset(x = 24.dp, y = titleY + 98.dp).width(250.dp)
         )
         Box(
             modifier = Modifier

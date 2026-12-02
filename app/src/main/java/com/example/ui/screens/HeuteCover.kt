@@ -162,7 +162,7 @@ internal fun HeuteCover(
             Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
                     text = stepLabel.uppercase(),
-                    style = DaylightLabel.copy(letterSpacing = 2.2.sp),
+                    style = DaylightLabel,
                     color = ivory.copy(alpha = 0.75f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -200,12 +200,6 @@ internal fun HeuteCover(
                 }
             }
         }
-        Text(
-            text = "Foto: Pexels",
-            style = DaylightLabel.copy(fontSize = 11.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium),
-            color = ivory.copy(alpha = 0.45f),
-            modifier = Modifier.align(Alignment.BottomEnd).offset(x = (-24).dp, y = (-4).dp)
-        )
         DaylightGrain(modifier = Modifier.matchParentSize())
     }
 }

@@ -111,7 +111,7 @@ val DaylightLabel = TextStyle(
     fontWeight = FontWeight.SemiBold,
     fontSize = 11.sp,
     lineHeight = 15.sp,
-    letterSpacing = 2.6.sp
+    letterSpacing = 2.42.sp
 )
 
 /** Giant Bodoni italic word; line height 0.9, tracking -0.04em. */

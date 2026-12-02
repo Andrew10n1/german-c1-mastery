@@ -6,6 +6,7 @@ import dev.chrisbanes.haze.haze
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -640,10 +641,11 @@ private fun FortschrittHero(
     val today = java.time.LocalDate.now()
     val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.toSp() }
+    Column {
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(900.dp)
+            .height(790.dp)
             .background(com.example.ui.ds.DaylightColors.Night)
     ) {
         com.example.ui.ds.DaylightPhoto(
@@ -697,9 +699,22 @@ private fun FortschrittHero(
                         .clip(androidx.compose.foundation.shape.CircleShape)
                         .background(if (done) Color(0xFFFFD9A8) else Color.Transparent)
                         .then(
-                            if (done) Modifier else Modifier.border(
-                                1.5.dp, Color.White.copy(alpha = 0.5f), androidx.compose.foundation.shape.CircleShape
-                            )
+                            if (done) Modifier else Modifier.drawBehind {
+                                drawCircle(
+                                    color = Color(0xFFFFD9A8).copy(alpha = 0.18f),
+                                    radius = size.minDimension / 2f + 4.dp.toPx()
+                                )
+                                drawCircle(
+                                    color = Color.White.copy(alpha = 0.65f),
+                                    radius = size.minDimension / 2f - 1.dp.toPx(),
+                                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                                        width = 1.5.dp.toPx(),
+                                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
+                                            floatArrayOf(4.dp.toPx(), 4.dp.toPx())
+                                        )
+                                    )
+                                )
+                            }
                         ),
                     contentAlignment = Alignment.Center
                 ) {
@@ -723,7 +738,7 @@ private fun FortschrittHero(
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         text = "HEUTIGE SESSION",
-                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 2.2.sp),
+                        style = com.example.ui.ds.DaylightLabel,
                         color = ivory.copy(alpha = 0.75f)
                     )
                     Text(
@@ -761,7 +776,7 @@ private fun FortschrittHero(
             ) {
                 Text(
                     text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
-                    style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 2.2.sp),
+                    style = com.example.ui.ds.DaylightLabel,
                     color = ivory.copy(alpha = 0.75f)
                 )
                 com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
@@ -797,10 +812,13 @@ private fun FortschrittHero(
                 }
             }
         }
+    }
         Column(
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(horizontal = 24.dp, vertical = 24.dp),
+                .bleedWidth(18.dp)
+                .fillMaxWidth()
+                .background(com.example.ui.ds.DaylightColors.Night)
+                .padding(horizontal = 24.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(

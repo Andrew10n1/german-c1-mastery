@@ -34,8 +34,6 @@ import com.example.R
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DaylightPhoto
-import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
@@ -55,7 +53,7 @@ internal fun ExploreHero(
     modifier: Modifier = Modifier
 ) {
     // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
-    // approved p4 Entdecken mockup: dusk-graded Rothenburg street (no people), giant Bodoni word.
+    // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
     val ivory = DaylightColors.Ivory
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
     Box(
@@ -64,20 +62,23 @@ internal fun ExploreHero(
             .height(300.dp)
             .background(DaylightColors.Night)
     ) {
-        DaylightPhoto(
-            imageRes = DaylightPlaces.rothenburg,
-            focusY = 0.6f,
-            wash = listOf(
-                0f to Color(0xFF1C1A48),
-                0.5f to Color(0xFFC2506A),
-                1f to Color(0xFFFFA064)
-            ),
-            scrim = listOf(
-                0f to Color(0xFF1C1A48).copy(alpha = 0.55f),
-                0.55f to Color(0xFF0A0814).copy(alpha = 0.35f),
-                1f to Color(0xFF0A0814)
-            ),
-            modifier = Modifier.matchParentSize()
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    0f to Color(0xFF14123A),
+                    0.6f to Color(0xFF2A1840),
+                    1f to Color(0xFF0A0814)
+                )
+            )
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.radialGradient(
+                    colors = listOf(Color(0xFF8A3E7A).copy(alpha = 0.55f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
+                    radius = 900f
+                )
+            )
         )
         Text(
             text = "ENTDECKEN",
