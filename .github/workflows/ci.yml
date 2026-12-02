@@ -139,6 +139,9 @@ jobs:
       # cache-hit only fires on an exact-key match, which the run-id save keys
       # never produce). A cold cache still pre-fetches with retries.
       - name: Pre-fetch Robolectric android-all jars
+        # 2 Dec 2026 (Instinct): runs 46965619043 and 46968918760 sat 20+ min here with no
+        # curl timeout. Per-request cap plus a step cap so a stalled download fails fast.
+        timeout-minutes: 15
         # 2 Dec 2026 (Instinct, run 46869260907): a restored cache that held only
         # one variant skipped this step and left sdk-34 classes without their jar
         # (MavenArtifactFetcher IOException, 5 classes failed in shard 1). Always
@@ -151,7 +154,7 @@ jobs:
             mkdir -p "$d"
             for ext in jar pom; do
               [ -s "$d/android-all-instrumented-$v.$ext" ] && continue
-              curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors \
+              curl -fsSL --connect-timeout 20 --max-time 240 --retry 6 --retry-delay 5 --retry-all-errors \
                 "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
             done
           done

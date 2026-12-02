@@ -40,7 +40,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.example.data.curriculum.YearExpansionLoader
+import com.example.ui.components.visuallearning.SemanticMapNode
+import com.example.ui.components.visuallearning.SemanticRelation
 import com.example.ui.components.visuallearning.collocationCardsFor
+import com.example.ui.components.visuallearning.parseSynonymAntonymBank
+import com.example.ui.components.visuallearning.synonymAntonymFor
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -88,6 +92,81 @@ fun rememberCollocationsFor(lemma: String): List<String> {
         }
     }
     return collocations
+}
+
+/**
+ * Bank-attested usage traps for [lemma] (2 Dec 2026, Instinct): the
+ * `trapWarning` of the collocation bank entries that contain the word
+ * (for example "Nicht Kritik machen, immer üben."). Empty when the bank
+ * holds no warning for the word; nothing is invented.
+ */
+@Composable
+fun rememberTrapWarningsFor(lemma: String): List<String> {
+    val appContext = LocalContext.current.applicationContext
+    val warnings by produceState(initialValue = emptyList<String>(), key1 = lemma) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val cards = YearExpansionLoader.load(appContext).extraVocabCards
+                collocationCardsFor(lemma, cards)
+                    .map { it.trapWarning.trim() }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .take(2)
+            }.getOrDefault(emptyList())
+        }
+    }
+    return warnings
+}
+
+/**
+ * Synonyms and antonyms for [lemma] from the curated bank
+ * (`c1_synonym_antonym_bank.json`, 30 entries, AI-curated, review
+ * pending). Empty for every word the bank does not hold.
+ */
+@Composable
+fun rememberSynonymsFor(lemma: String): List<SemanticMapNode> {
+    val appContext = LocalContext.current.applicationContext
+    val nodes by produceState(initialValue = emptyList<SemanticMapNode>(), key1 = lemma) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val text = appContext.assets.open("c1_synonym_antonym_bank.json")
+                    .bufferedReader().use { it.readText() }
+                synonymAntonymFor(lemma, parseSynonymAntonymBank(text)).take(4)
+            }.getOrDefault(emptyList())
+        }
+    }
+    return nodes
+}
+
+/** SYNONYME / GEGENTEILE lines and "Achtung" usage traps for the tapped word. */
+@Composable
+fun RelatedWordsSection(nodes: List<SemanticMapNode>, traps: List<String>) {
+    if (nodes.isEmpty() && traps.isEmpty()) return
+    val palette = LocalVibePalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        if (nodes.isNotEmpty()) {
+            Text(
+                text = "SYNONYME UND GEGENTEILE",
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textSecondary
+            )
+            nodes.forEach { node ->
+                val kind = if (node.relation == SemanticRelation.ANTONYM) "Gegenteil" else "Synonym"
+                Text(
+                    text = "· ${node.word} ($kind)",
+                    style = DsReadingBody.copy(fontSize = DsReadingBody.fontSize * 0.9f),
+                    color = palette.textPrimary
+                )
+            }
+        }
+        traps.forEach { warning ->
+            Text(
+                text = "Achtung: $warning",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+        }
+    }
 }
 
 /**
@@ -356,6 +435,7 @@ private fun WordMeaningReadyContent(
                     // lookup loads or when the bank holds nothing for the
                     // word — never an invented collocation.
                     CollocationListSection(rememberCollocationsFor(meaning.lemma))
+                    RelatedWordsSection(rememberSynonymsFor(meaning.lemma), rememberTrapWarningsFor(meaning.lemma))
                     // Pull-quote: the sentence the word came from
                     Box(
                         modifier = Modifier
