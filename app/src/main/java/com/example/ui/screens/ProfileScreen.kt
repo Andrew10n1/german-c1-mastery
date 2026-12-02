@@ -66,7 +66,6 @@ import com.example.data.local.SavedWordReviewItem
 import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.StyleCrest
 import com.example.domain.model.ContextTrack
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
 import com.example.ui.components.DsTopicInterestCard
@@ -78,9 +77,6 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
@@ -225,11 +221,11 @@ fun ProfileScreen(
         }
     }
 
-    DsScreen(modifier = modifier) {
+    DaylightProfilePage(modifier = modifier) {
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2). Profil is the quietest screen in the app (§3.6);
         // the header leads plain.
-        DsScreenHeader(
+        DaylightProfileHeader(
             kicker = "Profil",
             title = "Dein Profil.",
             subtitle = "Ziele, Stil und Einstellungen.",
@@ -260,7 +256,7 @@ fun ProfileScreen(
         // the whole header row is the toggle (48 dp min touch height,
         // like LibraryRow); the chevron shows the state. The rows below
         // are unchanged navigation, only gated on the toggle.
-        DsSectionHeader(
+        DaylightSectionHeader(
             title = "Meine Bibliothek",
             modifier = Modifier
                 .padding(top = DsSpace.md)
@@ -286,8 +282,8 @@ fun ProfileScreen(
 
         // Plumbing state: only visible when something is actually waiting
         if (pendingOfflineAssessmentCount > 0 || offlineAssessmentQueueError != null) {
-            DsCard {
-                DsSectionHeader(title = "Ausstehende KI-Bewertungen")
+            DaylightCard {
+                DaylightSectionHeader(title = "Ausstehende KI-Bewertungen")
                 Text(
                     text = "$pendingOfflineAssessmentCount Antwort(en) warten auf eine sichere KI-Bewertung. Sie beeinflussen deinen Lernstand erst nach erfolgreicher Bewertung.",
                     style = MaterialTheme.typography.bodySmall,
@@ -311,7 +307,7 @@ fun ProfileScreen(
         // they start closed and reveal on tap, so they never dominate the
         // screen. The conditional "Ausstehende KI-Bewertungen" card above
         // stays outside this toggle: it is an alert, not a setting.
-        DsSectionHeader(
+        DaylightSectionHeader(
             title = "Einstellungen",
             modifier = Modifier
                 .padding(top = DsSpace.md)
@@ -323,8 +319,8 @@ fun ProfileScreen(
 
         if (settingsExpanded) {
             // Dein Stil: accent swap only — no background/font/gradient changes
-            DsCard {
-                DsSectionHeader(title = "Dein Stil")
+            DaylightCard {
+                DaylightSectionHeader(title = "Dein Stil")
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -375,8 +371,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Optionaler Lernkontext")
+            DaylightCard {
+                DaylightSectionHeader(title = "Optionaler Lernkontext")
                 Text(
                     text = "Bis zu 500 Zeichen, wird bei KI-Bewertungen an Gemini übermittelt.",
                     style = MaterialTheme.typography.bodySmall,
@@ -397,8 +393,8 @@ fun ProfileScreen(
                 )
             }
 
-            DsCard {
-                DsSectionHeader(title = "Gemini API")
+            DaylightCard {
+                DaylightSectionHeader(title = "Gemini API")
                 // 29 Nov 2026 (visual-first de-text): one short line — the
                 // storage fact. The Firebase/billing sentences were cut here;
                 // restore them if the key-cost note is wanted back.
@@ -506,8 +502,8 @@ fun ProfileScreen(
                 )
             }
 
-            DsCard {
-                DsSectionHeader(title = "Klang der Bühne")
+            DaylightCard {
+                DaylightSectionHeader(title = "Klang der Bühne")
                 val soundMuted by com.example.ui.sound.FocusStageSoundManager.muted
                     .collectAsState(initial = false)
                 Text(
@@ -529,8 +525,8 @@ fun ProfileScreen(
                 )
             }
 
-            DsCard {
-                DsSectionHeader(title = "Deine Zeit")
+            DaylightCard {
+                DaylightSectionHeader(title = "Deine Zeit")
                 Text(
                     text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
                     style = MaterialTheme.typography.bodySmall,
@@ -546,8 +542,8 @@ fun ProfileScreen(
                 )
             }
 
-            DsCard {
-                DsSectionHeader(title = "Lerneinstellungen")
+            DaylightCard {
+                DaylightSectionHeader(title = "Lerneinstellungen")
                 Text(
                     text = "Passe Intensität, Taktung und Medienformate an (§25.2).",
                     style = MaterialTheme.typography.bodySmall,
@@ -650,8 +646,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Lern-Erinnerungen (§31)")
+            DaylightCard {
+                DaylightSectionHeader(title = "Lern-Erinnerungen (§31)")
                 Text(
                     text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
                     style = MaterialTheme.typography.bodySmall,
@@ -760,8 +756,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Themenkontext")
+            DaylightCard {
+                DaylightSectionHeader(title = "Themenkontext")
                 Text(
                     text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
                     style = MaterialTheme.typography.bodySmall,
@@ -784,8 +780,8 @@ fun ProfileScreen(
             }
 
             if (trackScenes.isNotEmpty()) {
-                DsCard {
-                    DsSectionHeader(title = "Szenen: ${selectedTrack.shortLabel}")
+                DaylightCard {
+                    DaylightSectionHeader(title = "Szenen: ${selectedTrack.shortLabel}")
                     Text(
                         text = "Hör die Gespräche an, tippe jedes Wort für die Bedeutung und sprich den Schlusssatz nach.",
                         style = MaterialTheme.typography.bodySmall,
@@ -806,8 +802,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Deine Interessen")
+            DaylightCard {
+                DaylightSectionHeader(title = "Deine Interessen")
                 Text(
                     text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn.",
                     style = MaterialTheme.typography.bodySmall,
@@ -836,8 +832,8 @@ fun ProfileScreen(
                 )
             }
 
-            DsCard {
-                DsSectionHeader(title = "Premium")
+            DaylightCard {
+                DaylightSectionHeader(title = "Premium")
                 Text(
                     text = if (premiumUnlocked) "Premium ist aktiv — vielen Dank!" else
                         "Alle Lektionen und Trainer freischalten.",
@@ -849,8 +845,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Rechtliches")
+            DaylightCard {
+                DaylightSectionHeader(title = "Rechtliches")
                 Text(
                     text = "Datenschutzerklärung, Impressum, Nutzungsbedingungen und Bildnachweise. Hier kannst du auch unangemessene KI-Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
@@ -867,8 +863,8 @@ fun ProfileScreen(
                 AiContentReportDialog(onDismiss = { showAiReportDialog = false })
             }
 
-            DsCard {
-                DsSectionHeader(title = "Datenschutz")
+            DaylightCard {
+                DaylightSectionHeader(title = "Datenschutz")
                 Text(
                     text = "Einstellungen für lokale Speicherung und Sprachaufnahmen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -925,8 +921,8 @@ fun ProfileScreen(
                 }
             }
 
-            DsCard {
-                DsSectionHeader(title = "Daten auf diesem Gerät")
+            DaylightCard {
+                DaylightSectionHeader(title = "Daten auf diesem Gerät")
                 Text(
                     text = "Löscht Lernverlauf, Bewertungen, generierte Inhalte, Aufnahmen, Cache und gespeicherte Interessen von diesem Gerät. Die Aktion kann nicht rückgängig gemacht werden.",
                     style = MaterialTheme.typography.bodySmall,
@@ -945,8 +941,8 @@ fun ProfileScreen(
             // Sources & licences moved to Entdecken (they are content, not settings) and are
             // now tappable there; the static list here could not be opened at all.
 
-            DsCard(modifier = Modifier.testTag("settings_diagnostics")) {
-                DsSectionHeader(title = "Diagnose")
+            DaylightCard(modifier = Modifier.testTag("settings_diagnostics")) {
+                DaylightSectionHeader(title = "Diagnose")
                 Text(
                     text = "Absturzberichte und anonyme Nutzungs-Ereignisse (Trichter: Paywall, Sitzungen, Prüfung) liegen nur auf diesem Gerät. Export erstellt eine Datei zum Teilen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -1233,7 +1229,7 @@ private fun SavedWordsCard(
     // list sits directly on the page as quiet divider-separated rows; the
     // empty state is one short line, not a paragraph.
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        DsSectionHeader(
+        DaylightSectionHeader(
             title = "Mein Wortschatz",
             trailing = {
                 if (savedWords.isNotEmpty()) {
@@ -1276,7 +1272,7 @@ private fun SavedWordsCard(
             )
             groups.forEach { group ->
                 if (grouping != com.example.domain.vocabulary.SavedVocabularyGrouping.NONE) {
-                    DsSectionHeader(
+                    DaylightSectionHeader(
                         title = "${group.labelDe} · ${group.items.size}",
                         modifier = Modifier.padding(top = DsSpace.sm)
                     )
