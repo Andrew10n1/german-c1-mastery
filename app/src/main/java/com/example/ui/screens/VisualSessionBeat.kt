@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -114,8 +115,6 @@ import com.example.ui.components.visuallearning.speakingScaffoldFromPrompt
 import com.example.ui.components.visuallearning.writingStructureFromProductionPrompt
 import com.example.ui.components.visuallearning.writingStructureFromPrompt
 import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.AccentStyle
@@ -364,15 +363,17 @@ fun VisualSessionBeat(
                 // Authentic lesson stage: response + assessed advancement.
                 // Advancement happens ONLY on assessment success — never via
                 // the generic continue below.
-                if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                val authLessonId = beat.authenticLessonId
+                val authStageId = beat.authenticLessonStageId
+                if (authLessonId != null && authStageId != null) {
                     AuthenticStageResponseCard(
                         beat = beat,
                         assessmentState = authenticAssessmentState,
                         pillarColor = pillarColor,
                         onSubmit = { response ->
                             onSubmitAuthenticStage(
-                                beat.authenticLessonId!!,
-                                beat.authenticLessonStageId!!,
+                                authLessonId,
+                                authStageId,
                                 response
                             )
                         },
@@ -429,7 +430,7 @@ private fun VisualBeatBottomAction(
             .fillMaxWidth()
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        DsGlowButton(
+        DaylightPrimaryButton(
             text = "Weiter zum nächsten Schritt",
             onClick = onContinue,
             mood = pillarMood(beat.targetPillar)
@@ -578,7 +579,7 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                DsGlowButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
+                DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = palette.elevatedSurface)
             }
         }
@@ -631,7 +632,7 @@ internal fun renderVisualLessonBeat(
                     }
                 }
             }
-            DsGlowButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
+            DaylightPrimaryButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
         }
         }
         pilotStageVocab()
@@ -900,7 +901,7 @@ internal fun renderVisualLessonBeat(
                     onFreeResponse = onListeningFreeResponse
                 )
             }
-            DsGlowButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
+            DaylightPrimaryButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
         }
         }
         pilotStageListening()
@@ -926,6 +927,7 @@ internal fun renderVisualLessonBeat(
                 }
             }
             video?.let {
+                DaylightNightScope {
                 com.example.ui.components.VideoLearningPlayer(
                     resourceUrl = it.url,
                     title = it.title,
@@ -935,6 +937,7 @@ internal fun renderVisualLessonBeat(
                     onOpenOriginal = { uriHandler.openUri(it.url) },
                     modifier = Modifier.fillMaxWidth()
                 )
+                }
             }
             if (video != null && video.quiz.isNotEmpty()) {
                 PilotMediaQuizCard(
@@ -945,7 +948,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
             }
-            DsGlowButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
+            DaylightPrimaryButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
         }
         }
         pilotStageVideo()
@@ -985,7 +988,7 @@ internal fun renderVisualLessonBeat(
                     visualTestTag = "pilot_recall_visual_summary"
                 )
             }
-            DsGlowButton(text = "Einheit abschließen", onClick = {
+            DaylightPrimaryButton(text = "Einheit abschließen", onClick = {
                 unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
                 onComplete()
             }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
@@ -1038,7 +1041,7 @@ internal fun renderVisualLessonBeat(
                             },
                             footer = {
                                 if (selected != null) {
-                                    DsGlowButton(
+                                    DaylightPrimaryButton(
                                         text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
                                         onClick = {
                                             if (taskIndex < passage.comprehensionTasks.lastIndex) {
@@ -1090,7 +1093,7 @@ internal fun renderVisualLessonBeat(
                         }
                     }
                 }
-                if (!retrievalMode) DsGlowButton(
+                if (!retrievalMode) DaylightPrimaryButton(
                     text = "Abruffragen starten",
                     onClick = { retrievalMode = true; showText = false },
                     mood = pillarMood(beat.targetPillar)
@@ -1470,7 +1473,7 @@ internal fun renderVisualProductionBeat(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
                 if (!atRoundCap) {
-                DsGlowButton(
+                DaylightPrimaryButton(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
@@ -1616,7 +1619,7 @@ internal fun renderVisualProductionBeat(
                         )
 
                         if (!rewriteMode) {
-                            DsGlowButton(
+                            DaylightPrimaryButton(
                                 text = "Jetzt eigenständig überarbeiten",
                                 onClick = {
                                     // Save the first draft before independent revision (§17 REFINE → REWRITE).
@@ -1641,7 +1644,7 @@ internal fun renderVisualProductionBeat(
                                 mood = pillarMood(beat.targetPillar)
                             )
                         } else {
-                            DsGlowButton(
+                            DaylightPrimaryButton(
                                 text = "Schreibzyklus abschließen",
                                 onClick = {
                                     onSaveWritingSubmission(
@@ -1773,12 +1776,13 @@ internal fun renderVisualProductionBeat(
             // carries a discussion topic; turns and progress come from the
             // discussion feature state (empty until the learner contributes,
             // so the map shows the curated topic with an honest empty note).
+            val discussionTopic = beat.discussionTopic
             if (beat.visualSupport == VisualSupportKind.DISCUSSION_MAP &&
-                beat.discussionTopic != null
+                discussionTopic != null
             ) {
                 DiscussionMapCard(
                     data = discussionMapFromTopic(
-                        topic = beat.discussionTopic!!,
+                        topic = discussionTopic,
                         turns = emptyList(),
                         progress = com.example.domain.engine.DiscussionProgress.EMPTY
                     )
@@ -1835,30 +1839,42 @@ internal fun SituationAssessmentResult(
     pillarColor: Color,
     onComplete: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
     val result = (state as? SituationEvalUiState.Success)?.feedback ?: return
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md), modifier = Modifier.fillMaxWidth()) {
-        Text("DEIN FEEDBACK", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-        Text("Bewertung: " + result.scorePercent + "/100", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
-        if (result.registerVerdict.isNotBlank()) Text(result.registerVerdict, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+    val ivory = com.example.ui.ds.DaylightColors.Ivory
+    val label = com.example.ui.ds.DaylightLabel
+    val body = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f)
+    Column(
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
+        modifier = Modifier
+            .fillMaxWidth()
+            .daylightGlassSurface(28.dp)
+            .padding(DsSpace.lg)
+    ) {
+        Text("DEIN FEEDBACK", style = label, color = ivory.copy(alpha = 0.85f))
+        Text(
+            result.scorePercent.toString() + " / 100",
+            style = com.example.ui.ds.daylightHero(56.sp),
+            color = ivory
+        )
+        if (result.registerVerdict.isNotBlank()) Text(result.registerVerdict, style = body, color = ivory)
         if (result.dimensionScores.isNotEmpty()) {
             result.dimensionScores.forEach { (name, score) ->
-                Text(name + ": " + score + "/100", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                Text(name + ": " + score + " / 100", style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp), color = ivory.copy(alpha = 0.7f))
             }
         }
         if (result.strengthsDe.isNotBlank()) {
-            Text("DAS GELANG DIR", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-            Text(result.strengthsDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("DAS GELANG DIR", style = label, color = ivory.copy(alpha = 0.85f))
+            Text(result.strengthsDe, style = body, color = ivory)
         }
         if (result.upgradedResponseDe.isNotBlank()) {
-            Text("C1-FORMULIERUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-            Text(result.upgradedResponseDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("C1-FORMULIERUNG", style = label, color = ivory.copy(alpha = 0.85f))
+            Text(result.upgradedResponseDe, style = com.example.ui.ds.daylightSerif(18.sp, italic = true, lineHeightEm = 1.25f), color = ivory)
         }
         if (result.keyTakeawayDe.isNotBlank()) {
-            Text("DAS NIMMST DU MIT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-            Text(result.keyTakeawayDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            Text("DAS NIMMST DU MIT", style = label, color = ivory.copy(alpha = 0.85f))
+            Text(result.keyTakeawayDe, style = body, color = ivory)
         }
-        DsGlowButton(text = "Weiter", onClick = onComplete, mood = DsMood.PRIMARY, testTag = "situation_complete_btn")
+        DaylightPrimaryButton(text = "Weiter", onClick = onComplete, testTag = "situation_complete_btn")
     }
 }
 

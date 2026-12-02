@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -20,20 +21,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 
@@ -47,82 +49,92 @@ import androidx.compose.ui.semantics.selected
 internal fun ExploreHero(
     isLoading: Boolean,
     onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    searchOpen: Boolean = false,
+    searchQuery: String = "",
+    onToggleSearch: () -> Unit = {},
+    onSearchQuery: (String) -> Unit = {}
 ) {
-    val palette = LocalVibePalette.current
-    val obsidian = palette.imprintStageBg
+    // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
+    // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
+    val ivory = DaylightColors.Ivory
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(520.dp)
-            .clip(RoundedCornerShape(0.dp))
-            .background(obsidian)
+            .height(170.dp)
+            .background(DaylightColors.Night)
     ) {
-        Image(
-            painter = painterResource(R.drawable.photo_disc_blackforest),
-            contentDescription = "Schwarzwald, Nationalpark",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = com.example.ui.ds.DaylightPlaces.berlin,
+            focusY = 0.45f,
+            wash = listOf(0f to Color(0xFF2A1A5A), 1f to Color(0xFF8A3E7A)),
+            scrim = listOf(
+                0f to Color(0xFF14123A).copy(alpha = 0.55f),
+                0.6f to Color(0xFF1A1030).copy(alpha = 0.55f),
+                1f to Color(0xFF0A0814).copy(alpha = 0.95f)
+            ),
+            modifier = Modifier.matchParentSize()
         )
         Box(
-            modifier = Modifier.fillMaxSize().background(
+            modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
-                    0f to obsidian.copy(alpha = 0.35f),
-                    0.38f to obsidian.copy(alpha = 0.18f),
-                    0.68f to obsidian.copy(alpha = 0.58f),
-                    1f to obsidian.copy(alpha = 0.98f)
+                    0f to Color(0xFF14123A),
+                    0.6f to Color(0xFF2A1840),
+                    1f to Color(0xFF0A0814)
+                )
+            )
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.radialGradient(
+                    colors = listOf(Color(0xFF8A3E7A).copy(alpha = 0.55f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
+                    radius = 900f
                 )
             )
         )
         Text(
-            text = "Ä",
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontFamily = SpectralReadingFamily,
-                fontWeight = FontWeight.SemiBold
-            ),
-            color = palette.goldAccent,
-            modifier = Modifier.align(Alignment.TopStart).padding(horizontal = 22.dp, vertical = 16.dp)
+            text = "ENTDECKEN",
+            style = DaylightLabel,
+            color = ivory,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = if (isLoading) "AKTUALISIERT …" else "NEUE GESCHICHTEN",
-            style = DsKickerStyle,
-            color = palette.imprintStageText,
+            text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .align(Alignment.TopEnd)
+                .padding(end = 6.dp, top = 38.dp)
                 .heightIn(min = 48.dp)
-                .clickable(enabled = !isLoading, role = Role.Button, onClick = onRefresh)
-                .padding(horizontal = 22.dp, vertical = 16.dp)
+                .clickable(role = Role.Button, onClick = onToggleSearch)
+                .testTag("explore_search_toggle")
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         )
-        Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 26.dp, vertical = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text("SONARE  /  EDITION 01", style = DsKickerStyle, color = palette.goldAccent)
-            Text("ENTDECKEN", style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 3.sp), color = palette.imprintStageSubtext)
-            Text(
-                text = "Geschichten,\nMenschen, Perspektiven.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = 44.sp
-                ),
-                color = palette.imprintStageText
-            )
-            Text(
-                text = "Foto: Smilla Heckel · CC BY-SA 4.0",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                color = palette.imprintStageSubtext
-            )
-        }
+        Text(
+            text = "Neu heute",
+            style = daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 22.dp, top = 70.dp)
+        )
     }
 }
 
 // Only use a photograph where its subject has a defensible relation to the tag.
 // Other tags deliberately use a typographic tile rather than a random image/credit.
 private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
-    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0"),
+    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0 · bearbeitet"),
     "NEWS" to (R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0"),
     "NATIVE_GERMAN" to (R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0")
+)
+
+private val TopicFallbackPhotos: List<Int> = listOf(
+    R.drawable.photo_disc_quedlinburg,
+    R.drawable.photo_listen_speicherstadt,
+    R.drawable.photo_write_hall
 )
 
 /** Photographic topic worlds. [topics] are (tag, German label) pairs from the feed. */
@@ -136,26 +148,29 @@ internal fun ExploreTopicStrip(
     if (topics.isEmpty()) return
     val palette = LocalVibePalette.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("THEMENWELTEN", style = DsKickerStyle, color = palette.textSecondary)
+        Text("THEMENWELTEN", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(topics) { (tag, label) ->
                 val i = topics.indexOf(tag to label).coerceAtLeast(0)
                 val photo = TopicPhotos[tag]
+                // Tags without a defensible subject photo still get a real photograph
+                // (no black tiles); the credit line is only shown for the mapped ones.
+                val fallbackRes = TopicFallbackPhotos[i % TopicFallbackPhotos.size]
                 val on = selected == tag
                 Box(
                     modifier = Modifier
                         .width(if (i % 2 == 0) 170.dp else 140.dp)
                         .height(if (i % 2 == 0) 220.dp else 190.dp)
                         .padding(top = if (i % 2 == 0) 0.dp else 30.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(24.dp))
                         .clickable(role = Role.Button) { onPick(tag) }
                         .semantics { this.selected = on }
                         .testTag("explore_topic_$tag")
-                        .background(Color(0xFF282725))
+                        .background(DaylightColors.Night)
                 ) {
-                    if (photo != null) {
+                    run {
                         Image(
-                            painter = painterResource(photo.first),
+                            painter = painterResource(photo?.first ?: fallbackRes),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
@@ -164,33 +179,36 @@ internal fun ExploreTopicStrip(
                     Box(
                         modifier = Modifier.fillMaxSize().background(
                             Brush.verticalGradient(
-                                0f to Color(0x22121010),
-                                0.48f to Color(if (on) 0x66705A2C else 0x22302F2B),
-                                1f to Color(if (on) 0xF2705A2C else 0xE6121010)
+                                0f to DaylightColors.Night.copy(alpha = 0.10f),
+                                0.48f to DaylightColors.Night.copy(alpha = 0.25f),
+                                1f to DaylightColors.Night.copy(alpha = 0.92f)
                             )
                         )
                     )
-                    Column(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+                    if (on) {
+                        Box(
+                            modifier = Modifier.fillMaxSize()
+                                .border(2.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
+                        )
+                    }
+                    Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
                         Text(
                             text = "THEMA  /  ${(i + 1).toString().padStart(2, '0')}",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                            color = Color(0xFFD2A452)
+                            style = DaylightLabel,
+                            color = DaylightColors.Ivory.copy(alpha = 0.8f)
                         )
                         Text(
                             text = label,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontFamily = SpectralReadingFamily,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = Color(0xFFF7F1E6),
+                            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                            color = DaylightColors.Ivory,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (photo != null) {
                             Text(
                                 text = photo.second,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
-                                color = Color(0xB3F7F1E6),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                                 maxLines = 1
                             )
                         }
@@ -199,4 +217,36 @@ internal fun ExploreTopicStrip(
             }
         }
     }
+}
+
+/** Search field shown under the masthead while SUCHE is open. Filters the feed live. */
+@Composable
+internal fun ExploreSearchField(
+    query: String,
+    onQuery: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    androidx.compose.foundation.text.BasicTextField(
+        value = query,
+        onValueChange = onQuery,
+        singleLine = true,
+        textStyle = com.example.ui.ds.daylightSerif(20.sp, italic = true).copy(color = DaylightColors.Ivory),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(DaylightColors.Ivory),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .background(DaylightColors.Night, androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+            .padding(horizontal = 18.dp, vertical = 12.dp)
+            .testTag("explore_search_field"),
+        decorationBox = { inner ->
+            if (query.isEmpty()) {
+                Text(
+                    text = "Titel, Quelle oder Thema",
+                    style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
+                    color = DaylightColors.Ivory.copy(alpha = 0.5f)
+                )
+            }
+            inner()
+        }
+    )
 }

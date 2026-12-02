@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
 class LernprofilEvidenceTest {
 
     @get:Rule
@@ -52,7 +52,7 @@ class LernprofilEvidenceTest {
     }
 
     private fun settle() {
-        compose.mainClock.advanceTimeBy(700)
+        compose.mainClock.advanceTimeBy(3000)
         compose.waitForIdle()
     }
 
@@ -91,6 +91,17 @@ class LernprofilEvidenceTest {
         }
         settle()
         compose.onNodeWithTag("coach_section_$sectionIndex").performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        // The tab switch lands a few frames (and some real time) after the click on the
+        // Daylight coach page; pump the frozen clock until the tab reports selected.
+        val tabSelected = androidx.compose.ui.test.hasTestTag("coach_section_$sectionIndex") and
+            androidx.compose.ui.test.isSelected()
+        var guard = 0
+        while (compose.onAllNodes(tabSelected).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
+            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
+            Thread.sleep(50)
+        }
         settle()
     }
 

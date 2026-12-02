@@ -1,0 +1,60 @@
+import re, subprocess, time, os, sys
+# Evidence-only walk of the daily session: tap the Heute start button, then advance
+# step by step, screenshot + UI dump every step. Never asserts, never fails the job.
+os.makedirs('emulator-shots', exist_ok=True)
+log = open('emulator-shots/session_log.txt', 'a')
+def sh(cmd, timeout=40):
+    try:
+        return subprocess.run(cmd, shell=True, timeout=timeout, capture_output=True, text=True)
+    except Exception as e:
+        log.write('ERR %s %s\n' % (cmd, e)); return None
+def shot(name):
+    sh('adb exec-out screencap -p > emulator-shots/%s.png' % name, 40)
+def dump(name):
+    sh('adb shell uiautomator dump /sdcard/s.xml', 40)
+    sh('adb pull /sdcard/s.xml emulator-shots/%s.xml' % name, 20)
+    try:
+        return open('emulator-shots/%s.xml' % name, encoding='utf-8').read()
+    except Exception:
+        return ''
+def nodes(xml):
+    out = []
+    for tag in re.findall(r'<node[^>]*/?>', xml):
+        t = re.search(r'text="([^"]*)"', tag); d = re.search(r'content-desc="([^"]*)"', tag)
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        lab = (t.group(1) if t and t.group(1) else (d.group(1) if d else ''))
+        if lab and b:
+            out.append((lab, (int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2))
+    return out
+def tap_first(xml, needles, ymax=2330):
+    ns = nodes(xml)
+    for needle in needles:
+        for lab, x, y in ns:
+            if needle.lower() in lab.lower() and y < ymax:
+                sh('adb shell input tap %d %d' % (x, y), 20)
+                log.write('tap [%s] "%s" at %d,%d\n' % (needle, lab[:60], x, y)); log.flush()
+                return True
+    return False
+xml = dump('sess_00_home')
+if not tap_first(xml, ['Jetzt eintauchen']):
+    log.write('FAIL: start button not found\n'); sys.exit(0)
+time.sleep(14)
+last = ''
+CAND = ['Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
+        'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
+for i in range(1, 19):
+    n = '%02d' % i
+    shot('sess_%s' % n)
+    xml = dump('sess_%s_ui' % n)
+    texts = ' | '.join(l for l, _, _ in nodes(xml))[:400]
+    log.write('step %s: %s\n' % (n, texts)); log.flush()
+    if texts == last:
+        sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(3)
+        shot('sess_%s_scrolled' % n)
+        xml = dump('sess_%s_ui2' % n)
+    last = texts
+    if not tap_first(xml, CAND):
+        # try first selectable option, then continue
+        if not tap_first(xml, ['Option', 'A)', 'B)', 'Richtig', 'Falsch']):
+            log.write('no candidate at step %s, stop\n' % n); break
+    time.sleep(8)

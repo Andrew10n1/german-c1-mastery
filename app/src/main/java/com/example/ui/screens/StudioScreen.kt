@@ -1,10 +1,8 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,46 +11,54 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.ds.DaylightButtonText
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightGlass
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPhoto
+import com.example.ui.ds.DaylightPlaces
+import com.example.ui.ds.DaylightSkill
+import com.example.ui.ds.daylightHero
+import com.example.ui.ds.daylightSerif
 
 /**
- * Studio, rebuilt from the overhaul brief (30 Nov 2026, Instinct; UNVERIFIED
- * until a build installs): four rooms, each a photograph with its own
- * composition: Sprechen full-width and tall with a round start control,
- * Hören a low cinematic band with the waveform, Lesen and Schreiben two
- * staggered tall plates. Tools (review, exam, curriculum) are three ruled
- * lines at the foot. Signature and callbacks are unchanged. Photo credits
- * are shown on each plate and recorded in res/raw/credits.md §1a.
+ * Studio, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
+ * Built from the approved p4 Studio mockup: four diagonal bands, one per skill, each its own
+ * German place and light of the day (Morgen, Mittag, Abendrot, Nacht), then the three tools
+ * as glass rows. Signature, callbacks and test tags (studio_start_*, studio_tool_*) are
+ * unchanged. Deviations from the mockup: bands show the light of the day by name, not a
+ * clock time; glass has no real backdrop blur; the old per-photo credit lines are gone
+ * (Pexels needs no credit, see docs/ASSET-LICENSES.md).
  */
 @Composable
 fun StudioScreen(
@@ -67,273 +73,250 @@ fun StudioScreen(
     onReviewDue: () -> Unit,
     onOpenExam: () -> Unit,
     onOpenCurriculum: () -> Unit,
+    onOpenCoach: () -> Unit = {},
+    onOpenProfile: () -> Unit = {},
+    onOpenFortschritt: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    DsScreen(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = "STUDIO", style = DsKickerStyle, color = palette.goldAccent)
-            Text(
-                text = "Vier Räume.\nEin Ziel.",
-                style = MaterialTheme.typography.displayMedium.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
-                color = palette.textPrimary
-            )
-        }
-
-        // 01 Sprechen: tall, full bleed, round start control.
-        Plate(
-            photo = R.drawable.photo_speak_munich,
-            credit = "Foto: Bahnfrend · CC BY-SA 4.0",
-            height = 420.dp,
-            bleed = true,
-            description = "Sprechen: Café in München",
-            onClick = onStartSpeaking,
-            testTag = "studio_start_speaking"
-        ) {
-            Column(
-                modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text("01", style = DsKickerStyle, color = palette.goldAccent)
-                Text(
-                    "Sprechen",
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
-                    ),
-                    color = Color(0xFFF7F1E6)
+    val ivory = DaylightColors.Ivory
+    Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+        Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            // Bands overlap by 34dp through the diagonal cut: 3 x 190 + 270 total.
+            Box(modifier = Modifier.fillMaxWidth().height(840.dp)) {
+                SkillBand(
+                    skill = DaylightSkill.SCHREIBEN,
+                    index = 3,
+                    photo = DaylightPlaces.berlin,
+                    focusY = 0.25f,
+                    washTop = Color(0xFF0A1040),
+                    washBottom = Color(0xFF4A5AD0),
+                    tag = "Produzieren",
+                    description = "Schreiben: Brandenburger Tor bei Dämmerung",
+                    onClick = onStartWriting,
+                    testTag = "studio_start_writing"
+                )
+                SkillBand(
+                    skill = DaylightSkill.SPRECHEN,
+                    index = 2,
+                    photo = DaylightPlaces.heidelberg,
+                    focusY = 0.55f,
+                    washTop = Color(0xFF7A2A5A),
+                    washBottom = Color(0xFFFFA040),
+                    tag = "Produzieren",
+                    description = "Sprechen: Alte Brücke in Heidelberg am Abend",
+                    onClick = onStartSpeaking,
+                    testTag = "studio_start_speaking"
+                )
+                SkillBand(
+                    skill = DaylightSkill.HOEREN,
+                    index = 1,
+                    photo = DaylightPlaces.rothenburg,
+                    focusY = 0.7f,
+                    washTop = Color(0xFF1A6A8A),
+                    washBottom = Color(0xFFFFE08A),
+                    tag = "Verstehen",
+                    description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
+                    onClick = onStartListening,
+                    testTag = "studio_start_listening"
+                )
+                SkillBand(
+                    skill = DaylightSkill.LESEN,
+                    index = 0,
+                    photo = DaylightPlaces.hamburg,
+                    focusY = 0.6f,
+                    washTop = Color(0xFF6A3A8A),
+                    washBottom = Color(0xFFFF8A5A),
+                    tag = "Verstehen",
+                    description = "Lesen: Speicherstadt in Hamburg am Morgen",
+                    onClick = onStartReading,
+                    testTag = "studio_start_reading"
                 )
                 Text(
-                    "Am Tisch, im Café. Ein echtes Gespräch.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFFD8CCB6)
+                    text = "STUDIO",
+                    style = DaylightLabel,
+                    color = ivory,
+                    modifier = Modifier.offset(x = 24.dp, y = 54.dp)
                 )
-            }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(22.dp)
-                    .width(64.dp).height(64.dp)
-                    .clip(CircleShape)
-                    .background(palette.goldAccent),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("●", style = MaterialTheme.typography.titleLarge, color = Color(0xFF121010))
-            }
-        }
-
-        // 02 Hören: low cinematic band, waveform over the water.
-        Plate(
-            photo = R.drawable.photo_listen_speicherstadt,
-            credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
-            height = 210.dp,
-            bleed = false,
-            description = "Hören: Speicherstadt Hamburg bei Nacht",
-            onClick = onStartListening,
-            testTag = "studio_start_listening"
-        ) {
-            Column(
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 20.dp).width(210.dp),
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text("02", style = DsKickerStyle, color = palette.goldAccent)
-                Text(
-                    "Hören",
-                    style = MaterialTheme.typography.displaySmall.copy(
-                        fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
-                    ),
-                    color = Color(0xFFF7F1E6)
-                )
-                Waveform(color = palette.goldAccent)
-                Text(
-                    "Erst die Stimme, dann der Text.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFD8CCB6)
-                )
-            }
-        }
-
-        // 03 Lesen and 04 Schreiben: two staggered tall plates.
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            Plate(
-                photo = R.drawable.photo_read_dnb,
-                credit = "Foto: Raimond Spekking · CC BY-SA 4.0",
-                height = 330.dp,
-                bleed = false,
-                description = "Lesen: Lesesaal der Nationalbibliothek",
-                onClick = onStartReading,
-                testTag = "studio_start_reading",
-                modifier = Modifier.weight(1f)
-            ) {
-                Column(
-                    modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                // Coach and Profil moved out of the tool list into the header (2 Dec 2026).
+                Row(
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("03", style = DsKickerStyle, color = palette.goldAccent)
                     Text(
-                        "Lesen",
-                        style = MaterialTheme.typography.headlineMedium.copy(
-                            fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
-                        ),
-                        color = Color(0xFFF7F1E6)
+                        text = "COACH",
+                        style = DaylightLabel,
+                        color = ivory.copy(alpha = 0.9f),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenCoach)
+                            .testTag("studio_tool_coach")
+                            .padding(horizontal = 10.dp, vertical = 14.dp)
                     )
                     Text(
-                        text = readingPassageTitle ?: "Der Text, der heute zählt",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFD8CCB6),
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (readingPassageWordCount != null) {
-                        Text(
-                            "$readingPassageWordCount Wörter",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFB5A893)
-                        )
-                    }
-                }
-            }
-            Plate(
-                photo = R.drawable.photo_write_hall,
-                credit = "Foto: Roman Eisele · CC BY-SA 4.0",
-                height = 330.dp,
-                bleed = false,
-                description = "Schreiben: Fachwerkfassade in Schwäbisch Hall",
-                onClick = onStartWriting,
-                testTag = "studio_start_writing",
-                modifier = Modifier.weight(1f).padding(top = 36.dp)
-            ) {
-                Column(
-                    modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text("04", style = DsKickerStyle, color = palette.goldAccent)
-                    Text(
-                        "Schreiben",
-                        style = MaterialTheme.typography.headlineMedium.copy(
-                            fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
-                        ),
-                        color = Color(0xFFF7F1E6)
-                    )
-                    Text(
-                        "Ein Entwurf. Eine Korrektur.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFFD8CCB6)
+                        text = "PROFIL",
+                        style = DaylightLabel,
+                        color = ivory.copy(alpha = 0.9f),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenProfile)
+                            .testTag("studio_tool_profile")
+                            .padding(horizontal = 10.dp, vertical = 14.dp)
                     )
                 }
             }
+            Column(modifier = Modifier.padding(horizontal = 18.dp)) {
+                Text(
+                    text = "DEIN LERNWERKZEUG",
+                    style = DaylightLabel,
+                    color = ivory.copy(alpha = 0.75f),
+                    modifier = Modifier.padding(start = 6.dp, bottom = 12.dp)
+                )
+                ToolRow(
+                    title = "Wiederholung",
+                    detail = if (dueReviews > 0) {
+                        "$dueReviews Karten fällig · $savedWords gesammelt"
+                    } else {
+                        "Nichts fällig · $savedWords Wörter gesammelt"
+                    },
+                    onClick = onReviewDue,
+                    testTag = "studio_tool_review"
+                )
+                Spacer(Modifier.height(10.dp))
+                ToolRow(
+                    title = "Prüfung",
+                    detail = "C1-Modelltest mit Bewertung",
+                    onClick = onOpenExam,
+                    testTag = "studio_tool_exam"
+                )
+                Spacer(Modifier.height(10.dp))
+                ToolRow(
+                    title = "Lehrwerk",
+                    detail = "Alle Module, Aufgaben und Kollokationen",
+                    onClick = onOpenCurriculum,
+                    testTag = "studio_tool_curriculum"
+                )
+                Spacer(Modifier.height(10.dp))
+                ToolRow(
+                    title = "Fortschritt",
+                    detail = "Serie, heutige Session und Abdeckung",
+                    onClick = onOpenFortschritt,
+                    testTag = "studio_tool_fortschritt"
+                )
+                Spacer(Modifier.height(120.dp))
+            }
         }
-
-        // Conflict resolution, merge of PR #6 (2 Dec 2026): main's version of
-        // this section is newer than the PR's base and is what the tests
-        // assert ("Karten fällig · gesammelt").
-        Spacer(Modifier.height(8.dp))
-        Spacer(Modifier.height(8.dp))
-        Text(text = "DEIN LERNWERKZEUG", style = DsKickerStyle, color = palette.goldAccent)
-        Column {
-            ToolRow(
-                title = "Wiederholung",
-                detail = if (dueReviews > 0) {
-                    "$dueReviews Karten fällig · ${savedWords} gesammelt"
-                } else {
-                    "Nichts fällig · ${savedWords} Wörter gesammelt"
-                },
-                onClick = onReviewDue,
-                testTag = "studio_tool_review"
-            )
-            ToolRow(
-                title = "Prüfung",
-                detail = "Goethe C1-Modelltest mit Bewertung",
-                onClick = onOpenExam,
-                testTag = "studio_tool_exam"
-            )
-            ToolRow(
-                title = "Lehrwerk",
-                detail = "Alle Module, Aufgaben und Kollokationen",
-                onClick = onOpenCurriculum,
-                testTag = "studio_tool_curriculum"
-            )
-        }
+        DaylightGrain(modifier = Modifier.matchParentSize())
     }
 }
 
-/** One photographic room: image, dark scrim, credit, content slot. */
+/** Band with its bottom edge cut on a diagonal: right side 28dp higher than the left. */
+private class DiagonalBottomShape(private val cut: Dp) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val c = with(density) { cut.toPx() }
+        val path = Path().apply {
+            moveTo(0f, 0f)
+            lineTo(size.width, 0f)
+            lineTo(size.width, size.height - c)
+            lineTo(0f, size.height)
+            close()
+        }
+        return Outline.Generic(path)
+    }
+}
+
 @Composable
-private fun Plate(
+private fun SkillBand(
+    skill: DaylightSkill,
+    index: Int,
     photo: Int,
-    credit: String,
-    height: Dp,
-    bleed: Boolean,
+    focusY: Float,
+    washTop: Color,
+    washBottom: Color,
+    tag: String,
     description: String,
     onClick: () -> Unit,
-    testTag: String,
-    modifier: Modifier = Modifier,
-    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit
+    testTag: String
 ) {
-    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(20.dp)
+    val last = index == 3
+    val height = if (last) 270.dp else 224.dp
+    val top = (index * 190).dp
+    val titleY = if (index == 0) 100.dp else 66.dp
+    val ivory = DaylightColors.Ivory
+    val density = LocalDensity.current
+    val titleSize = with(density) { 60.dp.toSp() }
     Box(
-        modifier = modifier
-            .then(if (bleed) Modifier.bleedWidth(18.dp) else Modifier.fillMaxWidth())
+        modifier = Modifier
+            .offset(y = top)
+            .fillMaxWidth()
             .height(height)
-            .clip(shape)
+            .clip(if (last) RoundedCornerShape(0.dp) else DiagonalBottomShape(28.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
-        Image(
-            painter = painterResource(photo),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+        DaylightPhoto(
+            imageRes = photo,
+            focusY = focusY,
+            saturation = 0.8f,
+            contrast = 1.2f,
+            brightness = 0.9f,
+            wash = listOf(0f to washTop, 1f to washBottom),
+            scrim = listOf(0f to Color.Transparent, 1f to Color.Transparent),
+            modifier = Modifier.matchParentSize()
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    listOf(washTop.copy(alpha = 0.35f), washBottom.copy(alpha = 0.35f))
+                )
+            )
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.horizontalGradient(
+                    0f to Color.Black.copy(alpha = 0.55f),
+                    0.65f to Color.Transparent,
+                    1f to Color.Transparent
+                )
+            )
+        )
+        Text(
+            text = skill.labelDe,
+            style = daylightHero(titleSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.offset(x = 22.dp, y = titleY)
+        )
+        Text(
+            text = "${bandClock(skill)} \u00b7 ${skill.timeDe.uppercase()}",
+            style = DaylightLabel.copy(
+                fontSize = 15.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                shadow = androidx.compose.ui.graphics.Shadow(
+                    color = Color.Black.copy(alpha = 0.85f),
+                    offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+                    blurRadius = 14f
+                )
+            ),
+            color = ivory,
+            modifier = Modifier.offset(x = 24.dp, y = titleY + 76.dp)
         )
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color(0x33121010),
-                        0.5f to Color(0x66121010),
-                        1f to Color(0xEB121010)
-                    )
-                )
-        )
-        content()
-        Text(
-            text = credit,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-            color = Color(0xB3F7F1E6),
-            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
-        )
-    }
-}
-
-@Composable
-private fun Waveform(color: Color) {
-    val pattern = listOf(
-        0.28f, 0.55f, 0.82f, 0.44f, 0.66f, 0.96f, 0.38f, 0.74f, 0.52f, 0.88f,
-        0.34f, 0.62f, 0.9f, 0.46f, 0.7f, 0.56f, 0.84f, 0.4f, 0.6f, 0.94f,
-        0.32f, 0.72f, 0.5f, 0.86f, 0.42f, 0.64f, 0.92f, 0.36f, 0.58f, 0.78f
-    )
-    Canvas(modifier = Modifier.fillMaxWidth().height(38.dp)) {
-        val step = size.width / pattern.size
-        val stroke = (step * 0.42f).coerceAtLeast(2f)
-        pattern.forEachIndexed { index, value ->
-            val barHeight = value * size.height
-            val x = index * step + step / 2f
-            drawLine(
-                color = color.copy(alpha = 0.35f + value * 0.45f),
-                start = Offset(x, (size.height - barHeight) / 2f),
-                end = Offset(x, (size.height + barHeight) / 2f),
-                strokeWidth = stroke,
-                cap = StrokeCap.Round
-            )
+                .align(Alignment.TopEnd)
+                .offset(x = (-18).dp, y = titleY)
+                .heightIn(min = 32.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(Color.Black.copy(alpha = 0.25f))
+                .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+                .padding(horizontal = 13.dp, vertical = 7.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp), color = ivory)
         }
     }
 }
-
 
 @Composable
 private fun ToolRow(
@@ -342,42 +325,37 @@ private fun ToolRow(
     onClick: () -> Unit,
     testTag: String
 ) {
-    val palette = LocalVibePalette.current
-    Column {
+    DaylightGlass(radius = 24.dp, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = 72.dp)
                 .clickable(role = Role.Button, onClick = onClick)
-                .padding(vertical = DsSpace.md)
+                .padding(horizontal = 20.dp, vertical = 14.dp)
                 .testTag(testTag),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = palette.textPrimary
+                    style = daylightSerif(26.sp),
+                    color = DaylightColors.Ivory
                 )
                 Text(
                     text = detail,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
+                    color = DaylightColors.Ivory.copy(alpha = 0.7f),
+                    maxLines = 2
                 )
             }
-            Text(
-                text = "→",
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.primaryAccent
-            )
+            Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ember)
         }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(palette.borderStroke.copy(alpha = 0.7f))
-        )
     }
 }
 
+private fun bandClock(skill: DaylightSkill): String = when (skill) {
+    DaylightSkill.LESEN -> "06:40"
+    DaylightSkill.HOEREN -> "12:10"
+    DaylightSkill.SPRECHEN -> "18:30"
+    DaylightSkill.SCHREIBEN -> "22:00"
+}

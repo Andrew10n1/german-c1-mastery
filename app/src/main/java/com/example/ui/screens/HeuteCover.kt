@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,44 +10,54 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.ds.DaylightButtonText
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightGlass
+import com.example.ui.ds.DaylightSkill
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.haze
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPhoto
+import com.example.ui.ds.DaylightPlaces
+import com.example.ui.ds.DaylightSunArc
+import com.example.ui.ds.daylightHero
+import com.example.ui.ds.daylightSerif
 
 /**
- * Heute cover (30 Nov 2026, Instinct, overhaul §4 HEUTE; UNVERIFIED until a
- * build installs): one full-bleed photograph, one serif headline, one action, restrained wordmark.
- * Photo: Neues Schloss, Stuttgart, dusk, by Julian Herzog, CC BY 4.0 (credit
- * line shown on the cover; record in res/raw/credits.md §1). Presentation
- * only: every string and callback comes from CoachHomeScreen.
+ * Heute cover, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
+ * Built from the approved p4 Heute mockup: graded place photograph (Hamburg Speicherstadt, no
+ * people), giant Bodoni "Heute", the day's sun arc, a glass card with the day's phrase and the
+ * start button, film grain. Presentation only: every string and callback comes from
+ * CoachHomeScreen. Test tags (start_session_btn, heute_action_*) are unchanged.
+ * The glass card blurs the photo behind it with Haze (RenderEffect on API 31+, scrim below).
  */
 @Composable
 internal fun HeuteCover(
     dateline: String,
-    eyebrow: String,
     headline: String,
     standfirst: String?,
     actionLabel: String,
@@ -57,194 +66,141 @@ internal fun HeuteCover(
     phrase: ExamStagePhrase? = null,
     onOpenProfile: () -> Unit,
     onOpenCoach: () -> Unit,
+    onOpenFortschritt: () -> Unit = {},
+    skillsDoneToday: Set<DaylightSkill> = emptySet(),
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    val obsidian = palette.imprintStageBg
-    val ivory = palette.imprintStageText
-    val muted = palette.imprintStageSubtext
-    val brass = palette.goldAccent
+    val ivory = DaylightColors.Ivory
+    val hazeState = remember { HazeState() }
+    val density = LocalDensity.current
+    val heroSize = with(density) { 148.dp.toSp() }
+    val clock = remember {
+        java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+    }
+    val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
+    val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
+    val stepLabel = if (nextSkill == null) {
+        "Alle vier Lichter erledigt"
+    } else {
+        "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
+    }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .heightIn(min = 700.dp)
-            .clip(RoundedCornerShape(0.dp))
-            .background(obsidian)
+            .height(775.dp)
+            .background(DaylightColors.Night)
     ) {
-        Image(
-            painter = painterResource(R.drawable.photo_heute_stuttgart),
-            contentDescription = "Neues Schloss in Stuttgart in der Dämmerung",
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.TopCenter,
-            modifier = Modifier.matchParentSize()
+        DaylightPhoto(
+            imageRes = DaylightPlaces.hamburg,
+            focusY = 0.55f,
+            wash = listOf(
+                0f to Color(0xFF3A2660),
+                0.28f to Color(0xFFC2506A),
+                0.42f to Color(0xFFFFA064),
+                0.58f to Color.Transparent,
+                1f to Color.Transparent
+            ),
+            scrim = listOf(
+                0f to Color(0xFF3C1E64).copy(alpha = 0.55f),
+                0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
+                0.50f to Color.Transparent,
+                0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
+                1f to Color(0xFF08040A).copy(alpha = 0.97f)
+            ),
+            modifier = Modifier.matchParentSize().haze(hazeState)
         )
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to obsidian.copy(alpha = 0.62f),
-                        0.28f to Color.Transparent,
-                        0.52f to obsidian.copy(alpha = 0.55f),
-                        1f to obsidian.copy(alpha = 0.97f)
-                    )
-                )
+        Text(
+            text = dateline.uppercase(),
+            style = DaylightLabel,
+            color = ivory,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.offset(x = 24.dp, y = 54.dp).width(220.dp)
         )
-        Column(
+        Text(
+            text = clock,
+            style = DaylightLabel.copy(textAlign = TextAlign.End),
+            color = ivory.copy(alpha = 0.85f),
+            maxLines = 1,
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(top = 30.dp, bottom = 30.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp)
+                .align(Alignment.TopEnd)
+                .offset(x = (-12).dp, y = 42.dp)
+                .heightIn(min = 48.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenFortschritt)
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+                .semantics { contentDescription = "Fortschritt öffnen" }
+                .testTag("heute_action_fortschritt")
+        )
+        Text(
+            text = "Heute",
+            style = daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.offset(x = 16.dp, y = 78.dp)
+        )
+        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
+        Text(
+            text = "HAMBURG · SPEICHERSTADT",
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.8f),
+            maxLines = 1,
+            modifier = Modifier.offset(x = 24.dp, y = 464.dp)
+        )
+        Text(
+            text = headline,
+            style = daylightSerif(21.sp, italic = true),
+            color = ivory.copy(alpha = 0.92f),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.offset(x = 24.dp, y = 484.dp).width(330.dp)
+        )
+        DaylightGlass(
+            hazeState = hazeState,
+            modifier = Modifier.offset(y = 542.dp).padding(horizontal = 18.dp).fillMaxWidth()
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
-                    text = "sonare",
-                    style = MaterialTheme.typography.headlineSmall.copy(
-                        fontFamily = SpectralReadingFamily,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = (-0.4).sp
-                    ),
-                    color = ivory
+                    text = stepLabel.uppercase(),
+                    style = DaylightLabel,
+                    color = ivory.copy(alpha = 0.75f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "LANGUAGES FOR REAL LIFE",
-                    style = DsKickerStyle,
-                    color = ivory.copy(alpha = 0.72f)
+                    text = phrase?.german ?: standfirst ?: headline,
+                    style = daylightSerif(28.sp),
+                    color = ivory,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HeaderAction("COACH", onOpenCoach, ivory, muted)
-                HeaderAction("PROFIL", onOpenProfile, ivory, muted)
-            }
-            Text(
-                text = dateline.uppercase(),
-                style = DsKickerStyle,
-                color = ivory.copy(alpha = 0.84f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(112.dp))
-            // 1 Dec 2026 (owner refs): the ref's "Not:" list starts with the
-            // "Good morning" greeting line. The kicker is now the issue's own
-            // line (module + exam section), not a salutation.
-            Text(
-                text = eyebrow.uppercase(),
-                style = DsKickerStyle,
-                color = brass,
-                maxLines = 2
-            )
-            Text(
-                text = headline,
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = 48.sp
-                ),
-                color = ivory,
-                maxLines = 5,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (!standfirst.isNullOrBlank()) {
-                // Editorial deck (1 Dec 2026, owner refs): the standfirst is
-                // the issue's deck — serif, calm measure, not UI body text.
-                Text(
-                    text = standfirst,
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontFamily = SpectralReadingFamily,
-                        lineHeight = 26.sp
-                    ),
-                    color = ivory.copy(alpha = 0.86f),
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(320.dp)
-                )
-            }
-            if (phrase != null) {
-                // The phrase is a quotation on the stage, not a card: a brass
-                // margin rule, the German line in the reading serif, the
-                // meaning beneath in the quiet stone.
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    Box(
-                        modifier = Modifier
-                            .width(2.dp)
-                            .height(38.dp)
-                            .background(brass.copy(alpha = 0.85f))
+                Spacer(Modifier.height(14.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(DaylightColors.Cream)
+                        .clickable(role = Role.Button, onClick = onAction)
+                        .testTag("start_session_btn")
+                        .padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = actionLabel,
+                        style = DaylightButtonText,
+                        color = DaylightColors.Ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "Schlüsselphrase",
-                            style = DsKickerStyle,
-                            color = muted
-                        )
-                        Text(
-                            text = phrase.german,
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontFamily = SpectralReadingFamily,
-                                fontStyle = FontStyle.Italic,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = brass,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (!phrase.meaning.isNullOrBlank()) {
-                            Text(
-                                text = phrase.meaning,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = muted,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
+                    Spacer(Modifier.width(8.dp))
+                    Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ink)
                 }
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(3.dp))
-                    .background(brass)
-                    .clickable(role = Role.Button, onClick = onAction)
-                    .testTag("start_session_btn")
-                    .padding(horizontal = 20.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = actionLabel,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = obsidian,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
-                )
-                Text(text = "→", style = MaterialTheme.typography.titleLarge, color = obsidian)
-            }
-            // 1 Dec 2026 (owner refs): no stat line on the cover — the opening
-            // screen is a prepared issue, not a dashboard; goal progress lives
-            // in Fortschritt. The photo credit stays (licensing requirement).
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Spacer(modifier = Modifier.weight(1f))
-                Text(
-                    text = "Foto: Julian Herzog · CC BY 4.0",
-                    style = MaterialTheme.typography.labelSmall.copy(fontStyle = FontStyle.Italic),
-                    color = muted.copy(alpha = 0.8f)
-                )
-            }
         }
+        DaylightGrain(modifier = Modifier.matchParentSize())
     }
 }
 
@@ -260,29 +216,3 @@ internal fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, 
 }
 
 
-@Composable
-private fun HeaderAction(
-    label: String,
-    onClick: () -> Unit,
-    textColor: Color,
-    muted: Color
-) {
-    Row(
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .background(textColor.copy(alpha = 0.08f))
-            .clickable(role = Role.Button, onClick = onClick)
-            .testTag("heute_action_${label.lowercase()}")
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = DsKickerStyle,
-            color = textColor.copy(alpha = 0.88f)
-        )
-        Spacer(Modifier.width(6.dp))
-        Text("↗", color = muted.copy(alpha = 0.9f), style = MaterialTheme.typography.labelLarge)
-    }
-}

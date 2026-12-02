@@ -262,8 +262,8 @@ private fun SessionHeader(
             .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
             .testTag("session_header"),
         shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.imprintStageSurface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.5f))
+        color = com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.97f),
+        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.14f))
     ) {
         Column(
             modifier = Modifier
@@ -283,7 +283,7 @@ private fun SessionHeader(
                 Text(
                     text = "TEIL $currentSector / $totalSectors  ·  ≈ $etaMinutes min",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.textPrimary,
+                    color = com.example.ui.ds.DaylightColors.Ivory,
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 onExit?.let { exit ->
@@ -328,7 +328,7 @@ private fun SessionHeader(
                     Text(
                         text = whyLabel,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
+                        color = com.example.ui.ds.DaylightColors.Lesen
                     )
                 }
                 if (showWhyStep) {

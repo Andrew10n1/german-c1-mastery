@@ -222,8 +222,9 @@ fun VisualLessonDeck(
                     Stage.BEISPIEL -> ExampleStage(sl)
                     Stage.FALLE -> TrapStage(sl, trapShown)
                     Stage.CHECK -> CheckStage(sl, chosen, rewardTrigger) { picked ->
-                        if (chosen == null) {
-                            val ok = picked == sl.checkpoint!!.correctIndex
+                        val correctIndex = sl.checkpoint?.correctIndex
+                        if (chosen == null && correctIndex != null) {
+                            val ok = picked == correctIndex
                             if (ok) rewardTrigger = SuccessToken(System.nanoTime())
                             if (sl.id !in firstTap) { firstTap[sl.id] = ok; onCheckpoint(sl.id, ok) }
                         }
@@ -289,7 +290,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     // The transformation itself stays — it is the best motion in the app.
     val ms = Motion.ENTER_MS
     Text(
-        if (compressed) "So klingt es auf C1" else "So sagst du es auf B2",
+        if (compressed) "So klingt es präziser" else "So sagst du es im Alltag",
         style = DsArticleTitle,
         color = palette.textPrimary
     )

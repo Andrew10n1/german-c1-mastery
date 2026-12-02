@@ -1,43 +1,34 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
-import com.example.ui.components.TopicImageWithCredit
-import com.example.ui.components.visuallearning.MascotTyping
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.SceneStageBackdrop
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.DsArticleTitle
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.Motion
 
 /**
  * Weakness-led editorial cover — the session opening (29 Nov 2026,
@@ -82,36 +73,10 @@ fun SessionCover(
     onExit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    val sceneType = beat.personalizedExercise?.visualSceneType
-    val hasAnchorArt = !beat.anchorImageUrl.isNullOrBlank() && !beat.anchorImageCreditDe.isNullOrBlank()
-    // Anchor art first; the scene's key art is the alternative, not a layer
-    // on top of it.
-    val sceneArtType = if (hasAnchorArt) null else sceneType
-    val hasArt = hasAnchorArt || sceneArtType != null
-
-    // Non-text chrome only: the art layer settles once, briefly. The hero
-    // sentence and the button never animate; under reduced motion there is
-    // no entrance animation at all (alpha starts at its target).
-    val artAlpha = remember(hasArt) { Animatable(if (!hasArt) 1f else 0f) }
-    LaunchedEffect(hasArt) {
-        if (hasArt) {
-            artAlpha.animateTo(
-                1f,
-                tween(
-                    durationMillis = Motion.ENTER_MS,
-                    easing = Motion.easeEnter
-                )
-            )
-        }
-    }
-
-    // The one "why this step" line — all real repo content, nothing invented:
-    // the session objective first, else the controller's reason for this
-    // beat, else the dominant error archetype (the "Wichtigste Korrektur"
-    // line reuses the completion card's own wording,
-    // DailyBeatTransferCards.kt). One line only — the cover is a magazine
-    // cover, not a briefing; the second and third lines never render.
+    // 2 Dec 2026 daylight redesign: a place photograph (no people, no mascot) graded like the
+    // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
+    // as a lit course, and one cream pill button. Test tags are unchanged.
+    val ivory = com.example.ui.ds.DaylightColors.Ivory
     val objective = beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }
     val reason = beat.controllerReason.takeIf { it.isNotBlank() }
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
@@ -123,135 +88,105 @@ fun SessionCover(
         append(beat.targetPillar.shortLabel.uppercase())
         beat.sessionPhase?.let { append(" · ${it.labelDe}") }
     }
+    val photos = listOf(
+        com.example.ui.ds.DaylightPlaces.hamburg,
+        com.example.ui.ds.DaylightPlaces.heidelberg,
+        com.example.ui.ds.DaylightPlaces.rothenburg,
+        com.example.ui.ds.DaylightPlaces.berlin
+    )
+    val photo = photos[kotlin.math.abs(beat.targetPillar.name.hashCode()) % photos.size]
+    val parts = totalBeats.coerceAtLeast(1)
 
-    Box(modifier = modifier.fillMaxSize().testTag("session_cover")) {
-        // Full-bleed scene key art behind the cover, scrimmed by the
-        // backdrop itself (G9 legibility contract); only when there is no
-        // credited anchor image.
-        if (sceneArtType != null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { alpha = artAlpha.value }
+    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.DaylightColors.Night)) {
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = photo,
+            focusY = 0.5f,
+            wash = listOf(0f to Color(0xFF3A2660), 0.5f to Color(0xFFC2506A), 1f to Color(0xFFFFA064)),
+            scrim = listOf(
+                0f to Color(0xFF14081E).copy(alpha = 0.55f),
+                0.35f to Color(0xFF14081E).copy(alpha = 0.35f),
+                0.7f to Color(0xFF08040A).copy(alpha = 0.88f),
+                1f to Color(0xFF08040A).copy(alpha = 0.97f)
+            ),
+            modifier = Modifier.fillMaxSize()
+        )
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                SceneStageBackdrop(
-                    sceneType = sceneArtType,
-                    modifier = Modifier.fillMaxSize()
+                DsIconAction(
+                    icon = AppIcon.CHEVRON_LEFT,
+                    contentDescription = "Sitzung verlassen",
+                    onClick = onExit,
+                    modifier = Modifier.testTag("session_cover_exit"),
+                    size = 48.dp
                 )
             }
-        }
-
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
-        ) {
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
+                    .padding(horizontal = 24.dp),
+                verticalArrangement = Arrangement.Bottom
             ) {
-                // Quiet close affordance — the cover's own minimal exit, the
-                // same "Sitzung verlassen" path as the hidden session header.
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    DsIconAction(
-                        icon = AppIcon.CHEVRON_LEFT,
-                        contentDescription = "Sitzung verlassen",
-                        onClick = onExit,
-                        modifier = Modifier.testTag("session_cover_exit"),
-                        size = 48.dp
-                    )
-                }
-
-                // Credited anchor hero band (16:9). TopicImageWithCredit
-                // renders only when both image and credit exist; otherwise
-                // the cover stays typographic — no placeholder.
-                if (hasAnchorArt) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .graphicsLayer { alpha = artAlpha.value }
-                    ) {
-                        TopicImageWithCredit(
-                            imageUrl = beat.anchorImageUrl,
-                            creditDe = beat.anchorImageCreditDe,
-                            creditUrl = null,
-                            imageModifier = Modifier.aspectRatio(16f / 9f),
-                            contentDescription = beat.title
-                        )
-                    }
-                }
-
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    Text(
-                        text = kicker,
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
-                    )
-                    // Hero sentence — large serif, fully legible on frame one.
-                    // The beat title is gone: the kicker (pillar · phase)
-                    // already orients the cover, and the hero sentence IS
-                    // the lesson's sentence — a second German line above it
-                    // was a duplicate headline, not orientation.
-                    Text(
-                        text = heroSentence,
-                        style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 38.sp),
-                        color = palette.textPrimary,
-                        modifier = Modifier.testTag("session_cover_hero")
-                    )
-                }
-
-                // Why this step, why now, for this learner — the intelligent
-                // part of the cover, in one short line. No "Warum dieser
-                // Schritt?" label: the line itself is the reason, and a
-                // label over a single line is chrome.
+                Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = heroSentence,
+                    style = com.example.ui.ds.daylightSerif(36.sp, italic = true),
+                    color = ivory,
+                    modifier = Modifier.testTag("session_cover_hero")
+                )
                 whyLine?.let {
+                    Spacer(Modifier.height(14.dp))
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary,
+                        style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
+                        color = ivory.copy(alpha = 0.88f),
                         modifier = Modifier.testTag("session_cover_why")
                     )
                 }
-
-                // Session meta — the header's own format, once.
+                Spacer(Modifier.height(22.dp))
+                // The parts of the session as a lit course: first part is lit.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    for (n in 1..parts.coerceAtMost(8)) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(3.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(if (n == 1) Color(0xFFF1C987) else ivory.copy(alpha = 0.25f))
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "TEIL 1 / ${totalBeats.coerceAtLeast(1)}  ·  ≈ $etaMinutes min",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.textSecondary
+                    text = "TEIL 1 / $parts  ·  ≈ $etaMinutes min",
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = ivory.copy(alpha = 0.75f)
                 )
+                Spacer(Modifier.height(24.dp))
             }
-
-                // Session companion (29 Nov 2026): Fux types beside the
-                // session meta — a greeting, not a loader. No entrance
-                // animation: he is fully legible on frame one like the hero
-                // sentence; the typing loop is ambient. Reduced motion was
-                // removed on purpose on 2 Dec 2026, so it does not stop for it.
-                // 2 Dec 2026 (Instinct, audit G2): no code terminal on the
-                // cover, compact companion only.
-                MascotTyping(
-                    modifier = Modifier.padding(top = DsSpace.sm),
-                    showTerminal = false,
-                    compact = true
-                )
-
             // The one action. Never animated, never timed.
-            DsGlowButton(
-                text = "Beginnen",
-                onClick = onBegin,
+            Row(
                 modifier = Modifier
+                    .padding(horizontal = 24.dp, vertical = 20.dp)
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
-                mood = DsMood.PRIMARY,
-                testTag = "session_cover_begin"
-            )
+                    .height(56.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(com.example.ui.ds.DaylightColors.Cream)
+                    .clickable(role = Role.Button, onClick = onBegin)
+                    .testTag("session_cover_begin"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(text = "Beginnen", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink)
+                Spacer(Modifier.width(8.dp))
+                Text(text = "→", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink)
+            }
         }
     }
 }

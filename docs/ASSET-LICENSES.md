@@ -1,6 +1,4 @@
-# Asset licences (Tageslicht redesign, 2 Dec 2026, Instinct)
-
-Note: these assets live on branch `feat/editorial-local` and reach `main` only when that branch is merged.
+# Asset licences (Tageslicht redesign, 2 Dec 2026)
 
 ## Fonts (SIL Open Font License 1.1, free to bundle)
 - Bodoni Moda (Italic, instance wght 600 opsz 14): https://fonts.google.com/specimen/Bodoni+Moda

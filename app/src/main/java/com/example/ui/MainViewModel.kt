@@ -82,6 +82,10 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -697,14 +701,27 @@ class MainViewModel internal constructor(
         personalVocabularyRepository.words
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    // Save failures used to vanish in empty catch blocks. They are logged and surfaced once as a
+    // short German line that MainActivity shows in a snackbar.
+    private val _userMessages = MutableSharedFlow<String>(
+        extraBufferCapacity = 8,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+    val userMessages: SharedFlow<String> = _userMessages.asSharedFlow()
+
+    internal fun reportFailure(what: String, userText: String, error: Throwable) {
+        android.util.Log.w("MainViewModel", what + " failed", error)
+        _userMessages.tryEmit(userText)
+    }
+
     fun reviewSavedWord(id: String, quality: Int) {
         viewModelScope.launch {
             try {
                 personalVocabularyRepository.review(id, quality.coerceIn(1, 4))
             } catch (error: CancellationException) {
                 throw error
-            } catch (_: Exception) {
-                // Self-rated practice only; a failed rating never blocks reading.
+            } catch (error: Exception) {
+                reportFailure("reviewSavedWord", "Die Bewertung konnte nicht gespeichert werden.", error)
             }
         }
     }
@@ -715,8 +732,8 @@ class MainViewModel internal constructor(
                 personalVocabularyRepository.remove(id)
             } catch (error: CancellationException) {
                 throw error
-            } catch (_: Exception) {
-                // List state stays authoritative via the words flow.
+            } catch (error: Exception) {
+                reportFailure("removeSavedWord", "Das Wort konnte nicht entfernt werden.", error)
             }
         }
     }
@@ -915,8 +932,9 @@ class MainViewModel internal constructor(
                 diagnosticController.beginAuthenticLessonStage(lessonId, stageId)
             } catch (error: CancellationException) {
                 throw error
-            } catch (_: Exception) {
-                // Stage begin is best-effort; assessment still records evidence.
+            } catch (error: Exception) {
+                // Best-effort; assessment still records evidence. Logged, not shown.
+                android.util.Log.w("MainViewModel", "beginAuthenticLessonStage failed", error)
             }
         }
     }
@@ -2135,8 +2153,9 @@ class MainViewModel internal constructor(
                         diagnosticController.logEssayErrorLabel(label)
                     } catch (cancelled: CancellationException) {
                         throw cancelled
-                    } catch (_: Exception) {
-                        // Feedback remains usable when optional error-pattern logging fails.
+                    } catch (error: Exception) {
+                        // Feedback remains usable; the failed pattern log is recorded.
+                        android.util.Log.w("MainViewModel", "logEssayErrorLabel failed", error)
                     }
                 }
             } catch (cancelled: CancellationException) {

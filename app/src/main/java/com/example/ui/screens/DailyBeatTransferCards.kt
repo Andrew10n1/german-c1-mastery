@@ -17,19 +17,18 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.model.PostSessionAdaptationSummary
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsAmberAnnotation
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsHeroCard
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsProgressRing
-import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsStatTile
 import com.example.ui.ds.accentFor
@@ -61,7 +60,8 @@ internal fun StintCompletedCard(
     onOpenEngine: () -> Unit,
     onOpenCoachDebrief: () -> Unit = {}
 ) {
-    val palette = LocalVibePalette.current
+    DaylightNightScope {
+    val palette = daylightNightPalette(LocalVibePalette.current)
 
     val effectiveTrajectory = if (hasScoredEvidence) {
         adaptationSummary?.c1TrajectoryPercent?.takeIf { it > 0 } ?: overallIndexPercent
@@ -76,7 +76,7 @@ internal fun StintCompletedCard(
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         // Compact hero — glanceable, no paragraphs
-        DsHeroCard(mood = DsMood.SUCCESS) {
+        DaylightCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -96,7 +96,7 @@ internal fun StintCompletedCard(
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     Text(
                         text = "Session geschafft",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                         color = palette.textPrimary
                     )
                     Text(
@@ -120,11 +120,11 @@ internal fun StintCompletedCard(
         // (adaptationSummary == null) show the debrief as "being prepared" so
         // the user waits for it instead of leaving.
         if (adaptationSummary?.coachDebrief != null) {
-            DsCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+            DaylightCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
                     text = "SESSION DEBRIEF",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = palette.textSecondary
                 )
                 Text(
                     text = "Du hast Fortschritte gemacht.",
@@ -140,30 +140,27 @@ internal fun StintCompletedCard(
                 DsGlowButton(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
             }
         } else if (adaptationSummary == null) {
-            DsCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+            DaylightCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
                     text = "SESSION DEBRIEF",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = palette.textSecondary
                 )
                 Text(
                     text = "Debrief wird vorbereitet…",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                Spacer(Modifier.height(DsSpace.sm))
-                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
-                DsSkeletonLine(modifier = Modifier.fillMaxWidth())
             }
         }
 
         // §7.7: what was learned / practiced / encountered, plus the key correction.
         if (practicedSkills.isNotEmpty() || expressionsEncountered > 0 || keyCorrectionDe.isNotBlank()) {
-            DsCard(modifier = Modifier.testTag("post_session_learned_card")) {
+            DaylightCard(modifier = Modifier.testTag("post_session_learned_card")) {
                 Text(
                     text = "GELERNT & GEÜBT",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.SUCCESS)
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = palette.textSecondary
                 )
                 if (practicedSkills.isNotEmpty()) {
                     Text(
@@ -191,7 +188,7 @@ internal fun StintCompletedCard(
         }
 
         // 1. WHAT THE COACH OBSERVED — centerpiece, right after the hero
-        DsCard(modifier = Modifier.testTag("post_session_diagnostic_card")) {
+        DaylightCard(modifier = Modifier.testTag("post_session_diagnostic_card")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -199,8 +196,8 @@ internal fun StintCompletedCard(
             ) {
                 Text(
                     text = "DEIN COACH HAT BEOBACHTET",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.SECONDARY)
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = palette.textSecondary
                 )
                 if (adaptationSummary != null) {
                     DsPill(
@@ -298,15 +295,13 @@ internal fun StintCompletedCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
-                    DsSkeletonLine(widthFraction = 0.85f)
-                    DsSkeletonLine(widthFraction = 0.6f)
                 }
             }
         }
 
         // 2. WHAT THE COACH DECIDED
         if (adaptationSummary != null) {
-            DsCard(modifier = Modifier.testTag("post_session_adaptation_card")) {
+            DaylightCard(modifier = Modifier.testTag("post_session_adaptation_card")) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -314,8 +309,8 @@ internal fun StintCompletedCard(
                 ) {
                     Text(
                         text = "ENTSCHEIDUNG DEINES COACHS",
-                        style = DsKickerStyle,
-                        color = palette.accentFor(DsMood.GOLD)
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = palette.textSecondary
                     )
                     DsPill(
                         text = if (adaptationSummary.strategyChanged) "Neue Strategie" else "Aktiv",
@@ -346,11 +341,11 @@ internal fun StintCompletedCard(
                 adaptationSummary.prunedLowRoiCount > 0 ||
                 adaptationSummary.nextStintPreviewTitles.isNotEmpty()
             ) {
-                DsCard {
+                DaylightCard {
                     Text(
                         text = "DAS ÄNDERT SICH NÄCHSTES MAL",
-                        style = DsKickerStyle,
-                        color = palette.accentFor(DsMood.PRIMARY)
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = palette.textSecondary
                     )
                     if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
                         FlowRow(
@@ -382,7 +377,7 @@ internal fun StintCompletedCard(
         }
 
         // Long-term trajectory + session numbers, compact
-        DsCard(modifier = Modifier.testTag("post_session_completion_card")) {
+        DaylightCard(modifier = Modifier.testTag("post_session_completion_card")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -390,8 +385,8 @@ internal fun StintCompletedCard(
             ) {
                 Text(
                     text = "C1-TRAJEKTORIE",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = palette.textSecondary
                 )
                 DsMonoValue(
                     text = effectiveTrajectory?.let { "$effectiveCefr · $it%" } ?: "noch nicht eingestuft",
@@ -451,5 +446,6 @@ internal fun StintCompletedCard(
                 onClick = onOpenEngine
             )
         }
+    }
     }
 }

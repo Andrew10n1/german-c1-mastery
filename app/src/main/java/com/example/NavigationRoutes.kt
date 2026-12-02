@@ -85,7 +85,9 @@ internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String
 internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
-    ROUTE_COACH, ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING, ROUTE_PROFILE -> ROUTE_HUB
+    ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_HUB
+    // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
+    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
@@ -102,3 +104,10 @@ internal val TopLevelRouteSet = setOf(
     ROUTE_ROADMAP,
     ROUTE_SESSION
 )
+
+/** Path arguments are always percent-encoded so ids with "/", "?", spaces or "#" cannot break the route. */
+internal fun storyRoute(scenarioId: String): String = "story/" + android.net.Uri.encode(scenarioId)
+internal fun legalRoute(document: String): String = "legal/" + android.net.Uri.encode(document)
+
+/** Routes with arguments must not restore saved state: the restored entry would carry stale arguments. */
+internal fun routeRestoresState(route: String): Boolean = !route.contains('/') && !route.contains('?')

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -31,25 +33,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsMonoValue
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -131,7 +126,7 @@ fun ExamSimulationScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val paper = remember(assemblyInput) {
         ExamSimulationEngine.assemble(assemblyInput)
     }
@@ -242,21 +237,18 @@ private fun ExamIntro(
     onStart: () -> Unit,
     onBack: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    DsScreen(modifier = Modifier) {
+    val palette = daylightNightPalette(LocalVibePalette.current)
+    DaylightProfilePage(modifier = Modifier) {
+        DaylightProfileHeader(kicker = "Sonare · Prüfung", title = "Prüfung", subtitle = null)
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Text("SONARE · PRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
                 "Vier Teile.\nEin vollständiger Durchlauf.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
             Text(
                 "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
 
@@ -273,7 +265,7 @@ private fun ExamIntro(
                     ) {
                         Text(
                             "0" + (index + 1),
-                            style = DsKickerStyle,
+                            style = com.example.ui.ds.DaylightLabel,
                             color = palette.primaryAccent
                         )
                         Column(
@@ -289,7 +281,7 @@ private fun ExamIntro(
                             )
                             Text(
                                 "${section.taskCount} Aufgaben",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary
                             )
                         }
@@ -313,7 +305,7 @@ private fun ExamIntro(
                 Text(
                     "GESAMTDAUER",
                     modifier = Modifier.weight(1f),
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.textSecondary
                 )
                 Text(
@@ -325,7 +317,7 @@ private fun ExamIntro(
 
             Text(
                 "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
 
@@ -365,7 +357,7 @@ private fun ExamSectionRunner(
     onHandInEarly: () -> Unit,
     onAbort: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     // N-A-13: the task cursor belongs to the SECTION, not to its kind. A paper
     // may hold two sections of the same kind (e.g. two writing blocks); keying
     // on kind.name carried the cursor from one into the other. The first task
@@ -380,7 +372,7 @@ private fun ExamSectionRunner(
     // for an empty list, so "Weiter" hands to the next section).
     val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
-    DsScreen(modifier = Modifier) {
+    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
         // Quiet exam chrome: section progress + honest exam clock.
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -388,7 +380,7 @@ private fun ExamSectionRunner(
         ) {
             Text(
                 text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY),
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -401,11 +393,29 @@ private fun ExamSectionRunner(
             )
         }
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            for (i in 0 until 4) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(
+                            if (i <= sectionIndex) com.example.ui.ds.DaylightColors.Cream
+                            else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)
+                        )
+                )
+            }
+        }
+
         if (task == null) {
             // S-05 empty state: no tasks in this section.
             Text(
                 text = "Für diesen Abschnitt liegen keine Aufgaben vor.",
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
         } else {
@@ -493,10 +503,10 @@ private fun ReadingProbesTask(
     choices: Map<String, Int>,
     onChoice: (String, Int) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         if (task.passageTextDe != null) {
-            DsCard {
+            DaylightCard {
                 Text(
                     text = task.passageTitleDe,
                     style = MaterialTheme.typography.titleMedium,
@@ -505,10 +515,7 @@ private fun ReadingProbesTask(
                 // The passage IS the page: serif long-form, generous leading.
                 Text(
                     text = task.passageTextDe.orEmpty(),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontFamily = SpectralReadingFamily,
-                        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.35f
-                    ),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("exam_passage")
                 )
@@ -522,47 +529,43 @@ private fun ReadingProbesTask(
         }
 
         task.items.forEachIndexed { itemIndex, item ->
-            DsCard {
+            DaylightCard {
                 Text(
                     text = "Aufgabe ${itemIndex + 1}",
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.accentFor(DsMood.PRIMARY)
                 )
                 Text(
                     text = item.promptDe,
-                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
                     color = palette.textPrimary
                 )
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
+                    val optShape = RoundedCornerShape(20.dp)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+                            .clip(optShape)
                             .background(
-                                if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.12f)
-                                else palette.textPrimary.copy(alpha = 0.03f)
+                                if (selected) com.example.ui.ds.DaylightColors.Cream
+                                else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
                             )
-                            .border(
-                                width = 1.dp,
-                                color = if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f)
-                                else palette.textSecondary.copy(alpha = 0.25f),
-                                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)
-                            )
+                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
                             .clickable { onChoice(item.id, optionIndex) }
                             .padding(horizontal = 14.dp, vertical = DsSpace.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = "${'A' + optionIndex}",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (selected) palette.accentFor(DsMood.PRIMARY) else palette.textSecondary
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
                             text = option,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary
+                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
+                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory
                         )
                     }
                 }
@@ -577,7 +580,7 @@ private fun ListeningGapsTask(
     gapAnswers: Map<String, String>,
     onGapAnswer: (String, String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val audio = com.example.audio.rememberHybridC1AudioController()
     val transcript = task.transcriptNoteDe.trim()
     var showTranscript by remember(task.id) { mutableStateOf(false) }
@@ -588,15 +591,15 @@ private fun ListeningGapsTask(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = task.sourceTitleDe,
                 style = MaterialTheme.typography.titleMedium,
                 color = palette.textPrimary
             )
             Text(
-                text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
+                style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
@@ -622,14 +625,14 @@ private fun ListeningGapsTask(
                 audio.errorMessage?.let { msg ->
                     Text(
                         text = msg,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
                 if (showTranscript) {
                     Text(
                         text = transcript,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                        style = com.example.ui.ds.daylightSerif(22.sp),
                         color = palette.textSecondary,
                         modifier = Modifier.padding(top = DsSpace.sm)
                     )
@@ -637,15 +640,15 @@ private fun ListeningGapsTask(
             }
         }
         task.gaps.forEach { gap ->
-            DsCard {
+            DaylightCard {
                 Text(
                     text = "Lücke ${gap.turnIndex + 1}",
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.accentFor(DsMood.PRIMARY)
                 )
                 Text(
                     text = gap.maskedLine,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
                 )
                 OutlinedTextField(
@@ -671,12 +674,12 @@ private fun WritingExamTask(
     onRequestFeedback: ((String, String, (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
     onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = "Schreiben · ${task.prompt.goethePart}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY)
             )
             Text(
@@ -686,14 +689,14 @@ private fun WritingExamTask(
             )
             Text(
                 text = task.prompt.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
         }
         OutlinedTextField(
             value = draft,
             onValueChange = onDraftChange,
-            label = { Text("Ihr Text (mindestens 220 Wörter empfohlen)") },
+            label = { Text("Dein Text (mindestens 220 Wörter empfohlen)") },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(220.dp)
@@ -715,7 +718,7 @@ private fun WritingExamTask(
             )
         }
         feedback?.let { fb ->
-            DsCard {
+            DaylightCard {
                 // §3.5 (29 Nov 2026, W6a, P6): the % is no longer the headline.
                 // The rubric dimensions below ARE the split the data supports;
                 // the total is a quiet orientation line, not a grade.
@@ -733,7 +736,7 @@ private fun WritingExamTask(
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = dim.dimension,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                             color = palette.textSecondary,
                             modifier = Modifier.weight(1f)
                         )
@@ -751,12 +754,12 @@ private fun SpeakingExamTask(
     transcript: String,
     onTranscript: (String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = "Sprechen · ${task.scenario.format}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY)
             )
             Text(
@@ -766,25 +769,25 @@ private fun SpeakingExamTask(
             )
             Text(
                 text = task.scenario.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
         }
-        DsCard {
+        DaylightCard {
             Text(
-                text = "Ihr Beitrag (Transkript)",
+                text = "Dein Beitrag (Transkript)",
                 style = MaterialTheme.typography.titleSmall,
                 color = palette.textPrimary
             )
             Text(
-                text = "Sprechen Sie die Aufgabe laut durch und übertragen Sie anschließend Ihre Kernaussagen hier — die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
-                style = MaterialTheme.typography.bodySmall,
+                text = "Sprich die Aufgabe laut durch und übertrage anschließend deine Kernaussagen hier. Die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
+                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )
             OutlinedTextField(
                 value = transcript,
                 onValueChange = onTranscript,
-                label = { Text("Was Sie gesagt haben") },
+                label = { Text("Was du gesagt hast") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(140.dp)
@@ -801,12 +804,13 @@ private fun ExamReportScreen(
     pillarReadiness: List<PillarReadiness>,
     onBack: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val report = remember(paper, answers) {
         ExamSimulationEngine.buildReport(paper, answers, pillarReadiness)
     }
 
-    DsScreen(modifier = Modifier) {
+    DaylightProfilePage(modifier = Modifier) {
+        DaylightProfileHeader(kicker = "Prüfungsbericht", title = "Bericht", subtitle = null)
         // §3.5 (29 Nov 2026, W6a, P6): the exam is a formal instrument, and
         // the report is one too. The total % is demoted from a displayMedium
         // headline on a gold-trimmed plate to a quiet line; the report leads
@@ -820,18 +824,13 @@ private fun ExamReportScreen(
         // writing feedback in `answers` carries rubric dimensions, rendered
         // below under "Schreiben nach Rubrik".
         Text(
-            text = "PRÜFUNGSBERICHT",
-            style = DsKickerStyle,
-            color = palette.textSecondary
-        )
-        Text(
             text = "Band ${report.band}",
-            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+            style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = palette.textPrimary
         )
         Text(
             text = report.bandDescriptor,
-            style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily, fontStyle = FontStyle.Italic),
+            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
             color = palette.textSecondary
         )
         DsMonoValue(
@@ -841,13 +840,13 @@ private fun ExamReportScreen(
         )
         Text(
             text = report.disclaimerDe,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
             color = palette.textSecondary
         )
 
-        DsSectionHeader(title = "Teilbewertungen")
+        DaylightSectionHeader(title = "Teilbewertungen")
         report.sectionResults.forEach { result ->
-            DsCard {
+            DaylightCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -867,22 +866,22 @@ private fun ExamReportScreen(
                 if (result.weakestDimension != null) {
                     Text(
                         text = "Schwachdimension: ${result.weakestDimension}",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
                 Text(
                     text = result.detailDe,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                     color = palette.textSecondary
                 )
             }
         }
 
         if (answers.writingFeedback.isNotEmpty()) {
-            DsSectionHeader(title = "Schreiben nach Rubrik")
+            DaylightSectionHeader(title = "Schreiben nach Rubrik")
             answers.writingFeedback.forEach { (_, fb) ->
-                DsCard {
+                DaylightCard {
                     Text(
                         text = "Rubrikdimensionen",
                         style = MaterialTheme.typography.titleSmall,
@@ -897,7 +896,7 @@ private fun ExamReportScreen(
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = dim.dimension,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary,
                                 modifier = Modifier.weight(1f)
                             )
@@ -909,12 +908,12 @@ private fun ExamReportScreen(
         }
 
         if (report.recommendationsDe.isNotEmpty()) {
-            DsSectionHeader(title = "Nächste Schritte")
-            DsCard {
+            DaylightSectionHeader(title = "Nächste Schritte")
+            DaylightCard {
                 report.recommendationsDe.forEach { rec ->
                     Text(
                         text = "· $rec",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                        style = com.example.ui.ds.daylightSerif(22.sp),
                         color = palette.textPrimary
                     )
                 }

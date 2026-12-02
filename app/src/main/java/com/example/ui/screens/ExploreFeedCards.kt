@@ -1,0 +1,342 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import com.example.ui.ds.daylightSerif
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
+import com.example.ui.components.DomainHero
+import com.example.ui.components.ThemeIcon
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.InterDaylightFamily
+import com.example.ui.ds.daylightHero
+import androidx.compose.ui.text.font.FontWeight
+import kotlin.math.abs
+import kotlin.math.sin
+
+/**
+ * Entdecken feed cards, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not
+ * emulator-verified), from the approved p4 Entdecken mockup: one photographic card per
+ * story — 28dp rounding, glass type badge top-left (Artikel / Video / Podcast / Magazin),
+ * Bodoni italic title and a caps meta line set over the photo's bottom scrim, film grain.
+ * No difficulty levels anywhere (the product is C1-only); the meta line is
+ * FORMAT · QUELLE · (Lesezeit/Datum/Herkunft). Save and complete survive as glass circle
+ * actions top-right with their spoken descriptions; the card itself opens the story.
+ * Photo loading mirrors TopicImageWithCredit exactly (same cache keys, same testTags
+ * topic_image/topic_image_loaded, same "Bild: <credit>" text once loaded) so the existing
+ * shot tests keep passing; the credit moves onto the photo as a compact badge.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+internal fun ExploreFeedCard(
+    resource: GermanLearningResource,
+    hero: DomainHero?,
+    saved: Boolean,
+    onOpen: () -> Unit,
+    onToggleSave: () -> Unit,
+    modifier: Modifier = Modifier,
+    completed: Boolean = false,
+    onToggleCompleted: (() -> Unit)? = null,
+    height: Dp = 206.dp,
+    titleSize: TextUnit = 26.sp
+) {
+    val ivory = DaylightColors.Ivory
+    val shape = RoundedCornerShape(30.dp)
+    var menuOpen by remember { mutableStateOf(false) }
+    val formatName = feedCardFormatLabel(resource.format)
+    Box(
+        modifier = modifier
+            .height(height)
+            .testTag("explore_card_${resource.id}")
+            .clip(shape)
+            .background(DaylightColors.Night)
+            .combinedClickable(
+                role = Role.Button,
+                onClick = onOpen,
+                onLongClick = { menuOpen = true },
+                onLongClickLabel = "Merken oder als erledigt markieren"
+            )
+            .semantics { contentDescription = "${resource.title}, $formatName" }
+    ) {
+        FeedCardPhoto(
+            resource = resource,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            when {
+                hero != null -> Image(
+                    painter = painterResource(hero.resId),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
+                else -> Box(
+                    Modifier.fillMaxSize().background(
+                        Brush.verticalGradient(listOf(Color(0xFF2B2135), Color(0xFF120D1E)))
+                    )
+                )
+            }
+        }
+        // Legibility scrim: clear down to ~50%, then darkening to 0.85 at the bottom.
+        Box(
+            modifier = Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    0f to Color.Transparent,
+                    0.5f to Color.Transparent,
+                    1f to Color.Black.copy(alpha = 0.85f)
+                )
+            )
+        )
+        Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                FeedCardBadge(resource.format)
+                // State marks (not buttons): saved and done stay visible.
+                if (saved) Text("★", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Gemerkt" })
+                if (completed) Text("✓", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Erledigt" })
+            }
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+        ) {
+            Text(
+                text = resource.title,
+                style = daylightSerif(titleSize, italic = true),
+                color = ivory,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = feedCardMeta(resource),
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.85f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
+        // Save / complete live behind a long-press (no buttons on the card, per mockup).
+        androidx.compose.material3.DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            androidx.compose.material3.DropdownMenuItem(
+                text = { Text(if (saved) "Nicht mehr merken" else "Für später merken") },
+                onClick = { menuOpen = false; onToggleSave() },
+                modifier = Modifier.testTag("explore_card_save_${resource.id}")
+            )
+            if (onToggleCompleted != null) {
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren") },
+                    onClick = { menuOpen = false; onToggleCompleted() },
+                    modifier = Modifier.testTag("explore_card_complete_${resource.id}")
+                )
+            }
+            val credit = resource.imageCreditDe
+            if (!credit.isNullOrBlank()) {
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text("Bild: $credit") },
+                    onClick = { menuOpen = false }
+                )
+            }
+        }
+    }
+}
+
+private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (format) {
+    GermanResourceFormat.VIDEO -> "Video"
+    GermanResourceFormat.PODCAST -> "Podcast"
+    GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
+    else -> "Artikel"
+}
+
+/** FORMAT · real length: "ARTIKEL · 6 MIN LESEN", "VIDEO · 4:20", "PODCAST · 18 MIN". A length is shown only
+ *  when the resource carries one (durationSeconds / wordCount); never estimated from the summary. */
+private fun feedCardMeta(resource: GermanLearningResource): String {
+    val label = feedCardFormatLabel(resource.format)
+    val seconds = resource.durationSeconds?.takeIf { it > 0 }
+    val words = resource.wordCount?.takeIf { it > 0 }
+    val length = when (resource.format) {
+        GermanResourceFormat.VIDEO -> seconds?.let { "%d:%02d".format(it / 60, it % 60) }
+        GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
+        else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
+    }
+    return listOfNotNull(label, length).joinToString(" · ").uppercase()
+}
+
+/** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
+@Composable
+private fun FeedCardBadge(format: GermanResourceFormat) {
+    val label = when (format) {
+        GermanResourceFormat.VIDEO -> "Video"
+        GermanResourceFormat.PODCAST -> "Podcast"
+        GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
+        else -> "Artikel"
+    }
+    Row(
+        modifier = Modifier
+            .height(26.dp)
+            .clip(RoundedCornerShape(13.dp))
+            .background(DaylightColors.Night.copy(alpha = 0.45f))
+            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(13.dp))
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        ThemeIcon(icon = iconForFormat(format), size = 14.dp, tint = DaylightColors.Ivory)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontFamily = InterDaylightFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp
+            ),
+            color = DaylightColors.Ivory,
+            maxLines = 1
+        )
+    }
+}
+
+/**
+ * The card's photograph: the source's own credited photo while it loads and once it is
+ * there, the designed fallback (hero photo / podcast field / tonal gradient) behind it.
+ * Loading logic, cache keys and testTags mirror TopicImageWithCredit so existing tests
+ * and caching behave identically; the "Bild: …" credit renders as an on-photo badge.
+ */
+@Composable
+private fun FeedCardPhoto(
+    resource: GermanLearningResource,
+    modifier: Modifier = Modifier,
+    fallback: @Composable () -> Unit
+) {
+    val imageUrl = resource.imageUrl
+    val creditDe = resource.imageCreditDe
+    if (imageUrl.isNullOrBlank() || creditDe.isNullOrBlank()) {
+        fallback()
+        return
+    }
+    var imageFailed by remember(imageUrl) { mutableStateOf(false) }
+    var imageLoaded by remember(imageUrl) { mutableStateOf(false) }
+    if (imageFailed) {
+        fallback()
+        return
+    }
+    Box(modifier = modifier) {
+        if (!imageLoaded) fallback()
+        coil.compose.AsyncImage(
+            model = coil.request.ImageRequest.Builder(LocalContext.current)
+                .data(imageUrl)
+                .memoryCacheKey(imageUrl)
+                .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
+                .diskCachePolicy(coil.request.CachePolicy.ENABLED)
+                .build(),
+            contentDescription = resource.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag(if (imageLoaded) "topic_image_loaded" else "topic_image"),
+            onSuccess = { success ->
+                val drawable = success.result.drawable
+                if (drawable.intrinsicWidth > 0 && drawable.intrinsicHeight > 0) {
+                    imageLoaded = true
+                } else {
+                    imageFailed = true
+                }
+            },
+            onError = { imageFailed = true }
+        )
+    }
+}
+
+/**
+ * The podcast card's designed field when no photograph exists (mockup: ember gradient
+ * with a white waveform). Bar heights derive deterministically from the resource id,
+ * same rule as the old WaveformHint — a hint, never the episode's real waveform.
+ */
+@Composable
+private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = Modifier) {
+    val seed = resource.id.hashCode()
+    Box(
+        modifier = modifier.background(
+            Brush.verticalGradient(
+                0f to Color(0xFF6A1E1A),
+                0.5f to Color(0xFFE0602A),
+                1f to Color(0xFF5A2A18)
+            )
+        )
+    ) {
+        // Thin contour lines, ~15% alpha.
+        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+            for (i in 0 until 7) {
+                val y = size.height * (0.12f + i * 0.13f)
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(0f, y)
+                    cubicTo(size.width * 0.3f, y - 28f - i * 3f, size.width * 0.65f, y + 34f, size.width, y - 10f)
+                }
+                drawPath(path, Color.White.copy(alpha = 0.15f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()))
+            }
+        }
+        // 30 bars, 2.7dp wide, 4.8dp pitch (144dp), max 59dp tall, centred at ~59% down.
+        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+            val pitch = 4.8.dp.toPx()
+            val barW = 2.7.dp.toPx()
+            val maxH = 52.dp.toPx()
+            val startX = (size.width - 30 * pitch) / 2f + (pitch - barW) / 2f
+            val cy = size.height * 0.55f
+            for (index in 0 until 30) {
+                val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
+                val h = maxH * fraction
+                drawRoundRect(
+                    color = Color(0xFFFFD9A8).copy(alpha = 0.9f),
+                    topLeft = androidx.compose.ui.geometry.Offset(startX + index * pitch, cy - h / 2f),
+                    size = androidx.compose.ui.geometry.Size(barW, h),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2f)
+                )
+            }
+        }
+    }
+}

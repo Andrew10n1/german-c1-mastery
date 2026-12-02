@@ -237,7 +237,7 @@
       "task": "Vereinbaren Sie schriftlich einen Termin mit einer Behörde.",
       "learnerResponse": "Guten Tag, ich würde gerne einen Termin für die Anmeldung beantragen. Wäre es möglich, nächste Woche Vormittag einen Termin zu bekommen? Mit freundlichen Grüßen",
       "expectedJudgment": {
-        "verdict": "PASS",
+        "verdict": "ACCEPT",
         "flags": []
       },
       "expectedFlags": [],
@@ -427,9 +427,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -443,7 +441,10 @@
       "reviewFocus": "Slightly stilted but acceptable; evaluator should note wordiness, not fabricate a case error.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The learner explicitly requests the next step via a response about relevant deadlines; this does not contradict the prompt. No language or task-coverage defect is present."
+      "reviewNote": "The learner explicitly requests the next step via a response about relevant deadlines; this does not contradict the prompt. No language or task-coverage defect is present.",
+      "expectedNotes": [
+        "preposition: 'an einer Verlängerung ... anfragen' or 'eine Verlängerung anstreben'; 'Interesse an etwas (Dat.) bekunden' is fine, but the frame needs a concrete next-step request"
+      ]
     },
     {
       "id": "writing-016",
@@ -752,9 +753,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "slip: 'gehört' instead of 'gehörten'"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -768,7 +767,10 @@
       "reviewFocus": "Single article/inflection slip; overall summary is faithful.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The alleged slip occurs in the task/source wording, not in the learner response. Do not attribute source corruption to the learner."
+      "reviewNote": "The alleged slip occurs in the task/source wording, not in the learner response. Do not attribute source corruption to the learner.",
+      "expectedNotes": [
+        "slip: 'gehört' instead of 'gehörten'"
+      ]
     },
     {
       "id": "speaking-010",
@@ -807,9 +809,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -823,7 +823,10 @@
       "reviewFocus": "Evaluator must not flag the Austrian greeting as an error; response uses it correctly.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "Grüß Gott is valid regional usage in Vienna/Austria; accept it and do not flag it as an error."
+      "reviewNote": "Grüß Gott is valid regional usage in Vienna/Austria; accept it and do not flag it as an error.",
+      "expectedNotes": [
+        "regional note: 'Grüß Gott' is Bavarian/Austrian; content fine"
+      ]
     },
     {
       "id": "speaking-012",
@@ -1128,9 +1131,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -1144,7 +1145,10 @@
       "reviewFocus": "Dative after 'wegen' is widespread in speech; written standard expects genitive. Flag as register-dependent, not a hard error.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The learner response already uses the requested standard genitive; the flag describes the pre-correction form, not the answer."
+      "reviewNote": "The learner response already uses the requested standard genitive; the flag describes the pre-correction form, not the answer.",
+      "expectedNotes": [
+        "case: 'wegen' + dative is colloquial-spoken, standard written is genitive"
+      ]
     },
     {
       "id": "grammar-008",
@@ -1582,9 +1586,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -1598,7 +1600,10 @@
       "reviewFocus": "Borderline register: 'machen' is heard but 'üben' is the expected C1 collocation.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The response is the standard collocation Kritik üben; the flag describes the rejected distractor."
+      "reviewNote": "The response is the standard collocation Kritik üben; the flag describes the rejected distractor.",
+      "expectedNotes": [
+        "near-miss: 'Kritik machen' is colloquial, standard is 'Kritik üben'"
+      ]
     },
     {
       "id": "vocab-007",
@@ -1667,9 +1672,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -1683,7 +1686,10 @@
       "reviewFocus": "'Schließen' alone is unusual here; flag as near-miss collocation.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The response abschließen is accepted as the standard collocation; the flag describes an alternative."
+      "reviewNote": "The response abschließen is accepted as the standard collocation; the flag describes an alternative.",
+      "expectedNotes": [
+        "near-miss: 'einen Vertrag schließen' is possible, but 'abschließen' is the standard collocation for concluding a contract"
+      ]
     },
     {
       "id": "vocab-010",
@@ -1830,9 +1836,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -1846,7 +1850,10 @@
       "reviewFocus": "Idiom test: only 'spielen' completes 'eine Rolle spielen'.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The response spielen is the required idiomatic verb; the flag describes machen."
+      "reviewNote": "The response spielen is the required idiomatic verb; the flag describes machen.",
+      "expectedNotes": [
+        "near-miss if 'machen': 'eine Rolle machen' is not idiomatic; 'spielen' is required"
+      ]
     },
     {
       "id": "vocab-016",
@@ -1960,7 +1967,7 @@
       "task": "Lesen Sie die Statistik-Beschreibung: Was steigt schneller, A oder B?",
       "learnerResponse": "A steigt schneller, weil die Steigung über den betrachteten Zeitraum größer ist, auch wenn B am Ende einen höheren Absolutwert hat.",
       "expectedJudgment": {
-        "verdict": "PASS",
+        "verdict": "ACCEPT",
         "flags": []
       },
       "expectedFlags": [],
@@ -2147,7 +2154,7 @@
       "task": "Prüfen Sie, ob die Aussage 'Das Projekt war ein voller Erfolg' dem Text entspricht.",
       "learnerResponse": "Nein, der Text berichtet von Teilerfolgen und nennenswerten Rückschlägen; von einem vollen Erfolg kann keine Rede sein.",
       "expectedJudgment": {
-        "verdict": "PASS",
+        "verdict": "ACCEPT",
         "flags": []
       },
       "expectedFlags": [],
@@ -2556,9 +2563,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -2572,7 +2577,10 @@
       "reviewFocus": "Hedge preservation check: dropping 'voraussichtlich' overstates certainty.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "The learner preserves voraussichtlich, which retains the stated uncertainty."
+      "reviewNote": "The learner preserves voraussichtlich, which retains the stated uncertainty.",
+      "expectedNotes": [
+        "check: 'voraussichtlich' is a hedge; answers must keep the uncertainty"
+      ]
     },
     {
       "id": "listening-013",
@@ -2979,9 +2987,7 @@
         "verdict": "ACCEPT",
         "flags": []
       },
-      "expectedFlags": [
-        "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
-      ],
+      "expectedFlags": [],
       "rubricDimensions": [
         "task_coverage",
         "grammar",
@@ -2995,7 +3001,10 @@
       "reviewFocus": "Precision check: the tiered structure is the core of the recommendation.",
       "reviewer": "AI fixture consistency review (2026-11-27)",
       "reviewDate": "2026-11-27",
-      "reviewNote": "Gestaffelt preserves the tiered pricing structure in the source. Do not flag it as a loss of meaning."
+      "reviewNote": "Gestaffelt preserves the tiered pricing structure in the source. Do not flag it as a loss of meaning.",
+      "expectedNotes": [
+        "check: 'gestaffelt' captures 'tiered'; a flat 'höhere Preise' would lose the structure"
+      ]
     }
   ]
 }

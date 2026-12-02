@@ -37,6 +37,8 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.toArgb
@@ -125,7 +127,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val rootViewModel: MainViewModel = viewModel()
             // Dein Stil: accent swap only, applied over the base palette
-            val accentStyle by rootViewModel.accentStyle.collectAsStateWithLifecycle()
+            // 2 Dec 2026 (owner decision): one daylight look, the accent themes are retired,
+            // so a previously saved accent never applies.
+            val accentStyle = com.example.ui.theme.AccentStyle.DEFAULT
             // Dark-only design: system light mode never inverts the app identity.
             GermanC1Theme {
                 val basePalette = LocalVibePalette.current
@@ -275,7 +279,7 @@ fun GermanC1AppRoot(
                 popUpTo(parentRoute) { saveState = true }
             }
             launchSingleTop = true
-            restoreState = true
+            restoreState = routeRestoresState(route)
         }
     }
 
@@ -316,10 +320,15 @@ fun GermanC1AppRoot(
     // §37: non-blocking global offline banner.
     val online by remember(appContext) { ConnectivityMonitor.onlineFlow(appContext) }
         .collectAsStateWithLifecycle(initialValue = ConnectivityMonitor.isOnline(appContext))
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(viewModel) {
+        viewModel.userMessages.collect { message -> snackbarHostState.showSnackbar(message) }
+    }
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 600.dp
 
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             contentWindowInsets = WindowInsets.safeDrawing,
             containerColor = palette.canvasBg,
             bottomBar = {
@@ -557,7 +566,10 @@ fun GermanC1AppRoot(
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
                             onReviewDue = { openSubScreen(ROUTE_UBEN) },
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
-                            onOpenCurriculum = { openSubScreen(ROUTE_UBEN) }
+                            onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
+                            onOpenCoach = { openSubScreen(ROUTE_COACH) },
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
+                            onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) }
                         )
                     }
 
@@ -758,7 +770,7 @@ fun GermanC1AppRoot(
                             completedUnitIds = completedUnitIds,
                             finishDateEstimate = finishEstimate,
                             onStartMiniPathDay = { day ->
-                                if (day.isRoleplay) openSubScreen("story/${day.contentId}")
+                                if (day.isRoleplay) openSubScreen(storyRoute(day.contentId))
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
                             onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) },
@@ -1243,7 +1255,7 @@ fun GermanC1AppRoot(
                                         .filter { it.dialogueLines.isNotEmpty() }
                                         .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
                                 },
-                                onOpenStory = { id -> openSubScreen("story/$id") },
+                                onOpenStory = { id -> openSubScreen(storyRoute(id)) },
                                 onOpenLibraryArea = { area ->
                                     // Bug-scan fix E-P1-5 (29 Nov 2026): navigating to
                                     // ROUTE_PROFILE from the profile screen was a
@@ -1291,7 +1303,7 @@ fun GermanC1AppRoot(
                                 quietHoursStart = quietHoursStart,
                                 quietHoursEnd = quietHoursEnd,
                                 onSetQuietHours = viewModel::setQuietHours,
-                                onOpenLegal = { doc -> openSubScreen("legal/$doc") },
+                                onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
                                 premiumUnlocked = premiumUnlocked,
                                 onOpenPaywall = { openSubScreen(ROUTE_PAYWALL) },
                                 modifier = Modifier.weight(1f)

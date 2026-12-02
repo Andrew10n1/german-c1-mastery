@@ -115,7 +115,6 @@ class ProfileArchiveRevealTest {
         compose.onNodeWithTag("archive_settings_toggle")
             .performScrollTo().performClick()
         compose.onNodeWithText("Gemini API").assertExists()
-        compose.onNodeWithText("Dein Stil").assertExists()
         compose.onNodeWithText("Deine Interessen").assertExists()
 
         compose.onNodeWithTag("archive_settings_toggle")

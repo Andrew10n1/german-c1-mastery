@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.ContentAssetPipeline
 import com.example.domain.engine.ControllerDecisionEvent
@@ -23,7 +24,6 @@ import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.engine.SessionPriorityPlanner
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
@@ -31,8 +31,6 @@ import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
@@ -80,7 +78,7 @@ fun CoachHubScreen(
     onStartMiniPathDay: (com.example.domain.engine.MiniPathDay) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     var section by remember { mutableStateOf(CoachSection.RUECKBLICK) }
     val sections = listOf(
         "Rückblick" to CoachSection.RUECKBLICK,
@@ -91,7 +89,7 @@ fun CoachHubScreen(
     var showDecisionEvidence by remember { mutableStateOf(false) }
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
-    DsScreen(modifier = modifier) {
+    DaylightProfilePage(modifier = modifier, topPadding = DsSpace.xl) {
         // (Coach, 29 Nov 2026 — device feedback.) The back control was a
         // bare centred word at the bottom of the screen (DsGhostAction is
         // text-only). Proper back control: arrow + label, top-left, same
@@ -114,9 +112,12 @@ fun CoachHubScreen(
         }
 
         // Redesign 26 Nov 2026 (Instinct): compact header replaces the art hero.
-        com.example.ui.ds.DsScreenHeader(
+        DaylightProfileHeader(
             kicker = "Dein Coach",
-            title = "Dein nächster Schritt."
+            title = "Coach",
+            subtitle = "Dein nächster Schritt.",
+            subtitleCaps = false,
+            subtitleSize = 30.sp
         )
 
         SegmentedPillMenu(
@@ -171,7 +172,7 @@ fun CoachHubScreen(
                     onClick = onOpenAiTraining
                 )
                 if (decisionFeed.isNotEmpty()) {
-                    DsCard(
+                    DaylightCard(
                         onClick = { showDecisionEvidence = !showDecisionEvidence },
                         contentPadding = DsSpace.md
                     ) {
@@ -219,8 +220,8 @@ fun CoachHubScreen(
                 }
             }
             CoachSection.PROFIL -> {
-                DsCard {
-                    DsSectionHeader(title = "DEIN LERNPROFIL")
+                DaylightCard {
+                    DaylightSectionHeader(title = "DEIN LERNPROFIL")
                     // summarize() always returns one row per skill, so an empty list is rare;
                     // a fresh learner is "no assessed skill yet", not nine empty bars.
                     if (skillEvidence.isEmpty() || skillEvidence.none { it.assessmentCount > 0 }) {
@@ -278,7 +279,7 @@ fun CoachHubScreen(
                 // seven questions, each with the evidence behind the claim.
                 learnerEvidenceReport?.let { report ->
                     if (!report.insufficientData) {
-                        DsCard(
+                        DaylightCard(
                             onClick = { showLearnerEvidence = !showLearnerEvidence },
                             contentPadding = DsSpace.md
                         ) {
@@ -338,8 +339,8 @@ fun CoachHubScreen(
             }
             CoachSection.PLAN -> {
                 // §47.7: transparent adaptive priorities for the next 3 sessions.
-                DsCard(modifier = Modifier.testTag("next_sessions_card")) {
-                    DsSectionHeader(title = "NÄCHSTE 3 SESSIONS")
+                DaylightCard(modifier = Modifier.testTag("next_sessions_card")) {
+                    DaylightSectionHeader(title = "NÄCHSTE 3 SESSIONS")
                     val priorities = com.example.domain.engine.SessionPriorityPlanner.nextThree(
                         evidence = skillEvidence,
                         currentPriorityDe = currentPriorityDe,
@@ -368,8 +369,8 @@ fun CoachHubScreen(
                 // (basisDe), and the insufficient-data branch says so honestly
                 // instead of showing a date. If the basis ever stops being
                 // shown, this card goes with it.
-                DsCard(modifier = Modifier.testTag("finish_date_estimate_card")) {
-                    DsSectionHeader(title = "WANN BIST DU FERTIG?")
+                DaylightCard(modifier = Modifier.testTag("finish_date_estimate_card")) {
+                    DaylightSectionHeader(title = "WANN BIST DU FERTIG?")
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
                             Text(
@@ -389,8 +390,8 @@ fun CoachHubScreen(
                 }
                 // Feature review #5: short completable workplace-themed paths — they run beside
                 // the 3-session plan above, so they are labelled as paths, not as the plan.
-                DsCard(modifier = Modifier.testTag("themenpfade_card")) {
-                    DsSectionHeader(title = "THEMENPFADE")
+                DaylightCard(modifier = Modifier.testTag("themenpfade_card")) {
+                    DaylightSectionHeader(title = "THEMENPFADE")
                     Text(
                         "Fünf-Tage-Pfade zu einem Thema. Sie laufen neben deinem Plan und ändern seine Prioritäten nicht.",
                         style = MaterialTheme.typography.bodySmall,
@@ -413,8 +414,8 @@ fun CoachHubScreen(
                     currentPriorityDe = currentPriorityDe,
                     upcomingTitles = adaptation?.nextStintPreviewTitles.orEmpty()
                 )
-                DsCard(modifier = Modifier.testTag("coach_priority_card")) {
-                    DsSectionHeader(title = "GESPRÄCH MIT DEINEM COACH")
+                DaylightCard(modifier = Modifier.testTag("coach_priority_card")) {
+                    DaylightSectionHeader(title = "GESPRÄCH MIT DEINEM COACH")
                     if (priority != null) {
                         Text("AKTUELLE PRIORITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.PRIMARY))
                         Text(priority.titleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)

@@ -6,6 +6,8 @@ label = sys.argv[3]
 target = None
 for tag in re.findall(r'<node[^>]*/?>', xml):
     text_m = re.search(r'text="([^"]*)"', tag)
+    if not (text_m and needle in text_m.group(1)):
+        text_m = re.search(r'content-desc="([^"]*)"', tag)
     bounds_m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
     if text_m and bounds_m and needle in text_m.group(1):
         target = bounds_m

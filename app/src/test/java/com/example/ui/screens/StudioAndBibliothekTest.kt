@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
  * in, and every tap carrying real data back to the caller.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "w390dp-h5000dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule
     val compose = createComposeRule()
@@ -109,7 +109,8 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("Hören", substring = true).assertExists()
         compose.onNodeWithText("Lesen", substring = true).assertExists()
         compose.onNodeWithText("Schreiben", substring = true).assertExists()
-        compose.onNodeWithText("Mietpreise in Berlin", substring = true).assertExists()
+        // 2 Dec 2026 (Studio mockup p4): the four skill bands carry no passage title.
+        // readingPassageTitle stays a parameter but is not printed.
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
 
         compose.onNodeWithTag("studio_start_speaking").performSemanticsAction(SemanticsActions.OnClick)
@@ -173,6 +174,18 @@ class StudioAndBibliothekTest {
         assertEquals("Mietpreise in Berlin", openedSource)
     }
 
+    /** The expand click lands a few frames (and some real time) later on the Daylight page. */
+    private fun pumpUntilTagExists(tag: String) {
+        var guard = 0
+        while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isEmpty() &&
+            guard++ < 40
+        ) {
+            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
+            Thread.sleep(50)
+        }
+    }
+
     @Test
     fun bibliothekExpandsSavedWordsAndSourcesWithoutChangingTheirOrder() {
         val words = (1..13).map { index ->
@@ -210,13 +223,11 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(300)
-        compose.waitForIdle()
+        pumpUntilTagExists("library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
         compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(300)
-        compose.waitForIdle()
+        pumpUntilTagExists("library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
@@ -286,7 +297,8 @@ class StudioAndBibliothekTest {
 
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
-        compose.onNodeWithText("0 gemerkte Quellen", substring = true).assertExists()
+        // Redesigned Bibliothek hero prints the summary in capitals.
+        compose.onNodeWithText("0 gemerkte Quellen", substring = true, ignoreCase = true).assertExists()
         compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 

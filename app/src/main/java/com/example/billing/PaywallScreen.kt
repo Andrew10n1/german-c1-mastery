@@ -4,7 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -15,7 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,15 +25,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
+import com.example.ui.screens.DaylightProfileHeader
+import com.example.ui.screens.DaylightProfilePage
+import com.example.ui.screens.DaylightSectionHeader
+import com.example.ui.screens.daylightGlassSurface
+import com.example.ui.screens.daylightNightPalette
+import androidx.compose.ui.unit.sp
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
@@ -52,7 +55,7 @@ fun PaywallScreen(
     val unlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
     val pending by billing.pending.collectAsStateWithLifecycle()
     val error by billing.connectionError.collectAsStateWithLifecycle()
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
 
     LaunchedEffect(Unit) {
         billing.logPaywallShown()
@@ -64,14 +67,12 @@ fun PaywallScreen(
     val selectedOffer = offers.firstOrNull { it.productId == selectedProductId }
         ?: offers.firstOrNull()
 
-    DsScreen(modifier = modifier) {
+    DaylightProfilePage(modifier = modifier) {
+        DaylightProfileHeader(kicker = "Sonare", title = "Premium", subtitle = null)
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Text("SONARE", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
                 "Die ganze Prüfung.\nEin klarer nächster Schritt.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
             Text(
@@ -83,12 +84,11 @@ fun PaywallScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                    .background(palette.cardSurface)
+                    .daylightGlassSurface(28.dp)
                     .padding(DsSpace.lg),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text("DIE MODELLPRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("DIE MODELLPRÜFUNG", style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.85f))
                 listOf("Lesen", "Hören", "Schreiben", "Sprechen").forEachIndexed { index, section ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -124,7 +124,7 @@ fun PaywallScreen(
                         .padding(DsSpace.lg),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    Text("PREMIUM AKTIV", style = DsKickerStyle, color = palette.primaryAccent)
+                    Text("PREMIUM AKTIV", style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.85f))
                     Text(
                         "Deine Modellprüfung ist freigeschaltet.",
                         style = MaterialTheme.typography.titleLarge,
@@ -132,7 +132,7 @@ fun PaywallScreen(
                     )
                 }
             } else {
-                DsSectionHeader(title = "ZUGANG WÄHLEN")
+                DaylightSectionHeader(title = "ZUGANG WÄHLEN")
                 if (offers.isEmpty()) {
                     Text(
                         error ?: "Angebote werden über Google Play geladen.",
@@ -170,27 +170,41 @@ fun PaywallScreen(
                                 )
                                 Text(
                                     if (offer.isSubscription) "ABO" else "EINMALIGER KAUF",
-                                    style = DsKickerStyle,
-                                    color = palette.textSecondary
+                                    style = com.example.ui.ds.DaylightLabel,
+                                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.85f)
                                 )
                             }
                             Text(
                                 offer.price,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = if (selected) palette.primaryAccent else palette.textPrimary
+                                style = com.example.ui.ds.daylightSerif(22.sp),
+                                color = com.example.ui.ds.DaylightColors.Ivory
                             )
                         }
                     }
-                    DsGlowButton(
-                        text = when {
-                            pending -> "Google Play wird geöffnet …"
-                            selectedOffer == null -> "Angebot auswählen"
-                            else -> "Mit Google Play fortfahren"
-                        },
-                        onClick = { selectedOffer?.let(onPurchase) },
-                        enabled = selectedOffer != null && !pending,
-                        mood = DsMood.PRIMARY
-                    )
+                    val ctaEnabled = selectedOffer != null && !pending
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .testTag("paywall_cta")
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(com.example.ui.ds.DaylightColors.Cream.copy(alpha = if (ctaEnabled) 1f else 0.4f))
+                            .clickable(enabled = ctaEnabled, role = Role.Button) { selectedOffer?.let(onPurchase) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            when {
+                                pending -> "Google Play wird geöffnet …"
+                                selectedOffer == null -> "Angebot auswählen"
+                                else -> "Mit Google Play fortfahren"
+                            },
+                            style = androidx.compose.ui.text.TextStyle(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
+                            ),
+                            color = com.example.ui.ds.DaylightColors.Ink
+                        )
+                    }
                     if (pending) {
                         Text(
                             "Der Kauf wird verarbeitet. Bitte schließe Google Play nicht.",

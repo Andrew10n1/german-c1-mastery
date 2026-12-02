@@ -70,7 +70,7 @@ class MainActivityNavigationTest {
                 assertEquals(ROUTE_STUDIO, dockRouteFor(route))
                 assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
             }
-        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
     }
@@ -90,8 +90,8 @@ class MainActivityNavigationTest {
         // Profile and Coach are contextual branches of Heute, not dock roots.
         // The global dock remains available on Profile and keeps Heute selected;
         // Coach also belongs to the Heute branch when opened from its masthead.
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
     }
     @Test

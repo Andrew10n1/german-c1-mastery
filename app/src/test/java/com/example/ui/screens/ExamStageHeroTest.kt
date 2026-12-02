@@ -120,11 +120,12 @@ class ExamStageHeroTest {
         }
 
         compose.onAllNodesWithText("Mietpreise in Berlin").assertCountEquals(1)
-        compose.onNodeWithText("Schlüsselphrase").assertExists()
+        // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
+        // "Schlüsselphrase" label.
         compose.onNodeWithText("die Kaltmiete").assertExists()
         // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
         // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
-        compose.onNodeWithText("DEIN HEUTIGER FOKUS · 2", substring = true).assertExists()
+        compose.onNodeWithText("SCHRITT 1 VON 4 · LESEN", substring = true).assertExists()
         compose.onAllNodesWithTag("start_session_btn").assertCountEquals(1)
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the
@@ -154,7 +155,7 @@ class ExamStageHeroTest {
         // "Geschichte entdecken".
         compose.onNodeWithText("Geschichte entdecken").assertExists()
         compose.onNodeWithText("DANACH").assertDoesNotExist()
-        compose.onNodeWithTag("start_session_btn").performClick()
+        compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle {
             assertTrue(opened.contains("explore"))
             assertEquals(0, starts)

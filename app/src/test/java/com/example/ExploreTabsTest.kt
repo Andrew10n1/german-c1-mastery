@@ -83,7 +83,7 @@ class ExploreTabsTest {
         // 30 Nov 2026 (flat navigation): coach, progress and roadmap are branches of
         // Heute; the skill rooms belong to Studio.
         assertEquals("hub", com.example.dockRouteFor("roadmap"))
-        assertEquals("hub", com.example.dockRouteFor("coach"))
+        assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("coach"))
         assertEquals("hub", com.example.dockRouteFor("fortschritt"))
         assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("speak"))
         assertEquals("hub", com.example.dockRouteFor("hub"))

@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -27,19 +26,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.theme.VibePalette
 
 /**
@@ -53,36 +47,32 @@ private fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit
 ) {
-        DsScreen {
+        DaylightProfilePage {
+            DaylightProfileHeader(kicker = "Dein Startpunkt", title = "Startpunkt", subtitle = null)
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("DEIN STARTPUNKT", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
                     "Ab hier wird dein Weg persönlicher.",
-                    style = MaterialTheme.typography.displaySmall.copy(
-                        fontFamily = SpectralReadingFamily,
-                        fontWeight = FontWeight.Medium
-                    ),
+                    style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                     color = palette.textPrimary
                 )
                 Text(
                     "Die Einstufung hilft Sonare, deine ersten Grammatik-Schwerpunkte zu setzen. Sie ist eine Orientierung, keine Note und keine vollständige GER-Einstufung.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                        .background(palette.cardSurface)
+                        .daylightGlassSurface(28.dp)
                         .padding(DsSpace.lg),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DsKickerStyle, color = palette.textSecondary)
+                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
                     Text(
                         "${r.overallGrammarMastery.toInt()} / 100",
-                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Medium),
-                        color = palette.textPrimary
+                        style = com.example.ui.ds.daylightHero(56.sp),
+                        color = com.example.ui.ds.DaylightColors.Ivory
                     )
                     Text(
                         if (r.calibrated) {
@@ -90,12 +80,12 @@ private fun PlacementResultScreen(
                         } else {
                             "Vorläufig. Für eine belastbarere Kalibrierung braucht jeder der sechs Grammatikbereiche mindestens zwei beantwortete Aufgaben."
                         },
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.textSecondary
                     )
                 }
 
-                DsSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
+                DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
                 r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                         Row(
@@ -105,7 +95,7 @@ private fun PlacementResultScreen(
                             Text(
                                 pillar.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
                                 modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textPrimary
                             )
                             Text(
@@ -133,7 +123,7 @@ private fun PlacementResultScreen(
 
                 Text(
                     "Hören, Lesen, Schreiben und Sprechen werden durch diese Kurzeinstufung nicht bewertet.",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
                 DsGlowButton(
@@ -147,12 +137,12 @@ private fun PlacementResultScreen(
 
 @Composable
 private fun PlacementLoadingScreen(palette: VibePalette) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Dein Ausgangspunkt.",
-                    style = MaterialTheme.typography.displaySmall.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(18.sp),
                     color = palette.textPrimary
                 )
                 DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
@@ -165,17 +155,17 @@ private fun PlacementStaleScreen(
     palette: VibePalette,
     onRestart: () -> Unit
 ) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Die Aufgaben haben sich geändert.",
-                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(18.sp),
                     color = palette.textPrimary
                 )
                 Text(
                     "Deine bisherigen Antworten wurden nicht in eine neue Aufgabenfolge übertragen. Starte die kurze Einstufung erneut.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
                 DsGlowButton(
@@ -202,7 +192,7 @@ private fun PlacementQuestionContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                    Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                     Text(
                         "Aufgabe ${index + 1} von $itemCount",
                         style = MaterialTheme.typography.labelMedium,
@@ -233,21 +223,18 @@ private fun PlacementQuestionContent(
 
             Text(
                 item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.textSecondary
             )
             Text(
                 item.promptDe,
                 modifier = Modifier.testTag("placement_prompt"),
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textPrimary
             )
             Text(
                 "Wähle die sprachlich passende Antwort.",
-                style = MaterialTheme.typography.bodySmall,
+                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )
 
@@ -256,13 +243,7 @@ private fun PlacementQuestionContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 60.dp)
-                        .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
-                        .background(palette.cardSurface)
-                        .border(
-                            width = 1.dp,
-                            color = palette.borderStroke,
-                            shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp)
-                        )
+                        .daylightGlassSurface(20.dp, 0.dp)
                         .clickable(
                             role = Role.Button,
                             onClick = { onOptionChosen(optionIndex) }
@@ -280,7 +261,7 @@ private fun PlacementQuestionContent(
                     Text(
                         option,
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.textPrimary,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis
@@ -290,7 +271,7 @@ private fun PlacementQuestionContent(
 
             Text(
                 "Diese kurze Einstufung erfasst sechs Grammatikbereiche. Sie bewertet keine produktiven Sprachfertigkeiten.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
         }
@@ -303,11 +284,11 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
 
     val r = result
     if (r != null) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementResultScreen(r = r, palette = palette, onFinished = onFinished)
         }
         return
@@ -319,7 +300,7 @@ fun PlacementScreen(
     var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
 
     if (items.isEmpty()) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementLoadingScreen(palette)
         }
         return
@@ -327,7 +308,7 @@ fun PlacementScreen(
 
     val item = items.getOrNull(index)
     if (item == null) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementStaleScreen(
                 palette = palette,
                 onRestart = {
@@ -340,7 +321,7 @@ fun PlacementScreen(
     }
 
     val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
-    DsScreen {
+    DaylightProfilePage(topPadding = DsSpace.lg) {
         PlacementQuestionContent(
             item = item,
             itemCount = items.size,

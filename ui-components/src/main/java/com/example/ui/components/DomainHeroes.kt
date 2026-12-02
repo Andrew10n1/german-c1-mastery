@@ -52,11 +52,11 @@ data class DomainHero(val resId: Int, val credit: String)
 val DOMAIN_HEROES: Map<String, DomainHero> = mapOf(
     "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: Falkenpost · Pixabay"),
     "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Tama66 · Pixabay"),
-    "BUSINESS_CORPORATE" to DomainHero(R.drawable.img_reader_hero_business, "Foto: mwitt1337 · Pixabay"),
+    "BUSINESS_CORPORATE" to DomainHero(R.drawable.daylight_berlin, "Foto: Pexels"),
     "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: Kookay · Pixabay"),
     "CULTURE_ARTS" to DomainHero(R.drawable.img_reader_hero_culture, "Foto: onkelglocke · Pixabay"),
-    "SCIENCE_TECHNOLOGY" to DomainHero(R.drawable.img_reader_hero_science, "Foto: luvqs · Pixabay"),
-    "PSYCHOLOGY_SOCIETY" to DomainHero(R.drawable.img_reader_hero_psychology, "Foto: JESHOOTS-com · Pixabay"),
+    "SCIENCE_TECHNOLOGY" to DomainHero(R.drawable.daylight_rothenburg_gasse, "Foto: Pexels"),
+    "PSYCHOLOGY_SOCIETY" to DomainHero(R.drawable.daylight_heidelberg, "Foto: Pexels"),
     "ENVIRONMENT_URBAN" to DomainHero(R.drawable.img_reader_hero_environment, "Foto: Pexels · Pixabay")
 )
 
@@ -181,7 +181,7 @@ fun ImageCredit(
         text = credit,
         style = MaterialTheme.typography.labelSmall.copy(
             // No type token (28 Nov 2026): 8.sp compact credit is a single use, below labelSmall (10.5.sp).
-            fontSize = if (compact) 8.sp else MaterialTheme.typography.labelSmall.fontSize
+            fontSize = if (compact) 11.sp else MaterialTheme.typography.labelSmall.fontSize
         ),
         color = if (onPhoto) Color.White.copy(alpha = 0.92f) else palette.textSecondary,
         maxLines = if (compact) 1 else 2,

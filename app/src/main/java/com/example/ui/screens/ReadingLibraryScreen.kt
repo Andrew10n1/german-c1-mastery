@@ -37,6 +37,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightLabel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -66,7 +69,6 @@ import com.example.domain.model.ReadingComprehensionTask
 import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.ReadingContext
 import com.example.ui.components.WordMeaningSheet
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsGhostAction
@@ -169,11 +171,11 @@ fun ReadingLibraryScreen(
     // and no cap. Kept inline (instead of DsScreen) because the reader's
     // progress hairline needs this screen's own scroll state, which DsScreen
     // does not expose.
-    AmbientVibeBackdrop(modifier = modifier) {
+    DaylightNightScope {
+    Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .edgeVignette(strength = 0.18f)
                 .verticalScroll(scrollState)
                 .padding(horizontal = DsSpace.screenX),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -182,7 +184,7 @@ fun ReadingLibraryScreen(
                 modifier = Modifier
                     .widthIn(max = 620.dp)
                     .fillMaxWidth()
-                    .padding(top = DsSpace.lg, bottom = DsSpace.xxxl),
+                    .padding(bottom = DsSpace.xxxl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)
             ) {
             when (val state = libraryState) {
@@ -220,10 +222,12 @@ fun ReadingLibraryScreen(
                         label = "passage_entry"
                     ) { targetPassage ->
                         if (targetPassage == null) {
-                        com.example.ui.ds.PhotoHeader(
-                            photo = com.example.R.drawable.photo_read_dnb,
-                            kicker = "LESEN",
-                            title = "Lies, was Menschen schreiben."
+                        DaylightProfileHeader(
+                            kicker = "Lesen",
+                            title = "Lesesaal",
+                            subtitle = "Lies, was Menschen schreiben.",
+                            bleed = DsSpace.screenX,
+                            subtitleCaps = false
                         )
                         // 30 Nov 2026: the domain chip rail is gone (flat navigation).
                         if (false && domains.size > 1) {
@@ -242,8 +246,8 @@ fun ReadingLibraryScreen(
                             else -> {
                                 if (state.anchors.isNotEmpty() && selectedDomain == null) {
                                     Text(
-                                        "AUTHENTISCHE QUELLEN · VERLAGSTEXTE DER EINHEITEN",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        "AUTHENTISCHE QUELLEN",
+                                        style = DaylightLabel,
                                         color = palette.primaryAccent,
                                         modifier = Modifier.testTag("lesesaal_anchor_header")
                                     )
@@ -259,7 +263,7 @@ fun ReadingLibraryScreen(
                                     }
                                     Text(
                                         com.example.ui.components.AI_LERNTEXT_LABEL + " · ÜBUNGSMATERIAL",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        style = DaylightLabel,
                                         color = palette.textSecondary,
                                         modifier = Modifier.testTag("lesesaal_ai_header")
                                     )
@@ -286,6 +290,8 @@ fun ReadingLibraryScreen(
             }
             }
         }
+        DaylightGrain(modifier = Modifier.matchParentSize())
+    }
     }
     WordMeaningSheet(
         state = wordLookupState,
@@ -354,7 +360,7 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
     val hero = variedDomainHero(passage.domain, passage.id)
     val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
-    DsCard(
+    DaylightCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
@@ -536,7 +542,7 @@ private fun PassageReader(
             DsPill(text = "~${passage.wordCount / 200 + 1} Min", mood = DsMood.NEUTRAL)
         }
         // Annotation rail: provenance, level, and margin notes on the source.
-        DsCard {
+        DaylightCard {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 AnnotationLine("Quelle", passage.source)
                 AnnotationLine("Niveau", passage.cefrLevel)
@@ -598,7 +604,7 @@ private fun MarginQuestionCard(
     val haptics = LocalHapticFeedback.current
     val revealed = selectedOption != null
     val isCorrect = selectedOption == task.correctIndex
-    DsCard {
+    DaylightCard {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
                 text = "Frage $index",
@@ -725,7 +731,7 @@ private fun LibraryEmptyFrame(
 ) {
     // An invitation, not a dead end (directive §3.4): the empty frame always
     // offers a next step — reload the library, or clear the domain filter.
-    DsCard(modifier = Modifier.testTag("library_empty")) {
+    DaylightCard(modifier = Modifier.testTag("library_empty")) {
         DsStateView(
             kind = DsStateKind.EMPTY,
             title = "Die Bibliothek ist leer",
@@ -738,7 +744,7 @@ private fun LibraryEmptyFrame(
 
 @Composable
 private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
-    DsCard(modifier = Modifier.testTag("library_error")) {
+    DaylightCard(modifier = Modifier.testTag("library_error")) {
         DsStateView(
             kind = DsStateKind.ERROR,
             title = "Bibliothek nicht geladen",
@@ -753,7 +759,7 @@ private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
 @Composable
 private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnchor, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
-    DsCard(
+    DaylightCard(
         onClick = onOpen,
         modifier = Modifier.testTag("anchor_card_${anchor.unitId}")
     ) {

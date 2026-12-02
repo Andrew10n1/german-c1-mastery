@@ -66,8 +66,8 @@ internal fun VisualBeatTopBar(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(bottomStart = palette.visualStyle.stageRadiusDp.dp, bottomEnd = palette.visualStyle.stageRadiusDp.dp),
-        color = palette.imprintStageSurface.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.3f))
+        color = com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.97f),
+        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.14f))
     ) {
         Column(
             modifier = Modifier
@@ -112,49 +112,20 @@ internal fun VisualBeatTopBar(
 
                 Surface(
                     shape = DsShape.pill,
-                    color = palette.elevatedSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke)
+                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f),
+                    border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f))
                 ) {
                     Text(
                         text = "Tag ${controlState.minutesToday}' / ${controlState.dailyGoalMinutes}'",
                         style = MonoTelemetryStyle.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = com.example.ui.ds.DaylightColors.Ivory,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    DsPill(
-                        text = beat.targetPillar.shortLabel,
-                        mood = pillarMood(beat.targetPillar)
-                    )
-                    Text(
-                        text = beat.beatType.shortSectorLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                }
-                val playableSeconds = SessionActivityDurationEstimator.totalSeconds(controlState.dailySessionQueue)
-                val playableMinutes = SessionActivityDurationEstimator.ceilMinutes(playableSeconds)
-                val phaseCount = controlState.dailySessionQueue.mapNotNull { it.sessionPhase }.distinct().size
-                val phaseLabel = if (phaseCount > 0) "$phaseCount/7 Phasen · " else ""
-                val estimateLabel = when {
-                    playableSeconds <= 0 -> "Keine verfügbare Aktivität"
-                    playableSeconds < controlState.dailyGoalMinutes * 60 ->
-                        phaseLabel + "verfügbar ~${playableMinutes} min · Ziel ${controlState.dailyGoalMinutes} min"
-                    else -> phaseLabel + "Aktivität ~${beat.estimatedMinutes} min · Session ~${playableMinutes} min"
-                }
-                Text(estimateLabel, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-            }
+            // 2 Dec 2026: the pillar pill and the minutes estimate row is gone; the wrapper header
+            // already shows "TEIL x / y · ≈ n min", so the step card gets the space.
         }
     }
 }

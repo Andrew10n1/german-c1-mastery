@@ -331,17 +331,19 @@ fun DsCard(
     contentPadding: Dp = DsSpace.lg,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    val shape = MaterialTheme.shapes.large
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
     val interaction = remember { MutableInteractionSource() }
-    // 2 Dec 2026 (Instinct, audit G12): flat Graphite surface with a 1dp
-    // hairline; no glass, gradient or glow shadow (spec section 10).
+    // 2 Dec 2026 daylight style: night-plum card, soft ivory hairline, rounded 24dp.
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(palette.cardSurface)
-            .border(BorderStroke(1.dp, palette.borderStroke), shape)
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(Color(0xFF211827), Color(0xFF141018))
+                )
+            )
+            .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)
@@ -760,7 +762,9 @@ fun DsGlowButton(
     val palette = LocalVibePalette.current
     val accent = palette.accentFor(mood)
     val haptic = LocalHapticFeedback.current
-    val shape = MaterialTheme.shapes.large
+    // 2 Dec 2026 daylight style: one cream pill with an ink label, everywhere. [accent] is
+    // kept only for the disabled-free contract of existing callers.
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
     val interaction = remember { MutableInteractionSource() }
     Box(
         modifier = modifier
@@ -768,9 +772,8 @@ fun DsGlowButton(
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .tactilePressScale(interactionSource = interaction)
             .clip(shape)
-            // Sonare uses a solid, quiet signal surface. Motion comes from the
-            // press response, not a decorative gradient, glow or shimmer.
-            .background(if (enabled) accent else palette.elevatedSurface)
+            // Motion comes from the press response, not a decorative gradient, glow or shimmer.
+            .background(if (enabled) DaylightColors.Cream else palette.elevatedSurface)
             .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()
@@ -783,13 +786,13 @@ fun DsGlowButton(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             val contentColor =
-                if (enabled) contentColorOnAccent(accent) else palette.textSecondary
+                if (enabled) DaylightColors.Ink else palette.textSecondary
             if (icon != null) {
                 ThemeIcon(icon = icon, size = 18.dp, tint = contentColor)
             }
             Text(
                 text = text,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                style = DaylightButtonText,
                 color = contentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

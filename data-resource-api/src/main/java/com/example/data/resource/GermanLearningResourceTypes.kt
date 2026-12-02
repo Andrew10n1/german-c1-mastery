@@ -70,6 +70,10 @@ data class GermanLearningResource(
     /** Domain key into the shared hero photography (DomainHeroes.kt); renders
      *  the full-bleed band on visual-first cards even without a network image. */
     val heroDomain: String? = null,
+    /** Real length for card labels: media length in seconds (RSS itunes:duration / video metadata). Null when the source gave none. */
+    val durationSeconds: Int? = null,
+    /** Real word count of the full article text, for "N MIN LESEN". Null when the full text is not known. */
+    val wordCount: Int? = null,
     /** §12.5 verification lifecycle state; derived from origin + reachability. */
     val verificationState: ResourceVerificationState = ResourceVerificationState.from(origin)
 )

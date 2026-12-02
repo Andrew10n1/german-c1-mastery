@@ -236,10 +236,13 @@ fun SessionPlayerScreen(
 
     // Authentic lesson stage begins when its beat becomes active (freeze +
     // crash recovery); assessment state resets when the beat changes.
-    LaunchedEffect(session.activeBeat?.id) {
+    // Keyed by id AND position: a queue can repeat an id, and the effect must still reset per step.
+    LaunchedEffect(session.activeBeat?.id, session.completedCount + session.skippedBeatIds.size) {
         session.activeBeat?.let { beat ->
-            if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
-                onBeginAuthenticStage(beat.authenticLessonId!!, beat.authenticLessonStageId!!)
+            val lessonId = beat.authenticLessonId
+            val stageId = beat.authenticLessonStageId
+            if (lessonId != null && stageId != null) {
+                onBeginAuthenticStage(lessonId, stageId)
             }
             onResetAuthenticAssessment()
         }
@@ -344,7 +347,11 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(palette.imprintStageBg)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.example.ui.ds.DaylightColors.Night, androidx.compose.ui.graphics.Color(0xFF1B0E1D))
+                        )
+                    )
                     .padding(horizontal = 18.dp)
             ) {
                 Column(
@@ -423,7 +430,8 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_pause")
+                                    .testTag("session_pause"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                             DsGhostAction(
                                 text = "Tipp",
@@ -432,7 +440,8 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_hint")
+                                    .testTag("session_hint"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                             DsGhostAction(
                                 text = "Überspringen",
@@ -440,19 +449,24 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1.2f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_skip")
+                                    .testTag("session_skip"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                         }
                         // Item 5: the anchor's audio as the focal visual — the
                         // hero waveform follows the real playback amplitude.
-                        AnchorWaveformHero(
-                            seed = activeBeat.id.hashCode(),
-                            playing = audioController.isPlaying,
-                            metering = WaveformMeter.active,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(72.dp)
-                        )
+                        // 2 Dec 2026: the strip only shows while audio plays; on text steps it
+                        // took 56dp of a small screen and cropped the step card.
+                        if (audioController.isPlaying) {
+                            AnchorWaveformHero(
+                                seed = activeBeat.id.hashCode(),
+                                playing = audioController.isPlaying,
+                                metering = WaveformMeter.active,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(56.dp)
+                            )
+                        }
                         if (session.showHint) {
                             DsCard {
                                 Text(
@@ -523,6 +537,8 @@ fun SessionPlayerScreen(
                                                 alpha = 1f - 0.3f * slide.value
                                             }
                                     ) {
+                                        DaylightNightScope {
+                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),
                                             beat = beatForRender,
@@ -574,6 +590,8 @@ fun SessionPlayerScreen(
                                             onExitToHome = onExitToHome,
                                             onOpenLessonArticle = onOpenLessonArticle
                                         )
+                                        }
+                                        }
                                     }
                                 }
                             }
