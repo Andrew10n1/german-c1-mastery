@@ -37,7 +37,7 @@ class JsonArrayExtensionsTest {
     }
 
     @Test
-    fun mapTransformsArrayEntries {
+    fun mapTransformsArrayEntries() {
         val array = JSONArray().put("plain").put(JSONObject().put("value", "nested"))
         assertEquals(
             listOf("plain", "nested"),

@@ -2,6 +2,8 @@
 
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
+- **[Phase 2 data-app JSON test relocation correction](changes/2026-12-02-phase2-data-app-json-test-relocation-correction.md)**: after the shared JSON helpers and tests moved from `:app` to `:data-app`, added the test module's JUnit/`org.json` dependencies and corrected a malformed no-argument test declaration. Source-verified; Gradle test compilation remains pending.
+
 ## Current authoritative status (1 Dec 2026)
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
