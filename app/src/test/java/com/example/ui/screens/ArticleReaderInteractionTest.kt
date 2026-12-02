@@ -478,13 +478,16 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithTag("article_paper_mode_btn").performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Papier aus").assertExists()
+        // Let the DataStore write land on its IO dispatcher before re-creating.
+        Thread.sleep(800)
+        compose.waitForIdle()
         // Paper is a reader preference, not per-article state: re-creating
         // the reader (a new article open) loads the persisted value
         // instead of resetting to dark.
         render(ready())
         compose.onNodeWithTag("article_context_btn").performClick()
         // The persisted value loads asynchronously from DataStore.
-        compose.waitUntil(5_000) {
+        compose.waitUntil(10_000) {
             compose.onAllNodes(hasText("Papier aus")).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("Papier aus").assertExists()

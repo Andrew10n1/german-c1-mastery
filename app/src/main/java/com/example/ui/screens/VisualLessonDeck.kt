@@ -289,7 +289,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     // The transformation itself stays — it is the best motion in the app.
     val ms = Motion.ENTER_MS
     Text(
-        if (compressed) "So klingt es auf C1" else "So sagst du es auf B2",
+        if (compressed) "So klingt es präziser" else "So sagst du es im Alltag",
         style = DsArticleTitle,
         color = palette.textPrimary
     )

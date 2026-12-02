@@ -204,6 +204,8 @@ fun DaylightPhoto(
                 .matchParentSize()
                 .background(Brush.verticalGradient(colorStops = scrim.toTypedArray()))
         )
+        // 2 Dec 2026: every photo background sits one step quieter so text and cards lead.
+        Box(modifier = Modifier.matchParentSize().background(Color(0xFF08040A).copy(alpha = 0.22f)))
     }
 }
 
