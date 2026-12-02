@@ -32,7 +32,11 @@ data class NaturalnessGuidance(
     val whyDe: String,
     /** A NEW scenario prompt asking the learner to reuse the expression. */
     val reusePromptDe: String,
-    val evaluatorVersion: String
+    val evaluatorVersion: String,
+    /** G7 (2 Dec 2026, Instinct): the phrase the learner got right, quoted from their own turn. */
+    val strongestSentenceDe: String? = null,
+    /** G7: one short challenge for the learner's next attempt. */
+    val followUpChallengeDe: String? = null
 ) {
     companion object {
         const val PROVENANCE = "AI_NATURALNESS_COACH_V1"
@@ -70,7 +74,9 @@ data class NaturalnessGuidance(
                 options = options,
                 whyDe = why,
                 reusePromptDe = reuse,
-                evaluatorVersion = evaluatorVersion
+                evaluatorVersion = evaluatorVersion,
+                strongestSentenceDe = json.optString("strongestSentenceDe").trim().ifBlank { null },
+                followUpChallengeDe = json.optString("followUpChallengeDe").trim().ifBlank { null }
             )
         }
     }

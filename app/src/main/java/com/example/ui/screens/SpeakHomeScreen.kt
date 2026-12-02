@@ -77,6 +77,7 @@ import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
+import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsSectionHeader
@@ -688,8 +689,8 @@ private fun NaturalnessCoachCard(
                 // §06 five-part feedback, built from the existing evaluation
                 // data (NaturalnessGuidance) — only parts with real data
                 // behind them render:
-                // (1) strongest sentence — OMITTED: the coach evaluates one
-                //     utterance, so nothing ranks sentences (see speak-notes).
+                // (1) strongest sentence — guidance.strongestSentenceDe (G7, 2 Dec 2026):
+                //     a phrase quoted from the learner's own turn, shown only when present.
                 // (2) unnatural expression — guidance.unnaturalFormDe
                 // (3) idiomatic alternative — guidance.options[].textDe
                 // (4) reasoning — guidance.whyDe
@@ -708,6 +709,14 @@ private fun NaturalnessCoachCard(
                 // submitted a sentence.
                 val chosenOption = selected?.let { guidance.options.getOrNull(it) }
                     ?: guidance.options.firstOrNull()
+                guidance.strongestSentenceDe?.let { strongest ->
+                    Text(
+                        "DAS GELINGT DIR SCHON",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.accentFor(DsMood.SUCCESS)
+                    )
+                    Text("„$strongest“", style = DsReadingBody, color = palette.textPrimary)
+                }
                 Text(
                     "DEIN SATZ",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -776,6 +785,14 @@ private fun NaturalnessCoachCard(
                             Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
                     }
+                }
+                guidance.followUpChallengeDe?.let { challenge ->
+                    Text(
+                        "DEINE NÄCHSTE AUFGABE",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    Text(challenge, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
                 when (stage) {
                     SpeakingReformulationLoop.Stage.DRAFT,

@@ -65,6 +65,23 @@ class SpeakTabEngineTest {
     }
 
     @Test
+    fun `coach parse reads strongest sentence and follow-up challenge when present`() {
+        val json = coachJson()
+            .put("strongestSentenceDe", "Ich bin gestern ins Lager gegangen")
+            .put("followUpChallengeDe", "Erkläre den Fehler jetzt in zwei Sätzen.")
+        val g = NaturalnessGuidance.fromJson(json, "test-v1")
+        assertEquals("Ich bin gestern ins Lager gegangen", g.strongestSentenceDe)
+        assertEquals("Erkläre den Fehler jetzt in zwei Sätzen.", g.followUpChallengeDe)
+    }
+
+    @Test
+    fun `coach parse leaves strongest sentence and challenge null when absent`() {
+        val g = NaturalnessGuidance.fromJson(coachJson(), "test-v1")
+        assertNull(g.strongestSentenceDe)
+        assertNull(g.followUpChallengeDe)
+    }
+
+    @Test
     fun `naturalness is a required production dimension for speaking and writing only`() {
         assertEquals(
             listOf("grammar", "lexicalRange", "coherence", "communication", "naturalness"),
