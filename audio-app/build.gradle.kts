@@ -26,7 +26,6 @@ dependencies {
   api(project(":domain-engine"))
   api(project(":data-app"))
   api(project(":ai-gemini"))
-  api(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlinx.coroutines.android)
