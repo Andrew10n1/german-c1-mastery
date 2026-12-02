@@ -409,6 +409,7 @@ class MainViewModel internal constructor(
     fun setFeedbackIntensity(intensity: String) {
         _feedbackIntensity.value = intensity
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FEEDBACK_INTENSITY] = intensity } }
+        practicePreferencesRevision.value++
     }
 
     private val _speakingIntensity = MutableStateFlow("Ausgewogen")
@@ -1409,7 +1410,13 @@ class MainViewModel internal constructor(
                         "Could not delete ${directory.name}."
                     }
                 }
-                contentDataStore.edit { it.clear() }
+                // 2 Dec 2026 (Instinct): persist reminders OFF in the same edit as the
+                // wipe, otherwise the prefs collector re-reads the empty store and
+                // flips the toggle back to its default (true).
+                contentDataStore.edit {
+                    it.clear()
+                    it[ContentPrefs.REMINDERS_ENABLED] = false
+                }
                 // N-E-04: REMINDERS_ENABLED lived in contentDataStore, so the
                 // wipe cleared it on disk while the in-memory toggle kept
                 // reading true and the periodic reminder worker kept firing.
