@@ -204,12 +204,27 @@ fun CoachHomeScreen(
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
 
-        if (dueReviewCards.isNotEmpty()) {
-            Text(
-                text = "${dueReviewCards.size} Ausdrücke zur Wiederholung fällig.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
-            )
+        // Next step (3 Dec 2026, Instinct, lane C): one real recommendation from the
+        // learner's own numbers. Replaces the separate due-reviews line; nothing
+        // renders when there is nothing real to say (no filler, no zero streak).
+        HeuteNextStepBlock(
+            step = heuteNextStep(
+                resumeAvailable = resumeAvailable,
+                dueReviewCount = dueReviewCards.size,
+                openMistakeCount = 0,
+                leadTitle = stageLead?.title,
+                leadMinutes = stageLead?.estimatedMinutes ?: 0
+            ),
+            streakLine = heuteStreakLine(controlState.streakDays),
+            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes)
+        )
+
+        // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.
+        heuteCoachNote(
+            focusLine = evidenceReport?.todayFocusDe?.takeIf { it.isNotBlank() },
+            whyLine = null
+        )?.let { note ->
+            HeuteCoachCard(note = note, onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) })
         }
 
         // Critical weakness in words: open mistakes flow into the route.
