@@ -243,6 +243,7 @@ internal fun DaylightProfileHeader(
 internal fun DaylightCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    contentPadding: androidx.compose.ui.unit.Dp = DsSpace.lg,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -250,7 +251,7 @@ internal fun DaylightCard(
             .fillMaxWidth()
             .daylightGlassSurface(28.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(DsSpace.lg),
+            .padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
         content = content
     )
