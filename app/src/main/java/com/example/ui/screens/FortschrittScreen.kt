@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import dev.chrisbanes.haze.haze
@@ -696,6 +698,11 @@ private fun FortschrittHero(
                 androidx.compose.foundation.layout.Box(
                     modifier = Modifier
                         .size(38.dp)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = day.dayOfWeek.getDisplayName(
+                                java.time.format.TextStyle.FULL, java.util.Locale.GERMAN
+                            ) + if (done) ": gelernt" else ": noch offen"
+                        }
                         .clip(androidx.compose.foundation.shape.CircleShape)
                         .background(if (done) Color(0xFFFFD9A8) else Color.Transparent)
                         .then(
