@@ -68,7 +68,6 @@ import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.LuxuryGlassSurface
 import com.example.ui.theme.edgeVignette
 import com.example.ui.theme.MonoTelemetryStyle
 import com.example.ui.theme.Motion
@@ -173,7 +172,7 @@ fun VibePalette.accentFor(mood: DsMood): Color = when (mood) {
     DsMood.NEUTRAL -> textSecondary
 }
 
-/** The signature two-stop accent gradient of the active theme (buttons, rings, hero glows). */
+/** Two-stop accent gradient. Audit G12 (2 Dec 2026, Instinct): progress bars only; everything else is a flat accent. */
 @Composable
 fun dsAccentBrush(mood: DsMood = DsMood.PRIMARY): Brush {
     val palette = LocalVibePalette.current
@@ -324,7 +323,7 @@ fun DsSectionHeader(
 // Surfaces
 // ---------------------------------------------------------------------------
 
-/** Standard padded content card with the theme's specular glass border. */
+/** Standard padded content card: flat Graphite surface, 1dp hairline (audit G12, 2 Dec 2026, Instinct). */
 @Composable
 fun DsCard(
     modifier: Modifier = Modifier,
@@ -335,26 +334,25 @@ fun DsCard(
     val palette = LocalVibePalette.current
     val shape = MaterialTheme.shapes.large
     val interaction = remember { MutableInteractionSource() }
-    LuxuryGlassSurface(
+    // 2 Dec 2026 (Instinct, audit G12): flat Graphite surface with a 1dp
+    // hairline; no glass, gradient or glow shadow (spec section 10).
+    Column(
         modifier = modifier
             .fillMaxWidth()
+            .clip(shape)
+            .background(palette.cardSurface)
+            .border(BorderStroke(1.dp, palette.borderStroke), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)
                     .clip(shape)
                     .clickable(role = Role.Button, interactionSource = interaction, indication = null) { onClick() }
                 else Modifier
-            ),
-        shape = shape,
-        backgroundColor = palette.cardSurface,
-        elevation = 3.dp
-    ) {
-        Column(
-            modifier = Modifier.padding(contentPadding),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.md),
-            content = content
-        )
-    }
+            )
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
+        content = content
+    )
 }
 
 /**
@@ -736,7 +734,7 @@ fun DsStatTile(
                 .width(28.dp)
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(dsAccentBrush(mood))
+                .background(palette.accentFor(mood))
         )
     }
 }
