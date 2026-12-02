@@ -190,16 +190,11 @@ gradle.taskGraph.whenReady {
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // Task-level cap (the whole suite, not one test): 5 min was already marginal for 1,300+
   // Robolectric tests on a 2-fork runner and cut the 1 Dec 2026 run at 1,196 tests.
-  // 25 min was then hit at the exact suite end (25m0.05s, 2 Dec run) because
-  // PodcastPlayerCardScrollTest thrashed ~24 min on the 512 MB default heap
-  // before OOM; with a real heap the suite finishes in minutes, so this cap
-  // only fires when a test genuinely hangs.
+  // This cap only fires when a test genuinely hangs; the suite itself finishes
+  // in minutes. Do NOT raise per-fork maxHeapSize here: 3g forks on the 16 GB
+  // runner (plus the 14g daemon) thrashed the 2 Dec 2026 run to 1,199 tests in
+  // 40 min; the 512 MB default ran 1,196 tests in 5 min.
   timeout = Duration.ofMinutes(40)
-  // Default 512 MB per fork OOMs the Robolectric Compose suites: Espresso's
-  // per-idle trace spans pile up in ShadowTrace while waitForIdle spins on a
-  // frozen-clock animation (PodcastPlayerCardScrollTest OOM'd after 13 min on
-  // the 2 Dec 2026 CI run). The runner has 16 GB, so 3 GB per fork is cheap.
-  maxHeapSize = "3g"
   // One test JVM by default, for memory-constrained desktops. CI passes
   // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
   // inside a single fork while three runner cores sit idle.

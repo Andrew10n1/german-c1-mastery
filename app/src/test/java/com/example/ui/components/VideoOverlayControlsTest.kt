@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -76,9 +77,26 @@ class VideoOverlayControlsTest {
 
     @Test
     fun pauseIconShowsWhilePlaying_playIconWhilePaused() {
-        render(playingState())
+        // One setContent per test (the rule throws on a second); flip a state
+        // instead of re-rendering.
+        val state = mutableStateOf(playingState())
+        compose.setContent {
+            GermanC1Theme {
+                VideoOverlayControls(
+                    state = state.value,
+                    playing = state.value.isPlaying,
+                    onSeek = {},
+                    onTogglePlay = { toggled = true },
+                    onCycleSpeed = { speedCycled = true },
+                    onRetry = { retried = true },
+                    onFullscreen = { fullscreened = true },
+                    onControlsInteracted = {}
+                )
+            }
+        }
         compose.onNodeWithContentDescription("Pause").assertIsDisplayed()
-        render(playingState().copy(isPlaying = false))
+        compose.runOnIdle { state.value = playingState().copy(isPlaying = false) }
+        compose.waitForIdle()
         compose.onNodeWithContentDescription("Abspielen").assertIsDisplayed()
     }
 

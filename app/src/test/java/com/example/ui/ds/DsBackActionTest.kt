@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +26,15 @@ import org.robolectric.annotation.Config
 class DsBackActionTest {
     @get:Rule
     val compose = createComposeRule()
+
+    @Before
+    fun freezeClock() {
+        // Infinite ambient animations (aurora wash, shimmer, hero drift) never
+        // idle under an auto-advancing clock: waitForIdle spun ~5.9M attempts
+        // until Espresso's 60s master idling policy threw AppNotIdleException
+        // (2 Dec 2026 CI run). Freeze the clock like the other UI suites.
+        compose.mainClock.autoAdvance = false
+    }
 
     @Test
     fun backAction_rendersLabel_keepsTestTag_andFiresOnRowTap() {

@@ -55,7 +55,11 @@ import java.io.File
  * fits without scrolling), so it cannot catch this.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+// The window must match the 390x700 dp viewport the tests render: Robolectric's
+// default display (320x470 dp) is smaller than that box, so a node that
+// performScrollTo() correctly brought into the card's scroll viewport still
+// failed assertIsDisplayed() against the smaller window rect (2 Dec 2026 CI).
+@Config(sdk = [35], qualifiers = "w390dp-h700dp")
 class PodcastPlayerCardScrollTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -196,6 +200,9 @@ class PodcastPlayerCardScrollTest {
             compose.onNodeWithText("Fragen").performScrollTo().performClick()
             compose.onNodeWithText(question().question).performScrollTo().assertIsDisplayed()
             compose.onNodeWithText(question().options[0]).performClick()
+            // The result callback fires from a LaunchedEffect after the answer
+            // state lands; let it run before reading the captured map.
+            compose.waitForIdle()
             assertEquals(mapOf(0 to true), quizResult)
         } finally {
             controller.release()
