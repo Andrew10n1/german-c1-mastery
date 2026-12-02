@@ -1,6 +1,7 @@
 package com.example.data.json
 
 import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -35,4 +36,16 @@ class JsonArrayExtensionsTest {
         assertEquals(emptyList<String>(), null.toNonBlankStringList())
     }
 
+    
+    @Test
+    fun genericMapTransformsEntriesInOrderUsingGet() {
+        val array = JSONArray()
+            .put(JSONObject().put("id", "first"))
+            .put(JSONObject().put("id", "second"))
+
+        assertEquals(
+            listOf("first", "second"),
+            array.map { value -> (value as JSONObject).getString("id") }
+        )
+    }
 }
