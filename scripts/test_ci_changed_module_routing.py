@@ -65,6 +65,14 @@ class ChangedModuleRoutingTests(unittest.TestCase):
             workflow,
         )
 
+    def test_pull_request_routing_uses_the_full_event_time_base_diff(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('if [ "${{ github.event_name }}" = "pull_request" ]; then', workflow)
+        self.assertIn('base="${{ github.event.pull_request.base.sha }}"', workflow)
+        self.assertIn('base="${{ github.event.before }}"', workflow)
+        self.assertIn('git diff --name-only "$base" HEAD', workflow)
+        self.assertIn('git diff --name-only HEAD~1 HEAD', workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
