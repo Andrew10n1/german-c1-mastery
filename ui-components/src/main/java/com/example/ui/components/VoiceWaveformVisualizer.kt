@@ -84,22 +84,19 @@ fun LiveMicrophoneWaveformCanvas(
     accentColor: Color,
     modifier: Modifier = Modifier
 ) {
-    // 28 Nov 2026 (completion run, worker A): the idle phase loop is
-    // decorative motion, so it holds a static phase under reduced motion
-    // (same pattern as DsSkeletonBox: static fallback, no infinite
-    // transition). The bars still follow the live rmsLevel while listening —
-    // that is data, not decoration — and hold a static breathing line idle.
-    val phase =         val inf = rememberInfiniteTransition(label = "micWaveInf")
-        inf.animateFloat(
-            initialValue = 0f,
-            targetValue = 6.283f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(if (isListening) 650 else 2400, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "micPhase"
-        ).value
-    
+    // 2 Dec 2026 (Instinct): reduced-motion feature removed — the idle phase
+    // loop always runs. The bars still follow the live rmsLevel while
+    // listening — that is data, not decoration.
+    val inf = rememberInfiniteTransition(label = "micWaveInf")
+    val phase = inf.animateFloat(
+        initialValue = 0f,
+        targetValue = 6.283f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(if (isListening) 650 else 2400, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "micPhase"
+    ).value
 
     Canvas(modifier = modifier.fillMaxWidth().height(56.dp)) {
         val barCount = 22
@@ -285,18 +282,15 @@ fun GermanVoiceInputDeck(
         }
     }
 
-    // 28 Nov 2026 (completion run, worker A): the recording pulse ring is
-    // decorative motion, so it holds a static scale under reduced motion
-    // (same pattern as DsSkeletonBox). The red/listening state itself is
-    // unchanged — only the 800 ms scale loop stops.
-    val pulseScale =         val inf = rememberInfiniteTransition(label = "pulseRing")
-        inf.animateFloat(
-            initialValue = 1f,
-            targetValue = 1.28f,
-            animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-            label = "micScale"
-        ).value
-    
+    // 2 Dec 2026 (Instinct): reduced-motion feature removed — the recording
+    // pulse ring always runs its 800 ms scale loop.
+    val inf2 = rememberInfiniteTransition(label = "pulseRing")
+    val pulseScale = inf2.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.28f,
+        animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "micScale"
+    ).value
 
     Surface(
         modifier = modifier
