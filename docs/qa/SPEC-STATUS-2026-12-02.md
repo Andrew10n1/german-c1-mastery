@@ -138,3 +138,10 @@ Date and author: 2 Dec 2026 (Berlin), Instinct.
 4. Row L639 and L640 (Heute recommendation order): superseded by the Heute redesign, closed (owner relay 2 Dec 2026).
 5. Row L823 (backend key holding): stays open, owner decision later.
 Code state: `59a0949c` on `feat/editorial-local`, UNCOMPILED until CI is green; not merged to main.
+
+## Substitute for teacher review (owner decision 2 Dec 2026, recorded by Instinct)
+The owner has no German teacher. Rows that name a teacher or human reviewer (L672, L747, L752, L797 to L799, L734 review part) are now tracked as MACHINE-REVIEWED, NO HUMAN SIGN-OFF, never as verified by a teacher. Free tools only.
+- 46 units and 110 coach cases: `docs/qa/machine-review-2026-12-02.md` (script `tools/qa/machine_review.py` on branch `feat/editorial-local`). Result: 1 unit finding (c1x-exp-02 reads easier than the rest), 0 case findings after 12 resolutions (3 PASS verdicts normalised to ACCEPT, 9 watch-for notes moved to `expectedNotes`).
+- Key terms against the free DWDS API: `docs/qa/dwds-check-2026-12-02.md`. 139 terms, 109 known, 30 not found as lemma. Five ae/ue transliteration typos were found and fixed on the branch (Arbeitsgedächtnis, Fachkräftemangel, Rückendeckung, Selbstüberwachung, befördern).
+- Not done: Duden lookups (not scripted), sentence-level grammar and naturalness review, factual checks of source claims. These remain open and honest.
+- Status words in this table: "machine-reviewed" means heuristics ran and findings were resolved or listed; it does not mean a human found the content fit for C1.
