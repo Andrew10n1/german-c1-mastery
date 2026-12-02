@@ -54,7 +54,14 @@ class ChangedModuleRoutingTests(unittest.TestCase):
     def test_ui_module_changes_keep_app_integration_tasks(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn(
-            "ui-components|ui-media|ui-visual-learning) tasks=\"$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin\"",
+            "ui-components|ui-visual-learning) tasks=\"$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin\"",
+            workflow,
+        )
+
+    def test_ui_media_changes_run_media_unit_tests_and_app_integration(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            "ui-media) tasks=\"$tasks :ui-media:testDebugUnitTest :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin\"",
             workflow,
         )
 

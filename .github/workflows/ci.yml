@@ -216,7 +216,8 @@ jobs:
             for m in $mods; do
               case "$m" in
                 app) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
-                ui-components|ui-media|ui-visual-learning) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
+                ui-media) tasks="$tasks :ui-media:testDebugUnitTest :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
+                ui-components|ui-visual-learning) tasks="$tasks :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin" ;;
                 core-diagnostics) tasks="$tasks :core-diagnostics:testDebugUnitTest" ;;
                 core-model|data-local|data-resource-api|ai-api|domain-engine) tasks="$tasks :$m:compileDebugKotlin" ;;
                 docs) tasks="$tasks :app:testDebugUnitTest" ;;
