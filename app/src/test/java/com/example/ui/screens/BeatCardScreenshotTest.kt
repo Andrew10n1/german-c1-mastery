@@ -450,7 +450,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         // The listening quiz lives behind the player's "Fragen" workflow tab.
-        compose.onNodeWithTag("podcast_workflow_tab_Fragen").performClick()
+        tapTag("podcast_workflow_tab_Fragen")
         unit.listeningEpisode?.quiz?.forEachIndexed { qi, q ->
             if (qi == 0) {
                 // Wrong-path evidence: a wrong first choice locks the question and reveals the explanation.
@@ -734,7 +734,14 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         renderPilot(2, result)
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         compose.onNodeWithTag("unit_speaking_task").assertExists()
-        compose.onNodeWithText(unit.content.speaking, substring = true).assertExists()
+        // Authentic-content-first (1 Dec 2026): a verified anchor's
+        // source-grounded speaking prompt replaces the generic unit task
+        // when curated - assert the same effective prompt production shows.
+        val anchorPrompt = runCatching {
+            C1CurriculumRepository.getInstance(context.applicationContext)
+                .getAuthenticAnchor(unit.id)?.speakingPromptDe
+        }.getOrNull()?.takeIf { it.isNotBlank() }
+        compose.onNodeWithText(anchorPrompt ?: unit.content.speaking, substring = true).assertExists()
         compose.onNodeWithTag("unit_interaction_task").assertExists()
         compose.onNodeWithText(unit.content.interaction, substring = true).assertExists()
         compose.onNodeWithTag("unit_transfer_task").assertExists()
@@ -752,7 +759,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
             assertEquals(quiz.size, total)
         })
         compose.onNodeWithTag("pilot_listening_step").assertExists()
-        tapText("Fragen")
+        tapTag("podcast_workflow_tab_Fragen")
         // Answer every question; re-tap the first one to prove only the first choice counts.
         quiz.indices.forEach { q -> tapTag("pilot_media_quiz_${q}_0") }
         tapTag("pilot_media_quiz_0_1")
@@ -791,7 +798,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         tapText("Weiter zum Hören")
         compose.onNodeWithTag("pilot_listening_step").assertExists()
         // The listening quiz lives behind the player's "Fragen" workflow tab.
-        compose.onNodeWithTag("podcast_workflow_tab_Fragen").performClick()
+        tapTag("podcast_workflow_tab_Fragen")
         unit.listeningEpisode?.quiz?.forEach { q ->
             revealAndClick(compose.onAllNodesWithText(q.options[q.correctIndex])[0])
         }

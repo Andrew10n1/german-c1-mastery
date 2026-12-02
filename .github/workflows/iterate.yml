@@ -1,0 +1,173 @@
+name: Fast iteration
+
+# 2 Dec 2026 (Instinct, owner directive via Main): iteration gate for fixing
+# red runs. Runs ONLY the test classes you name (usually the failing ones),
+# never lint, never the macrobenchmark R8 gate - those stay on the full
+# Android CI gate (ci.yml, full=true), which remains the done-proof.
+# Dispatch example: tests="com.example.ui.screens.RedesignShotTest,com.example.AuthenticLessonEngineTest"
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Comma-separated test classes/patterns to run. Empty = changed-module fast gate.'
+        required: false
+        default: ''
+      screenshots:
+        description: 'Set BEAT_SCREENSHOTS=1 (needed for *ShotTest classes that render beat cards).'
+        type: boolean
+        default: false
+
+concurrency:
+  # A newer dispatch supersedes the previous iteration run on the same ref.
+  group: iterate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
+
+jobs:
+  iterate:
+    name: Targeted tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Report runner memory
+        run: |
+          free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
+
+      - name: Set up Java 25 (daemon criteria) + 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            21
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+      - name: Restore Robolectric jar cache
+        id: m2cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-4.16.1
+          restore-keys: robolectric-m2-${{ runner.os }}-
+
+      - name: Pre-fetch Robolectric android-all jars
+        run: |
+          set -e
+          base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
+          for v in 14-robolectric-10818077-i6 14-robolectric-10818077-i7; do
+            d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
+            mkdir -p "$d"
+            for ext in jar pom; do
+              curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors \
+                "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
+            done
+          done
+
+      - name: Restore Kotlin compile outputs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            app/build/kotlin
+            app/build/classes
+            core-model/build/kotlin
+            core-model/build/classes
+            core-diagnostics/build/kotlin
+            core-diagnostics/build/classes
+            data-local/build/kotlin
+            data-local/build/classes
+            data-resource-api/build/kotlin
+            data-resource-api/build/classes
+            ai-api/build/kotlin
+            ai-api/build/classes
+            domain-engine/build/kotlin
+            domain-engine/build/classes
+            ui-components/build/kotlin
+            ui-components/build/classes
+            ui-media/build/kotlin
+            ui-media/build/classes
+            ui-visual-learning/build/kotlin
+            ui-visual-learning/build/classes
+          key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-
+
+      - name: Build test selection
+        id: pick
+        run: |
+          sel="${{ inputs.tests }}"
+          : > picked-tests.txt
+          if [ -n "$sel" ]; then
+            IFS=',' read -ra items <<< "$sel"
+            for it in "${items[@]}"; do
+              it=$(echo "$it" | xargs)
+              [ -n "$it" ] && printf '%s\n' "$it" >> picked-tests.txt
+            done
+            echo "Selected test patterns:"
+            cat picked-tests.txt
+            echo "count=$(wc -l < picked-tests.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          else
+            files=""
+            if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then files=$(git diff --name-only HEAD~1 HEAD); fi
+            if [ -n "$files" ]; then
+              mods=$(printf '%s\n' "$files" | cut -d/ -f1 | sort -u)
+              echo "Changed modules (running full app suite): $mods"
+            else
+              echo "No diff base; running full app suite."
+            fi
+            echo "count=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run targeted tests
+        env:
+          BEAT_SCREENSHOTS: ${{ inputs.screenshots && '1' || '' }}
+        run: |
+          args=(:app:testDebugUnitTest)
+          if [ "${{ steps.pick.outputs.count }}" != "0" ]; then
+            while IFS= read -r c; do args+=(--tests "$c"); done < picked-tests.txt
+          fi
+          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache "${args[@]}" -i
+
+      - name: Report build-cache hits
+        if: always()
+        run: |
+          hits=$(grep -c 'FROM-CACHE' "$CI_DIAGNOSTIC_LOG" 2>/dev/null || true)
+          echo "tasks FROM-CACHE: ${hits:-0}"
+          du -sh ~/.gradle/build-cache 2>/dev/null || echo "no local build-cache dir"
+
+      - name: Generate failure diagnosis
+        if: always()
+        run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
+
+      - name: Upload CI diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iterate-diagnostics
+          path: build/ci-diagnostics/
+          if-no-files-found: warn

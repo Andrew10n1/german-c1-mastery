@@ -272,6 +272,14 @@ fun PodcastPlayerCard(
     workflowQuestions: List<MediaQuizQuestion> = emptyList(),
     onWorkflowQuizResult: (Map<Int, Boolean>) -> Unit = {},
     showWorkflowControls: Boolean = episodeOverride != null,
+    /**
+     * Bounded standalone hosts (the saved-podcast bottom sheet) need the card's
+     * own scroll. Hosts that already scroll (session/beat columns, the Explore
+     * study card) pass false: a scroll root inside their unbounded measure
+     * crashes, and content beyond an inner scroll is unreachable for the outer
+     * scroller (2 Dec 2026, Instinct).
+     */
+    scrollableContent: Boolean = true,
     /** Optional host hook for persisting/restoring the last listening position. */
     onSeekRequested: ((Int) -> Unit)? = null,
     /** Host hook for "Weiter entdecken": null hides the button — never a no-op. */
@@ -627,17 +635,13 @@ fun PodcastPlayerCard(
             isActive && positionMs >= cueStart && positionMs < cueEnd
     } ?: -1
 
-    // The workflow section grows well past a phone viewport. A scrollable root
-    // keeps every control reachable; the nested transcript LazyColumn has a
-    // bounded max height, so it remains safe inside this scroll container.
-    // 2 Dec 2026 (Instinct): heightIn BEFORE verticalScroll — embedded in a
-    // host that already scrolls (the beat's weighted scroll column), the bare
-    // scroll root received an infinite max height and crashed measure
-    // (BeatCardScreenshotTest/BeatPilotStageShotTest, shots run 46830434876).
-    // Bounded hosts are unaffected (viewport is far below the cap); unbounded
-    // hosts get a formally bounded, effectively full-height card.
+    // The workflow section grows well past a phone viewport. In bounded
+    // standalone hosts a scrollable root keeps every control reachable; the
+    // nested transcript LazyColumn has a bounded max height, so it remains
+    // safe inside this scroll container. Scrolling hosts set
+    // scrollableContent=false and the content flows into their scroller.
     Column(
-        modifier = modifier.heightIn(max = 5000.dp).verticalScroll(rememberScrollState()),
+        modifier = if (scrollableContent) modifier.verticalScroll(rememberScrollState()) else modifier,
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         // Immersive listening stage: real metadata is the artwork, real cue

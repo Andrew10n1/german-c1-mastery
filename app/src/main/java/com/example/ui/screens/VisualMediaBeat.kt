@@ -59,6 +59,7 @@ internal fun MediaBeatAudioSection(
             audioController = audioController,
             onWordTapped = onWordTapped,
             showTranscript = phase >= 3,
+            scrollableContent = false,
             highlightedWords = savedVocabularyWords
         )
         Text(
