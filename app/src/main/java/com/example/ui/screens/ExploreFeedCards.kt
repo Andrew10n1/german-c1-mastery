@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.components.DomainHero
-import com.example.ui.components.ImageCredit
 import com.example.ui.components.ThemeIcon
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGrain
@@ -133,7 +132,12 @@ internal fun ExploreFeedCard(
             )
         )
         Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
-            FeedCardBadge(resource.format)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                FeedCardBadge(resource.format)
+                // State marks (not buttons): saved and done stay visible.
+                if (saved) Text("★", color = DaylightColors.Lesen, style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Gemerkt" })
+                if (completed) Text("✓", color = DaylightColors.Lesen, style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Erledigt" })
+            }
         }
         Column(
             modifier = Modifier
@@ -190,16 +194,10 @@ private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (fo
     else -> "Artikel"
 }
 
-/** FORMAT · length, uppercase (e.g. ARTIKEL · 6 MIN LESEN). No levels (C1-only product).
- *  The data model has no video/podcast duration yet, so those show the format alone. */
-private fun feedCardMeta(resource: GermanLearningResource): String {
-    val label = feedCardFormatLabel(resource.format)
-    return if (resource.format == GermanResourceFormat.VIDEO || resource.format == GermanResourceFormat.PODCAST) {
-        label.uppercase()
-    } else {
-        "$label · ${estimateReadingTimeMinutes(resource.summaryDe)} Min Lesen".uppercase()
-    }
-}
+/** FORMAT · C1 (C1 is the app level, not a per-item grade). The data model has no
+ *  duration, and reading time from the summary would be a guess, so neither is shown. */
+private fun feedCardMeta(resource: GermanLearningResource): String =
+    "${feedCardFormatLabel(resource.format)} · C1".uppercase()
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
 @Composable
@@ -317,9 +315,9 @@ private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = 
         androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
             val pitch = 4.8.dp.toPx()
             val barW = 2.7.dp.toPx()
-            val maxH = 59.dp.toPx()
+            val maxH = 52.dp.toPx()
             val startX = (size.width - 30 * pitch) / 2f + (pitch - barW) / 2f
-            val cy = size.height * 0.59f
+            val cy = size.height * 0.55f
             for (index in 0 until 30) {
                 val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
                 val h = maxH * fraction

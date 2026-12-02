@@ -145,17 +145,17 @@ fun BibliothekScreen(
             ) {
                 Text(
                     text = "Kein Zugriff auf die Sammlung",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = daylightSerif(22.sp),
                     color = DaylightColors.Ivory
                 )
                 Text(
                     text = errorMessage,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = daylightSerif(16.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
                 Text(
                     text = "Erneut versuchen →",
-                    style = MaterialTheme.typography.labelLarge,
+                    style = DaylightLabel,
                     color = DaylightColors.Ivory.copy(alpha = 0.85f),
                     modifier = Modifier
                         .heightIn(min = 48.dp)
@@ -288,7 +288,7 @@ private fun WordsWall(
             )
             Text(
                 text = if (dueReviewCount > 0) "Wiederholen · $dueReviewCount fällig" else "Wiederholen",
-                style = MaterialTheme.typography.labelLarge,
+                style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -396,13 +396,13 @@ private fun WordsWall(
                     "Diese Sammlung ist noch leer. Füge Wörter über „Sammlung“ hinzu."
                 else "Keine passenden Wörter gefunden.",
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                style = MaterialTheme.typography.bodySmall
+                style = daylightSerif(16.sp)
             )
         }
         if (words.size > 12 && !narrowed) {
             Text(
                 text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
-                style = MaterialTheme.typography.labelLarge,
+                style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -480,16 +480,19 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
+            .clip(RoundedCornerShape(26.dp))
+            .background(DaylightColors.Night.copy(alpha = 0.38f))
+            .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(26.dp))
             .clickable(role = Role.Button) {
                 onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(vertical = DsSpace.md),
+            .padding(DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = word.lemma.ifBlank { word.word },
-                style = daylightHero(34.sp).copy(letterSpacing = (-0.5).sp),
+                style = daylightSerif(30.sp, italic = true),
                 color = DaylightColors.Ivory,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -498,7 +501,7 @@ private fun WordEntry(
             Spacer(Modifier.width(DsSpace.sm))
             Text(
                 text = word.meaningDe.ifBlank { word.translation },
-                style = MaterialTheme.typography.bodySmall,
+                style = daylightSerif(16.sp),
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -518,7 +521,7 @@ private fun WordEntry(
         if (word.sourceTitle.isNotBlank()) {
             Text(
                 text = word.sourceTitle.uppercase(),
-                style = DaylightLabel.copy(fontSize = 10.sp, letterSpacing = 1.6.sp),
+                style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.7f).copy(alpha = 0.75f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -533,7 +536,7 @@ private fun WordEntry(
                     onClick = { menuOpen = true },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_collections")
                 ) {
-                    Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
+                    Text("Sammlung", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     collections.forEach { collection ->
@@ -562,12 +565,11 @@ private fun WordEntry(
                     onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
                 ) {
-                    Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
+                    Text("Im Text öffnen", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                 }
             }
         }
     }
-    Hairline()
 }
 
 @Composable
@@ -616,7 +618,7 @@ private fun SourcesIndex(
             Text(
                 text = "Diese Sammlung enthält noch keine Quellen. Füge Quellen über „Sammlung“ hinzu.",
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                style = MaterialTheme.typography.bodySmall
+                style = daylightSerif(16.sp)
             )
         }
         (if (expanded || sourceQuery.isNotBlank() || activeCollection != null) filteredResources else filteredResources.take(10)).forEachIndexed { index, resource ->
@@ -624,9 +626,12 @@ private fun SourcesIndex(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("library_source_${resource.id}")
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(DaylightColors.Night.copy(alpha = 0.38f))
+                    .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(26.dp))
                     .heightIn(min = 64.dp)
                     .clickable(role = Role.Button) { onOpenResource(resource) }
-                    .padding(vertical = DsSpace.md),
+                    .padding(DsSpace.lg),
                 verticalAlignment = Alignment.Top
             ) {
                 Text(
@@ -645,7 +650,7 @@ private fun SourcesIndex(
                     )
                     Text(
                         text = "${libraryFormatLabel(resource.format)} · ${resource.sourceName}".uppercase(),
-                        style = DaylightLabel.copy(fontSize = 10.sp, letterSpacing = 1.6.sp),
+                        style = DaylightLabel,
                         color = DaylightColors.Ivory.copy(alpha = 0.7f)
                     )
                     if (collectionControls) {
@@ -655,7 +660,7 @@ private fun SourcesIndex(
                                 onClick = { menuOpen = true },
                                 modifier = Modifier.heightIn(min = 48.dp).testTag("library_source_${resource.id}_collections")
                             ) {
-                                Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
+                                Text("Sammlung", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 collections.forEach { collection ->
@@ -682,19 +687,18 @@ private fun SourcesIndex(
                 }
                 Text(
                     text = "→",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = daylightSerif(22.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.85f)
                 )
             }
-            Hairline()
-        }
+                }
         if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
-            Text("Keine passenden Quellen gefunden.", color = DaylightColors.Ivory.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
+            Text("Keine passenden Quellen gefunden.", color = DaylightColors.Ivory.copy(alpha = 0.7f), style = daylightSerif(16.sp))
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
                 text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
-                style = MaterialTheme.typography.labelLarge,
+                style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier.heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
@@ -705,7 +709,7 @@ private fun SourcesIndex(
         }
         Text(
             text = "Mehr entdecken →",
-            style = MaterialTheme.typography.labelLarge,
+            style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -727,17 +731,17 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
     ) {
         Text(
             text = "Was bleibt, wenn du weiterliest.",
-            style = MaterialTheme.typography.headlineLarge,
+            style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
         Text(
             text = "Öffne einen Text, tippe ein Wort an und speichere es — es erscheint hier mit dem Satz, in dem du ihm begegnet bist.",
-            style = MaterialTheme.typography.bodyMedium,
+            style = daylightSerif(16.sp),
             color = DaylightColors.Ivory.copy(alpha = 0.7f)
         )
         Text(
             text = "Entdecken öffnen →",
-            style = MaterialTheme.typography.labelLarge,
+            style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -745,16 +749,6 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
                 .padding(top = DsSpace.sm)
         )
     }
-}
-
-@Composable
-private fun Hairline() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(1.dp)
-            .background(Color.White.copy(alpha = 0.18f))
-    )
 }
 
 @Composable
@@ -801,13 +795,14 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
             ) {
                 Text(
                     text = label,
-                    style = DaylightLabel.copy(fontSize = 13.sp, letterSpacing = 0.sp),
+                    style = DaylightLabel.copy(fontFamily = com.example.ui.ds.InterDaylightFamily, fontSize = 14.sp, letterSpacing = 0.sp),
                     color = if (on) DaylightColors.Ink else DaylightColors.Ivory,
                     modifier = Modifier
                         .clip(RoundedCornerShape(17.dp))
                         .background(if (on) DaylightColors.Ivory else DaylightColors.Night.copy(alpha = 0.45f))
                         .border(1.dp, Color.White.copy(alpha = if (on) 0f else 0.25f), RoundedCornerShape(17.dp))
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .heightIn(min = 30.dp)
+                        .padding(horizontal = 17.dp, vertical = 6.dp)
                 )
             }
         }
@@ -822,11 +817,11 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toSp() }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 70.dp.toSp() }
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(190.dp)
+            .height(170.dp)
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
@@ -864,8 +859,8 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 .padding(horizontal = 18.dp, vertical = 16.dp)
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = 22.dp, bottom = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            modifier = Modifier.fillMaxSize().padding(start = 22.dp, end = 22.dp, top = 66.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
                 text = "Fundstücke",
