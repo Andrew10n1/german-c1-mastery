@@ -26,7 +26,7 @@ def nodes(xml):
         if lab and b:
             out.append((lab, (int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2))
     return out
-def tap_first(xml, needles, ymax=2150):
+def tap_first(xml, needles, ymax=2330):
     ns = nodes(xml)
     for needle in needles:
         for lab, x, y in ns:
@@ -40,7 +40,7 @@ if not tap_first(xml, ['Jetzt eintauchen']):
     log.write('FAIL: start button not found\n'); sys.exit(0)
 time.sleep(14)
 last = ''
-CAND = ['Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
+CAND = ['Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
         'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
 for i in range(1, 19):
     n = '%02d' % i
