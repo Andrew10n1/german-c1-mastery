@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
@@ -35,7 +33,6 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.SceneStageBackdrop
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 
@@ -191,8 +188,8 @@ fun SessionCover(
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         text = kicker,
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.85f)
                     )
                     // Hero sentence — large serif, fully legible on frame one.
                     // The beat title is gone: the kicker (pillar · phase)
@@ -201,8 +198,8 @@ fun SessionCover(
                     // was a duplicate headline, not orientation.
                     Text(
                         text = heroSentence,
-                        style = DsArticleTitle.copy(fontSize = 30.sp, lineHeight = 38.sp),
-                        color = palette.textPrimary,
+                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
+                        color = com.example.ui.ds.DaylightColors.Ivory,
                         modifier = Modifier.testTag("session_cover_hero")
                     )
                 }
@@ -214,8 +211,8 @@ fun SessionCover(
                 whyLine?.let {
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary,
+                        style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
+                        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.9f),
                         modifier = Modifier.testTag("session_cover_why")
                     )
                 }
@@ -223,8 +220,8 @@ fun SessionCover(
                 // Session meta — the header's own format, once.
                 Text(
                     text = "TEIL 1 / ${totalBeats.coerceAtLeast(1)}  ·  ≈ $etaMinutes min",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.textSecondary
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
             }
 
