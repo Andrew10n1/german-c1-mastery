@@ -322,6 +322,7 @@ fun SessionPlayerScreen(
                     heroSentence = coverHeroSentence,
                     totalBeats = session.totalCount,
                     etaMinutes = session.etaMinutes,
+                    stepTitles = session.queuedBeats.map { it.title },
                     onBegin = { showCover = false },
                     onExit = {
                         stopAudio()
