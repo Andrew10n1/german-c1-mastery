@@ -39,7 +39,7 @@ object DictationScorer {
     )
 
     /** Lowercase, strip punctuation, collapse whitespace. */
-    fun normalize(text: String, options: Options): List<String> {
+    fun normalize(text: String, options: Options = Options()): List<String> {
         var t = text.trim().lowercase()
         t = t.replace(Regex("[^\\p{L}\\p{N} ]"), " ")
         if (options.umlautTolerant) {
