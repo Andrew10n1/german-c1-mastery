@@ -187,20 +187,24 @@ fun TappableStoryText(
 ) {
     val palette = LocalVibePalette.current
     val words = text.split(" ")
+    // 2 Dec 2026 (Instinct): built once per input, not on every recomposition.
+    val annotatedText = remember(text, karaokeActiveWords, palette.primaryAccent, palette.textPrimary) {
+        buildAnnotatedString {
+            words.forEachIndexed { index, word ->
+                withStyle(
+                    SpanStyle(
+                        fontFamily = SpectralReadingFamily,
+                        textDecoration = TextDecoration.Underline,
+                        color = if (index < karaokeActiveWords) palette.primaryAccent else palette.textPrimary
+                    )
+                ) { append(word) }
+                if (index < words.lastIndex) append(" ")
+            }
+        }
+    }
     Column(modifier = modifier) {
         androidx.compose.foundation.text.ClickableText(
-            text = buildAnnotatedString {
-                words.forEachIndexed { index, word ->
-                    withStyle(
-                        SpanStyle(
-                            fontFamily = SpectralReadingFamily,
-                            textDecoration = TextDecoration.Underline,
-                            color = if (index < karaokeActiveWords) palette.primaryAccent else palette.textPrimary
-                        )
-                    ) { append(word) }
-                    if (index < words.lastIndex) append(" ")
-                }
-            },
+            text = annotatedText,
             style = MaterialTheme.typography.titleLarge.copy(
                 color = palette.textPrimary,
                 lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.15f
