@@ -184,8 +184,9 @@ fun darkVibePalette(): VibePalette = VibePalette(
  * WCAG 2.1 AA (4.5:1) on every paper surface — re-verified on #EEE9DF
  * (lowest: print amber 4.97:1 on elevated, pill tints 4.72–5.20:1; full
  * table in files/experience-direction/staging/nav-design/nav-design-notes.md)
- * — but the paper tests in ThemeContrastTest were computed on #F5EFE3 and
- * must be re-based to the values in that table before they run green.
+ * The paper tests in ThemeContrastTest read paperVibePalette() directly, so they
+ * assert against the shipped #EEE9DF (audit G10, 2 Dec 2026, Instinct; the old
+ * #F5EFE3 note was stale).
  * The accents are darkened print versions of the stage amber/green/gold/red so
  * accent-as-text (drop cap, kicker, pills, translation) still passes on
  * paper. The photo opening stage keeps its dark scrim (imprintStage* stay
