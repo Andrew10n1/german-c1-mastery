@@ -100,7 +100,7 @@ class ProfileArchiveRevealTest {
         compose.onNodeWithTag("archive_library_toggle")
             .performScrollTo().performClick()
         compose.onNodeWithText("Verlauf").assertExists()
-        compose.onNodeWithText("Meine Notizen").assertExists()
+        compose.onNodeWithText("Meine Notizen").assertDoesNotExist()
         compose.onNodeWithText("Wiederholung").assertExists()
 
         compose.onNodeWithTag("archive_library_toggle")

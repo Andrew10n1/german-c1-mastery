@@ -272,8 +272,10 @@ fun ProfileScreen(
         if (libraryExpanded) {
             listOf(
                 LibraryArea("Wortschatz", "${savedWords.size} gespeichert"),
-                LibraryArea("Verlauf", "Bearbeitete Inhalte"),
-                LibraryArea("Meine Notizen", "Eigene Notizen"),
+                // 2 Dec 2026 (Instinct): Verlauf opens Fortschritt (streak calendar,
+                // weekly report, learning path). "Meine Notizen" is removed: the app
+                // has no notes feature or storage, so the row had no destination.
+                LibraryArea("Verlauf", "Aktivität und Lernpfad"),
                 LibraryArea("Wiederholung", "Geplante Wiederholungen")
             ).forEachIndexed { index, area ->
                 // 29 Nov 2026 (visual-first de-text): true divider-separated

@@ -1253,7 +1253,8 @@ fun GermanC1AppRoot(
                                     when (area) {
                                         "Wortschatz" -> openSubScreen(ROUTE_LESESAAL)
                                         "Wiederholung" -> openSubScreen(ROUTE_UBEN)
-                                        "Lesezeichen", "Verlauf", "Meine Notizen" -> openSubScreen(ROUTE_EXPLORE)
+                                        "Verlauf" -> openSubScreen(ROUTE_FORTSCHRITT)
+                                        "Lesezeichen" -> openSubScreen(ROUTE_EXPLORE)
                                         else -> openSubScreen(ROUTE_EXPLORE)
                                     }
                                 },
