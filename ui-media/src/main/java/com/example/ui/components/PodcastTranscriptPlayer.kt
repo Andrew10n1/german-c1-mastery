@@ -116,11 +116,6 @@ private sealed interface TranscriptUi {
     data class Unavailable(val messageDe: String) : TranscriptUi
 }
 
-private fun formatMs(ms: Int): String {
-    val totalSeconds = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(java.util.Locale.US, totalSeconds / 60, totalSeconds % 60)
-}
-
 /** Sleep-timer choices are real playback deadlines, not decorative countdowns. */
 enum class SleepTimerOption(val minutes: Int, val labelDe: String) {
     FIVE(5, "5 Minuten"),
@@ -804,7 +799,7 @@ fun PodcastPlayerCard(
                             .testTag("podcast_seek")
                             .semantics {
                                 contentDescription = "Abspielposition"
-                                stateDescription = "${formatMs(shownMs.toInt())} von ${if (durationMs > 0) formatMs(durationMs.toInt()) else "unbekannt"}"
+                                stateDescription = "${formatPlaybackTimeMs(shownMs.toInt())} von ${if (durationMs > 0) formatPlaybackTimeMs(durationMs.toInt()) else "unbekannt"}"
                             }
                     )
                     Row(
@@ -812,7 +807,7 @@ fun PodcastPlayerCard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = formatMs(shownMs),
+                            text = formatPlaybackTimeMs(shownMs),
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                             color = palette.textSecondary,
                             modifier = Modifier.testTag("podcast_elapsed")
@@ -822,7 +817,7 @@ fun PodcastPlayerCard(
                         // information as a negative and is dropped; the total
                         // is honest (unknown duration still shows "–:––").
                         Text(
-                            text = if (durationMs > 0) formatMs(durationMs) else "–:––",
+                            text = if (durationMs > 0) formatPlaybackTimeMs(durationMs) else "–:––",
                             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                             color = palette.textSecondary,
                             modifier = Modifier.testTag("podcast_total")
@@ -879,7 +874,7 @@ fun PodcastPlayerCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Timer: ${formatMs(sleepTimerRemainingMs(sleepNowMs, timer.deadlineMs).toInt())}",
+                                text = "Timer: ${formatPlaybackTimeMs(sleepTimerRemainingMs(sleepNowMs, timer.deadlineMs).toInt())}",
                                 style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                                 color = palette.accentFor(DsMood.PRIMARY),
                                 modifier = Modifier.testTag("podcast_sleep_remaining")
@@ -946,7 +941,7 @@ fun PodcastPlayerCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             DsPill(
-                                text = "Moment gespeichert bei ${formatMs(moment.positionMs.toInt())}",
+                                text = "Moment gespeichert bei ${formatPlaybackTimeMs(moment.positionMs.toInt())}",
                                 mood = DsMood.GOLD,
                                 modifier = Modifier.testTag("podcast_saved_moment")
                             )
@@ -1683,7 +1678,7 @@ private fun PodcastTranscriptReadyContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             DsPill(
-                text = "Wort bei ${formatMs(wordContextMs)}",
+                text = "Wort bei ${formatPlaybackTimeMs(wordContextMs)}",
                 mood = DsMood.GOLD,
                 modifier = Modifier.testTag("podcast_word_context")
             )
@@ -1765,7 +1760,7 @@ private fun PodcastTranscriptCueRow(
                         .background(palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.14f))
                         .clickable(role = Role.Button) { onSeekToCue(startMs.toInt()) }
                         .semantics {
-                            contentDescription = "An ${formatMs(startMs.toInt())} abspielen"
+                            contentDescription = "An ${formatPlaybackTimeMs(startMs.toInt())} abspielen"
                         }
                         .testTag("podcast_cue_seek_$index")
                 ) {
@@ -1784,7 +1779,7 @@ private fun PodcastTranscriptCueRow(
                         .padding(horizontal = 4.dp, vertical = 3.dp)
                 ) {
                     Text(
-                        text = formatMs(startMs.toInt()),
+                        text = formatPlaybackTimeMs(startMs.toInt()),
                         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         color = if (isActiveCue) {
                             palette.accentFor(DsMood.PRIMARY)
@@ -1881,7 +1876,7 @@ private fun ListeningExpressionsMode(
                 )
                 if (cueIndex >= 0 && cueStartMs != null) {
                     Text(
-                        text = formatMs(cueStartMs),
+                        text = formatPlaybackTimeMs(cueStartMs),
                         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         color = palette.textSecondary
                     )
@@ -2150,7 +2145,7 @@ private fun EpisodeMetaLine(
         }
         if (restoredPositionMs > 0) {
             DsPill(
-                text = "Fortsetzen bei ${formatMs(restoredPositionMs)}",
+                text = "Fortsetzen bei ${formatPlaybackTimeMs(restoredPositionMs)}",
                 mood = DsMood.GOLD,
                 modifier = Modifier.testTag("podcast_restore_hint")
             )
@@ -2192,7 +2187,7 @@ fun ListeningTimeline(
         label = "podcastPlayhead"
     )
     val description = if (durationMs > 0) {
-        "Zeitleiste: ${formatMs(positionMs)} von ${formatMs(durationMs)}" +
+        "Zeitleiste: ${formatPlaybackTimeMs(positionMs)} von ${formatPlaybackTimeMs(durationMs)}" +
             if (cueWaveform.isNotEmpty()) " · Transkript-Abschnitte" else "" +
             if (liveSamples.isNotEmpty()) " · Live-Pegel der Wiedergabe" else ""
     } else {

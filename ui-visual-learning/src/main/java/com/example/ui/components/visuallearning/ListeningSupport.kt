@@ -40,6 +40,7 @@ import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
+import com.example.ui.components.formatPlaybackTimeMs
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
@@ -129,10 +130,10 @@ fun keyPhrasesAfterAttempt(attempted: Boolean, phrases: List<String>): List<Stri
     if (attempted) phrases else emptyList()
 
 /** §04 LISTEN — played/total time (29 Nov 2026). Same "M:SS" shape as the podcast player's formatMs. */
-fun listeningFormatMs(ms: Int): String {
-    val totalSeconds = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(java.util.Locale.US, totalSeconds / 60, totalSeconds % 60)
-}
+/**
+ * Compatibility wrapper; the shared playback-time formatter lives in ui-components.
+ */
+fun listeningFormatMs(ms: Int): String = formatPlaybackTimeMs(ms)
 
 /**
  * Focus cues from an authentic mission: the curated collocations to catch,

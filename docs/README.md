@@ -130,6 +130,10 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
+2 Dec 2026:
+- **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.
+- **[Phase 2 playback-time formatting consolidation](changes/2026-12-02-phase2-playback-time-formatting-consolidation.md)**: moves identical podcast, video, and listening `M:SS` conversion into `ui-components`, retaining the listening helper as a compatibility wrapper. Regression tests added; Kotlin tests/build/lint not run.
+
 1 Dec 2026:
 - [CI changed-path routing](changes/2026-12-01-ci-changed-path-routing.md) — workflow-only edits no longer force all-module Android tests; Gradle/build-logic changes retain the broad gate, with regression coverage for both routes.
 - [UI module split and CI compile recovery](changes/2026-12-01-ui-module-ci-recovery.md) — separates shared, media, and visual-learning UI compile units; local shared/visual compiles pass, while media and app integration remain CI-gated after a 5 GB local K2 heap limit.
@@ -138,7 +142,6 @@ One dated file per change; evidence in each reflects the tree at its commit, not
 - [Phase 2 unused-import cleanup (1 Dec 2026)](changes/2026-12-01-phase2-unused-import-cleanup.md) — first low-risk cleanup slice; nine files, 35 unused imports removed; validation not run.
 - **[Phase 2 Explore cleanup reconciled with main](changes/2026-12-01-phase2-explore-cleanup-reconciliation.md)**: removes an unreachable filter row and unused state/import, extracts the existing relevance score into a testable helper, and preserves the relocated ResourceFilters model pending section 12.2 reconciliation. Source checks and scoring simulation only; Kotlin tests/build/lint were not run.
 - **[Phase 2 reading-time consolidation](changes/2026-12-01-phase2-reading-time-consolidation.md)**: moves the identical 200-words/minute estimate out of Explore and ArticleReader into one internal helper, with boundary tests for minimum and rounding. Source assertions passed; Kotlin tests/build/lint were not run.
-- **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.
 - [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
 - [renderVisualLessonBeat stage split](changes/2026-12-01-visual-session-beat-stage-split.md) — the pilot stage bodies and reading-passage body of the session composable extracted into nested composables (behavior-preserving) so the Kotlin FIR data-flow analysis fits the 7 GB CI runners; heap back to 6g, swapfile kept as safety net. Uncompiled at push; CI-gated.
 
