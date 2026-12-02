@@ -47,6 +47,10 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeChild
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -105,8 +109,8 @@ val InterDaylightFamily = FontFamily(
 val DaylightLabel = TextStyle(
     fontFamily = InterDaylightFamily,
     fontWeight = FontWeight.SemiBold,
-    fontSize = 12.sp,
-    lineHeight = 16.sp,
+    fontSize = 11.sp,
+    lineHeight = 15.sp,
     letterSpacing = 2.6.sp
 )
 
@@ -203,19 +207,39 @@ fun DaylightPhoto(
     }
 }
 
-/** Translucent glass card: dark base, light diagonal gradient, hairline border, soft shadow. */
+/**
+ * Translucent glass card: backdrop blur of the photo behind it (Haze, RenderEffect on API 31+,
+ * tinted scrim fallback below), dark tint, light diagonal gradient, hairline border, soft shadow.
+ * Pass the HazeState that the photo behind the card was marked with via Modifier.haze.
+ */
 @Composable
 fun DaylightGlass(
     modifier: Modifier = Modifier,
     radius: Dp = 30.dp,
+    hazeState: HazeState? = null,
     content: @Composable () -> Unit
 ) {
     val shape = RoundedCornerShape(radius)
+    val tint = DaylightColors.Night.copy(alpha = 0.38f)
+    val base = modifier
+        .shadow(20.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+        .clip(shape)
+    val blurred = if (hazeState != null) {
+        base.hazeChild(
+            state = hazeState,
+            style = HazeStyle(
+                backgroundColor = DaylightColors.Night,
+                tint = HazeTint(tint),
+                blurRadius = 22.dp,
+                noiseFactor = 0f,
+                fallbackTint = HazeTint(DaylightColors.Night.copy(alpha = 0.55f))
+            )
+        )
+    } else {
+        base.background(tint)
+    }
     Box(
-        modifier = modifier
-            .shadow(20.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
-            .clip(shape)
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
+        modifier = blurred
             .background(
                 Brush.linearGradient(
                     listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))
@@ -308,7 +332,7 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 Text(
                     text = label,
                     style = DaylightLabel.copy(
-                        fontSize = 12.sp,
+                        fontSize = 10.sp,
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),

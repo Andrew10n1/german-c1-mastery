@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.ds.DaylightButtonText
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGlass
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.haze
 import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightPhoto
@@ -49,9 +51,7 @@ import com.example.ui.ds.daylightSerif
  * people), giant Bodoni "Heute", the day's sun arc, a glass card with the day's phrase and the
  * start button, film grain. Presentation only: every string and callback comes from
  * CoachHomeScreen. Test tags (start_session_btn, heute_action_*) are unchanged.
- * Deviations from the mockup: labels are 12sp (mockup used 11px); the sun-arc step state is
- * decorative until the session engine exposes step progress; the glass card has no real
- * backdrop blur (a dark translucent base stands in).
+ * The glass card blurs the photo behind it with Haze (RenderEffect on API 31+, scrim below).
  */
 @Composable
 internal fun HeuteCover(
@@ -68,6 +68,7 @@ internal fun HeuteCover(
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
+    val hazeState = remember { HazeState() }
     val density = LocalDensity.current
     val heroSize = with(density) { 148.dp.toSp() }
     val phase = remember { daylightPhaseLabel(java.time.LocalTime.now().hour) }
@@ -94,7 +95,7 @@ internal fun HeuteCover(
                 0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
                 1f to Color(0xFF08040A).copy(alpha = 0.97f)
             ),
-            modifier = Modifier.matchParentSize()
+            modifier = Modifier.matchParentSize().haze(hazeState)
         )
         Text(
             text = dateline.uppercase(),
@@ -145,6 +146,7 @@ internal fun HeuteCover(
             HeaderAction("PROFIL", onOpenProfile, ivory)
         }
         DaylightGlass(
+            hazeState = hazeState,
             modifier = Modifier.offset(y = 566.dp).padding(horizontal = 18.dp).fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
@@ -190,7 +192,7 @@ internal fun HeuteCover(
         }
         Text(
             text = "Foto: Pexels",
-            style = DaylightLabel.copy(fontSize = 12.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium),
+            style = DaylightLabel.copy(fontSize = 11.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium),
             color = ivory.copy(alpha = 0.45f),
             modifier = Modifier.align(Alignment.BottomEnd).offset(x = (-24).dp, y = (-4).dp)
         )
