@@ -85,9 +85,10 @@ class StoryBranchSceneInteractionTest {
         // assert existence and click through the semantics action instead.
         compose.onNodeWithTag("story_branch_option_${option.id}")
             .assertExists()
-            .performSemanticsAction(SemanticsActions.OnClick)
-        // Frozen clock: the reaction only composes on a frame, then sits
-        // below the fold of the scene column.
+            .performClick()
+        // Best guess (2 Dec 2026, Instinct, unverified by CI): the semantics click did not
+        // reach composition in run 46874155100; click through the input path instead.
+        // Frozen clock: the reaction only composes on a frame.
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithText(option.reactionDe, substring = true).assertExists()

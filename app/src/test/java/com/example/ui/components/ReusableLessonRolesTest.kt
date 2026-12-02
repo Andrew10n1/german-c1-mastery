@@ -179,6 +179,7 @@ class ReusableLessonRolesTest {
 
         // Interact with InteractiveExercise
         compose.onNodeWithTag("role_exercise_opt_0").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(0, selectedOption)
         compose.onNodeWithText("Richtig · Konzessives Satzgefüge setzt obwohl + Verbendstellung.").assertExists()
@@ -220,11 +221,14 @@ class ReusableLessonRolesTest {
         // Navigate Stage 0 (3 steps) -> Stage 1 -> Stage 2 inside UnitVisualLearningExperience
         repeat(deck.steps.size) {
             compose.onNodeWithTag("visual_next_idea").performSemanticsAction(SemanticsActions.OnClick)
+            compose.mainClock.advanceTimeBy(300)
             compose.waitForIdle()
         }
         compose.onNodeWithTag("visual_comparison_0").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         compose.onNodeWithTag("visual_to_recall").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
 
         // Second production call site for SentenceBuilder
