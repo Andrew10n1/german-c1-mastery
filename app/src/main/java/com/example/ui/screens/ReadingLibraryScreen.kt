@@ -246,7 +246,7 @@ fun ReadingLibraryScreen(
                             else -> {
                                 if (state.anchors.isNotEmpty() && selectedDomain == null) {
                                     Text(
-                                        "AUTHENTISCHE QUELLEN · VERLAGSTEXTE DER EINHEITEN",
+                                        "AUTHENTISCHE QUELLEN",
                                         style = DaylightLabel,
                                         color = palette.primaryAccent,
                                         modifier = Modifier.testTag("lesesaal_anchor_header")

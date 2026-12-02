@@ -336,7 +336,7 @@ fun VideoLearningPlayer(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp))
-                        Text("Freigegebenen Stream prüfen …", style = daylightSerif(dpSp(16)), color = palette.textPrimary)
+                        Text("Freigegebenen Stream prüfen …", style = daylightSerif(16.sp), color = palette.textPrimary)
                     }
                 }
             }
@@ -405,7 +405,7 @@ fun VideoLearningPlayer(
                     playerState.errorMessage?.let {
                         Text(
                             it,
-                            style = daylightSerif(dpSp(16)),
+                            style = daylightSerif(16.sp),
                             color = palette.textSecondary,
                             modifier = Modifier.padding(horizontal = DsSpace.md)
                         )
@@ -426,7 +426,7 @@ fun VideoLearningPlayer(
                     hero = posterHero,
                     modifier = Modifier.testTag("video_fallback_cover")
                 )
-                Text(decision.reasonDe, style = daylightSerif(dpSp(16)), color = palette.textPrimary)
+                Text(decision.reasonDe, style = daylightSerif(16.sp), color = palette.textPrimary)
                 DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
             }
         }
@@ -448,7 +448,7 @@ fun VideoLearningPlayer(
         } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
             Text(
                 transcriptOutcome.reasonDe,
-                style = daylightSerif(dpSp(16)),
+                style = daylightSerif(16.sp),
                 color = palette.textSecondary,
                 modifier = Modifier.padding(horizontal = DsSpace.md)
             )
@@ -509,7 +509,7 @@ fun VideoLearningPlayer(
                         playerState.errorMessage?.let {
                             Text(
                                 it,
-                                style = daylightSerif(dpSp(16)),
+                                style = daylightSerif(16.sp),
                                 color = palette.textSecondary,
                                 modifier = Modifier.padding(horizontal = DsSpace.md)
                             )
@@ -619,7 +619,7 @@ private fun VideoFallbackCover(
             )
             Text(
                 title,
-                style = daylightSerif(dpSp(28), italic = true).copy(color = DaylightColors.Ivory),
+                style = daylightSerif(28.sp, italic = true).copy(color = DaylightColors.Ivory),
                 maxLines = 2
             )
         }
@@ -871,7 +871,7 @@ fun VideoOverlayControls(
             ) {
                 Text(
                     text = title,
-                    style = daylightSerif(dpSp(22)),
+                    style = daylightSerif(22.sp),
                     color = DaylightColors.Ivory,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

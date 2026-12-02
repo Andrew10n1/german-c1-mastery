@@ -248,7 +248,7 @@ private fun ExamIntro(
             )
             Text(
                 "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
 
@@ -281,7 +281,7 @@ private fun ExamIntro(
                             )
                             Text(
                                 "${section.taskCount} Aufgaben",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary
                             )
                         }
@@ -415,7 +415,7 @@ private fun ExamSectionRunner(
             // S-05 empty state: no tasks in this section.
             Text(
                 text = "Für diesen Abschnitt liegen keine Aufgaben vor.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
         } else {
@@ -625,7 +625,7 @@ private fun ListeningGapsTask(
                 audio.errorMessage?.let { msg ->
                     Text(
                         text = msg,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
@@ -736,7 +736,7 @@ private fun WritingExamTask(
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = dim.dimension,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                             color = palette.textSecondary,
                             modifier = Modifier.weight(1f)
                         )
@@ -840,7 +840,7 @@ private fun ExamReportScreen(
         )
         Text(
             text = report.disclaimerDe,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
             color = palette.textSecondary
         )
 
@@ -866,7 +866,7 @@ private fun ExamReportScreen(
                 if (result.weakestDimension != null) {
                     Text(
                         text = "Schwachdimension: ${result.weakestDimension}",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.accentFor(DsMood.DANGER)
                     )
                 }
@@ -896,7 +896,7 @@ private fun ExamReportScreen(
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 text = dim.dimension,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary,
                                 modifier = Modifier.weight(1f)
                             )
