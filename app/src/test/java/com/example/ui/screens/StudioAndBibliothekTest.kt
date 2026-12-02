@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
  * in, and every tap carrying real data back to the caller.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w390dp-h5000dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule
     val compose = createComposeRule()
