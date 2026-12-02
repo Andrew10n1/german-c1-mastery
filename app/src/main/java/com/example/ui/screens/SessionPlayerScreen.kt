@@ -236,10 +236,13 @@ fun SessionPlayerScreen(
 
     // Authentic lesson stage begins when its beat becomes active (freeze +
     // crash recovery); assessment state resets when the beat changes.
-    LaunchedEffect(session.activeBeat?.id) {
+    // Keyed by id AND position: a queue can repeat an id, and the effect must still reset per step.
+    LaunchedEffect(session.activeBeat?.id, session.completedCount + session.skippedBeatIds.size) {
         session.activeBeat?.let { beat ->
-            if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
-                onBeginAuthenticStage(beat.authenticLessonId!!, beat.authenticLessonStageId!!)
+            val lessonId = beat.authenticLessonId
+            val stageId = beat.authenticLessonStageId
+            if (lessonId != null && stageId != null) {
+                onBeginAuthenticStage(lessonId, stageId)
             }
             onResetAuthenticAssessment()
         }

@@ -222,8 +222,9 @@ fun VisualLessonDeck(
                     Stage.BEISPIEL -> ExampleStage(sl)
                     Stage.FALLE -> TrapStage(sl, trapShown)
                     Stage.CHECK -> CheckStage(sl, chosen, rewardTrigger) { picked ->
-                        if (chosen == null) {
-                            val ok = picked == sl.checkpoint!!.correctIndex
+                        val correctIndex = sl.checkpoint?.correctIndex
+                        if (chosen == null && correctIndex != null) {
+                            val ok = picked == correctIndex
                             if (ok) rewardTrigger = SuccessToken(System.nanoTime())
                             if (sl.id !in firstTap) { firstTap[sl.id] = ok; onCheckpoint(sl.id, ok) }
                         }

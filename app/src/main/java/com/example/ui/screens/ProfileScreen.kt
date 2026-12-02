@@ -1407,7 +1407,7 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
             .take(4)
             .forEachIndexed { index, skill ->
                 if (index > 0) HorizontalDivider(color = palette.borderStroke, thickness = 1.dp)
-                val level = skill.currentLevelPercent!!
+                val level = skill.currentLevelPercent ?: return@forEachIndexed
                 val arrow = when (skill.trend.direction) {
                     com.example.domain.engine.ProgressionReportEngine.Direction.RISING -> "↑"
                     com.example.domain.engine.ProgressionReportEngine.Direction.FALLING -> "↓"
@@ -1433,7 +1433,7 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
         // report itself — no new data, no invented target.
         report.skills
             .filter { it.currentLevelPercent != null }
-            .minByOrNull { it.currentLevelPercent!! }
+            .minByOrNull { it.currentLevelPercent ?: Int.MAX_VALUE }
             ?.let { weakest ->
                 Text(
                     text = "Nächster Fokus: ${weakest.skill.labelDe}",

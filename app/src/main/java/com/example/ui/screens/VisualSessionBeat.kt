@@ -363,15 +363,17 @@ fun VisualSessionBeat(
                 // Authentic lesson stage: response + assessed advancement.
                 // Advancement happens ONLY on assessment success — never via
                 // the generic continue below.
-                if (beat.authenticLessonId != null && beat.authenticLessonStageId != null) {
+                val authLessonId = beat.authenticLessonId
+                val authStageId = beat.authenticLessonStageId
+                if (authLessonId != null && authStageId != null) {
                     AuthenticStageResponseCard(
                         beat = beat,
                         assessmentState = authenticAssessmentState,
                         pillarColor = pillarColor,
                         onSubmit = { response ->
                             onSubmitAuthenticStage(
-                                beat.authenticLessonId!!,
-                                beat.authenticLessonStageId!!,
+                                authLessonId,
+                                authStageId,
                                 response
                             )
                         },
@@ -1774,12 +1776,13 @@ internal fun renderVisualProductionBeat(
             // carries a discussion topic; turns and progress come from the
             // discussion feature state (empty until the learner contributes,
             // so the map shows the curated topic with an honest empty note).
+            val discussionTopic = beat.discussionTopic
             if (beat.visualSupport == VisualSupportKind.DISCUSSION_MAP &&
-                beat.discussionTopic != null
+                discussionTopic != null
             ) {
                 DiscussionMapCard(
                     data = discussionMapFromTopic(
-                        topic = beat.discussionTopic!!,
+                        topic = discussionTopic,
                         turns = emptyList(),
                         progress = com.example.domain.engine.DiscussionProgress.EMPTY
                     )
