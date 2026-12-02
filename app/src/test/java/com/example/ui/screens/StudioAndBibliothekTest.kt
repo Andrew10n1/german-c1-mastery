@@ -354,8 +354,8 @@ class StudioAndBibliothekTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
-        compose.onNodeWithText("Kein Zugriff auf die Sammlung").assertExists()
-        compose.onNodeWithText("Erneut versuchen →").performClick()
+        compose.onNodeWithText("Sammlung gerade nicht verfügbar").assertExists()
+        compose.onNodeWithText("Neu laden →").performClick()
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, retried)

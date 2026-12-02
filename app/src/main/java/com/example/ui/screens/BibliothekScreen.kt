@@ -121,7 +121,7 @@ fun BibliothekScreen(
         BibliothekHero(
             summary = when {
                 isLoading -> "Sammlung wird geladen …"
-                errorMessage != null -> "Die Sammlung konnte nicht geladen werden."
+                errorMessage != null -> libraryUnavailableSummary()
                 savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isNotEmpty() ->
                     "Deine Startauswahl. Speichere Wörter und Quellen, damit sie hier bleiben."
                 savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty() ->
@@ -144,7 +144,7 @@ fun BibliothekScreen(
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Text(
-                    text = "Kein Zugriff auf die Sammlung",
+                    text = libraryUnavailableTitle(),
                     style = daylightSerif(22.sp),
                     color = DaylightColors.Ivory
                 )
@@ -154,7 +154,7 @@ fun BibliothekScreen(
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
                 Text(
-                    text = "Erneut versuchen →",
+                    text = "Neu laden →",
                     style = DaylightLabel,
                     color = DaylightColors.Ivory.copy(alpha = 0.85f),
                     modifier = Modifier
@@ -255,6 +255,9 @@ private fun WordsWall(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var wordQuery by rememberSaveable { mutableStateOf("") }
     var sortName by rememberSaveable { mutableStateOf(LibraryWordSort.NEWEST.name) }
+    // Abfragen (3 Dec 2026, Instinct, lane C): retrieval practice in place. The meaning stays
+    // hidden until the learner taps the card, so they recall before they check.
+    var retrieval by rememberSaveable { mutableStateOf(false) }
     var activeSource by rememberSaveable { mutableStateOf<String?>(null) }
     var renameCollectionId by remember { mutableStateOf<String?>(null) }
     val sort = LibraryWordSort.entries.firstOrNull { it.name == sortName } ?: LibraryWordSort.NEWEST
@@ -285,6 +288,17 @@ private fun WordsWall(
                 color = DaylightColors.Ivory.copy(alpha = 0.8f),
                 maxLines = 1,
                 modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = if (retrieval) "Abfragen: an" else "Abfragen",
+                style = DaylightLabel,
+                color = DaylightColors.Ivory.copy(alpha = if (retrieval) 1f else 0.85f),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Button) { retrieval = !retrieval }
+                    .semantics { stateDescription = if (retrieval) "Bedeutungen verdeckt" else "Bedeutungen sichtbar" }
+                    .testTag("library_retrieval_toggle")
+                    .padding(start = DsSpace.md, top = DsSpace.md, bottom = DsSpace.md)
             )
             Text(
                 text = if (dueReviewCount > 0) "Wiederholen · $dueReviewCount fällig" else "Wiederholen",
@@ -388,7 +402,8 @@ private fun WordsWall(
                     onCollectionsChange(LibraryCollectionOps.toggleWord(collections, collectionId, item.word.id))
                 },
                 onCreateCollection = onCreateCollection,
-                onOpenSource = onOpenWordSource
+                onOpenSource = onOpenWordSource,
+                retrieval = retrieval
             )
         }
         if (filteredWords.isEmpty() && narrowed) {
@@ -473,17 +488,21 @@ private fun WordEntry(
     collections: List<LibraryCollection>,
     onToggleCollection: (String) -> Unit,
     onCreateCollection: () -> Unit,
-    onOpenSource: (String, String, String) -> Unit
+    onOpenSource: (String, String, String) -> Unit,
+    retrieval: Boolean = false
 ) {
     val word = item.word
     var menuOpen by remember { mutableStateOf(false) }
+    var revealed by remember(retrieval, word.id) { mutableStateOf(false) }
+    val meaningHidden = libraryMeaningHidden(retrieval, revealed)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
             .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
             .clickable(role = Role.Button) {
-                onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
+                if (meaningHidden) revealed = true
+                else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
             .padding(DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -499,7 +518,7 @@ private fun WordEntry(
             )
             Spacer(Modifier.width(DsSpace.sm))
             Text(
-                text = word.meaningDe.ifBlank { word.translation },
+                text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
                 style = daylightSerif(16.sp),
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 maxLines = 1,
@@ -877,3 +896,10 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
         }
     }
 }
+
+/** Calm wording for a collection that is not available right now: no fault language. */
+internal fun libraryUnavailableTitle(): String = "Sammlung gerade nicht verfügbar"
+internal fun libraryUnavailableSummary(): String = "Deine Sammlung ist gerade nicht erreichbar."
+
+/** Retrieval mode hides a word's meaning until the learner reveals it. */
+internal fun libraryMeaningHidden(retrieval: Boolean, revealed: Boolean): Boolean = retrieval && !revealed
