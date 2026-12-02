@@ -429,3 +429,13 @@ rather than pushed as dead code (verified absent: repo-scoped search 0 hits).
 - Local: `files/implementation-progress.md` (394 lines, read in full),
   `files/design-standard-audit.md`, reference screenshot `workspace/user/files/1000398713_0_pnf1.jpg` (viewed).
 - `list_commits` (HEAD `37a7a6f7`, 96 commits since audit HEAD `3ce0aa4`).
+
+## Dated correction (2 Dec 2026): current Heute journey declarations
+
+The 29 Nov inventory row above is a historical snapshot and its declaration list is stale at current `main`.
+
+- `HomeMasthead` had no production or test call site and was removed in the Phase 2 cleanup. The current cover is assembled by `CoachHomeScreen` and `HeuteCover`.
+- `TodayPathHero`, `HomeActionTile`, and `QueueTail` are not declarations in the current `TodayJourney.kt` source; references to those names above describe earlier revisions.
+- `TodayJourney.kt` is **not** an entirely dead file. `CoachHomeScreen` still uses `TodayRoute`, `DurationSegments`, and `routeWhyToday`; these remain in place.
+- The current file's retained route rows and duration control continue to render the session queue and selection state. No learner-facing behavior was removed by the cleanup.
+
