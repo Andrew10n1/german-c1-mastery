@@ -81,8 +81,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-APP_MAIN = Path("app/src/main")
-SCHEMAS_DIR = Path("app/schemas")
+# 2 Dec 2026 (Instinct, audit F6): after the 1 Dec module split the sweep scans
+# every <module>/src/main tree and reads schemas from data-local.
+APP_MAIN = Path("src/main")  # relative to each module directory
+SCHEMAS_DIR = Path("data-local/schemas/com.example.data.local.AppDatabase")
+
+
+def main_trees(root: Path) -> list[Path]:
+    """Every <module>/src/main directory directly under the repo root."""
+    return sorted(p for p in root.glob("*/src/main") if p.is_dir())
 KT_SUFFIXES = {".kt", ".java"}
 TODO_SUFFIXES = {".kt", ".java", ".xml"}
 
@@ -157,11 +164,9 @@ def strip_comments_and_strings(text: str) -> str:
 def scan_kotlin_files(root: Path) -> list[tuple[str, str, str]]:
     """(repo-relative path, raw text, blanked text) for every Kotlin/Java
     file under app/src/main, plus raw text for .xml files (TODO check)."""
-    base = root / APP_MAIN
     scanned: list[tuple[str, str, str]] = []
-    if not base.is_dir():
-        return scanned
-    for path in sorted(base.rglob("*")):
+    paths = [p for base in main_trees(root) for p in sorted(base.rglob("*"))]
+    for path in paths:
         if not path.is_file():
             continue
         suffix = path.suffix.lower()
@@ -630,12 +635,15 @@ def check_room_migrations(root: Path, findings: list[Finding]) -> dict:
     schema created by no migration, a Migration defined but not registered,
     and an unparseable schema JSON."""
     db_path = None
-    for path in (root / APP_MAIN).rglob("AppDatabase.kt"):
-        db_path = path
-        break
+    for base in main_trees(root):
+        for path in base.rglob("AppDatabase.kt"):
+            db_path = path
+            break
+        if db_path is not None:
+            break
     stats = {"migrations": 0, "schema_version": None, "tables": 0, "columns": 0}
     if db_path is None:
-        raise FileNotFoundError("AppDatabase.kt not found under app/src/main")
+        raise FileNotFoundError("AppDatabase.kt not found under any <module>/src/main")
     rel = str(db_path.relative_to(root))
     text = db_path.read_text(encoding="utf-8", errors="ignore")
 
@@ -788,8 +796,8 @@ def main(argv: list[str] | None = None) -> int:
     if not root.is_dir():
         print(f"error: repo root '{root}' is not a directory", file=sys.stderr)
         return 2
-    if not (root / APP_MAIN).is_dir():
-        print(f"error: '{APP_MAIN}' not found under '{root}'", file=sys.stderr)
+    if not main_trees(root):
+        print(f"error: no <module>/{APP_MAIN} found under '{root}'", file=sys.stderr)
         return 2
     if not (root / SCHEMAS_DIR).is_dir():
         print(f"error: '{SCHEMAS_DIR}' not found under '{root}'", file=sys.stderr)
@@ -829,7 +837,7 @@ def main(argv: list[str] | None = None) -> int:
         args.json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     print(f"Repo root: {root}")
-    print(f"Scanned {len(scanned)} Kotlin/Java/XML files under {APP_MAIN}.")
+    print(f"Scanned {len(scanned)} Kotlin/Java/XML files under <module>/{APP_MAIN}.")
     print(
         f"Room: {room_stats['migrations']} migrations, latest schema v{room_stats['schema_version']}, "
         f"{room_stats['tables']} tables, {room_stats['columns']} columns checked."

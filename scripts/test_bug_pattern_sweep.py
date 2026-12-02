@@ -418,7 +418,7 @@ class RoomMigrationTest(unittest.TestCase):
             root = make_tree(tmp, {
                 "app/src/main/java/com/example/data/local/AppDatabase.kt":
                     app_database_kt(migrations),
-                "app/schemas/com.example.data.local.AppDatabase/15.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/15.json":
                     schema_json(15, {"controller_decision_records": DECISION_COLUMNS_9}),
             })
             found: list = []
@@ -441,7 +441,7 @@ class RoomMigrationTest(unittest.TestCase):
             root = make_tree(tmp, {
                 "app/src/main/java/com/example/data/local/AppDatabase.kt":
                     app_database_kt(migrations),
-                "app/schemas/com.example.data.local.AppDatabase/15.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/15.json":
                     schema_json(15, {"controller_decision_records": DECISION_COLUMNS_9}),
             })
             found: list = []
@@ -457,7 +457,7 @@ class RoomMigrationTest(unittest.TestCase):
                     app_database_kt([(1, 2, ""),
                                      (3, 4, "CREATE TABLE IF NOT EXISTS t (id TEXT NOT NULL PRIMARY KEY)")],
                                     version=4),
-                "app/schemas/com.example.data.local.AppDatabase/4.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/4.json":
                     schema_json(4, {"t": ["id"]}),
             })
             found: list = []
@@ -476,7 +476,7 @@ class RoomMigrationTest(unittest.TestCase):
                 "app/src/main/java/com/example/data/local/AppDatabase.kt":
                     app_database_kt([(3, 4, "CREATE TABLE IF NOT EXISTS t (id TEXT NOT NULL PRIMARY KEY)")],
                                     version=4),
-                "app/schemas/com.example.data.local.AppDatabase/4.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/4.json":
                     schema_json(4, {"t": ["id"]}),
             })
             found: list = []
@@ -492,7 +492,7 @@ class RoomMigrationTest(unittest.TestCase):
                     app_database_kt([(3, 4, "CREATE TABLE IF NOT EXISTS t (id TEXT NOT NULL PRIMARY KEY)")],
                                     version=4,
                                     extra_comment="chain starts at 3 by design; v1/v2 never shipped"),
-                "app/schemas/com.example.data.local.AppDatabase/4.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/4.json":
                     schema_json(4, {"t": ["id"]}),
             })
             found: list = []
@@ -505,7 +505,7 @@ class RoomMigrationTest(unittest.TestCase):
                 "app/src/main/java/com/example/data/local/AppDatabase.kt":
                     app_database_kt([(1, 2, "CREATE TABLE IF NOT EXISTS t (id TEXT NOT NULL PRIMARY KEY)")],
                                     version=3),
-                "app/schemas/com.example.data.local.AppDatabase/2.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/2.json":
                     schema_json(2, {"t": ["id"]}),
             })
             found: list = []
@@ -520,7 +520,7 @@ class RoomMigrationTest(unittest.TestCase):
             root = make_tree(tmp, {
                 "app/src/main/java/com/example/data/local/AppDatabase.kt":
                     app_database_kt([(1, 2, "")], version=2),
-                "app/schemas/com.example.data.local.AppDatabase/2.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/2.json":
                     schema_json(2, {"orphan_table": ["id", "name"]}),
             })
             found: list = []
@@ -542,7 +542,7 @@ class RoomMigrationTest(unittest.TestCase):
             )
             root = make_tree(tmp, {
                 "app/src/main/java/com/example/data/local/AppDatabase.kt": db,
-                "app/schemas/com.example.data.local.AppDatabase/2.json":
+                "data-local/schemas/com.example.data.local.AppDatabase/2.json":
                     schema_json(2, {}),
             })
             found: list = []
@@ -560,7 +560,7 @@ def clean_tree(tmp: str) -> Path:
         "app/src/main/java/com/example/data/local/AppDatabase.kt":
             app_database_kt([(1, 2, "CREATE TABLE IF NOT EXISTS t (id TEXT NOT NULL PRIMARY KEY)")],
                             version=2),
-        "app/schemas/com.example.data.local.AppDatabase/2.json":
+        "data-local/schemas/com.example.data.local.AppDatabase/2.json":
             schema_json(2, {"t": ["id"]}),
     })
 
