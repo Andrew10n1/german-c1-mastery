@@ -118,13 +118,13 @@ private fun PhonemeScoreHeader(
                                 Text(
                                     text = "${report.acousticSummary.estimatedWpm} WPM · Dauer gemessen",
                                     style = com.example.ui.ds.DaylightLabel,
-                                    color = palette.textSecondary
+                                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                                 )
                             } else {
                                 Text(
                                     text = "Sprechtempo nicht messbar",
                                     style = com.example.ui.ds.DaylightLabel,
-                                    color = palette.textSecondary
+                                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                                 )
                             }
                         }
@@ -166,7 +166,7 @@ private fun PhonemeWordHeatmapChips(
                             PhonemeStatus.CLEAR -> palette.tertiaryAccent
                             PhonemeStatus.BORDERLINE -> palette.goldAccent
                             PhonemeStatus.FOCUS -> palette.warningRed
-                            PhonemeStatus.UNASSESSED -> palette.textSecondary
+                            PhonemeStatus.UNASSESSED -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         }
                         val isSelected = selectedWord == wf
                         Surface(
@@ -188,7 +188,7 @@ private fun PhonemeWordHeatmapChips(
                                 Text(
                                     text = wf.word,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
+                                    color = com.example.ui.ds.DaylightColors.Ivory
                                 )
                                 Text(
                                     text = wf.ipaSymbol,
@@ -211,7 +211,7 @@ private fun PhonemeWordHeatmapChips(
                         PhonemeStatus.CLEAR -> palette.tertiaryAccent
                         PhonemeStatus.BORDERLINE -> palette.goldAccent
                         PhonemeStatus.FOCUS -> palette.warningRed
-                        PhonemeStatus.UNASSESSED -> palette.textSecondary
+                        PhonemeStatus.UNASSESSED -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                     }
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
@@ -275,7 +275,7 @@ private fun PhonemeCategoryStrip(
                     )
                     val scorePercent = catScore.scorePercent
                     val col = when {
-                        scorePercent == null -> palette.textSecondary
+                        scorePercent == null -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         scorePercent >= 84 -> palette.tertiaryAccent
                         scorePercent >= 70 -> palette.goldAccent
                         else -> palette.warningRed
@@ -297,7 +297,7 @@ private fun PhonemeCategoryStrip(
                                 .fillMaxWidth()
                                 .height(5.dp)
                                 .clip(DsShape.pill)
-                                .background(palette.elevatedSurface)
+                                .background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.12f))
                         ) {
                             Box(
                                 modifier = Modifier
@@ -310,7 +310,7 @@ private fun PhonemeCategoryStrip(
                         Text(
                             text = scorePercent?.let { "$it%" } ?: "—",
                             style = com.example.ui.ds.DaylightLabel,
-                            color = palette.textSecondary
+                            color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         )
                     }
                 }
@@ -336,7 +336,7 @@ fun PhonemeFeedbackVisualCard(
     val scoreColor = when {
         overallAccuracyPercent != null && overallAccuracyPercent >= 84 -> palette.tertiaryAccent
         overallAccuracyPercent != null && overallAccuracyPercent >= 70 -> palette.goldAccent
-        overallAccuracyPercent == null -> palette.textSecondary
+        overallAccuracyPercent == null -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
         else -> palette.warningRed
     }
 

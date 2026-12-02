@@ -235,7 +235,7 @@ private fun PlacementQuestionContent(
             )
             Text(
                 "Wähle die sprachlich passende Antwort.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )
 
