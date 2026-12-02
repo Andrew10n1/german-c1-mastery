@@ -58,7 +58,11 @@ object WeeklyLetterComposer {
     /** Deterministic offline letter. Same facts, same no-invention rule. */
     fun compose(context: WeeklyLetterContext): WeeklyLetter {
         val body = buildString {
-            append("Hallo ").append(context.learnerName).append(",\n\n")
+            if (context.learnerName.isBlank()) {
+                append("Hallo,\n\n")
+            } else {
+                append("Hallo ").append(context.learnerName).append(",\n\n")
+            }
             if (context.sessionsCompleted > 0) {
                 append("diese Woche hast du ")
                     .append(context.sessionsCompleted)

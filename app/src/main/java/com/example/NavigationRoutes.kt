@@ -44,6 +44,14 @@ const val ROUTE_DEBRIEF = "debrief"
 const val ROUTE_PAYWALL = "paywall"
 const val ROUTE_LEGAL = "legal/{document}"
 
+// Lane H feature screens (2 Dec 2026, Instinct). Reachable from Fortschritt > Werkzeuge.
+const val ROUTE_FEHLER_JOURNAL = "fehler_journal"
+const val ROUTE_WORT_SICHTUNGEN = "wort_sichtungen"
+const val ROUTE_DIKTAT = "diktat"
+const val ROUTE_REGISTER_LEITER = "register_leiter"
+const val ROUTE_SRS_PROGNOSE = "srs_prognose"
+const val ROUTE_WOCHEN_BRIEF = "wochen_brief"
+
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,

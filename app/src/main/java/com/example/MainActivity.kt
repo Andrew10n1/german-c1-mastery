@@ -49,12 +49,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.example.data.settings.errorJournalDataStore
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -853,8 +855,128 @@ fun GermanC1AppRoot(
                             learningInsights = learningInsights,
                             progressionReport = progressionReport,
                             accentStyle = accentStyle,
-                            onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
+                            onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
+                            onOpenTool = { route -> openSubScreen(route) },
                         )
+                    }
+
+                    // ── Lane H new features (2 Dec 2026, Instinct) ──────────────────
+                    // Six feature screens, data comes from the existing viewModel state
+                    // plus the ErrorJournal DataStore. Entries are reachable from the
+                    // "Werkzeuge" section in Fortschritt.
+                    composable(ROUTE_FEHLER_JOURNAL) {
+                        val context = LocalContext.current
+                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
+                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                        }
+                        journalRecords?.let { records ->
+                            val nowSec = System.currentTimeMillis() / 1000
+                            com.example.ui.screens.FehlerJournalScreen(
+                                digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
+                                stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_WORT_SICHTUNGEN) {
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val exploreState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        val sightings = remember(savedWords, exploreState.report) {
+                            val words = savedWords.map {
+                                com.example.domain.wordsightings.SavedWord(
+                                    lemma = it.word.lemma.ifBlank { it.word.word },
+                                    forms = listOf(it.word.lemma, it.word.word).filter { f -> f.isNotBlank() }.distinct(),
+                                )
+                            }
+                            val feedItems = exploreState.report?.resources.orEmpty().map { res ->
+                                com.example.domain.wordsightings.FeedItem(
+                                    id = res.id,
+                                    source = res.sourceName,
+                                    title = res.title,
+                                    text = listOf(res.title, res.summaryDe, res.sourceTextContextDe.orEmpty()).joinToString("\n"),
+                                    publishedEpochSec = res.publishedAt?.let { p ->
+                                        runCatching { java.time.OffsetDateTime.parse(p).toEpochSecond() }.getOrNull()
+                                            ?: runCatching { java.time.LocalDate.parse(p).atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond() }.getOrNull()
+                                    } ?: 0L,
+                                )
+                            }
+                            com.example.domain.wordsightings.WordSightingsEngine.findSightings(words, feedItems).values.flatten()
+                        }
+                        com.example.ui.screens.WortSichtungenScreen(
+                            sightings = sightings,
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
+                    composable(ROUTE_DIKTAT) {
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val reference = remember(savedWords) {
+                            savedWords.map { it.word }
+                                .filter { it.exampleDe.trim().split(Regex("\\s+")).size >= 4 }
+                                .randomOrNull()?.exampleDe
+                                ?: savedWords.map { it.word }
+                                    .filter { it.contextSentence.trim().split(Regex("\\s+")).size >= 4 }
+                                    .randomOrNull()?.contextSentence
+                                ?: ""
+                        }
+                        com.example.ui.screens.DiktatScreen(
+                            reference = reference,
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
+                    composable(ROUTE_REGISTER_LEITER) {
+                        com.example.ui.screens.RegisterLeiterScreen(
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
+                    composable(ROUTE_SRS_PROGNOSE) {
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val forecast = remember(savedWords) {
+                            com.example.domain.reviewforecast.ReviewForecastEngine.forecast(
+                                dueEpochSecs = savedWords.mapNotNull { it.nextReviewAt }.map { it / 1000 },
+                                nowEpochSec = System.currentTimeMillis() / 1000,
+                            )
+                        }
+                        com.example.ui.screens.ReviewForecastScreen(
+                            forecast = forecast,
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
+                    composable(ROUTE_WOCHEN_BRIEF) {
+                        val context = LocalContext.current
+                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
+                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                        }
+                        journalRecords?.let { records ->
+                            val stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records)
+                            val now = java.time.LocalDate.now()
+                            val weekStart = now.minusDays(6)
+                            val letterContext = com.example.domain.weeklyletter.WeeklyLetterContext(
+                                learnerName = "",
+                                weekLabel = "KW " + now.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR),
+                                sessionsCompleted = dailyActivity
+                                    .filter { java.time.LocalDate.ofEpochDay(it.epochDay) >= weekStart }
+                                    .sumOf { it.activityCount },
+                                minutesLearned = 0,
+                                wordsSaved = savedWords.size,
+                                mistakesNew = records.count { !it.mastered },
+                                mistakesMastered = stats.mastered,
+                                topMistakeThemes = com.example.domain.errorjournal.ErrorJournalEngine
+                                    .digest(records, System.currentTimeMillis() / 1000, limit = 3)
+                                    .map { entry -> com.example.ui.screens.journalCategoryLabel(entry.record.category) },
+                                nextWeekFocus = "Weiter an deinen aktiven Mustern arbeiten.",
+                            )
+                            com.example.ui.screens.WochenBriefScreen(
+                                letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
                     }
 
                     composable(
