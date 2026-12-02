@@ -2,6 +2,7 @@ package com.example.data.curriculum
 
 import android.content.Context
 import android.util.Log
+import com.example.data.json.toStringList
 import com.example.domain.model.BookBridgeInfo
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
@@ -1107,8 +1108,4 @@ object RepoBundleLoader {
         }
     }
 
-    private fun JSONArray?.toStringList(): List<String> {
-        if (this == null) return emptyList()
-        return (0 until length()).map { optString(it) }
-    }
 }

@@ -3,6 +3,7 @@ package com.example.data.resource
 import android.content.Context
 import android.text.Html
 import android.util.Log
+import com.example.data.json.toStringSet
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.C1SkillDomain
 import kotlinx.coroutines.Dispatchers
@@ -328,9 +329,6 @@ object GermanLearningResourceDiscovery {
         (0 until arr.length())
             .mapNotNull { i -> runCatching { C1SkillDomain.valueOf(arr.getString(i)) }.getOrNull() }
             .toSet()
-
-    private fun JSONArray.toStringSet(): Set<String> =
-        (0 until length()).map { getString(it) }.toSet()
 
     suspend fun discoverForExplore(
         context: Context,

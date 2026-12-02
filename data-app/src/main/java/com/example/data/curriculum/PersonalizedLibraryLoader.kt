@@ -2,6 +2,7 @@ package com.example.data.curriculum
 
 import android.content.Context
 import android.util.Log
+import com.example.data.json.toStringList
 import com.example.domain.model.AudioDeliverySpec
 import com.example.domain.model.BatchValidationReport
 import com.example.domain.model.C1VocabCard
@@ -312,10 +313,6 @@ object PersonalizedLibraryLoader {
         }
     }
 
-    private fun JSONArray?.toStringList(): List<String> {
-        if (this == null) return emptyList()
-        return (0 until length()).map { optString(it) }
-    }
 
     private fun JSONObject?.toIntMap(): Map<String, Int> {
         if (this == null) return emptyMap()

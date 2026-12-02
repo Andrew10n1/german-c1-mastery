@@ -61,7 +61,23 @@ class AuthenticReadingMappingTest {
         assertTrue(anchor.readableInApp)
     }
 
-    @Test fun bridgeMarksPaywalledSourcesAsPreferOriginal() {
+    @Test fun blankObjectivesAndComprehensionOptionsAreFiltered() {
+        val raw = fixture()
+            .replace(
+                "\"objectives\": [\"These, Beleg und Gegenargument strukturieren\"],",
+                "\"objectives\": [\"\", \"These, Beleg und Gegenargument strukturieren\", \"   \"],"
+            )
+            .replace(
+                "\"options\": [\"A\", \"B\", \"C\"],",
+                "\"options\": [\"A\", \"\", \"  \", \"B\", \"C\"],"
+            )
+        val anchor = AuthenticReadingLoader.parse(raw).anchors.getValue("s4-argument")
+        assertEquals(listOf("These, Beleg und Gegenargument strukturieren"), anchor.objectives)
+        assertEquals(listOf("A", "B", "C"), anchor.comprehension.single().options)
+    }
+
+
+    @Test fun bridgeMarksPaywalledSourcesAsPreferOriginal {
         val anchor = AuthenticReadingLoader.parse(fixture(availability = "paywalled")).anchors.getValue("s4-argument")
         val resource = AuthenticReadingLoader.toLearningResource(anchor)
         assertTrue(resource.preferOriginal)

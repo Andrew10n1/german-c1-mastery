@@ -1,5 +1,6 @@
 package com.example.data.curriculum
 
+import com.example.data.json.map
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -200,6 +201,3 @@ object ContentDropManager {
         }
     }.getOrNull()
 }
-
-private inline fun <T> JSONArray.map(transform: (Any?) -> T): List<T> =
-    (0 until length()).map { transform(get(it)) }
