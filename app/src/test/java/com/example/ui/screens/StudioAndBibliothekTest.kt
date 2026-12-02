@@ -287,8 +287,8 @@ class StudioAndBibliothekTest {
 
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
-        // Redesigned Bibliothek hero: with only starter sources the summary says so.
-        compose.onNodeWithText("Deine Startauswahl", substring = true).assertExists()
+        // Redesigned Bibliothek hero prints the summary in capitals.
+        compose.onNodeWithText("0 gemerkte Quellen", substring = true, ignoreCase = true).assertExists()
         compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 

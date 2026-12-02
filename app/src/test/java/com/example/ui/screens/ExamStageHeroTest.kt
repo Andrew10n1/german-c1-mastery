@@ -68,8 +68,7 @@ class ExamStageHeroTest {
         compose.onNodeWithText("C1 PRÜFUNG · MODUL 4").assertExists()
         compose.onNodeWithText("Mietpreise in Berlin").assertExists()
         compose.onNodeWithText("Konnektoren sind deine schwächste Säule.").assertExists()
-        // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
-        // "Schlüsselphrase" label.
+        compose.onNodeWithText("Schlüsselphrase").assertExists()
         compose.onNodeWithText("die Kaltmiete").assertExists()
         compose.onNodeWithText("cold rent, excluding utilities").assertExists()
         compose.onNodeWithText("0 von 25 Minuten heute").assertExists()
@@ -121,7 +120,8 @@ class ExamStageHeroTest {
         }
 
         compose.onAllNodesWithText("Mietpreise in Berlin").assertCountEquals(1)
-        compose.onNodeWithText("Schlüsselphrase").assertExists()
+        // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
+        // "Schlüsselphrase" label.
         compose.onNodeWithText("die Kaltmiete").assertExists()
         // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
         // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
