@@ -78,9 +78,9 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // ends up displayed after the scroll is LazyRow physics, not the
         // behaviour under test. The behaviour is: the tab exists and tapping
         // it shows completed items (asserted below).
-        compose.onNodeWithText("Abgeschlossen").assertExists()
+        compose.onNodeWithText("ABGESCHLOSSEN").assertExists()
         shot("explore_tabs_artikel")
-        compose.onNodeWithText("Abgeschlossen").performClick()
+        compose.onNodeWithText("ABGESCHLOSSEN").performClick()
         settle()
         compose.onNodeWithText("Fertiger Artikel", substring = true).assertIsDisplayed()
         shot("explore_tabs_abgeschlossen")
@@ -128,11 +128,17 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // only resolves the local drawable while the clock auto-advances, so
         // unfreeze just for the load window, then refreeze for the capture.
         System.err.println("FEATURED-DIAG " + compose.onRoot(useUnmergedTree = true).printToString().take(6000))
-        compose.mainClock.autoAdvance = true
-        compose.waitUntil(5_000) {
-            compose.onAllNodesWithTag("topic_image_loaded").fetchSemanticsNodes().isNotEmpty()
+        // Coil decodes on background threads: give them real time between
+        // hand-stepped frames instead of relying on waitUntil under autoAdvance.
+        var loaded = false
+        repeat(100) {
+            if (!loaded) {
+                compose.mainClock.advanceTimeBy(100)
+                compose.waitForIdle()
+                Thread.sleep(50)
+                loaded = compose.onAllNodesWithTag("topic_image_loaded").fetchSemanticsNodes().isNotEmpty()
+            }
         }
-        compose.mainClock.autoAdvance = false
         settle()
 
         compose.onNodeWithTag("topic_image_loaded").assertIsDisplayed()
