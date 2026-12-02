@@ -140,7 +140,7 @@ recordControllerDecision(
         )
 
         // --- AI Coach Debrief (owner spec 24 Nov, §7.15-7.20) ---
-        val debrief = buildSessionCoachDebrief(scoredObservations, retentionObservations, sessionStartedAtMs, focusPillar, plannedDurationMinutes, nextControlState)
+        val debrief = buildSessionCoachDebrief(scoredObservations, retentionObservations, sessionStartedAtMs, focusPillar, plannedDurationMinutes, nextControlState, elapsedMinutes)
 
         return PostSessionAdaptationSummary(
             coachDebrief = debrief,

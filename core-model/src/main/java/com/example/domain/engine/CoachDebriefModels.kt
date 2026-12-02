@@ -31,5 +31,9 @@ data class CoachDebrief(
     val assessedSkills: List<C1SkillDomain>,
     /** Real per-skill score from today's observations (best evidence per skill, percent). */
     val skillScores: Map<C1SkillDomain, Int> = emptyMap(),
-    val nextSessionSummaryDe: String
+    val nextSessionSummaryDe: String,
+    /** Lane B (2 Dec 2026, Instinct): wall-clock minutes the session really took; null for older records. [durationMinutes] stays the planned length. */
+    val elapsedDurationMinutes: Int? = null,
+    /** Lane B (2 Dec 2026, Instinct): the planned length the session was started with; null for older records. */
+    val plannedDurationMinutes: Int? = null
 )

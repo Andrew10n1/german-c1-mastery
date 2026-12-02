@@ -2726,7 +2726,8 @@ class DiagnosticController(
         sessionStartedAtMs: Long,
         focusPillar: String,
         plannedDurationMinutes: Int,
-        nextControlState: MasterControlState
+        nextControlState: MasterControlState,
+        elapsedMinutes: Int? = null
     ): CoachDebrief {
         val coachObservations = scoredObservations
             .mapNotNull { obs ->
@@ -2757,6 +2758,9 @@ class DiagnosticController(
             observations = coachObservations,
             unresolvedExpressions = unresolvedExpressions,
             nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title }
+        ).copy(
+            elapsedDurationMinutes = elapsedMinutes,
+            plannedDurationMinutes = plannedDurationMinutes
         )
     }
 
