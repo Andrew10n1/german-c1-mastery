@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -160,7 +161,7 @@ internal fun DaylightProfileHeader(
     subtitleCaps: Boolean = true,
     titleSize: androidx.compose.ui.unit.Dp? = null,
     titleMaxLines: Int = 1,
-    height: androidx.compose.ui.unit.Dp = 190.dp,
+    height: androidx.compose.ui.unit.Dp = 140.dp,
     subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp
 ) {
     val ivory = DaylightColors.Ivory
@@ -184,25 +185,30 @@ internal fun DaylightProfileHeader(
             }
     ) {
         val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
-        val fitted = titleSize ?: listOf(78.dp, 70.dp, 64.dp, 56.dp).firstOrNull { candidate ->
-            val width = measurer.measure(
-                text = title,
-                style = daylightHero(with(density) { candidate.toSp() }),
-                maxLines = 1,
-                softWrap = false
-            ).size.width
-            width <= availablePx
-        } ?: 56.dp
-        val heroSize = with(density) { fitted.toSp() }
+        val sizes = listOf(78.dp, 70.dp, 64.dp, 56.dp)
+        val fitted = remember(title, availablePx, titleSize) {
+            titleSize ?: sizes.firstOrNull { candidate ->
+                measurer.measure(
+                    text = title,
+                    style = daylightHero(with(density) { candidate.toSp() }),
+                    maxLines = 1,
+                    softWrap = false
+                ).size.width <= availablePx
+            }
+        }
+        // If even 56dp does not fit on one line, wrap to two lines at 56dp.
+        val effectiveMaxLines = if (fitted == null) 2 else titleMaxLines
+        val fittedSize = fitted ?: 56.dp
+        val heroSize = with(density) { fittedSize.toSp() }
         if (trailing != null) {
             Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 54.dp)) { trailing() }
         }
         Column(
             modifier = Modifier
-                .align(Alignment.BottomStart)
+                .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .padding(start = 22.dp, end = 22.dp, top = 54.dp, bottom = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+                .padding(start = 22.dp, end = 22.dp, top = 54.dp, bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
                 text = kicker.uppercase(),
@@ -215,8 +221,8 @@ internal fun DaylightProfileHeader(
                 text = title,
                 style = daylightHero(heroSize),
                 color = ivory,
-                maxLines = titleMaxLines,
-                softWrap = titleMaxLines > 1,
+                maxLines = effectiveMaxLines,
+                softWrap = effectiveMaxLines > 1,
                 modifier = Modifier.semantics { heading() }
             )
             if (subtitle != null) {

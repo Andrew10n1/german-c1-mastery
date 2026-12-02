@@ -117,8 +117,7 @@ fun CoachHubScreen(
             title = "Coach",
             subtitle = "Dein nächster Schritt.",
             subtitleCaps = false,
-            subtitleSize = 30.sp,
-            height = 230.dp
+            subtitleSize = 30.sp
         )
 
         SegmentedPillMenu(

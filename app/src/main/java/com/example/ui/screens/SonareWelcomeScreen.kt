@@ -115,8 +115,8 @@ fun SonareWelcomeScreen(
             )
             Text(
                 text = "FOTO: JULIAN HERZOG · CC BY 4.0",
-                style = DaylightLabel.copy(fontSize = 9.sp, letterSpacing = 1.2.sp),
-                color = ivory.copy(alpha = 0.55f)
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.7f)
             )
         }
         DaylightGrain(modifier = Modifier.matchParentSize())

@@ -34,11 +34,9 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.theme.VibePalette
 
 /**
@@ -74,7 +72,7 @@ private fun PlacementResultScreen(
                         .padding(DsSpace.lg),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
-                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DsKickerStyle, color = palette.textSecondary)
+                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
                     Text(
                         "${r.overallGrammarMastery.toInt()} / 100",
                         style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Medium),
@@ -145,10 +143,10 @@ private fun PlacementResultScreen(
 private fun PlacementLoadingScreen(palette: VibePalette) {
         DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Dein Ausgangspunkt.",
-                    style = MaterialTheme.typography.displaySmall.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
                 )
                 DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
@@ -163,10 +161,10 @@ private fun PlacementStaleScreen(
 ) {
         DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                Text("EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                 Text(
                     "Die Aufgaben haben sich geändert.",
-                    style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
                 )
                 Text(
@@ -198,7 +196,7 @@ private fun PlacementQuestionContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
+                    Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
                     Text(
                         "Aufgabe ${index + 1} von $itemCount",
                         style = MaterialTheme.typography.labelMedium,
@@ -229,16 +227,13 @@ private fun PlacementQuestionContent(
 
             Text(
                 item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.textSecondary
             )
             Text(
                 item.promptDe,
                 modifier = Modifier.testTag("placement_prompt"),
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textPrimary
             )
             Text(

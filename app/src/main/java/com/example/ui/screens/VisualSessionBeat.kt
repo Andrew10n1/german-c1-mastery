@@ -926,6 +926,7 @@ internal fun renderVisualLessonBeat(
                 }
             }
             video?.let {
+                DaylightNightScope {
                 com.example.ui.components.VideoLearningPlayer(
                     resourceUrl = it.url,
                     title = it.title,
@@ -935,6 +936,7 @@ internal fun renderVisualLessonBeat(
                     onOpenOriginal = { uriHandler.openUri(it.url) },
                     modifier = Modifier.fillMaxWidth()
                 )
+                }
             }
             if (video != null && video.quiz.isNotEmpty()) {
                 PilotMediaQuizCard(

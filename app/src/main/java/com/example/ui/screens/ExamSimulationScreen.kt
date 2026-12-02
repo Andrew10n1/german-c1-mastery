@@ -41,13 +41,11 @@ import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsMonoValue
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -268,7 +266,7 @@ private fun ExamIntro(
                     ) {
                         Text(
                             "0" + (index + 1),
-                            style = DsKickerStyle,
+                            style = com.example.ui.ds.DaylightLabel,
                             color = palette.primaryAccent
                         )
                         Column(
@@ -308,7 +306,7 @@ private fun ExamIntro(
                 Text(
                     "GESAMTDAUER",
                     modifier = Modifier.weight(1f),
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.textSecondary
                 )
                 Text(
@@ -320,7 +318,7 @@ private fun ExamIntro(
 
             Text(
                 "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
 
@@ -383,7 +381,7 @@ private fun ExamSectionRunner(
         ) {
             Text(
                 text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY),
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
@@ -500,10 +498,7 @@ private fun ReadingProbesTask(
                 // The passage IS the page: serif long-form, generous leading.
                 Text(
                     text = task.passageTextDe.orEmpty(),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontFamily = SpectralReadingFamily,
-                        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.35f
-                    ),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("exam_passage")
                 )
@@ -520,12 +515,12 @@ private fun ReadingProbesTask(
             DaylightCard {
                 Text(
                     text = "Aufgabe ${itemIndex + 1}",
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.accentFor(DsMood.PRIMARY)
                 )
                 Text(
                     text = item.promptDe,
-                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
                 )
                 item.options.forEachIndexed { optionIndex, option ->
@@ -591,7 +586,7 @@ private fun ListeningGapsTask(
             )
             Text(
                 text = "Hören Sie den Beitrag (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit — dann schreiben Sie die fehlenden Wörter aus dem Gedächtnis.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
@@ -624,7 +619,7 @@ private fun ListeningGapsTask(
                 if (showTranscript) {
                     Text(
                         text = transcript,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                        style = com.example.ui.ds.daylightSerif(22.sp),
                         color = palette.textSecondary,
                         modifier = Modifier.padding(top = DsSpace.sm)
                     )
@@ -635,12 +630,12 @@ private fun ListeningGapsTask(
             DaylightCard {
                 Text(
                     text = "Lücke ${gap.turnIndex + 1}",
-                    style = DsKickerStyle,
+                    style = com.example.ui.ds.DaylightLabel,
                     color = palette.accentFor(DsMood.PRIMARY)
                 )
                 Text(
                     text = gap.maskedLine,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily),
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
                 )
                 OutlinedTextField(
@@ -671,7 +666,7 @@ private fun WritingExamTask(
         DaylightCard {
             Text(
                 text = "Schreiben · ${task.prompt.goethePart}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY)
             )
             Text(
@@ -681,7 +676,7 @@ private fun WritingExamTask(
             )
             Text(
                 text = task.prompt.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
         }
@@ -751,7 +746,7 @@ private fun SpeakingExamTask(
         DaylightCard {
             Text(
                 text = "Sprechen · ${task.scenario.format}",
-                style = DsKickerStyle,
+                style = com.example.ui.ds.DaylightLabel,
                 color = palette.accentFor(DsMood.PRIMARY)
             )
             Text(
@@ -761,7 +756,7 @@ private fun SpeakingExamTask(
             )
             Text(
                 text = task.scenario.promptDe,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                style = com.example.ui.ds.daylightSerif(22.sp),
                 color = palette.textSecondary
             )
         }
@@ -822,7 +817,7 @@ private fun ExamReportScreen(
         )
         Text(
             text = report.bandDescriptor,
-            style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpectralReadingFamily, fontStyle = FontStyle.Italic),
+            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
             color = palette.textSecondary
         )
         DsMonoValue(
@@ -905,7 +900,7 @@ private fun ExamReportScreen(
                 report.recommendationsDe.forEach { rec ->
                     Text(
                         text = "· $rec",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = SpectralReadingFamily),
+                        style = com.example.ui.ds.daylightSerif(22.sp),
                         color = palette.textPrimary
                     )
                 }

@@ -702,6 +702,7 @@ private fun ResourceStudyCard(
                 } else null
             }
             if (resource.format == GermanResourceFormat.VIDEO) {
+                DaylightNightScope {
                 VideoLearningPlayer(
                     resourceUrl = resource.url,
                     title = resource.title,
@@ -713,6 +714,7 @@ private fun ResourceStudyCard(
                     onOpenOriginal = onOpenOriginal,
                     modifier = Modifier.fillMaxWidth()
                 )
+                }
                 Spacer(Modifier.height(DsSpace.lg))
             }
 
