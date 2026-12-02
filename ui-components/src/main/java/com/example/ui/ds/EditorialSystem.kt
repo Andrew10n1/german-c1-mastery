@@ -1,4 +1,4 @@
-package com.example.ui.screens
+package com.example.ui.ds
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -23,9 +23,54 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
+
+/**
+ * Shared editorial grammar (2 Dec 2026, Instinct; UNVERIFIED until CI). Every screen
+ * draws its cards, section headers and stage scrims from these tokens so Heute,
+ * Entdecken, Hören, Sprechen and Lesen read as one publication: 12dp corners, a brass
+ * kicker over a serif headline, one bottom scrim, the stage ivory on obsidian.
+ */
+object EditorialTokens {
+    val cardRadius = 12.dp
+    val cardMinHeight = 168.dp
+    val contentPadding = 16.dp
+
+    /** Bottom scrim shared by every image-first surface. */
+    @Composable
+    fun scrim(): Brush {
+        val obsidian = LocalVibePalette.current.imprintStageBg
+        return Brush.verticalGradient(
+            0f to Color.Transparent,
+            0.45f to obsidian.copy(alpha = 0.35f),
+            1f to obsidian.copy(alpha = 0.94f)
+        )
+    }
+}
+
+/** Section header in the editorial voice: brass kicker over a serif title. */
+@Composable
+fun EditorialSectionHeader(
+    kicker: String,
+    title: String,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalVibePalette.current
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(text = kicker, style = DsKickerStyle, color = palette.goldAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontFamily = SpectralReadingFamily,
+                fontWeight = FontWeight.Medium
+            ),
+            color = palette.textPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
 
 /**
  * Image-first story card (2 Dec 2026, Instinct; UNVERIFIED until CI): the photograph
@@ -34,12 +79,12 @@ import com.example.ui.theme.SpectralReadingFamily
  * decorative here (the headline names the item), so it has no content description.
  */
 @Composable
-internal fun EditorialStoryCard(
+fun EditorialStoryCard(
     @DrawableRes imageRes: Int,
     kicker: String,
     title: String,
     modifier: Modifier = Modifier,
-    minHeight: androidx.compose.ui.unit.Dp = 168.dp
+    minHeight: androidx.compose.ui.unit.Dp = EditorialTokens.cardMinHeight
 ) {
     val palette = LocalVibePalette.current
     val obsidian = palette.imprintStageBg
@@ -47,7 +92,7 @@ internal fun EditorialStoryCard(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(EditorialTokens.cardRadius))
             .background(obsidian)
     ) {
         Image(
@@ -59,19 +104,13 @@ internal fun EditorialStoryCard(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.45f to obsidian.copy(alpha = 0.35f),
-                        1f to obsidian.copy(alpha = 0.94f)
-                    )
-                )
+                .background(EditorialTokens.scrim())
         )
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = EditorialTokens.contentPadding, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
