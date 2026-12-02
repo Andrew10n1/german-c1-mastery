@@ -39,6 +39,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -276,5 +277,41 @@ internal fun DaylightSectionHeader(
         Spacer(Modifier.width(DsSpace.md))
         Box(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.18f)))
         trailing?.invoke(this)
+    }
+}
+
+/**
+ * Tageslicht primary button: Cream pill, Ink Inter Bold 16sp, 56dp.
+ * Drop-in for DsGlowButton in Night screens; [mood] and [icon] are accepted
+ * for call-site compatibility and ignored (one accent: Cream).
+ */
+@Composable
+internal fun DaylightPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    mood: com.example.ui.ds.DsMood = com.example.ui.ds.DsMood.PRIMARY,
+    icon: com.example.ui.icons.AppIcon? = null,
+    enabled: Boolean = true,
+    testTag: String? = null
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(28.dp))
+            .background(DaylightColors.Cream.copy(alpha = if (enabled) 1f else 0.4f))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text,
+            style = androidx.compose.ui.text.TextStyle(
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                fontSize = 16.sp
+            ),
+            color = DaylightColors.Ink
+        )
     }
 }

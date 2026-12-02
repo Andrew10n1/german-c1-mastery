@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
+import DaylightLabel
 import com.example.ui.ds.daylightHero
 import com.example.ui.theme.LocalVibePalette
 import androidx.compose.ui.semantics.semantics
@@ -115,7 +116,7 @@ internal fun ExploreHero(
 // Only use a photograph where its subject has a defensible relation to the tag.
 // Other tags deliberately use a typographic tile rather than a random image/credit.
 private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
-    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0"),
+    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0 · bearbeitet"),
     "NEWS" to (R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0"),
     "NATIVE_GERMAN" to (R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0")
 )
@@ -131,7 +132,7 @@ internal fun ExploreTopicStrip(
     if (topics.isEmpty()) return
     val palette = LocalVibePalette.current
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("THEMENWELTEN", style = com.example.ui.ds.DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
+        Text("THEMENWELTEN", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(topics) { (tag, label) ->
                 val i = topics.indexOf(tag to label).coerceAtLeast(0)
@@ -168,13 +169,13 @@ internal fun ExploreTopicStrip(
                     if (on) {
                         Box(
                             modifier = Modifier.fillMaxSize()
-                                .border(1.5.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
+                                .border(2.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
                         )
                     }
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
                         Text(
                             text = "THEMA  /  ${(i + 1).toString().padStart(2, '0')}",
-                            style = com.example.ui.ds.DaylightLabel,
+                            style = DaylightLabel,
                             color = DaylightColors.Ivory.copy(alpha = 0.8f)
                         )
                         Text(
