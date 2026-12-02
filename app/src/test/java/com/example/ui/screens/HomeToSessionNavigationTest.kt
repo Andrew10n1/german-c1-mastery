@@ -72,6 +72,18 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         shot("nav_first_install_home")
         compose.onNodeWithTag("start_session_btn").performClick()
         // startSessionWithDuration -> prepareNewSession -> onReady -> navigate("session?startIndex=0")
+        // 2 Dec 2026 (redesign): the session opens on a cover interstitial
+        // (session_cover) whose Beginnen button starts the beat chrome.
+        repeat(60) {
+            settle()
+            Thread.sleep(120)
+            if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()
+            ) return@repeat
+        }
+        if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("session_cover_begin").performClick()
+        }
         var navigated = false
         repeat(60) {
             settle()

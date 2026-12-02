@@ -886,6 +886,7 @@ internal fun renderVisualLessonBeat(
                     highlightedWords = episode.keyTerms,
                     episodeOverride = playableEpisode,
                     workflowQuestions = episode.quiz,
+                    scrollableContent = false,
                     onWorkflowQuizResult = { firstChoice ->
                         unit?.id?.let {
                             onPilotMediaQuizResult(
@@ -2034,6 +2035,7 @@ internal fun renderVisualMediaBeat(
                     audioController = audioController,
                     onWordTapped = onWordTapped,
                     modifier = Modifier.fillMaxWidth(),
+                    scrollableContent = false,
                     segmentStartSec = mission.segmentStartSec,
                     segmentEndSec = mission.segmentEndSec,
                     highlightedWords = savedVocabularyWords,

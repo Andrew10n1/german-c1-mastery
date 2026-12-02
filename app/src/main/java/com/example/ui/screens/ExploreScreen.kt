@@ -687,6 +687,7 @@ private fun ResourceStudyCard(
                 Text("ECHTES HÖRVERSTEHEN · LIVE-FEED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                 Spacer(Modifier.height(DsSpace.sm))
                 PodcastPlayerCard(
+                    scrollableContent = false,
                     mission = com.example.domain.model.MediaImmersionMission(
                         id = "study_${resource.id}",
                         title = resource.title,
