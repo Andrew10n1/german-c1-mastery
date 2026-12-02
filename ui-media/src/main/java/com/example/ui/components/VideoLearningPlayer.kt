@@ -92,6 +92,10 @@ import com.example.domain.engine.VideoSourcePolicy
 import com.example.domain.engine.VideoTranscriptIngestion
 import com.example.ui.components.ThemeIcon
 import com.example.ui.icons.AppIcon
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.daylightHero
+import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
@@ -332,7 +336,7 @@ fun VideoLearningPlayer(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(24.dp))
-                        Text("Freigegebenen Stream prüfen …", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        Text("Freigegebenen Stream prüfen …", style = daylightSerif(16.sp), color = palette.textPrimary)
                     }
                 }
             }
@@ -347,7 +351,7 @@ fun VideoLearningPlayer(
                     // This WebView path is the provider embed; native controls stay unavailable.
                     PublisherMediaPage(url = decision.playbackUrl ?: resourceUrl, title = title, height = 260)
                     DsGhostAction(text = "Vollbild", onClick = { showFullscreen = true })
-                    Text(decision.reasonDe, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text(decision.reasonDe, style = DaylightLabel, color = palette.textSecondary)
                 } else {
                     val offline = context.isOffline()
                     DsStateView(
@@ -401,7 +405,7 @@ fun VideoLearningPlayer(
                     playerState.errorMessage?.let {
                         Text(
                             it,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = daylightSerif(16.sp),
                             color = palette.textSecondary,
                             modifier = Modifier.padding(horizontal = DsSpace.md)
                         )
@@ -422,7 +426,7 @@ fun VideoLearningPlayer(
                     hero = posterHero,
                     modifier = Modifier.testTag("video_fallback_cover")
                 )
-                Text(decision.reasonDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                Text(decision.reasonDe, style = daylightSerif(16.sp), color = palette.textPrimary)
                 DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
             }
         }
@@ -444,7 +448,7 @@ fun VideoLearningPlayer(
         } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
             Text(
                 transcriptOutcome.reasonDe,
-                style = MaterialTheme.typography.bodySmall,
+                style = daylightSerif(16.sp),
                 color = palette.textSecondary,
                 modifier = Modifier.padding(horizontal = DsSpace.md)
             )
@@ -459,7 +463,7 @@ fun VideoLearningPlayer(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(DaylightColors.Night)
                     .padding(8.dp)
                     .testTag("video_theatre")
             ) {
@@ -505,7 +509,7 @@ fun VideoLearningPlayer(
                         playerState.errorMessage?.let {
                             Text(
                                 it,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = daylightSerif(16.sp),
                                 color = palette.textSecondary,
                                 modifier = Modifier.padding(horizontal = DsSpace.md)
                             )
@@ -545,7 +549,7 @@ private fun VideoFallbackCover(
             .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
             // No token exists for this warm no-photo gradient (28 Nov 2026,
             // worker A — reviewed, deliberately unchanged).
-            .background(Brush.linearGradient(listOf(Color(0xFF17191E), Color(0xFF29231B))))
+            .background(Brush.linearGradient(listOf(Color(0xFF14123A), Color(0xFF2A1840))))
     ) {
         when {
             hasCreditedSourceImage -> AsyncImage(
@@ -563,8 +567,8 @@ private fun VideoFallbackCover(
             else -> {
                 Text(
                     text = "VIDEO",
-                    style = MaterialTheme.typography.displayLarge.copy(
-                        color = palette.primaryAccent.copy(alpha = 0.28f),
+                    style = daylightHero(96.sp).copy(
+                        color = DaylightColors.Cream.copy(alpha = 0.28f),
                         letterSpacing = 8.sp
                     ),
                     modifier = Modifier.align(Alignment.Center)
@@ -604,18 +608,18 @@ private fun VideoFallbackCover(
             // the photo needs scrim >= 0.73 where it sits; the pill is 8.77:1.
             Text(
                 "VIDEO · BEIM ANBIETER",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.onPrimaryAccent,
+                style = DaylightLabel,
+                color = DaylightColors.Ink,
                 modifier = Modifier
                     .background(
-                        color = palette.primaryAccent,
+                        color = DaylightColors.Cream,
                         shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )
             Text(
                 title,
-                style = DsArticleTitle.copy(color = Color.White),
+                style = daylightSerif(28.sp, italic = true).copy(color = DaylightColors.Ivory),
                 maxLines = 2
             )
         }
@@ -677,7 +681,7 @@ private fun VideoStage(
             .fillMaxWidth()
             .then(if (state.isFullscreen) Modifier.height(520.dp) else Modifier.aspectRatio(16f / 9f))
             .clip(MaterialTheme.shapes.medium)
-            .background(Color.Black)
+            .background(DaylightColors.Night)
             .testTag("video_stage")
             .pointerInput(Unit) {
                 detectTapGestures(onTap = {
@@ -788,7 +792,7 @@ private fun VideoPosterFrame(
             else -> Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Brush.verticalGradient(listOf(palette.canvasBg, Color.Black)))
+                    .background(Brush.verticalGradient(listOf(Color(0xFF2A1840), DaylightColors.Night)))
             )
         }
         Box(
@@ -809,15 +813,15 @@ private fun VideoPosterFrame(
         ) {
             Text(
                 "THEMENBILD",
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.primaryAccent
+                style = DaylightLabel,
+                color = DaylightColors.Cream
             )
             val creditLine = credit ?: hero?.credit
             if (!creditLine.isNullOrBlank()) {
                 Text(
                     creditLine,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = 0.78f)
+                    style = DaylightLabel,
+                    color = DaylightColors.Ivory.copy(alpha = 0.78f)
                 )
             }
         }
@@ -867,8 +871,8 @@ fun VideoOverlayControls(
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color.White,
+                    style = daylightSerif(22.sp),
+                    color = DaylightColors.Ivory,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("video_title")
@@ -876,8 +880,8 @@ fun VideoOverlayControls(
                 if (!sourceLine.isNullOrBlank()) {
                     Text(
                         text = sourceLine,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White.copy(alpha = 0.78f),
+                        style = DaylightLabel,
+                        color = DaylightColors.Ivory.copy(alpha = 0.78f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("video_source")
@@ -953,8 +957,8 @@ fun VideoOverlayControls(
                 ) {
                     Text(
                         text = "${formatPlaybackTimeMs(positionMs)} / ${formatPlaybackTimeMs(state.durationMs)}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.White,
+                        style = DaylightLabel,
+                        color = DaylightColors.Ivory,
                         maxLines = 1,
                         softWrap = false,
                         modifier = Modifier.testTag("video_elapsed")
@@ -1010,7 +1014,7 @@ private fun VideoOverlayButton(
             .onFocusChanged { if (it.hasFocus) onFocusGained() },
         contentAlignment = Alignment.Center
     ) {
-        ThemeIcon(icon = icon, size = size * 0.5f, tint = Color.White)
+        ThemeIcon(icon = icon, size = size * 0.5f, tint = DaylightColors.Ivory)
     }
 }
 
@@ -1035,8 +1039,8 @@ private fun VideoOverlayTextButton(
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelMedium,
-            color = Color.White,
+            style = DaylightLabel,
+            color = DaylightColors.Ivory,
             maxLines = 1,
             softWrap = false
         )
@@ -1091,8 +1095,8 @@ private fun TranscriptStrip(
     DsCard {
         Text(
             "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.primaryAccent
+            style = DaylightLabel,
+            color = DaylightColors.Cream
         )
         cues.forEach { cue ->
             // B-P1-2 (29 Nov 2026): the cue Row used to be clickable for seek
@@ -1107,7 +1111,7 @@ private fun TranscriptStrip(
                     .fillMaxWidth()
                     // No token exists for the active-cue tint (28 Nov 2026,
                     // worker A — reviewed, deliberately unchanged).
-                    .background(if (active) Color(0x22212A1F) else Color.Transparent)
+                    .background(if (active) DaylightColors.Ivory.copy(alpha = 0.08f) else Color.Transparent)
                     .padding(vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -1122,8 +1126,8 @@ private fun TranscriptStrip(
                     ) {
                         Text(
                             formatPlaybackTimeMs(ms.toInt()),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (active) palette.primaryAccent else palette.textSecondary
+                            style = DaylightLabel,
+                            color = if (active) DaylightColors.Cream else palette.textSecondary
                         )
                     }
                 }
