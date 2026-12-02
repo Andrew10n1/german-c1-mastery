@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.util.Log
 import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -937,7 +938,15 @@ fun ArticleReaderOverlay(
                 try {
                     readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = value }
                 } catch (error: IOException) {
-                    // A failed write loses the resume point, never the reader.
+                    // 2 Dec 2026 (Instinct, audit F4): a failed write never hurts the
+                    // reader, but it is logged and retried once so it can be diagnosed.
+                    Log.w("ArticleReader", "Scroll position save failed, retrying once: ${error.message}")
+                    delay(300)
+                    try {
+                        readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = value }
+                    } catch (retryError: IOException) {
+                        Log.w("ArticleReader", "Scroll position retry failed: ${retryError.message}")
+                    }
                 }
             }
         }
@@ -949,7 +958,8 @@ fun ArticleReaderOverlay(
                     try {
                         readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = scrollState.value }
                     } catch (error: IOException) {
-                        // Same degradation as above.
+                        // Same degradation as above; logged (audit F4, 2 Dec 2026, Instinct).
+                        Log.w("ArticleReader", "Scroll position save on dispose failed: ${error.message}")
                     }
                 }
             }

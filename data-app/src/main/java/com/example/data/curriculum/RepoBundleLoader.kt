@@ -260,7 +260,8 @@ object RepoBundleLoader {
         return ListeningParseResult(episodesByUnit, videosByUnit)
     }
 
-    private fun parseVisualDecks(root: JSONObject): Map<String, UnitVisualDeck> {
+    /** Public so unit tests can feed a mutated bundle (audit F2/F3, 2 Dec 2026, Instinct). */
+    fun parseVisualDecks(root: JSONObject): Map<String, UnitVisualDeck> {
         // 3. Imprint Visual Lesson Decks (one per curriculum unit)
         val visualDecksByUnit = mutableMapOf<String, UnitVisualDeck>()
         val decksObj = root.optJSONObject("visualLessonDecks")
@@ -350,7 +351,8 @@ object RepoBundleLoader {
                         stepWhys = sg.optJSONArray("stepWhys").toStringList()
                     ),
                     motionSpec = UnitVisualMotionSpec(
-                        style = UnitVisualMotionStyle.valueOf(motion.getString("style")),
+                        style = runCatching { UnitVisualMotionStyle.valueOf(motion.getString("style")) }
+                            .getOrDefault(UnitVisualMotionStyle.FLOW), // F2 2 Dec 2026 (Instinct): unknown style falls back
                         pulseDurationMs = motion.getInt("pulseDurationMs"),
                         flowDurationMs = motion.getInt("flowDurationMs"),
                         revealDurationMs = motion.getInt("revealDurationMs"),
@@ -971,9 +973,12 @@ object RepoBundleLoader {
 
     private fun JSONObject.toRoleSpans(key: String, sentence: String): List<SentenceRoleSpan> {
         val arr = optJSONArray(key) ?: return emptyList()
-        return (0 until arr.length()).map { i ->
+        // 2 Dec 2026 (Instinct, audit F3): a span with an unknown role token is skipped, the rest of the deck survives.
+        return (0 until arr.length()).mapNotNull { i ->
             val o = arr.getJSONObject(i)
-            val span = SentenceRoleSpan(o.getString("text"), GrammarRole.valueOf(o.getString("role")))
+            val role = runCatching { GrammarRole.valueOf(o.getString("role")) }.getOrNull()
+                ?: return@mapNotNull null
+            val span = SentenceRoleSpan(o.getString("text"), role)
             require(sentence.contains(span.text)) { "Role span '${span.text}' not found in surgery sentence." }
             span
         }

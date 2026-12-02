@@ -17,7 +17,10 @@ data class PillarDiagnosticProjection(
     val vitalLeveragePercent: Int,
     val overallIndex: Float,
     val cefrLevel: String,
-    val hasScoredSkillEvidence: Boolean
+    val hasScoredSkillEvidence: Boolean,
+    // 2 Dec 2026 (Instinct, audit G6): counts behind the evidence floor for any shown percentage.
+    val scoredAssessmentCount: Int = 0,
+    val scoredSkillCount: Int = 0
 )
 
 fun projectPillarDiagnostics(
@@ -205,6 +208,10 @@ fun projectPillarDiagnostics(
         vitalLeveragePercent = vitalLeveragePercent,
         overallIndex = overallIndex,
         cefrLevel = cefrLevel,
-        hasScoredSkillEvidence = hasScoredSkillEvidence
+        hasScoredSkillEvidence = hasScoredSkillEvidence,
+        scoredAssessmentCount = skillEvidence
+            .filter { it.skill != C1SkillDomain.TRANSFER }.sumOf { it.assessmentCount },
+        scoredSkillCount = skillEvidence
+            .count { it.skill != C1SkillDomain.TRANSFER && it.assessmentCount > 0 }
     )
 }

@@ -48,7 +48,6 @@ import com.example.ui.theme.SpectralReadingFamily
 @Composable
 internal fun HeuteCover(
     dateline: String,
-    greeting: String,
     eyebrow: String,
     headline: String,
     standfirst: String?,
@@ -56,8 +55,6 @@ internal fun HeuteCover(
     onAction: () -> Unit,
     // The day's key phrase, quoted on the stage like the exam-stage hero does.
     phrase: ExamStagePhrase? = null,
-    minutesToday: Int,
-    goalMinutes: Int,
     onOpenProfile: () -> Unit,
     onOpenCoach: () -> Unit,
     modifier: Modifier = Modifier

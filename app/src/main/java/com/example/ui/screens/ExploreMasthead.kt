@@ -138,7 +138,7 @@ internal fun ExploreTopicStrip(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("THEMENWELTEN", style = DsKickerStyle, color = palette.textSecondary)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(topics.take(8)) { (tag, label) ->
+            items(topics) { (tag, label) ->
                 val i = topics.indexOf(tag to label).coerceAtLeast(0)
                 val photo = TopicPhotos[tag]
                 val on = selected == tag

@@ -389,3 +389,10 @@ Concrete calls already made from this direction (29 Nov 2026):
 - The word tap becomes the contextual SPRACHENTDECKUNG layer — meaning in context, level, collocations, save to vocabulary.
 - The nav goes quiet and disappears inside reading, listening, speaking and writing. Üben becomes Trainieren (retired 30 Nov 2026: Üben is now Studio, four skill rooms; the curriculum workshop sits behind its tools rail).
 - Colours are exact: Obsidian #111214, Editorial Paper #EEE9DF, Graphite #252528, Antique Gold #D2A452.
+
+---
+
+## Decisions recorded 2 Dec 2026 (Instinct, audit G15, G17, G3)
+- Profil dock (G15): Profil takes the whole screen. The primary dock is hidden on the Profil route (`shouldHidePrimaryNavigation`), and Profil has its own back control.
+- Fux milestones (G17): the milestone surface is the finished-session header in the debrief (`CoachDebriefScreen`, "SESSION ABGESCHLOSSEN"), where Fux celebrates quietly with no confetti, trophy or score. No separate milestone screen exists or is planned.
+- Reduced motion (G3): the reduced-motion feature was removed on purpose on 2 Dec 2026. Fux's typing loop and bob always run. Comments that claimed otherwise were corrected.

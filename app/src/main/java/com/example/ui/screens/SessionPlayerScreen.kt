@@ -367,7 +367,11 @@ fun SessionPlayerScreen(
                                 totalSectorsCount = session.totalCount,
                                 overallIndexPercent = controlState.overallC1Index.toInt(),
                                 cefrLevel = controlState.cefrLevel,
-                                hasScoredEvidence = controlState.hasScoredSkillEvidence,
+                                hasScoredEvidence = controlState.hasScoredSkillEvidence &&
+                                    hasEvidenceFloorForPercent(
+                                        controlState.scoredAssessmentCount,
+                                        controlState.scoredSkillCount
+                                    ),
                                 adaptationSummary = postSessionAdaptation,
                                 practicedSkills = queue.map { it.targetPillar.titleDe }.distinct(),
                                 expressionsEncountered = queue.sumOf { it.srsCards.size },

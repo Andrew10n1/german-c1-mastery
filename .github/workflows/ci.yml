@@ -21,6 +21,14 @@ name: Android CI
 # the memory-constrained local defaults, and each job overrides only what it
 # needs on its own 16 GB runner.
 on:
+  # Push trigger on main (2 Dec 2026, Instinct, owner directive): every pushed
+  # main commit gets the gate without a manual dispatch. Markdown-only pushes
+  # still skip it; concurrency cancels superseded runs on the same ref.
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
   pull_request:
     branches:
       - main
@@ -126,7 +134,12 @@ jobs:
       # fetching an android-all-instrumented jar failed 13 whole test CLASSES
       # at initialisation. Pre-fetch both SDK variants with curl retries so a
       # transient network error can never masquerade as test failures again.
+      # 2 Dec 2026 (Instinct, speed pass): skip the ~100 MB curl loop whenever
+      # any m2 cache key matched (cache-matched-key covers restore-keys hits;
+      # cache-hit only fires on an exact-key match, which the run-id save keys
+      # never produce). A cold cache still pre-fetches with retries.
       - name: Pre-fetch Robolectric android-all jars
+        if: steps.m2cache.outputs.cache-matched-key == ''
         run: |
           set -e
           base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
@@ -256,7 +269,13 @@ jobs:
             echo "Nothing for shard ${{ matrix.shard }}."
             exit 0
           fi
-          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" --profile --no-configuration-cache
+          # Profiling cannot use the configuration cache, so only shard 1
+          # pays --profile + --no-configuration-cache for the timing report;
+          # shards 2/3 run with the configuration cache on (faster config
+          # phase) and produce no profile artifact.
+          profile_flags="--profile --no-configuration-cache"
+          if [ "${{ matrix.shard }}" != "1" ]; then profile_flags=""; fi
+          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
 
       # 2 Dec 2026 (Instinct, owner directive): verifies the Gradle cache is
       # doing its job - counts FROM-CACHE tasks in this shard's log.
@@ -319,7 +338,7 @@ jobs:
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Save Robolectric jar cache
-        if: always() && steps.m2cache.outputs.cache-hit != 'true'
+        if: always() && steps.m2cache.outputs.cache-matched-key == ''
         uses: actions/cache/save@v4
         with:
           path: ~/.m2/repository
@@ -336,7 +355,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload Gradle profile
-        if: always()
+        if: always() && matrix.shard == 1
         uses: actions/upload-artifact@v4
         with:
           name: gradle-profile-${{ matrix.shard }}

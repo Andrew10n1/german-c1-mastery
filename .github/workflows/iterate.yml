@@ -76,7 +76,9 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
+      # Skip the curl loop when any m2 cache key matched (see ci.yml note).
       - name: Pre-fetch Robolectric android-all jars
+        if: steps.m2cache.outputs.cache-matched-key == ''
         run: |
           set -e
           base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"

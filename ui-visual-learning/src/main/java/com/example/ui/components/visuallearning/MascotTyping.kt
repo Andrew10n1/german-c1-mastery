@@ -424,12 +424,12 @@ fun MascotTyping(
     }
 
     // Bob with the keystrokes: even counts rest, odd counts lift 2dp.
-    // Under reduced motion the count never changes, so he sits still.
+    // Reduced motion was removed on purpose (2 Dec 2026); the count always cycles.
     val bobDp = if (typedCount % 2 == 0) 0.dp else (-2).dp
     val shownCode = codeSnippet.take(typedCount)
     // Blink: the eyes close while the count is at zero — the 300 ms
-    // reset gap between typing cycles. Under reduced motion the count
-    // never reaches zero, so the eyes stay open.
+    // reset gap between typing cycles (reduced motion was removed on
+    // purpose, 2 Dec 2026, so this always runs).
     val eyesOpen = typedCount != 0
 
     Row(
@@ -458,7 +458,7 @@ fun MascotTyping(
 
         // Terminal bubble: fixed width, so it never resizes as the
         // characters appear. The caret block is static, never blinking,
-        // so it is still under reduced motion as well. Greetings,
+        // (reduced motion was removed, 2 Dec 2026). Greetings,
         // feedback and empty states show just the fox.
         if (showTerminal) Box(
             modifier = Modifier

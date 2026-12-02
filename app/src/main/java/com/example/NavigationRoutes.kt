@@ -55,8 +55,8 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_EXPLORE,
         label = "Entdecken",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.learn),
+        selectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.explore),
+        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.explore),
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
@@ -67,7 +67,7 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         label = "Studio",
         selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
         unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
-        testTag = "nav_speak"
+        testTag = "nav_studio"
     ),
     DockDestinationSpec(
         route = ROUTE_BIBLIOTHEK,

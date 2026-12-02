@@ -210,14 +210,15 @@ class ProficiencyProfileTest {
     }
 
     @Test
-    fun `zero-attempt weakness is labeled estimate not demonstrated accuracy`() {
+    fun `zero-attempt weakness carries no invented percentage`() {
         val pillars = listOf(
             snapshot(C1Pillar.MODALPARTIKELN, mastery = 52f, attempts = 0)
         )
         val profile = state(emptyList(), emptyList(), emptyList(), pillars).toProficiencyProfile()
         val w = profile.remainingWeaknesses.single()
         assertEquals(0, w.attemptsCount)
-        assertTrue(w.evidenceSummaryDe.contains("Schätzung"))
+        assertFalse(w.evidenceSummaryDe.contains("Schätzung"))
+        assertFalse(w.evidenceSummaryDe.contains("%"))
         assertTrue(w.evidenceSummaryDe.contains("noch keine bewerteten Belege"))
         assertFalse(w.evidenceSummaryDe.contains("Genauigkeit"))
     }

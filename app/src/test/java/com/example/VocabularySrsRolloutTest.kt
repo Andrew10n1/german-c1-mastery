@@ -48,7 +48,11 @@ class VocabularySrsRolloutTest {
     @Test
     fun bucketIsStableAndInRange() {
         val key = "3f2a9c1e-stable-install-key"
-        assertEquals(VocabularySrsRollout.bucket(key), VocabularySrsRollout.bucket(key))
+        // Pinned value (2 Dec 2026 audit): bucket is String.hashCode-based and
+        // must never reshuffle existing cohorts. The old self-equality assert
+        // was tautological (a pure function always equals itself) and could
+        // not catch an algorithm change; the pinned value can.
+        assertEquals(56, VocabularySrsRollout.bucket(key))
         assertTrue(VocabularySrsRollout.bucket(key) in 0..99)
     }
 

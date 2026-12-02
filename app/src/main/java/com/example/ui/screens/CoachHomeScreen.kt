@@ -127,11 +127,7 @@ fun CoachHomeScreen(
     // kept showing yesterday's date and the wrong greeting. Both are cheap
     // to compute, so they are read fresh on every composition.
     val dateline = SimpleDateFormat("EEEE · d MMMM", Locale.GERMAN).format(Date())
-    val greeting = when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {
-        in 5..10 -> "Guten Morgen."
-        in 11..17 -> "Guten Tag."
-        else -> "Guten Abend."
-    }
+    // G14 (2 Dec 2026, Instinct): the greeting and goal-minutes path was dead (the cover renders neither) and is removed.
     val directive = controlState.directive
 
     // §6.2: genuinely due reviews (seen before, SRS state exists) — the
@@ -179,7 +175,6 @@ fun CoachHomeScreen(
         }
         HeuteCover(
             dateline = dateline,
-            greeting = greeting,
             eyebrow = stageLead?.let { "DEIN HEUTIGER FOKUS · ${it.sectorNumber}" }
                 ?: "DEIN LERNMOMENT",
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
@@ -202,8 +197,6 @@ fun CoachHomeScreen(
             // Exam Stage): it was computed here but never passed, so the
             // stage printed the subject without its Schlüsselphrase.
             phrase = stagePhrase,
-            minutesToday = controlState.minutesToday,
-            goalMinutes = controlState.dailyGoalMinutes,
             onOpenProfile = onOpenProfile,
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) }
         )

@@ -41,6 +41,15 @@ class PodcastPlayerVisualShotTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @org.junit.Before
+    fun screenshotsOnly() {
+        // 2 Dec 2026 audit: without BEAT_SCREENSHOTS these tests used to
+        // return early from render() and report a silent PASS for doing
+        // nothing (unit-test shards in ci.yml). Skip explicitly instead,
+        // like every BeatShotTestBase class.
+        org.junit.Assume.assumeTrue("screenshot workflow only", System.getenv("BEAT_SCREENSHOTS") != null)
+    }
+
     private fun capture(name: String) {
         compose.mainClock.autoAdvance = false
         compose.mainClock.advanceTimeBy(700)

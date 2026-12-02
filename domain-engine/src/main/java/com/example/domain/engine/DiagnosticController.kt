@@ -1195,6 +1195,8 @@ class DiagnosticController(
             ),
             recentStudyDaysActive = recentStudyDaysActive,
             hasScoredSkillEvidence = hasScoredSkillEvidence,
+            scoredAssessmentCount = pillarProjection.scoredAssessmentCount,
+            scoredSkillCount = pillarProjection.scoredSkillCount,
             hasFunctionalReadinessEvidence = hasFunctionalReadinessEvidence,
             hasExamReadinessEvidence = hasExamReadinessEvidence
         )

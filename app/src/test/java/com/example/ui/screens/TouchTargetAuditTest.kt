@@ -127,7 +127,7 @@ class TouchTargetAuditTest {
     private companion object {
         val DESTINATIONS = listOf(
             "nav_explore" to "Entdecken",
-            "nav_speak" to "Studio",
+            "nav_studio" to "Studio",
             "nav_library" to "Bibliothek"
         )
 

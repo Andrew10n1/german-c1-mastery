@@ -978,7 +978,10 @@ class GeminiC1Service(
             issue), options (array of 2-3 objects with register ("casual", "neutral" or
             "professional"), labelDe (short German register label) and textDe (the
             reformulated utterance in that register)), reusePromptDe (a NEW short German
-            scenario that asks the learner to use the improved expression again).
+            scenario that asks the learner to use the improved expression again),
+            strongestSentenceDe (optional: the best phrase the learner said, quoted exactly
+            from the utterance, or "" when nothing stands out), followUpChallengeDe
+            (optional: one short German challenge for the learner's next attempt).
             If the utterance already sounds natural, say so in whyDe, keep
             unnaturalFormDe empty and offer register variations as options.
             Do not invent errors that are not present. Coach, do not grade.
@@ -991,7 +994,14 @@ class GeminiC1Service(
         Result.success(
             com.example.domain.engine.NaturalnessGuidance.fromJson(
                 json, "$MODEL_NAME-naturalness-coach-v1"
-            )
+            ).let { parsed ->
+                // G7: only a phrase the learner really said may be praised.
+                if (parsed.strongestSentenceDe != null && !utterance.contains(parsed.strongestSentenceDe!!)) {
+                    parsed.copy(strongestSentenceDe = null)
+                } else {
+                    parsed
+                }
+            }
         )
     } catch (error: TimeoutCancellationException) {
         Log.e(TAG, "Naturalness coaching timed out", error)

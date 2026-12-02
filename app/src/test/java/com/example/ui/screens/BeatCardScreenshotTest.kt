@@ -86,6 +86,13 @@ abstract class BeatShotTestBase {
         // Cards carry infinite animations (glow, pulse); with auto-advance on the
         // test never reports idle and captureToImage times out. Step time by hand.
         compose.mainClock.autoAdvance = false
+        // Determinism (2 Dec 2026, Instinct, owner directive): view-system
+        // animations honor these scales; zero them like an emulator test
+        // build so no ValueAnimator can run ahead of the hand-stepped clock.
+        val cr = context.contentResolver
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.WINDOW_ANIMATION_SCALE, 0f)
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.TRANSITION_ANIMATION_SCALE, 0f)
         val main = Thread.currentThread()
         // Diagnostics only. Enforcement is the Gradle per-test timeout in
         // app/build.gradle.kts: a stuck test fails and the run continues, instead
@@ -188,7 +195,8 @@ abstract class BeatShotTestBase {
         // bounds every pass. Clicking a node whose center is outside the window
         // is swallowed by Robolectric, or worse lands on a neighbor control.
         var pass = 0
-        while (pass < 14) {
+        var swept = false
+        while (pass < 30) {
             pass++
             val view = scrollerNode.boundsInRoot
             val node = interaction.fetchSemanticsNode()
@@ -221,6 +229,21 @@ abstract class BeatShotTestBase {
             System.err.println("REVEAL pass=$pass ${if (probe) "probe " else ""}delta=$delta applied=$applied value=${scroll.value}")
             System.err.flush()
             if (applied == 0) {
+                // 2 Dec 2026 (Instinct, shots 46839176911): the probe walks
+                // strictly downward, so a target ABOVE the entry scroll
+                // position looks "clipped through the whole range" (the
+                // redesigned reading beat hosts anchor + vocab + passage +
+                // comprehension + structure in one scroller; the passage
+                // walk leaves the scroller near max with the retrieval
+                // button halfway up). Sweep once from the top before
+                // declaring the target unreachable.
+                if (!swept && scroll.maxValue > 0) {
+                    swept = true
+                    pass = 0
+                    compose.runOnIdle { scroll.dispatchRawDelta(-scroll.value.toFloat()) }
+                    repeat(2) { settle() }
+                    continue
+                }
                 // Scroller cannot move toward the target: at the limit with the node still
                 // clipped out (never appeared through the full range) or genuinely unplaced.
                 dumpSemanticsTree(node)
@@ -1120,6 +1143,15 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         state.dailySessionQueue.forEachIndexed { index, beat ->
             compose.runOnIdle { activeIndexState.intValue = index }
             repeat(3) { settle() }
+            // Session cover gate (29 Nov 2026 redesign): beat[0] of a fresh
+            // session opens on the Beginnen interstitial, which replaces the
+            // beat chrome (incl. the pinned continue action) until dismissed.
+            // Tap through it before asserting, mirroring
+            // HomeToSessionNavigationTest. Later beats never show the cover.
+            if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("session_cover_begin").performClick()
+                repeat(3) { settle() }
+            }
             val tree = compose.onRoot(useUnmergedTree = true).printToString()
             val label = "beat[$index] type=${beat.beatType} pillar=${beat.targetPillar.id} " +
                 "srs=${beat.srsCards.size} authStage=${beat.authenticLessonStageId} repoUnit=${beat.repoUnit?.unit?.id}"
