@@ -206,6 +206,9 @@ fun ExploreScreen(
     // and Quelle (sourceName). Single-select; null = filter off.
     var selectedTopic by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedSource by rememberSaveable { mutableStateOf<String?>(null) }
+    // Schwierigkeit and Dauer (3 Dec 2026, Instinct, lane C): real catalogue fields only.
+    var selectedDifficulty by rememberSaveable { mutableStateOf<ExploreDifficulty?>(null) }
+    var selectedDuration by rememberSaveable { mutableStateOf<ExploreDuration?>(null) }
     // SUCHE (2 Dec 2026): free-text filter over title, source and topic labels.
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -239,6 +242,7 @@ fun ExploreScreen(
         isCompleted = { it.url in completedUrls }
     ).filter { r -> selectedTopic == null || r.sourceTags.contains(selectedTopic) }
         .filter { r -> selectedSource == null || r.sourceName == selectedSource }
+        .let { list -> filterByDifficultyAndDuration(list, selectedDifficulty, selectedDuration) }
         .filter { r ->
             val q = searchQuery.trim()
             q.isEmpty() || r.title.contains(q, ignoreCase = true) ||
@@ -326,6 +330,17 @@ fun ExploreScreen(
                             .map { it to sourceTagLabelDe(it) },
                         selected = selectedTopic,
                         onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
+                    )
+                    ExploreFilterBlock(
+                        topicLabel = selectedTopic?.let { sourceTagLabelDe(it) },
+                        onClearTopic = { selectedTopic = null },
+                        sources = allResources.map { it.sourceName }.filter { it.isNotBlank() }.distinct().sorted(),
+                        selectedSource = selectedSource,
+                        onPickSource = { selectedSource = it },
+                        difficulty = selectedDifficulty,
+                        onPickDifficulty = { selectedDifficulty = it },
+                        duration = selectedDuration,
+                        onPickDuration = { selectedDuration = it }
                     )
                     LazyRow(
                         modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
@@ -512,19 +527,22 @@ fun ExploreScreen(
 
             // Empty / error: distinguish network failure from a filter miss and a genuinely empty category.
             if (resources.isEmpty() && !state.isLoading) {
-                val hasActiveFilters = selectedTopic != null || selectedSource != null
+                val hasActiveFilters = selectedTopic != null || selectedSource != null ||
+                    selectedDifficulty != null || selectedDuration != null
                 val isError = state.error != null
                 item {
                     DsCard {
                         DsStateView(
-                            kind = if (isError) DsStateKind.ERROR else DsStateKind.EMPTY,
+                            // No error wording on screen (3 Dec 2026, Instinct, lane C): a failed
+                            // load reads as a calm offline note, never as a fault.
+                            kind = DsStateKind.EMPTY,
                             title = when {
-                                isError -> "Inhalte konnten nicht geladen werden"
+                                isError -> exploreOfflineTitle()
                                 hasActiveFilters -> "Keine Treffer"
                                 else -> "Noch keine Inhalte"
                             },
                             body = when {
-                                isError -> state.error ?: "Verbindung prüfen und erneut versuchen."
+                                isError -> exploreOfflineBody()
                                 hasActiveFilters -> "Für diese Auswahl gibt es keine passenden Beiträge. Entferne die Filter, um mehr zu entdecken."
                                 else -> "In dieser Kategorie ist gerade nichts verfügbar. Lade die Inhalte erneut."
                             },
@@ -533,6 +551,8 @@ fun ExploreScreen(
                                 if (hasActiveFilters && !isError) {
                                     selectedTopic = null
                                     selectedSource = null
+                                    selectedDifficulty = null
+                                    selectedDuration = null
                                     selectedTab = defaultExploreTab(allResources, completedUrls)
                                 } else onRefresh()
                             }

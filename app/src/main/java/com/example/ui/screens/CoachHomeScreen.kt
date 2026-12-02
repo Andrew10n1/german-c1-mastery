@@ -212,7 +212,6 @@ fun CoachHomeScreen(
                 resumeAvailable = resumeAvailable,
                 dueReviewCount = dueReviewCards.size,
                 openMistakeCount = 0,
-                leadTitle = stageLead?.title,
                 leadMinutes = stageLead?.estimatedMinutes ?: 0
             ),
             streakLine = heuteStreakLine(controlState.streakDays),

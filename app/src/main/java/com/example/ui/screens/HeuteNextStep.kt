@@ -38,11 +38,15 @@ internal data class HeuteCoachNote(
     val line: String
 )
 
+/**
+ * The lead beat's title already stands on the cover stage, so it is never repeated here
+ * (ExamStageHeroTest: the lead lives on the stage only once). With nothing due, nothing open
+ * and no session to resume the block says nothing.
+ */
 internal fun heuteNextStep(
     resumeAvailable: Boolean,
     dueReviewCount: Int,
     openMistakeCount: Int,
-    leadTitle: String?,
     leadMinutes: Int
 ): HeuteNextStep? = when {
     resumeAvailable -> HeuteNextStep(
@@ -55,9 +59,7 @@ internal fun heuteNextStep(
         } else {
             "$dueReviewCount Ausdrücke sind heute fällig."
         },
-        detail = leadTitle?.takeIf { it.isNotBlank() }?.let {
-            if (leadMinutes > 0) "Danach: $it · $leadMinutes Min" else "Danach: $it"
-        }
+        detail = if (leadMinutes > 0) "Heute geplant: $leadMinutes Min" else null
     )
     openMistakeCount > 0 -> HeuteNextStep(
         headline = if (openMistakeCount == 1) {
@@ -65,11 +67,7 @@ internal fun heuteNextStep(
         } else {
             "$openMistakeCount offene Stolpersteine kommen heute dran."
         },
-        detail = leadTitle?.takeIf { it.isNotBlank() }
-    )
-    !leadTitle.isNullOrBlank() -> HeuteNextStep(
-        headline = leadTitle,
-        detail = if (leadMinutes > 0) "$leadMinutes Min" else null
+        detail = null
     )
     else -> null
 }

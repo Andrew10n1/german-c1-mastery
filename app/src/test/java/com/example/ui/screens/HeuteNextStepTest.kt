@@ -7,25 +7,23 @@ import org.junit.Assert.assertNull
 
 class HeuteNextStepTest {
     @Test fun resumeComesFirst() {
-        val s = heuteNextStep(true, 5, 2, "Lead", 10)
+        val s = heuteNextStep(true, 5, 2, 10)
         assertEquals("Mach dort weiter, wo du aufgehört hast.", s?.headline)
     }
 
     @Test fun dueReviewsBeatMistakes() {
-        val s = heuteNextStep(false, 3, 2, "Konjunktiv", 12)
+        val s = heuteNextStep(false, 3, 2, 12)
         assertEquals("3 Ausdrücke sind heute fällig.", s?.headline)
-        assertEquals("Danach: Konjunktiv · 12 Min", s?.detail)
+        assertEquals("Heute geplant: 12 Min", s?.detail)
     }
 
     @Test fun singularForms() {
-        assertEquals("Ein Ausdruck ist heute fällig.", heuteNextStep(false, 1, 0, null, 0)?.headline)
-        assertEquals("Ein offener Stolperstein kommt heute dran.", heuteNextStep(false, 0, 1, null, 0)?.headline)
+        assertEquals("Ein Ausdruck ist heute fällig.", heuteNextStep(false, 1, 0, 0)?.headline)
+        assertEquals("Ein offener Stolperstein kommt heute dran.", heuteNextStep(false, 0, 1, 0)?.headline)
     }
 
-    @Test fun leadOnlyAndNothing() {
-        assertEquals("Lead", heuteNextStep(false, 0, 0, "Lead", 0)?.headline)
-        assertNull(heuteNextStep(false, 0, 0, null, 0))
-        assertNull(heuteNextStep(false, 0, 0, "  ", 5))
+    @Test fun nothingToSayMeansNoBlock() {
+        assertNull(heuteNextStep(false, 0, 0, 20))
     }
 
     @Test fun streakNeverShownAtZero() {
