@@ -129,9 +129,9 @@ fun splitTranscriptIntoSegments(transcript: String, wordsPerSegment: Int = 25): 
 fun keyPhrasesAfterAttempt(attempted: Boolean, phrases: List<String>): List<String> =
     if (attempted) phrases else emptyList()
 
-/** §04 LISTEN — played/total time (29 Nov 2026). Same "M:SS" shape as the podcast player's formatMs. */
 /**
- * Compatibility wrapper; the shared playback-time formatter lives in ui-components.
+ * §04 LISTEN — played/total time. This compatibility entry point delegates
+ * M:SS formatting to the shared ui-components helper.
  */
 fun listeningFormatMs(ms: Int): String = formatPlaybackTimeMs(ms)
 
