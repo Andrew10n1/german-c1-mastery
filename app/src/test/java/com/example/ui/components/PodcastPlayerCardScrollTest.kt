@@ -200,6 +200,9 @@ class PodcastPlayerCardScrollTest {
             compose.onNodeWithText("Fragen").performScrollTo().performClick()
             compose.onNodeWithText(question().question).performScrollTo().assertIsDisplayed()
             compose.onNodeWithText(question().options[0]).performClick()
+            // The result callback fires from a LaunchedEffect after the answer
+            // state lands; let it run before reading the captured map.
+            compose.waitForIdle()
             assertEquals(mapOf(0 to true), quizResult)
         } finally {
             controller.release()

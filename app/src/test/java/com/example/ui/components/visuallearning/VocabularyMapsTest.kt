@@ -2,6 +2,7 @@ package com.example.ui.components.visuallearning
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -261,16 +262,18 @@ class VocabularyMapsRenderTest {
 
     @Test
     fun wordFormationShowsEmptyAndIncompleteStates() {
-        render { WordFormation(WordFormationData("Lesbarkeit", emptyList())) }
+        // One setContent per test (the rule throws on a second); swap the data
+        // through a state instead of re-rendering.
+        val data = mutableStateOf(WordFormationData("Lesbarkeit", emptyList<Morpheme>()))
+        render { WordFormation(data.value) }
         compose.onNodeWithTag("word_formation_empty").assertIsDisplayed()
-        render {
-            WordFormation(
-                WordFormationData(
-                    "Lesbarkeit",
-                    listOf(Morpheme("les", MorphemeKind.ROOT, "lesen"))
-                )
+        compose.runOnIdle {
+            data.value = WordFormationData(
+                "Lesbarkeit",
+                listOf(Morpheme("les", MorphemeKind.ROOT, "lesen"))
             )
         }
+        compose.waitForIdle()
         compose.onNodeWithTag("word_formation_incomplete").assertIsDisplayed()
     }
 }

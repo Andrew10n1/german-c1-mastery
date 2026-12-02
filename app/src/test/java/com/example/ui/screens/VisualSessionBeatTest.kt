@@ -15,6 +15,7 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.C1ReadingPassage
 import com.example.ui.theme.GermanC1Theme
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,6 +58,15 @@ class VisualSessionBeatTest {
 
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Before
+    fun freezeClock() {
+        // Infinite ambient animations (aurora wash, shimmer, hero drift) never
+        // idle under an auto-advancing clock: waitForIdle spun ~5.9M attempts
+        // until Espresso's 60s master idling policy threw AppNotIdleException
+        // (2 Dec 2026 CI run). Freeze the clock like the other UI suites.
+        compose.mainClock.autoAdvance = false
+    }
 
     /** Verbatim rp_legal_02 paragraphs 0, 3, 5, 8, 10, 13. */
     private val passageText = listOf(
