@@ -347,7 +347,11 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(palette.imprintStageBg)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.example.ui.ds.DaylightColors.Night, androidx.compose.ui.graphics.Color(0xFF1B0E1D))
+                        )
+                    )
                     .padding(horizontal = 18.dp)
             ) {
                 Column(
@@ -426,7 +430,8 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_pause")
+                                    .testTag("session_pause"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                             DsGhostAction(
                                 text = "Tipp",
@@ -435,7 +440,8 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_hint")
+                                    .testTag("session_hint"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                             DsGhostAction(
                                 text = "Überspringen",
@@ -443,7 +449,8 @@ fun SessionPlayerScreen(
                                 modifier = Modifier
                                     .weight(1.2f)
                                     .heightIn(min = 48.dp)
-                                    .testTag("session_skip")
+                                    .testTag("session_skip"),
+                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                             )
                         }
                         // Item 5: the anchor's audio as the focal visual — the
@@ -454,7 +461,7 @@ fun SessionPlayerScreen(
                             metering = WaveformMeter.active,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(72.dp)
+                                .height(56.dp)
                         )
                         if (session.showHint) {
                             DsCard {
