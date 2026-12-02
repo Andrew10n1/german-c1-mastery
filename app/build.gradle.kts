@@ -188,7 +188,9 @@ gradle.taskGraph.whenReady {
 // rest of the run produce evidence, not freeze the worker until the job times out.
 // The in-test watchdog only dumps the stack for diagnosis; this enforces.
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
-  timeout = Duration.ofMinutes(5)
+  // Task-level cap (the whole suite, not one test): 5 min was already marginal for 1,300+
+  // Robolectric tests on a 2-fork runner and cut the 1 Dec 2026 run at 1,196 tests.
+  timeout = Duration.ofMinutes(25)
   // One test JVM by default, for memory-constrained desktops. CI passes
   // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
   // inside a single fork while three runner cores sit idle.

@@ -1025,6 +1025,7 @@ object StintSequenceOptimizer {
             val replaceIdx = topSelected
                 .filter {
                     it.remediationPlan == null &&
+                        !it.id.startsWith("beat_probe_repair") &&
                         it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
                         it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true
                 }
@@ -1058,6 +1059,7 @@ object StintSequenceOptimizer {
             val discussionReplaceIdx = topSelected
                 .filter {
                     it.remediationPlan == null &&
+                        !it.id.startsWith("beat_probe_repair") &&
                         it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
                         it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
                         it.sessionPhase != SessionPhase.DISCOVER
@@ -1086,6 +1088,7 @@ object StintSequenceOptimizer {
                 val refineReplaceIdx = topSelected
                     .filter {
                         it.remediationPlan == null &&
+                            !it.id.startsWith("beat_probe_repair") &&
                             it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION &&
                             it.adaptation?.adaptationBadge?.contains("ANTI-ÜBERSETZUNG") != true &&
                             it.sessionPhase != SessionPhase.DISCOVER &&
