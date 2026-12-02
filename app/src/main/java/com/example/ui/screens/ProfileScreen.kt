@@ -69,7 +69,6 @@ import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
 import com.example.ui.components.DsTopicInterestCard
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.diagnostics.CrashCapture
 import com.example.diagnostics.FunnelLog
 import java.io.File
@@ -217,7 +216,7 @@ fun ProfileScreen(
         try {
             hasGeminiApiKey = withContext(Dispatchers.IO) { GeminiApiKeyStore.hasApiKey() }
         } catch (error: Exception) {
-            geminiKeyMessage = error.localizedMessage ?: "Der gespeicherte API-Key konnte nicht gelesen werden."
+            geminiKeyMessage = "Kein API-Key gespeichert."
         }
     }
 
@@ -389,7 +388,7 @@ fun ProfileScreen(
                                 geminiApiKeyDraft = ""
                                 geminiKeyMessage = "OK — API-Key sicher gespeichert."
                             } catch (error: Exception) {
-                                geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht gespeichert werden."
+                                geminiKeyMessage = "API-Key nicht gespeichert. Bitte noch einmal versuchen."
                             } finally {
                                 geminiKeyBusy = false
                             }
@@ -414,7 +413,7 @@ fun ProfileScreen(
                                     GeminiApiClient.testConnection()
                                     geminiKeyMessage = "OK — Gemini API-Verbindung funktioniert."
                                 } catch (error: Exception) {
-                                    geminiKeyMessage = error.localizedMessage ?: "Gemini API-Verbindung fehlgeschlagen."
+                                    geminiKeyMessage = "Gemini ist gerade nicht erreichbar. Prüfe den Key und versuche es später erneut."
                                 } finally {
                                     geminiKeyBusy = false
                                 }
@@ -437,7 +436,7 @@ fun ProfileScreen(
                                     geminiApiKeyDraft = ""
                                     geminiKeyMessage = "OK — API-Key von diesem Gerät entfernt."
                                 } catch (error: Exception) {
-                                    geminiKeyMessage = error.localizedMessage ?: "Der API-Key konnte nicht entfernt werden."
+                                    geminiKeyMessage = "API-Key noch gespeichert. Bitte noch einmal versuchen."
                                 } finally {
                                     geminiKeyBusy = false
                                 }
@@ -922,7 +921,7 @@ fun ProfileScreen(
                             }
                             "Exportiert: ${exported.absolutePath}"
                         },
-                        { it.message ?: "Export fehlgeschlagen" }
+                        { "Export nicht abgeschlossen. Bitte noch einmal versuchen." }
                     )
                 })
                 exportMessage?.let {
@@ -1199,10 +1198,7 @@ private fun SavedWordsCard(
             }
         )
         if (savedWords.isEmpty()) {
-            // Fux keeps the empty vocabulary company — the honest line
-            // below is unchanged; he adds no new copy. (Mascot lane,
-            // merged 29 Nov 2026 onto the visual-first base.)
-            MascotTyping(showTerminal = false, compact = true)
+            // 2 Dec 2026, Instinct (lane E): no mascot on this screen.
             Text(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,
