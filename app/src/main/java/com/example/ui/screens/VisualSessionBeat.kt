@@ -1844,10 +1844,7 @@ internal fun SituationAssessmentResult(
         verticalArrangement = Arrangement.spacedBy(DsSpace.md),
         modifier = Modifier
             .fillMaxWidth()
-            // Self-contained Night card: beats sit on the app canvas, which is not always Night.
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
-            .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.96f))
-            .border(1.dp, ivory.copy(alpha = 0.16f), androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .daylightGlassSurface(28.dp)
             .padding(DsSpace.lg)
     ) {
         Text("DEIN FEEDBACK", style = label, color = ivory.copy(alpha = 0.85f))
