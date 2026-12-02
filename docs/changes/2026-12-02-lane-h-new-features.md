@@ -45,12 +45,20 @@ were touched, so merges should be conflict-free.
   compiled, full `:app` unit suite passed incl. `ErrorJournalEngineTest`.
 - Run 46975434764 (tip 0b55cb5b): FAILED at `:app:compileDebugUnitTestKotlin`
   — `DictationScorer.normalize` default-parameter bug; fixed in 85d8c03c.
-- Run 46976202448 (85d8c03c): GREEN — `:domain-engine:compileDebugKotlin`
-  (changed-module routing compiled only domain-engine on this diff; the full
-  `:app` suite is re-run on the dispatch of this docs commit).
-- Compiled: `:domain-engine` green in CI (runs above). Locally nothing was
-  compiled (free-tools lane, no local SDK) — honest status per Andrew's
-  "done means compiled, tested and checked" rule.
+- Run 46976202448 (85d8c03c): GREEN — `:domain-engine:compileDebugKotlin`.
+- Run 46976635221 (tip 91ef11f0): shards 1+2 GREEN (`RegisterLadderTest`,
+  `ErrorJournalEngineTest` executed); shard 3 aborted on a Maven Central
+  HTTP 429 rate limit in the Robolectric pre-fetch step (infrastructure, no
+  test ran).
+- Run 46978326138 (91ef11f0): shard 3 executed and exposed three wrong word
+  counts in `DictationScorerTest` expectations (engine behaviour correct);
+  fixed in c162a4d2. `ReviewForecastEngineTest`, `WeeklyLetterComposerTest`
+  and `WordSightingsEngineTest` passed in this run.
+- Run 46979538428 (c162a4d2): FULLY GREEN — all three shards, every new test
+  class compiled and executed. Final proof for chunks 1–6.
+- Compiled: `:domain-engine` and `:app` test compilation green in CI (runs
+  above). Locally nothing was compiled (free-tools lane, no local SDK) —
+  honest status per Andrew's "done means compiled, tested and checked" rule.
 - Not in scope: UI surfaces, wiring into Heute/Fortschritt, persistence of
   the journal (Room). Those cross into lanes A–C territory and are handed to
   the integrator as follow-ups.
