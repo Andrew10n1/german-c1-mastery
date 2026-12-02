@@ -69,7 +69,6 @@ import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
 import com.example.ui.components.DsTopicInterestCard
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.diagnostics.CrashCapture
 import com.example.diagnostics.FunnelLog
 import java.io.File
@@ -1199,10 +1198,8 @@ private fun SavedWordsCard(
             }
         )
         if (savedWords.isEmpty()) {
-            // Fux keeps the empty vocabulary company — the honest line
-            // below is unchanged; he adds no new copy. (Mascot lane,
-            // merged 29 Nov 2026 onto the visual-first base.)
-            MascotTyping(showTerminal = false, compact = true)
+            // Empty vocabulary: one honest line, no companion figure
+            // (2 Dec 2026, Instinct).
             Text(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,

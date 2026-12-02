@@ -27,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsLinearProgress
@@ -167,7 +166,6 @@ internal fun ExamStageHero(
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MascotTyping(showTerminal = false, compact = true)
                 Text(
                     text = standfirst,
                     style = MaterialTheme.typography.bodyMedium,

@@ -72,6 +72,12 @@ object DaylightColors {
     val Sprechen = Color(0xFFFF7FB4)
     val Schreiben = Color(0xFFA99BFF)
     val Ember = Color(0xFFFF9A5C)
+
+    /** Ink of the global photo dim. */
+    val PhotoDimInk = Color(0xFF08040A)
+
+    /** Global reduced photo opacity: every photograph is dimmed by 22% (value 22% relayed by the parent agent 2 Dec 2026, matches the existing dim). */
+    const val PHOTO_DIM = 0.22f
 }
 
 /** The four skills of one daily session, each tied to a light of the day. */
@@ -205,7 +211,7 @@ fun DaylightPhoto(
                 .background(Brush.verticalGradient(colorStops = scrim.toTypedArray()))
         )
         // 2 Dec 2026: every photo background sits one step quieter so text and cards lead.
-        Box(modifier = Modifier.matchParentSize().background(Color(0xFF08040A).copy(alpha = 0.22f)))
+        Box(modifier = Modifier.matchParentSize().background(DaylightColors.PhotoDimInk.copy(alpha = DaylightColors.PHOTO_DIM)))
     }
 }
 
