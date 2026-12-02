@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   shots:
-    name: Screenshot tests (${ matrix.shard })
+    name: Screenshot tests (${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -83,7 +83,7 @@ jobs:
       - name: Prepare diagnostics directory
         run: mkdir -p build/ci-diagnostics
 
-      - name: Run screenshot tests (${ matrix.shard })
+      - name: Run screenshot tests (${{ matrix.shard }})
         env:
           BEAT_SCREENSHOTS: "1"
           CI_DIAGNOSTIC_LOG: build/ci-diagnostics/gradle.log
@@ -101,7 +101,7 @@ jobs:
           echo "tasks FROM-CACHE in this shard: ${hits:-0}"
           du -sh ~/.gradle/build-cache 2>/dev/null || echo "no local build-cache dir"
 
-      - name: Upload beat card screenshots (${ matrix.shard })
+      - name: Upload beat card screenshots (${{ matrix.shard }})
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -110,7 +110,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Upload test results (${ matrix.shard })
+      - name: Upload test results (${{ matrix.shard }})
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -118,11 +118,11 @@ jobs:
           path: app/build/test-results/testDebugUnitTest/
           if-no-files-found: warn
 
-      - name: Generate failure diagnosis (${ matrix.shard })
+      - name: Generate failure diagnosis (${{ matrix.shard }})
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics --results app/build/test-results/testDebugUnitTest
 
-      - name: Upload CI diagnostics (${ matrix.shard })
+      - name: Upload CI diagnostics (${{ matrix.shard }})
         if: always()
         uses: actions/upload-artifact@v4
         with:
