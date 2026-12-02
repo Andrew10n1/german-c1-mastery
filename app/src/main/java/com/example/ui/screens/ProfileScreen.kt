@@ -163,7 +163,7 @@ fun ProfileScreen(
     onOpenPaywall: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     // (Bug scan S-09, 29 Nov 2026.) The draft used to be keyed on the very
     // value it edits — any upstream re-emission reset the text mid-edit.
     // The draft is seeded once and only re-seeded when the upstream value

@@ -135,8 +135,8 @@ internal fun ExploreFeedCard(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FeedCardBadge(resource.format)
                 // State marks (not buttons): saved and done stay visible.
-                if (saved) Text("★", color = DaylightColors.Lesen, style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Gemerkt" })
-                if (completed) Text("✓", color = DaylightColors.Lesen, style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Erledigt" })
+                if (saved) Text("★", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Gemerkt" })
+                if (completed) Text("✓", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Erledigt" })
             }
         }
         Column(
@@ -194,10 +194,9 @@ private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (fo
     else -> "Artikel"
 }
 
-/** FORMAT · C1 (C1 is the app level, not a per-item grade). The data model has no
- *  duration, and reading time from the summary would be a guess, so neither is shown. */
+/** FORMAT only: the model has no full text length or duration, and a constant C1 carries no information. */
 private fun feedCardMeta(resource: GermanLearningResource): String =
-    "${feedCardFormatLabel(resource.format)} · C1".uppercase()
+    feedCardFormatLabel(resource.format).uppercase()
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
 @Composable

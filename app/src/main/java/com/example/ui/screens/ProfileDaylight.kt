@@ -22,6 +22,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -52,27 +57,55 @@ import com.example.ui.theme.LocalVibePalette
  * follows without editing the design-system files.
  */
 
-/** Re-provides the palette and content colour with Night/Ivory tokens for everything inside. */
+/** The Night/Ivory palette every Daylight page re-provides. Use it for local `palette` reads too. */
+internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
+    isDark = true,
+    canvasBg = DaylightColors.Night,
+    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
+    elevatedSurface = Color.White.copy(alpha = 0.08f),
+    borderStroke = Color.White.copy(alpha = 0.28f),
+    textPrimary = DaylightColors.Ivory,
+    textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
+    primaryAccent = DaylightColors.Cream,
+    onPrimaryAccent = DaylightColors.Ink,
+    goldAccent = DaylightColors.Cream
+)
+
+/** Glass surface: soft shadow, Night 38% tint, white diagonal gradient 20% to 5%, 1dp white 28% border. */
+internal fun Modifier.daylightGlassSurface(radius: androidx.compose.ui.unit.Dp = 28.dp): Modifier {
+    val shape = RoundedCornerShape(radius)
+    return this
+        .shadow(20.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+        .clip(shape)
+        .background(DaylightColors.Night.copy(alpha = 0.38f))
+        .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))
+        .border(1.dp, Color.White.copy(alpha = 0.28f), shape)
+}
+
+/** Re-provides the palette, content colour and Inter / Instrument Serif Material typography. */
 @Composable
 internal fun DaylightNightScope(content: @Composable () -> Unit) {
-    val base = LocalVibePalette.current
-    val night = base.copy(
-        isDark = true,
-        canvasBg = DaylightColors.Night,
-        cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
-        elevatedSurface = Color.White.copy(alpha = 0.08f),
-        borderStroke = Color.White.copy(alpha = 0.28f),
-        textPrimary = DaylightColors.Ivory,
-        textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
-        primaryAccent = DaylightColors.Ivory.copy(alpha = 0.9f),
-        onPrimaryAccent = DaylightColors.Ink,
-        goldAccent = DaylightColors.Ivory.copy(alpha = 0.9f)
+    val night = daylightNightPalette(LocalVibePalette.current)
+    val t = MaterialTheme.typography
+    val inter = com.example.ui.ds.InterDaylightFamily
+    val serif = com.example.ui.ds.InstrumentSerifFamily
+    val mapped = t.copy(
+        displayLarge = t.displayLarge.copy(fontFamily = serif), displayMedium = t.displayMedium.copy(fontFamily = serif),
+        displaySmall = t.displaySmall.copy(fontFamily = serif), headlineLarge = t.headlineLarge.copy(fontFamily = serif),
+        headlineMedium = t.headlineMedium.copy(fontFamily = serif), headlineSmall = t.headlineSmall.copy(fontFamily = serif),
+        titleLarge = t.titleLarge.copy(fontFamily = serif), titleMedium = t.titleMedium.copy(fontFamily = serif),
+        titleSmall = t.titleSmall.copy(fontFamily = serif),
+        bodyLarge = t.bodyLarge.copy(fontFamily = inter), bodyMedium = t.bodyMedium.copy(fontFamily = inter),
+        bodySmall = t.bodySmall.copy(fontFamily = inter), labelLarge = t.labelLarge.copy(fontFamily = inter),
+        labelMedium = t.labelMedium.copy(fontFamily = inter), labelSmall = t.labelSmall.copy(fontFamily = inter)
     )
-    CompositionLocalProvider(
-        LocalVibePalette provides night,
-        LocalContentColor provides DaylightColors.Ivory,
-        content = content
-    )
+    MaterialTheme(colorScheme = MaterialTheme.colorScheme, shapes = MaterialTheme.shapes, typography = mapped) {
+        CompositionLocalProvider(
+            LocalVibePalette provides night,
+            LocalContentColor provides DaylightColors.Ivory,
+            content = content
+        )
+    }
 }
 
 /** Night page, ivory text, grain; first child may bleed full width (see [DaylightProfileHeader]). */
@@ -133,7 +166,7 @@ internal fun DaylightProfileHeader(
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         if (trailing != null) {
-            Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 44.dp)) { trailing() }
+            Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 54.dp)) { trailing() }
         }
         Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = 22.dp, bottom = 14.dp),
@@ -167,13 +200,10 @@ internal fun DaylightCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(26.dp)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
-            .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.28f)), shape)
+            .daylightGlassSurface(28.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
@@ -195,7 +225,7 @@ internal fun DaylightSectionHeader(
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics { heading() }
+            modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(title); heading() }
         )
         Spacer(Modifier.width(DsSpace.md))
         Box(Modifier.weight(1f).height(1.dp).background(Color.White.copy(alpha = 0.18f)))

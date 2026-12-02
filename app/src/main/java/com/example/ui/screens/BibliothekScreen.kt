@@ -480,9 +480,7 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
-            .clip(RoundedCornerShape(26.dp))
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
-            .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(26.dp))
+            .daylightGlassSurface(28.dp)
             .clickable(role = Role.Button) {
                 onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
@@ -626,9 +624,7 @@ private fun SourcesIndex(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("library_source_${resource.id}")
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(DaylightColors.Night.copy(alpha = 0.38f))
-                    .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(26.dp))
+                    .daylightGlassSurface(28.dp)
                     .heightIn(min = 64.dp)
                     .clickable(role = Role.Button) { onOpenResource(resource) }
                     .padding(DsSpace.lg),

@@ -73,6 +73,8 @@ fun StudioScreen(
     onReviewDue: () -> Unit,
     onOpenExam: () -> Unit,
     onOpenCurriculum: () -> Unit,
+    onOpenCoach: () -> Unit = {},
+    onOpenProfile: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -173,6 +175,20 @@ fun StudioScreen(
                     detail = "Alle Module, Aufgaben und Kollokationen",
                     onClick = onOpenCurriculum,
                     testTag = "studio_tool_curriculum"
+                )
+                Spacer(Modifier.height(10.dp))
+                ToolRow(
+                    title = "Coach",
+                    detail = "Was als Nächstes zählt, und warum",
+                    onClick = onOpenCoach,
+                    testTag = "studio_tool_coach"
+                )
+                Spacer(Modifier.height(10.dp))
+                ToolRow(
+                    title = "Profil",
+                    detail = "Ziele, Stil und Einstellungen",
+                    onClick = onOpenProfile,
+                    testTag = "studio_tool_profile"
                 )
                 Spacer(Modifier.height(120.dp))
             }

@@ -557,7 +557,9 @@ fun GermanC1AppRoot(
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
                             onReviewDue = { openSubScreen(ROUTE_UBEN) },
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
-                            onOpenCurriculum = { openSubScreen(ROUTE_UBEN) }
+                            onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
+                            onOpenCoach = { openSubScreen(ROUTE_COACH) },
+                            onOpenProfile = { openSubScreen(ROUTE_PROFILE) }
                         )
                     }
 
