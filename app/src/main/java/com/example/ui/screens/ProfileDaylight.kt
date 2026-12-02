@@ -122,7 +122,10 @@ internal fun DaylightNightScope(content: @Composable () -> Unit) {
 
 /** Night page, ivory text, grain; first child may bleed full width (see [DaylightProfileHeader]). */
 @Composable
-internal fun DaylightProfilePage(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun DaylightProfilePage(
+    modifier: Modifier = Modifier,
+    topPadding: androidx.compose.ui.unit.Dp = 0.dp,
+    content: @Composable ColumnScope.() -> Unit) {
     DaylightNightScope {
         Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -131,7 +134,7 @@ internal fun DaylightProfilePage(modifier: Modifier = Modifier, content: @Compos
                         .widthIn(max = 620.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 18.dp)
-                        .padding(bottom = 120.dp),
+                        .padding(top = topPadding, bottom = 120.dp),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
                     content = content
                 )
@@ -149,14 +152,17 @@ internal fun DaylightProfileHeader(
     subtitle: String?,
     trailing: (@Composable () -> Unit)? = null,
     bleed: androidx.compose.ui.unit.Dp = 18.dp,
-    subtitleCaps: Boolean = true
+    subtitleCaps: Boolean = true,
+    titleSize: androidx.compose.ui.unit.Dp = 56.dp,
+    titleMaxLines: Int = 1,
+    height: androidx.compose.ui.unit.Dp = 190.dp
 ) {
     val ivory = DaylightColors.Ivory
-    val heroSize = with(LocalDensity.current) { 56.dp.toSp() }
+    val heroSize = with(LocalDensity.current) { titleSize.toSp() }
     Box(
         modifier = Modifier
             .bleedWidth(bleed)
-            .height(190.dp)
+            .height(height)
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
@@ -188,8 +194,8 @@ internal fun DaylightProfileHeader(
                 text = title,
                 style = daylightHero(heroSize),
                 color = ivory,
-                maxLines = 1,
-                softWrap = false,
+                maxLines = titleMaxLines,
+                softWrap = titleMaxLines > 1,
                 modifier = Modifier.semantics { heading() }
             )
             if (subtitle != null) {

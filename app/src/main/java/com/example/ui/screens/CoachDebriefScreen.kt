@@ -29,8 +29,6 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
@@ -80,7 +78,7 @@ fun CoachDebriefScreen(
     savedResponse: CoachFeedbackRequest? = null,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     var current by remember { mutableStateOf(debrief) }
     var showAdjust by remember { mutableStateOf(false) }
     var showDisagree by remember { mutableStateOf(false) }
@@ -105,7 +103,7 @@ fun CoachDebriefScreen(
     // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure
     // and section rhythm like the other hub screens. The celebration
     // stays the screen's header; no second DsScreenHeader is added.
-    DsScreen(modifier = modifier) {
+    DaylightProfilePage(modifier = modifier, topPadding = DsSpace.xl) {
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
         // instead of the old ring-plus-particle-drift block. Reduced motion
         // keeps the verdict only. No ring, no minute/area pills: the session
@@ -138,7 +136,7 @@ fun CoachDebriefScreen(
 
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
-        DsSectionHeader(title = "VIER LESARTEN DEINER SESSION")
+        DaylightSectionHeader(title = "VIER LESARTEN DEINER SESSION")
         // Fux presents the four readings — he frames the real
         // linguistic reasons the engine found; he replaces no
         // content and adds no copy.
@@ -176,7 +174,7 @@ fun CoachDebriefScreen(
         // The plan — the next three actions. CoachPlanItem carries no date, so
         // the plan is dated to the next session as a whole (see
         // nextSessionSummaryDe below), not per item.
-        DsSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
+        DaylightSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
         current.plan.take(3).forEachIndexed { index, item ->
             PlanRow(index = index + 1, item = item)
         }
@@ -184,7 +182,7 @@ fun CoachDebriefScreen(
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
         // Next session plan
-        DsSectionHeader(title = "NÄCHSTE SESSION")
+        DaylightSectionHeader(title = "NÄCHSTE SESSION")
         Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             if (!adjustmentSummaryDe.isNullOrBlank()) {
                 Text(
@@ -203,7 +201,7 @@ fun CoachDebriefScreen(
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
         // Learner can respond (§7.19)
-        DsSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
+        DaylightSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
             if (answered && linkedResponse != null) {
                 val answerDe = when {
                     linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
@@ -280,7 +278,7 @@ private fun ConceptReading(
 
 @Composable
 private fun PlanRow(index: Int, item: CoachPlanItem) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text("$index. ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
         Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
