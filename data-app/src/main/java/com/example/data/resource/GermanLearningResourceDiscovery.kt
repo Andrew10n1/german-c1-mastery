@@ -239,7 +239,11 @@ object GermanLearningResourceDiscovery {
             context.assets.open("c1_content_sources.json").bufferedReader().use { it.readText() }
         )
         val feedsArr = root.getJSONArray("feeds")
-        val parsedFeeds = (0 until feedsArr.length()).map { i ->
+        // 2 Dec 2026 (Instinct, audit F1): one bad entry (e.g. an unknown
+        // "format" token) is skipped and logged instead of discarding every
+        // feed and curated resource.
+        val parsedFeeds = (0 until feedsArr.length()).mapNotNull { i ->
+            runCatching {
             val f = feedsArr.getJSONObject(i)
             ResourceFeed(
                 id = f.getString("id"),
@@ -255,6 +259,7 @@ object GermanLearningResourceDiscovery {
                 practiceTier = f.optString("practiceTier").ifBlank { null },
                 preferOriginal = f.optBoolean("preferOriginal", false)
             )
+            }.onFailure { Log.w(TAG, "Skipping feed entry $i: ${it.message}") }.getOrNull()
         }
         require(parsedFeeds.isNotEmpty()) { "content sources asset contains no feeds" }
         parsedFeeds.forEach { feed ->
@@ -263,7 +268,8 @@ object GermanLearningResourceDiscovery {
             }
         }
         val curatedArr = root.optJSONArray("curatedResources") ?: JSONArray()
-        val parsedCurated = (0 until curatedArr.length()).map { i ->
+        val parsedCurated = (0 until curatedArr.length()).mapNotNull { i ->
+            runCatching {
             val c = curatedArr.getJSONObject(i)
             GermanLearningResource(
                 id = c.getString("id"),
@@ -288,6 +294,7 @@ object GermanLearningResourceDiscovery {
                 podcastFeedId = com.example.audio.PodcastRssClient
                     .feedForConfigId(c.getString("id"))?.id
             )
+            }.onFailure { Log.w(TAG, "Skipping curated entry $i: ${it.message}") }.getOrNull()
         }
         return parsedFeeds to (parsedCurated + externalListeningResources(context))
     }

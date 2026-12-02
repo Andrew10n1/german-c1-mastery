@@ -231,10 +231,14 @@ fun SessionCover(
                 // Session companion (29 Nov 2026): Fux types beside the
                 // session meta — a greeting, not a loader. No entrance
                 // animation: he is fully legible on frame one like the hero
-                // sentence; the typing loop is ambient and stops entirely
-                // under reduced motion (see MascotTyping).
+                // sentence; the typing loop is ambient. Reduced motion was
+                // removed on purpose on 2 Dec 2026, so it does not stop for it.
+                // 2 Dec 2026 (Instinct, audit G2): no code terminal on the
+                // cover, compact companion only.
                 MascotTyping(
-                    modifier = Modifier.padding(top = DsSpace.sm)
+                    modifier = Modifier.padding(top = DsSpace.sm),
+                    showTerminal = false,
+                    compact = true
                 )
 
             // The one action. Never animated, never timed.
