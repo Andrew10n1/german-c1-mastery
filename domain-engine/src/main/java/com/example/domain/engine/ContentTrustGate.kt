@@ -3,7 +3,6 @@ package com.example.domain.engine
 import com.example.audio.PodcastFeedCatalog
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.model.C1ReadingPassage
-import java.net.URI
 import java.util.Locale
 
 /**
@@ -126,11 +125,7 @@ object ContentTrustGate {
      * are normalized before the exact allowlist comparison.
      */
     private fun trustedAudioHost(rawUrl: String): String? {
-        val uri = runCatching { URI(rawUrl.trim()) }.getOrNull() ?: return null
-        if (!uri.isAbsolute || !uri.scheme.equals("https", ignoreCase = true)) return null
-        if (uri.rawUserInfo != null || (uri.port != -1 && uri.port != 443)) return null
-
-        val host = uri.host
+        val host = parseSecureHttpsUri(rawUrl)?.host
             ?.trimEnd('.')
             ?.lowercase(Locale.ROOT)
             ?.takeIf { it.isNotBlank() }

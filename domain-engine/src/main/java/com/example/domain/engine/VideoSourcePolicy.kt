@@ -60,13 +60,6 @@ object VideoSourcePolicy {
         "explainer"
     )
 
-    private fun parseHttps(raw: String): URI? {
-        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
-        if (!uri.scheme.equals("https", ignoreCase = true)) return null
-        if (uri.rawUserInfo != null || (uri.port != -1 && uri.port != 443)) return null
-        return uri.takeIf { !it.host.isNullOrBlank() }
-    }
-
     private fun hostMatches(host: String?, allowed: Set<String>): Boolean {
         if (host.isNullOrBlank()) return false
         val normalized = host.lowercase().trimEnd('.')
@@ -78,7 +71,7 @@ object VideoSourcePolicy {
      * Used by the stream resolver so a fetched URL cannot bypass this policy.
      */
     fun isPermittedDirectMedia(raw: String?): Boolean {
-        val uri = raw?.takeIf { it.isNotBlank() }?.let(::parseHttps) ?: return false
+        val uri = raw?.takeIf { it.isNotBlank() }?.let(::parseSecureHttpsUri) ?: return false
         if (!hostMatches(uri.host, APPROVED_DIRECT_MEDIA_HOSTS)) return false
         if (uri.path?.endsWithMediaPath() == true) return true
         // D-43 (29 Nov 2026): an extension-less URL on a dedicated media CDN
@@ -111,7 +104,7 @@ object VideoSourcePolicy {
 
     /** True only for an approved publisher page whose stream may be resolved. */
     fun isApprovedPublisherPage(raw: String): Boolean {
-        val uri = parseHttps(raw) ?: return false
+        val uri = parseSecureHttpsUri(raw) ?: return false
         return hostMatches(uri.host, APPROVED_EMBED_HOSTS)
     }
 
@@ -124,7 +117,7 @@ object VideoSourcePolicy {
         // D-43: the NATIVE_DIRECT branch uses the same isPermittedDirectMedia
         // rule as the stream resolver, so extension-less CDN media is native
         // here too (one rule, not two).
-        val directUri = directVideoUrl?.takeIf { it.isNotBlank() }?.let { parseHttps(it) }
+        val directUri = directVideoUrl?.takeIf { it.isNotBlank() }?.let { parseSecureHttpsUri(it) }
         if (directUri != null && isPermittedDirectMedia(directVideoUrl)) {
             return Decision(
                 PlaybackMode.NATIVE_DIRECT, directUri.toString(),
@@ -132,7 +125,7 @@ object VideoSourcePolicy {
                 nativeControlsAvailable = true
             )
         }
-        val page = parseHttps(resourceUrl)
+        val page = parseSecureHttpsUri(resourceUrl)
         if (allowEmbed && page != null && hostMatches(page.host, APPROVED_EMBED_HOSTS) &&
             looksLikeVideoPage(page)
         ) {
