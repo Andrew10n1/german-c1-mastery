@@ -40,12 +40,17 @@ were touched, so merges should be conflict-free.
 
 - All six engines: unit-tested (new test classes listed below); CI gate runs
   via `workflow_dispatch` on `ci.yml` for this branch (pushes to feature
-  branches do not auto-trigger CI). Run ids are reported to the main agent
-  per chunk and added here once green.
-- Compiled: pending CI (`:domain-engine:compileDebugKotlin` is in the gate's
-  changed-module routing). Locally nothing was compiled (free-tools lane, no
-  local SDK) — honest status per Andrew's "done means compiled, tested and
-  checked" rule.
+  branches do not auto-trigger CI).
+- Run 46974437162 (chunk 1, commit bb73f196): GREEN — `:domain-engine`
+  compiled, full `:app` unit suite passed incl. `ErrorJournalEngineTest`.
+- Run 46975434764 (tip 0b55cb5b): FAILED at `:app:compileDebugUnitTestKotlin`
+  — `DictationScorer.normalize` default-parameter bug; fixed in 85d8c03c.
+- Run 46976202448 (85d8c03c): GREEN — `:domain-engine:compileDebugKotlin`
+  (changed-module routing compiled only domain-engine on this diff; the full
+  `:app` suite is re-run on the dispatch of this docs commit).
+- Compiled: `:domain-engine` green in CI (runs above). Locally nothing was
+  compiled (free-tools lane, no local SDK) — honest status per Andrew's
+  "done means compiled, tested and checked" rule.
 - Not in scope: UI surfaces, wiring into Heute/Fortschritt, persistence of
   the journal (Room). Those cross into lanes A–C territory and are handed to
   the integrator as follow-ups.
