@@ -139,7 +139,10 @@ jobs:
       # cache-hit only fires on an exact-key match, which the run-id save keys
       # never produce). A cold cache still pre-fetches with retries.
       - name: Pre-fetch Robolectric android-all jars
-        if: steps.m2cache.outputs.cache-matched-key == ''
+        # 2 Dec 2026 (Instinct, run 46869260907): a restored cache that held only
+        # one variant skipped this step and left sdk-34 classes without their jar
+        # (MavenArtifactFetcher IOException, 5 classes failed in shard 1). Always
+        # run, but fetch only the files that are missing, so a full cache costs ~0 s.
         run: |
           set -e
           base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
@@ -147,6 +150,7 @@ jobs:
             d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
             mkdir -p "$d"
             for ext in jar pom; do
+              [ -s "$d/android-all-instrumented-$v.$ext" ] && continue
               curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors \
                 "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
             done
