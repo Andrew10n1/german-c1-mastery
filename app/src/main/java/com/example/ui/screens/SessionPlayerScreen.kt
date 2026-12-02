@@ -523,6 +523,8 @@ fun SessionPlayerScreen(
                                                 alpha = 1f - 0.3f * slide.value
                                             }
                                     ) {
+                                        DaylightNightScope {
+                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),
                                             beat = beatForRender,
@@ -574,6 +576,8 @@ fun SessionPlayerScreen(
                                             onExitToHome = onExitToHome,
                                             onOpenLessonArticle = onOpenLessonArticle
                                         )
+                                        }
+                                        }
                                     }
                                 }
                             }

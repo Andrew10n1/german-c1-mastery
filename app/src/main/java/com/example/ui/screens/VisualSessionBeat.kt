@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -1841,7 +1842,13 @@ internal fun SituationAssessmentResult(
     val body = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f)
     Column(
         verticalArrangement = Arrangement.spacedBy(DsSpace.md),
-        modifier = Modifier.fillMaxWidth().daylightGlassSurface(28.dp).padding(DsSpace.lg)
+        modifier = Modifier
+            .fillMaxWidth()
+            // Self-contained Night card: beats sit on the app canvas, which is not always Night.
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.96f))
+            .border(1.dp, ivory.copy(alpha = 0.16f), androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .padding(DsSpace.lg)
     ) {
         Text("DEIN FEEDBACK", style = label, color = ivory.copy(alpha = 0.85f))
         Text(

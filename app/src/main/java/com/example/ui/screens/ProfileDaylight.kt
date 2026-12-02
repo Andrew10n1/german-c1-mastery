@@ -302,6 +302,7 @@ internal fun DaylightPrimaryButton(
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(28.dp))
             .background(DaylightColors.Cream.copy(alpha = if (enabled) 1f else 0.4f))
+            .border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
