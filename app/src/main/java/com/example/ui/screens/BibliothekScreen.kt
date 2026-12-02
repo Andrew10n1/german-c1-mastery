@@ -1,16 +1,20 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import com.example.R
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.theme.SpectralReadingFamily
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.border
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.semantics.selected
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.daylightHero
+import com.example.ui.ds.daylightSerif
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,10 +63,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
-import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSpace
-import com.example.ui.theme.DsReadingBodySmall
-import com.example.ui.theme.LocalVibePalette
 import androidx.compose.runtime.saveable.rememberSaveable
 
 /** Short German label for a saved source's format, e.g. "Podcast". */
@@ -101,7 +102,6 @@ fun BibliothekScreen(
     isLoading: Boolean = false,
     errorMessage: String? = null
 ) {
-    val palette = LocalVibePalette.current
     val context = LocalContext.current
     val collectionsStore = remember { LibraryCollectionsStore(context) }
     var collections by remember { mutableStateOf(collectionsStore.load()) }
@@ -114,7 +114,10 @@ fun BibliothekScreen(
     var activeCollectionId by rememberSaveable { mutableStateOf<String?>(null) }
     val activeCollection = collections.firstOrNull { it.id == activeCollectionId }
     var showCreateCollectionDialog by remember { mutableStateOf(false) }
-    DsScreen(modifier = modifier) {
+    var filter by rememberSaveable { mutableStateOf(0) } // 0 Alle, 1 Wörter, 2 Texte
+    BibliothekPage(
+        modifier = modifier,
+        hero = {
         BibliothekHero(
             summary = when {
                 isLoading -> "Sammlung wird geladen …"
@@ -127,37 +130,40 @@ fun BibliothekScreen(
             },
             onOpenReadingRoom = onOpenReadingRoom
         )
+        }
+    ) {
+        BibliothekFilterChips(selected = filter, onSelect = { filter = it })
 
         if (errorMessage != null) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(MaterialTheme.shapes.large)
-                    .background(palette.cardSurface)
+                    .background(DaylightColors.Night.copy(alpha = 0.38f))
                     .padding(DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Text(
                     text = "Kein Zugriff auf die Sammlung",
                     style = MaterialTheme.typography.titleMedium,
-                    color = palette.textPrimary
+                    color = DaylightColors.Ivory
                 )
                 Text(
                     text = errorMessage,
                     style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
+                    color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
                 Text(
                     text = "Erneut versuchen →",
                     style = MaterialTheme.typography.labelLarge,
-                    color = palette.primaryAccent,
+                    color = DaylightColors.Ivory.copy(alpha = 0.85f),
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                          .clickable(role = Role.Button, onClick = onRetry)
                         .padding(top = DsSpace.md)
                 )
             }
-            return@DsScreen
+            return@BibliothekPage
         }
 
         if (isLoading) {
@@ -167,18 +173,18 @@ fun BibliothekScreen(
                         .fillMaxWidth()
                         .height(64.dp)
                         .clip(MaterialTheme.shapes.medium)
-                        .background(palette.cardSurface.copy(alpha = 0.6f))
+                        .background(DaylightColors.Night.copy(alpha = 0.38f))
                 )
             }
-            return@DsScreen
+            return@BibliothekPage
         }
 
         if (savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty()) {
             EmptyBibliothek(onExploreMore)
-            return@DsScreen
+            return@BibliothekPage
         }
 
-        if (savedWords.isNotEmpty()) {
+        if (savedWords.isNotEmpty() && filter != 2) {
             WordsWall(
                 words = savedWords,
                 dueReviewCount = dueReviewCount,
@@ -193,7 +199,7 @@ fun BibliothekScreen(
             )
         }
 
-        if (savedResources.isNotEmpty()) {
+        if (savedResources.isNotEmpty() && filter != 1) {
             SourcesIndex(
                 resources = savedResources,
                 heading = "GEMERKTE QUELLEN",
@@ -206,7 +212,7 @@ fun BibliothekScreen(
                 },
                 onCreateCollection = { showCreateCollectionDialog = true }
             )
-        } else if (starterResources.isNotEmpty()) {
+        } else if (starterResources.isNotEmpty() && filter != 1) {
             SourcesIndex(
                 resources = starterResources,
                 heading = "ZUM ENTDECKEN",
@@ -246,7 +252,6 @@ private fun WordsWall(
     onActiveCollectionChange: (String?) -> Unit,
     onCreateCollection: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     var wordQuery by rememberSaveable { mutableStateOf("") }
     var sortName by rememberSaveable { mutableStateOf(LibraryWordSort.NEWEST.name) }
@@ -276,15 +281,15 @@ private fun WordsWall(
         ) {
             Text(
                 text = "DEINE WÖRTER",
-                style = MaterialTheme.typography.labelSmall,
-                letterSpacing = 1.8.sp,
-                color = palette.primaryAccent,
+                style = DaylightLabel,
+                color = DaylightColors.Ivory.copy(alpha = 0.8f),
+                maxLines = 1,
                 modifier = Modifier.weight(1f)
             )
             Text(
                 text = if (dueReviewCount > 0) "Wiederholen · $dueReviewCount fällig" else "Wiederholen",
                 style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent,
+                color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onReviewWords)
@@ -390,7 +395,7 @@ private fun WordsWall(
                 text = if (activeCollection != null && wordQuery.isBlank() && activeSource == null)
                     "Diese Sammlung ist noch leer. Füge Wörter über „Sammlung“ hinzu."
                 else "Keine passenden Wörter gefunden.",
-                color = palette.textSecondary,
+                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -398,7 +403,7 @@ private fun WordsWall(
             Text(
                 text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent,
+                color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
@@ -469,7 +474,6 @@ private fun WordEntry(
     onCreateCollection: () -> Unit,
     onOpenSource: (String, String, String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
     val word = item.word
     var menuOpen by remember { mutableStateOf(false) }
     Column(
@@ -485,11 +489,8 @@ private fun WordEntry(
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = word.lemma.ifBlank { word.word },
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontFamily = com.example.ui.theme.SpectralReadingFamily,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
-                ),
-                color = palette.textPrimary,
+                style = daylightHero(34.sp).copy(letterSpacing = (-0.5).sp),
+                color = DaylightColors.Ivory,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
@@ -498,7 +499,7 @@ private fun WordEntry(
             Text(
                 text = word.meaningDe.ifBlank { word.translation },
                 style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
+                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -507,18 +508,18 @@ private fun WordEntry(
         if (sentence.isNotEmpty()) {
             Text(
                 text = "„$sentence“",
-                style = DsReadingBodySmall,
+                style = daylightSerif(18.sp, italic = true),
                 fontStyle = FontStyle.Italic,
-                color = palette.textSecondary,
+                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
         if (word.sourceTitle.isNotBlank()) {
             Text(
-                text = word.sourceTitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary.copy(alpha = 0.75f),
+                text = word.sourceTitle.uppercase(),
+                style = DaylightLabel.copy(fontSize = 10.sp, letterSpacing = 1.6.sp),
+                color = DaylightColors.Ivory.copy(alpha = 0.7f).copy(alpha = 0.75f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -532,7 +533,7 @@ private fun WordEntry(
                     onClick = { menuOpen = true },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_collections")
                 ) {
-                    Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                    Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     collections.forEach { collection ->
@@ -561,7 +562,7 @@ private fun WordEntry(
                     onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
                 ) {
-                    Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                    Text("Im Text öffnen", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                 }
             }
         }
@@ -580,7 +581,6 @@ private fun SourcesIndex(
     onToggleResourceCollection: (collectionId: String, url: String) -> Unit = { _, _ -> },
     onCreateCollection: () -> Unit = {}
 ) {
-    val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     var sourceQuery by rememberSaveable { mutableStateOf("") }
     val filteredResources = remember(resources, sourceQuery, activeCollection) {
@@ -598,9 +598,8 @@ private fun SourcesIndex(
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
             text = heading,
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.8.sp,
-            color = palette.primaryAccent,
+            style = DaylightLabel,
+            color = DaylightColors.Ivory.copy(alpha = 0.8f),
             modifier = Modifier.padding(top = DsSpace.md)
         )
         if (resources.size > 5) {
@@ -616,7 +615,7 @@ private fun SourcesIndex(
         if (filteredResources.isEmpty() && activeCollection != null) {
             Text(
                 text = "Diese Sammlung enthält noch keine Quellen. Füge Quellen über „Sammlung“ hinzu.",
-                color = palette.textSecondary,
+                color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -632,23 +631,22 @@ private fun SourcesIndex(
             ) {
                 Text(
                     text = (index + 1).toString().padStart(2, '0'),
-                    style = MaterialTheme.typography.labelSmall,
-                    letterSpacing = 0.6.sp,
-                    color = palette.primaryAccent,
+                    style = DaylightLabel,
+                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
                     modifier = Modifier.width(30.dp).padding(top = 3.dp)
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = resource.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = palette.textPrimary,
+                        style = daylightSerif(22.sp),
+                        color = DaylightColors.Ivory,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${libraryFormatLabel(resource.format)} · ${resource.sourceName}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
+                        text = "${libraryFormatLabel(resource.format)} · ${resource.sourceName}".uppercase(),
+                        style = DaylightLabel.copy(fontSize = 10.sp, letterSpacing = 1.6.sp),
+                        color = DaylightColors.Ivory.copy(alpha = 0.7f)
                     )
                     if (collectionControls) {
                         var menuOpen by remember { mutableStateOf(false) }
@@ -657,7 +655,7 @@ private fun SourcesIndex(
                                 onClick = { menuOpen = true },
                                 modifier = Modifier.heightIn(min = 48.dp).testTag("library_source_${resource.id}_collections")
                             ) {
-                                Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = palette.primaryAccent)
+                                Text("Sammlung", style = MaterialTheme.typography.labelLarge, color = DaylightColors.Ivory.copy(alpha = 0.85f))
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 collections.forEach { collection ->
@@ -685,19 +683,19 @@ private fun SourcesIndex(
                 Text(
                     text = "→",
                     style = MaterialTheme.typography.titleMedium,
-                    color = palette.primaryAccent
+                    color = DaylightColors.Ivory.copy(alpha = 0.85f)
                 )
             }
             Hairline()
         }
         if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
-            Text("Keine passenden Quellen gefunden.", color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+            Text("Keine passenden Quellen gefunden.", color = DaylightColors.Ivory.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
                 text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
                 style = MaterialTheme.typography.labelLarge,
-                color = palette.primaryAccent,
+                color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier.heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
                     .testTag("library_sources_expand")
@@ -708,7 +706,7 @@ private fun SourcesIndex(
         Text(
             text = "Mehr entdecken →",
             style = MaterialTheme.typography.labelLarge,
-            color = palette.primaryAccent,
+            color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .heightIn(min = 48.dp)
                 .clickable(role = Role.Button, onClick = onExploreMore)
@@ -719,29 +717,28 @@ private fun SourcesIndex(
 
 @Composable
 private fun EmptyBibliothek(onExploreMore: () -> Unit) {
-    val palette = LocalVibePalette.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .background(palette.cardSurface)
+            .background(DaylightColors.Night.copy(alpha = 0.38f))
             .padding(DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         Text(
             text = "Was bleibt, wenn du weiterliest.",
             style = MaterialTheme.typography.headlineLarge,
-            color = palette.textPrimary
+            color = DaylightColors.Ivory
         )
         Text(
             text = "Öffne einen Text, tippe ein Wort an und speichere es — es erscheint hier mit dem Satz, in dem du ihm begegnet bist.",
             style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
+            color = DaylightColors.Ivory.copy(alpha = 0.7f)
         )
         Text(
             text = "Entdecken öffnen →",
             style = MaterialTheme.typography.labelLarge,
-            color = palette.primaryAccent,
+            color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .heightIn(min = 48.dp)
                 .clickable(role = Role.Button, onClick = onExploreMore)
@@ -752,75 +749,138 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
 
 @Composable
 private fun Hairline() {
-    val palette = LocalVibePalette.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(palette.borderStroke.copy(alpha = 0.6f))
+            .background(Color.White.copy(alpha = 0.18f))
     )
 }
 
+@Composable
+private fun BibliothekPage(
+    modifier: Modifier = Modifier,
+    hero: @Composable () -> Unit,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.material3.LocalContentColor provides DaylightColors.Ivory
+    ) {
+        Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+            Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                hero()
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = 620.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp)
+                        .padding(top = DsSpace.lg, bottom = 120.dp),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
+                    content = content
+                )
+            }
+            DaylightGrain(modifier = Modifier.matchParentSize())
+        }
+    }
+}
+
+/** Alle / Wörter / Texte pills (Entdecken chip style): 34dp pill inside a 48dp target. */
+@Composable
+private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
+    val labels = listOf("Alle", "Wörter", "Texte")
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        labels.forEachIndexed { index, label ->
+            val on = index == selected
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Tab) { onSelect(index) }
+                    .semantics { this.selected = on }
+                    .testTag("library_filter_$index"),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label,
+                    style = DaylightLabel.copy(fontSize = 13.sp, letterSpacing = 0.sp),
+                    color = if (on) DaylightColors.Ink else DaylightColors.Ivory,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(17.dp))
+                        .background(if (on) DaylightColors.Ivory else DaylightColors.Night.copy(alpha = 0.45f))
+                        .border(1.dp, Color.White.copy(alpha = if (on) 0f else 0.25f), RoundedCornerShape(17.dp))
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
+        }
+    }
+}
+
 /**
- * Bibliothek opening (30 Nov 2026, Instinct; UNVERIFIED until a build
- * installs): a full-bleed reading-room photograph carrying the title, the
- * collection count and the one entry into the Lesesaal.
+ * Bibliothek masthead ("Tageslicht", 2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified):
+ * compact (190dp) version of the Entdecken masthead: navy-to-plum gradient, caps label row,
+ * giant Bodoni word, count line. No photo, so no credit and no people.
  */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
-    val palette = LocalVibePalette.current
-    val obsidian = palette.imprintStageBg
+    val ivory = DaylightColors.Ivory
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 64.dp.toSp() }
     Box(
         modifier = Modifier
-            .bleedWidth(18.dp)
-            .height(320.dp)
-            .clip(RoundedCornerShape(0.dp))
-            .background(obsidian)
-    ) {
-        Image(
-            painter = painterResource(R.drawable.photo_read_dnb),
-            contentDescription = "Lesesaal der Deutschen Nationalbibliothek",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier.fillMaxSize().background(
-                Brush.verticalGradient(
-                    0f to obsidian.copy(alpha = 0.3f),
-                    0.4f to obsidian.copy(alpha = 0.3f),
-                    1f to obsidian.copy(alpha = 0.95f)
+            .fillMaxWidth()
+            .height(190.dp)
+            .background(DaylightColors.Night)
+            .drawWithCache {
+                val linear = Brush.verticalGradient(
+                    0f to Color(0xFF14123A), 0.6f to Color(0xFF2A1840), 1f to Color(0xFF0A0814)
                 )
-            )
+                val glow = Brush.radialGradient(
+                    colors = listOf(Color(0xFF8A3E7A).copy(alpha = 0.55f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(size.width, 0f),
+                    radius = 900f
+                )
+                onDrawBehind {
+                    drawRect(linear)
+                    drawRect(glow)
+                }
+            }
+    ) {
+        Text(
+            text = "BIBLIOTHEK",
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.85f),
+            maxLines = 1,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
+        )
+        Text(
+            text = "LESESAAL →",
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.85f),
+            maxLines = 1,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = 6.dp, top = 38.dp)
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button, onClick = onOpenReadingRoom)
+                .testTag("library_reading_room")
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = 22.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text("BIBLIOTHEK", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Deine Fundstücke.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
-                color = palette.imprintStageText,
+                text = "Fundstücke",
+                style = daylightHero(heroSize),
+                color = ivory,
+                maxLines = 1,
+                softWrap = false,
                 modifier = Modifier.semantics { heading() }
             )
-            Text(summary, style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageSubtext)
             Text(
-                text = "LESESAAL ÖFFNEN →",
-                style = DsKickerStyle,
-                color = palette.goldAccent,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button, onClick = onOpenReadingRoom)
-                    .testTag("library_reading_room")
-                    .padding(top = 12.dp)
-            )
-            Text(
-                text = "Foto: Raimond Spekking · CC BY-SA 4.0",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                color = palette.imprintStageSubtext
+                text = summary.uppercase(),
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.8f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
