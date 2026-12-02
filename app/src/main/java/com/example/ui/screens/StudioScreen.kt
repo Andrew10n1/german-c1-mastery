@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,7 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -45,7 +49,7 @@ import com.example.ui.theme.SpectralReadingFamily
  * Studio, rebuilt from the overhaul brief (30 Nov 2026, Instinct; UNVERIFIED
  * until a build installs): four rooms, each a photograph with its own
  * composition: Sprechen full-width and tall with a round start control,
- * Hören a low cinematic band with the audio visualization, Lesen and Schreiben two
+ * Hören a low cinematic band with the waveform, Lesen and Schreiben two
  * staggered tall plates. Tools (review, exam, curriculum) are three ruled
  * lines at the foot. Signature and callbacks are unchanged. Photo credits
  * are shown on each plate and recorded in res/raw/credits.md §1a.
@@ -67,10 +71,10 @@ fun StudioScreen(
 ) {
     val palette = LocalVibePalette.current
     DsScreen(modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "DIE VIER DISZIPLINEN", style = DsKickerStyle, color = palette.goldAccent)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(text = "STUDIO", style = DsKickerStyle, color = palette.goldAccent)
             Text(
-                text = "Sprache entsteht\nim echten Leben.",
+                text = "Vier Räume.\nEin Ziel.",
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontFamily = SpectralReadingFamily,
                     fontWeight = FontWeight.Medium
@@ -79,25 +83,18 @@ fun StudioScreen(
             )
         }
 
-        Text(
-            "Wähle eine Disziplin. Jede führt dich in eine andere Art, Deutsch zu erleben.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary,
-            modifier = Modifier.padding(bottom = 4.dp)
-        )
-
-        // Speaking is the studio's lead experience, not a generic menu tile.
+        // 01 Sprechen: tall, full bleed, round start control.
         Plate(
             photo = R.drawable.photo_speak_munich,
             credit = "Foto: Bahnfrend · CC BY-SA 4.0",
-            height = 390.dp,
+            height = 420.dp,
             bleed = true,
-            description = "Sprechen: Café in München. Szene beginnen",
+            description = "Sprechen: Café in München",
             onClick = onStartSpeaking,
             testTag = "studio_start_speaking"
         ) {
             Column(
-                modifier = Modifier.align(Alignment.BottomStart).padding(20.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text("01", style = DsKickerStyle, color = palette.goldAccent)
@@ -106,39 +103,28 @@ fun StudioScreen(
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                     ),
-                    color = palette.imprintStageText
+                    color = Color(0xFFF7F1E6)
                 )
                 Text(
-                    "Sprich, als wärst du dort.",
+                    "Am Tisch, im Café. Ein echtes Gespräch.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.imprintStageSubtext
+                    color = Color(0xFFD8CCB6)
                 )
             }
-            Row(
+            Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(22.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(22.dp)
+                    .width(64.dp).height(64.dp)
+                    .clip(CircleShape)
+                    .background(palette.goldAccent),
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    "Szene beginnen",
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.imprintStageText
-                )
-                Box(
-                    modifier = Modifier
-                        .width(52.dp).height(52.dp)
-                        .clip(CircleShape)
-                        .background(palette.goldAccent),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("→", style = MaterialTheme.typography.headlineSmall, color = palette.onPrimaryAccent)
-                }
+                Text("●", style = MaterialTheme.typography.titleLarge, color = Color(0xFF121010))
             }
         }
 
-        // Listening uses a wide, lower composition as a contrast to speaking.
+        // 02 Hören: low cinematic band, waveform over the water.
         Plate(
             photo = R.drawable.photo_listen_speicherstadt,
             credit = "Foto: Frank Schulenburg · CC BY-SA 4.0",
@@ -159,23 +145,23 @@ fun StudioScreen(
                     style = MaterialTheme.typography.displaySmall.copy(
                         fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                     ),
-                    color = palette.imprintStageText
+                    color = Color(0xFFF7F1E6)
                 )
-                Text("ORIGINALTON · TRANSKRIPT", style = DsKickerStyle, color = palette.goldAccent)
+                Waveform(color = palette.goldAccent)
                 Text(
-                    "Hör hin. Versteh den Kontext.",
+                    "Erst die Stimme, dann der Text.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = palette.imprintStageSubtext
+                    color = Color(0xFFD8CCB6)
                 )
             }
         }
 
-        // Reading and writing are presented as contrasting editorial plates.
+        // 03 Lesen and 04 Schreiben: two staggered tall plates.
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
             Plate(
                 photo = R.drawable.photo_read_dnb,
                 credit = "Foto: Raimond Spekking · CC BY-SA 4.0",
-                height = 320.dp,
+                height = 330.dp,
                 bleed = false,
                 description = "Lesen: Lesesaal der Nationalbibliothek",
                 onClick = onStartReading,
@@ -192,12 +178,12 @@ fun StudioScreen(
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                         ),
-                        color = palette.imprintStageText
+                        color = Color(0xFFF7F1E6)
                     )
                     Text(
                         text = readingPassageTitle ?: "Der Text, der heute zählt",
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.imprintStageSubtext,
+                        color = Color(0xFFD8CCB6),
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -205,7 +191,7 @@ fun StudioScreen(
                         Text(
                             "$readingPassageWordCount Wörter",
                             style = MaterialTheme.typography.labelSmall,
-                            color = palette.imprintStageSubtext
+                            color = Color(0xFFB5A893)
                         )
                     }
                 }
@@ -213,12 +199,12 @@ fun StudioScreen(
             Plate(
                 photo = R.drawable.photo_write_hall,
                 credit = "Foto: Roman Eisele · CC BY-SA 4.0",
-                height = 300.dp,
+                height = 330.dp,
                 bleed = false,
                 description = "Schreiben: Fachwerkfassade in Schwäbisch Hall",
                 onClick = onStartWriting,
                 testTag = "studio_start_writing",
-                modifier = Modifier.weight(1f).padding(top = 44.dp)
+                modifier = Modifier.weight(1f).padding(top = 36.dp)
             ) {
                 Column(
                     modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
@@ -230,44 +216,43 @@ fun StudioScreen(
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontFamily = SpectralReadingFamily, fontWeight = FontWeight.Medium
                         ),
-                        color = palette.imprintStageText
+                        color = Color(0xFFF7F1E6)
                     )
                     Text(
-                        "Finde deinen eigenen Ausdruck.",
+                        "Ein Entwurf. Eine Korrektur.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.imprintStageSubtext
+                        color = Color(0xFFD8CCB6)
                     )
                 }
             }
         }
 
-        Spacer(Modifier.height(8.dp))
-        Spacer(Modifier.height(8.dp))
-        Text(text = "DEIN LERNWERKZEUG", style = DsKickerStyle, color = palette.goldAccent)
-        Column {
-            ToolRow(
-                title = "Wiederholung",
-                detail = if (dueReviews > 0) {
-                    "$dueReviews Karten fällig · ${savedWords} gesammelt"
-                } else {
-                    "Nichts fällig · ${savedWords} Wörter gesammelt"
-                },
-                onClick = onReviewDue,
-                testTag = "studio_tool_review"
-            )
-            ToolRow(
-                title = "Prüfung",
-                detail = "Goethe C1-Modelltest mit Bewertung",
-                onClick = onOpenExam,
-                testTag = "studio_tool_exam"
-            )
-            ToolRow(
-                title = "Lehrwerk",
-                detail = "Alle Module, Aufgaben und Kollokationen",
-                onClick = onOpenCurriculum,
-                testTag = "studio_tool_curriculum"
-            )
-        }
+        // Secondary practice tools are presented as an editorial index, not feature cards.
+        Spacer(Modifier.height(DsSpace.md))
+        Text(
+            text = "WEITER VERTIEFEN",
+            style = DsKickerStyle,
+            color = palette.goldAccent,
+            modifier = Modifier.padding(top = DsSpace.md)
+        )
+        ToolRow(
+            title = "Wiederholen",
+            detail = if (dueReviews > 0) "$dueReviews Wörter oder Aufgaben fällig" else "$savedWords Wörter in deiner Sammlung",
+            onClick = onReviewDue,
+            testTag = "studio_tool_review"
+        )
+        ToolRow(
+            title = "Prüfung",
+            detail = "Goethe C1 · gezielt vorbereiten",
+            onClick = onOpenExam,
+            testTag = "studio_tool_exam"
+        )
+        ToolRow(
+            title = "Alle Lernmodule",
+            detail = "Grammatik, Wortschatz und weitere Aufgaben",
+            onClick = onOpenCurriculum,
+            testTag = "studio_tool_curriculum"
+        )
     }
 }
 
@@ -284,8 +269,7 @@ private fun Plate(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(8.dp)
+    val shape = if (bleed) RoundedCornerShape(0.dp) else RoundedCornerShape(20.dp)
     Box(
         modifier = modifier
             .then(if (bleed) Modifier.bleedWidth(18.dp) else Modifier.fillMaxWidth())
@@ -306,9 +290,9 @@ private fun Plate(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to palette.imprintStageBg.copy(alpha = 0.20f),
-                        0.5f to palette.imprintStageBg.copy(alpha = 0.50f),
-                        1f to palette.imprintStageBg.copy(alpha = 0.94f)
+                        0f to Color(0x33121010),
+                        0.5f to Color(0x66121010),
+                        1f to Color(0xEB121010)
                     )
                 )
         )
@@ -316,11 +300,36 @@ private fun Plate(
         Text(
             text = credit,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-            color = palette.imprintStageText.copy(alpha = 0.72f),
+            color = Color(0xB3F7F1E6),
             modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
         )
     }
 }
+
+@Composable
+private fun Waveform(color: Color) {
+    val pattern = listOf(
+        0.28f, 0.55f, 0.82f, 0.44f, 0.66f, 0.96f, 0.38f, 0.74f, 0.52f, 0.88f,
+        0.34f, 0.62f, 0.9f, 0.46f, 0.7f, 0.56f, 0.84f, 0.4f, 0.6f, 0.94f,
+        0.32f, 0.72f, 0.5f, 0.86f, 0.42f, 0.64f, 0.92f, 0.36f, 0.58f, 0.78f
+    )
+    Canvas(modifier = Modifier.fillMaxWidth().height(38.dp)) {
+        val step = size.width / pattern.size
+        val stroke = (step * 0.42f).coerceAtLeast(2f)
+        pattern.forEachIndexed { index, value ->
+            val barHeight = value * size.height
+            val x = index * step + step / 2f
+            drawLine(
+                color = color.copy(alpha = 0.35f + value * 0.45f),
+                start = Offset(x, (size.height - barHeight) / 2f),
+                end = Offset(x, (size.height + barHeight) / 2f),
+                strokeWidth = stroke,
+                cap = StrokeCap.Round
+            )
+        }
+    }
+}
+
 
 @Composable
 private fun ToolRow(

@@ -75,7 +75,16 @@ internal fun ExploreHero(
             )
         )
         Text(
-            text = if (isLoading) "AKTUALISIERT …" else "AKTUALISIEREN",
+            text = "Ä",
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontFamily = SpectralReadingFamily,
+                fontWeight = FontWeight.SemiBold
+            ),
+            color = palette.goldAccent,
+            modifier = Modifier.align(Alignment.TopStart).padding(horizontal = 22.dp, vertical = 16.dp)
+        )
+        Text(
+            text = if (isLoading) "AKTUALISIERT …" else "NEUE GESCHICHTEN",
             style = DsKickerStyle,
             color = palette.imprintStageText,
             modifier = Modifier
