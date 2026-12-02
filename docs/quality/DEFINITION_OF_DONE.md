@@ -73,3 +73,12 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Rebase the change onto current main before every merge; no merge commits over stale bases.
 - [ ] CI (ci.yml full gate: unit tests, R8, lint) and the screenshot gate are green on the exact commit that lands on main - a green run on an older SHA is not proof for the merge commit.
 - [ ] If main moved since the last green run, rebase and rerun before merging.
+
+## Five-test gate for every screen (2 Dec 2026, Instinct; audit G16)
+Every screen or flow that changes on main passes the spec's five tests before it counts as done. Record the result in the PR or commit note, dated and signed by the reviewer.
+- [ ] Art direction: matches the governing art direction (palette, type, no decorative gradient or glow).
+- [ ] Learning purpose: the screen helps the learner learn something specific, and says so by what it shows.
+- [ ] Hierarchy: one dominant element, readable order, nothing competing with it.
+- [ ] Originality: purpose-built layout, not a generic card or dashboard template.
+- [ ] Execution: device screenshots (or the screenshot gate output) placed beside the reference images, with differences named.
+A screen that fails any test is not merged. Passing screenshot tests only proves rendering, not these five tests.
