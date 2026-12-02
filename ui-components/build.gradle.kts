@@ -23,13 +23,12 @@ android {
 dependencies {
   api(project(":core-model"))
   api(project(":domain-engine"))
-  api(project(":data-resource-api"))
-  api(project(":data-app"))
-  api(project(":ai-gemini"))
+  implementation(project(":data-app"))
   api(project(":audio-app"))
   api(project(":domain-vocabulary"))
-  implementation(libs.androidx.core.ktx)
+  // FocusStageSoundManager.dataStore is part of this module’s public API.
   api(libs.androidx.datastore.preferences)
+  implementation(libs.androidx.core.ktx)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)

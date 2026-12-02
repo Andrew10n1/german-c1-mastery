@@ -1050,8 +1050,8 @@ and must be reverted.
 > the original text is left intact as the record of what was known at the
 > base HEAD `2776b282`:
 > - The "Word-tap defect open, under investigation" line is superseded — the
->   fix landed at `b33b785d` (consumption-independent tap detection in
->   `TappableGermanText`, `WordTapComponents.kt`, 29 Nov 2026, lane C); device
+>   fix landed at `b33b785d` in `WordTapComponents.kt` on 29 Nov 2026; the
+>   unchanged `TappableGermanText` component moved to `ui-components/.../TappableGermanText.kt` on 2 Dec; device
 >   verification is pending — the unchanged
 >   `PodcastTranscriptPlayerDeviceTest` re-run decides it.
 > - The "Unit tests DO NOT COMPILE — 11 pre-existing test-source errors" line
@@ -1077,7 +1077,7 @@ and must be reverted.
   Fixing this is lane F's job, not a redesign lane's.
 - **Word-tap defect open, under investigation** (inventory G1): the tap
   entry point is `WordMeaningSheet` (defined in
-  `ui/components/WordTapComponents.kt`; invoked `ExploreScreen.kt:785`,
+  `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt`; invoked `ExploreScreen.kt:785`,
   `ArticleReader.kt:790`). Lesen and Hören both depend on word-tap working;
   neither is complete until it does on device.
 - **Instrumented suite, physical S23 Ultra (Run A, 13 tests, 3 failures,

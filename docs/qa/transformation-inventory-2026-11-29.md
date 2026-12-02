@@ -125,7 +125,7 @@ roleplay day → `story/{contentId}`, else → `roadmap`; AI training → `ai_tr
 | Element | Location | Evidence |
 |---|---|---|
 | `PodcastAudioSheet` (native audio, `ModalBottomSheet`) | `ExploreScreen.kt:1229`, sheet `:1240`, invoked `:635` | ALIGNED (see §2.2); scroll fix `2396fd8f`. |
-| `WordMeaningSheet` (gloss / save / translate / speak) | Defined `ui/components/WordTapComponents.kt`; invoked `ExploreScreen.kt:785`, `ArticleReader.kt:790` | Live; word-tap entry point for G1. |
+| `WordMeaningSheet` (gloss / save / translate / speak) | Defined `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt`; invoked `ExploreScreen.kt:785`, `ArticleReader.kt:790` | Live; sheet remains in visual-learning; tappable text moved to ui-components on 2 Dec. |
 | `AlertDialog` (only one found in fetched screens) | `ProfileScreen.kt:930` | Live; no other `AlertDialog`/`Dialog(` in the 20 screen files fetched. |
 | `DsStateView` (empty / error / offline) | `ExploreScreen.kt:569`; `UebenHubScreen.kt:297`; `CoachHubScreen.kt:129`, `:195`; `SessionPlayerScreen.kt:318`; `ArticleReader.kt:541`, `:553`; `FortschrittScreen.kt:135`; `ReadingLibraryScreen.kt:690`, `:701`; `CoachHomeScreen.kt:439` | Standard state component in use on 8 screens. |
 | Skeletons | `DsSkeletonLines` (`ExploreScreen` via `DsSkeleton`, `ReadingLibraryScreen.kt:673`, `CoachHomeScreen.kt:434`, `PlacementScreen.kt:76`); `DsSkeletonLine` (`SessionPlayerScreen.kt:420–422`); `AppStartupSkeleton` (`MainActivity.kt:267`) | Loading states standardised; Fortschritt skeleton intentionally absent (no loading signal). |
@@ -303,7 +303,7 @@ Vocabulary review data: `PersonalVocabularyRepository.kt` (shared — FSRS branc
 `ui/screens/StoryPlayerScreen.kt`; `ui/screens/StorySceneView.kt`; `ui/screens/StoryRoute.kt`;
 `ui/screens/StoryAdapter.kt`; `ui/components/VisualStoryLearningComponents.kt`;
 `ui/components/VisualStoryModule.kt`; `ui/components/ImprintRepoDiagrams.kt`;
-`ui/components/WordTapComponents.kt` (owns `TappableGermanText` tap handling for G1).
+`ui-components/src/main/java/com/example/ui/components/TappableGermanText.kt` (owns `TappableGermanText` tap handling for G1; moved from WordTapComponents on 2 Dec); `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt` retains `WordMeaningSheet`.
 `ui/components/PodcastTranscriptPlayer.kt` is visual-pass-owned (§6) — G1/G2 fixes there are lane C
 work done in coordination with the visual-pass owner, not a lane reassignment of the file.
 
@@ -344,7 +344,7 @@ Content: `app/src/main/assets/*.json` (content banks — no edits in this transf
 
 | ID | Lane | Pri | Gap | Exact evidence |
 |---|---|---|---|---|
-| G1 | C | P0 | **Transcript word-tap defect (NEW, open):** tapping a transcript cue does NOT invoke `onWordTapped` (`tappedWord` stays null) on BOTH devices. Suspected tap-handling defect in `TappableGermanText`/cue layout. Test NOT weakened, no `@Ignore`, still red. | Device evidence verified 00:37 CET (parent handoff; test still red). Wiring exists in code: `PodcastTranscriptPlayer.kt:1277–1290` (`TappableGermanText` → `onWordTapped`) and `WordTapComponents.kt:68–109` (`TappableGermanText` click handling). Fix in lane C, coordinated with visual-pass owner of `PodcastTranscriptPlayer.kt`. |
+| G1 | C | P0 | **Transcript word-tap defect (NEW, open):** tapping a transcript cue does NOT invoke `onWordTapped` (`tappedWord` stays null) on BOTH devices. Suspected tap-handling defect in `TappableGermanText`/cue layout. Test NOT weakened, no `@Ignore`, still red. | Device evidence verified 00:37 CET (parent handoff; test still red). Wiring exists in code: `PodcastTranscriptPlayer.kt:1277–1290` (`TappableGermanText` → `onWordTapped`) and `ui-components/.../TappableGermanText.kt` (current tap/long-press handler; moved from WordTapComponents on 2 Dec). Fix in lane C, coordinated with visual-pass owner of `PodcastTranscriptPlayer.kt`. |
 | G2 | C | P0 | **Instrumented failures (Run A, 13 tests, 3 failures):** transcript lookup `assertIsDisplayed` + 2 video tests missing `video_play_pause`. | `docs/qa/device-build-verification-2026-11-29.md` §4.2: `PodcastTranscriptPlayerDeviceTest.kt:137`; `VideoNativePlaybackDeviceTest.realPublisherStreamReachesNativePlayerAndPlays` + `overlayAutoHidesDuringPlaybackAndReturnsOnTap` — no node with test tag `video_play_pause`. |
 | G3 | F | P0 | **Unit tests DO NOT COMPILE:** 11 pre-existing test-source errors; new semantics test unrun. | Build-verification doc §3: `:app:testDebugUnitTest` could not compile — `assertExists`, `assertDoesNotExist`, `assertCountEquals`, `compositeOver`, `ADJEKTIV_NOMEN`/`VERB_ADVERB` as `C1Pillar`; `SentenceBuilderTest.chipsExposeButtonRoleAndSpokenLabel` unrun/unverified. |
 | G4 | F | P0 | **Performance evidence still absent; no baselines.** Macrobenchmark runs rejected (7% battery, NOT-SELF-INSTRUMENTING); self-instrumentation fix untested; variants unshrunk. | Build-verification doc §4.3 + §5; `docs/qa/performance-measurement.md`: "no physical-device baseline collected … any future numbers must be labelled unminified". Do NOT claim any benchmark result. |
@@ -393,7 +393,7 @@ rather than pushed as dead code (verified absent: repo-scoped search 0 hits).
   `03e2a88f`); every load-bearing claim here was confirmed by a live file fetch, not by search alone.
 - **Word-tap defect mechanism not diagnosed.** The defect itself is parent-verified device evidence
   (00:37 CET); this inventory confirmed only that the wiring exists in code
-  (`PodcastTranscriptPlayer.kt:1277–1290`, `WordTapComponents.kt:68–109`). Root cause is lane C's work.
+  (`PodcastTranscriptPlayer.kt:1277–1290`, `ui-components/TappableGermanText.kt`). The handler was subsequently moved from WordTapComponents on 2 Dec.
 - **Scroll regression test file attribution** for `37a7a6f7` was not re-verified at file level
   (`get_commit` is not in the connector's reviewed read set); the commit message is the evidence.
 - **G20's audit** (`docs/qa/audits/product-visual-ux-audit.md` §5) was cited from a live search

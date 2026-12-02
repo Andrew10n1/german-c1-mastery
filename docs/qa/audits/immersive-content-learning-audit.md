@@ -54,7 +54,7 @@ These are implementations worth preserving and building on.
 - `app/src/main/java/com/example/data/resource/NativeArticleRepository.kt` — Extracts article body from publisher pages (ld+json `articleBody` or `<article>` tag regex), enforces `isAccessibleForFree != false`, rejects paywalled/short text honestly, extracts lead image (og:image / ld+json), caches to Room via `CachedArticleDao`.
 - `app/src/main/java/com/example/data/resource/PublicLearningSourceFetch.kt` — Bounded HTTPS fetch (1.5 MB), public-address DNS guard, no cookies/credentials, 4-redirect limit.
 - `app/src/main/java/com/example/ui/screens/ArticleReader.kt` — Serif reading body, drop-cap lede, annotation rail, reading-progress bar, adjustable text size (80–160%), bookmark + notes (persisted per article via DataStore), immersive mode (one-tap hides controls), honest "Nicht als Volltext verfügbar" failure + external fallback, `Original öffnen` CTA.
-- `app/src/main/java/com/example/ui/components/WordTapComponents.kt` — `TappableGermanText` (single-tap word / long-press collocation phrase), `WordMeaningSheet` (lemma, translation, meaning, register, example, context sentence, source attribution, "KI-generiert" provenance pill, sentence translation on demand, TTS speak word).
+- `ui-components/src/main/java/com/example/ui/components/TappableGermanText.kt` — `TappableGermanText` (single-tap word / long-press collocation phrase), `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt` — `WordMeaningSheet` (lemma, translation, meaning, register, example, context sentence, source attribution, "KI-generiert" provenance pill, sentence translation on demand, TTS speak word).
 
 **Why strong:** The reader feels editorial, not like a generic screen. Extraction is honest about paywalls and short articles. Tap-to-save feeds the real vocabulary system.
 
@@ -210,8 +210,8 @@ This is the **single weakest media surface.**
 | Bounded HTTPS fetch | `app/src/main/java/com/example/data/resource/PublicLearningSourceFetch.kt` | 13-70 | Working |
 | Offline article cache (Room) | `app/src/main/java/com/example/data/local/CachedArticleDao.kt` | 1-19 | Working |
 | Editorial reader UI (serif, drop-cap, progress, text size, bookmark, notes, immersive) | `app/src/main/java/com/example/ui/screens/ArticleReader.kt` | 1-441 | Working |
-| Tap-to-explain word/phrase | `app/src/main/java/com/example/ui/components/WordTapComponents.kt` | 67-115 | Working |
-| Word meaning sheet (contextual gloss, provenance, save, TTS, sentence translation) | `WordTapComponents.kt` `WordMeaningSheet()` | 123-364 | Working |
+| Tap-to-explain word/phrase | `ui-components/src/main/java/com/example/ui/components/TappableGermanText.kt` | `TappableGermanText()` | Working |
+| Word meaning sheet (contextual gloss, provenance, save, TTS, sentence translation) | `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt` `WordMeaningSheet()` | `WordMeaningSheet()` | Working |
 | Article open flow (ViewModel) | `app/src/main/java/com/example/ui/MainViewModel.kt` | 864-890 | Working |
 
 ### 5.3 Audio and podcasts
@@ -249,7 +249,7 @@ This is the **single weakest media surface.**
 | Persisted entity (context, source, timestamp, provenance) | `PersonalVocabularyRepository.kt` `save()` + `SavedWordSenseEntity` | 140-142 | Working |
 | SRS review (PsychometricMathEngine) | `PersonalVocabularyRepository.kt` `review()` | 179-196 | Working |
 | ViewModel wiring (lookup/save/review/remove/dismiss) | `app/src/main/java/com/example/ui/MainViewModel.kt` | 892-930 | Working |
-| Word meaning sheet save CTA | `WordTapComponents.kt` `WordMeaningSheet()` | 349-358 | Working |
+| Word meaning sheet save CTA | `ui-visual-learning/src/main/java/com/example/ui/components/WordTapComponents.kt` `WordMeaningSheet()` | `WordMeaningSheet()` | Working |
 
 ### 5.6 Visual-based learning
 

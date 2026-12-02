@@ -955,7 +955,7 @@ fun VideoOverlayControls(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "${formatVideoTime(positionMs)} / ${formatVideoTime(state.durationMs)}",
+                        text = "${formatPlaybackTimeMs(positionMs)} / ${formatPlaybackTimeMs(state.durationMs)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color.White,
                         maxLines = 1,
@@ -1056,11 +1056,6 @@ fun formatSpeedLabel(speed: Float): String {
     return "${text}×"
 }
 
-private fun formatVideoTime(ms: Int): String {
-    val seconds = (ms / 1000).coerceAtLeast(0)
-    return "%d:%02d".format(java.util.Locale.US, seconds / 60, seconds % 60)
-}
-
 @Composable
 private fun ActiveCaption(
     outcome: VideoTranscriptIngestion.StudyOutcome?,
@@ -1124,12 +1119,12 @@ private fun TranscriptStrip(
                         modifier = Modifier
                             .clickable(enabled = canSeek) { onSeek(ms.toInt()) }
                             .semantics {
-                                contentDescription = "Zu ${formatVideoTime(ms.toInt())} springen"
+                                contentDescription = "Zu ${formatPlaybackTimeMs(ms.toInt())} springen"
                                 role = Role.Button
                             }
                     ) {
                         Text(
-                            formatVideoTime(ms.toInt()),
+                            formatPlaybackTimeMs(ms.toInt()),
                             style = MaterialTheme.typography.labelSmall,
                             color = if (active) palette.primaryAccent else palette.textSecondary
                         )

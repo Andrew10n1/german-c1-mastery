@@ -1,10 +1,18 @@
 # Project documentation
 
+- **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
+
 ## Current authoritative status (1 Dec 2026)
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
 - **[Gradle build cache in CI](changes/2026-12-01-gradle-build-cache-ci.md)**: `--build-cache` is now explicit on every ci.yml gate invocation and `android-quality.yml` gained `setup-gradle` so its builds persist the cache too (1 Dec 2026, Instinct).
 - **[Why CI is red](quality/ci-fir-dfa-oom-2026-12-01.md)**: the original failure is Kotlin 2.2.10 K2 data-flow memory pressure. A compiler-stability refactor is now in PR #12, extracting independent builders/projections from `DiagnosticController`; current source-size reduction is documented, but the refactor is not build-verified until Android CI finishes. See [P1 compiler refactor status](changes/2026-12-01-diagnostic-controller-compiler-refactor.md).
+
+- **[Phase 2 data-layer API exposure cleanup](changes/2026-12-02-phase2-data-app-api-surface.md)**: changed `:data-app` from `api` to `implementation` in `:ui-components`, `:ui-media`, and `:ui-visual-learning`. The data-layer types are used inside implementations, not public composable signatures; all current consumers retain direct `:data-app` dependencies. Source-audited; Gradle resolution/compilation remains pending.
+
+- **[Phase 2 unused UI module edge removal](changes/2026-12-02-phase2-remove-unused-ui-media-visual-learning-edge.md)**: removed the unused `:ui-media -> :ui-visual-learning` Gradle API dependency. No source, generated-resource, reflection, serialization, or public-signature references from `:ui-media` to `:ui-visual-learning` were found; the app already depends on both modules directly.
+- **[Phase 2 shared word-tap component boundary correction](changes/2026-12-02-phase2-shared-word-tap-component-boundary.md)**: CI exposed an implicit same-package `TappableGermanText` dependency from `:ui-media` into `:ui-visual-learning`; the unchanged component and gesture helpers now live in `:ui-components`, preserving the feature-module dependency direction and existing package/signature.
+- **[Phase 2 unused DataStore API exposure removal](changes/2026-12-02-phase2-remove-unused-visual-learning-datastore-api.md)**: removed the unused direct `api(libs.androidx.datastore.preferences)` edge from `:ui-visual-learning`; no source or public signature references exist, while `:data-app` remains an implementation dependency and retains its own DataStore API dependency.
 
 ## 30 Nov 2026 status (historical)
 
@@ -130,12 +138,19 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
+2 Dec 2026:
+- **[Phase 2 redundant module dependency cleanup](changes/2026-12-02-phase2-redundant-module-dependencies.md)**: removes nine direct dependency declarations already re-exported through existing API dependencies; the transitive dependency graph is preserved. Gradle compilation remains unverified.
+- **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.
+- **[Phase 2 playback-time formatting consolidation](changes/2026-12-02-phase2-playback-time-formatting-consolidation.md)**: moves identical podcast, video, and listening `M:SS` conversion into `ui-components`, retaining the listening helper as a compatibility wrapper. Regression tests added; Kotlin tests/build/lint not run.
+
 1 Dec 2026:
 - [CI changed-path routing](changes/2026-12-01-ci-changed-path-routing.md) — workflow-only edits no longer force all-module Android tests; Gradle/build-logic changes retain the broad gate, with regression coverage for both routes.
 - [UI module split and CI compile recovery](changes/2026-12-01-ui-module-ci-recovery.md) — separates shared, media, and visual-learning UI compile units; local shared/visual compiles pass, while media and app integration remain CI-gated after a 5 GB local K2 heap limit.
 - [Podcast player composition split](changes/2026-12-01-podcast-player-composition-split.md) — extracts transcript-follow, cue-row, quiz-question, and self-check rendering from the large player composable; local media compilation still exceeds this workstation's effective heap, so CI verification is pending.
 - [:domain-engine module (stage 4b)](changes/2026-12-01-domain-engine-module.md) — the 97-file domain engine plus support types moved out of :app behind new CurriculumGateway/GeminiCoachingPort interfaces; shrinks the app's K2 FIR compile heap for good.
 - [Phase 2 unused-import cleanup (1 Dec 2026)](changes/2026-12-01-phase2-unused-import-cleanup.md) — first low-risk cleanup slice; nine files, 35 unused imports removed; validation not run.
+- **[Phase 2 Explore cleanup reconciled with main](changes/2026-12-01-phase2-explore-cleanup-reconciliation.md)**: removes an unreachable filter row and unused state/import, extracts the existing relevance score into a testable helper, and preserves the relocated ResourceFilters model pending section 12.2 reconciliation. Source checks and scoring simulation only; Kotlin tests/build/lint were not run.
+- **[Phase 2 reading-time consolidation](changes/2026-12-01-phase2-reading-time-consolidation.md)**: moves the identical 200-words/minute estimate out of Explore and ArticleReader into one internal helper, with boundary tests for minimum and rounding. Source assertions passed; Kotlin tests/build/lint were not run.
 - [Authentic-content-first curriculum](changes/2026-12-01-authentic-content-first-curriculum.md) — all 46 units mapped to verified authentic German primary sources (+ fallback each); anchors lead the unit reading beat and the Lesesaal over the explicitly labeled KI-Lerntexte; source vocabulary taps into the SRS flow. Uncompiled at push; CI-gated.
 - [renderVisualLessonBeat stage split](changes/2026-12-01-visual-session-beat-stage-split.md) — the pilot stage bodies and reading-passage body of the session composable extracted into nested composables (behavior-preserving) so the Kotlin FIR data-flow analysis fits the 7 GB CI runners; heap back to 6g, swapfile kept as safety net. Uncompiled at push; CI-gated.
 

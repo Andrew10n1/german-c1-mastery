@@ -9,6 +9,8 @@ import com.example.ui.screens.defaultExploreTab
 import com.example.ui.screens.exploreCategoryFor
 import com.example.ui.screens.filterForExploreTab
 import com.example.ui.screens.sourceTagLabelDe
+import com.example.ui.screens.exploreInterestScore
+import com.example.ui.screens.estimateReadingTimeMinutes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -35,6 +37,28 @@ class ExploreTabsTest {
         assertEquals(listOf("m"), names(ExploreTab.MAGAZIN))
         assertEquals(listOf("v"), names(ExploreTab.VIDEOS))
         assertEquals(emptyList<String>(), names(ExploreTab.PODCASTS))
+    }
+
+    @Test fun interestScoreUsesTitleSummarySourceAndPrefixMatching() {
+        val item = resource("score", GermanResourceFormat.ARTICLE).copy(
+            title = "Wissenschaft und Technik",
+            sourceName = "Deutschlandfunk",
+            summaryDe = "Künstliche Intelligenz verändert Arbeit."
+        )
+
+        assertEquals(4, exploreInterestScore(item, setOf("Wissenschaft", "Künstliche Intelligenz", "Deutschlandfunk")))
+        assertEquals(1, exploreInterestScore(item, setOf("Künst")))
+        assertEquals(0, exploreInterestScore(item, setOf("Sport")))
+    }
+
+    @Test fun readingTimeEstimatorRoundsUpAt200WordsAndClampsToOneMinute() {
+        assertEquals(1, estimateReadingTimeMinutes(""))
+        assertEquals(1, estimateReadingTimeMinutes(" \n\t "))
+        assertEquals(1, estimateReadingTimeMinutes(List(199) { "Wort" }.joinToString(" ")))
+        assertEquals(1, estimateReadingTimeMinutes(List(200) { "Wort" }.joinToString(" ")))
+        assertEquals(2, estimateReadingTimeMinutes(List(201) { "Wort" }.joinToString(" ")))
+        assertEquals(2, estimateReadingTimeMinutes(List(400) { "Wort" }.joinToString(" ")))
+        assertEquals(3, estimateReadingTimeMinutes(List(401) { "Wort" }.joinToString(" ")))
     }
 
     @Test fun completedTabShowsOnlyCompletedAcrossFormats() {
