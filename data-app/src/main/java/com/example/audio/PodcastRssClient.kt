@@ -19,8 +19,13 @@ import java.net.URL
 object PodcastRssClient {
 
     /** Only allow secure public-looking media/transcript links from podcast feeds. */
-    fun validHttpsUrl(raw: String): String? {
-        val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
+    private fun parseUri(raw: String): URI? =
+        runCatching { URI(raw.trim()) }.getOrNull()
+
+    fun validHttpsUrl(raw: String): String? =
+        parseUri(raw)?.let { uri -> validHttpsUrl(uri) }
+
+    private fun validHttpsUrl(uri: URI): String? {
         val host = uri.host?.takeIf { it.isNotBlank() } ?: return null
         if (!uri.scheme.equals("https", ignoreCase = true) || uri.userInfo != null || uri.port !in listOf(-1, 443)) return null
         if (host.equals("localhost", true) || host.endsWith(".local", true)) return null
@@ -225,11 +230,11 @@ object PodcastRssClient {
                         // media file), and a blank enclosure type no longer
                         // counts as audio. A declared audio MIME type is still
                         // authoritative (podigee serves extension-less mp3s).
-                        val encPath = runCatching { URI(encUrl.trim()) }.getOrNull()?.path
-                            .orEmpty().lowercase()
+                        val encUri = parseUri(encUrl)
+                        val encPath = encUri?.path.orEmpty().lowercase()
                         val isAudioPath = encPath.endsWith(".mp3") || encPath.endsWith(".m4a")
                         if (encType.contains("audio", true) || isAudioPath) {
-                            validHttpsUrl(encUrl)?.let { validatedUrl -> audioUrl = validatedUrl }
+                            encUri?.let { validHttpsUrl(it) }?.let { validatedUrl -> audioUrl = validatedUrl }
                         }
                     }
                 }
