@@ -4,6 +4,8 @@
 
 - **[Phase 2 data-app JSON test relocation correction](changes/2026-12-02-phase2-data-app-json-test-relocation-correction.md)**: after the shared JSON helpers and tests moved from `:app` to `:data-app`, added the test module's JUnit/`org.json` dependencies and corrected a malformed no-argument test declaration. Source-verified; Gradle test compilation remains pending.
 
+- **[Phase 2 unused audio vocabulary dependency removal](changes/2026-12-02-phase2-remove-unused-audio-vocabulary-edge.md)**: removes `:audio-app`'s unused `api(project(":domain-vocabulary"))` edge after checking all 15 production sources, public signatures, and four downstream consumers. Three consumers retain their own direct dependency; `:ui-media` has no vocabulary use. Source-verified; Gradle resolution/compilation remains pending.
+
 - **[Phase 2 AI and vocabulary module API exposure cleanup](changes/2026-12-02-phase2-ai-vocabulary-api-boundaries.md)**: changed implementation-only `:data-app` edges in `:ai-gemini` and `:domain-vocabulary` from `api` to `implementation`, and narrowed `:domain-vocabulary`'s direct `:ai-api` edge. Public signatures remain unchanged; downstream consumers were checked for direct `:data-app` dependencies. Gradle resolution/compilation remains pending.
 
 - **[Phase 2 unused Heute masthead removal](changes/2026-12-02-phase2-remove-unused-home-masthead.md)**: removes the unreferenced internal `HomeMasthead` composable while retaining `TodayRoute`, `DurationSegments`, and `routeWhyToday`, which remain used by `CoachHomeScreen`. Source assertions only; Kotlin compilation/tests remain CI-gated.
