@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
@@ -155,14 +156,15 @@ internal fun DaylightProfileHeader(
     subtitleCaps: Boolean = true,
     titleSize: androidx.compose.ui.unit.Dp = 56.dp,
     titleMaxLines: Int = 1,
-    height: androidx.compose.ui.unit.Dp = 190.dp
+    height: androidx.compose.ui.unit.Dp = 190.dp,
+    subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp
 ) {
     val ivory = DaylightColors.Ivory
     val heroSize = with(LocalDensity.current) { titleSize.toSp() }
     Box(
         modifier = Modifier
             .bleedWidth(bleed)
-            .height(height)
+            .heightIn(min = height)
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
@@ -201,7 +203,7 @@ internal fun DaylightProfileHeader(
             if (subtitle != null) {
                 Text(
                     text = if (subtitleCaps) subtitle.uppercase() else subtitle,
-                    style = if (subtitleCaps) DaylightLabel else com.example.ui.ds.daylightSerif(20.sp, italic = true),
+                    style = if (subtitleCaps) DaylightLabel else com.example.ui.ds.daylightSerif(subtitleSize, italic = true),
                     color = ivory.copy(alpha = 0.8f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -241,7 +243,7 @@ internal fun DaylightSectionHeader(
             text = title.uppercase(),
             style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(title); heading() }
         )

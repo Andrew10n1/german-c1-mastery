@@ -38,15 +38,12 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsMonoValue
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SpectralReadingFamily
@@ -131,7 +128,7 @@ fun ExamSimulationScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val paper = remember(assemblyInput) {
         ExamSimulationEngine.assemble(assemblyInput)
     }
@@ -242,8 +239,8 @@ private fun ExamIntro(
     onStart: () -> Unit,
     onBack: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    DsScreen(modifier = Modifier) {
+    val palette = daylightNightPalette(LocalVibePalette.current)
+    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Text("SONARE · PRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
@@ -365,7 +362,7 @@ private fun ExamSectionRunner(
     onHandInEarly: () -> Unit,
     onAbort: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     // N-A-13: the task cursor belongs to the SECTION, not to its kind. A paper
     // may hold two sections of the same kind (e.g. two writing blocks); keying
     // on kind.name carried the cursor from one into the other. The first task
@@ -380,7 +377,7 @@ private fun ExamSectionRunner(
     // for an empty list, so "Weiter" hands to the next section).
     val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
-    DsScreen(modifier = Modifier) {
+    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
         // Quiet exam chrome: section progress + honest exam clock.
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -493,10 +490,10 @@ private fun ReadingProbesTask(
     choices: Map<String, Int>,
     onChoice: (String, Int) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         if (task.passageTextDe != null) {
-            DsCard {
+            DaylightCard {
                 Text(
                     text = task.passageTitleDe,
                     style = MaterialTheme.typography.titleMedium,
@@ -522,7 +519,7 @@ private fun ReadingProbesTask(
         }
 
         task.items.forEachIndexed { itemIndex, item ->
-            DsCard {
+            DaylightCard {
                 Text(
                     text = "Aufgabe ${itemIndex + 1}",
                     style = DsKickerStyle,
@@ -577,7 +574,7 @@ private fun ListeningGapsTask(
     gapAnswers: Map<String, String>,
     onGapAnswer: (String, String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val audio = com.example.audio.rememberHybridC1AudioController()
     val transcript = task.transcriptNoteDe.trim()
     var showTranscript by remember(task.id) { mutableStateOf(false) }
@@ -588,7 +585,7 @@ private fun ListeningGapsTask(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = task.sourceTitleDe,
                 style = MaterialTheme.typography.titleMedium,
@@ -637,7 +634,7 @@ private fun ListeningGapsTask(
             }
         }
         task.gaps.forEach { gap ->
-            DsCard {
+            DaylightCard {
                 Text(
                     text = "Lücke ${gap.turnIndex + 1}",
                     style = DsKickerStyle,
@@ -671,9 +668,9 @@ private fun WritingExamTask(
     onRequestFeedback: ((String, String, (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
     onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = "Schreiben · ${task.prompt.goethePart}",
                 style = DsKickerStyle,
@@ -715,7 +712,7 @@ private fun WritingExamTask(
             )
         }
         feedback?.let { fb ->
-            DsCard {
+            DaylightCard {
                 // §3.5 (29 Nov 2026, W6a, P6): the % is no longer the headline.
                 // The rubric dimensions below ARE the split the data supports;
                 // the total is a quiet orientation line, not a grade.
@@ -751,9 +748,9 @@ private fun SpeakingExamTask(
     transcript: String,
     onTranscript: (String) -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DsCard {
+        DaylightCard {
             Text(
                 text = "Sprechen · ${task.scenario.format}",
                 style = DsKickerStyle,
@@ -770,7 +767,7 @@ private fun SpeakingExamTask(
                 color = palette.textSecondary
             )
         }
-        DsCard {
+        DaylightCard {
             Text(
                 text = "Ihr Beitrag (Transkript)",
                 style = MaterialTheme.typography.titleSmall,
@@ -801,12 +798,12 @@ private fun ExamReportScreen(
     pillarReadiness: List<PillarReadiness>,
     onBack: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     val report = remember(paper, answers) {
         ExamSimulationEngine.buildReport(paper, answers, pillarReadiness)
     }
 
-    DsScreen(modifier = Modifier) {
+    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
         // §3.5 (29 Nov 2026, W6a, P6): the exam is a formal instrument, and
         // the report is one too. The total % is demoted from a displayMedium
         // headline on a gold-trimmed plate to a quiet line; the report leads
@@ -845,9 +842,9 @@ private fun ExamReportScreen(
             color = palette.textSecondary
         )
 
-        DsSectionHeader(title = "Teilbewertungen")
+        DaylightSectionHeader(title = "Teilbewertungen")
         report.sectionResults.forEach { result ->
-            DsCard {
+            DaylightCard {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -880,9 +877,9 @@ private fun ExamReportScreen(
         }
 
         if (answers.writingFeedback.isNotEmpty()) {
-            DsSectionHeader(title = "Schreiben nach Rubrik")
+            DaylightSectionHeader(title = "Schreiben nach Rubrik")
             answers.writingFeedback.forEach { (_, fb) ->
-                DsCard {
+                DaylightCard {
                     Text(
                         text = "Rubrikdimensionen",
                         style = MaterialTheme.typography.titleSmall,
@@ -909,8 +906,8 @@ private fun ExamReportScreen(
         }
 
         if (report.recommendationsDe.isNotEmpty()) {
-            DsSectionHeader(title = "Nächste Schritte")
-            DsCard {
+            DaylightSectionHeader(title = "Nächste Schritte")
+            DaylightCard {
                 report.recommendationsDe.forEach { rec ->
                     Text(
                         text = "· $rec",

@@ -10,6 +10,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,10 +101,15 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure
-    // and section rhythm like the other hub screens. The celebration
-    // stays the screen's header; no second DsScreenHeader is added.
-    DaylightProfilePage(modifier = modifier, topPadding = DsSpace.xl) {
+    // Daylight page (2 Dec 2026): Night scaffold with the compact masthead shared with the Coach
+    // hub; the celebration verdict follows it.
+    DaylightProfilePage(modifier = modifier) {
+        DaylightProfileHeader(
+            kicker = "Dein Coach",
+            title = "Rückblick",
+            subtitle = null,
+            titleSize = 64.dp
+        )
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
         // instead of the old ring-plus-particle-drift block. Reduced motion
         // keeps the verdict only. No ring, no minute/area pills: the session

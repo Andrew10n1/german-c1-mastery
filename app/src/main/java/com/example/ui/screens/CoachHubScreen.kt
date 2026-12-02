@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.ContentAssetPipeline
 import com.example.domain.engine.ControllerDecisionEvent
@@ -113,11 +114,12 @@ fun CoachHubScreen(
         // Redesign 26 Nov 2026 (Instinct): compact header replaces the art hero.
         DaylightProfileHeader(
             kicker = "Dein Coach",
-            title = "Dein nächster Schritt.",
-            subtitle = null,
-            titleSize = 36.dp,
-            titleMaxLines = 2,
-            height = 220.dp
+            title = "Coach",
+            subtitle = "Dein nächster Schritt.",
+            subtitleCaps = false,
+            subtitleSize = 30.sp,
+            titleSize = 78.dp,
+            height = 230.dp
         )
 
         SegmentedPillMenu(

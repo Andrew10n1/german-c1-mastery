@@ -2,66 +2,62 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsKickerStyle
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DaylightGrain
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPhoto
+import com.example.ui.ds.daylightHero
+import com.example.ui.ds.daylightSerif
 
 /**
- * One-time Sonare introduction. No questionnaire, level selection or setup wall:
- * the learner enters the live Heute experience with one action. It can be skipped
- * immediately and never changes curriculum, placement or existing learner data.
+ * One-time Sonare introduction ("Tageslicht", 2 Dec 2026, Instinct; UNCOMPILED, not
+ * emulator-verified). No questionnaire, level selection or setup wall: the learner enters the
+ * live Heute experience with one action. Same copy, tags and behaviour as before; the
+ * presentation moved to the Daylight system (graded photo, Bodoni word, Instrument Serif lines,
+ * caps label, Ivory pill button).
  */
 @Composable
 fun SonareWelcomeScreen(
     onStart: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(palette.canvasBg)
-    ) {
-        Image(
-            painter = painterResource(R.drawable.photo_heute_stuttgart),
-            contentDescription = "Stuttgart in der Abenddämmerung",
-            contentScale = ContentScale.Crop,
-            alignment = Alignment.Center,
+    val ivory = DaylightColors.Ivory
+    Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+        DaylightPhoto(
+            imageRes = R.drawable.photo_heute_stuttgart,
+            wash = listOf(0f to Color(0xFF6A3A8A), 1f to Color(0xFFFF9A5C)),
+            scrim = listOf(
+                0f to DaylightColors.Night.copy(alpha = 0.42f),
+                0.38f to DaylightColors.Night.copy(alpha = 0.30f),
+                0.68f to DaylightColors.Night.copy(alpha = 0.82f),
+                1f to DaylightColors.Night
+            ),
             modifier = Modifier.fillMaxSize()
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to palette.imprintStageBg.copy(alpha = 0.42f),
-                        0.38f to palette.imprintStageBg.copy(alpha = 0.36f),
-                        0.68f to palette.imprintStageBg.copy(alpha = 0.86f),
-                        1f to palette.imprintStageBg
-                    )
-                )
         )
         Column(
             modifier = Modifier
@@ -81,44 +77,44 @@ fun SonareWelcomeScreen(
                 )
                 Text(
                     text = "sonare",
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontFamily = SpectralReadingFamily,
-                        fontWeight = FontWeight.SemiBold
-                    ),
-                    color = palette.imprintStageText
+                    style = daylightHero(56.sp),
+                    color = ivory
                 )
             }
             Text(
                 text = "LANGUAGES FOR REAL LIFE",
-                style = DsKickerStyle,
-                color = palette.primaryAccent
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.85f)
             )
             Text(
                 text = "Eine Sprache.\nEine neue Welt.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = MaterialTheme.typography.displaySmall.lineHeight * 1.02f
-                ),
-                color = palette.imprintStageText
+                style = daylightSerif(36.sp, italic = true),
+                color = ivory
             )
             Text(
                 text = "Entdecke Geschichten, Kultur und echte Stimmen. Lerne Deutsch nicht nur zu verstehen, sondern im Leben zu verwenden.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = palette.imprintStageSubtext
+                style = daylightSerif(18.sp, lineHeightEm = 1.25f),
+                color = ivory.copy(alpha = 0.8f)
             )
             Spacer(Modifier.height(8.dp))
-            DsGlowButton(
-                text = "Sonare öffnen",
-                onClick = onStart,
-                modifier = Modifier.fillMaxWidth(),
-                testTag = "sonare_welcome_start"
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(ivory)
+                    .clickable(role = Role.Button, onClick = onStart)
+                    .testTag("sonare_welcome_start"),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = "Sonare öffnen", style = DaylightLabel, color = DaylightColors.Ink)
+            }
             Text(
                 text = "Ein Schritt genügt. Dein Lernweg entwickelt sich mit dir.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.imprintStageSubtext
+                style = DaylightLabel.copy(letterSpacing = 0.sp),
+                color = ivory.copy(alpha = 0.7f)
             )
         }
+        DaylightGrain(modifier = Modifier.matchParentSize())
     }
 }

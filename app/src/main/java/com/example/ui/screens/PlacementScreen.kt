@@ -34,8 +34,6 @@ import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
@@ -53,7 +51,7 @@ private fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit
 ) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("DEIN STARTPUNKT", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
@@ -95,7 +93,7 @@ private fun PlacementResultScreen(
                     )
                 }
 
-                DsSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
+                DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
                 r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                         Row(
@@ -147,7 +145,7 @@ private fun PlacementResultScreen(
 
 @Composable
 private fun PlacementLoadingScreen(palette: VibePalette) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SONARE · EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
@@ -165,7 +163,7 @@ private fun PlacementStaleScreen(
     palette: VibePalette,
     onRestart: () -> Unit
 ) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("EINSTUFUNG", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
@@ -303,11 +301,11 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
 
     val r = result
     if (r != null) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementResultScreen(r = r, palette = palette, onFinished = onFinished)
         }
         return
@@ -319,7 +317,7 @@ fun PlacementScreen(
     var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
 
     if (items.isEmpty()) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementLoadingScreen(palette)
         }
         return
@@ -327,7 +325,7 @@ fun PlacementScreen(
 
     val item = items.getOrNull(index)
     if (item == null) {
-        DsScreen {
+        DaylightProfilePage(topPadding = DsSpace.lg) {
             PlacementStaleScreen(
                 palette = palette,
                 onRestart = {
@@ -340,7 +338,7 @@ fun PlacementScreen(
     }
 
     val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
-    DsScreen {
+    DaylightProfilePage(topPadding = DsSpace.lg) {
         PlacementQuestionContent(
             item = item,
             itemCount = items.size,
