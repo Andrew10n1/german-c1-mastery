@@ -146,6 +146,12 @@ class WorkerDVisualPassTest {
                 }
             }
         }
+        // The screen reveals its header and cards through AnimatedVisibility /
+        // animateFloatAsState; under a frozen clock they need frames by hand.
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1000)
+        compose.waitForIdle()
         // Node text is "LESEBIBLIOTHEK - DOMÄNE <label>" so substring.
         compose.onNodeWithText("LESEBIBLIOTHEK", substring = true).assertExists()
         // Substring: the card excerpt node carries the FULL passage text
