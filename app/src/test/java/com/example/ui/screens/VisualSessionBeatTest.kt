@@ -7,6 +7,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.engine.DailyBeatType
@@ -129,7 +130,8 @@ class VisualSessionBeatTest {
         // session path.
         compose.onNodeWithTag("konnektoren_map").assertExists()
         compose.onNodeWithTag("konnektoren_block_claim_0").assertExists()
-        compose.onNodeWithTag("konnektoren_link_deshalb").assertExists()
+        // "deshalb" opens two argument paragraphs in this passage, so two link rows carry the tag.
+        compose.onAllNodesWithTag("konnektoren_link_deshalb")[0].assertExists()
     }
 
     @Test
@@ -158,7 +160,8 @@ class VisualSessionBeatTest {
         compose.onNodeWithTag("pilot_reading_text").assertExists()
         compose.onNodeWithTag("konnektoren_map").assertExists()
         compose.onNodeWithTag("konnektoren_block_claim_0").assertExists()
-        compose.onNodeWithTag("konnektoren_link_deshalb").assertExists()
+        // "deshalb" opens two argument paragraphs in this passage, so two link rows carry the tag.
+        compose.onAllNodesWithTag("konnektoren_link_deshalb")[0].assertExists()
     }
 
     @Test

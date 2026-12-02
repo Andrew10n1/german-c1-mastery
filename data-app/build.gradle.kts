@@ -27,4 +27,8 @@ dependencies {
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlinx.coroutines.android)
+  // 2 Dec 2026 (Instinct): the relocated JSON helper test needs JUnit and a real org.json
+  // (android.jar stubs throw in unit tests); same pair core-diagnostics already uses.
+  testImplementation(libs.junit)
+  testImplementation(libs.org.json)
 }
