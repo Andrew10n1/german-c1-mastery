@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -199,9 +200,9 @@ class PodcastPlayerCardScrollTest {
             compose.waitForIdle()
             compose.onNodeWithText("Fragen").performScrollTo().performClick()
             compose.onNodeWithText(question().question).performScrollTo().assertIsDisplayed()
-            compose.onNodeWithText(question().options[0]).performClick()
-            // The result callback fires from a LaunchedEffect after the answer
-            // state lands; let it run before reading the captured map.
+            // The tag sits on the clickable Surface; the option's Text node
+            // itself carries no click action.
+            compose.onNodeWithTag("pilot_media_quiz_0_0").performScrollTo().performClick()
             compose.waitForIdle()
             assertEquals(mapOf(0 to true), quizResult)
         } finally {

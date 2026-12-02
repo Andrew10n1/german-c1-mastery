@@ -85,6 +85,9 @@ class CollocationPartnerChoiceTest {
         compose.onNodeWithText("Fällig · Abruf 62%").assertIsDisplayed()
         compose.onNodeWithTag("collocation_partner_trap").assertDoesNotExist()
         compose.onNodeWithTag("collocation_partner_option_bringen").performClick()
+        // Frozen clock: the click's state change only recomposes on a frame.
+        compose.mainClock.advanceTimeBy(200)
+        compose.waitForIdle()
         // Wrong pick: trap warning + evidence appear, chosen chip is
         // marked "Nicht ganz", the correct partner is highlighted.
         compose.onNodeWithTag("collocation_partner_trap").assertIsDisplayed()
@@ -95,6 +98,8 @@ class CollocationPartnerChoiceTest {
         // The lock: tapping the correct option afterwards changes
         // nothing — the trap is still shown, the wrong pick still marked.
         compose.onNodeWithTag("collocation_partner_option_üben").performClick()
+        compose.mainClock.advanceTimeBy(200)
+        compose.waitForIdle()
         compose.onNodeWithTag("collocation_partner_trap").assertIsDisplayed()
         compose.onNodeWithText("Nicht ganz").assertIsDisplayed()
     }
@@ -114,6 +119,8 @@ class CollocationPartnerChoiceTest {
         compose.onNodeWithTag("collocation_partner_choice").assertIsDisplayed()
         compose.onNodeWithTag("collocation_partner_evidence").assertDoesNotExist()
         compose.onNodeWithTag("collocation_partner_option_durchführen").performClick()
+        compose.mainClock.advanceTimeBy(200)
+        compose.waitForIdle()
         // Correct pick: the attested example is revealed, no trap, the
         // chip is marked "Richtig".
         compose.onNodeWithTag("collocation_partner_evidence").assertIsDisplayed()

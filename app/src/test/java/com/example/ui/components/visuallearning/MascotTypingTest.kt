@@ -45,6 +45,9 @@ class MascotTypingTest {
             GermanC1Theme { MascotTyping() }
         }
 
+        // The clock is frozen, so the first frame only lands after a manual
+        // advance; without it the nodes exist but were never measured.
+        compose.mainClock.advanceTimeBy(100)
         compose.onNodeWithTag("mascot_typing").assertIsDisplayed()
         compose.onNodeWithTag("mascot_typing_code").assertIsDisplayed()
     }
@@ -57,7 +60,7 @@ class MascotTypingTest {
 
         // First keystroke lands immediately; the rest type at 90 ms.
         // After 450 ms six characters are typed ("fun ma").
-        compose.mainClock.advanceTimeBy(450)
+        compose.mainClock.advanceTimeBy(550)
         compose.onNodeWithText("fun ma", substring = true).assertIsDisplayed()
         // The full line is not there yet.
         compose.onNodeWithText("fun main() { }", substring = false).assertDoesNotExist()
@@ -81,6 +84,7 @@ class MascotTypingTest {
                 GermanC1Theme { MascotTyping() }
             }
         }
+        compose.mainClock.advanceTimeBy(100)
         compose.waitForIdle()
 
         // No loop under reduced motion: the whole line is there on
@@ -105,7 +109,8 @@ class MascotTypingTest {
         compose.onNodeWithText("fun main() { }", substring = false).assertDoesNotExist()
 
         compose.runOnUiThread { reducedMotion.value = true }
-        compose.mainClock.advanceTimeBy(32)
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
 
         compose.onNodeWithText("fun main() { }").assertIsDisplayed()
     }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,6 +21,7 @@ import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.GrammarRole
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.LocalReducedMotion
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,13 +58,14 @@ class ReusableLessonRolesTest {
 
         // ConceptVisual's NominalTransformDiagram runs an infinite 1300 ms pulse
         // (VisualInfographics.kt) whenever reduced motion is off, which it is in
-        // Robolectric tests (LocalReducedMotion defaults to false). With the test
-        // clock auto-advancing, waitForIdle() can never observe an idle frame
-        // -> AppNotIdleException in full-suite runs. Freeze the clock and advance
-        // it manually, as PodcastCoverArtworkRenderTest does.
-        compose.mainClock.autoAdvance = false
+        // Robolectric tests (LocalReducedMotion defaults to false) - so provide
+        // reduced motion and let the clock AUTO-ADVANCE. The old frozen-clock
+        // pattern deadlocked every performScrollTo below (scroll animations are
+        // clock-driven and never finish on a frozen clock): waitForIdle spun and
+        // ShadowTrace spans OOM'd the fork after 32 min of GC thrash (2 Dec CI).
         compose.setContent {
             GermanC1Theme {
+                CompositionLocalProvider(LocalReducedMotion provides true) {
                 val accent = LocalVibePalette.current.primaryAccent
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     // 1. ConceptVisual (both diagram overloads)
@@ -144,6 +147,7 @@ class ReusableLessonRolesTest {
                         visualTestTag = "role_lesson_summary_visual"
                     )
                 }
+                }
             }
         }
 
@@ -174,12 +178,10 @@ class ReusableLessonRolesTest {
     @Test
     fun unitVisualAndSummaryTogglesRenderSentenceBuilderAndSentenceTransformation() {
         val deck = funinoDeck()
-        // Same infinite-animation clock freeze as above: LessonSummaryVisual /
-        // UnitVisualLearningExperience share this rule, and the frozen clock
-        // makes every waitForIdle() in this test deterministic.
-        compose.mainClock.autoAdvance = false
+        // Same reduced-motion + auto-advancing clock as above.
         compose.setContent {
             GermanC1Theme {
+                CompositionLocalProvider(LocalReducedMotion provides true) {
                 val accent = LocalVibePalette.current.primaryAccent
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     UnitVisualLearningExperience(
@@ -194,6 +196,7 @@ class ReusableLessonRolesTest {
                         deck = deck,
                         accent = accent
                     )
+                }
                 }
             }
         }
