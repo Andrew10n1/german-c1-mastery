@@ -18,9 +18,10 @@ object DaylightProgress {
         val t = taskType.uppercase()
         return when {
             t.contains("SPEAK") -> DaylightSkill.SPRECHEN
-            t.contains("WRITING") -> DaylightSkill.SCHREIBEN
-            t.contains("MEDIA") || t.contains("LISTEN") || t.contains("AUDIO") -> DaylightSkill.HOEREN
-            t.contains("READING") || t.contains("EXPOSURE") || t.contains("AUTHENTIC_LESSON") -> DaylightSkill.LESEN
+            t.startsWith("WRITING") -> DaylightSkill.SCHREIBEN
+            t.startsWith("LISTEN") || t == "MEDIA" || t == "MEDIA_COMPREHENSION" ||
+                t == "MEDIA_FREE_RESPONSE" || t == "MEDIA_JOURNALISM" -> DaylightSkill.HOEREN
+            t.startsWith("READING") || t == "EXPOSURE" || t.startsWith("AUTHENTIC") -> DaylightSkill.LESEN
             else -> null
         }
     }

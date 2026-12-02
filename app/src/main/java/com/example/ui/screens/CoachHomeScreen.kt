@@ -179,8 +179,6 @@ fun CoachHomeScreen(
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
             dateline = dateline,
-            eyebrow = stageLead?.let { "DEIN HEUTIGER FOKUS · ${it.sectorNumber}" }
-                ?: "DEIN LERNMOMENT",
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Deutsch. Mit Haltung.",

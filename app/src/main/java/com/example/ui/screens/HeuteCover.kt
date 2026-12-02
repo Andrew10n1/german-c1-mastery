@@ -43,7 +43,6 @@ import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.DaylightSunArc
 import com.example.ui.ds.daylightHero
-import com.example.ui.ds.daylightPhaseLabel
 import com.example.ui.ds.daylightSerif
 
 /**
@@ -57,7 +56,6 @@ import com.example.ui.ds.daylightSerif
 @Composable
 internal fun HeuteCover(
     dateline: String,
-    eyebrow: String,
     headline: String,
     standfirst: String?,
     actionLabel: String,
@@ -76,11 +74,12 @@ internal fun HeuteCover(
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
     }
-    val nextSkill = DaylightSkill.entries.firstOrNull { it !in skillsDoneToday }
+    val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
+    val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
     val stepLabel = if (nextSkill == null) {
         "Alle vier Lichter erledigt"
     } else {
-        "Schritt ${DaylightSkill.entries.indexOf(nextSkill) + 1} von 4 · ${nextSkill.labelDe}"
+        "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
     }
     Box(
         modifier = modifier
@@ -130,7 +129,7 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
-        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = (skillsDoneToday.size + 1).coerceAtMost(4))
+        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
         Text(
             text = "HAMBURG · SPEICHERSTADT",
             style = DaylightLabel,

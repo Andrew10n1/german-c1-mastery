@@ -87,7 +87,6 @@ fun StudioScreen(
                     focusY = 0.25f,
                     washTop = Color(0xFF0A1040),
                     washBottom = Color(0xFF4A5AD0),
-                    subline = "Ein Entwurf. Eine Korrektur.",
                     tag = "Produzieren",
                     description = "Schreiben: Brandenburger Tor bei Dämmerung",
                     onClick = onStartWriting,
@@ -100,7 +99,6 @@ fun StudioScreen(
                     focusY = 0.55f,
                     washTop = Color(0xFF7A2A5A),
                     washBottom = Color(0xFFFFA040),
-                    subline = "Am Tisch, im Café. Ein echtes Gespräch.",
                     tag = "Produzieren",
                     description = "Sprechen: Alte Brücke in Heidelberg am Abend",
                     onClick = onStartSpeaking,
@@ -113,7 +111,6 @@ fun StudioScreen(
                     focusY = 0.7f,
                     washTop = Color(0xFF1A6A8A),
                     washBottom = Color(0xFFFFE08A),
-                    subline = "Erst die Stimme, dann der Text.",
                     tag = "Verstehen",
                     description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
                     onClick = onStartListening,
@@ -126,11 +123,6 @@ fun StudioScreen(
                     focusY = 0.6f,
                     washTop = Color(0xFF6A3A8A),
                     washBottom = Color(0xFFFF8A5A),
-                    subline = if (readingPassageTitle != null && readingPassageWordCount != null) {
-                        "$readingPassageTitle · $readingPassageWordCount Wörter"
-                    } else {
-                        readingPassageTitle ?: "Der Text, der heute zählt"
-                    },
                     tag = "Verstehen",
                     description = "Lesen: Speicherstadt in Hamburg am Morgen",
                     onClick = onStartReading,
@@ -212,7 +204,6 @@ private fun SkillBand(
     focusY: Float,
     washTop: Color,
     washBottom: Color,
-    subline: String,
     tag: String,
     description: String,
     onClick: () -> Unit,
