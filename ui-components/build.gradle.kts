@@ -23,13 +23,10 @@ android {
 dependencies {
   api(project(":core-model"))
   api(project(":domain-engine"))
-  api(project(":data-resource-api"))
   api(project(":data-app"))
-  api(project(":ai-gemini"))
   api(project(":audio-app"))
   api(project(":domain-vocabulary"))
   implementation(libs.androidx.core.ktx)
-  api(libs.androidx.datastore.preferences)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)
