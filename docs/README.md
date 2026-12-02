@@ -1,3 +1,4 @@
+- **[Phase 2 shared public-network address policy](changes/2026-12-02-phase2-shared-public-address-policy.md)**: consolidates the identical IPv4/IPv6 address predicate used by podcast RSS and public learning-source DNS checks; preserves the existing policy and adds literal-address JVM tests. Kotlin execution remains CI-gated.
 - **[Phase 2 podcast URL validation reuse](changes/2026-12-02-phase2-podcast-url-validation-reuse.md)**: avoids resolving DNS twice for each accepted podcast transcript/enclosure URL by retaining the exact validated value; adds a deterministic per-host lookup regression test. URL policy is unchanged. Kotlin tests remain CI-gated.
 
 # Project documentation

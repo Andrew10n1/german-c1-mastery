@@ -21,13 +21,10 @@ import java.util.concurrent.TimeUnit
 // Widened from internal to public during the :domain-engine split (1 Dec 2026):
 // used from both :domain-engine and :app now.
 object PublicLearningSourceFetch {
-    private fun isPublicAddress(a: InetAddress): Boolean = !a.isAnyLocalAddress && !a.isLoopbackAddress &&
-        !a.isLinkLocalAddress && !a.isSiteLocalAddress && !a.isMulticastAddress &&
-        !(a.address.size == 16 && (a.address[0].toInt() and 0xfe) == 0xfc)
     private val client = OkHttpClient.Builder().followRedirects(false).followSslRedirects(false)
         .dns(object : okhttp3.Dns {
             override fun lookup(hostname: String): List<InetAddress> = InetAddress.getAllByName(hostname).toList().also {
-                require(it.isNotEmpty() && it.all(::isPublicAddress)) { "Private network sources are not supported" }
+                require(it.isNotEmpty() && it.all { address -> PublicNetworkAddressPolicy.isPublicAddress(address) }) { "Private network sources are not supported" }
             }
         }).connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
 

@@ -1,6 +1,7 @@
 package com.example.audio
 
 import android.content.Context
+import com.example.data.resource.PublicNetworkAddressPolicy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -46,18 +47,12 @@ object PodcastRssClient {
             val addresses = runCatching { hostResolver(host) }.getOrNull()
                 ?: return false
             if (addresses.isEmpty()) return false
-            return addresses.all { isPublicAddress(it) }
+            return addresses.all { address -> PublicNetworkAddressPolicy.isPublicAddress(address) }
         }
         val address = runCatching { InetAddress.getByName(literal) }.getOrNull() ?: return false
-        return isPublicAddress(address)
+        return PublicNetworkAddressPolicy.isPublicAddress(address)
     }
 
-    /** True only for a public (non-private, non-loopback, non-link-local, non-multicast, non-ULA) address. */
-    private fun isPublicAddress(address: InetAddress): Boolean =
-        !address.isAnyLocalAddress && !address.isLoopbackAddress &&
-            !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
-            !address.isMulticastAddress &&
-            !(address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc)
 
 
 
