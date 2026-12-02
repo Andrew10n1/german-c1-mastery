@@ -10,6 +10,8 @@
 
 - **[Phase 2 orphan editorial hero drawable removal](changes/2026-12-02-phase2-remove-orphan-hero-drawable.md)**: deletes the previously documented, unreferenced 14,554-byte `hero_editorial_focus.png` drawable after Kotlin, XML, and dynamic-resource reference checks; keeps its historical provenance note and corrects the 29 Nov resource-count snapshot. APK/resource processing remains CI-gated.
 
+- **[Phase 2 navigation-test polling correction](changes/2026-12-02-phase2-navigation-test-polling.md)**: replaces five ineffective `return@repeat` polling loops in `HomeToSessionNavigationTest` with Compose `waitUntil`, preserving timeout budgets and navigation assertions while returning immediately when each UI marker appears. Kotlin test execution remains CI-gated.
+
 ## Current authoritative status (1 Dec 2026)
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.

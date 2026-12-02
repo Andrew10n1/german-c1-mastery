@@ -56,17 +56,13 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         }
         // 2 Dec 2026 (redesign merge): first install opens on the skippable
         // SonareWelcomeScreen — dismiss it to reach home.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()) return@repeat
+        compose.waitUntil(timeoutMillis = 7_200) {
+            compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("sonare_welcome_start").performClick()
         // Wait for startup seeding + the control-state flow past its 120ms debounce.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()) return@repeat
+        compose.waitUntil(timeoutMillis = 7_200) {
+            compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("start_session_btn").assertExists()
         shot("nav_first_install_home")
@@ -74,38 +70,28 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         // startSessionWithDuration -> prepareNewSession -> onReady -> navigate("session?startIndex=0")
         // 2 Dec 2026 (redesign): the session opens on a cover interstitial
         // (session_cover) whose Beginnen button starts the beat chrome.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty() ||
+        compose.waitUntil(timeoutMillis = 7_200) {
+            compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()
-            ) return@repeat
         }
         if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag("session_cover_begin").performClick()
         }
-        var navigated = false
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()) {
-                navigated = true
-                return@repeat
+        val navigated = runCatching {
+            compose.waitUntil(timeoutMillis = 7_200) {
+                compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()
             }
-        }
+        }.isSuccess
         if (!navigated) {
             System.err.println("NAV DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
         // Destination proof: the stable session markers the worker keeps.
         compose.onNodeWithTag("session_progress_bar").assertExists()
-        var headerFound = false
-        repeat(20) {
-            settle()
-            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) {
-                headerFound = true
-                return@repeat
+        val headerFound = runCatching {
+            compose.waitUntil(timeoutMillis = 2_400) {
+                compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()
             }
-        }
+        }.isSuccess
         if (!headerFound) {
             System.err.println("HEADER DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
