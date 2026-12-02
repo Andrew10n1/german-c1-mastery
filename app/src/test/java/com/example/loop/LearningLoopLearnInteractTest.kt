@@ -93,6 +93,7 @@ class LearningLoopLearnInteractTest {
     @Test
     fun learn_sessionQueueBeatsHaveRealTitlesAndTime() = runBlocking {
         controller.ensureInitialized()
+        controller.updateDailyGoal(25)
         val queue = controlState().dailySessionQueue
         assertTrue(queue.isNotEmpty())
         assertEquals("duplicate beat ids", queue.size, queue.map { it.id }.distinct().size)
@@ -146,6 +147,7 @@ class LearningLoopLearnInteractTest {
     @Test
     fun interact_sessionControllerWalksTheRealQueue() = runBlocking {
         controller.ensureInitialized()
+        controller.updateDailyGoal(25)
         val queue = controlState().dailySessionQueue
         assertTrue(queue.size >= 2)
         val session = SessionController(queue)
