@@ -66,6 +66,10 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // ScrollToIndex action; performScrollToNode's animated scroll never
         // settles under the frozen test clock and OOMs (ShadowTrace growth).
         compose.onNodeWithTag("explore_section_index").performScrollToIndex(4)
+        // Under the frozen clock the scroll applies to the list state at once
+        // but the re-layout only lands on the next hand-stepped frame, so
+        // settle before reading visibility.
+        settle()
         compose.onNodeWithText("Abgeschlossen").assertIsDisplayed()
         shot("explore_tabs_artikel")
         compose.onNodeWithText("Abgeschlossen").performClick()
@@ -101,9 +105,15 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // never loads. Scroll it into view first (instant, frozen-clock safe).
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         settle()
+        // Mirror the podcast artwork test (PodcastPlayerVisualShotTest): Coil
+        // only resolves the local drawable while the clock auto-advances, so
+        // unfreeze just for the load window, then refreeze for the capture.
+        compose.mainClock.autoAdvance = true
         compose.waitUntil(5_000) {
             compose.onAllNodesWithTag("topic_image_loaded").fetchSemanticsNodes().isNotEmpty()
         }
+        compose.mainClock.autoAdvance = false
+        settle()
 
         compose.onNodeWithTag("topic_image_loaded").assertIsDisplayed()
         compose.onNodeWithText("Bild: Foto: Deutschlandfunk · Quelle").assertExists()
