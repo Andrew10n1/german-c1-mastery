@@ -44,8 +44,8 @@ belongs to the visual/media lane. The test file was left unmodified.
   did not record it: tapping a transcript cue did not invoke `onWordTapped`
   on either device — after the scroll fix the same device test progressed
   past the scroll failure and failed later at the word-tap assertion. The fix
-  landed at `b33b785d` (consumption-independent tap detection in
-  `TappableGermanText`, `WordTapComponents.kt`); the test file was left
+  landed at `b33b785d` in `WordTapComponents.kt` at the time; the component
+  moved on 2 Dec 2026 to `ui-components/.../TappableGermanText.kt`. The test file was left
   unmodified. Device verification pending — the unchanged device test re-run
   decides it.
 - **Instrumented-suite status** (per
