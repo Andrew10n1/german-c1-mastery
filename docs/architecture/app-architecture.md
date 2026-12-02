@@ -43,9 +43,9 @@ The main layers are:
 
 The Compose sources are split into Android library modules to keep Kotlin compiler units bounded:
 
-- `ui-components` owns shared design-system primitives and reusable UI.
+- `ui-components` owns shared design-system primitives and cross-feature UI, including the tappable German reading surface.
 - `ui-media` owns the podcast/transcript and video players and depends on `ui-components`.
-- `ui-visual-learning` owns lesson visuals and word-interaction components and depends on `ui-components`.
+- `ui-visual-learning` owns lesson visuals and lesson-specific interaction components and depends on `ui-components`.
 - `app` assembles screens and depends on all three UI modules.
 
 The dependency direction is one-way from feature UI modules to shared UI; the shared module does not depend on either feature module.

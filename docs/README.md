@@ -9,6 +9,7 @@
 - **[Phase 2 data-layer API exposure cleanup](changes/2026-12-02-phase2-data-app-api-surface.md)**: changed `:data-app` from `api` to `implementation` in `:ui-components`, `:ui-media`, and `:ui-visual-learning`. The data-layer types are used inside implementations, not public composable signatures; all current consumers retain direct `:data-app` dependencies. Source-audited; Gradle resolution/compilation remains pending.
 
 - **[Phase 2 unused UI module edge removal](changes/2026-12-02-phase2-remove-unused-ui-media-visual-learning-edge.md)**: removed the unused `:ui-media -> :ui-visual-learning` Gradle API dependency. No source, generated-resource, reflection, serialization, or public-signature references from `:ui-media` to `:ui-visual-learning` were found; the app already depends on both modules directly.
+- **[Phase 2 shared word-tap component boundary correction](changes/2026-12-02-phase2-shared-word-tap-component-boundary.md)**: CI exposed an implicit same-package `TappableGermanText` dependency from `:ui-media` into `:ui-visual-learning`; the unchanged component and gesture helpers now live in `:ui-components`, preserving the feature-module dependency direction and existing package/signature.
 
 ## 30 Nov 2026 status (historical)
 
