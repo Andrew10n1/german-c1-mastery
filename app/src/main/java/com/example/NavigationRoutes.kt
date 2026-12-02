@@ -104,3 +104,10 @@ internal val TopLevelRouteSet = setOf(
     ROUTE_ROADMAP,
     ROUTE_SESSION
 )
+
+/** Path arguments are always percent-encoded so ids with "/", "?", spaces or "#" cannot break the route. */
+internal fun storyRoute(scenarioId: String): String = "story/" + android.net.Uri.encode(scenarioId)
+internal fun legalRoute(document: String): String = "legal/" + android.net.Uri.encode(document)
+
+/** Routes with arguments must not restore saved state: the restored entry would carry stale arguments. */
+internal fun routeRestoresState(route: String): Boolean = !route.contains('/') && !route.contains('?')

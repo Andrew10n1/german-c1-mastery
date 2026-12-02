@@ -37,6 +37,8 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.toArgb
@@ -275,7 +277,7 @@ fun GermanC1AppRoot(
                 popUpTo(parentRoute) { saveState = true }
             }
             launchSingleTop = true
-            restoreState = true
+            restoreState = routeRestoresState(route)
         }
     }
 
@@ -316,10 +318,15 @@ fun GermanC1AppRoot(
     // §37: non-blocking global offline banner.
     val online by remember(appContext) { ConnectivityMonitor.onlineFlow(appContext) }
         .collectAsStateWithLifecycle(initialValue = ConnectivityMonitor.isOnline(appContext))
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(viewModel) {
+        viewModel.userMessages.collect { message -> snackbarHostState.showSnackbar(message) }
+    }
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 600.dp
 
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             contentWindowInsets = WindowInsets.safeDrawing,
             containerColor = palette.canvasBg,
             bottomBar = {
@@ -761,7 +768,7 @@ fun GermanC1AppRoot(
                             completedUnitIds = completedUnitIds,
                             finishDateEstimate = finishEstimate,
                             onStartMiniPathDay = { day ->
-                                if (day.isRoleplay) openSubScreen("story/${day.contentId}")
+                                if (day.isRoleplay) openSubScreen(storyRoute(day.contentId))
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
                             onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) },
@@ -1246,7 +1253,7 @@ fun GermanC1AppRoot(
                                         .filter { it.dialogueLines.isNotEmpty() }
                                         .map { it.id to it.sceneTitleDe.ifBlank { it.interlocutorName } }
                                 },
-                                onOpenStory = { id -> openSubScreen("story/$id") },
+                                onOpenStory = { id -> openSubScreen(storyRoute(id)) },
                                 onOpenLibraryArea = { area ->
                                     // Bug-scan fix E-P1-5 (29 Nov 2026): navigating to
                                     // ROUTE_PROFILE from the profile screen was a
@@ -1294,7 +1301,7 @@ fun GermanC1AppRoot(
                                 quietHoursStart = quietHoursStart,
                                 quietHoursEnd = quietHoursEnd,
                                 onSetQuietHours = viewModel::setQuietHours,
-                                onOpenLegal = { doc -> openSubScreen("legal/$doc") },
+                                onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
                                 premiumUnlocked = premiumUnlocked,
                                 onOpenPaywall = { openSubScreen(ROUTE_PAYWALL) },
                                 modifier = Modifier.weight(1f)
