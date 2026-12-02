@@ -439,3 +439,7 @@ The 29 Nov inventory row above is a historical snapshot and its declaration list
 - `TodayJourney.kt` is **not** an entirely dead file. `CoachHomeScreen` still uses `TodayRoute`, `DurationSegments`, and `routeWhyToday`; these remain in place.
 - The current file's retained route rows and duration control continue to render the session queue and selection state. No learner-facing behavior was removed by the cleanup.
 
+## Dated correction (2 Dec 2026): orphan editorial hero drawable
+
+The 29 Nov `drawable-nodpi` inventory above remains a historical snapshot at 72 files. The unreferenced `hero_editorial_focus.png` asset (14,554 bytes) was removed from current HEAD in the Phase 2 cleanup after repository-wide checks found no Kotlin `R.drawable` use, XML `@drawable` reference, dynamic `getIdentifier` lookup, or plain-name code reference. The current directory count is 71. Its historical provenance remains recorded in the bundled `credits.md`; no live screen or visual composition used the file.
+

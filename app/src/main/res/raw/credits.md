@@ -298,7 +298,12 @@ in the repo, so they render without one”. All eight file blob SHAs below were 
   (blob SHA `a0a646ada7a8c6f241603d7fb3e75ae2db1526a2`, re-verified at `4d251078`; was `7bc3be777a804209a1aa7d9ba3af59fe56a4fab7` at `fe65fe90`) states the Heute cover deliberately carries no photograph
   at all — the cover is typographic. No photo credit applies to the
   file itself; whether to keep shipping an unreferenced 14,554-byte
-  asset is a cleanup decision, not a licence question. **Deletion staged 29 Nov 2026 (lane 7) — owed via desktop push; the file is still bundled at this HEAD.**
+  asset was a cleanup decision, not a licence question. **REMOVED 2 Dec
+  2026:** the file is no longer bundled. The attribution/provenance record
+  remains here as a historical record of the previously shipped asset.
+  Removal followed repository-wide checks for direct `R.drawable`, XML
+  `@drawable`, dynamic `getIdentifier`, and plain-name references; no
+  code or resource references were found.
 - `app/src/main/res/drawable-nodpi/chapter_stage0–6.webp` (7 files) and
   `unit_*.webp` (46 unit covers): AI-generated illustrations, credited
   in-app as `Illustration: KI-generiert`. Recorded in `SceneStage.kt`
@@ -312,6 +317,9 @@ in the repo, so they render without one”. All eight file blob SHAs below were 
   6 character, 7 chapter-stage, 46 unit, `hero_editorial_focus.png`,
   `ic_launcher_mark_letter.png`). The seven `chapter_stage` plates now
   form the second hero set — see §9.
+  **Dated correction 2 Dec 2026:** `hero_editorial_focus.png` was removed
+  from current HEAD after the reference audit below. The 72-file count above
+  is a historical 29 Nov inventory; current `drawable-nodpi` count is 71.
 - `app/src/main/res/drawable-nodpi/char_*.webp` (6 character portraits):
   provenance is **not recorded anywhere in the repo** found by search
   (re-checked 29 Nov 2026: the only code reference found is usage in
