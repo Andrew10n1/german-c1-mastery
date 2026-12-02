@@ -293,7 +293,7 @@ private fun SkillBand(
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .offset(x = (-18).dp, y = titleY + 4.dp)
+                .offset(x = (-18).dp, y = titleY)
                 .heightIn(min = 32.dp)
                 .clip(RoundedCornerShape(18.dp))
                 .background(Color.Black.copy(alpha = 0.25f))

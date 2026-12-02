@@ -743,7 +743,7 @@ private fun FortschrittHero(
                     )
                     Text(
                         text = "${doneToday.size} von 4",
-                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 18.sp),
                         color = ivory
                     )
                 }
@@ -772,7 +772,7 @@ private fun FortschrittHero(
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(11.dp)
             ) {
                 Text(
                     text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
@@ -785,12 +785,14 @@ private fun FortschrittHero(
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(
                                 text = skill.labelDe,
-                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp),
+                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
                                 color = ivory
                             )
                             Text(
                                 text = "${(share * 100).toInt()}%",
-                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp),
+                                style = com.example.ui.ds.DaylightLabel.copy(
+                                    letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
+                                ),
                                 color = ivory.copy(alpha = 0.75f)
                             )
                         }
