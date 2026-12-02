@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import dev.chrisbanes.haze.haze
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
@@ -98,6 +99,7 @@ fun FortschrittScreen(
         FortschrittHero(
             streakDays = streakDays,
             dailyActivity = dailyActivity,
+            learningObservations = learningObservations,
             title = "Wo du gerade stehst.",
             subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
                 "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
@@ -623,17 +625,25 @@ private fun CoverageRatio(label: String, covered: Int, total: Int) {
 private fun FortschrittHero(
     streakDays: Int,
     dailyActivity: List<DailyActivityEntity>,
+    learningObservations: List<LearningObservationEntity>,
     title: String,
     subtitle: String
 ) {
     val ivory = com.example.ui.ds.DaylightColors.Ivory
+    val hazeState = remember { dev.chrisbanes.haze.HazeState() }
+    val doneToday = remember(learningObservations) {
+        DaylightProgress.doneToday(learningObservations, java.time.LocalDate.now())
+    }
+    val coverage = remember(learningObservations) {
+        DaylightProgress.coverage30(learningObservations, java.time.LocalDate.now())
+    }
     val today = java.time.LocalDate.now()
     val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.toSp() }
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(500.dp)
+            .height(900.dp)
             .background(com.example.ui.ds.DaylightColors.Night)
     ) {
         com.example.ui.ds.DaylightPhoto(
@@ -649,7 +659,7 @@ private fun FortschrittHero(
                 0.8f to Color(0xFF08040A).copy(alpha = 0.95f),
                 1f to Color(0xFF08040A)
             ),
-            modifier = Modifier.matchParentSize()
+            modifier = Modifier.matchParentSize().haze(hazeState)
         )
         Text(
             text = "FORTSCHRITT",
@@ -698,6 +708,92 @@ private fun FortschrittHero(
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
                         color = if (done) com.example.ui.ds.DaylightColors.Ink else ivory
                     )
+                }
+            }
+        }
+        com.example.ui.ds.DaylightGlass(
+            hazeState = hazeState,
+            radius = 28.dp,
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(
+                        text = "HEUTIGE SESSION",
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 2.2.sp),
+                        color = ivory.copy(alpha = 0.75f)
+                    )
+                    Text(
+                        text = "${doneToday.size} von 4",
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+                        color = ivory
+                    )
+                }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
+                        androidx.compose.foundation.layout.Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(5.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                                .background(if (skill in doneToday) skill.color else Color.White.copy(alpha = 0.25f))
+                        )
+                    }
+                }
+                Text(
+                    text = DaylightProgress.sessionLine(doneToday),
+                    style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                    color = ivory
+                )
+            }
+        }
+        com.example.ui.ds.DaylightGlass(
+            hazeState = hazeState,
+            radius = 28.dp,
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
+                    style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 2.2.sp),
+                    color = ivory.copy(alpha = 0.75f)
+                )
+                com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
+                    val share = coverage[skill] ?: 0f
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(
+                                text = skill.labelDe,
+                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp),
+                                color = ivory
+                            )
+                            Text(
+                                text = "${(share * 100).toInt()}%",
+                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp),
+                                color = ivory.copy(alpha = 0.75f)
+                            )
+                        }
+                        androidx.compose.foundation.layout.Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                                .background(Color.White.copy(alpha = 0.2f))
+                        ) {
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(share.coerceIn(0f, 1f))
+                                    .height(5.dp)
+                                    .background(skill.color)
+                            )
+                        }
+                    }
                 }
             }
         }
