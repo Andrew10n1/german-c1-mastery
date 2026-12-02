@@ -1,0 +1,99 @@
+package com.example
+
+import com.example.domain.dictation.DictationResult
+import com.example.domain.dictation.DictationScorer
+import com.example.domain.dictation.DictationWordStatus
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Lane H (new features), 2 Dec 2026 (Instinct): Diktat-Modus scorer tests.
+ */
+class DictationScorerTest {
+
+    @Test
+    fun `perfect transcription scores 1 with case and punctuation ignored`() {
+        val result = DictationScorer.score(
+            reference = "Die Kündigungsfrist beträgt vier Wochen.",
+            answer = "die kündigungsfrist beträgt vier wochen",
+        )
+        assertEquals(1.0, result.score, 1e-9)
+        assertTrue(result.perfect)
+        assertEquals(4, result.correctWords)
+    }
+
+    @Test
+    fun `missing word is localized and costs one word`() {
+        val result = DictationScorer.score(
+            reference = "Die Regierung plant weitreichende Reformen für nächstes Jahr",
+            answer = "Die Regierung plant Reformen für nächstes Jahr",
+        )
+        assertEquals(5.0 / 6.0, result.score, 1e-9)
+        assertFalse(result.perfect)
+        val missing = result.wordResults.filter { it.status == DictationWordStatus.MISSING }
+        assertEquals(1, missing.size)
+        assertEquals("weitreichende", missing.single().reference)
+    }
+
+    @Test
+    fun `extra words do not shift later alignment`() {
+        val result = DictationScorer.score(
+            reference = "Sie betreffen viele Bereiche",
+            answer = "Sie betreffen ganz viele Bereiche",
+        )
+        assertEquals(4, result.correctWords)
+        assertEquals(1, result.wordResults.count { it.status == DictationWordStatus.EXTRA })
+        assertEquals(4, result.wordResults.count { it.status == DictationWordStatus.CORRECT })
+    }
+
+    @Test
+    fun `wrong word is marked wrong not missing plus extra`() {
+        val result = DictationScorer.score(
+            reference = "Der Zug fährt pünktlich ab",
+            answer = "Der Zug kommt pünktlich ab",
+        )
+        assertEquals(1, result.wordResults.count { it.status == DictationWordStatus.WRONG })
+        assertEquals(0, result.wordResults.count { it.status == DictationWordStatus.MISSING })
+        assertEquals(3.0 / 4.0, result.score, 1e-9)
+    }
+
+    @Test
+    fun `umlaut tolerance is opt-in`() {
+        val reference = "Müller öffnet die Tür"
+        val strict = DictationScorer.score(reference, "Muller offnet die Tur")
+        assertTrue(strict.score < 1.0)
+        val tolerant = DictationScorer.score(reference, "Muller offnet die Tur", DictationScorer.Options(umlautTolerant = true))
+        assertEquals(1.0, tolerant.score, 1e-9)
+        assertTrue(tolerant.perfect)
+    }
+
+    @Test
+    fun `eszett becomes ss in tolerant mode`() {
+        val tolerant = DictationScorer.score(
+            reference = "Er heißt Strauß",
+            answer = "er heisst strauss",
+            options = DictationScorer.Options(umlautTolerant = true),
+        )
+        assertEquals(1.0, tolerant.score, 1e-9)
+    }
+
+    @Test
+    fun `empty answer scores zero, empty reference scores one`() {
+        val zero = DictationScorer.score("Ein echter Satz", "")
+        assertEquals(0.0, zero.score, 1e-9)
+        assertFalse(zero.perfect)
+        val empty = DictationScorer.score("  ", "anything")
+        assertEquals(1.0, empty.score, 1e-9)
+        assertFalse(empty.perfect)
+    }
+
+    @Test
+    fun `normalize strips punctuation and collapses whitespace`() {
+        assertEquals(
+            listOf("das", "ist", "ein", "test"),
+            DictationScorer.normalize("  Das   ist… ein Test! "),
+        )
+    }
+}
