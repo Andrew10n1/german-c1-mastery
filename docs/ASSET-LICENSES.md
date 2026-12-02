@@ -19,3 +19,9 @@ Pexels pages list them (not required by the licence).
 ## Generated art
 daylight_grain.png is random noise generated in code. Skill-art (waveforms, rings, strata)
 is drawn in Compose and has no external asset.
+
+## Lesson and story art (2 Dec 2026)
+All unit_*.webp and char_*.webp images are now 512 px crops, graded darker, of the place photographs already listed above
+(daylight_hamburg, daylight_rothenburg, daylight_heidelberg, daylight_berlin, daylight_rothenburg_gasse, photo_disc_berlin,
+photo_disc_blackforest, photo_listen_speicherstadt, photo_write_hall). They keep the licences and
+credits of those photographs. They replace the earlier illustrated and stock images that showed people.
