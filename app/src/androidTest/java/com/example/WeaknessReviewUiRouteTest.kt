@@ -89,9 +89,9 @@ class WeaknessReviewUiRouteTest {
         // control state loads), then navigate to the Speak destination by its
         // dock test tag.
         composeRule.waitUntil(timeoutMillis = 30_000) {
-            composeRule.onAllNodesWithTag("nav_speak").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("nav_studio").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("nav_speak").performClick()
+        composeRule.onNodeWithTag("nav_studio").performClick()
         // §47.1: Üben hub → spontaneous speaking sub-surface.
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithTag("uben_spontaneous_speaking").fetchSemanticsNodes().isNotEmpty()

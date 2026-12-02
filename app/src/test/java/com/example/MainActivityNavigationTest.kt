@@ -27,7 +27,7 @@ class MainActivityNavigationTest {
     @Test
     fun bottomBarExposesFourPrimaryDestinations() {
         val destinations = topDestinationsFor(appIconSet())
-        val expectedTags = listOf("nav_session", "nav_explore", "nav_speak", "nav_library")
+        val expectedTags = listOf("nav_session", "nav_explore", "nav_studio", "nav_library")
         assertEquals(
             listOf("Heute", "Entdecken", "Studio", "Bibliothek"),
             destinations.map { it.label }
@@ -46,7 +46,7 @@ class MainActivityNavigationTest {
         }
 
         compose.onAllNodes(
-            hasTestTag("nav_session") or hasTestTag("nav_explore") or hasTestTag("nav_speak") or
+            hasTestTag("nav_session") or hasTestTag("nav_explore") or hasTestTag("nav_studio") or
                 hasTestTag("nav_library")
         ).assertCountEquals(4)
         expectedTags.forEach { compose.onNodeWithTag(it).assertExists() }
