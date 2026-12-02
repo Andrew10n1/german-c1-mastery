@@ -43,6 +43,35 @@ import com.example.ui.theme.LocalVibePalette
 internal fun hasEvidenceFloorForPercent(assessmentCount: Int, skillCount: Int): Boolean =
     assessmentCount >= 10 && skillCount >= 2
 
+/**
+ * Completion subtitle (2 Dec 2026, Instinct). Elapsed minutes are real wall-clock
+ * time rounded to whole minutes, so a session finished in under 30 s is a true 0;
+ * it is shown as "unter 1 Min" instead of a bare "0 Min". While the post-session
+ * summary has not arrived yet (null) no minutes are claimed at all.
+ */
+internal fun sessionCompletionSubtitle(
+    elapsedMinutes: Int?,
+    completedCount: Int,
+    totalCount: Int,
+    scoredCount: Int?
+): String {
+    val time = when {
+        elapsedMinutes == null -> "Zeit wird berechnet"
+        elapsedMinutes < 1 -> "unter 1 Min"
+        else -> "$elapsedMinutes Min"
+    }
+    val scored = when {
+        scoredCount == null -> ""
+        scoredCount > 0 -> " · $scoredCount bewertet"
+        else -> " · nichts bewertet"
+    }
+    return "$time · $completedCount/$totalCount Schritte$scored"
+}
+
+/** The C1 trajectory needs 10 scored assessments; say how far the learner is. */
+internal fun trajectoryPendingLabel(scoredCount: Int): String =
+    "noch nicht eingestuft · ${scoredCount.coerceIn(0, 10)}/10 Bewertungen"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StintCompletedCard(
@@ -100,11 +129,12 @@ internal fun StintCompletedCard(
                         color = palette.textPrimary
                     )
                     Text(
-                        text = "${adaptationSummary?.elapsedDurationMinutes ?: 0} Min · $completedCount/${totalSectorsCount.coerceAtLeast(completedCount)} Sektoren" +
-                            if ((adaptationSummary?.scoredAssessmentCount ?: 0) > 0)
-                                " · ${adaptationSummary?.scoredAssessmentCount} bewertet"
-                            else
-                                " · nichts bewertet",
+                        text = sessionCompletionSubtitle(
+                            elapsedMinutes = adaptationSummary?.elapsedDurationMinutes,
+                            completedCount = completedCount,
+                            totalCount = totalSectorsCount.coerceAtLeast(completedCount),
+                            scoredCount = adaptationSummary?.scoredAssessmentCount
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -389,7 +419,8 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary
                 )
                 DsMonoValue(
-                    text = effectiveTrajectory?.let { "$effectiveCefr · $it%" } ?: "noch nicht eingestuft",
+                    text = effectiveTrajectory?.let { "$effectiveCefr · $it%" }
+                        ?: trajectoryPendingLabel(adaptationSummary?.scoredAssessmentCount ?: 0),
                     color = palette.textPrimary
                 )
             }
