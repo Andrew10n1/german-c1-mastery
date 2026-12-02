@@ -123,4 +123,26 @@ class LearningLoopQueueTest {
         assertTrue(session.isStintCompleted)
         assertNull(session.activeBeat)
     }
+
+    @Test
+    fun continue_nextStateCarriesTheMistakesJustMade() = withWatchdog {
+        controller.ensureInitialized()
+        controller.updateDailyGoal(25)
+        assertTrue(controlState().unresolvedMistakes.isEmpty())
+        val wrong = curriculum.getAllQuizItems().distinctBy { it.id }.take(4)
+        wrong.forEach {
+            controller.recordQuizAnswer(
+                it, (it.correctIndex + 1) % it.options.size, isCorrect = false, responseTimeMs = 4_000L
+            )
+        }
+        val next = controlState()
+        assertTrue(next.unresolvedMistakes.isNotEmpty())
+        val mistakePillars = next.unresolvedMistakes.map { it.pillarId }.toSet()
+        assertTrue(
+            "mistake pillars $mistakePillars vs answered ${wrong.map { it.pillar.id }}",
+            wrong.any { it.pillar.id in mistakePillars }
+        )
+        assertTrue(next.dailySessionQueue.isNotEmpty())
+        assertTrue(next.dailySessionQueue.all { it.title.isNotBlank() })
+    }
 }
