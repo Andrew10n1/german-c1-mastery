@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -392,6 +393,24 @@ private fun ExamSectionRunner(
             )
         }
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            for (i in 0 until 4) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(
+                            if (i <= sectionIndex) com.example.ui.ds.DaylightColors.Cream
+                            else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)
+                        )
+                )
+            }
+        }
+
         if (task == null) {
             // S-05 empty state: no tasks in this section.
             Text(
@@ -518,39 +537,35 @@ private fun ReadingProbesTask(
                 )
                 Text(
                     text = item.promptDe,
-                    style = com.example.ui.ds.daylightSerif(22.sp),
+                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
                     color = palette.textPrimary
                 )
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
+                    val optShape = RoundedCornerShape(20.dp)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+                            .clip(optShape)
                             .background(
-                                if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.12f)
-                                else palette.textPrimary.copy(alpha = 0.03f)
+                                if (selected) com.example.ui.ds.DaylightColors.Cream
+                                else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
                             )
-                            .border(
-                                width = 1.dp,
-                                color = if (selected) palette.accentFor(DsMood.PRIMARY).copy(alpha = 0.55f)
-                                else palette.textSecondary.copy(alpha = 0.25f),
-                                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)
-                            )
+                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
                             .clickable { onChoice(item.id, optionIndex) }
                             .padding(horizontal = 14.dp, vertical = DsSpace.md),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = "${'A' + optionIndex}",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (selected) palette.accentFor(DsMood.PRIMARY) else palette.textSecondary
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
                             text = option,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
-                            color = palette.textPrimary
+                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
+                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory
                         )
                     }
                 }

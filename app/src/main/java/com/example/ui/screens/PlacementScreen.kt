@@ -64,16 +64,15 @@ private fun PlacementResultScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp))
-                        .background(palette.cardSurface)
+                        .daylightGlassSurface(28.dp)
                         .padding(DsSpace.lg),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                 ) {
                     Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
                     Text(
                         "${r.overallGrammarMastery.toInt()} / 100",
-                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-                        color = palette.textPrimary
+                        style = com.example.ui.ds.daylightHero(56.sp),
+                        color = com.example.ui.ds.DaylightColors.Ivory
                     )
                     Text(
                         if (r.calibrated) {
@@ -244,13 +243,7 @@ private fun PlacementQuestionContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 60.dp)
-                        .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
-                        .background(palette.cardSurface)
-                        .border(
-                            width = 1.dp,
-                            color = palette.borderStroke,
-                            shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp)
-                        )
+                        .daylightGlassSurface(20.dp, 0.dp)
                         .clickable(
                             role = Role.Button,
                             onClick = { onOptionChosen(optionIndex) }
