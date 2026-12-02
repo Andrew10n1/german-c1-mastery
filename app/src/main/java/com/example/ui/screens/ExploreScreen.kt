@@ -282,7 +282,9 @@ fun ExploreScreen(
             contentAlignment = Alignment.TopCenter
         ) {
         LazyColumn(
-            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize(),
+            // explore_feed tag: tests scroll lazy items (e.g. the featured
+            // story below the fold) into composition via ScrollToIndex.
+            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("explore_feed"),
             state = lazyListState,
             contentPadding = PaddingValues(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.cardGap)

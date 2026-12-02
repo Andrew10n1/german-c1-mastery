@@ -1136,6 +1136,15 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
         state.dailySessionQueue.forEachIndexed { index, beat ->
             compose.runOnIdle { activeIndexState.intValue = index }
             repeat(3) { settle() }
+            // Session cover gate (29 Nov 2026 redesign): beat[0] of a fresh
+            // session opens on the Beginnen interstitial, which replaces the
+            // beat chrome (incl. the pinned continue action) until dismissed.
+            // Tap through it before asserting, mirroring
+            // HomeToSessionNavigationTest. Later beats never show the cover.
+            if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("session_cover_begin").performClick()
+                repeat(3) { settle() }
+            }
             val tree = compose.onRoot(useUnmergedTree = true).printToString()
             val label = "beat[$index] type=${beat.beatType} pillar=${beat.targetPillar.id} " +
                 "srs=${beat.srsCards.size} authStage=${beat.authenticLessonStageId} repoUnit=${beat.repoUnit?.unit?.id}"

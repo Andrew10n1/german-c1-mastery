@@ -5,8 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -62,8 +61,11 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         }
         settle()
         // 2 Dec 2026 (editorial section index): tabs live in a LazyRow and
-        // "Abgeschlossen" (5th) starts off-viewport — scroll it in first.
-        compose.onNodeWithTag("explore_section_index").performScrollToNode(hasText("Abgeschlossen"))
+        // "Abgeschlossen" (5th, ExploreTab.entries[4]) starts off-viewport —
+        // scroll it in first. performScrollToIndex dispatches the instant
+        // ScrollToIndex action; performScrollToNode's animated scroll never
+        // settles under the frozen test clock and OOMs (ShadowTrace growth).
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(4)
         compose.onNodeWithText("Abgeschlossen").assertIsDisplayed()
         shot("explore_tabs_artikel")
         compose.onNodeWithText("Abgeschlossen").performClick()
@@ -93,6 +95,11 @@ class ExploreTabsShotTest : BeatShotTestBase() {
                 }
             }
         }
+        settle()
+        // The featured story is the second feed item (after the header) and
+        // starts below the 891dp fold, so it is never composed and its image
+        // never loads. Scroll it into view first (instant, frozen-clock safe).
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         settle()
         compose.waitUntil(5_000) {
             compose.onAllNodesWithTag("topic_image_loaded").fetchSemanticsNodes().isNotEmpty()
