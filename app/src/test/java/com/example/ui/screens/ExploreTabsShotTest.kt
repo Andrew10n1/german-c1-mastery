@@ -15,6 +15,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performTouchInput
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
@@ -143,6 +145,9 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // The loaded-photo tag lives on the image node inside the merged story
         // (CI 10:24: present in the unmerged tree only), so look it up unmerged.
         compose.onNodeWithTag("topic_image_loaded", useUnmergedTree = true).assertExists()
+        // The credit now lives in the card's long-press menu, not on the photo.
+        compose.onNodeWithTag("explore_card_publisher-photo").performTouchInput { longClick() }
+        settle()
         compose.onNodeWithText("Bild: Foto: Deutschlandfunk · Quelle").assertExists()
         compose.onAllNodesWithText("Foto: luvqs · Pixabay").assertCountEquals(0)
         shot("explore_source_photo_preferred")
