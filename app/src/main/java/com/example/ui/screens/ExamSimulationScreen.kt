@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -240,15 +241,12 @@ private fun ExamIntro(
     onBack: () -> Unit
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
-    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
+    DaylightProfilePage(modifier = Modifier) {
+        DaylightProfileHeader(kicker = "Sonare · Prüfung", title = "Prüfung", subtitle = null)
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Text("SONARE · PRÜFUNG", style = DsKickerStyle, color = palette.primaryAccent)
             Text(
                 "Vier Teile.\nEin vollständiger Durchlauf.",
-                style = MaterialTheme.typography.displaySmall.copy(
-                    fontFamily = SpectralReadingFamily,
-                    fontWeight = FontWeight.Medium
-                ),
+                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
             Text(
@@ -803,7 +801,8 @@ private fun ExamReportScreen(
         ExamSimulationEngine.buildReport(paper, answers, pillarReadiness)
     }
 
-    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
+    DaylightProfilePage(modifier = Modifier) {
+        DaylightProfileHeader(kicker = "Prüfungsbericht", title = "Bericht", subtitle = null)
         // §3.5 (29 Nov 2026, W6a, P6): the exam is a formal instrument, and
         // the report is one too. The total % is demoted from a displayMedium
         // headline on a gold-trimmed plate to a quiet line; the report leads
@@ -817,13 +816,8 @@ private fun ExamReportScreen(
         // writing feedback in `answers` carries rubric dimensions, rendered
         // below under "Schreiben nach Rubrik".
         Text(
-            text = "PRÜFUNGSBERICHT",
-            style = DsKickerStyle,
-            color = palette.textSecondary
-        )
-        Text(
             text = "Band ${report.band}",
-            style = MaterialTheme.typography.headlineMedium.copy(fontFamily = SpectralReadingFamily),
+            style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = palette.textPrimary
         )
         Text(

@@ -52,10 +52,9 @@ fun SonareWelcomeScreen(
             imageRes = R.drawable.photo_heute_stuttgart,
             wash = listOf(0f to Color(0xFF6A3A8A), 1f to Color(0xFFFF9A5C)),
             scrim = listOf(
-                0f to DaylightColors.Night.copy(alpha = 0.42f),
-                0.38f to DaylightColors.Night.copy(alpha = 0.30f),
-                0.68f to DaylightColors.Night.copy(alpha = 0.82f),
-                1f to DaylightColors.Night
+                0f to Color.Black.copy(alpha = 0.55f),
+                0.45f to Color(0xFF14081C).copy(alpha = 0.40f),
+                1f to Color(0xFF05030A).copy(alpha = 0.88f)
             ),
             modifier = Modifier.fillMaxSize()
         )
@@ -88,7 +87,7 @@ fun SonareWelcomeScreen(
             )
             Text(
                 text = "Eine Sprache.\nEine neue Welt.",
-                style = daylightSerif(36.sp, italic = true),
+                style = daylightSerif(30.sp, italic = true),
                 color = ivory
             )
             Text(
@@ -102,17 +101,22 @@ fun SonareWelcomeScreen(
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
                     .clip(RoundedCornerShape(28.dp))
-                    .background(ivory)
+                    .background(DaylightColors.Cream)
                     .clickable(role = Role.Button, onClick = onStart)
                     .testTag("sonare_welcome_start"),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "Sonare öffnen", style = DaylightLabel, color = DaylightColors.Ink)
+                Text(text = "Sonare öffnen →", style = DaylightLabel, color = DaylightColors.Ink)
             }
             Text(
-                text = "Ein Schritt genügt. Dein Lernweg entwickelt sich mit dir.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp),
+                text = "EIN SCHRITT GENÜGT. DEIN LERNWEG ENTWICKELT SICH MIT DIR.",
+                style = DaylightLabel,
                 color = ivory.copy(alpha = 0.7f)
+            )
+            Text(
+                text = "FOTO: JULIAN HERZOG · CC BY 4.0",
+                style = DaylightLabel.copy(fontSize = 9.sp, letterSpacing = 1.2.sp),
+                color = ivory.copy(alpha = 0.55f)
             )
         }
         DaylightGrain(modifier = Modifier.matchParentSize())

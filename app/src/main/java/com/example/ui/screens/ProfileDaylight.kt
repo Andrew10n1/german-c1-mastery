@@ -145,7 +145,11 @@ internal fun DaylightProfilePage(
     }
 }
 
-/** Compact (190dp) masthead: navy-plum gradient, caps kicker, Bodoni title, caps subtitle. */
+/**
+ * Compact masthead: navy-plum gradient, then ONE column (caps kicker, Bodoni title, subtitle) so the
+ * kicker and title can never touch at large font scales. The title takes the largest of
+ * 78/70/64/56dp that fits one line (rule lives here, nowhere else); [titleSize] pins a size.
+ */
 @Composable
 internal fun DaylightProfileHeader(
     kicker: String,
@@ -154,14 +158,15 @@ internal fun DaylightProfileHeader(
     trailing: (@Composable () -> Unit)? = null,
     bleed: androidx.compose.ui.unit.Dp = 18.dp,
     subtitleCaps: Boolean = true,
-    titleSize: androidx.compose.ui.unit.Dp = 56.dp,
+    titleSize: androidx.compose.ui.unit.Dp? = null,
     titleMaxLines: Int = 1,
     height: androidx.compose.ui.unit.Dp = 190.dp,
     subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp
 ) {
     val ivory = DaylightColors.Ivory
-    val heroSize = with(LocalDensity.current) { titleSize.toSp() }
-    Box(
+    val density = LocalDensity.current
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = Modifier
             .bleedWidth(bleed)
             .heightIn(min = height)
@@ -178,20 +183,34 @@ internal fun DaylightProfileHeader(
                 onDrawBehind { drawRect(linear); drawRect(glow) }
             }
     ) {
-        Text(
-            text = kicker.uppercase(),
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
-        )
+        val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
+        val fitted = titleSize ?: listOf(78.dp, 70.dp, 64.dp, 56.dp).firstOrNull { candidate ->
+            val width = measurer.measure(
+                text = title,
+                style = daylightHero(with(density) { candidate.toSp() }),
+                maxLines = 1,
+                softWrap = false
+            ).size.width
+            width <= availablePx
+        } ?: 56.dp
+        val heroSize = with(density) { fitted.toSp() }
         if (trailing != null) {
             Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 54.dp)) { trailing() }
         }
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = 22.dp, bottom = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 22.dp, end = 22.dp, top = 54.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            Text(
+                text = kicker.uppercase(),
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.85f),
+                maxLines = 1,
+                modifier = Modifier.padding(start = 2.dp)
+            )
             Text(
                 text = title,
                 style = daylightHero(heroSize),

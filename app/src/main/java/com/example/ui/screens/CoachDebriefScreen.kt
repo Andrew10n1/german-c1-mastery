@@ -107,8 +107,7 @@ fun CoachDebriefScreen(
         DaylightProfileHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
-            subtitle = null,
-            titleSize = 64.dp
+            subtitle = null
         )
         // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
         // instead of the old ring-plus-particle-drift block. Reduced motion

@@ -118,7 +118,6 @@ fun CoachHubScreen(
             subtitle = "Dein nächster Schritt.",
             subtitleCaps = false,
             subtitleSize = 30.sp,
-            titleSize = 78.dp,
             height = 230.dp
         )
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
@@ -51,15 +52,12 @@ private fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit
 ) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
+        DaylightProfilePage {
+            DaylightProfileHeader(kicker = "Dein Startpunkt", title = "Startpunkt", subtitle = null)
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("DEIN STARTPUNKT", style = DsKickerStyle, color = palette.primaryAccent)
                 Text(
                     "Ab hier wird dein Weg persönlicher.",
-                    style = MaterialTheme.typography.displaySmall.copy(
-                        fontFamily = SpectralReadingFamily,
-                        fontWeight = FontWeight.Medium
-                    ),
+                    style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                     color = palette.textPrimary
                 )
                 Text(

@@ -97,7 +97,7 @@ internal fun StintCompletedCard(
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     Text(
                         text = "Session geschafft",
-                        style = com.example.ui.ds.daylightHero(34.sp),
+                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                         color = palette.textPrimary
                     )
                     Text(
