@@ -1322,11 +1322,20 @@ fun PodcastPlayerCard(
                     )
                 }
                 is TranscriptUi.Unavailable -> {
-                    Text(
-                        text = state.messageDe,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
+                    // G11 (2 Dec 2026, Instinct): while a publisher check or local
+                    // transcription runs for this episode, show only its progress
+                    // below, not the "no transcript" dead-end line.
+                    val transcriptionBusy = (asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl) &&
+                        asrStatus.phase in setOf(
+                            "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING"
+                        )
+                    if (!transcriptionBusy) {
+                        Text(
+                            text = state.messageDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
 
                     // ASR progress / failure for THIS episode
                     val forThisEpisode = asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl
