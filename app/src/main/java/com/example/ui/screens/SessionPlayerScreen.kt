@@ -559,6 +559,7 @@ fun SessionPlayerScreen(
                                     ) {
                                         DaylightNightScope {
                                         Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
+                                        SessionReadingTheme {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),
                                             beat = beatForRender,
@@ -610,6 +611,7 @@ fun SessionPlayerScreen(
                                             onExitToHome = onExitToHome,
                                             onOpenLessonArticle = onOpenLessonArticle
                                         )
+                                        }
                                         }
                                         }
                                     }
