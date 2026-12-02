@@ -1,5 +1,7 @@
 # Project documentation
 
+- **[Phase 2 redundant Android coroutine dependencies](changes/2026-12-02-phase2-android-coroutine-dependencies.md)**: removes direct `kotlinx-coroutines-android` declarations from five modules that use only core coroutine APIs; retains the dependency in `:audio-app` and `:app`, where Main-dispatcher use is present. Source audit only; Gradle resolution/compilation remains CI-gated.
+
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
 - **[Phase 2 data-app JSON test relocation correction](changes/2026-12-02-phase2-data-app-json-test-relocation-correction.md)**: after the shared JSON helpers and tests moved from `:app` to `:data-app`, added the test module's JUnit/`org.json` dependencies and corrected a malformed no-argument test declaration. Source-verified; Gradle test compilation remains pending.
@@ -156,6 +158,7 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 One dated file per change; evidence in each reflects the tree at its commit, not current HEAD.
 
 2 Dec 2026:
+- **[Phase 2 redundant Android coroutine dependencies](changes/2026-12-02-phase2-android-coroutine-dependencies.md)**: removes redundant direct Android coroutine runtime dependencies from five modules while preserving core coroutine dependencies and the two modules with actual Main-dispatcher use.
 - **[Phase 2 UI media dependency cleanup](changes/2026-12-02-phase2-ui-media-dependency-cleanup.md)**: removes three unused Compose/Activity artifacts and selects the direct lifecycle runtime KTX dependency; public API edges remain unchanged.
 - **[Phase 2 redundant module dependency cleanup](changes/2026-12-02-phase2-redundant-module-dependencies.md)**: removes nine direct dependency declarations already re-exported through existing API dependencies; the transitive dependency graph is preserved. Gradle compilation remains unverified.
 - **[Phase 2 current-main reconciliation (2 Dec 2026)](changes/2026-12-02-phase2-reconciliation-and-source-cleanup.md)**: ports the cleanup onto current main, preserving current navigation/test changes and documenting the merge, validation, and limitations.

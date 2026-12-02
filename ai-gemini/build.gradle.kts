@@ -26,5 +26,4 @@ dependencies {
   implementation(libs.androidx.core.ktx)
   implementation(libs.okhttp)
   implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.kotlinx.coroutines.android)
 }

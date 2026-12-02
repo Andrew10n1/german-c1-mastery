@@ -42,5 +42,4 @@ dependencies {
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.coil.compose)
   implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.kotlinx.coroutines.android)
 }
