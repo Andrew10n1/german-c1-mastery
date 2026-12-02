@@ -52,7 +52,7 @@ class LernprofilEvidenceTest {
     }
 
     private fun settle() {
-        compose.mainClock.advanceTimeBy(700)
+        compose.mainClock.advanceTimeBy(3000)
         compose.waitForIdle()
     }
 

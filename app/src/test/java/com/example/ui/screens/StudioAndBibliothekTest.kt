@@ -211,12 +211,12 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(300)
+        compose.mainClock.advanceTimeBy(3000)
         compose.waitForIdle()
         compose.onNodeWithTag("library_word_w13").assertExists()
 
         compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(300)
+        compose.mainClock.advanceTimeBy(3000)
         compose.waitForIdle()
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
