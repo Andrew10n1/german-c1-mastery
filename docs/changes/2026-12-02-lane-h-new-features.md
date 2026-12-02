@@ -71,3 +71,49 @@ were touched, so merges should be conflict-free.
 - `RegisterLadderTest` (8 tests)
 - `ReviewForecastEngineTest` (5 tests)
 - `WeeklyLetterComposerTest` (6 tests)
+
+---
+
+## Phase 2 — UI, persistence, wiring (2 Dec 2026, Instinct)
+
+Andrew's follow-up after the engine phase: the features must be usable in the
+app, not just engines. Same rules: new self-contained files, daylight look,
+no mascot/lime/error wording, 48dp targets, DataStore instead of a Room
+migration, minimal edits to other lanes' files.
+
+### Chunks
+
+- **Chunk 7** (e7c3cbd0) — persistence: `ErrorJournalStore`
+  (`app/src/main/java/com/example/data/settings/`), Preferences DataStore with
+  JSON encoding (org.json, no Room migration), plus `ErrorJournalStoreTest`.
+  CI run 46981008554: GREEN.
+- **Chunk 8** (fe75c17e) — `LaneHChrome.kt` (shared daylight scaffold, reuses
+  the internal chrome of `ProfileDaylight.kt`), `FehlerJournalScreen.kt`,
+  `WortSichtungenScreen.kt`, 2 Robolectric test classes. CI run 46982332648.
+- **Chunk 9** (3d9cba35) — `DiktatScreen.kt` (type-the-dictation flow with
+  umlaut-tolerant toggle), `RegisterLeiterScreen.kt` (browse + quiz mode),
+  2 Robolectric test classes. CI run 46982343844.
+- **Chunk 10** (2db3290d) — `ReviewForecastScreen.kt`, `WochenBriefScreen.kt`,
+  2 Robolectric test classes. CI run 46982350597.
+- **Chunk 11** (f12b06c4) — wiring: all six features reachable from a new
+  "Werkzeuge" section in Fortschritt. CI run 46982362961.
+
+### Edits to other lanes' files (chunk 11, each kept minimal)
+
+- `NavigationRoutes.kt`: +6 route constants only.
+- `FortschrittScreen.kt`: +`onOpenTool: (String) -> Unit = {}` param, +one
+  "Werkzeuge" `DsCard` (six 48dp rows) and its private row composable.
+- `MainActivity.kt`: +6 `composable(...)` NavHost blocks and
+  `onOpenTool = { openSubScreen(it) }` on the Fortschritt call. Data comes
+  from existing `MainViewModel` state (savedWords, exploreState, dailyActivity)
+  plus the new ErrorJournal DataStore; nothing else changed.
+- `WeeklyLetterComposer.kt` (own lane file): blank learner name renders a
+  neutral greeting.
+- `DiktatScreen.kt` (own lane file): honest empty state when no saved word
+  has a usable dictation sentence yet.
+
+### Phase-2 status
+
+- Compiled/tested: chunk 7 GREEN (46981008554). Chunks 8–11 verified by the
+  runs listed above; results recorded as they land.
+- Unverified: on-device behaviour (no emulator in this lane, per assignment).
