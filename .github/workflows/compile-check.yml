@@ -9,8 +9,16 @@ name: Compile check (GitHub-hosted)
 # built the same commit a second time: ci.yml is the gate (PRs, dispatch) and
 # this workflow's only extra output is a shareable debug APK artifact. Keep it
 # for hand-built APKs; do not put an everyday trigger back on it.
+# 2 Dec 2026, Instinct (owner directive, supersedes the manual-only note above):
+# push trigger restored on main as CI hygiene; the double-build concern is
+# covered by concurrency (superseded runs on main cancel).
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
 concurrency:
   group: compile-check-${{ github.ref }}
   cancel-in-progress: true

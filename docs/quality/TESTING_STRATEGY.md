@@ -42,5 +42,11 @@ Maintain automated coverage for journeys applicable to the app:
 - Avoid screenshot-only gating for critical functional journeys.
 - Use fresh test results for the exact source commit. Report commands and environment.
 
+## Determinism (2 Dec 2026, Instinct, owner directive)
+- **Animations off in test builds:** BeatShotTestBase zeroes the animator/window/transition duration scales and freezes the Compose main clock (`mainClock.autoAdvance = false`); tests hand-step frames with `settle()` so infinite animations never block idle.
+- **Controlled clock:** scrolls under the frozen clock use the instant `ScrollToIndex` action (`performScrollToIndex`), never animated scrolls (`performScrollToNode` on lazy containers), which never settle and OOMed a runner via ShadowTrace growth (run 46832756149).
+- **Mocked/controlled network:** unit tests never require the open internet (TestDns, in-memory fakes); the Robolectric android-all jars are pre-fetched with retries so a Maven hiccup cannot masquerade as 13 failed test classes (run 46815397225). The one real-feed screenshot path is evidence-only: no assertions ride on the fetch.
+- **Isolation:** the unit suite runs round-robin across 3 shards and screenshot tests across 3 class-list shards (`fail-fast: false`), so one flake fails only its own shard job, never the whole run; screenshot tests self-skip via `assumeTrue` outside the screenshots workflow instead of passing silently.
+
 ## CI
 Critical checks should run automatically and block promotion/merge when configured. Verify actual repository settings before claiming protections exist. If CI or local testing is unavailable, report it as **Blocked/Unverified**, never passed.

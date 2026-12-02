@@ -86,6 +86,13 @@ abstract class BeatShotTestBase {
         // Cards carry infinite animations (glow, pulse); with auto-advance on the
         // test never reports idle and captureToImage times out. Step time by hand.
         compose.mainClock.autoAdvance = false
+        // Determinism (2 Dec 2026, Instinct, owner directive): view-system
+        // animations honor these scales; zero them like an emulator test
+        // build so no ValueAnimator can run ahead of the hand-stepped clock.
+        val cr = context.contentResolver
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.WINDOW_ANIMATION_SCALE, 0f)
+        android.provider.Settings.Global.putFloat(cr, android.provider.Settings.Global.TRANSITION_ANIMATION_SCALE, 0f)
         val main = Thread.currentThread()
         // Diagnostics only. Enforcement is the Gradle per-test timeout in
         // app/build.gradle.kts: a stuck test fails and the run continues, instead

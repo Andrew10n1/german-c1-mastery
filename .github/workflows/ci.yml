@@ -21,6 +21,14 @@ name: Android CI
 # the memory-constrained local defaults, and each job overrides only what it
 # needs on its own 16 GB runner.
 on:
+  # Push trigger on main (2 Dec 2026, Instinct, owner directive): every pushed
+  # main commit gets the gate without a manual dispatch. Markdown-only pushes
+  # still skip it; concurrency cancels superseded runs on the same ref.
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**/*.md'
   pull_request:
     branches:
       - main

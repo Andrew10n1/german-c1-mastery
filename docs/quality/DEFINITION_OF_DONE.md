@@ -68,3 +68,8 @@ A screen rendering, successful compilation, existence of a class, or a test adde
 - [ ] Screens are purpose-built. Generic Material/card/dashboard templates are not the final art direction.
 - [ ] Visual learning graphics are accurate and instructional; no decorative filler or fake data visualizations.
 - [ ] Complete journeys across HEUTE, ENTDECKEN, ÜBEN, COACH and PROFIL have been visually inspected, with the weakest surface identified and improved.
+
+## Merging to main (2 Dec 2026, Instinct, owner directive)
+- [ ] Rebase the change onto current main before every merge; no merge commits over stale bases.
+- [ ] CI (ci.yml full gate: unit tests, R8, lint) and the screenshot gate are green on the exact commit that lands on main - a green run on an older SHA is not proof for the merge commit.
+- [ ] If main moved since the last green run, rebase and rerun before merging.
