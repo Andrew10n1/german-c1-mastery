@@ -137,14 +137,26 @@ fun StudioScreen(
                     color = ivory,
                     modifier = Modifier.offset(x = 24.dp, y = 54.dp)
                 )
-                Text(
-                    text = "EIN TAG · VIER LICHTER",
-                    style = DaylightLabel,
-                    color = ivory.copy(alpha = 0.85f),
-                    textAlign = TextAlign.End,
-                    maxLines = 1,
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-24).dp, y = 54.dp)
-                )
+                // Coach and Profil moved out of the tool list into the header (2 Dec 2026).
+                Row(
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    listOf("COACH" to onOpenCoach to "studio_tool_coach", "PROFIL" to onOpenProfile to "studio_tool_profile")
+                        .forEach { (pair, tag) ->
+                            val (label, action) = pair
+                            Text(
+                                text = label,
+                                style = DaylightLabel,
+                                color = ivory.copy(alpha = 0.9f),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = action)
+                                    .testTag(tag)
+                                    .padding(horizontal = 10.dp, vertical = 14.dp)
+                            )
+                        }
+                }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {
                 Text(
@@ -183,20 +195,6 @@ fun StudioScreen(
                     detail = "Serie, heutige Session und Abdeckung",
                     onClick = onOpenFortschritt,
                     testTag = "studio_tool_fortschritt"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Coach",
-                    detail = "Was als Nächstes zählt, und warum",
-                    onClick = onOpenCoach,
-                    testTag = "studio_tool_coach"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Profil",
-                    detail = "Ziele, Stil und Einstellungen",
-                    onClick = onOpenProfile,
-                    testTag = "studio_tool_profile"
                 )
                 Spacer(Modifier.height(120.dp))
             }

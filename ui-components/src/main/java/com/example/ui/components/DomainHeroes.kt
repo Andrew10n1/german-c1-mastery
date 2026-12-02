@@ -181,7 +181,7 @@ fun ImageCredit(
         text = credit,
         style = MaterialTheme.typography.labelSmall.copy(
             // No type token (28 Nov 2026): 8.sp compact credit is a single use, below labelSmall (10.5.sp).
-            fontSize = if (compact) 8.sp else MaterialTheme.typography.labelSmall.fontSize
+            fontSize = if (compact) 11.sp else MaterialTheme.typography.labelSmall.fontSize
         ),
         color = if (onPhoto) Color.White.copy(alpha = 0.92f) else palette.textSecondary,
         maxLines = if (compact) 1 else 2,

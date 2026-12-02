@@ -207,7 +207,7 @@ internal fun ExploreTopicStrip(
                         if (photo != null) {
                             Text(
                                 text = photo.second,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
                                 maxLines = 1
                             )
