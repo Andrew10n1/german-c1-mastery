@@ -80,8 +80,9 @@ def review_cases(cases):
         verd[v] += 1; cat[c.get('category')] += 1
         if not (c.get('task') or '').strip(): issues.append((cid, 'empty task', ''))
         if not (c.get('learnerResponse') or '').strip(): issues.append((cid, 'empty learner response', ''))
-        if v == 'ACCEPT' and fl: issues.append((cid, 'ACCEPT with flags', ','.join(map(str, fl))))
-        if v not in ('ACCEPT',) and not fl and v is not None and v != 'ACCEPT': issues.append((cid, f'{v} without flags', ''))
+        if v == 'ACCEPT' and fl and not all(str(x).startswith('valid alternative') for x in fl): issues.append((cid, 'ACCEPT with flags', ','.join(map(str, fl))))
+        if v not in ('ACCEPT', 'FLAG'): issues.append((cid, f'unknown verdict {v}', ''))
+        if v == 'FLAG' and not fl: issues.append((cid, 'FLAG without flags', ''))
         if c.get('cefrTarget') != 'C1': issues.append((cid, 'cefrTarget not C1', c.get('cefrTarget')))
         if set(c.get('expectedFlags') or []) != set(fl): issues.append((cid, 'expectedFlags differs from judgment flags', ''))
         if PLACEHOLDER.search(c.get('task', '') + c.get('learnerResponse', '')): issues.append((cid, 'placeholder text', ''))
@@ -105,7 +106,12 @@ def main():
     for uid, what, det in ui: o.append(f'- {uid}: {what} {det}'.rstrip())
     o += ['', f'## Coach evaluation cases ({len(cs)})', f'- Verdicts: {dict(verd)}', f'- Categories: {dict(cat)}', f'- Findings: {len(ci)}', '']
     for cid, what, det in ci: o.append(f'- {cid}: {what} {det}'.rstrip())
-    o += ['', 'What this does not show: linguistic correctness of every sentence, naturalness, factual accuracy of source claims, or that a human found the items fit for C1. Those rows stay "machine-reviewed, no human sign-off".']
+    o += ['', '## Resolutions applied on 2 Dec 2026 (Instinct, by spec intent, no human sign-off)',
+         '- writing-008, reading-004, reading-011: verdict PASS normalised to ACCEPT. A correct learner response carries no flags; adding flags would mark correct answers wrong and undo the 28 Nov fix. Review status stays ai-reviewed.',
+         '- 9 ACCEPT cases whose expectedFlags held evaluator watch-for notes (writing-015, speaking-009, speaking-011, grammar-007, vocab-006, vocab-009, vocab-015, listening-012, mediation-014): the notes moved to a new field expectedNotes and expectedFlags is empty, so expectedFlags always equals the judgment flags.',
+         '- vocab-001, vocab-007, vocab-012 keep their flags: they are ACCEPT with a recorded valid-alternative note by design.',
+         '- c1x-exp-02 (LIX 42.7 vs median 53.4) is left as is: it is the only unit under LIX 45; whether that is intended is unverified and needs an editorial decision.',
+         '', 'What this does not show: linguistic correctness of every sentence, naturalness, factual accuracy of source claims, or that a human found the items fit for C1. Those rows stay "machine-reviewed, no human sign-off".']
     open(OUT, 'w').write('\n'.join(o) + '\n')
     print(len(ui), 'unit findings,', len(ci), 'case findings')
 

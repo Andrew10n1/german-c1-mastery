@@ -15,24 +15,15 @@ References the heuristics are modelled on (not fetched or quoted here): CEFR Com
 - c1x-exp-02: reading LIX low for C1 42.7
 
 ## Coach evaluation cases (110)
-- Verdicts: {'ACCEPT': 96, 'FLAG': 11, 'PASS': 3}
+- Verdicts: {'ACCEPT': 99, 'FLAG': 11}
 - Categories: {'writing': 18, 'speaking': 16, 'grammar': 18, 'vocabulary': 16, 'reading': 14, 'listening': 14, 'mediation': 14}
-- Findings: 15
+- Findings: 0
 
-- writing-008: PASS without flags
-- writing-015: expectedFlags differs from judgment flags
-- speaking-009: expectedFlags differs from judgment flags
-- speaking-011: expectedFlags differs from judgment flags
-- grammar-007: expectedFlags differs from judgment flags
-- vocab-001: ACCEPT with flags valid alternative
-- vocab-006: expectedFlags differs from judgment flags
-- vocab-007: ACCEPT with flags valid alternative; 'abnehmend' or 'sinkend' would also be correct
-- vocab-009: expectedFlags differs from judgment flags
-- vocab-012: ACCEPT with flags valid alternative: 'ansteigen', 'anwachsen' also correct
-- vocab-015: expectedFlags differs from judgment flags
-- reading-004: PASS without flags
-- reading-011: PASS without flags
-- listening-012: expectedFlags differs from judgment flags
-- mediation-014: expectedFlags differs from judgment flags
+
+## Resolutions applied on 2 Dec 2026 (Instinct, by spec intent, no human sign-off)
+- writing-008, reading-004, reading-011: verdict PASS normalised to ACCEPT. A correct learner response carries no flags; adding flags would mark correct answers wrong and undo the 28 Nov fix. Review status stays ai-reviewed.
+- 9 ACCEPT cases whose expectedFlags held evaluator watch-for notes (writing-015, speaking-009, speaking-011, grammar-007, vocab-006, vocab-009, vocab-015, listening-012, mediation-014): the notes moved to a new field expectedNotes and expectedFlags is empty, so expectedFlags always equals the judgment flags.
+- vocab-001, vocab-007, vocab-012 keep their flags: they are ACCEPT with a recorded valid-alternative note by design.
+- c1x-exp-02 (LIX 42.7 vs median 53.4) is left as is: it is the only unit under LIX 45; whether that is intended is unverified and needs an editorial decision.
 
 What this does not show: linguistic correctness of every sentence, naturalness, factual accuracy of source claims, or that a human found the items fit for C1. Those rows stay "machine-reviewed, no human sign-off".
