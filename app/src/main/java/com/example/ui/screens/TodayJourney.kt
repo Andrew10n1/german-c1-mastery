@@ -205,6 +205,15 @@ internal fun TodayRoute(
     }
 }
 
+/** Photograph for beat types that map to exactly one skill; null keeps the text row. */
+internal fun routeSkillPhoto(type: com.example.domain.engine.DailyBeatType): Int? = when (type) {
+    com.example.domain.engine.DailyBeatType.BLIND_LISTENING_SCENE,
+    com.example.domain.engine.DailyBeatType.NATIVE_MEDIA_IMMERSION -> com.example.R.drawable.photo_listen_speicherstadt
+    com.example.domain.engine.DailyBeatType.SPONTANEOUS_SPEAKING -> com.example.R.drawable.photo_speak_munich
+    com.example.domain.engine.DailyBeatType.ADAPTIVE_PRODUCTION -> com.example.R.drawable.photo_write_hall
+    else -> null
+}
+
 /** One subordinate route item: number, sector · minutes, title. No
  * per-row explanation — the board row is an index entry, not a card; the
  * lead's standfirst already says why today. (Visual-first de-text,
@@ -212,6 +221,19 @@ internal fun TodayRoute(
 @Composable
 private fun RouteRow(index: Int, beat: DailySessionBeat) {
     val palette = LocalVibePalette.current
+    // 2 Dec 2026 (Instinct, UNVERIFIED until CI): a beat whose type is one skill gets that
+    // skill's own photograph as an image-first card. Types without a matching photo keep
+    // the ruled text row, so no generic hero is ever shown over an unrelated lesson.
+    val skillPhoto = routeSkillPhoto(beat.beatType)
+    if (skillPhoto != null) {
+        EditorialStoryCard(
+            imageRes = skillPhoto,
+            kicker = "0${index + 1}  ·  " + beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
+            title = beat.title,
+            modifier = Modifier.testTag("today_path_node_$index")
+        )
+        return
+    }
     Column(modifier = Modifier.fillMaxWidth().testTag("today_path_node_$index")) {
         Box(
             modifier = Modifier
