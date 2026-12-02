@@ -80,7 +80,15 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
         val pillarEntities = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
         val adjustmentNotes = buildAdjustmentNotes(sessionAcc, stintLogs, comparableChange, retentionObservations, transferObservations)
 
-        val (prevMode, nextMode, unresolvedCount) = evaluateAndApplyStrategyMode(pillarEntities)
+        // Lane B (2 Dec 2026, Instinct): per-answer estimates (1-4 min each) and the old
+        // fixed 2 min made "Tag x'/y'" ignore real time. Credit the measured session time
+        // minus what the estimates already added; never less than the old fixed 2.
+        val minutesAlreadyCredited = minutesCreditedSinceConclude
+        minutesCreditedSinceConclude = 0
+        val (prevMode, nextMode, unresolvedCount) = evaluateAndApplyStrategyMode(
+            pillarEntities,
+            minutesGain = (elapsedMinutes - minutesAlreadyCredited).coerceAtLeast(2)
+        )
 
         val prunedDelta = runParetoPruneSweep()
 

@@ -2658,7 +2658,10 @@ class DiagnosticController(
     // so the plan does not flip on a single bad day. Decision logic lives in
     // StrategyModeEvaluator (extracted seam); this call loads data and persists the outcome.
     suspend fun evaluateAndApplyStrategyMode(
-        pillarEntities: Map<String, PillarMasteryEntity>
+        pillarEntities: Map<String, PillarMasteryEntity>,
+        // 2 Dec 2026 (Instinct, lane B): minutes credited to today's total by this
+        // call. Conclude passes the measured remainder; the default keeps the old 2.
+        minutesGain: Int = 2
     ): StrategyModeOutcome {
         val unresolvedCount = dao.getMistakeLedgerOnce().count { !it.isResolved }
         val overallAvg = pillarEntities.values.map { it.masteryScore }.average().toFloat()
@@ -2707,7 +2710,7 @@ class DiagnosticController(
                         repairStuckSessions = modeDecision.newState.repairStuckSessions
                     ),
                     xpGain = 35,
-                    minutesGain = 2,
+                    minutesGain = minutesGain,
                     calibrated = true
                 )
             )
@@ -2849,6 +2852,9 @@ class DiagnosticController(
             else -> 1
         }
         val newMinutes = if (config.lastActiveEpochDay == today) config.minutesToday + minutesGain else minutesGain
+        // Lane B (2 Dec 2026, Instinct): remember what the per-answer estimates already
+        // credited so conclude can top the day up to the measured session time.
+        minutesCreditedSinceConclude += minutesGain
         return config.copy(
             minutesToday = newMinutes,
             streakDays = newStreak,
@@ -2857,6 +2863,10 @@ class DiagnosticController(
             diagnosticCalibrated = calibrated
         )
     }
+
+    /** Minutes credited to the day by per-event estimates since the last conclude (lane B, 2 Dec 2026, Instinct). */
+    @Volatile
+    internal var minutesCreditedSinceConclude: Int = 0
 
     fun currentEpochDay(): Long = epochDayProvider()
 

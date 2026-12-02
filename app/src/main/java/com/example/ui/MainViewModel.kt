@@ -2417,18 +2417,41 @@ class MainViewModel internal constructor(
                 ?.map { it.targetPillar }
                 ?.toSet()
                 ?: emptySet()
-            val summary = diagnosticController.concludeDailyStintAndAdapt(
-                completedSectorsCount = completedSectorsCount,
-                nextStintOffset = stintOffsetFlow.value + 1,
-                sessionStartedAtMs = sessionStartedAtMs,
-                plannedDurationMinutes = plannedDurationMinutes,
-                coachFeedbackRequests = _coachFeedbackRequests.value,
-                lastSessionPillars = lastPillars
-            )
+            // Lane B (2 Dec 2026, Instinct): a failed conclusion used to die silently in this
+            // coroutine, leaving the completion screen on "Zeit wird berechnet" forever.
+            val summary = try {
+                diagnosticController.concludeDailyStintAndAdapt(
+                    completedSectorsCount = completedSectorsCount,
+                    nextStintOffset = stintOffsetFlow.value + 1,
+                    sessionStartedAtMs = sessionStartedAtMs,
+                    plannedDurationMinutes = plannedDurationMinutes,
+                    coachFeedbackRequests = _coachFeedbackRequests.value,
+                    lastSessionPillars = lastPillars
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                reportFailure(
+                    "concludeStintAndAdapt",
+                    "Die Auswertung der Sitzung konnte nicht gespeichert werden.",
+                    error
+                )
+                return@launch
+            }
             _postSessionAdaptation.value = summary
             summary.coachDebrief?.let { debrief ->
                 _lastCoachDebrief.value = debrief
-                contentDataStore.edit { it[ContentPrefs.LAST_COACH_DEBRIEF] = CoachDebriefCodec.encode(debrief) }
+                try {
+                    contentDataStore.edit { it[ContentPrefs.LAST_COACH_DEBRIEF] = CoachDebriefCodec.encode(debrief) }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    reportFailure(
+                        "persistCoachDebrief",
+                        "Das Coach-Feedback konnte nicht gespeichert werden.",
+                        error
+                    )
+                }
             }
         }
     }
