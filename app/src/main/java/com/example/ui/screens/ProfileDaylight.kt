@@ -72,10 +72,13 @@ internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.e
 )
 
 /** Glass surface: soft shadow, Night 38% tint, white diagonal gradient 20% to 5%, 1dp white 28% border. */
-internal fun Modifier.daylightGlassSurface(radius: androidx.compose.ui.unit.Dp = 28.dp): Modifier {
+internal fun Modifier.daylightGlassSurface(
+    radius: androidx.compose.ui.unit.Dp = 28.dp,
+    shadow: androidx.compose.ui.unit.Dp = 20.dp
+): Modifier {
     val shape = RoundedCornerShape(radius)
     return this
-        .shadow(20.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+        .shadow(shadow, shape, ambientColor = Color.Black, spotColor = Color.Black)
         .clip(shape)
         .background(DaylightColors.Night.copy(alpha = 0.38f))
         .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))
@@ -99,7 +102,16 @@ internal fun DaylightNightScope(content: @Composable () -> Unit) {
         bodySmall = t.bodySmall.copy(fontFamily = inter), labelLarge = t.labelLarge.copy(fontFamily = inter),
         labelMedium = t.labelMedium.copy(fontFamily = inter), labelSmall = t.labelSmall.copy(fontFamily = inter)
     )
-    MaterialTheme(colorScheme = MaterialTheme.colorScheme, shapes = MaterialTheme.shapes, typography = mapped) {
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme.copy(
+            primary = DaylightColors.Cream, onPrimary = DaylightColors.Ink,
+            surface = DaylightColors.Night, onSurface = DaylightColors.Ivory,
+            background = DaylightColors.Night, onBackground = DaylightColors.Ivory,
+            secondary = DaylightColors.Cream, onSecondary = DaylightColors.Ink,
+            surfaceVariant = DaylightColors.Night, onSurfaceVariant = DaylightColors.Ivory.copy(alpha = 0.72f),
+            outline = Color.White.copy(alpha = 0.28f)
+        ),
+        shapes = MaterialTheme.shapes, typography = mapped) {
         CompositionLocalProvider(
             LocalVibePalette provides night,
             LocalContentColor provides DaylightColors.Ivory,

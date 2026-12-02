@@ -292,8 +292,16 @@ private fun ArticleReaderHeader(
     onOpenOriginal: (String) -> Unit,
     onOpenSourceStory: ((String) -> Unit)?
 ) {
+    // Chrome is always Daylight Night glass, also in paper mode; only the text surface changes.
+    val nightPalette = daylightNightPalette(palette)
+    DaylightNightScope {
+
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = DsSpace.screenX)
+                        .daylightGlassSurface(28.dp)
+                        .padding(vertical = DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
                     Row(
@@ -351,7 +359,7 @@ private fun ArticleReaderHeader(
                             .fillMaxWidth()
                             .padding(horizontal = DsSpace.screenX)
                             .height(1.dp)
-                            .background(palette.textSecondary.copy(alpha = 0.18f))
+                            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f))
                     )
                     // Honest reading progress (§03, move 9): paragraphs read
                     // / total paragraphs, from the real article. The doc
@@ -371,22 +379,23 @@ private fun ArticleReaderHeader(
                         ) {
                             Text(
                                 text = "IM TEXT",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textSecondary,
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = nightPalette.textSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
                                 text = "$paragraphsRead / $totalParagraphs Absätze",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary,
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = nightPalette.textPrimary,
                                 maxLines = 1,
                                 modifier = Modifier.testTag("article_reading_progress")
                             )
                         }
                     }
                 }
+    }
 }
 
 @Composable
@@ -700,7 +709,7 @@ fun ArticleReaderOverlay(
     // the dark stage palette otherwise. The Surface below also provides it
     // as LocalVibePalette, so the drawer, masthead, word sheet and pills —
     // which read the local, not this variable — follow it too.
-    val palette = if (paperMode) paperVibePalette() else LocalVibePalette.current
+    val palette = if (paperMode) paperVibePalette() else daylightNightPalette(LocalVibePalette.current)
     val accent = palette.accentFor(DsMood.PRIMARY)
     val readyState = state as? ArticleReaderUiState.Ready
     val articleKicker = readyState?.let { ready ->
@@ -1677,7 +1686,7 @@ private fun ArticleContextDrawer(
     onWordTapped: (String, String) -> Unit,
     onClose: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val palette = daylightNightPalette(LocalVibePalette.current)
     // Read once per function (§5.3): the slide collapses to a jump under
     // reduced motion; the scrim fades only when motion is allowed.
     val slideSpec = tween<IntOffset>(220)
@@ -1689,6 +1698,7 @@ private fun ArticleContextDrawer(
         exit = fadeOut(animationSpec = fadeSpec) +
             slideOutHorizontally(targetOffsetX = { it }, animationSpec = slideSpec)
     ) {
+        DaylightNightScope {
         Box(modifier = Modifier.fillMaxSize()) {
             // Dismiss scrim: a plain dim, not a decorative wash.
             Box(
@@ -1703,7 +1713,7 @@ private fun ArticleContextDrawer(
                     .fillMaxHeight()
                     .fillMaxWidth(0.88f)
                     .widthIn(max = 360.dp)
-                    .background(palette.cardSurface)
+                    .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.94f))
                     .testTag("article_context_drawer")
             ) {
                 Column(
@@ -1719,7 +1729,7 @@ private fun ArticleContextDrawer(
                     ) {
                         Text(
                             text = "KONTEXT",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            style = com.example.ui.ds.DaylightLabel,
                             color = palette.textSecondary,
                             modifier = Modifier.weight(1f)
                         )
@@ -1800,4 +1810,5 @@ private fun ArticleContextDrawer(
             }
         }
     }
+        }
 }

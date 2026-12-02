@@ -194,9 +194,19 @@ private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (fo
     else -> "Artikel"
 }
 
-/** FORMAT only: the model has no full text length or duration, and a constant C1 carries no information. */
-private fun feedCardMeta(resource: GermanLearningResource): String =
-    feedCardFormatLabel(resource.format).uppercase()
+/** FORMAT · real length: "ARTIKEL · 6 MIN LESEN", "VIDEO · 4:20", "PODCAST · 18 MIN". A length is shown only
+ *  when the resource carries one (durationSeconds / wordCount); never estimated from the summary. */
+private fun feedCardMeta(resource: GermanLearningResource): String {
+    val label = feedCardFormatLabel(resource.format)
+    val seconds = resource.durationSeconds?.takeIf { it > 0 }
+    val words = resource.wordCount?.takeIf { it > 0 }
+    val length = when (resource.format) {
+        GermanResourceFormat.VIDEO -> seconds?.let { "%d:%02d".format(it / 60, it % 60) }
+        GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
+        else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
+    }
+    return listOfNotNull(label, length).joinToString(" · ").uppercase()
+}
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
 @Composable
