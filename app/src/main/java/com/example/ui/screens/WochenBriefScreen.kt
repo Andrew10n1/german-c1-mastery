@@ -1,0 +1,39 @@
+package com.example.ui.screens
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import com.example.domain.weeklyletter.WeeklyLetter
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.daylightSerif
+
+/**
+ * Wochen-Brief screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
+ *
+ * Renders the weekly coach letter. The caller decides whether the letter is
+ * the offline template or AI-written; an offline letter is labeled honestly.
+ */
+@Composable
+fun WochenBriefScreen(
+    letter: WeeklyLetter,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LaneHDaylightScreen(
+        kicker = "Wochen-Brief",
+        title = letter.subject,
+        subtitle = if (letter.offlineFallback) "Lokal erstellt, ohne KI." else "Von deinem KI-Coach geschrieben.",
+        onBack = onBack,
+        modifier = modifier,
+    ) {
+        DaylightCard {
+            Text(
+                text = letter.body,
+                style = daylightSerif(19.sp, lineHeightEm = 1.35f),
+                color = DaylightColors.Ivory,
+            )
+        }
+    }
+}
