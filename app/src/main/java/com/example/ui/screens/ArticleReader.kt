@@ -265,8 +265,13 @@ private fun articleStageVisualFor(
     sourceName: String?,
     heroDomain: String?
 ): ArticleStageVisual? = when {
-    !imageUrl.isNullOrBlank() && !imageCreditDe.isNullOrBlank() ->
-        ArticleStageVisual.Publisher(imageUrl, imageCreditDe)
+    // 3 Dec 2026 (Instinct): the original image comes first even when the feed carried no credit
+    // string; the credit falls back to the source name, never to drawn art.
+    !imageUrl.isNullOrBlank() ->
+        ArticleStageVisual.Publisher(
+            imageUrl,
+            imageCreditDe?.takeIf { it.isNotBlank() } ?: sourceName?.takeIf { it.isNotBlank() } ?: "Originalquelle"
+        )
     else -> editorialHeroFor(sourceName, heroDomain)?.let { ArticleStageVisual.AppPhoto(it) }
 }
 

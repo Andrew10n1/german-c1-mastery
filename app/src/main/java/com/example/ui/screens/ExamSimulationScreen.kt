@@ -274,7 +274,7 @@ internal fun ExamIntro(
                                 color = palette.textPrimary
                             )
                             Text(
-                                "${section.taskCount} Aufgaben",
+                                if (section.taskCount == 1) "1 Aufgabe" else "${section.taskCount} Aufgaben",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary
                             )

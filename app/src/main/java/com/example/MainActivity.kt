@@ -504,6 +504,7 @@ fun GermanC1AppRoot(
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -594,6 +595,7 @@ fun GermanC1AppRoot(
                                 viewModel.refreshExploreResources()
                             }
                         }
+                        LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
                         BibliothekScreen(
                             savedWords = savedWords,
                             savedResources = exploreUiState.savedResources,

@@ -1048,6 +1048,8 @@ class MainViewModel internal constructor(
     val adaptiveProductionEval: StateFlow<AdaptiveProductionEvalUiState> =
         _adaptiveProductionEval.asStateFlow()
 
+    private var enrichJob: kotlinx.coroutines.Job? = null
+
     private val _exploreState = MutableStateFlow(
         ExploreUiState(
             report = ResourceDiscoveryReport(
@@ -1486,13 +1488,21 @@ class MainViewModel internal constructor(
     internal fun currentLearnerProfile(): String = _learnerProfile.value
 
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
+    /**
+     * 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to run
+     * only after a manual refresh, so a fresh open never got original images. Screens call this on
+     * entry; it is a no-op once every eligible item has an image or a cached verdict.
+     */
+    fun ensureExploreImages() = enrichExploreImages()
+
     private fun enrichExploreImages() {
         // 3 Dec 2026 (Instinct): every eligible imageless item (no 16 cap), in chunks of 12 so
         // images appear progressively; the enricher runs at most 4 lookups at once and caches.
         val imageless = _exploreState.value.report?.resources.orEmpty()
             .filter { it.imageUrl == null && com.example.data.resource.ArticleImageEnricher.isEligible(it) }
         if (imageless.isEmpty()) return
-        viewModelScope.launch {
+        enrichJob?.cancel()
+        enrichJob = viewModelScope.launch {
             try {
                 imageless.chunked(12).forEach { chunk ->
                     com.example.data.resource.ArticleImageEnricher.warmAll(chunk) { feedId ->
