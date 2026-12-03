@@ -48,7 +48,7 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
                     )
                     if (requestId == spontaneousEvalRequestId) {
                         _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                            error.userFacingGerman("AI-Gegenpart-Analyse fehlgeschlagen.")
+                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         )
                     }
                 }
@@ -58,7 +58,7 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
         } catch (error: Exception) {
             if (requestId == spontaneousEvalRequestId) {
                 _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                    error.userFacingGerman("AI-Gegenpart-Analyse fehlgeschlagen.")
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                 )
             }
         }

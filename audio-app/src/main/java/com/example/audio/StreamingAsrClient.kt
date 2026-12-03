@@ -89,7 +89,7 @@ class StreamingAsrClient(context: Context) {
                 appContext.stopService(serviceIntent)
                 mutableState.value = StreamingAsrState(
                     hasAttempted = true,
-                    error = "Der lokale Aufnahmedienst konnte nicht gestartet werden."
+                    error = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 )
             }
         } catch (error: Exception) {
@@ -101,7 +101,7 @@ class StreamingAsrClient(context: Context) {
             appContext.stopService(serviceIntent)
             mutableState.value = StreamingAsrState(
                 hasAttempted = true,
-                error = error.userFacingGerman("Der lokale Aufnahmedienst konnte nicht gestartet werden.")
+                error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             )
         }
     }
@@ -135,7 +135,7 @@ class StreamingAsrClient(context: Context) {
         val boundService = service ?: run {
             mutableState.value = mutableState.value.copy(
                 isRecording = false,
-                error = "Der lokale Aufnahmedienst konnte nicht verbunden werden."
+                error = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             )
             return
         }

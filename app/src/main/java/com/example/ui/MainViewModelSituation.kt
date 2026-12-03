@@ -55,7 +55,7 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
                         )
                         if (requestId == situationEvalRequestId) {
                             _situationEvalState.value = SituationEvalUiState.Error(
-                                error.userFacingGerman("AI-Bewertung der Situation fehlgeschlagen.")
+                                error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                             )
                         }
                     }
@@ -65,7 +65,7 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
             } catch (error: Exception) {
                 if (requestId == situationEvalRequestId) {
                     _situationEvalState.value = SituationEvalUiState.Error(
-                        error.userFacingGerman("AI-Bewertung der Situation fehlgeschlagen.")
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             }

@@ -158,7 +158,7 @@ fun ReadingLibraryScreen(
             value = if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty
             else LibraryUiState.Ready(passages, anchors)
         } catch (error: Exception) {
-            value = LibraryUiState.Error(error.userFacingGerman("Bibliothek konnte nicht geladen werden."))
+            value = LibraryUiState.Error(error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal."))
         }
     }
 

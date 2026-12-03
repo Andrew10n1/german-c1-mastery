@@ -352,7 +352,7 @@ fun NativeShadowingCard(
                             modelDownloadError = null
                             val result = asr.downloadModelExplicitly()
                             localModelReady = asr.modelReady
-                            modelDownloadError = result.exceptionOrNull()?.userFacingGerman("Das Sprachmodell konnte nicht geladen werden. Bitte erneut versuchen.")
+                            modelDownloadError = result.exceptionOrNull()?.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                             modelDownloading = false
                         }
                     }

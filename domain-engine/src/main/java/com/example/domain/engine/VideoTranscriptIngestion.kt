@@ -127,7 +127,7 @@ object VideoTranscriptIngestion {
                 throw cancelled
             } catch (error: Exception) {
                 StudyOutcome.NotServed(
-                    "Geprüftes Transkript konnte nicht gelesen werden: ${error.message ?: "Unbekannter Fehler"}.",
+                    "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                     entry.review
                 )
             }

@@ -11,7 +11,7 @@ private val GERMAN_MARKER = Regex(
     "[äöüÄÖÜß]|\\b(nicht|konnte|wurde|bitte|erneut|kein|keine|Die|Der|Das|Dein|Deine|Versuch|gerade)\\b"
 )
 private val TECHNICAL_MARKER = Regex(
-    "Exception|java\\.|kotlin\\.|android\\.|androidx\\.|https?://|\\bat [a-z]+\\.|SQLite|errno|Unable to|failed|timeout",
+    "fehlgeschlagen|konnte nicht|konnten nicht|Exception|java\\.|kotlin\\.|android\\.|androidx\\.|https?://|\\bat [a-z]+\\.|SQLite|errno|Unable to|failed|timeout",
     RegexOption.IGNORE_CASE
 )
 

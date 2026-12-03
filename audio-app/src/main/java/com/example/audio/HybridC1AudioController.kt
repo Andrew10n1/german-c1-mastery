@@ -336,7 +336,7 @@ class HybridC1AudioController(
                     }
                     this@HybridC1AudioController.isPlaying = false
                     this@HybridC1AudioController.isLoading = false
-                    this@HybridC1AudioController.errorMessage = "Audiowiedergabe fehlgeschlagen."
+                    this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                     true
                 }
                 prepareAsync()
@@ -377,7 +377,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Podcast MP3 stream failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "Stream konnte nicht gestartet werden (${e.userFacingGerman("Verbindung prüfen")})."
+                    errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false
@@ -396,7 +396,7 @@ class HybridC1AudioController(
             }
         }.onFailure { error ->
             Log.e(TAG, "Podcast pause failed", error)
-            errorMessage = "Wiedergabe konnte nicht pausiert werden."
+            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
         }
     }
 
@@ -410,7 +410,7 @@ class HybridC1AudioController(
             startProgressTicker()
         }.onFailure { error ->
             Log.e(TAG, "Podcast resume failed", error)
-            errorMessage = "Wiedergabe konnte nicht fortgesetzt werden."
+            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
         }
     }
 
@@ -580,7 +580,7 @@ class HybridC1AudioController(
         cleanupPlayerOnly()
         if (!ensureAudioFocus()) {
             isLoading = false
-            errorMessage = "Wiedergabe derzeit nicht möglich (Audiofokus belegt, z. B. durch einen Anruf)."
+            errorMessage = "Gerade läuft ein Anruf oder anderer Ton. Versuch es danach nochmal."
             return
         }
         val player = MediaPlayer().apply {
@@ -620,7 +620,7 @@ class HybridC1AudioController(
                 }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.isLoading = false
-                this@HybridC1AudioController.errorMessage = "Audiowiedergabe fehlgeschlagen."
+                this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 true
             }
             prepareAsync()
@@ -633,7 +633,7 @@ class HybridC1AudioController(
         cleanupPlayerOnly()
         if (!ensureAudioFocus()) {
             isLoading = false
-            errorMessage = "Stream derzeit nicht möglich (Audiofokus belegt, z. B. durch einen Anruf)."
+            errorMessage = "Gerade läuft ein Anruf oder anderer Ton. Versuch es danach nochmal."
             return
         }
         val player = MediaPlayer().apply {
@@ -688,7 +688,7 @@ class HybridC1AudioController(
                 }
                 this@HybridC1AudioController.isPlaying = false
                 this@HybridC1AudioController.isLoading = false
-                this@HybridC1AudioController.errorMessage = "Live-Stream konnte nicht geladen werden (HTTP/Netzwerk)."
+                this@HybridC1AudioController.errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 true
             }
             prepareAsync()

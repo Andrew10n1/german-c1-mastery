@@ -109,12 +109,12 @@ fun VocabularyProductionPractice(
             error = null
             onAssess(card, if (recallMode && independentRecall && !targetRevealed) "vocab-delayed-recall" else if (recallMode) "vocab-recall" else "vocab-context-$contextIndex", response) { result ->
                 loading = false
-                result.fold(onSuccess = { feedback = it.feedbackDe + "\n" + it.nextStepDe }, onFailure = { error = it.userFacingGerman("Bewertung fehlgeschlagen. Dein Text bleibt erhalten.") })
+                result.fold(onSuccess = { feedback = it.feedbackDe + "\n" + it.nextStepDe }, onFailure = { error = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.") })
             }
         }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null) {
             Text(if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten")
         }
-        if (saveError) Text("Eine lokale Speicherung ist fehlgeschlagen. Sichere deinen Text vor dem Schließen; ein verzögerter Abruf kann möglicherweise nicht verifiziert werden.", color = palette.warningRed)
+        if (saveError) Text("Dein Text ist noch nicht gespeichert. Kopiere ihn, bevor du schließt.", color = palette.warningRed)
         feedback?.let { Text("KI-Bewertung\n$it", color = palette.textPrimary) }
         error?.let { Text(it, color = palette.warningRed) }
         if (!recallMode) TextButton(onClick = { contextIndex = (contextIndex + 1) % contexts.size }, enabled = !loading) { Text("Anderer Transferkontext") }

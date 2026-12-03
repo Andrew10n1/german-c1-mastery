@@ -135,7 +135,7 @@ class PodcastLocalAsrRepository(context: Context) {
             require(
                 temp.length() <= MAX_TRANSCRIPT_CACHE_BYTES &&
                     temp.renameTo(File(root, "${cacheKey(episode.audioUrl)}.json"))
-            ) { "Transkript konnte nicht gespeichert werden" }
+            ) { "Das hat gerade nicht geklappt. Versuch es gleich nochmal." }
             root.listFiles()?.filter { it.extension == "json" }?.sortedByDescending { it.lastModified() }?.drop(20)?.forEach { it.delete() }
             transcript
         } finally { recognizer.release(); audio.delete(); File(root, "transcript.tmp").delete() }

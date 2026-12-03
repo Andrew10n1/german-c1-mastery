@@ -84,7 +84,7 @@ internal fun MainViewModel.evaluateAdaptiveProductionResponseImpl(
                 if (requestId == adaptiveProductionEvalRequestId) {
                     _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
                         prompt.promptId,
-                        error.userFacingGerman("Die Antwort konnte nicht bewertet oder lokal gespeichert werden.")
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             }
@@ -106,7 +106,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                     throw error
                 } catch (error: Exception) {
                     _drillGenState.value = DrillGenUiState.Error(
-                        error.userFacingGerman("Adaptive Aufgabe konnte nicht vorbereitet werden.")
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 } finally {
                     creatingAdaptivePlanKey = null
@@ -152,7 +152,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                     },
                     onFailure = { error ->
                         _drillGenState.value = DrillGenUiState.Error(
-                            error.userFacingGerman("Adaptive Aufgaben konnten nicht erstellt werden.")
+                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         )
                     }
                 )
@@ -160,7 +160,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                 throw error
             } catch (error: Exception) {
                 _drillGenState.value = DrillGenUiState.Error(
-                    error.userFacingGerman("Adaptive Aufgabe konnte nicht vorbereitet werden.")
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                 )
             }
         }

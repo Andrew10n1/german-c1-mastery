@@ -167,7 +167,7 @@ fun CreditsDocumentScreen(onBack: () -> Unit) {
         )
         if (markdown == null) {
             Text(
-                "Die Bildnachweise konnten nicht geladen werden.",
+                "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = SpectralReadingFamily,
                     lineHeight = 26.sp

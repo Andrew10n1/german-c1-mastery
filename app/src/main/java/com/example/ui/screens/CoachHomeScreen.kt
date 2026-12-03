@@ -351,7 +351,7 @@ fun CoachHomeScreen(
         adaptiveTaskPreparationError?.let { error ->
             DsStateView(
                 kind = DsStateKind.ERROR,
-                title = "Vorbereitung fehlgeschlagen",
+                title = "Gleich nochmal",
                 body = error
             )
         }

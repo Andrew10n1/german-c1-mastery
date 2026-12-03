@@ -20,6 +20,10 @@ class UserFacingMessageTest {
         assertEquals(line, IllegalStateException(line).userFacingGerman(fallback))
     }
 
+    @Test fun errorWordingFromOwnCodeFallsBack() {
+        assertEquals(fallback, IllegalStateException("Das Speichern ist fehlgeschlagen. Bitte erneut versuchen.").userFacingGerman(fallback))
+    }
+
     @Test fun blankNullAndLongMessagesFallBack() {
         assertEquals(fallback, IllegalStateException("  ").userFacingGerman(fallback))
         assertEquals(fallback, IllegalStateException().userFacingGerman(fallback))
