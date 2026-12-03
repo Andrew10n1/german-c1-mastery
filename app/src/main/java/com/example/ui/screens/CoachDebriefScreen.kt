@@ -45,7 +45,8 @@ import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
@@ -263,7 +264,7 @@ fun CoachDebriefScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.accentFor(DsMood.SUCCESS)
                 )
-                DsGhostAction(text = "Antwort ändern", onClick = { answered = false })
+                DsButton(text = "Antwort ändern", tone = DsButtonTone.Secondary, modifier = Modifier.fillMaxWidth(), onClick = { answered = false })
             } else {
             if (!showAdjust && !showDisagree) {
                 DsGlowButton(text = "Ja, klingt gut", onClick = {
@@ -272,16 +273,18 @@ fun CoachDebriefScreen(
                     onAccept()
                 }, mood = DsMood.SUCCESS)
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-                    // DsGhostAction fills max width internally, so both need a
-                    // weight or the second is pushed off-screen.
-                    DsGhostAction(text = "Anpassen", modifier = Modifier.weight(1f), onClick = { showAdjust = true })
-                    DsGhostAction(text = "Feedback", modifier = Modifier.weight(1f), onClick = { showDisagree = true })
+                    // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
+                    // now (owner decision via Main); weights keep them side by side.
+                    DsButton(text = "Anpassen", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showAdjust = true })
+                    DsButton(text = "Feedback", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showDisagree = true })
                 }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
                 options.forEach { option ->
-                    DsGhostAction(
+                    DsButton(
                         text = if (option in chosenChanges) "✓ $option" else "$option",
+                        tone = DsButtonTone.Secondary,
+                        modifier = Modifier.fillMaxWidth(),
                         onClick = { chosenChanges = if (option in chosenChanges) chosenChanges - option else chosenChanges + option }
                     )
                 }
