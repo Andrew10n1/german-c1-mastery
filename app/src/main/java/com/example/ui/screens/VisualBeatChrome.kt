@@ -140,7 +140,7 @@ internal fun AdaptiveProductionPracticeCard(
             if (sourceInsight != null) {
                 com.example.ui.components.SourceInsightVisual(insight = sourceInsight)
             } else {
-                genreAid?.let { SourceGenreVisualCard(it) }
+                genreAid?.let { SourceGenreVisualCard(it, flat = true) }
             }
             // The pillar fallback diagram only leads when no source aid is shown.
             if (sourceInsight == null && genreAid == null && (anchorImageUrl == null || anchorImageCreditDe == null)) {

@@ -474,12 +474,8 @@ fun SentenceSurgeryVisualCard(
             }
 
             // Before
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.warningRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.28f))
-            ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.before,
@@ -490,7 +486,6 @@ fun SentenceSurgeryVisualCard(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                }
             }
 
             // Surgical Steps: tap a step to isolate exactly which spans it changes.
@@ -525,12 +520,8 @@ fun SentenceSurgeryVisualCard(
             }
 
             // After
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.tertiaryAccent.copy(alpha = 0.10f),
-                border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.4f))
-            ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.after,
@@ -539,7 +530,6 @@ fun SentenceSurgeryVisualCard(
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
-                }
             }
 
             val usedRoles = (surgery.beforeSpans + surgery.afterSpans).map { it.role }.distinct()
