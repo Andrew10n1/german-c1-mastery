@@ -16,6 +16,10 @@ Written 3 Dec 2026 (Berlin) by Instinct. Supersedes [CURRENT-STATE-2026-12-01.md
 - **Lanes A to H, I, J and M (chunk 1) are on `main`** (see below). Lane H's later bisect/diagnostic commits are not.
 - **Mascots are gone** from every screen (lanes E and F). Profil has no mascot, with a test.
 
+## Design language: stated direction versus `main`
+
+Stated direction (owner decisions of 3 Dec 2026, relayed by the integrator, not verified here): dark premium, with charcoal surfaces, ivory serif type and an Ember accent. On `main` the implemented system is still Tageslicht ([design system](design/DAYLIGHT-DESIGN-SYSTEM.md)): night-plum surfaces, a global 22 percent night scrim, Bodoni Moda italic, Instrument Serif and Inter. Session and end-screen work on lane branches already moves to charcoal and the night-plum is being phased out. The design-system document describes `main`; it will be rewritten once the charcoal language is merged.
+
 ## Shell and screens on `main`
 
 Four dock items: Heute, Entdecken, Studio, Bibliothek. Sub-routes: Lesesaal, Fortschritt, Roadmap, AI training, Coach, Profil, Speak, Listening, Writing, Üben, Prüfung, Placement, Story (two forms), Session, Debrief, Paywall, Legal, Flashcards, and the six tool routes (`fehler_journal`, `wort_sichtungen`, `diktat`, `register_leiter`, `srs_prognose`, `wochen_brief`). Route table: [NAVIGATION-MAP](ui/NAVIGATION-MAP.md).

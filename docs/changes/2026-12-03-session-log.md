@@ -31,3 +31,6 @@ Dated record of the lane work on 3 Dec 2026 and the CI evidence behind it. Run i
 
 ## Documentation pass (this entry)
 README rewritten, [current state](../CURRENT-STATE-2026-12-03.md) and [open items](../OPEN-ITEMS-2026-12-03.md) added, stale "not merged" headers corrected in the design system and navigation map, route table extended, traceability dated note added. MASTER-SPEC §05 and §47.1 body text not touched (audit-fix lane).
+
+## Lane L chunk 2 (calm wording)
+Branch `fix/lane-l-calm-wording`: 76 failure strings replaced with a calm neutral line, raw exception text removed from user messages. See [the change note](2026-12-03-lane-l-calm-wording.md).

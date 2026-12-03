@@ -3,6 +3,8 @@
 Status: written on 2 Dec 2026 (Berlin) by Instinct from the redesign branch `feat/editorial-local`.
 > **Correction (3 Dec 2026, Berlin, Instinct):** the branch was merged into `main` as `ffca04ec`, and the inner session step cards were restyled afterwards (Lane J ivory cards, 3 Dec). The "not yet restyled" line at the end is closed. Current state: [CURRENT-STATE-2026-12-03](../CURRENT-STATE-2026-12-03.md).
 
+> **Direction note (3 Dec 2026, Berlin, Instinct):** the stated direction is now dark premium (charcoal surfaces, ivory serif, Ember accent). The night-plum surfaces described below are being phased out on lane branches. This page still describes what `main` has.
+
 At the time of writing (2 Dec 2026) the branch was not merged. Everything below describes the branch as written then. CI-green head at the time of writing: `56dbb839`
 (Android CI run 46948994944). Later heads are CI-pending and marked so. Owner's direction: "Transform the UI and UX massively", "I want to open the app and say wow".
 
