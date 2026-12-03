@@ -310,16 +310,12 @@ internal fun DaylightSectionHeader(
 }
 
 /**
- * 3 Dec 2026 (Instinct, lane L): A/B render seam for the day-mode button decision.
- * Null in production. The lane-L shot test installs a DsButton-family renderer to
- * produce variant B on the real screen. REMOVE once the owner picks a look.
- */
-internal var daylightPrimaryButtonABRenderer: (@Composable (text: String, onClick: () -> Unit, modifier: Modifier, enabled: Boolean, testTag: String?) -> Unit)? = null
-
-/**
- * Tageslicht primary button: Cream pill, Ink Inter Bold 16sp, 56dp.
- * Drop-in for DsGlowButton in Night screens; [mood] and [icon] are accepted
- * for call-site compatibility and ignored (one accent: Cream).
+ * Tageslicht primary button (owner decision, 3 Dec 2026 20:28 CET, relayed via Main):
+ * variant B won the day-mode A/B - the cream/ink button is retired and the violet/blue
+ * DsCta is the one primary button app-wide, day mode included. [mood] and [icon] are
+ * accepted for call-site compatibility; SECONDARY/NEUTRAL/DANGER render the soft
+ * filled Secondary, everything else the gradient DsCta (same mapping as DsGlowButton).
+ * Exception kept: inside the flat session (Lane J) the primary stays ember on charcoal.
  */
 @Composable
 internal fun DaylightPrimaryButton(
@@ -331,21 +327,27 @@ internal fun DaylightPrimaryButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
-    val ab = daylightPrimaryButtonABRenderer
-    if (ab != null) {
-        ab(text, onClick, modifier, enabled, testTag)
-        return
-    }
     // Lane J (3 Dec 2026 Berlin, Instinct): inside the flat session the primary button is ember on charcoal.
     val flat = com.example.ui.ds.LocalFlatCards.current
+    if (!flat) {
+        com.example.ui.ds.DsGlowButton(
+            text = text,
+            onClick = onClick,
+            modifier = modifier,
+            mood = mood,
+            icon = icon,
+            enabled = enabled,
+            testTag = testTag
+        )
+        return
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(28.dp))
-            .background((if (flat) DaylightColors.Ember else DaylightColors.Cream).copy(alpha = if (enabled) 1f else 0.4f))
-            .then(if (flat) Modifier else Modifier.border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp)))
+            .background(DaylightColors.Ember.copy(alpha = if (enabled) 1f else 0.4f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -355,7 +357,7 @@ internal fun DaylightPrimaryButton(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 fontSize = 16.sp
             ),
-            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink
+            color = DaylightColors.Charcoal
         )
     }
 }

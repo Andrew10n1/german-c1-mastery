@@ -96,18 +96,13 @@ fun SonareWelcomeScreen(
                 color = ivory.copy(alpha = 0.8f)
             )
             Spacer(Modifier.height(8.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(DaylightColors.Cream)
-                    .clickable(role = Role.Button, onClick = onStart)
-                    .testTag("sonare_welcome_start"),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = "Sonare öffnen →", style = DaylightLabel, color = DaylightColors.Ink)
-            }
+            // 3 Dec 2026 (Instinct, lane L): cream-on-violet button retired with the
+            // day-mode decision (owner picked variant B) - same gradient DsCta as everywhere.
+            com.example.ui.ds.DsCta(
+                text = "Sonare öffnen →",
+                onClick = onStart,
+                tag = "sonare_welcome_start"
+            )
             Text(
                 text = "EIN SCHRITT GENÜGT. DEIN LERNWEG ENTWICKELT SICH MIT DIR.",
                 style = DaylightLabel,

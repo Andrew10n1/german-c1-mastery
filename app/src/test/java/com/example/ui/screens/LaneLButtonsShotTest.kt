@@ -186,29 +186,12 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         compose.waitForIdle()
     }
 
-    // One setContent per test (AndroidComposeTestRule rule), so A and B are two tests.
-    @Test
-    fun daylightButtonsA() {
-        daylightPrimaryButtonABRenderer = null
-        try {
-            driveToQuizButton()
-            shot("lane_l_daylight_buttons_A")
-        } finally {
-            daylightPrimaryButtonABRenderer = null
-        }
-    }
-
+    // Owner decision (3 Dec 2026 20:28 CET): variant B won the day-mode A/B - the
+    // violet gradient DsCta is now the only day-mode primary. One render as proof.
     @Test
     fun daylightButtonsB() {
-        daylightPrimaryButtonABRenderer = { text, onClick, modifier, enabled, tag ->
-            com.example.ui.ds.DsCta(text = text, onClick = onClick, modifier = modifier, enabled = enabled, tag = tag)
-        }
-        try {
-            driveToQuizButton()
-            shot("lane_l_daylight_buttons_B")
-        } finally {
-            daylightPrimaryButtonABRenderer = null
-        }
+        driveToQuizButton()
+        shot("lane_l_daylight_buttons_B")
     }
 
     @Test
