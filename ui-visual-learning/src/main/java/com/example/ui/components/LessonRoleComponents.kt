@@ -461,19 +461,11 @@ fun LessonSummaryVisual(
             }
             // Lane J (3 Dec 2026 Berlin, Instinct): bullets dropped, the numbered nodes already say it.
             if (hasSurgery) {
-                OutlinedButton(
-                    onClick = { showSurgeryComparison = !showSurgeryComparison },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("summary_toggle_surgery")
-                ) {
-                    Text(
-                        text = if (showSurgeryComparison) "Satz-Chirurgie ausblenden" else "Satz-Chirurgie zum Abgleich",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                com.example.ui.ds.DsGhostAction(
+                    text = if (showSurgeryComparison) "Satz-Chirurgie ausblenden" else "Satz-Chirurgie zum Abgleich",
+                    testTag = "summary_toggle_surgery",
+                    onClick = { showSurgeryComparison = !showSurgeryComparison }
+                )
                 if (showSurgeryComparison) {
                     SentenceTransformation(surgery = deck.surgery)
                 }

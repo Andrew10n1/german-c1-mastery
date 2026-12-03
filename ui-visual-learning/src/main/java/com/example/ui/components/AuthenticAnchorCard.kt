@@ -54,7 +54,7 @@ fun AuthenticAnchorCard(
 ) {
     val palette = LocalVibePalette.current
     val source = anchor.primary
-    DsCard(modifier = modifier.fillMaxWidth().testTag("authentic_anchor_card")) {
+    androidx.compose.foundation.layout.Box(modifier = modifier.fillMaxWidth().testTag("authentic_anchor_card")) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -62,7 +62,7 @@ fun AuthenticAnchorCard(
             Text(
                 text = "AUTHENTISCHE QUELLE · ${anchor.anchorType.uppercase()} · ${source.publisher.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = accent
+                color = palette.textSecondary
             )
             Text(
                 text = source.title,
@@ -117,7 +117,7 @@ fun AuthenticAnchorCard(
                 Text(
                     text = if (goalsOpen) "LERNZIELE AUSBLENDEN" else "LERNZIELE ANZEIGEN (${anchor.objectives.size})",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accent,
+                    color = palette.textSecondary,
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
@@ -175,10 +175,10 @@ fun SourceComprehensionSection(
     var selected by rememberSaveable(anchor.unitId) { mutableStateOf<Int?>(null) }
     val firstChoice = remember(anchor.unitId) { mutableStateMapOf<Int, Boolean>() }
     val task = anchor.comprehension.getOrNull(taskIndex) ?: return
-    DsCard(modifier = modifier.fillMaxWidth().testTag("source_comprehension")) {
+    androidx.compose.foundation.layout.Box(modifier = modifier.fillMaxWidth().testTag("source_comprehension")) {
         InteractiveExercise(
             kicker = "ZUM ORIGINALTEXT · ${taskIndex + 1}/${anchor.comprehension.size} · ${task.type}",
-            kickerColor = accent,
+            kickerColor = palette.textSecondary,
             prompt = task.question,
             options = task.options,
             correctIndex = task.correctIndex,
@@ -227,7 +227,7 @@ fun SourceVocabularySection(
 ) {
     if (anchor.vocabulary.isEmpty()) return
     val palette = LocalVibePalette.current
-    DsCard(modifier = modifier.fillMaxWidth().testTag("source_vocabulary")) {
+    androidx.compose.foundation.layout.Box(modifier = modifier.fillMaxWidth().testTag("source_vocabulary")) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -235,7 +235,7 @@ fun SourceVocabularySection(
             Text(
                 "WORTSCHATZ AUS DEM ORIGINALTEXT · TIPPEN ZUM SPEICHERN",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = accent
+                color = palette.textSecondary
             )
             anchor.vocabulary.forEachIndexed { index, item ->
                 Column(
