@@ -359,7 +359,8 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             Box(
                 modifier = Modifier
                     .width(110.dp)
-                    .offset(x = (x * k).dp - 55.dp, y = (y * k).dp),
+                    // Clamp so the last label never runs past the right edge on narrow screens.
+                    .offset(x = minOf((x * k).dp - 55.dp, maxWidth - 110.dp), y = (y * k).dp),
                 contentAlignment = Alignment.TopCenter
             ) {
                 Text(

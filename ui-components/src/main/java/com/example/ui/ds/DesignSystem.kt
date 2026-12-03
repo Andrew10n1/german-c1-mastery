@@ -835,18 +835,20 @@ fun DsGhostAction(
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
+    // Large text: a pill clip (half the height) cuts the corners of a wrapped label.
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
     Box(
         modifier = modifier
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(CircleShape)
+            .clip(if (big) androidx.compose.foundation.shape.RoundedCornerShape(24.dp) else CircleShape)
             .then(if (background != null) Modifier.background(background) else Modifier)
             .heightIn(min = 48.dp)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
             }
-            .padding(vertical = 12.dp),
+            .padding(vertical = 12.dp, horizontal = if (big) 16.dp else 0.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
