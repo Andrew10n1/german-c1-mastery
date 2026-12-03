@@ -1202,9 +1202,7 @@ private fun SavedWordsCard(
         )
         if (savedWords.isEmpty()) {
             // 2 Dec 2026, Instinct (lane E): no mascot on this screen.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
-            }
+            // Empty state = one line (outlined ghost-card illustration removed, 3 Dec 2026, Instinct).
             Text(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,
