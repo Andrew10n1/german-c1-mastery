@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.domain.engine.CoachDebrief
@@ -69,6 +71,11 @@ class LaneAShotTest : RealContentBase() {
         }
         settle()
         shot("lane_a_debrief_full")
+        // Lower half (3 Dec 2026, Instinct): the readings as cards, the plan, the
+        // response section and the docked Weiter only show after a scroll.
+        compose.onNodeWithText("PASST DIESER PLAN FÜR DICH?").performScrollTo()
+        settle()
+        shot("lane_a_debrief_lower")
     }
 
     @Test
