@@ -169,7 +169,7 @@ fun UnitVisualLearningExperience(
                     diagramType = deck.diagramType,
                     nodeCount = (deck.steps.lastOrNull()?.nodes?.size ?: 3).coerceAtLeast(2),
                     highlightIndex = 0,
-                    accent = com.example.ui.ds.DaylightColors.Ember,
+                    accent = com.example.ui.ds.PaletteB.AccentVioletLight,
                     ink = com.example.ui.ds.DaylightColors.Ivory,
                     height = 150.dp
                 )
@@ -254,7 +254,7 @@ private fun ContextComparison(
             phrases.forEachIndexed { i, phrase ->
                 val lit = choice != -1 && i == choice && i == targetIndex
                 val picked = choice != -1 && i == choice
-                val ember = com.example.ui.ds.DaylightColors.Ember
+                val ember = com.example.ui.ds.PaletteB.AccentVioletLight
                 val ivoryC = com.example.ui.ds.DaylightColors.Ivory
                 val tileShape = RoundedCornerShape(22.dp)
                 Column(
@@ -328,7 +328,7 @@ private fun ConceptStage(
                     androidx.compose.foundation.layout.Box(
                         Modifier.size(if (i == position) 22.dp else 8.dp, 8.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(if (i == position) com.example.ui.ds.DaylightColors.Ember else ivory.textSecondary.copy(alpha = 0.3f))
+                            .background(if (i == position) com.example.ui.ds.PaletteB.AccentVioletLight else ivory.textSecondary.copy(alpha = 0.3f))
                     )
                 }
             }
@@ -336,7 +336,7 @@ private fun ConceptStage(
                 diagramType = deck.diagramType,
                 nodeCount = step.nodes.size.coerceAtLeast(2),
                 highlightIndex = highlightIndex,
-                accent = com.example.ui.ds.DaylightColors.Ember,
+                accent = com.example.ui.ds.PaletteB.AccentVioletLight,
                 ink = com.example.ui.ds.DaylightColors.Ivory,
                 height = 340.dp
             )
