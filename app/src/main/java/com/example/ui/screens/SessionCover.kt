@@ -196,21 +196,11 @@ fun SessionCover(
                 Spacer(Modifier.height(24.dp))
             }
             // The one action. Never animated, never timed.
-            Row(
-                modifier = Modifier
-                    .padding(horizontal = 24.dp, vertical = 20.dp)
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(com.example.ui.ds.DaylightColors.Ember)
-                    .clickable(role = Role.Button, onClick = onBegin)
-                    .testTag("session_cover_begin"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp).fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
-                Text(text = "Beginnen", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Charcoal)
-                Spacer(Modifier.width(8.dp))
-                Text(text = "→", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Charcoal)
+                com.example.ui.ds.DsButton(text = "Beginnen", onClick = onBegin, tag = "session_cover_begin")
             }
         }
     }
