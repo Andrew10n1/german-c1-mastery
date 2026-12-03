@@ -500,6 +500,23 @@ fun ProfileScreen(
                         .align(Alignment.CenterHorizontally)
                         .padding(top = DsSpace.md)
                 )
+                // Low-time honesty (4 Dec 2026, Instinct; owner-approved): at
+                // 10 min/day or less, say honestly that this maintains German,
+                // with a one-tap switch to the 20-min C1 track.
+                LowTimeGuidance.honestyTextDe(dailyGoalMinutes)?.let { honesty ->
+                    Text(
+                        text = honesty,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.padding(top = DsSpace.sm)
+                    )
+                    SelectablePill(
+                        label = LowTimeGuidance.SWITCH_LABEL_DE,
+                        selected = false,
+                        palette = palette,
+                        onClick = { onSelectGoal(LowTimeGuidance.C1_GOAL_MINUTES) }
+                    )
+                }
             }
 
             DaylightCard {
