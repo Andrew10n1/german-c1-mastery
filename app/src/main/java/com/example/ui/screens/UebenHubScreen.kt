@@ -90,7 +90,7 @@ fun UebenHubScreen(
     DsScreen(modifier = modifier) {
         // Redesign 26 Nov 2026 (Instinct): compact header instead of an art hero, so the
         // practice choices start in the first viewport.
-        com.example.ui.ds.DsScreenHeader(
+        com.example.ui.ds.DsGlowCover(
             kicker = "Trainieren",
             title = "Wähle deinen Fokus"
         )

@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -232,5 +234,61 @@ fun DsActionTile(
             style = MaterialTheme.typography.titleSmall,
             color = DaylightColors.Ivory,
         )
+    }
+}
+
+/**
+ * Lane N: editorial cover for a hub screen. Navy field, one violet glow orb, a huge serif
+ * headline bottom-left and a small kicker above it. All colours from PaletteB.
+ */
+@Composable
+fun DsGlowCover(
+    kicker: String,
+    title: String,
+    modifier: Modifier = Modifier,
+    glowAtEnd: Boolean = true,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(240.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid))
+            )
+            .drawBehind {
+                val c = Offset(if (glowAtEnd) size.width * 0.82f else size.width * 0.18f, size.height * 0.28f)
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(PaletteB.AccentViolet.copy(alpha = 0.55f), Color.Transparent),
+                        center = c,
+                        radius = size.width * 0.62f,
+                    ),
+                    radius = size.width * 0.62f,
+                    center = c,
+                )
+                drawCircle(PaletteB.GlowLavender.copy(alpha = 0.85f), radius = 7.dp.toPx(), center = c)
+            }
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 22.dp, end = 22.dp, bottom = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = kicker.uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    letterSpacing = 2.sp
+                ),
+                color = PaletteB.AccentVioletLight
+            )
+            Text(
+                text = title,
+                style = daylightHero(46.sp),
+                color = PaletteB.TextPrimary
+            )
+        }
     }
 }
