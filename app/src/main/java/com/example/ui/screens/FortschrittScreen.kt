@@ -786,11 +786,12 @@ private fun FortschrittHero(
             color = ivory,
             modifier = Modifier.padding(start = 26.dp, top = 248.dp)
         )
-        // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
-        // and clipped the last day; shrink the dots on narrow screens.
+        // 3 Dec 2026 (lane I, lane N tighten): the row starts 24dp in and must keep
+        // 24dp on the right, so the dots get width - 24 - 24 - (6 gaps x 6dp) = width - 84.
+        // The old -60 still overran the right padding at 320dp (Main, render review).
         val dayDot = minOf(
             38.dp,
-            ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
+            ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 84) / 7).dp
         )
         androidx.compose.foundation.layout.Row(
             modifier = Modifier.padding(start = 24.dp, top = 306.dp),
