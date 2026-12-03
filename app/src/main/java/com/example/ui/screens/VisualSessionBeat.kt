@@ -610,9 +610,10 @@ internal fun renderVisualLessonBeat(
             IvoryCard {
                 val palette = LocalVibePalette.current
                 Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                ListeningDrawing()
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, maxLines = 2)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
                         "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)} · " +
@@ -621,7 +622,6 @@ internal fun renderVisualLessonBeat(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
-                    DsGhostAction(text = "Quellseite öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
@@ -650,23 +650,24 @@ internal fun renderVisualLessonBeat(
                         color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
+                    val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct() }
                     unit.content.listening.lines().forEach { line ->
                         if (line.isBlank()) return@forEach
                         val speaker = line.substringBefore(": ", missingDelimiterValue = "")
                         if (speaker.isBlank() || speaker == line) {
                             Text(line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         } else {
-                            Text(
-                                buildAnnotatedString {
-                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = palette.textPrimary)) {
-                                        append("$speaker: ")
-                                    }
-                                    withStyle(SpanStyle(color = palette.textSecondary)) {
-                                        append(line.substringAfter(": "))
-                                    }
-                                },
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                            val right = speakers.indexOf(speaker) % 2 == 1
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = if (right) Arrangement.End else Arrangement.Start) {
+                                Column(
+                                    Modifier.fillMaxWidth(0.84f)
+                                        .background(if (right) androidx.compose.ui.graphics.Color(0xFFDCE9E7) else androidx.compose.ui.graphics.Color(0xFFEFE3CB), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                                ) {
+                                    Text(speaker.take(14), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                                    Text(line.substringAfter(": "), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                                }
+                            }
                         }
                     }
                     DsGhostAction(
