@@ -1110,7 +1110,7 @@ class AdaptiveLearningLoopTest {
     }
 
     @Test
-    fun `identical easy quiz templates cannot create repeated mastery evidence`() = runTest {
+    fun `repeated correct answers on an identical easy template add dampened mastery credit`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
         val template = C1CurriculumRepository(
@@ -1139,8 +1139,20 @@ class AdaptiveLearningLoopTest {
         val masteryAfterDuplicate = requireNotNull(
             dao.getAllPillarMasteryOnce().first { it.pillarId == template.pillar.id }
         )
-        assertEquals(masteryAfterFirst.masteryScore, masteryAfterDuplicate.masteryScore, 0.001f)
-        assertEquals(masteryAfterFirst.attemptsCount, masteryAfterDuplicate.attemptsCount)
+        // Option (a) (3 Dec 2026, owner decision): a repeated correct answer on a known
+        // template no longer discards the evidence; mastery moves up by
+        // REPEATED_TEMPLATE_MASTERY_CREDIT (25%) of the gap to the fresh posterior.
+        val freshJump = masteryAfterFirst.masteryScore - 52f
+        val repeatedIncrement = masteryAfterDuplicate.masteryScore - masteryAfterFirst.masteryScore
+        assertTrue(
+            "repeated correct answer should add a little credit, was $repeatedIncrement",
+            repeatedIncrement > 0.001f
+        )
+        assertTrue(
+            "repeated credit must stay dampened below the fresh-template jump ($freshJump), was $repeatedIncrement",
+            repeatedIncrement < freshJump
+        )
+        assertEquals(masteryAfterFirst.attemptsCount + 1, masteryAfterDuplicate.attemptsCount)
 
         val observations = dao.getRecentLearningObservations(200)
             .filter { it.itemVersion.contains("#template=") }
