@@ -46,7 +46,7 @@ last = ''
 covers = []   # Lane P: per-session cover signature (the "„Quelle/Thema“" line shown before Beginnen)
 tags = []     # Lane P: every "Tag N' / M'" value seen, in order
 CAND = ['Nächste Session direkt starten', 'Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
-        'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
+        'Verstanden', 'Überspringen', 'Zum Abschluss', 'Beenden']
 for i in range(1, 19):
     n = '%02d' % i
     if not device_alive():
@@ -79,6 +79,14 @@ for i in range(1, 19):
             time.sleep(10)
         log.write('step %s DEBRIEF probe: %s after %.0fs\n' % (n, 'finished' if done else 'STILL "Zeit wird berechnet" after 150s', time.time() - d0)); log.flush()
         shot('sess_%s_debrief' % n)
+    # Lane P: the debrief's "Nächste Session direkt starten" sits below the fold; scroll to it
+    # instead of substring-matching other labels ("Weiter", "...nächste Session angepasst...").
+    if 'Session geschafft' in ' '.join(labs) or 'SESSION DEBRIEF' in ' '.join(labs):
+        for _ in range(4):
+            if any('Nächste Session direkt' in l for l in [a for a, _, _ in nodes(xml)]):
+                break
+            sh('adb shell input swipe 540 1900 540 600 400', 20); time.sleep(3)
+            xml = dump('sess_%s_ui3' % n)
     if not tap_first(xml, CAND):
         # try first selectable option, then continue
         if not tap_first(xml, ['Option', 'A)', 'B)', 'Richtig', 'Falsch']):
