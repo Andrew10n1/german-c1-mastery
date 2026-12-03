@@ -50,45 +50,30 @@ internal fun PlacementResultScreen(
         DaylightProfilePage {
             DaylightProfileHeader(kicker = "Dein Startpunkt", title = "Startpunkt", subtitle = null)
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text(
-                    "Ab hier wird dein Weg persönlicher.",
-                    style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-                    color = palette.textPrimary
-                )
-                Text(
-                    "Orientierung, keine Note und keine GER-Einstufung.",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                    color = palette.textSecondary
-                )
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .daylightGlassSurface(28.dp)
-                        .padding(DsSpace.lg),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                ) {
-                    Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
-                    Text(
-                        "${r.overallGrammarMastery.toInt()} / 100",
-                        style = com.example.ui.ds.daylightHero(56.sp),
-                        color = com.example.ui.ds.DaylightColors.Ivory
-                    )
-                    Text(
-                        if (r.calibrated) {
-                            "Erster Grammatik-Ausgangspunkt."
-                        } else {
-                            "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
-                        },
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                        color = palette.textSecondary
-                    )
+                com.example.ui.ds.DsCard {
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                        Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
+                        Text(
+                            "${r.overallGrammarMastery.toInt()} / 100",
+                            style = com.example.ui.ds.daylightHero(64.sp),
+                            color = com.example.ui.ds.PaletteB.TextPrimary
+                        )
+                        Text(
+                            if (r.calibrated) {
+                                "Orientierung, keine Note und keine GER-Einstufung."
+                            } else {
+                                "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textSecondary
+                        )
+                    }
                 }
 
                 DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
                 com.example.ui.ds.DaylightRadar(
                     values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
-                    accent = palette.primaryAccent
+                    accent = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
                 r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
