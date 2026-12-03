@@ -108,8 +108,7 @@ data class PersonalisationProfile(
     fun mixLabel(): String {
         if (activeFields.isEmpty()) return ""
         return activeFields.joinToString("  ·  ") { f ->
-            val name = f.labelDe.substringBefore(" &").substringBefore("wesen")
-            "$name ${(fieldShare(f.id) * 100).toInt()}"
+            "${f.shortDe} ${(fieldShare(f.id) * 100).toInt()}"
         }
     }
 
@@ -133,7 +132,7 @@ data class PersonalisationProfile(
      */
     fun payoffLine(readings: Int, speakingRounds: Int): String {
         if (activeFields.isEmpty()) return ""
-        val names = activeFields.map { it.labelDe.substringBefore(" &").substringBefore("wesen").let { n -> if (n == "Ingenieur") "Automotive" else n } }
+        val names = activeFields.map { it.shortDe }
         val where = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " und " + names.last()
         val parts = mutableListOf<String>()
         if (readings > 0) parts += "$readings ${if (readings == 1) "Lesetext" else "Lesetexte"} zu $where"
