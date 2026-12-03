@@ -1,5 +1,6 @@
 package com.example.audio
 
+import com.example.domain.model.userFacingGerman
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -173,7 +174,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Dialogue audio generation failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "Studio-Audio nicht erreichbar (${e.localizedMessage ?: "Netzwerk oder Gemini API-Key prüfen"}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
+                    errorMessage = "Studio-Audio nicht erreichbar (${e.userFacingGerman("Netzwerk oder Gemini API-Key prüfen")}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false
@@ -220,7 +221,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Phrase audio generation failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "Studio-Audio gerade nicht verfügbar (${e.localizedMessage ?: "Verbindung prüfen"})."
+                    errorMessage = "Studio-Audio gerade nicht verfügbar (${e.userFacingGerman("Verbindung prüfen")})."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false
@@ -268,7 +269,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Mission transcript audio generation failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "KI-Stimme nicht verfügbar (${e.localizedMessage ?: "Netzwerk oder API-Key prüfen"})."
+                    errorMessage = "KI-Stimme nicht verfügbar (${e.userFacingGerman("Netzwerk oder API-Key prüfen")})."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false
@@ -376,7 +377,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Podcast MP3 stream failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "Stream konnte nicht gestartet werden (${e.localizedMessage ?: "Verbindung prüfen"})."
+                    errorMessage = "Stream konnte nicht gestartet werden (${e.userFacingGerman("Verbindung prüfen")})."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -132,7 +133,7 @@ fun NativeShadowingCard(
                     )
                 }
             },
-            onFailure = { loadError = it.localizedMessage ?: "Feed nicht erreichbar." }
+            onFailure = { loadError = it.userFacingGerman("Feed nicht erreichbar.") }
         )
     }
 
@@ -351,7 +352,7 @@ fun NativeShadowingCard(
                             modelDownloadError = null
                             val result = asr.downloadModelExplicitly()
                             localModelReady = asr.modelReady
-                            modelDownloadError = result.exceptionOrNull()?.localizedMessage
+                            modelDownloadError = result.exceptionOrNull()?.userFacingGerman("Das Sprachmodell konnte nicht geladen werden. Bitte erneut versuchen.")
                             modelDownloading = false
                         }
                     }

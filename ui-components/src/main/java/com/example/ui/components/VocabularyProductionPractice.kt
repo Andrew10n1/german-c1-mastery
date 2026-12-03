@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -108,7 +109,7 @@ fun VocabularyProductionPractice(
             error = null
             onAssess(card, if (recallMode && independentRecall && !targetRevealed) "vocab-delayed-recall" else if (recallMode) "vocab-recall" else "vocab-context-$contextIndex", response) { result ->
                 loading = false
-                result.fold(onSuccess = { feedback = it.feedbackDe + "\n" + it.nextStepDe }, onFailure = { error = it.localizedMessage ?: "Bewertung fehlgeschlagen. Dein Text bleibt erhalten." })
+                result.fold(onSuccess = { feedback = it.feedbackDe + "\n" + it.nextStepDe }, onFailure = { error = it.userFacingGerman("Bewertung fehlgeschlagen. Dein Text bleibt erhalten.") })
             }
         }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null) {
             Text(if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten")
