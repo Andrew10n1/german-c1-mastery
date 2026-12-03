@@ -16,7 +16,7 @@
         "Gegenüber der Referenzserie zeigen die Messwerte eine deutliche Verschlechterung, deren Ursache wir vor dem nächsten Lauf eingrenzen sollten.",
         "Die aktuelle Messreihe fällt signifikant hinter die Referenz zurück; ich schlage vor, die Ursachenanalyse noch vor dem Folgelauf anzusetzen."
       ],
-      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („schlecht geworden“) durch eine präzise Abweichungsbeschreibung mit Vergleichsgröße und leiten daraus eine konkrete, terminierte Handlung ab.",
+      "explanationDe": "Auf C1-Niveau ersetzt du die vage Bewertung („schlecht geworden“) durch eine präzise Abweichungsbeschreibung mit Vergleichsgröße und leitest daraus eine konkrete, terminierte Handlung ab.",
       "explanationDeInformell": "Auf C1 sagst du nicht einfach „die Werte sind schlecht“, sondern was genau schlechter ist im Vergleich wozu, und was als Nächstes passieren soll.",
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
@@ -100,7 +100,7 @@
         "Es spricht einiges dafür, dass der neue Sensor die Ursache ist.",
         "Nach dem derzeitigen Stand kommt vor allem der neue Sensor als Ursache infrage."
       ],
-      "explanationDe": "Auf C1-Niveau kennzeichnen Sie Vermutungen sprachlich — etwa mit dem Modalverb „dürfte“ oder vorsichtigen Wendungen — statt sie mit „sicher“ als Tatsache auszugeben. Das schützt Ihre Glaubwürdigkeit, wenn sich die Vermutung nicht bestätigt.",
+      "explanationDe": "Auf C1-Niveau kennzeichnest du Vermutungen sprachlich — etwa mit dem Modalverb „dürfte“ oder vorsichtigen Wendungen — statt sie mit „sicher“ als Tatsache auszugeben. Das schützt deine Glaubwürdigkeit, wenn sich die Vermutung nicht bestätigt.",
       "explanationDeInformell": "Auf C1 sagst du nicht „ist sicher“, wenn du vermutest. „Dürfte sein“ oder „spricht einiges dafür“ klingt souveräner und schützt dich, wenn es am Ende doch etwas anderes war.",
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
@@ -121,7 +121,7 @@
         "Die aus drei Modulen bestehende, vor dem Einbau kalibrierte Steuerung wurde freigegeben.",
         "Freigegeben wurde die Steuerung, die aus drei Modulen besteht und vor dem Einbau kalibriert wurde."
       ],
-      "explanationDe": "Verschachtelte Partizipialattribute wirken schnell überladen. Auf C1-Niveau wählen Sie bewusst: Kurzform mit Komma (zweite Alternative) oder Relativsatz für volle Klarheit — je nach Dokumenttyp.",
+      "explanationDe": "Verschachtelte Partizipialattribute wirken schnell überladen. Auf C1-Niveau wählst du bewusst: Kurzform mit Komma (zweite Alternative) oder Relativsatz für volle Klarheit — je nach Dokumenttyp.",
       "explanationDeInformell": "Lange Partizipialketten vor dem Substantiv sind schwer lesbar. Auf C1 entscheidest du bewusst: kurze Partizipialform mit Komma oder sauberer Relativsatz.",
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
@@ -268,7 +268,7 @@
         "Das 0:2 ist die Folge zweier Ballverluste im eigenen Aufbau, nicht des Spielverlaufs; wir stellen den Aufbau breiter und laufen die Räume hinter ihrer ersten Linie früher an.",
         "Zwei vermeidbare Ballverluste haben uns diesen Rückstand eingebrockt; korrigieren wir den Aufbau, kommen wir zurück in dieses Spiel."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie in der Ansprache die konkrete Ursache (Ballverluste im Aufbau) statt einer pauschalen Bewertung und verbinden sie mit zwei konkreten taktischen Korrekturen; Appelle wie „mehr Gas geben“ ersetzen keine Anweisung.",
+      "explanationDe": "Auf C1-Niveau benennst du in der Ansprache die konkrete Ursache (Ballverluste im Aufbau) statt einer pauschalen Bewertung und verbindest sie mit zwei konkreten taktischen Korrekturen; Appelle wie „mehr Gas geben“ ersetzen keine Anweisung.",
       "explanationDeInformell": "Auf C1 sagst du in der Ansprache genau, warum es 0:2 steht und was sich ändert, statt nur „mehr Gas“ zu fordern; die Mannschaft braucht zwei klare Ansagen, keinen Motivationsspruch.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -289,7 +289,7 @@
         "So klar die Fehlentscheidung für mich ist, so wenig will ich sie zum Alibi machen: Wir hatten vorher Chancen genug, das Spiel selbst zu entscheiden.",
         "Über die Szene darf man streiten, und ich tue das auch intern; nach außen sage ich: Wer in der Nachspielzeit noch auf einen Pfiff angewiesen ist, hat vorher zu wenig aus seinen Möglichkeiten gemacht."
       ],
-      "explanationDe": "Auf C1-Niveau bewerten Sie die Szene klar, ohne den Schiedsrichter persönlich abzuwerten („Katastrophe“, „geklaut“), und verknüpfen die Kritik mit der Eigenverantwortung Ihrer Mannschaft; das schützt Sie vor einem Verfahren und wirkt souveräner.",
+      "explanationDe": "Auf C1-Niveau bewertest du die Szene klar, ohne den Schiedsrichter persönlich abzuwerten („Katastrophe“, „geklaut“), und verknüpfst die Kritik mit der Eigenverantwortung deiner Mannschaft; das schützt dich vor einem Verfahren und wirkt souveräner.",
       "explanationDeInformell": "Auf C1 sagst du klar, dass du den Pfiff für falsch hältst, aber ohne den Schiri persönlich fertigzumachen, und du hängst sofort dran, was eure eigene Mannschaft besser machen muss.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -311,7 +311,7 @@
         "Die Zahlen der letzten vier Spiele liegen deutlich unter dem, was du kannst; hilf mir zu verstehen, was los ist, und wisse: Über den Stammplatz entscheidet die Leistung, nicht die Vergangenheit.",
         "Ich spreche dich an, weil deine Werte seit einem Monat nach unten zeigen; lass uns die Gründe klären, bevor ich eine Entscheidung über die Startelf treffen muss."
       ],
-      "explanationDe": "Auf C1-Niveau ersetzen Sie die pauschale Feststellung („nicht gut“) durch konkrete Daten, öffnen mit einer echten Frage den Raum für Gründe und benennen die Konsequenz sachlich statt als Drohung („dann bist du halt nicht mehr dabei“).",
+      "explanationDe": "Auf C1-Niveau ersetzt du die pauschale Feststellung („nicht gut“) durch konkrete Daten, öffnest mit einer echten Frage den Raum für Gründe und benennst die Konsequenz sachlich statt als Drohung („dann bist du halt nicht mehr dabei“).",
       "explanationDeInformell": "Auf C1 legst du konkrete Zahlen auf den Tisch statt „du spielst nicht gut“, fragst ehrlich nach den Gründen und sagst die Konsequenz sachlich, nicht als Drohung.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -333,7 +333,7 @@
         "Die Ermüdungsdaten von vier Spielern und die beiden Rückkehrer sprechen für eine reduzierte Woche; der Trainingsgewinn voller Einheiten stünde in keinem Verhältnis zum Verletzungsrisiko.",
         "Bei dieser Datenlage wäre eine Woche mit vollem Umfang fahrlässig; wir reduzieren, beobachten die Werte und steuern nächste Woche nach."
       ],
-      "explanationDe": "Auf C1-Niveau begründen Sie die Entscheidung mit Daten und einer Risiko-Nutzen-Abwägung („übersteigt“, „in keinem Verhältnis zu“), statt mit der vagen Beobachtung, die Spieler seien „müde“; das macht die Entscheidung gegenüber dem Staff vertretbar.",
+      "explanationDe": "Auf C1-Niveau begründest du die Entscheidung mit Daten und einer Risiko-Nutzen-Abwägung („übersteigt“, „in keinem Verhältnis zu“), statt mit der vagen Beobachtung, die Spieler seien „müde“; das macht die Entscheidung gegenüber dem Staff vertretbar.",
       "explanationDeInformell": "Auf C1 begründest du die Reduktion mit Zahlen und einer Abwägung, nicht mit „die Jungs sind müde“; nur so überzeugst du einen Athletiktrainer, der mehr machen will.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -355,7 +355,7 @@
         "Dass Ihr Sohn ab sofort bei den Herren mittrainiert, ist die Anerkennung einer starken Saison; was daraus wird, hängt von seiner Entwicklung ab, und die wollen wir ohne Zeitdruck gestalten.",
         "Wir sehen ein großes Talent, und der Schritt zu den Herren ist verdient; zugleich bitte ich Sie um Geduld, denn körperlich und spielerisch hat er noch Entwicklungszeit vor sich."
       ],
-      "explanationDe": "Auf C1-Niveau verbinden Sie Anerkennung mit einer realistischen Einordnung („Chance, keine Garantie“) und vermeiden Versprechen („wird bestimmt Profi“), die weder Sie noch der Verein einlösen können und später falsche Erwartungen nähren.",
+      "explanationDe": "Auf C1-Niveau verbindest du Anerkennung mit einer realistischen Einordnung („Chance, keine Garantie“) und vermeidest Versprechen („wird bestimmt Profi“), die weder du noch der Verein einlösen können und später falsche Erwartungen nähren.",
       "explanationDeInformell": "Auf C1 lobst du die Leistung, sagst aber klar, dass Mittrainieren eine Chance ist und kein Profiversprechen; leere Versprechen holen dich später ein.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -377,7 +377,7 @@
         "Drei Dinge prägen ihr Spiel: Fünf-Sekunden-Gegenpressing, Umstellung auf die Dreierkette im Aufbau, Spiel über den linken Halbraum; für jeden Punkt haben wir eine klare Antwort, die wir morgen trainieren.",
         "Ihr Positionsspiel ist flexibel, aber es folgt drei erkennbaren Mustern; wer die Muster kennt, spielt gegen sie nicht aufgeregt, sondern mit einem Plan."
       ],
-      "explanationDe": "Auf C1-Niveau verdichten Sie die Analyse auf konkrete, beobachtbare Muster mit Zahlen und Räumen und koppeln jeden Punkt an ein eigenes Verhalten; Floskeln wie „auf alles gefasst sein“ geben der Mannschaft nichts zum Umsetzen.",
+      "explanationDe": "Auf C1-Niveau verdichtest du die Analyse auf konkrete, beobachtbare Muster mit Zahlen und Räumen und koppelst jeden Punkt an ein eigenes Verhalten; Floskeln wie „auf alles gefasst sein“ geben der Mannschaft nichts zum Umsetzen.",
       "explanationDeInformell": "Auf C1 sagst du genau, was der Gegner tut und was ihr dagegen tut, statt „auf alles gefasst sein“; die Mannschaft braucht Muster und Antworten, keine Floskeln.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -398,7 +398,7 @@
         "Mein Kaderplan sieht zwei Verstärkungen und drei Verlängerungen vor, mit klaren Prioritäten und Kosten; was davon finanzierbar ist, entscheidet darüber, welche Zielsetzung realistisch bleibt.",
         "Ich übersetze die sportliche Zielsetzung in einen konkreten Kaderplan: zwei Positionen, drei Verlängerungen, ein Kostenrahmen; je nach Freigabe sage ich Ihnen, welches Saisonziel damit haltbar ist."
       ],
-      "explanationDe": "Auf C1-Niveau übersetzen Sie sportliche Forderungen in einen Plan mit Prioritäten und Kostenrahmen und verknüpfen Budget und Zielsetzung transparent; Drohungen („sonst wird das nichts“) ersetzen keine Argumentation vor einem Vorstand.",
+      "explanationDe": "Auf C1-Niveau übersetzt du sportliche Forderungen in einen Plan mit Prioritäten und Kostenrahmen und verknüpfst Budget und Zielsetzung transparent; Drohungen („sonst wird das nichts“) ersetzen keine Argumentation vor einem Vorstand.",
       "explanationDeInformell": "Auf C1 bringst du dem Vorstand einen Plan mit Prioritäten und Zahlen statt einer Drohung; nur so kann er entscheiden, und nur so bleibt die Zieldebatte ehrlich.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -420,7 +420,7 @@
         "Die Niederlage ist in ihrer Höhe verdient, weil wir die entscheidenden Zweikämpfe verloren und ich zu spät reagiert habe; die Antwort geben wir auf dem Trainingsplatz, nicht am Mikrofon.",
         "Es gibt keinen Grund, diese 0:4 schönzureden: zu spät in den Zweikämpfen, zu zögerlich auf der Linie, meine Verantwortung eingeschlossen; ab Montag arbeiten wir an genau diesen Punkten."
       ],
-      "explanationDe": "Auf C1-Niveau ordnen Sie eine Niederlage mit konkreten Gründen und eigenem Verantwortungsanteil ein, statt sie mit Floskeln („passiert im Fußball“) oder Kraftausdrücken abzutun; Glaubwürdigkeit entsteht durch Analyse und eine konkrete, begrenzte Zusage.",
+      "explanationDe": "Auf C1-Niveau ordnest du eine Niederlage mit konkreten Gründen und eigenem Verantwortungsanteil ein, statt sie mit Floskeln („passiert im Fußball“) oder Kraftausdrücken abzutun; Glaubwürdigkeit entsteht durch Analyse und eine konkrete, begrenzte Zusage.",
       "explanationDeInformell": "Auf C1 sagst du, warum ihr verloren habt und was dein Anteil daran ist, statt „blöder Tag“; die Fans merken, ob du analysierst oder ausweichst.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -442,7 +442,7 @@
         "Integration ist keine Einbahnstraße: Die Erfahrenen öffnen die Gruppe, die Neuen gehen hinein; beides erwarte ich, und beides werde ich in den nächsten Wochen beobachten.",
         "Dass sich ein Neuzugang zurückhält, liegt auch an uns als Gruppe; ich nehme die Erfahrenen in die Pflicht, ihn einzubeziehen, und ihn in die Pflicht, sich zu zeigen."
       ],
-      "explanationDe": "Auf C1-Niveau sprechen Sie das Thema ohne anonyme Anklage („es gibt Spieler“) an, verteilen die Verantwortung auf beide Seiten und ersetzen die Drohkulisse („Konsequenzen“) durch eine beobachtbare Erwartung; so erreichen Sie Verhaltensänderung statt Abwehr.",
+      "explanationDe": "Auf C1-Niveau sprichst du das Thema ohne anonyme Anklage („es gibt Spieler“) an, verteilst die Verantwortung auf beide Seiten und ersetzt die Drohkulisse („Konsequenzen“) durch eine beobachtbare Erwartung; so erreichst du Verhaltensänderung statt Abwehr.",
       "explanationDeInformell": "Auf C1 sprichst du das Thema an, ohne jemanden anzuschwärzen, und verteilst die Verantwortung auf Erfahrene und Neue; Drohungen erzeugen nur Abwehr.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -464,7 +464,7 @@
         "Fünf Spiele ohne Sieg sind zu wenig, daran gibt es nichts zu deuteln; was mich überzeugt, sind die Leistungsdaten dahinter, und woran Sie die Wende erkennen werden, sage ich Ihnen gern konkret.",
         "Ihren Frust nehme ich ernst, weil er berechtigt ist; meine Bitte: Messen Sie uns an den drei Punkten, die ich Ihnen nenne, dann sehen Sie, ob sich die Entwicklung in Ergebnisse übersetzt."
       ],
-      "explanationDe": "Auf C1-Niveau würdigen Sie die Kritik als berechtigt, beziehen mit einer Begründung Position („weil die Leistungsdaten stimmen“) und bieten den Mitgliedern konkrete Beobachtungspunkte an; die schwammige Vertröstung („Fußball ist eben manchmal so“) bestätigt nur den Eindruck von Planlosigkeit.",
+      "explanationDe": "Auf C1-Niveau würdigst du die Kritik als berechtigt, beziehst mit einer Begründung Position („weil die Leistungsdaten stimmen“) und bietest den Mitgliedern konkrete Beobachtungspunkte an; die schwammige Vertröstung („Fußball ist eben manchmal so“) bestätigt nur den Eindruck von Planlosigkeit.",
       "explanationDeInformell": "Auf C1 nimmst du den Frust ernst, stehst aber mit Begründung zu deiner Arbeit und sagst konkret, woran die Mitglieder die Wende erkennen; „ist eben so“ klingt wie Planlosigkeit.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -486,7 +486,7 @@
         "Zwischen Leistungsfähigkeit und Belastbarkeit liegen bei einem Siebzehnjährigen oft zwei Jahre; deshalb bekommt er definierte Einsatzfenster und klare Entwicklungsziele statt der vollen Last.",
         "Wir fördern ihn gestuft: feste Einsatzfenster, messbare Entwicklungsziele, Schutz vor externem Druck; wer ihn jetzt überlastet, verliert ihn in zwei Jahren."
       ],
-      "explanationDe": "Auf C1-Niveau unterscheiden Sie präzise zwischen Leistungsfähigkeit und Belastbarkeit und begründen die Staffelung als Entwicklungslogik statt als Zögern; der Spruch „wer gut genug ist, ist alt genug“ blendet die körperliche Reife aus.",
+      "explanationDe": "Auf C1-Niveau unterscheidest du präzise zwischen Leistungsfähigkeit und Belastbarkeit und begründest die Staffelung als Entwicklungslogik statt als Zögern; der Spruch „wer gut genug ist, ist alt genug“ blendet die körperliche Reife aus.",
       "explanationDeInformell": "Auf C1 trennst du sauber zwischen „kann es schon“ und „hält es dauerhaft aus“ und begründest die Staffelung als Entwicklungslogik; der Spruch mit dem Alter klingt gut, ignoriert aber die körperliche Reife.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -507,7 +507,7 @@
         "Das Ziel haben wir verfehlt, und ehrlich aufgearbeitet bleibt von der Verletzungsmisere nur eine Teilerklärung; die anderen Gründe liegen bei unseren Annahmen und meinen Entscheidungen, und genau daraus machen wir heute drei Änderungen.",
         "Wer die Saison auf Pech schiebt, wiederholt sie; unsere Analyse zeigt zwei falsche Annahmen und eine zu späte Umstellung meinerseits, und die drei Ableitungen daraus besprechen wir jetzt."
       ],
-      "explanationDe": "Auf C1-Niveau öffnen Sie die Analyse mit einer unbeschönigten Bestandsaufnahme, relativieren externe Erklärungen („Pech mit Verletzungen“) zu einer Teilerklärung und benennen den eigenen Anteil, bevor Sie zu Ableitungen übergehen; „wird schon besser“ ist keine Analyse.",
+      "explanationDe": "Auf C1-Niveau öffnest du die Analyse mit einer unbeschönigten Bestandsaufnahme, relativierst externe Erklärungen („Pech mit Verletzungen“) zu einer Teilerklärung und benennst den eigenen Anteil, bevor du zu Ableitungen übergehst; „wird schon besser“ ist keine Analyse.",
       "explanationDeInformell": "Auf C1 sagst du ungeschönt, dass das Ziel verfehlt wurde, lässt die Verletzungen nur als Teilerklärung gelten und nennst deinen eigenen Anteil, bevor es um die Änderungen geht; „wird schon“ ist keine Analyse.",
       "tags": [
         "FOOTBALL_COACHING",
@@ -528,7 +528,7 @@
         "Aufgenommen am Vormittag wegen Brustschmerzen: Troponin leicht erhöht, EKG unauffällig, Schmerzen aktuell rückläufig; zu erledigen sind die Vitalzeichen um 22 Uhr und die Troponin-Kontrolle um 6 Uhr.",
         "Brustschmerz-Patient von heute Vormittag: leicht erhöhtes Troponin bei unauffälligem EKG, rückläufige Schmerzen; ich bitte um Vitalwerte um 22 Uhr und Troponin-Kontrolle um 6 Uhr."
       ],
-      "explanationDe": "Auf C1-Niveau übergeben Sie nach einem festen Schema mit Zeiten und konkreten Werten, statt mit vagen Angaben („nicht ganz gut“, „mal drauf schauen“); die übernehmende Schicht muss ohne Rückfragen handeln können.",
+      "explanationDe": "Auf C1-Niveau übergibst du nach einem festen Schema mit Zeiten und konkreten Werten, statt mit vagen Angaben („nicht ganz gut“, „mal drauf schauen“); die übernehmende Schicht muss ohne Rückfragen handeln können.",
       "explanationDeInformell": "Auf C1 übergibst du mit konkreten Werten und festen Zeiten statt mit „nicht ganz gut“; die nächste Schicht muss ohne Nachfragen wissen, was zu tun ist.",
       "tags": [
         "MEDICINE",
@@ -549,7 +549,7 @@
         "Ich muss Sie über zwei Risiken aufklären: eine Verletzung der Darmwand und Nachblutungen; beide sind mit etwa eins zu tausend sehr selten, aber rechtlich und medizinisch gehören sie in dieses Gespräch.",
         "Die Darmspiegelung ist ein Routineeingriff mit sehr seltenern ernsten Komplikationen; ich erkläre Ihnen die beiden wichtigsten, damit Ihre Einwilligung informiert ist."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie die wesentlichen Risiken konkret und mit einer Größenordnung, ohne zu dramatisieren oder zu bagatellisieren; „unterschreiben Sie einfach“ unterläuft den Sinn der Aufklärung, nämlich eine informierte Einwilligung.",
+      "explanationDe": "Auf C1-Niveau benennst du die wesentlichen Risiken konkret und mit einer Größenordnung, ohne zu dramatisieren oder zu bagatellisieren; „unterschreiben Sie einfach“ unterläuft den Sinn der Aufklärung, nämlich eine informierte Einwilligung.",
       "explanationDeInformell": "Auf C1 nennst du die Risiken konkret mit Größenordnung, ohne Panik zu machen und ohne sie kleinzureden; „einfach unterschreiben“ macht die Aufklärung wertlos.",
       "tags": [
         "MEDICINE",
@@ -570,7 +570,7 @@
         "Die Nierenwerte sind leicht verschlechtert; weil Ihr bisheriges Medikament die Nieren belasten kann, stellen wir auf ein schonenderes Präparat um.",
         "Ihre Nieren arbeiten im Moment nicht mit voller Leistung, und genau deshalb wechseln wir das Medikament: Das neue schont die Nieren und wirkt bei Ihnen genauso zuverlässig."
       ],
-      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („nicht so toll“) durch eine verständliche Befundbeschreibung und verknüpfen sie kausal mit der Therapieänderung („weil..., deshalb...“); so kann die Patientin die Entscheidung nachvollziehen.",
+      "explanationDe": "Auf C1-Niveau ersetzt du die vage Bewertung („nicht so toll“) durch eine verständliche Befundbeschreibung und verknüpfst sie kausal mit der Therapieänderung („weil..., deshalb...“); so kann die Patientin die Entscheidung nachvollziehen.",
       "explanationDeInformell": "Auf C1 sagst du, was genau los ist, und begründest die Änderung mit einem klaren weil-deshalb statt mit „nicht so toll“; nur so kann die Patientin mitdenken.",
       "tags": [
         "MEDICINE",
@@ -591,7 +591,7 @@
         "Mir ist aufgefallen, dass am Dienstag bei zwei Patienten die Medikamentengabe in Ihrer Dokumentation fehlt; erzählen Sie mir, wie die Nacht lief, und lassen Sie uns klären, wie wir die Lücken künftig vermeiden.",
         "Zwei fehlende Einträge zur Medikamentengabe vom Dienstag sind der Anlass dieses Gesprächs; mich interessiert, was dahintersteckt, und zugleich muss ich sagen: Die Dokumentation ist eine Pflicht, keine Kür."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie den Sachverhalt konkret und datiert, öffnen mit einer offenen Frage den Raum für Gründe und formulieren die Pflicht als klare Grenze statt als pauschalen Vorwurf („wieder nicht“, „das wissen Sie doch“).",
+      "explanationDe": "Auf C1-Niveau benennst du den Sachverhalt konkret und datiert, öffnest mit einer offenen Frage den Raum für Gründe und formulierst die Pflicht als klare Grenze statt als pauschalen Vorwurf („wieder nicht“, „das wissen Sie doch“).",
       "explanationDeInformell": "Auf C1 sagst du konkret, was wann fehlt, fragst ehrlich nach den Gründen und ziehst die Grenze klar statt mit „wieder nicht“ Vorwürfe zu machen.",
       "tags": [
         "MEDICINE",
@@ -612,7 +612,7 @@
         "Meine Empfehlung ist die konservative Therapie: Das Operationsrisiko übersteigt bei ihr den erwarteten Nutzen, und ihr eigener Unwille spricht dafür, den schonenden Weg konsequent zu gehen.",
         "Bevor wir operieren, sollten wir die konservative Option ausschöpfen: Das Risiko des Eingriffs ist in ihrem Zustand erheblich, ihr Wille schwankt, und die Lebensqualität ist medikamentös gut zu halten."
       ],
-      "explanationDe": "Auf C1-Niveau begründen Sie die Position mit einer Nutzen-Risiko-Abwägung und dem Patientenwillen statt mit Gefühl („wäre eher dagegen“) und Alterspauschale; die Runde braucht gewichtete Argumente, keine Bauchgefühle.",
+      "explanationDe": "Auf C1-Niveau begründest du die Position mit einer Nutzen-Risiko-Abwägung und dem Patientenwillen statt mit Gefühl („wäre eher dagegen“) und Alterspauschale; die Runde braucht gewichtete Argumente, keine Bauchgefühle.",
       "explanationDeInformell": "Auf C1 begründest du mit Nutzen, Risiko und Patientenwille statt mit Bauchgefühl und Alter; in der Fallbesprechung zählen gewichtete Argumente.",
       "tags": [
         "MEDICINE",
@@ -633,7 +633,7 @@
         "Dass Sie sich sorgen, ist völlig verständlich; bei uns entscheidet die Dringlichkeit über die Reihenfolge, nicht die Wartezeit. Ihre Mutter wird überwacht, und ich schaue jetzt konkret nach, wo sie steht.",
         "Zwei Stunden sind lang, wenn man wartet und sich sorgt; die Ordnung in der Notaufnahme folgt der Dringlichkeit. Ihre Mutter ist stabil, und ich gebe Ihnen in zehn Minuten einen aktuellen Stand."
       ],
-      "explanationDe": "Auf C1-Niveau würdigen Sie zuerst die emotionale Lage, erklären dann die Triage-Logik verständlich und enden mit einem konkreten, haltbaren Schritt; Abwimmeln („da kann ich nichts machen“) eskaliert die Situation zuverlässig.",
+      "explanationDe": "Auf C1-Niveau würdigst du zuerst die emotionale Lage, erklärst dann die Triage-Logik verständlich und endest mit einem konkreten, haltbaren Schritt; Abwimmeln („da kann ich nichts machen“) eskaliert die Situation zuverlässig.",
       "explanationDeInformell": "Auf C1 nimmst du zuerst den Ärger ernst, erklärst dann die Triage-Logik und bietest einen konkreten Schritt an; „da kann ich nichts machen“ macht alles schlimmer.",
       "tags": [
         "MEDICINE",
@@ -654,7 +654,7 @@
         "Ein schriftlicher Vertrag fehlt, doch Ansprüche lassen sich auch aus dem Schriftverkehr, aus Rechnungen und aus Zeugenaussagen beweisen; ich schlage vor, diese Spuren zuerst zu sichern und dann die Aussichten zu bewerten.",
         "Die Beweislage ist lückenhaft, aber nicht hoffnungslos: Was E-Mails, Rechnungen und Zeugen hergeben, entscheidet über die Chancen, und diese Prüfung ist der erste Schritt."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie die Schwäche der Beweislage und zugleich die verbleibenden Beweismittel mit einem konkreten nächsten Schritt; ein pauschales ‚da kann man nichts machen‘ ist rechtlich falsch und verprellt den Mandanten.",
+      "explanationDe": "Auf C1-Niveau benennst du die Schwäche der Beweislage und zugleich die verbleibenden Beweismittel mit einem konkreten nächsten Schritt; ein pauschales ‚da kann man nichts machen‘ ist rechtlich falsch und verprellt den Mandanten.",
       "explanationDeInformell": "Auf C1 sagst du, was die Lage erschwert und was trotzdem geht, und nennst den nächsten Schritt; ‚da kann man nichts machen‘ ist falsch und verprellt den Mandanten.",
       "tags": [
         "LAW",
@@ -675,7 +675,7 @@
         "So wie sie formuliert ist, haftet mein Mandant sogar für Ihre Leistungsanteile; eine ausgewogene Klausel ordnet jedem sein Risiko zu, und genau so fassen wir sie gern neu.",
         "Die Klausel überzieht das Haftungsrisiko meines Mandanten erheblich; wir schlagen eine spiegelbildliche Fassung vor, bei der beide Seiten für ihren Verantwortungsbereich einstehen."
       ],
-      "explanationDe": "Auf C1-Niveau ersetzen Sie das Urteil ‚unfair‘ durch die konkrete Wirkung der Klausel und ein tragfähiges Prinzip (‚jede Seite haftet für ihren Bereich‘), aus dem Ihre Alternative folgt; Appelle (‚das werden Sie doch einsehen‘) verhandeln nicht.",
+      "explanationDe": "Auf C1-Niveau ersetzt du das Urteil ‚unfair‘ durch die konkrete Wirkung der Klausel und ein tragfähiges Prinzip (‚jede Seite haftet für ihren Bereich‘), aus dem deine Alternative folgt; Appelle (‚das werden Sie doch einsehen‘) verhandeln nicht.",
       "explanationDeInformell": "Auf C1 sagst du, was die Klausel konkret falsch macht, und begründest deine Alternative mit einem fairen Prinzip statt mit Appellen; ‚unfair‘ allein verhandelt nicht.",
       "tags": [
         "LAW",
@@ -696,7 +696,7 @@
         "Die Teilklage begrenzt das Kostenrisiko und gibt uns einen Prüfstein für die Argumentation; je nach Ausgang erweitern wir die Klage oder sparen uns ein teures volles Verfahren.",
         "Statt sofort in voller Höhe zu klagen, begrenzen wir den Streitwert zunächst: geringeres Kostenrisiko, ein erster Eindruck vom Gericht und volle Flexibilität für den Rest."
       ],
-      "explanationDe": "Auf C1-Niveau begründen Sie die Strategie mit ihren zwei Funktionen (Kostenbegrenzung, Test der Argumentation) und den beiden Szenarien, statt sie auf ‚weniger Geld verlieren‘ zu verkürzen.",
+      "explanationDe": "Auf C1-Niveau begründest du die Strategie mit ihren zwei Funktionen (Kostenbegrenzung, Test der Argumentation) und den beiden Szenarien, statt sie auf ‚weniger Geld verlieren‘ zu verkürzen.",
       "explanationDeInformell": "Auf C1 begründest du die Teilklage mit Kostenbegrenzung und Probelauf-Effekt und sagst, was in beiden Szenarien folgt; ‚dann verlieren wir weniger Geld‘ reicht nicht.",
       "tags": [
         "LAW",
@@ -717,7 +717,7 @@
         "Ein Urteil ist für beide Seiten ein Risiko, die Gutachterkosten laufen weiter; lassen Sie uns deshalb über eine Lösung sprechen, bei der beide Seiten ihre Kerninteressen sichern, und ich beginne mit einem konkreten Vorschlag.",
         "Statt die Positionen weiter zu verhärten, schlagen wir einen Vergleichsrahmen vor, der beiden Seiten ihr Gesicht und ihre Kerninteressen lässt; ich skizziere ihn gern."
       ],
-      "explanationDe": "Auf C1-Niveau eröffnen Sie mit den gemeinsamen Interessen und dem beidseitigen Urteilsrisiko statt mit einer Zugeständnis-Ankündigung plus Vorwurf (‚endlich vernünftig‘); wer das Gesicht der Gegenseite bedroht, verspielt den Vergleich.",
+      "explanationDe": "Auf C1-Niveau eröffnest du mit den gemeinsamen Interessen und dem beidseitigen Urteilsrisiko statt mit einer Zugeständnis-Ankündigung plus Vorwurf (‚endlich vernünftig‘); wer das Gesicht der Gegenseite bedroht, verspielt den Vergleich.",
       "explanationDeInformell": "Auf C1 eröffnest du mit dem gemeinsamen Interesse und dem Risiko für beide Seiten statt mit Vorwurf und Vorleistung; wer die Gegenseite bloßstellt, verspielt den Vergleich.",
       "tags": [
         "LAW",
@@ -738,7 +738,7 @@
         "Dass die Rechnung über Ihrer Erwartung liegt, sehe ich; sie folgt aus Gegenstandswert und Aufwand, und ich gehe sie gern Position für Position mit Ihnen durch, damit jede Zahl nachvollziehbar wird.",
         "Ich erkläre Ihnen gern jede Position: Gegenstandswert, Schriftsätze, Termine; und damit Sie künftig nicht überrascht werden, schlage ich vor, dass wir vor jedem Auftrag einen Kostenrahmen vereinbaren."
       ],
-      "explanationDe": "Auf C1-Niveau nehmen Sie den Ärger ernst, machen die Rechnung transparent und bieten eine künftige Steuerung an; ‚die Rechnung ist korrekt‘ mag stimmen, beantwortet aber weder den Ärger noch erhält es das Mandat.",
+      "explanationDe": "Auf C1-Niveau nimmst du den Ärger ernst, machst die Rechnung transparent und bietest eine künftige Steuerung an; ‚die Rechnung ist korrekt‘ mag stimmen, beantwortet aber weder den Ärger noch erhält es das Mandat.",
       "explanationDeInformell": "Auf C1 nimmst du den Ärger ernst, erklärst jede Position und bietest für die Zukunft einen Kostenrahmen an; ‚ist korrekt‘ stimmt vielleicht, reicht aber nicht.",
       "tags": [
         "LAW",
@@ -760,7 +760,7 @@
         "Die Substanz ist stark; was den Schriftsatz schwächt, sind die Sprünge in der Subsumtion und die Polemik, die das Gericht eher gegen uns aufbringt. Lassen Sie uns an zwei Stellen gemeinsam die schärfere, sachlichere Fassung erarbeiten.",
         "Sie haben das Material hervorragend aufgearbeitet; zwei Dinge mache ich zur Bedingung für die Einreichung: eine durchgezogene Subsumtion und ein Ton, der die Dreistigkeit der Gegenseite durch Fakten belegt statt durch Adjektive."
       ],
-      "explanationDe": "Auf C1-Niveau geben Sie Feedback mit Anerkennung der Stärken, präziser Benennung der Schwächen und ihrer Wirkung auf den Adressaten sowie einem konkreten Arbeitsauftrag; ‚komplett neu machen‘ zerstört Motivation, ohne den Weg zu zeigen.",
+      "explanationDe": "Auf C1-Niveau gibst du Feedback mit Anerkennung der Stärken, präziser Benennung der Schwächen und ihrer Wirkung auf den Adressaten sowie einem konkreten Arbeitsauftrag; ‚komplett neu machen‘ zerstört Motivation, ohne den Weg zu zeigen.",
       "explanationDeInformell": "Auf C1 lobst du die Stärken, benennst die Schwächen mit ihrer Wirkung und gibst einen konkreten Arbeitsauftrag; ‚alles neu‘ demotiviert und zeigt keinen Weg.",
       "tags": [
         "LAW",
@@ -781,7 +781,7 @@
         "Der Auslöser war eine Migration ohne Probelauf, die Ursache liegt tiefer: Unsere Prozesse ließen einen Produktivschritt ohne Sicherung zu. Die drei Maßnahmen schließen genau diese Lücke.",
         "Ein Mensch hat einen Fehler gemacht, ein System hat ihn durchgelassen; das Postmortem richtet sich an das System: Probelauf-Pflicht, Vier-Augen-Freigabe, abgesicherter Rückbau."
       ],
-      "explanationDe": "Auf C1-Niveau trennen Sie Auslöser und Rahmenbedingungen und leiten Maßnahmen aus dem systemischen Beitrag ab; eine Analyse, die beim ‚schuldigen Kollegen‘ stehen bleibt, verhindert den nächsten Ausfall nicht.",
+      "explanationDe": "Auf C1-Niveau trennst du Auslöser und Rahmenbedingungen und leitest Maßnahmen aus dem systemischen Beitrag ab; eine Analyse, die beim ‚schuldigen Kollegen‘ stehen bleibt, verhindert den nächsten Ausfall nicht.",
       "explanationDeInformell": "Auf C1 trennst du Auslöser und Systembeitrag und hängst die Maßnahmen ans System; wer nur den Kollegen benennt, verhindert den nächsten Ausfall nicht.",
       "tags": [
         "IT_SOFTWARE",
@@ -802,7 +802,7 @@
         "Die halbe Kapazität ging in eine Integration, deren Aufwand wir falsch eingeschätzt haben, meine Verantwortung; schauen wir gemeinsam, welche der offenen Funktionen Ihre Kampagne wirklich braucht.",
         "Zwei von vier Funktionen sind fertig; die anderen scheitern an einer unterschätzten Integration, und die Fehleinschätzung geht auf mich. Ich schlage vor, wir priorisieren die offenen Punkte gegen Ihre Termine."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie die Fehleinschätzung als eigene Verantwortung und enden mit einem handhabbaren Vorschlag; ‚das konnte niemand ahnen‘ schiebt die Verantwortung weg, und ‚wird besser‘ ist keine Steuerung.",
+      "explanationDe": "Auf C1-Niveau benennst du die Fehleinschätzung als eigene Verantwortung und endest mit einem handhabbaren Vorschlag; ‚das konnte niemand ahnen‘ schiebt die Verantwortung weg, und ‚wird besser‘ ist keine Steuerung.",
       "explanationDeInformell": "Auf C1 übernimmst du die Fehleinschätzung und endest mit einem konkreten Vorschlag; ‚konnte niemand ahnen‘ schiebt die Verantwortung weg.",
       "tags": [
         "IT_SOFTWARE",
@@ -824,7 +824,7 @@
         "Die Erfahrung aus zwei früheren Rewrite-Versuchen spricht dagegen: Kapazitätsbindung, Parallelbetrieb, Terminrisiko. Die schrittweise Modernisierung liefert denselben Endzustand in Etappen, die jederzeit lieferfähig bleiben.",
         "Ich rate von einem Big-Bang-Rewrite ab: Ein Jahr Parallelbetrieb, unsichere Termine, doppelte Pflege. Stattdessen modernisieren wir in Etappen, beginnend mit der teuersten Schnittstelle."
       ],
-      "explanationDe": "Auf C1-Niveau begründen Sie mit Risiken, Kosten und Erfahrungswerten und enden mit einer Empfehlung samt erstem Schritt; Berufsmythen (‚das macht man nicht‘) ersetzen keine Abwägung.",
+      "explanationDe": "Auf C1-Niveau begründest du mit Risiken, Kosten und Erfahrungswerten und endest mit einer Empfehlung samt erstem Schritt; Berufsmythen (‚das macht man nicht‘) ersetzen keine Abwägung.",
       "explanationDeInformell": "Auf C1 begründest du mit Risiken, Kosten und Erfahrung und endest mit einer Empfehlung plus erstem Schritt; ‚das macht man nicht‘ ist kein Argument.",
       "tags": [
         "IT_SOFTWARE",
@@ -845,7 +845,7 @@
         "Helfen Sie mir, den Wunsch konkret zu machen: Welcher Ablauf bremst Sie am meisten aus, wer nutzt die Auswertung, und welches Ergebnis muss am Ende auf einen Blick sichtbar sein?",
         "Ich übersetze ‚schneller und einfacher‘ gern in Anforderungen; dafür brauche ich drei Dinge: den langsamsten Schritt, den typischen Nutzer und das Ergebnis, das zählt."
       ],
-      "explanationDe": "Auf C1-Niveau übersetzen Sie Vagheit durch gezielte, alltagsnahe Rückfragen in prüfbare Anforderungen; die Zurückweisung (‚zu vage, sonst können wir nichts machen‘) verlagert die Analysearbeit auf den Kunden.",
+      "explanationDe": "Auf C1-Niveau übersetzt du Vagheit durch gezielte, alltagsnahe Rückfragen in prüfbare Anforderungen; die Zurückweisung (‚zu vage, sonst können wir nichts machen‘) verlagert die Analysearbeit auf den Kunden.",
       "explanationDeInformell": "Auf C1 holst du mit gezielten Rückfragen aus dem Alltag heraus, was konkret gemeint ist; ‚zu vage‘ schiebt die Analysearbeit auf den Kunden ab.",
       "tags": [
         "IT_SOFTWARE",
@@ -867,7 +867,7 @@
         "Beide Seiten haben einen berechtigten Punkt, und beide beschreiben dasselbe Muster: Das Testen beginnt zu spät. Die Vereinbarung für den nächsten Sprint lautet daher: Übergabe der ersten Stories ab Mitte des Sprints, fester Termin, fester Ansprechpartner.",
         "Blockierte Entwickler und eine überrannte QS sind zwei Seiten eines Musters: Wir testen zu spät. Statt Schuld zu verteilen, vereinbaren wir eine gestaffelte Übergabe und prüfen sie im nächsten Sprint."
       ],
-      "explanationDe": "Auf C1-Niveau würdigen Sie beide Perspektiven, machen das dahinterliegende Muster sichtbar und fixieren eine verbindliche Vereinbarung mit Prüfpunkt; die ausgewogene Phrase (‚beide haben recht‘) moderiert nichts.",
+      "explanationDe": "Auf C1-Niveau würdigst du beide Perspektiven, machst das dahinterliegende Muster sichtbar und fixierst eine verbindliche Vereinbarung mit Prüfpunkt; die ausgewogene Phrase (‚beide haben recht‘) moderiert nichts.",
       "explanationDeInformell": "Auf C1 würdigst du beide Seiten, zeigst das Muster dahinter und fixierst eine Vereinbarung mit Prüfpunkt; ‚beide haben recht‘ moderiert nichts.",
       "tags": [
         "IT_SOFTWARE",
@@ -889,7 +889,7 @@
         "Ich schlage vor, wir gehen das System nach Fallstricken durch: heikle Stellen im Code, wiederkehrende Fehler, informelle Absprachen mit dem Kunden, und wir legen fest, was davon bis zum Abschied schriftlich festgehalten wird.",
         "Damit die Übergabe trägt, strukturieren wir sie nach Risiken und Kontakten statt nach Codemodulen: Was ist gefährlich, was ist Routine, wer ist wichtig, und was wird noch dokumentiert?"
       ],
-      "explanationDe": "Auf C1-Niveau strukturieren Sie die Übergabe aktiv nach Risiken, Mustern und Kontakten und fixieren den Dokumentationsumfang; die passive Bitte (‚schreiben Sie alles auf‘) verlässt sich darauf, dass der Gehende weiß, was Sie nicht wissen.",
+      "explanationDe": "Auf C1-Niveau strukturierst du die Übergabe aktiv nach Risiken, Mustern und Kontakten und fixierst den Dokumentationsumfang; die passive Bitte (‚schreiben Sie alles auf‘) verlässt sich darauf, dass der Gehende weiß, was du nicht weißt.",
       "explanationDeInformell": "Auf C1 strukturierst du die Übergabe aktiv nach Risiken und Kontakten und fixierst, was dokumentiert wird; ‚schreib mir alles auf‘ setzt voraus, dass der Gehende weiß, was du nicht weißt.",
       "tags": [
         "IT_SOFTWARE",
@@ -910,7 +910,7 @@
         "Ich habe Ihren Sohn als aufmerksamen und klugen Schüler kennengelernt, und genau deshalb fallen mir seit den Herbstferien drei Veränderungen auf; mich interessiert, wie Sie ihn zu Hause erleben, bevor wir gemeinsam überlegen, was hilft.",
         "Drei Dinge haben sich seit den Herbstferien verändert: die mündliche Beteiligung, die Arbeitsergebnisse, seine Konzentration; ich will keine Diagnose stellen, sondern mit Ihnen zusammen verstehen, was dahintersteht."
       ],
-      "explanationDe": "Auf C1-Niveau schildern Sie konkrete, datierte Beobachtungen statt eines Gesamturteils (‚total nachgelassen‘) und öffnen mit einer echten Frage die Zusammenarbeit, statt mit einer Drohung (‚wird das Jahr nicht schaffen‘) die Eltern gegen sich aufzubringen.",
+      "explanationDe": "Auf C1-Niveau schilderst du konkrete, datierte Beobachtungen statt eines Gesamturteils (‚total nachgelassen‘) und öffnest mit einer echten Frage die Zusammenarbeit, statt mit einer Drohung (‚wird das Jahr nicht schaffen‘) die Eltern gegen sich aufzubringen.",
       "explanationDeInformell": "Auf C1 nennst du konkrete Beobachtungen mit Zeitraum statt ‚total nachgelassen‘ und fragst ehrlich nach der Sicht der Eltern, statt mit dem Sitzenbleiben zu drohen.",
       "tags": [
         "EDUCATION",
@@ -931,7 +931,7 @@
         "Ich benenne, was ich sehe: Zwischenrufe, Nebengespräche und am Dienstag eine abfällige Bemerkung, die eine Mitschülerin verletzt hat. Ab hier gilt: Melden, zuhören, respektvoll reden, und ich achte ab morgen darauf.",
         "Dein Verhalten hat ein Muster, und das Muster hat am Dienstag eine Grenze überschritten, als du eine Mitschülerin lächerlich gemacht hast; ich lade dich ein, das zu ändern, und ich meine es ernst."
       ],
-      "explanationDe": "Auf C1-Niveau benennen Sie konkrete Vorfälle mit Datum und Wirkung und unterscheiden Arbeitsstörung von Respektverletzung; Pauschalurteile (‚ständig‘, ‚respektlos‘) plus Drohung (‚merk dir das‘) erzeugen Trotz statt Veränderung.",
+      "explanationDe": "Auf C1-Niveau benennst du konkrete Vorfälle mit Datum und Wirkung und unterscheidest Arbeitsstörung von Respektverletzung; Pauschalurteile (‚ständig‘, ‚respektlos‘) plus Drohung (‚merk dir das‘) erzeugen Trotz statt Veränderung.",
       "explanationDeInformell": "Auf C1 nennst du konkrete Vorfälle und ihre Wirkung und unterscheidest Störung von Respektverletzung; ‚ständig‘ und Drohungen erzeugen nur Trotz.",
       "tags": [
         "EDUCATION",
@@ -952,7 +952,7 @@
         "Didaktisch geht es um Quellenkritik, fächerübergreifende Arbeit und echte Präsentationssituationen; zur Organisation lege ich einen Vertretungsplan und eine Aufgabenverteilung vor, damit die Woche nicht an drei Personen hängen bleibt.",
         "Ich bitte um Zustimmung zu drei Zielen: Quellenkritik, Kollaboration, Präsentation; und weil die Bedenken zu Aufwand und Vertretungen real sind, habe ich beides durchgeplant und lege die Pläne hier aus."
       ],
-      "explanationDe": "Auf C1-Niveau begründen Sie mit konkreten didaktischen Zielen und nehmen die Bedenken als berechtigt an, indem Sie sie mit Plänen beantworten; die Abqualifizierung (‚nur Bequemlichkeit‘) erzeugt Opposition, die das Vorhaben zu Fall bringt.",
+      "explanationDe": "Auf C1-Niveau begründest du mit konkreten didaktischen Zielen und nimmst die Bedenken als berechtigt an, indem du sie mit Plänen beantwortest; die Abqualifizierung (‚nur Bequemlichkeit‘) erzeugt Opposition, die das Vorhaben zu Fall bringt.",
       "explanationDeInformell": "Auf C1 begründest du mit konkreten Zielen und beantwortest die Bedenken mit fertigen Plänen; ‚nur Bequemlichkeit‘ macht aus Skeptikern Gegner.",
       "tags": [
         "EDUCATION",
@@ -974,7 +974,7 @@
         "Zwei Stärken nehme ich mit: die klare Einführung und die präzisen Materialien. Ihr Entwicklungsziel aus dieser Stunde: die Gesprächsführung, konkret das Einbeziehen der stillen Schüler; dafür probieren wir nächste Woche eine konkrete Technik aus.",
         "Die Stunde hatte ein starkes fachliches Gerüst; wo sie kippte, war die Diskussion, weil die Lauten dominierten. Lassen Sie uns genau daran arbeiten, mit einer Technik, die Sie in der nächsten Stunde ausprobieren."
       ],
-      "explanationDe": "Auf C1-Niveau würdigen Sie Stärken konkret, benennen genau einen Entwicklungspunkt mit Beleg aus der Stunde und vereinbaren einen Übungsschritt; ‚insgesamt okay‘ würdigt nichts, und ‚müssen Sie noch üben‘ zeigt keinen Weg.",
+      "explanationDe": "Auf C1-Niveau würdigst du Stärken konkret, benennst genau einen Entwicklungspunkt mit Beleg aus der Stunde und vereinbarst einen Übungsschritt; ‚insgesamt okay‘ würdigt nichts, und ‚müssen Sie noch üben‘ zeigt keinen Weg.",
       "explanationDeInformell": "Auf C1 würdigst du die Stärken konkret, nennst einen Entwicklungspunkt mit Beleg und vereinbarst einen Übungsschritt; ‚war okay‘ und ‚musst du üben‘ helfen niemandem weiter.",
       "tags": [
         "EDUCATION",
@@ -995,7 +995,7 @@
         "Rechtschreibung ist für ihn derzeit ein Engpass, kein Urteil über ihn; wir fördern zweimal pro Woche gezielt, ich nutze in der Klasse eine fehlerfreundliche Korrekturtechnik, und in acht Wochen schauen wir uns die Wirkung an.",
         "Der Plan hat drei Teile: zwei Förderstunden, eine Technik für den Unterricht und einen Termin in acht Wochen, an dem wir sehen, was trägt; die Diagnose beschreibt einen Lernbereich, sie definiert nicht Ihren Sohn."
       ],
-      "explanationDe": "Auf C1-Niveau entstigmatisieren Sie die Diagnose (‚sagt etwas über einen Lernbereich aus, nichts über seine Klugheit‘), machen Maßnahmen und Prüftermin konkret und beteiligen die Familie statt ihr Pflichten zuzuweisen (‚Sie müssen üben‘).",
+      "explanationDe": "Auf C1-Niveau entstigmatisierst du die Diagnose (‚sagt etwas über einen Lernbereich aus, nichts über seine Klugheit‘), machst Maßnahmen und Prüftermin konkret und beteiligst die Familie statt ihr Pflichten zuzuweisen (‚Sie müssen üben‘).",
       "explanationDeInformell": "Auf C1 nimmst du der Diagnose das Stigma, machst Maßnahmen und Prüftermin konkret und beteiligst die Familie, statt ihr Pflichten aufzuerlegen.",
       "tags": [
         "EDUCATION",
@@ -1017,7 +1017,7 @@
         "Ich moderiere das Gespräch, ich urteile nicht: Ihr erzählt nacheinander, ohne Unterbrechung, was euch verletzt hat; klar ist aber auch: Beschimpfungen und Handgreiflichkeiten enden heute, egal, wie der Streit begann.",
         "Eure Sichtweisen höre ich beide vollständig an; zuerst lege ich den Rahmen: keine Unterbrechungen, keine Beschimpfungen, und am Ende steht eine Vereinbarung, an die ihr euch beide haltet."
       ],
-      "explanationDe": "Auf C1-Niveau setzen Sie zuerst Rahmen und Regeln, sichern beidseitiges Gehörtwerden zu und trennen die unverhandelbare Grenze von der Schuldfrage; der lapidare Vergleich (‚beide Mist gebaut, vertragt euch‘) überspringt genau das, was die Moderation leisten muss.",
+      "explanationDe": "Auf C1-Niveau setzt du zuerst Rahmen und Regeln, sicherst beidseitiges Gehörtwerden zu und trennst die unverhandelbare Grenze von der Schuldfrage; der lapidare Vergleich (‚beide Mist gebaut, vertragt euch‘) überspringt genau das, was die Moderation leisten muss.",
       "explanationDeInformell": "Auf C1 setzt du zuerst den Rahmen, sicherst, dass beide gehört werden, und trennst die klare Grenze von der Schuldfrage; ‚vertragt euch wieder‘ moderiert nichts.",
       "tags": [
         "EDUCATION",
