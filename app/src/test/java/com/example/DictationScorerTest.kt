@@ -80,6 +80,54 @@ class DictationScorerTest {
     }
 
     @Test
+    fun `case-sensitive mode marks noun capitalization as CASE and scores it`() {
+        val result = DictationScorer.score(
+            reference = "Die Miete steigt",
+            answer = "die Miete steigt",
+            options = DictationScorer.Options(caseSensitive = true),
+        )
+        assertEquals(2.0 / 3.0, result.score, 1e-9)
+        assertFalse(result.perfect)
+        val caseMisses = result.wordResults.filter { it.status == DictationWordStatus.CASE }
+        assertEquals(1, caseMisses.size)
+        assertEquals("Die", caseMisses.single().reference)
+        assertEquals("die", caseMisses.single().answer)
+    }
+
+    @Test
+    fun `case-sensitive mode still ignores punctuation`() {
+        val result = DictationScorer.score(
+            reference = "Der Zug fährt ab.",
+            answer = "Der Zug fährt ab",
+            options = DictationScorer.Options(caseSensitive = true),
+        )
+        assertEquals(1.0, result.score, 1e-9)
+        assertTrue(result.perfect)
+    }
+
+    @Test
+    fun `case-sensitive mode respects umlaut tolerance in the case fold`() {
+        val result = DictationScorer.score(
+            reference = "Müller kommt",
+            answer = "muller kommt",
+            options = DictationScorer.Options(umlautTolerant = true, caseSensitive = true),
+        )
+        assertEquals(0.5, result.score, 1e-9)
+        assertEquals(1, result.wordResults.count { it.status == DictationWordStatus.CASE })
+    }
+
+    @Test
+    fun `default mode ignores case entirely`() {
+        val result = DictationScorer.score(
+            reference = "Die Miete steigt",
+            answer = "die miete steigt",
+        )
+        assertEquals(1.0, result.score, 1e-9)
+        assertTrue(result.perfect)
+        assertEquals(0, result.wordResults.count { it.status == DictationWordStatus.CASE })
+    }
+
+    @Test
     fun `empty answer scores zero, empty reference scores one`() {
         val zero = DictationScorer.score("Ein echter Satz", "")
         assertEquals(0.0, zero.score, 1e-9)

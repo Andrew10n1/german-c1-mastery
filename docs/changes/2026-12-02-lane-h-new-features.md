@@ -151,3 +151,60 @@ green full-suite run on the branch tip has NOT been obtained yet.
 - Fix that cleared the shard-3 AppNotIdle failures: smaller Register-Leiter
   browse tree (pages of 4 ladders) on top of the ComponentActivity test rule.
 - Unverified: on-device behaviour (no emulator in this lane).
+
+### Audit fix chunk 12: Fehler-Journal write path (3 Dec 2026, Instinct)
+
+- Audit item 1: nothing called record()/markCorrect(). Fixed:
+  - New app/src/main/java/com/example/ui/MainViewModelJournal.kt: extension
+    helpers journalMistake(category, skill, wrong, correct, context) and
+    journalCorrectForm(correct); both ignore blank/identical pairs and run on
+    IO with runCatching.
+  - Hooked into real mistake sources (other-lane files, minimal edits):
+    - MainViewModel.kt: puzzle wrong answer (WORD_ORDER/QUIZ); pilot recall
+      first choice (correct: journalCorrectForm, wrong: WORD_CHOICE/QUIZ);
+      pilot context first choice (correct: journalCorrectForm, wrong:
+      REGISTER/QUIZ).
+    - MainViewModelWriting.kt: writing transformations with
+      originalValidity == INCORRECT (GRAMMAR/WRITING). Note: the current flow
+      passes transformations = emptyList(), so this hook only fires once the
+      upstream analysis supplies original/upgraded pairs.
+  - Speaking deliberately NOT hooked: SituationAiFeedback and the spontaneous
+    evaluation expose no structured wrong/correct pair (only
+    upgradedResponseDe/strengthsDe), so there is no honest wrongForm to record.
+  - Dictation misses: wired in chunk 13 (audit item 2 ordering).
+- Store hardening (ErrorJournalStore.kt): atomic read-merge-write inside
+  dataStore.edit via a private update(); decode wrapped in runCatching and
+  individual bad records skipped; mastered records are never evicted (active
+  records capped at 200 by recency).
+- Tests (ErrorJournalStoreTest): corrupt payload decodes empty, bad record
+  skipped; cap keeps mastered records; markCorrectForm retires after
+  MASTERY_STREAK; 20 concurrent records all kept.
+- UNCOMPILED locally; CI proof: see run ids in the report thread.
+
+### Audit fix chunk 13: Diktat audio, case scoring, journal feed (3 Dec 2026, Instinct)
+
+- Audit item 2:
+  - Audio: DiktatScreen gained an onPlayAudio callback and a "Satz anhören"
+    button (testTag diktat-play); MainActivity wires it to
+    viewModel.speakGermanWord(reference) (app German TTS, DialogueTtsController
+    speaks arbitrary text). The reference sentence is real: a saved word's
+    exampleDe/contextSentence (>= 4 words), no invented content. TTS is viable,
+    so the Werkzeuge entry stays visible.
+  - Capitalization scored: DictationScorer.Options(caseSensitive) (default
+    false; the Diktat surface always passes true). Case-only differences align
+    as the new DictationWordStatus.CASE, count as mistakes, and break perfect.
+    Punctuation stays ignored; umlaut tolerance composes with case scoring.
+  - Partial credit: unchanged (Levenshtein word alignment, score =
+    correct/reference words).
+  - Long sentences wrap: word feedback now uses FlowRow.
+  - Misses feed the journal: new onMiss(wrong, correct) callback per
+    WRONG/CASE/MISSING word ("(fehlt)" for missing); MainActivity records them
+    as SPELLING/LISTENING via journalMistake with the sentence as context.
+  - Subtitle updated: "Satzzeichen zählen nicht; Groß- und Kleinschreibung zählt."
+- Other-lane file edits: MainActivity.kt (Diktat composable wiring + import of
+  the journalMistake extension).
+- Tests: DictationScorerTest +4 (CASE scoring, punctuation still ignored,
+  umlaut+case fold, default stays case-insensitive); DiktatScreenTest updated
+  (perfect test now keeps reference capitalization) +3 (lowercase noun loses
+  points, play button invokes callback, misses reported for the journal).
+- UNCOMPILED locally; CI proof pending.

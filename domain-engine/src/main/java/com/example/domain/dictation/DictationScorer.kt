@@ -7,13 +7,22 @@ package com.example.domain.dictation
  * reference transcript. Pure domain logic, no audio handling: the media layer
  * supplies the reference sentence; this scorer compares text only.
  *
- * Tolerance model: comparison is case-insensitive and punctuation-free;
- * optionally umlaut-tolerant (ä/a, ö/o, ü/u, ß/ss) for typing on non-German
- * keyboards, which the surface can toggle per learner setting.
+ * Tolerance model: comparison is punctuation-free; capitalization is scored
+ * when [Options.caseSensitive] is on (the Diktat surface turns it on, since
+ * Groß-/Kleinschreibung is part of C1 writing); optionally umlaut-tolerant
+ * (ä/a, ö/o, ü/u, ß/ss) for typing on non-German keyboards, which the surface
+ * can toggle per learner setting. Case scoring added 3 Dec 2026 (Instinct).
  */
 
 /** Word-level outcome for one aligned position. */
-enum class DictationWordStatus { CORRECT, WRONG, MISSING, EXTRA }
+enum class DictationWordStatus {
+    CORRECT,
+    WRONG,
+    MISSING,
+    EXTRA,
+    /** Letters match but capitalization differs; only occurs in case-sensitive mode. */
+    CASE,
+}
 
 data class DictationWordResult(
     val reference: String?,
@@ -36,16 +45,31 @@ object DictationScorer {
     data class Options(
         /** Allow ä→a, ö→o, ü→u, ß→ss substitutions (foreign keyboard typing). */
         val umlautTolerant: Boolean = false,
+        /**
+         * Score Groß-/Kleinschreibung: words differing only in case align as
+         * [DictationWordStatus.CASE] and count as mistakes, not correct words.
+         */
+        val caseSensitive: Boolean = false,
     )
 
-    /** Lowercase, strip punctuation, collapse whitespace. */
+    /** Strip punctuation and collapse whitespace; lowercase unless case is scored. */
     fun normalize(text: String, options: Options = Options()): List<String> {
-        var t = text.trim().lowercase()
+        var t = text.trim()
+        if (!options.caseSensitive) t = t.lowercase()
         t = t.replace(Regex("[^\\p{L}\\p{N} ]"), " ")
         if (options.umlautTolerant) {
             t = t.replace('ä', 'a').replace('ö', 'o').replace('ü', 'u').replace("ß", "ss")
         }
         return t.split(Regex("\\s+")).filter { it.isNotEmpty() }
+    }
+
+    /** Case-fold (plus umlaut fold when tolerant) to detect case-only differences. */
+    private fun foldCase(word: String, options: Options): String {
+        var t = word.lowercase()
+        if (options.umlautTolerant) {
+            t = t.replace('ä', 'a').replace('ö', 'o').replace('ü', 'u').replace("ß", "ss")
+        }
+        return t
     }
 
     /**
@@ -97,7 +121,18 @@ object DictationScorer {
         if (ref.isEmpty()) {
             return DictationResult(1.0, 0, 0, emptyList(), perfect = ans.isEmpty())
         }
-        val wordResults = align(ref, ans)
+        var wordResults = align(ref, ans)
+        if (options.caseSensitive) {
+            wordResults = wordResults.map { w ->
+                if (w.status == DictationWordStatus.WRONG && w.reference != null && w.answer != null &&
+                    foldCase(w.reference, options) == foldCase(w.answer, options)
+                ) {
+                    w.copy(status = DictationWordStatus.CASE)
+                } else {
+                    w
+                }
+            }
+        }
         val correct = wordResults.count { it.status == DictationWordStatus.CORRECT }
         val score = correct.toDouble() / ref.size
         return DictationResult(

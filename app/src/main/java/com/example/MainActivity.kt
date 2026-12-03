@@ -74,6 +74,7 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.MainViewModel
+import com.example.ui.journalMistake
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.toProficiencyProfile
@@ -923,6 +924,16 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.DiktatScreen(
                             reference = reference,
                             onBack = { popOrGoHome() },
+                            onPlayAudio = { viewModel.speakGermanWord(reference) },
+                            onMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING,
+                                    wrong,
+                                    correct,
+                                    "Diktat: $reference",
+                                )
+                            },
                         )
                     }
 

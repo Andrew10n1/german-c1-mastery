@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -29,17 +31,25 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.daylightSerif
 
 /**
- * Diktat-Modus screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
+ * Diktat-Modus screen — Lane H, 2 Dec 2026 (Instinct). Audio + case scoring
+ * added 3 Dec 2026 (Instinct). UNCOMPILED locally.
  *
- * The caller supplies a real reference sentence (from a transcript segment);
- * the learner types what they heard and gets word-level feedback from
- * [DictationScorer]. Nothing is generated or invented on this screen.
+ * The caller supplies a real reference sentence (from a saved word's example
+ * or context sentence) plus [onPlayAudio], which reads the sentence aloud via
+ * the app's German TTS. The learner types what they heard and gets word-level
+ * feedback from [DictationScorer]. Groß-/Kleinschreibung is scored; punctuation
+ * is not. Every wrong, missing or case-wrong word is reported through [onMiss]
+ * so the caller can feed it into the Fehler-Journal. Nothing is generated or
+ * invented on this screen.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DiktatScreen(
     reference: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onPlayAudio: () -> Unit = {},
+    onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
 ) {
     var answer by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<DictationResult?>(null) }
@@ -48,7 +58,7 @@ fun DiktatScreen(
     LaneHDaylightScreen(
         kicker = "Diktat",
         title = "Schreib, was du hörst.",
-        subtitle = "Groß- und Kleinschreibung sowie Satzzeichen zählen nicht.",
+        subtitle = "Satzzeichen zählen nicht; Groß- und Kleinschreibung zählt.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -67,6 +77,14 @@ fun DiktatScreen(
             }
             return@LaneHDaylightScreen
         }
+
+        DaylightPrimaryButton(
+            text = "Satz anhören",
+            onClick = onPlayAudio,
+            mood = com.example.ui.ds.DsMood.SECONDARY,
+            testTag = "diktat-play",
+        )
+
         DaylightCard {
             Text(
                 text = "DEIN SATZ",
@@ -115,11 +133,24 @@ fun DiktatScreen(
         DaylightPrimaryButton(
             text = "Prüfen",
             onClick = {
-                result = DictationScorer.score(
+                val r = DictationScorer.score(
                     reference = reference,
                     answer = answer,
-                    options = DictationScorer.Options(umlautTolerant = umlautTolerant),
+                    options = DictationScorer.Options(
+                        umlautTolerant = umlautTolerant,
+                        caseSensitive = true,
+                    ),
                 )
+                result = r
+                r.wordResults.forEach { w ->
+                    when (w.status) {
+                        DictationWordStatus.WRONG, DictationWordStatus.CASE ->
+                            onMiss(w.answer.orEmpty(), w.reference.orEmpty())
+                        DictationWordStatus.MISSING ->
+                            onMiss("(fehlt)", w.reference.orEmpty())
+                        else -> {}
+                    }
+                }
             },
             enabled = answer.isNotBlank(),
             testTag = "diktat-check",
@@ -132,19 +163,25 @@ fun DiktatScreen(
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = DaylightColors.Ivory,
                 )
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs),
                 ) {
-                    r.wordResults.take(24).forEach { word ->
+                    r.wordResults.take(40).forEach { word ->
                         Text(
-                            text = word.reference ?: word.answer.orEmpty(),
+                            text = when (word.status) {
+                                DictationWordStatus.CASE ->
+                                    "${word.answer.orEmpty()} → ${word.reference.orEmpty()}"
+                                else -> word.reference ?: word.answer.orEmpty()
+                            },
                             style = MaterialTheme.typography.bodyMedium,
                             color = when (word.status) {
                                 DictationWordStatus.CORRECT -> DaylightColors.Hoeren
                                 DictationWordStatus.WRONG -> DaylightColors.Sprechen
                                 DictationWordStatus.MISSING -> DaylightColors.Lesen
                                 DictationWordStatus.EXTRA -> DaylightColors.Schreiben
+                                DictationWordStatus.CASE -> DaylightColors.Cream
                             },
                         )
                     }
