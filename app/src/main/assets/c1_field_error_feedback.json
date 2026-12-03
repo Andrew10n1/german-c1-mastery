@@ -257,6 +257,266 @@
       "archetypeId": "MOOD_MODALITY",
       "skillDomain": "WRITING",
       "contextSnippet": "Protokoll Kundengespräch"
+    },
+    {
+      "id": "fe_fball_01",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Halbzeitansprache bei einem 0:2-Rückstand",
+      "typicalErrorDe": "Jungs, das erste Halbzeit war schlecht, jetzt müssen wir mehr Gas geben und die Tore machen.",
+      "correctedDe": "Jungs, wir liegen 0:2 zurück, weil wir zweimal den Ball im eigenen Aufbau verloren haben; in der zweiten Halbzeit spielen wir den Aufbau breiter und besetzen die Räume hinter ihrer ersten Linie früher.",
+      "c1AlternativesDe": [
+        "Das 0:2 ist die Folge zweier Ballverluste im eigenen Aufbau, nicht des Spielverlaufs; wir stellen den Aufbau breiter und laufen die Räume hinter ihrer ersten Linie früher an.",
+        "Zwei vermeidbare Ballverluste haben uns diesen Rückstand eingebrockt; korrigieren wir den Aufbau, kommen wir zurück in dieses Spiel."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie in der Ansprache die konkrete Ursache (Ballverluste im Aufbau) statt einer pauschalen Bewertung und verbinden sie mit zwei konkreten taktischen Korrekturen; Appelle wie „mehr Gas geben“ ersetzen keine Anweisung.",
+      "explanationDeInformell": "Auf C1 sagst du in der Ansprache genau, warum es 0:2 steht und was sich ändert, statt nur „mehr Gas“ zu fordern; die Mannschaft braucht zwei klare Ansagen, keinen Motivationsspruch.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Halbzeitansprache bei Rückstand"
+    },
+    {
+      "id": "fe_fball_02",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Pressekonferenz nach einem umstrittenen Elfmeter",
+      "typicalErrorDe": "Der Schiedsrichter war eine Katastrophe und hat uns das Spiel geklaut, das muss man so deutlich sagen dürfen.",
+      "correctedDe": "Die Elfmeterentscheidung in der Nachspielzeit halte ich für falsch, und ich werde sie dem Schiedsrichtergespann auch so spiegeln; entschieden haben wir das Spiel aber selbst, weil wir unsere Chancen vorher nicht genutzt haben.",
+      "c1AlternativesDe": [
+        "So klar die Fehlentscheidung für mich ist, so wenig will ich sie zum Alibi machen: Wir hatten vorher Chancen genug, das Spiel selbst zu entscheiden.",
+        "Über die Szene darf man streiten, und ich tue das auch intern; nach außen sage ich: Wer in der Nachspielzeit noch auf einen Pfiff angewiesen ist, hat vorher zu wenig aus seinen Möglichkeiten gemacht."
+      ],
+      "explanationDe": "Auf C1-Niveau bewerten Sie die Szene klar, ohne den Schiedsrichter persönlich abzuwerten („Katastrophe“, „geklaut“), und verknüpfen die Kritik mit der Eigenverantwortung Ihrer Mannschaft; das schützt Sie vor einem Verfahren und wirkt souveräner.",
+      "explanationDeInformell": "Auf C1 sagst du klar, dass du den Pfiff für falsch hältst, aber ohne den Schiri persönlich fertigzumachen, und du hängst sofort dran, was eure eigene Mannschaft besser machen muss.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "PK nach umstrittenem Elfmeter"
+    },
+    {
+      "id": "fe_fball_03",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Vieraugengespräch mit dem Kapitän über seinen Formabfall",
+      "typicalErrorDe": "Du spielst im Moment nicht gut, und wenn das so weitergeht, bist du halt nicht mehr dabei.",
+      "correctedDe": "Deine Zweikampfwerte und Passquoten liegen seit vier Spielen deutlich unter deinem Schnitt, und ich will mit dir klären, was dahintersteckt; dir muss aber klar sein, dass ich den Stammplatz an der Leistung festmachen muss.",
+      "c1AlternativesDe": [
+        "Die Zahlen der letzten vier Spiele liegen deutlich unter dem, was du kannst; hilf mir zu verstehen, was los ist, und wisse: Über den Stammplatz entscheidet die Leistung, nicht die Vergangenheit.",
+        "Ich spreche dich an, weil deine Werte seit einem Monat nach unten zeigen; lass uns die Gründe klären, bevor ich eine Entscheidung über die Startelf treffen muss."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die pauschale Feststellung („nicht gut“) durch konkrete Daten, öffnen mit einer echten Frage den Raum für Gründe und benennen die Konsequenz sachlich statt als Drohung („dann bist du halt nicht mehr dabei“).",
+      "explanationDeInformell": "Auf C1 legst du konkrete Zahlen auf den Tisch statt „du spielst nicht gut“, fragst ehrlich nach den Gründen und sagst die Konsequenz sachlich, nicht als Drohung.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Vieraugengespräch mit dem Kapitän"
+    },
+    {
+      "id": "fe_fball_04",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Staffbesprechung zur Belastungssteuerung in einer englischen Woche",
+      "typicalErrorDe": "Wir machen diese Woche weniger Training, weil die Spieler müde sind und wir kein Risiko eingehen wollen.",
+      "correctedDe": "Vier Spieler zeigen erhöhte Ermüdungswerte, zwei kommen gerade aus muskulären Verletzungen; ich reduziere den Umfang diese Woche, weil das Verletzungsrisiko bei unveränderter Belastung den Trainingsgewinn klar übersteigt.",
+      "c1AlternativesDe": [
+        "Die Ermüdungsdaten von vier Spielern und die beiden Rückkehrer sprechen für eine reduzierte Woche; der Trainingsgewinn voller Einheiten stünde in keinem Verhältnis zum Verletzungsrisiko.",
+        "Bei dieser Datenlage wäre eine Woche mit vollem Umfang fahrlässig; wir reduzieren, beobachten die Werte und steuern nächste Woche nach."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Entscheidung mit Daten und einer Risiko-Nutzen-Abwägung („übersteigt“, „in keinem Verhältnis zu“), statt mit der vagen Beobachtung, die Spieler seien „müde“; das macht die Entscheidung gegenüber dem Staff vertretbar.",
+      "explanationDeInformell": "Auf C1 begründest du die Reduktion mit Zahlen und einer Abwägung, nicht mit „die Jungs sind müde“; nur so überzeugst du einen Athletiktrainer, der mehr machen will.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Belastungssteuerung im Staff"
+    },
+    {
+      "id": "fe_fball_05",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Elterngespräch über den Wechsel eines Jugendspielers zu den Herren",
+      "typicalErrorDe": "Ihr Sohn ist richtig gut, und wenn er so weitermacht, wird er bestimmt Profi.",
+      "correctedDe": "Ihr Sohn hat eine herausragende A-Jugend-Saison gespielt und wird künftig regelmäßig bei den Herren mittrainieren; der Schritt ist eine Chance, keine Garantie, und wir wollen seine körperliche und spielerische Entwicklung in Ruhe begleiten.",
+      "c1AlternativesDe": [
+        "Dass Ihr Sohn ab sofort bei den Herren mittrainiert, ist die Anerkennung einer starken Saison; was daraus wird, hängt von seiner Entwicklung ab, und die wollen wir ohne Zeitdruck gestalten.",
+        "Wir sehen ein großes Talent, und der Schritt zu den Herren ist verdient; zugleich bitte ich Sie um Geduld, denn körperlich und spielerisch hat er noch Entwicklungszeit vor sich."
+      ],
+      "explanationDe": "Auf C1-Niveau verbinden Sie Anerkennung mit einer realistischen Einordnung („Chance, keine Garantie“) und vermeiden Versprechen („wird bestimmt Profi“), die weder Sie noch der Verein einlösen können und später falsche Erwartungen nähren.",
+      "explanationDeInformell": "Auf C1 lobst du die Leistung, sagst aber klar, dass Mittrainieren eine Chance ist und kein Profiversprechen; leere Versprechen holen dich später ein.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Elterngespräch im Nachwuchsbereich"
+    },
+    {
+      "id": "fe_fball_06",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Videoanalyse vor dem Spiel gegen den Tabellenführer",
+      "typicalErrorDe": "Der Gegner presst sehr gut und spielt flexibel, deshalb müssen wir auf alles gefasst sein und einfach konzentriert spielen.",
+      "correctedDe": "Der Gegner presst nach Ballverlust fünf Sekunden mit fünf Mann, stellt im Spielaufbau auf eine Dreierkette um und schaltet über den linken Halbraum; unsere Antworten: schnelle erste zwei Kontakte, Flügelwechsel in die Tiefe, Geduld gegen die Fünferkette.",
+      "c1AlternativesDe": [
+        "Drei Dinge prägen ihr Spiel: Fünf-Sekunden-Gegenpressing, Umstellung auf die Dreierkette im Aufbau, Spiel über den linken Halbraum; für jeden Punkt haben wir eine klare Antwort, die wir morgen trainieren.",
+        "Ihr Positionsspiel ist flexibel, aber es folgt drei erkennbaren Mustern; wer die Muster kennt, spielt gegen sie nicht aufgeregt, sondern mit einem Plan."
+      ],
+      "explanationDe": "Auf C1-Niveau verdichten Sie die Analyse auf konkrete, beobachtbare Muster mit Zahlen und Räumen und koppeln jeden Punkt an ein eigenes Verhalten; Floskeln wie „auf alles gefasst sein“ geben der Mannschaft nichts zum Umsetzen.",
+      "explanationDeInformell": "Auf C1 sagst du genau, was der Gegner tut und was ihr dagegen tut, statt „auf alles gefasst sein“; die Mannschaft braucht Muster und Antworten, keine Floskeln.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Videoanalyse vor dem Topspiel"
+    },
+    {
+      "id": "fe_fball_07",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Kaderplanung vor dem Vorstand",
+      "typicalErrorDe": "Wir brauchen unbedingt neue Spieler, sondern wird das mit dem Aufstieg nichts, das muss man einfach so klar sagen.",
+      "correctedDe": "Um die angehobene Zielsetzung realistisch zu erreichen, brauchen wir zwei gezielte Verstärkungen und drei Vertragsverlängerungen; ich habe die Prioritäten mit Kostenrahmen aufgelistet, und ich sage Ihnen ehrlich, welche Zielsetzung mit welchem Budget erreichbar ist.",
+      "c1AlternativesDe": [
+        "Mein Kaderplan sieht zwei Verstärkungen und drei Verlängerungen vor, mit klaren Prioritäten und Kosten; was davon finanzierbar ist, entscheidet darüber, welche Zielsetzung realistisch bleibt.",
+        "Ich übersetze die sportliche Zielsetzung in einen konkreten Kaderplan: zwei Positionen, drei Verlängerungen, ein Kostenrahmen; je nach Freigabe sage ich Ihnen, welches Saisonziel damit haltbar ist."
+      ],
+      "explanationDe": "Auf C1-Niveau übersetzen Sie sportliche Forderungen in einen Plan mit Prioritäten und Kostenrahmen und verknüpfen Budget und Zielsetzung transparent; Drohungen („sonst wird das nichts“) ersetzen keine Argumentation vor einem Vorstand.",
+      "explanationDeInformell": "Auf C1 bringst du dem Vorstand einen Plan mit Prioritäten und Zahlen statt einer Drohung; nur so kann er entscheiden, und nur so bleibt die Zieldebatte ehrlich.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wirtschaft"
+      ],
+      "pillarId": "nominalisierung",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Kaderbudget vor dem Vorstand"
+    },
+    {
+      "id": "fe_fball_08",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Interview nach einer 0:4-Derbyniederlage",
+      "typicalErrorDe": "Es war einfach ein beschissener Tag, so etwas passiert im Fußball, und jetzt müssen wir nach vorne schauen.",
+      "correctedDe": "Wir haben das Derby verdient verloren: In den entscheidenden Zweikämpfen waren wir zu spät, und meine taktische Anpassung kam zu zögerlich; in der kommenden Woche arbeiten wir genau an diesen beiden Punkten, und mehr als das verspreche ich heute Abend nicht.",
+      "c1AlternativesDe": [
+        "Die Niederlage ist in ihrer Höhe verdient, weil wir die entscheidenden Zweikämpfe verloren und ich zu spät reagiert habe; die Antwort geben wir auf dem Trainingsplatz, nicht am Mikrofon.",
+        "Es gibt keinen Grund, diese 0:4 schönzureden: zu spät in den Zweikämpfen, zu zögerlich auf der Linie, meine Verantwortung eingeschlossen; ab Montag arbeiten wir an genau diesen Punkten."
+      ],
+      "explanationDe": "Auf C1-Niveau ordnen Sie eine Niederlage mit konkreten Gründen und eigenem Verantwortungsanteil ein, statt sie mit Floskeln („passiert im Fußball“) oder Kraftausdrücken abzutun; Glaubwürdigkeit entsteht durch Analyse und eine konkrete, begrenzte Zusage.",
+      "explanationDeInformell": "Auf C1 sagst du, warum ihr verloren habt und was dein Anteil daran ist, statt „blöder Tag“; die Fans merken, ob du analysierst oder ausweichst.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Interview nach der Derbyniederlage"
+    },
+    {
+      "id": "fe_fball_09",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Mannschaftsbesprechung zur Integration der Neuzugänge",
+      "typicalErrorDe": "Es gibt Spieler, die sich nicht gut einbringen, und ich erwarte, dass sich das ändert, sonst müssen wir über Konsequenzen reden.",
+      "correctedDe": "Unsere drei Neuzugänge brauchen unsere aktive Unterstützung, um anzukommen; ich erwarte von den Erfahrenen, dass sie die Integration als ihre Aufgabe begreifen, und von den Neuen, dass sie sich einbringen, auch wenn das am Anfang Überwindung kostet.",
+      "c1AlternativesDe": [
+        "Integration ist keine Einbahnstraße: Die Erfahrenen öffnen die Gruppe, die Neuen gehen hinein; beides erwarte ich, und beides werde ich in den nächsten Wochen beobachten.",
+        "Dass sich ein Neuzugang zurückhält, liegt auch an uns als Gruppe; ich nehme die Erfahrenen in die Pflicht, ihn einzubeziehen, und ihn in die Pflicht, sich zu zeigen."
+      ],
+      "explanationDe": "Auf C1-Niveau sprechen Sie das Thema ohne anonyme Anklage („es gibt Spieler“) an, verteilen die Verantwortung auf beide Seiten und ersetzen die Drohkulisse („Konsequenzen“) durch eine beobachtbare Erwartung; so erreichen Sie Verhaltensänderung statt Abwehr.",
+      "explanationDeInformell": "Auf C1 sprichst du das Thema an, ohne jemanden anzuschwärzen, und verteilst die Verantwortung auf Erfahrene und Neue; Drohungen erzeugen nur Abwehr.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Teamkultur und Integration"
+    },
+    {
+      "id": "fe_fball_10",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Mitgliederversammlung nach fünf sieglosen Spielen",
+      "typicalErrorDe": "Ich verstehe euren Frust nicht so ganz, wir geben doch alles, und Fußball ist eben manchmal so.",
+      "correctedDe": "Ich verstehe den Unmut nach fünf Spielen ohne Sieg, und ich teile ihn; zugleich stehe ich zu unserer Spielidee, weil die zugrunde liegenden Leistungsdaten stimmen, und ich sage Ihnen konkret, woran Sie die Wende in den nächsten Spielen festmachen können.",
+      "c1AlternativesDe": [
+        "Fünf Spiele ohne Sieg sind zu wenig, daran gibt es nichts zu deuteln; was mich überzeugt, sind die Leistungsdaten dahinter, und woran Sie die Wende erkennen werden, sage ich Ihnen gern konkret.",
+        "Ihren Frust nehme ich ernst, weil er berechtigt ist; meine Bitte: Messen Sie uns an den drei Punkten, die ich Ihnen nenne, dann sehen Sie, ob sich die Entwicklung in Ergebnisse übersetzt."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie die Kritik als berechtigt, beziehen mit einer Begründung Position („weil die Leistungsdaten stimmen“) und bieten den Mitgliedern konkrete Beobachtungspunkte an; die schwammige Vertröstung („Fußball ist eben manchmal so“) bestätigt nur den Eindruck von Planlosigkeit.",
+      "explanationDeInformell": "Auf C1 nimmst du den Frust ernst, stehst aber mit Begründung zu deiner Arbeit und sagst konkret, woran die Mitglieder die Wende erkennen; „ist eben so“ klingt wie Planlosigkeit.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Mitgliederversammlung in der Krise"
+    },
+    {
+      "id": "fe_fball_11",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Staffbesprechung zum Förderplan eines siebzehnjährigen Talents",
+      "typicalErrorDe": "Der Junge ist super talentiert, also werfen wir ihn einfach rein, wer gut genug ist, ist alt genug.",
+      "correctedDe": "Der Junge ist leistungsfähig genug für Herren-Training, aber noch nicht belastbar für den Rhythmus von Herren-Spielen; wir staffeln seine Einsatzfenster, definieren klare Entwicklungsziele und schützen ihn vor einem Druck, der seine Entwicklung bremst statt beschleunigt.",
+      "c1AlternativesDe": [
+        "Zwischen Leistungsfähigkeit und Belastbarkeit liegen bei einem Siebzehnjährigen oft zwei Jahre; deshalb bekommt er definierte Einsatzfenster und klare Entwicklungsziele statt der vollen Last.",
+        "Wir fördern ihn gestuft: feste Einsatzfenster, messbare Entwicklungsziele, Schutz vor externem Druck; wer ihn jetzt überlastet, verliert ihn in zwei Jahren."
+      ],
+      "explanationDe": "Auf C1-Niveau unterscheiden Sie präzise zwischen Leistungsfähigkeit und Belastbarkeit und begründen die Staffelung als Entwicklungslogik statt als Zögern; der Spruch „wer gut genug ist, ist alt genug“ blendet die körperliche Reife aus.",
+      "explanationDeInformell": "Auf C1 trennst du sauber zwischen „kann es schon“ und „hält es dauerhaft aus“ und begründest die Staffelung als Entwicklungslogik; der Spruch mit dem Alter klingt gut, ignoriert aber die körperliche Reife.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Förderplan für ein Talent"
+    },
+    {
+      "id": "fe_fball_12",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Saisonabschlussanalyse mit dem Staff nach verfehltem Ziel",
+      "typicalErrorDe": "Die Saison war insgesamt okay, wir hatten viel Pech mit Verletzungen, und nächstes Jahr wird es besser.",
+      "correctedDe": "Wir haben das ausgerufene Ziel klar verfehlt, und die Verletzungsmisere erklärt nur einen Teil davon; zwei unserer Annahmen aus der Vorbereitung haben nicht getragen, meine späte Umstellung eingeschlossen, und daraus leiten wir heute drei Änderungen für die neue Vorbereitung ab.",
+      "c1AlternativesDe": [
+        "Das Ziel haben wir verfehlt, und ehrlich aufgearbeitet bleibt von der Verletzungsmisere nur eine Teilerklärung; die anderen Gründe liegen bei unseren Annahmen und meinen Entscheidungen, und genau daraus machen wir heute drei Änderungen.",
+        "Wer die Saison auf Pech schiebt, wiederholt sie; unsere Analyse zeigt zwei falsche Annahmen und eine zu späte Umstellung meinerseits, und die drei Ableitungen daraus besprechen wir jetzt."
+      ],
+      "explanationDe": "Auf C1-Niveau öffnen Sie die Analyse mit einer unbeschönigten Bestandsaufnahme, relativieren externe Erklärungen („Pech mit Verletzungen“) zu einer Teilerklärung und benennen den eigenen Anteil, bevor Sie zu Ableitungen übergehen; „wird schon besser“ ist keine Analyse.",
+      "explanationDeInformell": "Auf C1 sagst du ungeschönt, dass das Ziel verfehlt wurde, lässt die Verletzungen nur als Teilerklärung gelten und nennst deinen eigenen Anteil, bevor es um die Änderungen geht; „wird schon“ ist keine Analyse.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Saisonanalyse mit dem Staff"
     }
   ]
 }

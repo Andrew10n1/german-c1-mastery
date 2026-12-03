@@ -342,6 +342,344 @@
         "Wissenschaft",
         "Technologie"
       ]
+    },
+    {
+      "id": "fsp_fball_01",
+      "title": "Rückstand ohne Panik einordnen",
+      "targetSentence": "Das 0:2 spiegelt den Spielverlauf nicht wider; solange wir die Ballverluste im Aufbau abstellen, liegt die Wende in unserer eigenen Hand.",
+      "targetSentenceInformell": "Das 0:2 spiegelt nicht, wie das Spiel läuft; wenn wir die Ballverluste im Aufbau abstellen, haben wir die Wende selbst in der Hand.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Der Mannschaft Zuversicht vermitteln, ohne die Lage zu beschönigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "spiegelt",
+          "ipa": "ˈʃpiːɡəlt",
+          "focusArea": "Vokalwechsel",
+          "tipDe": "Das ie wird lang gesprochen, das g bleibt weich wie in ‚liegen‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Ton einer Kabinenansprache; danach Rückstand und Ursache austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_02",
+      "title": "Kritik an der Schiedsrichterleistung dosieren",
+      "targetSentence": "Über die Szene darf man geteilter Meinung sein; ich bin es, und mehr dazu werde ich intern mit dem Gespann klären, nicht über die Presse.",
+      "targetSentenceInformell": "Über die Szene kann man unterschiedlicher Meinung sein; ich bin es, und mehr dazu kläre ich intern mit dem Gespann, nicht über die Presse.",
+      "category": "PRAGMATIK_ABWAECHUNG",
+      "contextBrief": "Eine klare Haltung zeigen, ohne angreifbar zu werden.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Gespann",
+          "ipa": "ɡəˈʃpan",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "sp am Wortanfang wird schp gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und bestimmt sprechen; danach Szene durch eine andere strittige Situation ersetzen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_03",
+      "title": "Formkrise eines Spielers benennen",
+      "targetSentence": "Deine Werte liegen seit vier Spielen unter deinem Standard, und genau deshalb spreche ich dich an, bevor sich daraus ein Muster entwickelt.",
+      "targetSentenceInformell": "Deine Werte sind seit vier Spielen unter deinem Standard, und genau deshalb spreche ich dich an, bevor daraus ein Muster wird.",
+      "category": "REDEMITTEL_ANSPRACHE",
+      "contextBrief": "Ein heikles Thema früh und wertschätzend ansprechen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Standard",
+          "ipa": "ˈʃtandaʁt",
+          "focusArea": "Fremdwort",
+          "tipDe": "Das a ist kurz, das r am Ende vokalisch."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst langsam, dann im Gesprächston; danach Werte und Zeitraum austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_04",
+      "title": "Belastung begründen",
+      "targetSentence": "Die Ermüdungsdaten lassen nur einen Schluss zu: Reduzieren wir den Umfang jetzt nicht, bezahlen wir das in zwei Wochen mit Ausfällen.",
+      "targetSentenceInformell": "Die Ermüdungsdaten lassen nur einen Schluss zu: Wenn wir jetzt nicht runtergehen, zahlen wir das in zwei Wochen mit Ausfällen.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Eine unbequeme Trainingsentscheidung mit Daten begründen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Ausfällen",
+          "ipa": "ˈaʊsˌfɛlən",
+          "focusArea": "Vokalanlaut",
+          "tipDe": "Das Wort beginnt mit einem glottalen Anlaut, die Silben sauber trennen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Zeitraum und Konsequenz austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_05",
+      "title": "Erwartungen an Eltern dämpfen",
+      "targetSentence": "Das Mittrainieren bei den Herren ist ein wichtiger Schritt für Ihren Sohn, aber noch kein Versprechen; seine Entwicklung braucht Zeit und Ruhe.",
+      "targetSentenceInformell": "Dass er bei den Herren mittrainiert, ist ein wichtiger Schritt für euren Sohn, aber noch kein Versprechen; seine Entwicklung braucht Zeit und Ruhe.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Anerkennung und realistische Einordnung verbinden.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Versprechen",
+          "ipa": "fɛɐ̯ˈʃpʁɛçən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Freundlich bestimmt sprechen; danach Schritt und Person austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_06",
+      "title": "Gegnermuster verdichten",
+      "targetSentence": "Ihr Spiel folgt drei Mustern: aggressives Gegenpressing, Umstellung auf die Dreierkette, Spiel über den linken Halbraum; auf jedes Muster haben wir eine Antwort vorbereitet.",
+      "targetSentenceInformell": "Ihr Spiel folgt drei Mustern: aggressives Gegenpressing, Umstellung auf die Dreierkette, Spiel über den linken Halbraum; auf jedes haben wir eine Antwort.",
+      "category": "GRAMMATIK_AUFZAEHLUNG",
+      "contextBrief": "Eine Analyse in wenigen, merkbaren Punkten zusammenfassen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Gegenpressing",
+          "ipa": "ˈɡeːɡn̩ˌpʁɛsɪŋ",
+          "focusArea": "Kompositum",
+          "tipDe": "Das Wort in zwei Teilen sprechen: Gegen-pressing; das ng am Ende bleibt ein Laut."
+        }
+      ],
+      "practiceInstructionDe": "Die Aufzählung mit kurzen Pausen sprechen; danach die Muster durch eigene ersetzen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_07",
+      "title": "Budget und Zielsetzung verknüpfen",
+      "targetSentence": "Mit dem vorliegenden Kostenrahmen sind zwei Verstärkungen finanzierbar; welche Zielsetzung damit haltbar ist, sage ich Ihnen ebenso ehrlich wie unverbindliche Wunschziele.",
+      "targetSentenceInformell": "Mit diesem Kostenrahmen sind zwei Verstärkungen drin; welches Ziel damit haltbar ist, sage ich euch genauso ehrlich wie lockere Wunschziele.",
+      "category": "TRANSFER_SPORT_WIRTSCHAFT",
+      "contextBrief": "Sportliche Planung in wirtschaftliche Sprache übersetzen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Zielsetzung",
+          "ipa": "ˈtsiːlˌzɛtsʊŋ",
+          "focusArea": "Kompositum",
+          "tipDe": "ts wird als ein Laut gesprochen; das Wort in Teilen üben: Ziel-setzung."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Sitzungston; danach Anzahl und Rahmen austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_08",
+      "title": "Verantwortung nach einer Niederlage übernehmen",
+      "targetSentence": "Die taktische Anpassung kam zu spät, und das ist meine Verantwortung; die Mannschaft hat bis zum Schluss gearbeitet, daran lag es heute nicht.",
+      "targetSentenceInformell": "Die taktische Anpassung kam zu spät, und das geht auf mich; die Mannschaft hat bis zum Schluss gearbeitet, daran hat es heute nicht gelegen.",
+      "category": "REDEMITTEL_VERANTWORTUNG",
+      "contextBrief": "Eigenen Anteil benennen und die Mannschaft schützen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "taktische",
+          "ipa": "ˈtaktɪʃə",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "kt sauber verbinden, das zweite t nicht verschlucken."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ohne Hast sprechen; danach Entscheidung und Zeitpunkt austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_09",
+      "title": "Erwartung an die Gruppe formulieren",
+      "targetSentence": "Integration ist bei uns kein Nebenthema: Die Erfahrenen öffnen die Kabine, die Neuen treten ein, und beides sehe ich mir in den nächsten Wochen genau an.",
+      "targetSentenceInformell": "Integration ist bei uns kein Nebenthema: Die Erfahrenen öffnen die Kabine, die Neuen gehen rein, und beides schaue ich mir in den nächsten Wochen genau an.",
+      "category": "REDEMITTEL_ERWARTUNG",
+      "contextBrief": "Eine Verhaltenserwartung ohne Drohkulisse formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Nebenthema",
+          "ipa": "ˈneːbn̩ˌteːma",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf der ersten Silbe ‚ne‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann bestimmt; danach die beiden Gruppen austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_10",
+      "title": "Unmut der Mitglieder anerkennen",
+      "targetSentence": "Ihr Frust nach fünf Spielen ohne Sieg ist berechtigt, und ich nehme ihn ernst; zugleich bitte ich Sie, uns an den Punkten zu messen, die ich Ihnen heute nenne.",
+      "targetSentenceInformell": "Euer Frust nach fünf Spielen ohne Sieg ist berechtigt, und ich nehme ihn ernst; aber messt uns bitte an den Punkten, die ich euch heute nenne.",
+      "category": "PRAGMATIK_KRITIKANNAHME",
+      "contextBrief": "Kritik annehmen und zugleich einen Maßstab anbieten.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "berechtigt",
+          "ipa": "bəˈʁɛçtɪçt",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Zweimal der helle Ich-Laut; das Wort ruhig in Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und aufrecht sprechen; danach Anlass und Maßstab austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_11",
+      "title": "Leistungsfähigkeit und Belastbarkeit trennen",
+      "targetSentence": "Leistungsfähig ist er schon heute, belastbar für den Herren-Rhythmus noch nicht; genau deshalb staffeln wir seine Einsätze, statt ihn zu früh zu verbrennen.",
+      "targetSentenceInformell": "Leisten kann er es schon heute, aber den Herren-Rhythmus hält er noch nicht durch; genau deshalb staffeln wir seine Einsätze, statt ihn zu früh zu verbrennen.",
+      "category": "REDEMITTEL_UNTERSCHEIDUNG",
+      "contextBrief": "Eine zentrale fachliche Unterscheidung prägnant formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Belastbarkeit",
+          "ipa": "bəˈlastbaːɐ̯kaɪ̯t",
+          "focusArea": "Langes Wort",
+          "tipDe": "Das Wort in Teilen üben: be-last-bar-keit; das zweite a lang."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann pointiert; danach Spieler und Kontext austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_12",
+      "title": "Falsche Annahme eingestehen",
+      "targetSentence": "Wir sind davon ausgegangen, dass der Kader die Doppelbelastung trägt; das war eine Fehleinschätzung, und sie beginnt bei mir.",
+      "targetSentenceInformell": "Wir sind davon ausgegangen, dass der Kader die Doppelbelastung packt; das war eine Fehleinschätzung, und die fängt bei mir an.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Einen eigenen Fehler ohne Abschwächung benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Fehleinschätzung",
+          "ipa": "ˈfeːlˌʔaɪ̯nˌʃɛtsʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor ein setzt ein kleiner Stoß; die Wortteile laufen nicht ineinander."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und klar sprechen; danach Annahme und Bereich austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_13",
+      "title": "Taktik für Zuhörende ohne Fachsprache erklären",
+      "targetSentence": "Vereinfacht gesagt wollen wir den Gegner dort laufen lassen, wo er uns nicht wehtut, und die Räume bespielen, die er dafür freigibt.",
+      "targetSentenceInformell": "Einfach gesagt lassen wir den Gegner dahin laufen, wo er uns nicht wehtut, und nutzen die Räume, die er dafür freigibt.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Ein taktisches Prinzip allgemeinverständlich erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "bespielen",
+          "ipa": "bəˈʃpiːlən",
+          "focusArea": "Vorsilbe be-",
+          "tipDe": "Die Vorsilbe be wird unbetont und schnell gesprochen, die Betonung liegt auf ‚spie‘."
+        }
+      ],
+      "practiceInstructionDe": "Anschaulich und langsam sprechen; danach das Prinzip austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_14",
+      "title": "Nachfrage präzisieren",
+      "targetSentence": "Wenn ich Sie richtig verstehe, geht es Ihnen weniger um die Ergebnisse als um die erkennbare Entwicklung; lassen Sie mich genau dazu Stellung nehmen.",
+      "targetSentenceInformell": "Wenn ich euch richtig verstehe, geht es euch weniger um die Ergebnisse als um die sichtbare Entwicklung; lasst mich genau dazu was sagen.",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine kritische Frage nachfassen, um sie gezielt zu beantworten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Stellung",
+          "ipa": "ˈʃtɛlʊŋ",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "st wird scht gesprochen; das e kurz."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Diskussionston; danach Thema austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_15",
+      "title": "Saisonanalyse zusammenfassen",
+      "targetSentence": "Zusammenfassend: Das Ziel haben wir verfehlt, die Ursachen liegen teils bei uns, teils in den Umständen, und die drei Ableitungen daraus sind die Grundlage der neuen Vorbereitung.",
+      "targetSentenceInformell": "Kurz gesagt: Das Ziel haben wir verpasst, die Gründe liegen teils bei uns, teils an den Umständen, und die drei Ableitungen daraus sind die Basis für die neue Vorbereitung.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Eine lange Analyse mit einer klaren Zusammenfassung schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Ableitungen",
+          "ipa": "ˈʔapˌlaɪ̯tʊŋən",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Als Abschluss einer Besprechung sprechen; danach Ziel und Anzahl austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
     }
   ]
 }
