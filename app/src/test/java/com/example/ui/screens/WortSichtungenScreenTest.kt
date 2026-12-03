@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.wordsightings.WordSighting
 import com.example.ui.theme.GermanC1Theme
@@ -15,7 +16,7 @@ import org.robolectric.annotation.Config
 class WortSichtungenScreenTest {
 
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
     fun emptyStateIsHonest() {

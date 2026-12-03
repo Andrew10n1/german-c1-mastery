@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.reviewforecast.ReviewForecastEngine
 import com.example.ui.theme.GermanC1Theme
@@ -15,7 +16,7 @@ import org.robolectric.annotation.Config
 class ReviewForecastScreenTest {
 
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val now = 1_764_700_000L
 
