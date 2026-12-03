@@ -40,6 +40,8 @@ internal fun registerLevelLabel(level: RegisterLevel): String = when (level) {
     RegisterLevel.FORMAL -> "Formell"
 }
 
+internal const val REGISTER_PAGE_SIZE = 4
+
 @Composable
 fun RegisterLeiterScreen(
     onBack: () -> Unit,
@@ -58,7 +60,9 @@ fun RegisterLeiterScreen(
         if (quizMode) {
             RegisterQuiz(onExitQuiz = { quizMode = false })
         } else {
-            RegisterLadder.entries.forEach { entry ->
+            // Render ladders in pages: a short first screen keeps the tree small.
+            var visibleCount by remember { mutableIntStateOf(REGISTER_PAGE_SIZE) }
+            RegisterLadder.entries.take(visibleCount).forEach { entry ->
                 DaylightCard {
                     Text(
                         text = entry.concept.uppercase(),
@@ -97,6 +101,13 @@ fun RegisterLeiterScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+            if (visibleCount < RegisterLadder.entries.size) {
+                DaylightPrimaryButton(
+                    text = "Mehr Leitern zeigen",
+                    onClick = { visibleCount += REGISTER_PAGE_SIZE },
+                    testTag = "register-show-more",
+                )
             }
             DaylightPrimaryButton(
                 text = "Quiz starten",

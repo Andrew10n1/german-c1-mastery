@@ -34,9 +34,13 @@ class RegisterLeiterScreenTest {
         compose.onNodeWithText("hinschmeißen").assertExists()
         compose.onNodeWithText("kündigen").assertExists()
         compose.onNodeWithText("das Arbeitsverhältnis beenden").assertExists()
-        // One level label per ladder entry (12+ ladders), never exactly one.
-        compose.onAllNodesWithText("Umgangssprachlich").assertCountEquals(RegisterLadder.entries.size)
-        compose.onAllNodesWithText("Formell").assertCountEquals(RegisterLadder.entries.size)
+        // First page only: one level label per visible ladder.
+        compose.onAllNodesWithText("Umgangssprachlich").assertCountEquals(REGISTER_PAGE_SIZE)
+        compose.onAllNodesWithText("Formell").assertCountEquals(REGISTER_PAGE_SIZE)
+        compose.onNodeWithTag("register-show-more").performScrollTo().performClick()
+        compose.onAllNodesWithText("Umgangssprachlich").assertCountEquals(
+            minOf(REGISTER_PAGE_SIZE * 2, RegisterLadder.entries.size)
+        )
     }
 
     @Test
