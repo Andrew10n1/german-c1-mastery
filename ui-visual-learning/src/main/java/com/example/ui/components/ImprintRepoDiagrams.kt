@@ -283,7 +283,9 @@ private fun ClauseSnapActionRow(
                     enabled = checkEnabled,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent)
+                        contentColor = contentColorOnAccent(palette.primaryAccent),
+                        disabledContainerColor = palette.textPrimary.copy(alpha = 0.14f),
+                        disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
                     ),
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)

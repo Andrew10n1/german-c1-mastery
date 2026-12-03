@@ -241,6 +241,7 @@ fun daylightIvoryCardPalette(base: com.example.ui.theme.VibePalette): com.exampl
     isDark = false,
     cardSurface = DaylightColors.Ivory,
     elevatedSurface = DaylightColors.Cream,
+    imprintStageBg = DaylightColors.Ivory,
     imprintStageSurface = DaylightColors.Cream,
     imprintStageText = DaylightColors.Ink,
     imprintStageSubtext = DaylightColors.Ink.copy(alpha = 0.72f),
