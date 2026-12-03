@@ -51,7 +51,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.selected as semSelected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -149,7 +149,7 @@ fun ObjektivPicker(
                             .fillMaxWidth()
                             .heightIn(min = 56.dp)
                             .clickable(role = Role.Checkbox) { onToggle(o.id) }
-                            .semantics { selected = on; stateDescription = if (on) "Gewählt" else "Nicht gewählt" },
+                            .semantics { semSelected = on; stateDescription = if (on) "Gewählt" else "Nicht gewählt" },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
@@ -301,7 +301,7 @@ private fun Dial(
             }
             .semantics {
                 role = Role.Checkbox
-                selected = on
+                semSelected = on
                 stateDescription = "${current.label}, $unitLabel ${idx + 1} von $n, ${if (on) "gewählt" else "nicht gewählt"}"
                 customActions = listOf(
                     CustomAccessibilityAction("Nächstes $unitLabel") { onTurn(1); true },
