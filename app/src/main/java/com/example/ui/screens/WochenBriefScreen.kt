@@ -23,8 +23,12 @@ fun WochenBriefScreen(
 ) {
     LaneHDaylightScreen(
         kicker = "Wochen-Brief",
-        title = letter.subject,
-        subtitle = if (letter.offlineFallback) "Lokal erstellt, ohne KI." else "Von deinem KI-Coach geschrieben.",
+        hero = LaneHHero.BRIEF,
+        title = letter.subject.substringBefore(" (KW").trim(),
+        subtitle = listOfNotNull(
+            Regex("""\(KW (\d+)\)""").find(letter.subject)?.let { "KW ${it.groupValues[1]}" },
+            if (letter.offlineFallback) "Lokal erstellt, ohne KI." else "Von deinem KI-Coach geschrieben.",
+        ).joinToString(" · "),
         onBack = onBack,
         modifier = modifier,
     ) {

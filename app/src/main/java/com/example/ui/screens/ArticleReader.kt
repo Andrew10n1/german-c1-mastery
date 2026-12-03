@@ -265,8 +265,13 @@ private fun articleStageVisualFor(
     sourceName: String?,
     heroDomain: String?
 ): ArticleStageVisual? = when {
-    !imageUrl.isNullOrBlank() && !imageCreditDe.isNullOrBlank() ->
-        ArticleStageVisual.Publisher(imageUrl, imageCreditDe)
+    // 3 Dec 2026 (Instinct): the original image comes first even when the feed carried no credit
+    // string; the credit falls back to the source name, never to drawn art.
+    !imageUrl.isNullOrBlank() ->
+        ArticleStageVisual.Publisher(
+            imageUrl,
+            imageCreditDe?.takeIf { it.isNotBlank() } ?: sourceName?.takeIf { it.isNotBlank() } ?: "Originalquelle"
+        )
     else -> editorialHeroFor(sourceName, heroDomain)?.let { ArticleStageVisual.AppPhoto(it) }
 }
 
@@ -1542,11 +1547,12 @@ private fun DrawerLesenSection(
                             modifier = Modifier.weight(1f)
                         )
                         listOf("spectral" to "Serif", "jakarta" to "Jakarta", "grotesk" to "Grotesk").forEach { (key, label) ->
-                            DsGhostAction(
-                                text = if (fontChoice == key) "• " + label else label,
+                            com.example.ui.ds.DsChip(
+                                text = label,
+                                selected = fontChoice == key,
                                 onClick = { onFontChoiceChange(key) },
                                 modifier = Modifier.heightIn(min = 48.dp),
-                                testTag = "article_font_family_" + key + "_btn"
+                                tag = "article_font_family_" + key + "_btn"
                             )
                         }
                     }
@@ -1564,11 +1570,12 @@ private fun DrawerLesenSection(
                             modifier = Modifier.weight(1f)
                         )
                         listOf(0.9f to "Eng", 1f to "Normal", 1.25f to "Weit").forEach { (value, label) ->
-                            DsGhostAction(
-                                text = if (kotlin.math.abs(lineHeightScale - value) < 0.01f) "• " + label else label,
+                            com.example.ui.ds.DsChip(
+                                text = label,
+                                selected = kotlin.math.abs(lineHeightScale - value) < 0.01f,
                                 onClick = { onLineHeightScaleChange(value) },
                                 modifier = Modifier.heightIn(min = 48.dp),
-                                testTag = "article_line_height_" + label.lowercase() + "_btn"
+                                tag = "article_line_height_" + label.lowercase() + "_btn"
                             )
                         }
                     }
@@ -1656,7 +1663,7 @@ private fun DrawerLesenSection(
 }
 
 @Composable
-private fun ArticleContextDrawer(
+internal fun ArticleContextDrawer(
     open: Boolean,
     wordLookupState: WordLookupUiState,
     lastWord: String?,
@@ -1736,7 +1743,7 @@ private fun ArticleContextDrawer(
                         DsGhostAction(
                             text = "Schließen",
                             onClick = onClose,
-                            modifier = Modifier.heightIn(min = 48.dp),
+                            modifier = Modifier.width(112.dp).heightIn(min = 48.dp),
                             testTag = "article_context_close_btn"
                         )
                     }

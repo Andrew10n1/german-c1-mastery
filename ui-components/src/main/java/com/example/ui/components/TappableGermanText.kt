@@ -48,7 +48,8 @@ fun TappableGermanText(
 ) {
     // Tap = single word; long-press = auto-extended collocation (governing
     // phrase around the tapped token, per GermanWordTapTargets.phraseAround).
-    val highlightAccent = LocalVibePalette.current.primaryAccent
+    // Lane J (3 Dec 2026 Berlin, Instinct): key-word tint comes from PaletteB (violet), no brown/gold.
+    val highlightAccent = com.example.ui.ds.PaletteB.AccentVioletLight
     // The pointerInput block restarts only when `text` changes, so the
     // callback must always read the latest lambda (P2-17).
     val currentOnWordTapped by rememberUpdatedState(onWordTapped)
@@ -59,7 +60,7 @@ fun TappableGermanText(
             ReadingHighlights.spans(text, highlightedWords).forEach { span ->
                 addStyle(
                     SpanStyle(
-                        background = highlightAccent.copy(alpha = 0.18f),
+                        background = highlightAccent.copy(alpha = 0.24f),
                         textDecoration = TextDecoration.Underline
                     ),
                     span.start, span.endExclusive

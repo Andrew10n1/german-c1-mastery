@@ -241,14 +241,9 @@ internal fun ExamIntro(
     DaylightProfilePage(modifier = Modifier) {
         DaylightProfileHeader(kicker = "Sonare · Prüfung", title = "Prüfung", subtitle = null)
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Text(
-                "Vier Teile.\nEin vollständiger Durchlauf.",
-                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-                color = palette.textPrimary
-            )
             com.example.ui.ds.DaylightSplitBar(
                 weights = paper.sections.map { it.kind.budgetMinutes.toFloat() },
-                accent = palette.primaryAccent
+                accent = com.example.ui.ds.PaletteB.AccentViolet
             )
 
             Column(
@@ -279,7 +274,7 @@ internal fun ExamIntro(
                                 color = palette.textPrimary
                             )
                             Text(
-                                "${section.taskCount} Aufgaben",
+                                if (section.taskCount == 1) "1 Aufgabe" else "${section.taskCount} Aufgaben",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary
                             )
@@ -316,15 +311,14 @@ internal fun ExamIntro(
 
             Text(
                 "Lernorientierung, kein offizielles Zertifikat.",
-                style = com.example.ui.ds.daylightSerif(18.sp),
+                style = MaterialTheme.typography.labelMedium,
                 color = palette.textSecondary
             )
 
-            DsGlowButton(
+            com.example.ui.ds.DsButton(
                 text = "Prüfung starten",
                 onClick = onStart,
-                mood = DsMood.PRIMARY,
-                testTag = "exam_start"
+                tag = "exam_start"
             )
             DsGhostAction(text = "Zurück", onClick = onBack)
         }

@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -44,7 +46,7 @@ fun DaylightEmptyVisual(
     kind: EmptyVisualKind,
     modifier: Modifier = Modifier,
     line: Color = DaylightColors.Ivory.copy(alpha = 0.38f),
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     Canvas(
         modifier = modifier
@@ -57,32 +59,28 @@ fun DaylightEmptyVisual(
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
         when (kind) {
             EmptyVisualKind.WORDS -> {
-                // Three fanned word cards; the front one carries an ember underline.
-                val cw = w.coerceAtMost(220.dp.toPx()) * 0.5f
-                val ch = h * 0.7f
-                val left = (w - cw) / 2f
-                val top = (h - ch) / 2f
-                for (i in 2 downTo 0) {
-                    val dx = (i - 0) * 14.dp.toPx()
-                    val dy = -(i) * 6.dp.toPx()
+                // A soft violet glow with three filled word bars; no outlines.
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(accent.copy(alpha = 0.30f), Color.Transparent),
+                        center = Offset(w / 2f, h / 2f),
+                        radius = h * 0.95f,
+                    ),
+                    radius = h * 0.95f,
+                    center = Offset(w / 2f, h / 2f),
+                )
+                val bw = w.coerceAtMost(220.dp.toPx()) * 0.5f
+                val x0 = (w - bw) / 2f
+                val bh = 6.dp.toPx()
+                val fracs = floatArrayOf(1f, 0.7f, 0.45f)
+                for (i in 0..2) {
                     drawRoundRect(
-                        color = if (i == 0) accent.copy(alpha = 0.10f) else Color.Transparent,
-                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
-                        size = Size(cw, ch),
-                        cornerRadius = CornerRadius(10.dp.toPx()),
-                    )
-                    drawRoundRect(
-                        color = line.copy(alpha = line.alpha * (1f - i * 0.28f)),
-                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
-                        size = Size(cw, ch),
-                        cornerRadius = CornerRadius(10.dp.toPx()),
-                        style = stroke,
+                        color = if (i == 0) accent else line,
+                        topLeft = Offset(x0, h * 0.30f + i * 16.dp.toPx()),
+                        size = Size(bw * fracs[i], bh),
+                        cornerRadius = CornerRadius(bh / 2f),
                     )
                 }
-                val ux = left - 14.dp.toPx() + cw * 0.18f
-                val uy = top + 6.dp.toPx() + ch * 0.62f
-                drawLine(accent, Offset(ux, uy), Offset(ux + cw * 0.5f, uy), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
-                drawLine(line, Offset(ux, uy - ch * 0.22f), Offset(ux + cw * 0.3f, uy - ch * 0.22f), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
             }
             EmptyVisualKind.EAR -> {
                 // A waveform: ivory bars with an ember peak.
@@ -132,7 +130,7 @@ fun DaylightEmptyVisual(
 fun DaylightSplitBar(
     weights: List<Float>,
     modifier: Modifier = Modifier,
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     val total = weights.sum().takeIf { it > 0f } ?: return
     Row(
@@ -164,7 +162,7 @@ fun DaylightRadar(
     values: List<Float>,
     modifier: Modifier = Modifier,
     line: Color = DaylightColors.Ivory.copy(alpha = 0.28f),
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     if (values.size < 3) return
     Canvas(
@@ -236,6 +234,61 @@ fun DsActionTile(
             style = MaterialTheme.typography.titleSmall,
             color = DaylightColors.Ivory,
         )
-        Text(text = "→", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ember)
+    }
+}
+
+/**
+ * Lane N: editorial cover for a hub screen. Navy field, one violet glow orb, a huge serif
+ * headline bottom-left and a small kicker above it. All colours from PaletteB.
+ */
+@Composable
+fun DsGlowCover(
+    kicker: String,
+    title: String,
+    modifier: Modifier = Modifier,
+    glowAtEnd: Boolean = true,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(240.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid))
+            )
+            .drawBehind {
+                val c = Offset(if (glowAtEnd) size.width * 0.82f else size.width * 0.18f, size.height * 0.28f)
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(PaletteB.AccentViolet.copy(alpha = 0.55f), Color.Transparent),
+                        center = c,
+                        radius = size.width * 0.62f,
+                    ),
+                    radius = size.width * 0.62f,
+                    center = c,
+                )
+                drawCircle(PaletteB.GlowLavender.copy(alpha = 0.85f), radius = 7.dp.toPx(), center = c)
+            }
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 22.dp, end = 22.dp, bottom = 22.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = kicker.uppercase(),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    letterSpacing = 2.sp
+                ),
+                color = PaletteB.AccentVioletLight
+            )
+            Text(
+                text = title,
+                style = daylightHero(46.sp),
+                color = PaletteB.TextPrimary
+            )
+        }
     }
 }

@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -35,7 +36,7 @@ import com.example.ui.components.WordLookupUiState
 @Config(sdk = [35])
 class WorkerDVisualPassTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val passage = C1ReadingPassage(
         id = "test-passage-1",
@@ -73,8 +74,7 @@ class WorkerDVisualPassTest {
                 }
             }
         }
-        // Every domain hero credit names its Pixabay source; the card
-        // previously rendered the photo with no credit at all.
+        // Content images win (Andrew, 3 Dec 2026): the card shows the real photo with its credit.
         compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(1)
     }
 
@@ -154,10 +154,7 @@ class WorkerDVisualPassTest {
         compose.waitForIdle()
         // Node text is "LESEBIBLIOTHEK - DOMÄNE <label>" so substring.
         compose.onNodeWithText("LESEBIBLIOTHEK", substring = true).assertExists()
-        // Substring: the card excerpt node carries the FULL passage text
-        // (maxLines = 2 only truncates visually), so an exact match on the
-        // opening words would never match. Coordinator fix, 29 Nov 2026.
-        compose.onNodeWithText("Der Text ist die Lektion", substring = true).assertExists()
+        // Lane N: the card no longer shows an excerpt, only kicker, title and meta.
         compose.onNodeWithText(passage.title).assertExists()
     }
 }

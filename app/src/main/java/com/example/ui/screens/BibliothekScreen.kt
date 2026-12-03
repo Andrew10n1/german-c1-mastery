@@ -143,7 +143,7 @@ fun BibliothekScreen(
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
                 Text(
-                    text = "Neu laden →",
+                    text = "Neu laden",
                     style = DaylightLabel,
                     color = DaylightColors.Ivory.copy(alpha = 0.85f),
                     modifier = Modifier
@@ -292,12 +292,11 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
-            .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
             .clickable(role = Role.Button) {
                 if (meaningHidden) revealed = true
                 else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(DsSpace.lg),
+            .padding(vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
@@ -324,7 +323,7 @@ private fun WordEntry(
                 style = daylightSerif(18.sp, italic = true),
                 fontStyle = FontStyle.Italic,
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 2,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -426,7 +425,7 @@ private fun SourcesIndex(
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
-                text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
+                text = if (expanded) "Weniger" else "+${resources.size - 10}",
                 style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier.heightIn(min = 48.dp)
@@ -437,7 +436,7 @@ private fun SourcesIndex(
             )
         }
         Text(
-            text = "Mehr entdecken →",
+            text = "Mehr entdecken",
             style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
@@ -464,20 +463,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
             style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
-        Text(
-            text = "Tippe in einem Text ein Wort an und speichere es. Es landet hier, mit seinem Satz.",
-            style = daylightSerif(16.sp),
-            color = DaylightColors.Ivory.copy(alpha = 0.7f)
-        )
-        Text(
-            text = "Entdecken öffnen →",
-            style = DaylightLabel,
-            color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onExploreMore)
-                .padding(top = DsSpace.sm)
-        )
+        com.example.ui.ds.DsButton(text = "Entdecken öffnen", onClick = onExploreMore)
     }
 }
 

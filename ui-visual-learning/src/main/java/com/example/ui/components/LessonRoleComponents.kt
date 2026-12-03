@@ -433,20 +433,17 @@ fun LessonSummaryVisual(
     }
     val hasSurgery = deck.surgery.before.isNotBlank() && deck.surgery.after.isNotBlank()
 
-    DsCard(modifier = modifier) {
+    // Lane J (3 Dec 2026 Berlin, Instinct): flat summary, no card around the diagram; neutral kicker;
+    // the model title is shown once, inside the diagram.
+    run {
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = accent
-            )
-            Text(
-                text = deck.modelTitle,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
+                color = palette.textSecondary
             )
             if (summaryNodes.isNotEmpty()) {
                 val boxMod = if (visualTestTag != null) Modifier.testTag(visualTestTag) else Modifier
@@ -462,27 +459,13 @@ fun LessonSummaryVisual(
                     )
                 }
             }
-            recallPoints.forEach { point ->
-                Text(
-                    text = "• $point",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
-                )
-            }
+            // Lane J (3 Dec 2026 Berlin, Instinct): bullets dropped, the numbered nodes already say it.
             if (hasSurgery) {
-                OutlinedButton(
-                    onClick = { showSurgeryComparison = !showSurgeryComparison },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("summary_toggle_surgery")
-                ) {
-                    Text(
-                        text = if (showSurgeryComparison) "Satz-Chirurgie ausblenden" else "Satz-Chirurgie zum Abgleich",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                com.example.ui.ds.DsGhostAction(
+                    text = if (showSurgeryComparison) "Satz-Chirurgie ausblenden" else "Satz-Chirurgie zum Abgleich",
+                    testTag = "summary_toggle_surgery",
+                    onClick = { showSurgeryComparison = !showSurgeryComparison }
+                )
                 if (showSurgeryComparison) {
                     SentenceTransformation(surgery = deck.surgery)
                 }

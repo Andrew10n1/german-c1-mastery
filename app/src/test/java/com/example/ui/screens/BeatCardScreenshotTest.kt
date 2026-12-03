@@ -559,7 +559,8 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
         revealAndClick(compose.onNodeWithTag("pilot_recall_reveal"))
         compose.onNodeWithTag("pilot_recall_summary").assertExists()
         compose.onNodeWithTag("pilot_recall_visual_summary").assertExists()
-        compose.onNodeWithText("Bedingtes Urteil · Einschränkung mit „sofern“", substring = true).assertExists()
+        // 3 Dec 2026 Berlin, Instinct (Lane J): the bullet list under the diagram is gone, the numbered node carries the point.
+        compose.onAllNodesWithText("Bedingtes Urteil", substring = true)[0].assertExists()
         compose.onNodeWithText("Einheit abschließen").assertIsEnabled()
         compose.runOnIdle { scroll.dispatchRawDelta(1600f) }
         repeat(2) { settle() }

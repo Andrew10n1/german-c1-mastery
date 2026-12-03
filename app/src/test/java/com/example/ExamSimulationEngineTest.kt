@@ -34,6 +34,17 @@ class ExamSimulationEngineTest {
     )
 
     @Test
+    fun `assembly never emits a section without tasks`() {
+        val empty = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(), listeningMissions = emptyList(),
+            writingPrompts = emptyList(), speakingScenarios = emptyList()
+        )
+        assertTrue(ExamSimulationEngine.assemble(empty, nowMs = 1L).sections.isEmpty())
+        val full = ExamSimulationEngine.assemble(fullInput(), nowMs = 1L)
+        assertTrue(full.sections.all { it.taskCount > 0 })
+    }
+
+    @Test
     fun `assembly produces all four goethe sections with honest budgets`() {
         val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 1_000L)
         assertEquals(listOf("Lesen", "Hören", "Schreiben", "Sprechen"),

@@ -145,7 +145,9 @@ fun VideoLearningPlayer(
     posterImageCredit: String? = null,
     posterHero: DomainHero? = null,
     onWordTapped: (String, String) -> Unit = { _, _ -> },
-    onOpenOriginal: () -> Unit = {}
+    onOpenOriginal: () -> Unit = {},
+    showSourcePill: Boolean = true,
+    showOpenLink: Boolean = true
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
@@ -316,7 +318,7 @@ fun VideoLearningPlayer(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            DsPill(
+            if (showSourcePill) DsPill(
                 text = when (decision.mode) {
                     VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
                     VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
@@ -427,7 +429,7 @@ fun VideoLearningPlayer(
                     modifier = Modifier.testTag("video_fallback_cover")
                 )
                 Text(decision.reasonDe, style = daylightSerif(16.sp), color = palette.textPrimary)
-                DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
+                if (showOpenLink) DsGhostAction(text = "Beim Anbieter öffnen", onClick = onOpenOriginal)
             }
         }
 
@@ -565,14 +567,22 @@ private fun VideoFallbackCover(
                 modifier = Modifier.fillMaxSize()
             )
             else -> {
-                Text(
-                    text = "VIDEO",
-                    style = daylightHero(dpSp(96)).copy(
-                        color = DaylightColors.Cream.copy(alpha = 0.28f),
-                        letterSpacing = 8.sp
-                    ),
-                    modifier = Modifier.align(Alignment.Center)
-                )
+                // Lane J (3 Dec 2026 Berlin, Instinct): drawn play mark replaces the ghost "VIDEO" word.
+                androidx.compose.foundation.Canvas(Modifier.align(Alignment.TopCenter).padding(top = 36.dp).size(80.dp).testTag("video_fallback_play")) {
+                    val c = center
+                    val r = size.minDimension / 2f
+                    drawCircle(
+                        color = DaylightColors.Cream.copy(alpha = 0.92f),
+                        radius = r
+                    )
+                    val tri = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(c.x - r * 0.22f, c.y - r * 0.38f)
+                        lineTo(c.x + r * 0.42f, c.y)
+                        lineTo(c.x - r * 0.22f, c.y + r * 0.38f)
+                        close()
+                    }
+                    drawPath(tri, DaylightColors.Ink)
+                }
             }
         }
         Box(

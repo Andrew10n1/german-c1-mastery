@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -44,8 +43,8 @@ fun DsChip(
     leadingIcon: (@Composable () -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(20.dp)
-    val fill = if (selected) Color(0xFFF2F3FF) else Color(0xFF1B1E47)
-    val label = if (selected) Color(0xFF14163A) else Color(0xFFF2F3FF)
+    val fill = if (selected) PaletteB.TextPrimary else PaletteB.ElevatedSurface
+    val label = if (selected) PaletteB.InkOnLight else PaletteB.TextPrimary
     Row(
         modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .clip(shape).background(fill)

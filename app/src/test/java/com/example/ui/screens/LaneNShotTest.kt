@@ -54,11 +54,47 @@ class LaneNShotTest : ScreenCoverageBase() {
         shot("lane_n_empty_visuals_390")
     }
 
+    @Test fun readerDrawerInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    ArticleContextDrawer(
+                        open = true,
+                        wordLookupState = com.example.ui.components.WordLookupUiState.Idle,
+                        lastWord = null,
+                        lastSentence = null,
+                        textScale = 1f,
+                        onTextScaleChange = {},
+                        bookmarked = false,
+                        onBookmarkToggle = {},
+                        showNotes = false,
+                        onToggleNotes = {},
+                        notes = "",
+                        onNotesChange = {},
+                        immersive = false,
+                        onToggleImmersive = {},
+                        paperMode = false,
+                        onTogglePaperMode = {},
+                        sentenceTranslationState = null,
+                        onTranslateSentence = null,
+                        onSpeakWord = null,
+                        onSaveTappedWord = {},
+                        onWordTapped = { _, _ -> },
+                        onClose = {}
+                    )
+                }
+            }
+        }
+        settle()
+        shot("lane_n_reader_drawer_390")
+    }
+
     @Test fun examIntroInSitu() = runTestBlock {
-        val paper = ExamSimulationEngine.ExamPaper(
-            id = "lane-n",
-            sections = ExamSimulationEngine.SectionKind.values().map { ExamSimulationEngine.ExamSectionPlan(it, emptyList()) },
-            assembledAtMs = 0L
+        // 3 Dec 2026 (Instinct): the real app assembles the paper from the curriculum and never
+        // emits an empty section, so the old fixture (four sections with no tasks) showed
+        // "0 Aufgaben" that no real learner sees. Assemble from realistic input instead.
+        val paper = ExamSimulationEngine.assemble(
+            com.example.ExamSimulationEngineTest().fullInput(), nowMs = 0L
         )
         compose.setContent { GermanC1Theme { ExamIntro(paper = paper, onStart = {}, onBack = {}) } }
         settle()
@@ -79,5 +115,48 @@ class LaneNShotTest : ScreenCoverageBase() {
         }
         settle()
         shot("lane_n_placement_result_390")
+    }
+
+    @Test fun bibliothekEmptyInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = emptyList(), savedResources = emptyList(), dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> }, onReviewWords = {}, onOpenResource = {},
+                    onOpenReadingRoom = {}, onExploreMore = {}
+                )
+            }
+        }
+        settle()
+        shot("lane_n_bibliothek_empty_390")
+    }
+
+    @Test fun studioInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                StudioScreen(
+                    dueReviews = 7, savedWords = 24,
+                    readingPassageTitle = "Mietpreise in Berlin", readingPassageWordCount = 320,
+                    onStartSpeaking = {}, onStartListening = {}, onStartReading = {}, onStartWriting = {},
+                    onReviewDue = {}, onOpenExam = {}, onOpenCurriculum = {}
+                )
+            }
+        }
+        settle()
+        shot("lane_n_studio_390")
+    }
+
+    @Test fun lesesaalInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                ReadingLibraryScreen(
+                    wordLookupState = com.example.ui.components.WordLookupUiState.Idle,
+                    onSaveTappedWord = {}, onDismissWordSheet = {},
+                    onWordTapped = { _, _, _, _ -> }
+                )
+            }
+        }
+        settle()
+        shot("lane_n_lesesaal_390")
     }
 }

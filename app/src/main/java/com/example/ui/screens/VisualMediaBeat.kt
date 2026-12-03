@@ -29,6 +29,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.engine.DailySessionBeat
 import com.example.audio.HybridC1AudioController
@@ -142,78 +143,29 @@ internal fun renderVisualTransferBeat(
 ) {
     val palette = LocalVibePalette.current
 
+    // Lane J (3 Dec 2026 Berlin, Instinct): flat recall screen. One kicker, one serif
+    // question, nothing boxed: no stage card, no gold disc, no outlined target card.
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
-        // Visual delayed transfer card
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.imprintStageBg,
-            border = BorderStroke(1.5.dp, palette.borderStroke)
-        ) {
-            Column(
-                modifier = Modifier.padding(DsSpace.xxl),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                            val cx = size.width / 2f
-                            drawCircle(color = palette.goldAccent, radius = cx, center = Offset(cx, cx))
-                            drawCircle(color = com.example.ui.theme.contentColorOnAccent(palette.goldAccent), radius = cx * 0.4f, center = Offset(cx, cx))
-                        }
-                    }
-                    Column {
-                        Text("VERZÖGERTER TRANSFER", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
-                        Text("Erinnerung abrufen", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    }
-                }
-
-                Text(
-                    "Ruf die Struktur aus der letzten Sitzung ab – ohne Vorlage.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = palette.textPrimary
-                )
-
-                // Visual cue for what to recall
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                    color = palette.goldAccent.copy(alpha = 0.1f),
-                    border = BorderStroke(1.5.dp, palette.goldAccent)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(DsSpace.lg),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                        ) {
-                            Text("ABRUF-ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
-                            Box(modifier = Modifier.width(24.dp).height(2.dp).background(palette.goldAccent.copy(alpha = 0.4f)))
-                        }
-                        Text(
-                            beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
-                            // The recall target is the task sentence — the
-                            // dominant element (directive §3.5): large
-                            // Spectral, not a body-text line.
-                            style = DsArticleTitle,
-                            color = palette.textPrimary
-                        )
-                    }
-                }
-            }
-        }
+        Text(
+            "VERZÖGERTER TRANSFER",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 2.sp),
+            color = palette.primaryAccent
+        )
+        Text(
+            beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
+            style = DsArticleTitle,
+            color = palette.textPrimary
+        )
+        Text(
+            "Ruf die Struktur aus der letzten Sitzung ab, ohne Vorlage.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary
+        )
     }
 }
 
@@ -233,12 +185,7 @@ private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarCol
             "Tipp: Die richtige Antwort beginnt mit „$first“ — lies den Satz noch einmal und achte auf die Struktur."
         }
     } else null
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-        color = palette.imprintStageBg,
-        border = BorderStroke(1.dp, palette.borderStroke)
-    ) {
+    Box(modifier = Modifier.fillMaxWidth()) {
         InteractiveExercise(
             prompt = probe.promptDe,
             options = probe.options,

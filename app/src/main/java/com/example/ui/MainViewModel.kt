@@ -209,7 +209,31 @@ class MainViewModel internal constructor(
     ) { observations, mistakes ->
         LearningInsightEngine.build(observations, mistakes)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsightEngine.WeeklyReport(emptyList(), true))
-    private val contentDataStore = application.contentDataStore
+    // Lane P (3 Dec 2026, Instinct): resolving a DataStore file and the cohort SharedPreferences
+    // touch disk (StrictMode DiskRead up to 1.4 s on the main thread at launch). They are lazy
+    // and warmed on Dispatchers.IO right away, so the main thread normally finds them ready.
+    private val contentDataStore by lazy { application.contentDataStore }
+    private val commanderDataStore by lazy { application.commanderDataStore }
+    private val onboardingDataStore by lazy { application.onboardingDataStore }
+    private val sessionProgressDataStore by lazy { application.sessionProgressDataStore }
+    internal val draftsDataStore by lazy { application.draftsDataStore }
+    private val cohortKeyLazy = lazy { com.example.domain.engine.VocabularySrsRollout.cohortKey(application) }
+    init {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                contentDataStore
+                commanderDataStore
+                onboardingDataStore
+                sessionProgressDataStore
+                draftsDataStore
+                cohortKeyLazy.value
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                // Warm-up only; the first real use resolves them again.
+            }
+        }
+    }
 
     // Lane P (3 Dec 2026, Instinct): the plan-block offset survives process death
     // within the same calendar day (stored as "date:offset"); a stale date is ignored.
@@ -241,10 +265,6 @@ class MainViewModel internal constructor(
 
     private fun stintDayKey(): String =
         java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
-    private val commanderDataStore = application.commanderDataStore
-    private val onboardingDataStore = application.onboardingDataStore
-    private val sessionProgressDataStore = application.sessionProgressDataStore
-    internal val draftsDataStore = application.draftsDataStore
     // Compile-fix lane D (29 Nov 2026): videoPlaybackDataStore is a Context
     // extension (AppPreferenceStores.kt); the bare imported name does not
     // resolve in this ViewModel. Hold it like the sibling stores above.
@@ -523,11 +543,13 @@ class MainViewModel internal constructor(
         updateReminderSchedule()
     }
 
-    private val _premiumUnlocked = kotlinx.coroutines.flow.MutableStateFlow(false)
+    private val _premiumUnlocked =
+        kotlinx.coroutines.flow.MutableStateFlow(com.example.BuildConfig.OWNER_UNLOCKED)
 
     /** Play-Billing entitlement; pushed by PremiumBillingManager on purchase/restore. */
     fun setPremiumUnlocked(unlocked: Boolean) {
-        _premiumUnlocked.value = unlocked
+        _premiumUnlocked.value =
+            com.example.billing.OwnerEntitlement.effectivePremium(unlocked, com.example.BuildConfig.OWNER_UNLOCKED)
     }
 
     val premiumUnlocked: kotlinx.coroutines.flow.StateFlow<Boolean> = _premiumUnlocked
@@ -722,7 +744,7 @@ class MainViewModel internal constructor(
     private val personalVocabularyRepository =
         com.example.domain.vocabulary.PersonalVocabularyRepository(
             database,
-            cohortKey = com.example.domain.engine.VocabularySrsRollout.cohortKey(application)
+            cohortKeyProvider = { cohortKeyLazy.value }
         )
 
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Idle)
@@ -1025,6 +1047,8 @@ class MainViewModel internal constructor(
     )
     val adaptiveProductionEval: StateFlow<AdaptiveProductionEvalUiState> =
         _adaptiveProductionEval.asStateFlow()
+
+    private var enrichJob: kotlinx.coroutines.Job? = null
 
     private val _exploreState = MutableStateFlow(
         ExploreUiState(
@@ -1464,13 +1488,21 @@ class MainViewModel internal constructor(
     internal fun currentLearnerProfile(): String = _learnerProfile.value
 
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
+    /**
+     * 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to run
+     * only after a manual refresh, so a fresh open never got original images. Screens call this on
+     * entry; it is a no-op once every eligible item has an image or a cached verdict.
+     */
+    fun ensureExploreImages() = enrichExploreImages()
+
     private fun enrichExploreImages() {
         // 3 Dec 2026 (Instinct): every eligible imageless item (no 16 cap), in chunks of 12 so
         // images appear progressively; the enricher runs at most 4 lookups at once and caches.
         val imageless = _exploreState.value.report?.resources.orEmpty()
             .filter { it.imageUrl == null && com.example.data.resource.ArticleImageEnricher.isEligible(it) }
         if (imageless.isEmpty()) return
-        viewModelScope.launch {
+        enrichJob?.cancel()
+        enrichJob = viewModelScope.launch {
             try {
                 imageless.chunked(12).forEach { chunk ->
                     com.example.data.resource.ArticleImageEnricher.warmAll(chunk) { feedId ->
@@ -2462,6 +2494,8 @@ class MainViewModel internal constructor(
         com.example.ui.sound.FocusStageSoundManager.play(
             com.example.ui.sound.FocusStageSoundManager.Cue.SESSION_COMPLETE
         )
+        val concludeStartedAt = android.os.SystemClock.elapsedRealtime()
+        android.util.Log.i("LanePConclude", "concludeStintAndAdapt start sectors=$completedSectorsCount")
         viewModelScope.launch {
             // Pillars the finished session actually drilled: they anchor the
             // "anderes Thema" demotion for tomorrow's plan (§7.19).
@@ -2491,6 +2525,10 @@ class MainViewModel internal constructor(
                 return@launch
             }
             _postSessionAdaptation.value = summary
+            android.util.Log.i(
+                "LanePConclude",
+                "concludeStintAndAdapt done in ${android.os.SystemClock.elapsedRealtime() - concludeStartedAt} ms, debrief=${summary.coachDebrief != null}"
+            )
             summary.coachDebrief?.let { debrief ->
                 _lastCoachDebrief.value = debrief
                 try {

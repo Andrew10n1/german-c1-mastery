@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -87,21 +88,18 @@ fun ImprintMentalModelCanvas(
         MentalDiagramArchetype.BRACKET -> "ZUSAMMENHANG"
         MentalDiagramArchetype.PIPELINE -> "ABLAUF"
     }
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.imprintStageBg,
-        border = BorderStroke(1.dp, palette.borderStroke)
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // 3 Dec 2026, Instinct (lane A): the stage box is gone - the drawing sits directly on
+    // the screen, no card. SCALE drawing marks use PaletteB tokens (owner direction via Main).
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // 3 Dec 2026, Instinct (lane A): modelTitle line removed - the host card already
+            // shows the same title directly above; only the archetype heading stays.
             Text(heading, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
-            Text(modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
             if (nodes.isNotEmpty()) {
                 ConceptDrawing(
                     diagramType = diagramType,
                     nodeCount = nodes.size,
                     highlightIndex = highlightIndex,
-                    accent = accent,
+                    accent = accent,  // ConceptDrawing maps to PaletteB internally (3 Dec 2026, lane A)
                     ink = palette.imprintStageText
                 )
             }
@@ -149,7 +147,6 @@ fun ImprintMentalModelCanvas(
                 Text("↻  Erneut prüfen", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageSubtext)
             }
             Text(visualHook, style = MaterialTheme.typography.bodyLarge, color = palette.imprintStageText)
-        }
     }
 }
 
@@ -244,19 +241,15 @@ private fun ClauseSnapTiles(
                     Surface(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .clickable(enabled = !used, role = Role.Button) {
                                 onUncheck()
                                 selectedIndices.add(idx)
                             }
                             .testTag("puzzle_tile_$idx"),
-                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                        color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
-                        else palette.cardSurface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (used) palette.borderStroke.copy(alpha = 0.3f) else palette.primaryAccent.copy(alpha = 0.55f)
-                        )
+                        shape = RoundedCornerShape(20.dp),
+                        color = if (used) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.03f)
+                        else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.09f)
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
@@ -283,33 +276,18 @@ private fun ClauseSnapActionRow(
 ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
-                OutlinedButton(
-                    onClick = onReset,
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary),
-                    border = BorderStroke(1.dp, palette.textPrimary.copy(alpha = 0.4f)),
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Reset", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Button(
-                    onClick = onCheck,
-                    enabled = checkEnabled,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent),
-                        disabledContainerColor = palette.textPrimary.copy(alpha = 0.14f),
-                        disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
-                    ),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
-                ) {
-                    Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                com.example.ui.ds.DsButton(
+                    text = "Reset", onClick = onReset,
+                    tone = com.example.ui.ds.DsButtonTone.Chip
+                )
+                com.example.ui.ds.DsButton(
+                    text = "Prüfen",
+                    onClick = { if (checkEnabled) onCheck() },
+                    modifier = Modifier.alpha(if (checkEnabled) 1f else 0.38f)
+                )
             }
 }
 

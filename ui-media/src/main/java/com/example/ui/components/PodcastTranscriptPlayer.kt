@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.audio.HybridC1AudioController
@@ -293,7 +294,9 @@ fun PodcastPlayerCard(
      * Responses are production evidence, never auto-graded. Null = drafts
      * stay local to the card (previous behavior).
      */
-    onFreeResponse: ((missionId: String, mode: String, text: String) -> Unit)? = null
+    onFreeResponse: ((missionId: String, mode: String, text: String) -> Unit)? = null,
+    /** Render-test seam (3 Dec 2026, Instinct): shows this transcript instead of loading one. Null in production. */
+    transcriptOverride: PublishedTranscript? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -563,6 +566,10 @@ fun PodcastPlayerCard(
     LaunchedEffect(episodeAudioUrl, reloadTick, showTranscript) {
         if (!showTranscript) return@LaunchedEffect
         val ep = episode ?: return@LaunchedEffect
+        if (transcriptOverride != null) {
+            transcriptState = TranscriptUi.Ready(transcriptOverride)
+            return@LaunchedEffect
+        }
         transcriptState = TranscriptUi.Loading
         transcriptState = asr.loadAvailable(ep).fold(
             onSuccess = { TranscriptUi.Ready(it) },
@@ -822,7 +829,7 @@ fun PodcastPlayerCard(
                             modifier = Modifier
                                 .size(76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(com.example.ui.ds.PaletteB.AccentViolet)
+                                .background(com.example.ui.ds.PaletteB.AccentVioletLight)
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
@@ -958,56 +965,73 @@ fun PodcastPlayerCard(
                             modifier = Modifier.testTag("podcast_total")
                         )
                     }
-                    Row(
+                    // Lane J (3 Dec 2026 Berlin, Instinct, spec Lane O): filled Secondary buttons with icon + label;
+                    // the sleep button turns Primary while a timer is armed.
+                    androidx.compose.foundation.layout.FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
-                        // One tint family for the whole control row (Lane O 55, 3 Dec 2026, Instinct).
-                        val rowTint = androidx.compose.material3.ButtonDefaults.textButtonColors(
-                            contentColor = palette.textPrimary,
-                            disabledContentColor = palette.textPrimary.copy(alpha = 0.7f)
+                        val seekEnabled = isActive && durationMs > 0
+                        com.example.ui.ds.DsButton(
+                            text = "−10 s",
+                            onClick = {
+                                if (seekEnabled) {
+                                    segmentLoopEndMs = -1
+                                    audioController.seekByMs(-10_000)
+                                    onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
+                                }
+                            },
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "podcast_skip_back",
+                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
                         )
-                        TextButton(
+                        com.example.ui.ds.DsButton(
+                            text = "+10 s",
                             onClick = {
-                                segmentLoopEndMs = -1
-                                audioController.seekByMs(-10_000)
-                                onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
+                                if (seekEnabled) {
+                                    segmentLoopEndMs = -1
+                                    audioController.seekByMs(10_000)
+                                    onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
+                                }
                             },
-                            enabled = isActive && durationMs > 0,
-                            colors = rowTint,
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_back")
-                        ) { Text("−10 s") }
-                        TextButton(
-                            onClick = {
-                                segmentLoopEndMs = -1
-                                audioController.seekByMs(10_000)
-                                onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
-                            },
-                            enabled = isActive && durationMs > 0,
-                            colors = rowTint,
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_forward")
-                        ) { Text("+10 s") }
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "podcast_skip_forward",
+                            leadingIcon = {
+                                ThemeIcon(
+                                    icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT,
+                                    modifier = Modifier.graphicsLayer { rotationZ = 180f },
+                                    size = 18.dp,
+                                    tint = com.example.ui.ds.DaylightColors.Ivory
+                                )
+                            }
+                        )
                         val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
-                        TextButton(
+                        com.example.ui.ds.DsButton(
+                            text = "Tempo ${formatSpeedLabel(audioController.playbackSpeed)}",
                             onClick = {
                                 val currentIndex = speeds.indexOfFirst {
                                     kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f
                                 }.coerceAtLeast(0)
                                 audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
                             },
-                            colors = rowTint,
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_speed")
-                        ) {
-                            Text("Tempo ${formatSpeedLabel(audioController.playbackSpeed)}")
-                        }
-                        TextButton(
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "podcast_speed",
+                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.PROGRESS, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
+                        )
+                        com.example.ui.ds.DsButton(
+                            text = if (sleepTimer == null) "Einschläfer" else "Einschläfer · an",
                             onClick = { showSleepPicker = true },
-                            colors = rowTint,
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_button")
-                        ) {
-                            Text(if (sleepTimer == null) "Einschläfer" else "Einschläfer · an")
-                        }
+                            tone = if (sleepTimer == null) com.example.ui.ds.DsButtonTone.Secondary else com.example.ui.ds.DsButtonTone.Primary,
+                            tag = "podcast_sleep_button",
+                            leadingIcon = {
+                                ThemeIcon(
+                                    icon = com.example.ui.icons.AppIcon.TIMER,
+                                    size = 18.dp,
+                                    tint = if (sleepTimer == null) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.DaylightColors.Ink
+                                )
+                            }
+                        )
                     }
                     // Local val instead of sleepTimer!! (P2-9): the null check
                     // above does not smart-cast a mutable state delegate.
@@ -1053,10 +1077,12 @@ fun PodcastPlayerCard(
                                 testTag = "podcast_explore_this"
                             )
                         }
-                        DsGhostAction(
+                        com.example.ui.ds.DsButton(
                             text = "Moment speichern",
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.PIN, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) },
                             onClick = {
-                                val ep = episode ?: return@DsGhostAction
+                                val ep = episode ?: return@DsButton
                                 val cueText = readyTranscript?.transcript?.cues
                                     ?.getOrNull(activeCueIndex)?.text.orEmpty()
                                 val momentMs = shownMs
@@ -1075,7 +1101,7 @@ fun PodcastPlayerCard(
                                 }
                             },
                             modifier = Modifier.weight(1f),
-                            testTag = "podcast_save_moment"
+                            tag = "podcast_save_moment"
                         )
                     }
                     savedMoment?.let { moment ->
@@ -1141,6 +1167,233 @@ fun PodcastPlayerCard(
                                 onClick = { audioController.togglePodcastStream(episode) },
                                 modifier = Modifier.heightIn(min = 48.dp)
                             ) { Text("Erneut versuchen") }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Lane J (3 Dec 2026 Berlin, Instinct, spec Lane O): the transcript sits directly under the player card.
+        if (showTranscript && (!showWorkflowControls || workflowMode == 2)) {
+            DsCard {
+                val ready = transcriptState as? TranscriptUi.Ready
+                DsSectionHeader(
+                    title = "Transkript",
+                    trailing = {
+                        when {
+                            ready?.transcript?.provenance == "AI_GENERATED" ->
+                                DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+                            ready != null -> DsPill(text = "Verlag", mood = DsMood.NEUTRAL)
+                            else -> Unit
+                        }
+                    }
+                )
+                // §04 LISTEN — two listen modes (29 Nov 2026). "Transkript": the
+                // transcript follows the audio and the current phrase is the
+                // visual centre (centrepiece in the Ready branch below).
+                // "Schlüsselstellen": expression discovery from the mission's
+                // key collocations, gated behind the listening attempt like
+                // ListeningSupport's key-phrase strip. The switch lives in this
+                // card — not the workflow card — so both modes exist in every
+                // host: the Entdecken host renders no workflow controls.
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clickable(role = Role.Button) { listenMode = 0 }
+                            .testTag("podcast_listen_mode_transcript")
+                    ) {
+                        DsPill(
+                            text = "Transkript",
+                            mood = if (listenMode == 0) DsMood.PRIMARY else DsMood.NEUTRAL
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clickable(role = Role.Button) { listenMode = 1 }
+                            .testTag("podcast_listen_mode_expressions")
+                    ) {
+                        DsPill(
+                            text = "Schlüsselstellen",
+                            mood = if (listenMode == 1) DsMood.PRIMARY else DsMood.NEUTRAL
+                        )
+                    }
+                }
+                if (listenMode == 1) {
+                    ListeningExpressionsMode(
+                        keyPhrases = mission.keyCollocationsToCatch,
+                        cues = ready?.transcript?.cues ?: emptyList(),
+                        activeCueIndex = activeCueIndex,
+                        revealed = expressionsRevealed,
+                        onReveal = { expressionsRevealed = true },
+                        onWordTapped = { word, sentence ->
+                            // Snapshot the listening position BEFORE the host
+                            // opens meaning/save actions, so context survives.
+                            wordContextMs = positionMs
+                            onWordTapped(
+                                word,
+                                sentence,
+                                episodeTitle ?: mission.title,
+                                episodeSourceUrl ?: episodeAudioUrl
+                            )
+                        },
+                        onSeekToCue = { startMs -> playCueAt(startMs) },
+                        highlightedWords = highlightedWords
+                    )
+                } else when (val state = transcriptState) {
+                    TranscriptUi.Loading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        SkeletonBar(1f, 12.dp)
+                        SkeletonBar(0.92f, 12.dp)
+                        SkeletonBar(0.7f, 12.dp)
+                        Text(
+                            text = "Transkript wird gesucht …",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
+                    }
+                    is TranscriptUi.Ready -> {
+                        PodcastTranscriptReadyContent(
+                            transcript = state.transcript,
+                            activeCueIndex = activeCueIndex,
+                            isActive = isActive,
+                            transcriptListState = transcriptListState,
+                            autoFollow = autoFollow,
+                            onAutoFollowChanged = { autoFollow = it },
+                            wordContextMs = wordContextMs,
+                            onWordContextSeek = { commitSeek(it) },
+                            onWordTapped = { word, sentence ->
+                                wordContextMs = positionMs
+                                onWordTapped(
+                                    word,
+                                    sentence,
+                                    episodeTitle ?: mission.title,
+                                    episodeSourceUrl ?: episodeAudioUrl
+                                )
+                            },
+                            onSeekToCue = { playCueAt(it) },
+                            highlightedWords = highlightedWords
+                        )
+                    }
+                    is TranscriptUi.Unavailable -> {
+                        // G11 (2 Dec 2026, Instinct): while a publisher check or local
+                        // transcription runs for this episode, show only its progress
+                        // below, not the "no transcript" dead-end line.
+                        val transcriptionBusy = (asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl) &&
+                            asrStatus.phase in setOf(
+                                "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING"
+                            )
+                        if (!transcriptionBusy) {
+                            Text(
+                                text = state.messageDe,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+
+                        // ASR progress / failure for THIS episode
+                        val forThisEpisode = asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl
+                        if (forThisEpisode) {
+                            when (asrStatus.phase) {
+                                "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING" -> {
+                                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                        ) {
+                                            Text(
+                                                text = when (asrStatus.phase) {
+                                                    "MODEL_DOWNLOAD" -> "Sprachmodell wird geladen …"
+                                                    "PUBLISHER_CHECK" -> "Verlagstranskript wird geprüft …"
+                                                    "AUDIO_DOWNLOAD" -> "Audio wird geladen …"
+                                                    "DECODING" -> "Audio wird vorbereitet …"
+                                                    else -> "Transkript wird in kurzen Abschnitten erstellt …"
+                                                },
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = palette.textSecondary,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            if (asrJob?.isActive == true) {
+                                                TextButton(onClick = { asrJob?.cancel() }) {
+                                                    Text("Abbrechen")
+                                                }
+                                            }
+                                        }
+                                        asrStatus.progress?.let {
+                                            DsLinearProgress(progress = it, mood = DsMood.PRIMARY)
+                                        }
+                                    }
+                                }
+                                "FAILED" -> Text(
+                                    text = asrStatus.errorDe ?: "Transkript konnte nicht erstellt werden.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.accentFor(DsMood.DANGER)
+                                )
+                                "CANCELLED" -> Text(
+                                    text = "Transkription abgebrochen.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textSecondary
+                                )
+                                else -> Unit
+                            }
+                        }
+                        createErrorDe?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.accentFor(DsMood.DANGER)
+                            )
+                        }
+
+                        // Model downloads require consent; an installed model handles missing transcripts locally.
+                        if (episode != null) {
+                            if (!WhisperRecognizer.isNativeAvailable) {
+                                Text(
+                                    text = "Lokale Transkription ist in diesem App-Build nicht enthalten.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textSecondary
+                                )
+                            } else if (!modelReady) {
+                                DsGlowButton(
+                                    text = "Whisper-Modell herunterladen",
+                                    onClick = { showModelDownloadConfirm = true },
+                                    mood = DsMood.PRIMARY
+                                )
+                                Text(
+                                    text = PodcastLocalAsrRepository.MODEL_LABEL_DE +
+                                        ". Einmalig, bleibt auf diesem Gerät.",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                            } else {
+                                Text(
+                                    text = when {
+                                        asrStatus.phase == "FAILED" && forThisEpisode ->
+                                            "Whisper-Transkription fehlgeschlagen."
+                                        asrStatus.phase == "CANCELLED" && forThisEpisode ->
+                                            "Transkription abgebrochen; du kannst sie erneut starten."
+                                        else ->
+                                            "Kein Anbieter-Transkript verfügbar. Whisper erstellt ein lokales Transkript in kurzen Abschnitten."
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary
+                                )
+                                if (asrStatus.phase in setOf("FAILED", "CANCELLED") && forThisEpisode) {
+                                    DsGlowButton(
+                                        text = "Erneut versuchen",
+                                        onClick = {
+                                            autoTranscriptionStarted = false
+                                            transcriptionRetryTick++
+                                        },
+                                        mood = DsMood.PRIMARY
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -1260,232 +1513,6 @@ fun PodcastPlayerCard(
 
         PodcastImmersionSelfCheck(mission)
 
-        if (!showTranscript || (showWorkflowControls && workflowMode != 2)) return@Column
-
-        // Transcript
-        DsCard {
-            val ready = transcriptState as? TranscriptUi.Ready
-            DsSectionHeader(
-                title = "Transkript",
-                trailing = {
-                    when {
-                        ready?.transcript?.provenance == "AI_GENERATED" ->
-                            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
-                        ready != null -> DsPill(text = "Verlag", mood = DsMood.NEUTRAL)
-                        else -> Unit
-                    }
-                }
-            )
-            // §04 LISTEN — two listen modes (29 Nov 2026). "Transkript": the
-            // transcript follows the audio and the current phrase is the
-            // visual centre (centrepiece in the Ready branch below).
-            // "Schlüsselstellen": expression discovery from the mission's
-            // key collocations, gated behind the listening attempt like
-            // ListeningSupport's key-phrase strip. The switch lives in this
-            // card — not the workflow card — so both modes exist in every
-            // host: the Entdecken host renders no workflow controls.
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button) { listenMode = 0 }
-                        .testTag("podcast_listen_mode_transcript")
-                ) {
-                    DsPill(
-                        text = "Transkript",
-                        mood = if (listenMode == 0) DsMood.PRIMARY else DsMood.NEUTRAL
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button) { listenMode = 1 }
-                        .testTag("podcast_listen_mode_expressions")
-                ) {
-                    DsPill(
-                        text = "Schlüsselstellen",
-                        mood = if (listenMode == 1) DsMood.PRIMARY else DsMood.NEUTRAL
-                    )
-                }
-            }
-            if (listenMode == 1) {
-                ListeningExpressionsMode(
-                    keyPhrases = mission.keyCollocationsToCatch,
-                    cues = ready?.transcript?.cues ?: emptyList(),
-                    activeCueIndex = activeCueIndex,
-                    revealed = expressionsRevealed,
-                    onReveal = { expressionsRevealed = true },
-                    onWordTapped = { word, sentence ->
-                        // Snapshot the listening position BEFORE the host
-                        // opens meaning/save actions, so context survives.
-                        wordContextMs = positionMs
-                        onWordTapped(
-                            word,
-                            sentence,
-                            episodeTitle ?: mission.title,
-                            episodeSourceUrl ?: episodeAudioUrl
-                        )
-                    },
-                    onSeekToCue = { startMs -> playCueAt(startMs) },
-                    highlightedWords = highlightedWords
-                )
-            } else when (val state = transcriptState) {
-                TranscriptUi.Loading -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    SkeletonBar(1f, 12.dp)
-                    SkeletonBar(0.92f, 12.dp)
-                    SkeletonBar(0.7f, 12.dp)
-                    Text(
-                        text = "Transkript wird gesucht …",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                }
-                is TranscriptUi.Ready -> {
-                    PodcastTranscriptReadyContent(
-                        transcript = state.transcript,
-                        activeCueIndex = activeCueIndex,
-                        isActive = isActive,
-                        transcriptListState = transcriptListState,
-                        autoFollow = autoFollow,
-                        onAutoFollowChanged = { autoFollow = it },
-                        wordContextMs = wordContextMs,
-                        onWordContextSeek = { commitSeek(it) },
-                        onWordTapped = { word, sentence ->
-                            wordContextMs = positionMs
-                            onWordTapped(
-                                word,
-                                sentence,
-                                episodeTitle ?: mission.title,
-                                episodeSourceUrl ?: episodeAudioUrl
-                            )
-                        },
-                        onSeekToCue = { playCueAt(it) },
-                        highlightedWords = highlightedWords
-                    )
-                }
-                is TranscriptUi.Unavailable -> {
-                    // G11 (2 Dec 2026, Instinct): while a publisher check or local
-                    // transcription runs for this episode, show only its progress
-                    // below, not the "no transcript" dead-end line.
-                    val transcriptionBusy = (asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl) &&
-                        asrStatus.phase in setOf(
-                            "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING"
-                        )
-                    if (!transcriptionBusy) {
-                        Text(
-                            text = state.messageDe,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-
-                    // ASR progress / failure for THIS episode
-                    val forThisEpisode = asrStatus.audioUrl == null || asrStatus.audioUrl == episodeAudioUrl
-                    if (forThisEpisode) {
-                        when (asrStatus.phase) {
-                            "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING" -> {
-                                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                    ) {
-                                        Text(
-                                            text = when (asrStatus.phase) {
-                                                "MODEL_DOWNLOAD" -> "Sprachmodell wird geladen …"
-                                                "PUBLISHER_CHECK" -> "Verlagstranskript wird geprüft …"
-                                                "AUDIO_DOWNLOAD" -> "Audio wird geladen …"
-                                                "DECODING" -> "Audio wird vorbereitet …"
-                                                else -> "Transkript wird in kurzen Abschnitten erstellt …"
-                                            },
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = palette.textSecondary,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        if (asrJob?.isActive == true) {
-                                            TextButton(onClick = { asrJob?.cancel() }) {
-                                                Text("Abbrechen")
-                                            }
-                                        }
-                                    }
-                                    asrStatus.progress?.let {
-                                        DsLinearProgress(progress = it, mood = DsMood.PRIMARY)
-                                    }
-                                }
-                            }
-                            "FAILED" -> Text(
-                                text = asrStatus.errorDe ?: "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.accentFor(DsMood.DANGER)
-                            )
-                            "CANCELLED" -> Text(
-                                text = "Transkription abgebrochen.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                            else -> Unit
-                        }
-                    }
-                    createErrorDe?.let {
-                        Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.accentFor(DsMood.DANGER)
-                        )
-                    }
-
-                    // Model downloads require consent; an installed model handles missing transcripts locally.
-                    if (episode != null) {
-                        if (!WhisperRecognizer.isNativeAvailable) {
-                            Text(
-                                text = "Lokale Transkription ist in diesem App-Build nicht enthalten.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                        } else if (!modelReady) {
-                            DsGlowButton(
-                                text = "Whisper-Modell herunterladen",
-                                onClick = { showModelDownloadConfirm = true },
-                                mood = DsMood.PRIMARY
-                            )
-                            Text(
-                                text = PodcastLocalAsrRepository.MODEL_LABEL_DE +
-                                    ". Einmalig, bleibt auf diesem Gerät.",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary
-                            )
-                        } else {
-                            Text(
-                                text = when {
-                                    asrStatus.phase == "FAILED" && forThisEpisode ->
-                                        "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
-                                    asrStatus.phase == "CANCELLED" && forThisEpisode ->
-                                        "Transkription abgebrochen; du kannst sie erneut starten."
-                                    else ->
-                                        "Kein Anbieter-Transkript verfügbar. Whisper erstellt ein lokales Transkript in kurzen Abschnitten."
-                                },
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary
-                            )
-                            if (asrStatus.phase in setOf("FAILED", "CANCELLED") && forThisEpisode) {
-                                DsGlowButton(
-                                    text = "Erneut versuchen",
-                                    onClick = {
-                                        autoTranscriptionStarted = false
-                                        transcriptionRetryTick++
-                                    },
-                                    mood = DsMood.PRIMARY
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
 
     if (showSleepPicker) {
@@ -1794,15 +1821,40 @@ private fun PodcastTranscriptReadyContent(
     }
     LaunchedEffect(activeCueIndex, autoFollow, isActive) {
         if (autoFollow && isActive && activeCueIndex >= 0) {
-                            transcriptListState.animateScrollToItem(activeCueIndex)
-            
+            transcriptListState.animateScrollToItem(activeCueIndex)
         }
     }
+    // 3 Dec 2026 (Instinct, Lane J): after the reader stops touching the list for
+    // 6 s while audio plays, follow resumes by itself.
+    LaunchedEffect(autoFollow, isDraggingTranscript, transcriptListState.isScrollInProgress, isActive) {
+        if (!autoFollow && isActive && !isDraggingTranscript && !transcriptListState.isScrollInProgress) {
+            kotlinx.coroutines.delay(6_000)
+            onAutoFollowChanged(true)
+        }
+    }
+    // null = automatic: full list while paused, compact 3 lines while playing.
+    var userExpanded by remember { mutableStateOf<Boolean?>(null) }
+    val expanded = userExpanded ?: !isActive
 
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.End
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically
     ) {
+        if (!autoFollow && activeCueIndex >= 0) {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Button) { onAutoFollowChanged(true) }
+                    .testTag("podcast_jump_current")
+            ) { DsPill(text = "Zur aktuellen Zeile", mood = DsMood.PRIMARY) }
+        }
+        Box(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { userExpanded = !expanded }
+                .testTag("podcast_transcript_expand")
+        ) { DsPill(text = if (expanded) "Kompakt" else "Alle Zeilen", mood = DsMood.NEUTRAL) }
         Box(
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -1839,7 +1891,7 @@ private fun PodcastTranscriptReadyContent(
             ) { Text("Zur Stelle") }
         }
     }
-    LazyColumn(
+    if (expanded) LazyColumn(
         state = transcriptListState,
         modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
     ) {
@@ -2136,7 +2188,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = com.example.ui.ds.PaletteB.AccentVioletLight // Lane J: ember, not theme gold
     val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
@@ -2145,7 +2197,7 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
+                        com.example.ui.ds.PaletteB.BgBase,
                         com.example.ui.ds.PaletteB.BgBase,
                         com.example.ui.ds.PaletteB.BgBase
                     )
@@ -2153,8 +2205,8 @@ fun EditorialCoverPanel(
             )
             .auroraWash(
                 base = com.example.ui.ds.PaletteB.BgBase,
-                accent = MaterialTheme.colorScheme.primary,
-                accentAlpha = 0.08f,
+                accent = com.example.ui.ds.PaletteB.BgBase,
+                accentAlpha = 0f,
                 fillBase = false
             )
             .testTag("podcast_cover")
@@ -2191,9 +2243,8 @@ fun EditorialCoverPanel(
             }
         }
         if (artworkUrl == null) {
-            // The reference cover is warm light rather than a flat field: a gold
-            // wash from the upper right, one hot glow and a cool counter-light in
-            // the lower left — all app-made, no publisher artwork involved.
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat charcoal with one drawn ember
+            // form (sound rings and a level line), no gradient wash, no brown.
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
@@ -2201,41 +2252,28 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.26f),
-                            ember.copy(alpha = 0.05f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        start = Offset(w * 0.98f, 0f),
-                        end = Offset(w * 0.05f, h)
+                val c = Offset(w * 0.78f, h * 0.30f)
+                for (i in 1..4) {
+                    drawCircle(
+                        color = ember.copy(alpha = 0.9f - i * 0.18f),
+                        radius = w * 0.07f * i,
+                        center = c,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 2.dp.toPx())
                     )
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.22f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.82f, h * 0.18f),
-                        radius = w * 0.70f
-                    ),
-                    radius = w * 0.70f,
-                    center = Offset(w * 0.82f, h * 0.18f)
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.08f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.10f, h * 0.94f),
-                        radius = w * 0.60f
-                    ),
-                    radius = w * 0.60f,
-                    center = Offset(w * 0.10f, h * 0.94f)
-                )
+                }
+                drawCircle(color = ember, radius = 6.dp.toPx(), center = c)
+                val bars = 14
+                val bw = w * 0.5f / bars
+                for (i in 0 until bars) {
+                    val amp = 0.04f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
+                    drawLine(
+                        color = ember.copy(alpha = 0.8f),
+                        start = Offset(w * 0.08f + i * bw, h * 0.62f - h * amp),
+                        end = Offset(w * 0.08f + i * bw, h * 0.62f + h * amp),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    )
+                }
             }
         }
         Column(

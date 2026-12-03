@@ -68,6 +68,7 @@ android {
 
   buildTypes {
     release {
+      buildConfigField("boolean", "OWNER_UNLOCKED", "false")
       isCrunchPngs = false
       isMinifyEnabled = true
       isShrinkResources = true
@@ -86,6 +87,8 @@ android {
       // distribute a personal APK beyond the owner's device; anyone can
       // re-sign/replace it and its updates are not protected by the upload key.
       applicationIdSuffix = ".personal"
+      // Owner build (3 Dec 2026, Instinct): every premium feature open, no paywall.
+      buildConfigField("boolean", "OWNER_UNLOCKED", "true")
       matchingFallbacks += listOf("release")
     }
     create("benchmark") {
@@ -98,6 +101,7 @@ android {
       isMinifyEnabled = false
       isShrinkResources = false
       applicationIdSuffix = ".bench"
+      buildConfigField("boolean", "OWNER_UNLOCKED", "false")
       matchingFallbacks += listOf("release")
     }
     debug {
@@ -105,6 +109,7 @@ android {
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
       applicationIdSuffix = ".debug"
+      buildConfigField("boolean", "OWNER_UNLOCKED", "true")
     }
   }
   compileOptions {

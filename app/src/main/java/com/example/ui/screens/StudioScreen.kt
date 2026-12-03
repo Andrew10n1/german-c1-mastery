@@ -262,29 +262,22 @@ private fun SkillBand(
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
-        DaylightPhoto(
-            imageRes = photo,
-            focusY = focusY,
-            saturation = 0.8f,
-            contrast = 1.2f,
-            brightness = 0.9f,
-            wash = listOf(0f to washTop, 1f to washBottom),
-            scrim = listOf(0f to Color.Transparent, 1f to Color.Transparent),
-            modifier = Modifier.matchParentSize()
-        )
+        // Lane N (3 Dec 2026): no stock photo. Each band is a charcoal field with one
+        // ember glow whose position moves per skill (editorial, grainy-glow direction).
         Box(
             modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    listOf(washTop.copy(alpha = 0.35f), washBottom.copy(alpha = 0.35f))
-                )
+                Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.CardSurface))
             )
         )
         Box(
             modifier = Modifier.matchParentSize().background(
-                Brush.horizontalGradient(
-                    0f to Color.Black.copy(alpha = 0.55f),
-                    0.65f to Color.Transparent,
-                    1f to Color.Transparent
+                Brush.radialGradient(
+                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(
+                        x = if (index % 2 == 0) 900f else 220f,
+                        y = 120f + index * 40f
+                    ),
+                    radius = 760f
                 )
             )
         )
@@ -355,7 +348,6 @@ private fun ToolRow(
                     maxLines = 2
                 )
             }
-            Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ember)
         }
     }
 }
