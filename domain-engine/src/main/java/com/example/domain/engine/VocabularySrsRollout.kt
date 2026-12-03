@@ -20,13 +20,14 @@ data class SrsSchedulingConfig(
     val useFsrs: Boolean = false,
     val targetRetention: Float = 0.90f,
     /**
-     * Short-session recall floor (3 Dec 2026, Instinct; SHSVL candidate spec,
-     * model-only, weak-to-medium evidence): for sessions under 15 minutes, rank
-     * scheduled cards by recall probability and defer cards below this recall
-     * floor to the end. NULL = OFF (default). The SHSVL lane is sweeping floors
-     * above 0.6 next — do not hard-code a value until that sweep lands.
+     * Short-session recall floor (4 Dec 2026, Instinct; SHSVL floor sweep,
+     * model-only, real FSRS code, robust in all 12 time/memory cells, worst
+     * case -0.5 with CI spanning 0; covered by the owner's low-time approval
+     * 23:29): for sessions under 20 minutes, rank scheduled cards by recall
+     * probability and defer cards below this recall floor to the end.
+     * NULL = off; the sweep's 0.7 is the default, still a config parameter.
      */
-    val shortSessionRecallFloor: Float? = null
+    val shortSessionRecallFloor: Float? = 0.7f
 )
 
 object VocabularySrsRollout {

@@ -9,7 +9,6 @@ import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.VisualDiagramType
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -98,8 +97,9 @@ class ShortSessionRecallFloorTest {
     }
 
     @Test
-    fun floorDefaultsOffInConfig() {
-        assertNull(com.example.domain.engine.SrsSchedulingConfig().shortSessionRecallFloor)
+    fun floorDefaultsToTheSweepValue() {
+        // SHSVL floor sweep (4 Dec 2026, model-only): 0.7, still a config parameter.
+        assertEquals(0.7f, com.example.domain.engine.SrsSchedulingConfig().shortSessionRecallFloor!!, 0.001f)
     }
 
     @Test
@@ -110,9 +110,17 @@ class ShortSessionRecallFloorTest {
     }
 
     @Test
-    fun longSessionKeepsLegacyOrder() {
+    fun boundaryTwentyMinutesKeepsLegacyOrder() {
+        // Exactly 20 minutes is NOT a short session (sweep threshold).
         val ids = order(minutes = SHORT_SESSION_MINUTES, floor = 0.6f)
         assertEquals("new", ids.last())
+    }
+
+    @Test
+    fun nineteenMinutesActivatesShortSessionOrdering() {
+        val ids = order(minutes = SHORT_SESSION_MINUTES - 1, floor = 0.6f)
+        assertEquals("high", ids.first())
+        assertEquals("low", ids.last())
     }
 
     @Test
