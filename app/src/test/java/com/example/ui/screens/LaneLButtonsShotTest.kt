@@ -194,6 +194,18 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         shot("lane_l_daylight_buttons_B")
     }
 
+    // Owner decision (3 Dec 2026 20:30 CET): daylight accents are violet too.
+    // Diktat render proves the kicker + violet gradient primary on a day screen.
+    @Test
+    fun daylightDiktat() {
+        compose.setContent {
+            GermanC1Theme {
+                DiktatScreen(reference = "Die Besprechung wurde auf Donnerstag verschoben.", onBack = {})
+            }
+        }
+        shot("lane_l_daylight_diktat")
+    }
+
     @Test
     fun setupFlow() {
         val ids = listOf("MEDICINE", "ENGINEERING_AUTOMOTIVE", "FOOTBALL_COACHING", "LAW", "IT_SOFTWARE", "EDUCATION")

@@ -76,7 +76,7 @@ fun WortSichtungenScreen(
                         text = if (url != null) "$meta · Quelle öffnen" else meta,
                         style = MaterialTheme.typography.bodySmall,
                         color = if (url != null) {
-                            DaylightColors.Cream
+                            com.example.ui.ds.PaletteB.AccentVioletLight
                         } else {
                             DaylightColors.Ivory.copy(alpha = 0.72f)
                         },

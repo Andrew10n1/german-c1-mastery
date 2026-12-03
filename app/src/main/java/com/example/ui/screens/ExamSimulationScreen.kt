@@ -405,7 +405,7 @@ private fun ExamSectionRunner(
                         .height(5.dp)
                         .clip(RoundedCornerShape(3.dp))
                         .background(
-                            if (i <= sectionIndex) com.example.ui.ds.DaylightColors.Cream
+                            if (i <= sectionIndex) com.example.ui.ds.PaletteB.AccentVioletLight
                             else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)
                         )
                 )
@@ -549,10 +549,10 @@ private fun ReadingProbesTask(
                             .fillMaxWidth()
                             .clip(optShape)
                             .background(
-                                if (selected) com.example.ui.ds.DaylightColors.Cream
+                                if (selected) com.example.ui.ds.PaletteB.AccentVioletLight
                                 else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
                             )
-                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
+                            .border(1.dp, if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
                             .clickable { onChoice(item.id, optionIndex) }
                             .padding(horizontal = 14.dp, vertical = DsSpace.md),
                         verticalAlignment = Alignment.CenterVertically

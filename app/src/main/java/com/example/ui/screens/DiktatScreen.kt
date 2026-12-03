@@ -92,7 +92,7 @@ fun DiktatScreen(
             Text(
                 text = "DEIN SATZ",
                 style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                color = com.example.ui.ds.PaletteB.AccentVioletLight,
             )
             TextField(
                 value = answer,
@@ -179,7 +179,7 @@ fun DiktatScreen(
                                 DictationWordStatus.WRONG -> DaylightColors.Sprechen
                                 DictationWordStatus.MISSING -> DaylightColors.Lesen
                                 DictationWordStatus.EXTRA -> DaylightColors.Schreiben
-                                DictationWordStatus.CASE -> DaylightColors.Cream
+                                DictationWordStatus.CASE -> com.example.ui.ds.PaletteB.AccentVioletLight
                             },
                         )
                     }

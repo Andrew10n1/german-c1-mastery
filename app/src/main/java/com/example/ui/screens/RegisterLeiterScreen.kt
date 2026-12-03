@@ -68,7 +68,7 @@ fun RegisterLeiterScreen(
                     Text(
                         text = entry.concept.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                        color = com.example.ui.ds.PaletteB.AccentVioletLight,
                     )
                     RegisterLevel.entries.forEach { level ->
                         Row(
@@ -160,7 +160,7 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
         Text(
             text = "FRAGE ${index + 1} VON ${quizEntries.size}",
             style = MaterialTheme.typography.labelSmall,
-            color = DaylightColors.Cream.copy(alpha = 0.85f),
+            color = com.example.ui.ds.PaletteB.AccentVioletLight,
         )
         Text(
             text = "„${item.concept}“ · ${registerLevelLabel(item.targetLevel)}?",
