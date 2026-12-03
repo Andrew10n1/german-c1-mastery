@@ -1,0 +1,1476 @@
+{
+  "format": "Goethe C1 Hören (Zuordnung + stimmt/stimmt nicht) – Trainingssimulation",
+  "noticeDe": "Übungsbank im Format von Goethe C1 Hören (Zuordnung von Aussagen zu Begriffen sowie stimmt/stimmt nicht). Die Aussagen stammen aus den Schlüsselbegriff-Glossaren der vorhandenen 46 Lektions-Hörepisoden; die „stimmt nicht“-Aussagen sind eigens formulierte Gegenbehauptungen. Simulation des Prüfungsformats, kein Original-Prüfungsmaterial. Episoden ohne auswertbares Begriffs-Glossar (16 von 46) sind bis zur Nachpflege ihrer Inhalte ausgenommen.",
+  "reviewStatus": "machine-reviewed 3 Dec 2026 (Instinct, lane K); human German review pending",
+  "episodeCount": 30,
+  "excludedUnitIds": [
+    "s1-feedback",
+    "s3-negotiate",
+    "s4-argument",
+    "s5-nuance",
+    "s5-facilitate",
+    "s2-mediate",
+    "s3-deescalate",
+    "s5-spontaneous",
+    "c1x-data-evidence",
+    "c1x-summarise-attribution",
+    "c1x-explain-passive",
+    "c1x-argument-concession",
+    "c1x-explain-participles",
+    "c1x-mediate-health",
+    "c1x-revise-cohesion",
+    "c1x-data-percent"
+  ],
+  "episodes": [
+    {
+      "unitId": "s0-diagnose",
+      "title": "Deutschlandfunk Kultur: Deutsche Kolonialverbrechen in Namibia – Herero fordern Entschädigung",
+      "audioUrl": "https://download.deutschlandfunk.de/file/dradio/2022/11/05/deutschlands_genozid_in_namibia_internationale_konferenz_in_drk_20221105_2325_e1e85e66.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Völkermord",
+            "statement": "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen einen Großteil der Herero und Nama."
+          },
+          {
+            "term": "Entschädigung",
+            "statement": "Noch heute fordern Nachkommen die Rückgabe von Land und Entschädigung von Deutschland."
+          },
+          {
+            "term": "Landraub",
+            "statement": "Knapp die Hälfte Namibias gehört Siedlern europäischer Abstammung; geraubtes Land bleibt das zentrale Streitthema."
+          },
+          {
+            "term": "Omaheke",
+            "statement": "Auf der Flucht in die Wüste verdursteten Zehntausende; Schädel und Skelette werden bis heute aus dem Sand getragen."
+          },
+          {
+            "term": "Weltzeit",
+            "statement": "Die DLF Kultur-Sendung, in der Ellen Hering den Fall recherchiert hat."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen einen Großteil der Herero und Nama.",
+          "isTrue": true
+        },
+        {
+          "text": "Noch heute fordern Nachkommen die Rückgabe von Land und Entschädigung von Deutschland.",
+          "isTrue": true
+        },
+        {
+          "text": "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen nur eine kleine Minderheit der Herero und Nama.",
+          "isTrue": false
+        },
+        {
+          "text": "Die Nachkommen haben ihre Forderungen nach Rückgabe von Land und Entschädigung inzwischen zurückgezogen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s1-explain",
+      "title": "SWR Das Wissen: Fakt oder Fake - Wie wir Desinformation erkennen koennen",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/fakt-oder-fake-wie-wir-desinformation-erkennen-koennen.b78.t54.mp3",
+      "sourceLabel": "SWR Kultur Das Wissen",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Desinformation",
+            "statement": "Desinformation begegnet uns fast taeglich, oft mit politischer Agenda."
+          },
+          {
+            "term": "Faktencheck",
+            "statement": "Faktencheck-Redaktionen verbreiten Richtigstellungen."
+          },
+          {
+            "term": "Faktenforum",
+            "statement": "Im Faktenforum kann jeder die Redaktion auf Themen aufmerksam machen."
+          },
+          {
+            "term": "Gericht",
+            "statement": "Das Video naehrt das Geruecht, Deutschland bringe illegale Migranten nach Polen."
+          },
+          {
+            "term": "entlarven",
+            "statement": "Auch wir selbst koennen manche Fake News entlarven."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Desinformation begegnet uns fast taeglich, oft mit politischer Agenda.",
+          "isTrue": true
+        },
+        {
+          "text": "Faktencheck-Redaktionen verbreiten Richtigstellungen.",
+          "isTrue": true
+        },
+        {
+          "text": "Im Faktenforum können nur akkreditierte Journalistinnen und Journalisten Hinweise geben.",
+          "isTrue": false
+        },
+        {
+          "text": "Das Waldstück-Video nährt das Gerücht, Polen bringe illegale Migranten nach Deutschland.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s1-justify",
+      "title": "DLF Kultur Studio 9: Klimaproteste - Woher ruehrt der Ruf nach haerteren Strafen?",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2022/11/07/haertere_strafen_fuer_klimaproteste_was_rechtlich_moeglich_drk_20221107_1208_28da881a.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Nachdruck",
+            "statement": "Die Aktionen sollen der Forderung nach Klimaschutz Nachdruck verleihen."
+          },
+          {
+            "term": "Blockade",
+            "statement": "Blockaden von Straßen und Flughäfen sind Teil der Protestformen."
+          },
+          {
+            "term": "Ausflucht",
+            "statement": "Viele suchten nach Ausfluechten, sagt Politologe Koss."
+          },
+          {
+            "term": "ökonomischer Abstieg",
+            "statement": "Richtiges Handeln in der Klimakrise bringe wohl oekonomischen Abstieg."
+          },
+          {
+            "term": "Dilemma",
+            "statement": "Die Heftigkeit der Debatte zeige ein zentrales Dilemma."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Die Aktionen sollen der Forderung nach Klimaschutz Nachdruck verleihen.",
+          "isTrue": true
+        },
+        {
+          "text": "Blockaden von Straßen und Flughäfen sind Teil der Protestformen.",
+          "isTrue": true
+        },
+        {
+          "text": "Blockaden von Straßen und Flughäfen gehören ausdrücklich nicht zu den genannten Protestformen.",
+          "isTrue": false
+        },
+        {
+          "text": "Konsequentes Handeln in der Klimakrise bedeutet nach Koss ökonomischen Aufstieg.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s1-uncertainty",
+      "title": "SWR2 Wissen: Die Psychologie des Vergessens - Warum Nicht-Wissen schwerfaellt",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20230525-die-psychologie-des-vergessens-warum-nicht-wissen-schwerfaellt-neu.m.mp3",
+      "sourceLabel": "SWR2 Wissen",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Gedächtnis",
+            "statement": "Das Gedaechtnis ist nur dann ein Segen, wenn es beides kann: Erinnern und Vergessen."
+          },
+          {
+            "term": "hypermestikales Syndrom",
+            "statement": "Menschen mit diesem Syndrom erinnern sich an jede einzelne Situation ihres Lebens."
+          },
+          {
+            "term": "rekapitulieren",
+            "statement": "Erinnern dient nicht nur dem Rekapitulieren der Vergangenheit."
+          },
+          {
+            "term": "unvorhersehbar",
+            "statement": "Die Zukunft ist unvorhersehbar, Erinnerungen muessen flexibel bleiben."
+          },
+          {
+            "term": "Zwangsstörung",
+            "statement": "Betroffene leiden oft an Depressionen, Zwangsstoerungen oder Schlaflosigkeit."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Das Gedaechtnis ist nur dann ein Segen, wenn es beides kann: Erinnern und Vergessen.",
+          "isTrue": true
+        },
+        {
+          "text": "Menschen mit diesem Syndrom erinnern sich an jede einzelne Situation ihres Lebens.",
+          "isTrue": true
+        },
+        {
+          "text": "Menschen mit diesem Syndrom können sich an keinerlei Situationen ihres Lebens erinnern.",
+          "isTrue": false
+        },
+        {
+          "text": "Erinnern dient dem Beitrag zufolge ausschließlich dem Rekapitulieren der Vergangenheit.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s2-register",
+      "title": "DLF Kultur Laenderreport: Wie Schlesier das Mecklenburgische befoerderten - Integration op Platt",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2019/03/12/mecklenburger_plattdeutsch_wie_wirkt_zuwanderung_auf_drk_20190312_1308_b4dd3d11.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Plattdeutsch",
+            "statement": "Die Schlesier waren vorzuegliche Plattdeutschsprecher."
+          },
+          {
+            "term": "verwässern",
+            "statement": "In der Literatur wird vertreten, Einwanderer verwässerten die Dialekte der Einheimischen."
+          },
+          {
+            "term": "Dialektsprecher",
+            "statement": "Ehlers hat 90 Dialektsprecher im Raum Rostock interviewt."
+          },
+          {
+            "term": "befördern",
+            "statement": "Nach 1945 befoerderten vor allem schlesische Fluechtlinge das mecklenburgische Platt."
+          },
+          {
+            "term": "These",
+            "statement": "Nach seinen Recherchen kann die These so nicht stimmen."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Die Schlesier waren vorzuegliche Plattdeutschsprecher.",
+          "isTrue": true
+        },
+        {
+          "text": "In der Literatur wird vertreten, Einwanderer verwässerten die Dialekte der Einheimischen.",
+          "isTrue": true
+        },
+        {
+          "text": "Ehlers hat über 900 Dialektsprecher im Raum Rostock interviewt.",
+          "isTrue": false
+        },
+        {
+          "text": "Nach seinen Recherchen bestätigt sich die These, Einwanderer verwässerten die Dialekte der Einheimischen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s3-disagree",
+      "title": "DLF Kultur Studio 9: Michel Friedman ueber Streitkultur - \"Streiten heisst lebendig sein\"",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2021/06/14/streiten_heisst_lebendig_sein_das_neue_buch_von_michel_drk_20210614_0648_2ae4186e.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Konsensgesellschaft",
+            "statement": "Deutschland sei zu sehr Konsensgesellschaft und brauche mehr Streit."
+          },
+          {
+            "term": "Sachstreit",
+            "statement": "Wichtig ist der Sachstreit auf dem Boden der Tatsachen."
+          },
+          {
+            "term": "monologisieren",
+            "statement": "Was heute als Streiten gilt, ist oft nur eine Anzahl von Monologisierungen."
+          },
+          {
+            "term": "etwas darlegen",
+            "statement": "Er legt dar, warum Streiten Lernen bedeutet."
+          },
+          {
+            "term": "Luft nach oben",
+            "statement": "Bei der Streitkultur sei noch viel Luft nach oben."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Deutschland sei zu sehr Konsensgesellschaft und brauche mehr Streit.",
+          "isTrue": true
+        },
+        {
+          "text": "Wichtig ist der Sachstreit auf dem Boden der Tatsachen.",
+          "isTrue": true
+        },
+        {
+          "text": "Deutschland leidet nach Friedmans Darstellung an einem Überschuss an echter Streitkultur.",
+          "isTrue": false
+        },
+        {
+          "text": "Was heute als Streiten gilt, ist in seinen Augen meist Sachstreit auf dem Boden der Tatsachen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s4-ethics",
+      "title": "DLF Kultur Sein und Streit: Andreas Malm - Mit Sabotage gegen den Klimawandel",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2022/10/16/aktivist_und_oekologe_andreas_malm_mit_sabotage_gegen_drk_20221016_1305_f0eebde9.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Sabotage",
+            "statement": "Malm haelt Sabotage fuer ein legitimes Mittel im Klimaschutz."
+          },
+          {
+            "term": "probat",
+            "statement": "Blockaden fossiler Anlagen haelt er fuer ein probates Mittel."
+          },
+          {
+            "term": "Eigentum",
+            "statement": "Aktionen richten sich auch gegen privates Eigentum, etwa SUV-Reifen."
+          },
+          {
+            "term": "Emission",
+            "statement": "Das reichste Prozent verursacht mehr als doppelt so viele Emissionen wie die aermere Haelfte."
+          },
+          {
+            "term": "Verstaatlichung",
+            "statement": "Malm fordert die Verstaatlichung von Energiekonzernen."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Malm haelt Sabotage fuer ein legitimes Mittel im Klimaschutz.",
+          "isTrue": true
+        },
+        {
+          "text": "Blockaden fossiler Anlagen haelt er fuer ein probates Mittel.",
+          "isTrue": true
+        },
+        {
+          "text": "Malm hält Sabotage im Klimaschutz für ein illegitimes Mittel.",
+          "isTrue": false
+        },
+        {
+          "text": "Das reichste Prozent verursacht nur halb so viele Emissionen wie die ärmere Hälfte.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s0-profile",
+      "title": "SWR2 Wissen: It’s never too late – Wie Erwachsene neue Sprachen lernen",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20230311-its-never-too-late-wie-erwachsene-neue-sprachen-lernen.mp3",
+      "sourceLabel": "SWR2 Wissen (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Selbstüberwachung",
+            "statement": "Erwachsene hoehen staendig auf, wie sie klingen; das haelt sie vom freien Sprechen in der neuen Sprache ab."
+          },
+          {
+            "term": "kritische Periode",
+            "statement": "Ein angebliches Alter, ab dem Sprachlernen steil bergab gehe - eine grosse Online-Studie nannte 17,4 Jahre; niederlaendische Forscher zweifeln das an."
+          },
+          {
+            "term": "Hilfssysteme",
+            "statement": "Erwachsene nutzen beim Sprachlernen Aufmerksamkeit, Gedaechnis und Motivation - das_kindliche Gehirn braucht sie nicht."
+          },
+          {
+            "term": "Volkshochschule",
+            "statement": "Anne Huebners preiswerter Kurs dort machte Spass und hielt sie dran; am Ende bestand sie die HSK-2-Pruefung."
+          },
+          {
+            "term": "konsolidieren",
+            "statement": "Nach dem Lernen schlafen: Das Gehirn festigt neues Wissen - 12-Monate-Kinder behalten Woerter so deutlich besser."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Erwachsene hoehen staendig auf, wie sie klingen; das haelt sie vom freien Sprechen in der neuen Sprache ab.",
+          "isTrue": true
+        },
+        {
+          "text": "Ein angebliches Alter, ab dem Sprachlernen steil bergab gehe - eine grosse Online-Studie nannte 17,4 Jahre; niederlaendische Forscher zweifeln das an.",
+          "isTrue": true
+        },
+        {
+          "text": "Niederländische Forschende bestätigen das Alter von 17,4 Jahren ausdrücklich.",
+          "isTrue": false
+        },
+        {
+          "text": "Nach dem Lernen schadet Schlaf der Festigung neuen Wissens nachweislich.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s0-repair",
+      "title": "DLF Kultur Studio 9: Ost-West-Gespraech - Streitkultur ohne Kultur",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2019/11/06/mauerfallreihe_wie_gut_ist_unsere_streitkultur_drk_20191106_0640_ab5c223c.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "ergebnisoffen",
+            "statement": "Gestritten wird viel, aber nicht ergebnisoffen."
+          },
+          {
+            "term": "gekränkt",
+            "statement": "Wer gekraenkt ist, kann nicht gut diskutieren."
+          },
+          {
+            "term": "Diskurs",
+            "statement": "Rietzschel sagt sich immer wieder, wie wichtig der Diskurs sei."
+          },
+          {
+            "term": "deprimiert",
+            "statement": "Er geht nach Debatten oft deprimiert nach Hause."
+          },
+          {
+            "term": "ermüdet",
+            "statement": "Von politischen Debatten ist er manchmal ermuedet und angestrengt."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Gestritten wird viel, aber nicht ergebnisoffen.",
+          "isTrue": true
+        },
+        {
+          "text": "Wer gekraenkt ist, kann nicht gut diskutieren.",
+          "isTrue": true
+        },
+        {
+          "text": "Gestritten wird heute vor allem ergebnisoffen.",
+          "isTrue": false
+        },
+        {
+          "text": "Wer gekränkt ist, diskutiert nach Rietzschels Erfahrung besonders sachlich.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s0-retrieve",
+      "title": "SWR2 Wissen: Mit Mentoring zum Schulerfolg - Mehr Chancen fuer benachteiligte Jugendliche",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20220115-mit-mentoring-zum-schulerfolg-mehr-chancen-fuer-benachteiligte-jugendliche.m.mp3",
+      "sourceLabel": "SWR2 Wissen",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Mentoring",
+            "statement": "Persoenliche Mentorinnen und Mentoren helfen benachteiligten Jugendlichen."
+          },
+          {
+            "term": "benachteiligt",
+            "statement": "Nur jedes vierte Kind aus einer Arbeiterfamilie studiert."
+          },
+          {
+            "term": "Vorbild",
+            "statement": "Vielen Jugendlichen fehlt ein Vorbild und das Zutrauen, eigene Bildungswege zu gehen."
+          },
+          {
+            "term": "Zutrauen",
+            "statement": "Mentoren staerken das Zutrauen in die eigenen Faehigkeiten."
+          },
+          {
+            "term": "Leseförderung",
+            "statement": "Die Tandems trafen sich zunaechst ein Jahr lang zur Lesefoerderung."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Persoenliche Mentorinnen und Mentoren helfen benachteiligten Jugendlichen.",
+          "isTrue": true
+        },
+        {
+          "text": "Nur jedes vierte Kind aus einer Arbeiterfamilie studiert.",
+          "isTrue": true
+        },
+        {
+          "text": "Nur jedes vierte Kind aus einer Akademikerfamilie studiert.",
+          "isTrue": false
+        },
+        {
+          "text": "Die Tandems trafen sich zunächst fünf Jahre lang zur Leseförderung.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s2-summarise",
+      "title": "DLF Kultur Studio 9: Auf der Suche nach dem Wir - Guter Streit, schlechter Streit",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2021/01/04/suche_nach_dem_wir_richtig_streiten_emotionen_und_drk_20210104_1736_5b580d10.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Essenz",
+            "statement": "Der Streit ist in der Demokratie essenziell."
+          },
+          {
+            "term": "verrohen",
+            "statement": "Gerade im Internet verrohen Debatten immer mehr."
+          },
+          {
+            "term": "Gesichtsverlust",
+            "statement": "Guter Streit ende mit einer Einigung ohne Gesichtsverlust."
+          },
+          {
+            "term": "ausloten",
+            "statement": "Staendig wird ausgelotet, was man noch sagen darf."
+          },
+          {
+            "term": "Konsens",
+            "statement": "Der Konflikt muss nicht zwangslaeufig zum Konsens fuehren."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Der Streit ist in der Demokratie essenziell.",
+          "isTrue": true
+        },
+        {
+          "text": "Gerade im Internet verrohen Debatten immer mehr.",
+          "isTrue": true
+        },
+        {
+          "text": "Gerade im Internet werden Debatten zunehmend sachlicher.",
+          "isTrue": false
+        },
+        {
+          "text": "Guter Streit endet dem Beitrag zufolge grundsätzlich mit einem Konsens um jeden Preis.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s3-agree",
+      "title": "DLF Kultur Im Gespraech: Besser streiten - Was macht einen guten Kompromiss aus?",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2021/10/16/richtig_streiten_was_macht_einen_guten_kompromiss_aus_drk_20211016_0905_d553f172.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Kompromiss",
+            "statement": "Ein guter Kompromiss ist kein fauler, sondern eine tragfaehige Einigung."
+          },
+          {
+            "term": "eskalieren",
+            "statement": "Zu oft eskalieren Konflikte, statt geloest zu werden."
+          },
+          {
+            "term": "Pokerface",
+            "statement": "Nach draußen dringen nur Floskeln, die Politiker tragen Pokerface."
+          },
+          {
+            "term": "Zusage",
+            "statement": "Eine vage Zusage ist noch keine verbindliche Vereinbarung."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Ein guter Kompromiss ist kein fauler, sondern eine tragfaehige Einigung.",
+          "isTrue": true
+        },
+        {
+          "text": "Zu oft eskalieren Konflikte, statt geloest zu werden.",
+          "isTrue": true
+        },
+        {
+          "text": "Ein guter Kompromiss ist in der Regel ein fauler Kompromiss.",
+          "isTrue": false
+        },
+        {
+          "text": "Eine vage Zusage gilt bereits als verbindliche Vereinbarung.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s4-challenge",
+      "title": "DLF Kultur Breitband: David Graeber - Viele Jobs sind sinnlos und ueberfluessig",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2019/12/28/bullshit_jobs_und_der_technologische_fortschritt_drk_20191228_1325_ddc395c0.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Bullshit-Job",
+            "statement": "Eine Arbeit, deren Existenz selbst der Mensch nicht rechtfertigen kann, der sie ausuebt."
+          },
+          {
+            "term": "Vordenker",
+            "statement": "Graeber gilt als Vordenker der Occupy-Bewegung."
+          },
+          {
+            "term": "Grundeinkommen",
+            "statement": "Er plaediert fuer die Einfuehrung des Grundeinkommens."
+          },
+          {
+            "term": "Lakai",
+            "statement": "\"Flunkies\" seien Lakaien, die nur da sind, damit andere sich besser fuehlen."
+          },
+          {
+            "term": "Flickschuster",
+            "statement": "\"Duct Tapers\" loesen Probleme, die es eigentlich gar nicht geben sollte."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Eine Arbeit, deren Existenz selbst der Mensch nicht rechtfertigen kann, der sie ausuebt.",
+          "isTrue": true
+        },
+        {
+          "text": "Graeber gilt als Vordenker der Occupy-Bewegung.",
+          "isTrue": true
+        },
+        {
+          "text": "Graeber gilt als Vordenker der Fridays-for-Future-Bewegung.",
+          "isTrue": false
+        },
+        {
+          "text": "Graeber plädiert gegen die Einführung des Grundeinkommens.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s4-present",
+      "title": "SWR Das Wissen: Femizide verhindern - Maennergewalt fruehzeitig erkennen und stoppen",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/femizide-verhindern-maennergewalt-fruehzeitig-erkennen-und-stoppen.b55.t54.mp3",
+      "sourceLabel": "SWR Kultur Das Wissen",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Femizid",
+            "statement": "Der Mord an einer Frau, die nicht den Vorstellungen des Taeters entspricht."
+          },
+          {
+            "term": "Gewaltprävention",
+            "statement": "Josephine Gabbert arbeitet in der Fachstelle Gewaltpraevention."
+          },
+          {
+            "term": "psycho-edukativ",
+            "statement": "Das Gruppenprogramm ist ein psycho-edukatives Trainingsprogramm."
+          },
+          {
+            "term": "Täterarbeit",
+            "statement": "Andreas ist Teilnehmer eines Taeterarbeit-Kurses."
+          },
+          {
+            "term": "sich ankündigen",
+            "statement": "Femizide kuendigen sich haeufig durch fruehere Gewalttaten an."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Der Mord an einer Frau, die nicht den Vorstellungen des Taeters entspricht.",
+          "isTrue": true
+        },
+        {
+          "text": "Josephine Gabbert arbeitet in der Fachstelle Gewaltpraevention.",
+          "isTrue": true
+        },
+        {
+          "text": "Femizide kündigen sich nach den Erkenntnissen der Fachstelle praktisch nie vorher an.",
+          "isTrue": false
+        },
+        {
+          "text": "Das Gruppenprogramm ist ein rein medizinisches Trainingsprogramm.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s5-revise",
+      "title": "DLF Kultur Lakonisch Elegant #40: Gutes Reden, schlechtes Reden - ein Talkshow-Talk",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2019/07/11/40_gutes_reden_schlechtes_reden_ein_talkshow_talk_drk_20190711_1800_1359d58c.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Trauerspiel",
+            "statement": "Fuer Arno Frank war die umstrittene Sendung ein Trauerspiel."
+          },
+          {
+            "term": "Blattkritik",
+            "statement": "Frank hat die Sendung in einer Blattkritik auseinandergenommen."
+          },
+          {
+            "term": "Format",
+            "statement": "Das Talk-Format liegt ihm am Herzen, muss aber juengere Zuschauer begeistern."
+          },
+          {
+            "term": "Erregung",
+            "statement": "Gute Debatten brauchen kluge Gedanken statt Erregung."
+          },
+          {
+            "term": "überholt",
+            "statement": "Ferda Ataman findet klassische Talkshows langweilig und ueberholt."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Fuer Arno Frank war die umstrittene Sendung ein Trauerspiel.",
+          "isTrue": true
+        },
+        {
+          "text": "Frank hat die Sendung in einer Blattkritik auseinandergenommen.",
+          "isTrue": true
+        },
+        {
+          "text": "Für Arno Frank war die umstrittene Sendung ein voller Erfolg.",
+          "isTrue": false
+        },
+        {
+          "text": "Ferda Ataman hält klassische Talkshows für zeitgemäß und unverzichtbar.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s6-specialist",
+      "title": "SWR Kultur · Umweltnews: Korallen als Fenster in die Klima-Vergangenheit",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/umweltnews/2326628.mp3",
+      "sourceLabel": "SWR Kultur (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Korallenbleiche",
+            "statement": "Hitzestress zerstoert die Symbiose der Koralle mit Mikroalgen; die Koralle stoesst die Algen ab und wird weiss."
+          },
+          {
+            "term": "Symbiose",
+            "statement": "Lebensgemeinschaft zum beiderseitigen Vorteil: Die Algen liefern Energie, die Koralle baut daraus ihr Kalkskelett."
+          },
+          {
+            "term": "Kalziumkarbonat",
+            "statement": "Aus dieser Verbindung baut die Riffkoralle ihr Skelett - deshalb sehen tote Korallen aus wie Steine."
+          },
+          {
+            "term": "Hitzetoleranz",
+            "statement": "Zieglers Team kultiviert Algenarten, die hoeheren Temperaturen standhalten, und setzt sie gebleichten Korallen ein."
+          },
+          {
+            "term": "Klimawandel",
+            "statement": "Ueber die Haelfte aller Korallenriffe ist schon verloren; die wichtigste Hilfe bleibt, ihn aufzuhalten."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Hitzestress zerstoert die Symbiose der Koralle mit Mikroalgen; die Koralle stoesst die Algen ab und wird weiss.",
+          "isTrue": true
+        },
+        {
+          "text": "Lebensgemeinschaft zum beiderseitigen Vorteil: Die Algen liefern Energie, die Koralle baut daraus ihr Kalkskelett.",
+          "isTrue": true
+        },
+        {
+          "text": "Bei Hitzestress stößt die Koralle ihr Kalkskelett ab und wird schwarz.",
+          "isTrue": false
+        },
+        {
+          "text": "Zieglers Team kultiviert Algenarten, die besonders niedrige Temperaturen vertragen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s6-retention",
+      "title": "SWR2 Wissen: Kommunalpolitiker – Demokratie gestalten, Frust und Hass aushalten",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swrkultur/wissen/sendungen/wissen/kommunalpolitiker-demokratie-gestalten-frust-und-hass-aushalten.mp3",
+      "sourceLabel": "SWR2 Wissen (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Kommunalpolitik",
+            "statement": "Politik direkt vor der eigenen Haustuer: Stadtraete entscheiden ueber Wohngebiete, Schulen, Baeder und Klimaschutz."
+          },
+          {
+            "term": "ehrenamtlich",
+            "statement": "Rund 60 Prozent der Buergermeister sind Freizeitpolitiker: Ratsitzungen nach dem Feierabend, ohne volle Bezuege."
+          },
+          {
+            "term": "Wahlbeteiligung",
+            "statement": "In NRW 2020 lag sie bei Kommunalwahlen bei knapp ueber 50 Prozent - deutlich unter Bundestagswahlen."
+          },
+          {
+            "term": "Mandat",
+            "statement": "In Koeln werden ueber 200 Mandate vergeben; selbst Neukirchen-Vluyn (27.000 Einwohner) waehlt einen Rat mit 38 Sitzen."
+          },
+          {
+            "term": "Rückendeckung",
+            "statement": "Kommunalpolitikerinnen berichten von Anfeindungen, auch koerperlicher Art; Engagement fuer Demokratie braucht Unterstuetzung."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Politik direkt vor der eigenen Haustuer: Stadtraete entscheiden ueber Wohngebiete, Schulen, Baeder und Klimaschutz.",
+          "isTrue": true
+        },
+        {
+          "text": "Rund 60 Prozent der Buergermeister sind Freizeitpolitiker: Ratsitzungen nach dem Feierabend, ohne volle Bezuege.",
+          "isTrue": true
+        },
+        {
+          "text": "Rund 60 Prozent der Bürgermeister sind hauptberuflich im Amt.",
+          "isTrue": false
+        },
+        {
+          "text": "In NRW lag die Wahlbeteiligung bei Kommunalwahlen 2020 deutlich über der von Bundestagswahlen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s6-checkpoint",
+      "title": "Deutschlandfunk Kultur: Holocaust und Erinnerungskultur – Muss unser Gedenken sich veraendern?",
+      "audioUrl": "https://ondemand-mp3.dradio.de/file/dradio/2021/04/01/enttabuisiert_den_vergleich_kommt_ein_neuer_drk_20210401_1815_5b5b3c09.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Erinnerungskultur",
+            "statement": "Die oeffentliche Praxis, wie eine Gesellschaft an historische Verbrechen erinnert - in Deutschland gepraegt durch den Holocaust."
+          },
+          {
+            "term": "multidirektionale Erinnerung",
+            "statement": "Michael Rothbergs Begriff: Erinnerungen an unterschiedliche Verbrechen koennen nebeneinander bestehen und sich gegenseitig beleuchten."
+          },
+          {
+            "term": "Historikerstreit",
+            "statement": "Der Streit der 1980er-Jahre um die Singularitaet des Holocaust; Mendel betont: damals ging es um die Geschichte selbst, heute um Erinnerungskultur."
+          },
+          {
+            "term": "enttabuisieren",
+            "statement": "Historiker fordern, den Vergleich des Holocaust mit anderen Grossverbrechen zu enttabuisieren - vergleichbar heisst nicht gleichzusetzen."
+          },
+          {
+            "term": "Verharmlosung",
+            "statement": "Vorwurf gegen Zimmerer und Rothberg; Mendel widerspricht: Vergleichung ohne Nivellierung ist keine Verharmlosung."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Die oeffentliche Praxis, wie eine Gesellschaft an historische Verbrechen erinnert - in Deutschland gepraegt durch den Holocaust.",
+          "isTrue": true
+        },
+        {
+          "text": "Michael Rothbergs Begriff: Erinnerungen an unterschiedliche Verbrechen koennen nebeneinander bestehen und sich gegenseitig beleuchten.",
+          "isTrue": true
+        },
+        {
+          "text": "Der Historikerstreit der 1980er-Jahre drehte sich nach Mendel bereits um die Erinnerungskultur.",
+          "isTrue": false
+        },
+        {
+          "text": "Historiker fordern, jeden Vergleich des Holocaust mit anderen Großverbrechen grundsätzlich zu unterbinden.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s6-general",
+      "title": "Deutschlandfunk Kultur: Studio 9 – Wissenschaft und Alltag im Gespraech",
+      "audioUrl": "https://download.deutschlandfunk.de/file/dradio/2025/04/30/tag_der_arbeit_wie_sich_die_arbeitswelt_durch_ki_veraendert_drk_20250430_0740_e13f32ed.mp3",
+      "sourceLabel": "Deutschlandfunk Kultur (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Arbeitssoziologie",
+            "statement": "Martin Kuhlmann erforscht am Soziologischen Forschungsinstitut Goettingen, wie sich Arbeit und Arbeitsformen veraendern."
+          },
+          {
+            "term": "Mitgestaltung",
+            "statement": "Beschaeftigte sollen Zeit und Freiraeume bekommen, um digitale Veraenderungen der Arbeitsprozesse aktiv mitzugestalten."
+          },
+          {
+            "term": "Betriebsrat",
+            "statement": "Betriebsraete und Gewerkschaften vertreten die Beschaeftigten, wenn neue Technologien eingefuehrt werden."
+          },
+          {
+            "term": "Fachkräftemangel",
+            "statement": "Immer mehr Stellen in Pflege, Verwaltung und Handel bleiben unbesetzt - ein zentrales Problem der Arbeitswelt."
+          },
+          {
+            "term": "oeffentliche Verwaltung",
+            "statement": "In der Verwaltung wird Digitalisierung zum Riesenthema; dort fehlt es oft an Personal und Zeit fuer Umgestaltung."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Martin Kuhlmann erforscht am Soziologischen Forschungsinstitut Goettingen, wie sich Arbeit und Arbeitsformen veraendern.",
+          "isTrue": true
+        },
+        {
+          "text": "Beschaeftigte sollen Zeit und Freiraeume bekommen, um digitale Veraenderungen der Arbeitsprozesse aktiv mitzugestalten.",
+          "isTrue": true
+        },
+        {
+          "text": "Martin Kuhlmann erforscht am Soziologischen Forschungsinstitut Göttingen die Geschichte der Industrialisierung.",
+          "isTrue": false
+        },
+        {
+          "text": "Immer weniger Stellen in Pflege, Verwaltung und Handel bleiben unbesetzt.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "s2-psy-attention",
+      "title": "SWR2 Wissen: Zerstreut, abgelenkt, unaufmerksam – Verlieren wir die Faehigkeit zur Konzentration?",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20230302-zerstreut-abgelenkt-unaufmerksam-verlieren-wir-die-faehigkeit-zur-konzentration-neu.m.mp3",
+      "sourceLabel": "SWR2 Wissen (authentisch)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Aufmerksamkeit",
+            "statement": "Ohne sie geht nichts: Gedaechtnis einspeichern, abrufen und Sprache produzieren brauchen Aufmerksamkeit - und sie wird auf die Probe gestellt."
+          },
+          {
+            "term": "Reizfilterung",
+            "statement": "Der Lärm ist das Paradebeispiel einer schwer auszublendenden Informationsquelle; Selektion erzwingt Konzentration."
+          },
+          {
+            "term": "Smartphone-Distraction",
+            "statement": "Eine konstante Ablenkung in der Hosentasche - selbst Nadja Weber schafft es nicht, beim Fernsehen abzuschalten."
+          },
+          {
+            "term": "Arbeitsgedächtnis",
+            "statement": "Mehrfachbelastung im dichteren Arbeitsleben geht zu Lasten der Aufmerksamkeitsleistung."
+          },
+          {
+            "term": "Konzentrationstechnik",
+            "statement": "Der Beitrag praesentiert Strategien gegen Zerstreuung statt Machtlosigkeit gegenueber den Reizen."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Ohne sie geht nichts: Gedaechtnis einspeichern, abrufen und Sprache produzieren brauchen Aufmerksamkeit - und sie wird auf die Probe gestellt.",
+          "isTrue": true
+        },
+        {
+          "text": "Der Lärm ist das Paradebeispiel einer schwer auszublendenden Informationsquelle; Selektion erzwingt Konzentration.",
+          "isTrue": true
+        },
+        {
+          "text": "Gedächtnisleistungen und Sprachproduktion kommen ohne Aufmerksamkeit aus.",
+          "isTrue": false
+        },
+        {
+          "text": "Der Beitrag erklärt Zerstreuung für unvermeidlich und verzichtet auf Gegenstrategien.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-01",
+      "title": "SWR2 Wissen: Unternehmensgründungen an Unis – Vom Geistesblitz zur Geschäftsidee",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swrkultur/wissen/sendungen/wissen/unternehmensgruendungen-an-unis-vom-geistesblitz-zur-geschaeftsidee.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Wissenstransfer",
+            "statement": "Wissens- und Innovations-Transfer durch Gründung – das möchte YES anschieben."
+          },
+          {
+            "term": "Gründungsidee",
+            "statement": "Seine Gründungsidee sei aber noch eher vage, sagt der Chemiker."
+          },
+          {
+            "term": "marktfähig",
+            "statement": "Es gelingt aber zu selten, wissenschaftliche Erkenntnisse in marktfähige Produkte oder Dienstleistungen zu verwandeln."
+          },
+          {
+            "term": "Kulturwandel",
+            "statement": "Es braucht einen gesellschaftlichen Kulturwandel in Deutschland."
+          },
+          {
+            "term": "gerben",
+            "statement": "Inhaltsstoffe, die eigentlich theoretisch die Eigenschaft haben, Leder zu gerben."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Wissens- und Innovations-Transfer durch Gründung – das möchte YES anschieben.",
+          "isTrue": true
+        },
+        {
+          "text": "Seine Gründungsidee sei aber noch eher vage, sagt der Chemiker.",
+          "isTrue": true
+        },
+        {
+          "text": "Seine Gründungsidee sei bereits vollständig ausgereift, sagt der Chemiker.",
+          "isTrue": false
+        },
+        {
+          "text": "Es gelingt regelmäßig, wissenschaftliche Erkenntnisse in marktfähige Produkte zu verwandeln.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-02",
+      "title": "SWR2 Wissen: Mehr Grün! Wie Bäume Stadtklima und Lebensqualität verbessern",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/mehr-gruen-wie-baeume-stadtklima-und-lebensqualitaet-verbessern.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Stadtklima",
+            "statement": "Mehr Grün! – Wie Bäume Stadtklima und Lebensqualität verbessern."
+          },
+          {
+            "term": "Saftfluss",
+            "statement": "Wir haben einmal diesen Saftfluss-Sensor, der den Wassertransport von den Wurzeln in die Blätter bei Bäumen misst."
+          },
+          {
+            "term": "Trockenstress",
+            "statement": "Wie viele Liter zieht der Baum bei Trockenstress aus dem Boden?"
+          },
+          {
+            "term": "Feinwurzel",
+            "statement": "Und schauen dann mit Kameras, wie viele Feinwurzeln der Baum bildet."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Mehr Grün! – Wie Bäume Stadtklima und Lebensqualität verbessern.",
+          "isTrue": true
+        },
+        {
+          "text": "Wir haben einmal diesen Saftfluss-Sensor, der den Wassertransport von den Wurzeln in die Blätter bei Bäumen misst.",
+          "isTrue": true
+        },
+        {
+          "text": "Der Saftfluss-Sensor misst den Wassertransport von den Blättern zu den Wurzeln.",
+          "isTrue": false
+        },
+        {
+          "text": "Mit Kameras wird gezählt, wie viele Blätter der Baum im Herbst verliert.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-03",
+      "title": "SWR2 Wissen: Der Philosoph Martin Heidegger – Wie Technik uns entfremdet",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/der-philosoph-martin-heidegger-wie-technik-uns-entfremdet.b78.t54.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Entfremdung",
+            "statement": "Seine Warnung gilt nicht dem Atomkrieg, sondern einer schleichenden Entfremdung im technischen Zeitalter."
+          },
+          {
+            "term": "Subjektphilosophie",
+            "statement": "Der erste große Einfluss war das Buch „Sein und Zeit“, wo er den Versuch unternommen hat, mit der Subjektphilosophie zu brechen."
+          },
+          {
+            "term": "Ge-stell",
+            "statement": "Technik als etwas, was uns nicht gegenübersteht, sondern in dem wir ein Teil sind."
+          },
+          {
+            "term": "Bestand",
+            "statement": "Wer in der Haltung des Gestells lebt, sieht die Welt nur noch als Bestand."
+          },
+          {
+            "term": "umstritten",
+            "statement": "Ein einflussreicher, aber umstrittener Denker des 20. Jahrhunderts."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Seine Warnung gilt nicht dem Atomkrieg, sondern einer schleichenden Entfremdung im technischen Zeitalter.",
+          "isTrue": true
+        },
+        {
+          "text": "Der erste große Einfluss war das Buch „Sein und Zeit“, wo er den Versuch unternommen hat, mit der Subjektphilosophie zu brechen.",
+          "isTrue": true
+        },
+        {
+          "text": "Heideggers Warnung gilt vor allem dem Atomkrieg.",
+          "isTrue": false
+        },
+        {
+          "text": "Mit „Sein und Zeit“ hat er die Subjektphilosophie ausdrücklich fortgesetzt.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-04",
+      "title": "SWR2 Wissen: Logisches Denken ohne Menschen – KI in der Mathematik",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/logisches-denken-ohne-menschen-ki-in-der-mathematik.b78.t54.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Vermutung",
+            "statement": "Eine KI hat eine mathematische Vermutung bewiesen oder widerlegt, an der sich Menschen jahrzehntelang die Zähne ausgebissen hatten."
+          },
+          {
+            "term": "Mathematikolympiade",
+            "statement": "Sie lösten alle Aufgaben der Mathematikolympiade."
+          },
+          {
+            "term": "Forschungsfront",
+            "statement": "Und nun lösen sie mathematische Rätsel an der vordersten Forschungsfront."
+          },
+          {
+            "term": "Krise",
+            "statement": "Die Mathematik befindet sich in der größten Krise seit 100 Jahren."
+          },
+          {
+            "term": "überflügeln",
+            "statement": "Wird die KI die Mathematikerinnen und Mathematiker bald komplett überflügeln?"
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Eine KI hat eine mathematische Vermutung bewiesen oder widerlegt, an der sich Menschen jahrzehntelang die Zähne ausgebissen hatten.",
+          "isTrue": true
+        },
+        {
+          "text": "Sie lösten alle Aufgaben der Mathematikolympiade.",
+          "isTrue": true
+        },
+        {
+          "text": "Die KI scheiterte an sämtlichen Aufgaben der Mathematikolympiade.",
+          "isTrue": false
+        },
+        {
+          "text": "Die Mathematik befindet sich im besten Zustand seit 100 Jahren.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-05",
+      "title": "SWR2 Wissen: Live-Musik – Warum Konzerte unersetzlich bleiben",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/live-musik-warum-konzerte-unersetzlich-bleiben.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Tournee",
+            "statement": "Die Eras Tour von Taylor Swift war eine Tournee der Superlative."
+          },
+          {
+            "term": "Streamingdienst",
+            "statement": "Trotz Spotify und anderen Streamingdiensten: Live lebt."
+          },
+          {
+            "term": "Hautwiderstand",
+            "statement": "Körperdaten wie Herzschlag oder Hautwiderstand von bis zu 100 Personen gleichzeitig aufgezeichnet werden."
+          },
+          {
+            "term": "Zielgruppe",
+            "statement": "Kann man mit neuen Konzertformen vielleicht neue Zielgruppen erreichen?"
+          },
+          {
+            "term": "Kammermusiksaal",
+            "statement": "Ein kleiner Kammermusiksaal mit 42 Sitzplätzen."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Die Eras Tour von Taylor Swift war eine Tournee der Superlative.",
+          "isTrue": true
+        },
+        {
+          "text": "Trotz Spotify und anderen Streamingdiensten: Live lebt.",
+          "isTrue": true
+        },
+        {
+          "text": "Wegen Spotify und anderer Streamingdienste besucht kaum noch jemand Konzerte.",
+          "isTrue": false
+        },
+        {
+          "text": "Im kleinen Kammermusiksaal stehen 420 Sitzplätze zur Verfügung.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-06",
+      "title": "SWR Kultur Das Wissen: Psychologische Sicherheit im Job – Gut und gerne arbeiten",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/psychologische-sicherheit-im-job-gut-und-gerne-arbeiten-das-wissen.b78.t54.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "psychologische Sicherheit",
+            "statement": "Psychologische Sicherheit beschreibt die gemeinsame Überzeugung in einem Team."
+          },
+          {
+            "term": "Fehler zugeben",
+            "statement": "Dass man Fehler zugeben kann, Kritik äußern kann oder auch neue Ideen einbringen kann."
+          },
+          {
+            "term": "Krankenstand",
+            "statement": "Das ist mit Blick auf den Krankenstand wichtig."
+          },
+          {
+            "term": "Fragebogen",
+            "statement": "Mit diesem können Forschende die psychologische Sicherheit eines Teams messen."
+          },
+          {
+            "term": "Unternehmenskultur",
+            "statement": "Standardwerk für Organisationen, die eine neue Unternehmenskultur etablieren wollen."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Psychologische Sicherheit beschreibt die gemeinsame Überzeugung in einem Team.",
+          "isTrue": true
+        },
+        {
+          "text": "Dass man Fehler zugeben kann, Kritik äußern kann oder auch neue Ideen einbringen kann.",
+          "isTrue": true
+        },
+        {
+          "text": "Psychologische Sicherheit beschreibt die Leistungsfähigkeit einzelner Führungskräfte.",
+          "isTrue": false
+        },
+        {
+          "text": "Mit dem Fragebogen lässt sich der Krankenstand eines Teams direkt messen.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-07",
+      "title": "SWR Kultur Das Wissen: Mentale Stärke – Was wir vom Profisport lernen können",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/mentale-staerke-was-wir-vom-profi-sport-lernen-koennen.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Durchhaltevermögen",
+            "statement": "Genauso wie Disziplin und Durchhaltevermögen."
+          },
+          {
+            "term": "Widerstandsfähigkeit",
+            "statement": "Die Teilnehmenden hier wollen mehr über Widerstandsfähigkeit erfahren."
+          },
+          {
+            "term": "Resilienz",
+            "statement": "Einen Tag geplant, der Input geben soll zum Thema Resilienz."
+          },
+          {
+            "term": "visualisieren",
+            "statement": "Bilder im Kopf erzeugen; etwas visualisieren, worauf wir hinarbeiten."
+          },
+          {
+            "term": "Tiefpunkt",
+            "statement": "Mit dem Höhepunkt seiner Karriere beginnt sein persönlicher Tiefpunkt."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Genauso wie Disziplin und Durchhaltevermögen.",
+          "isTrue": true
+        },
+        {
+          "text": "Die Teilnehmenden hier wollen mehr über Widerstandsfähigkeit erfahren.",
+          "isTrue": true
+        },
+        {
+          "text": "Mit dem Tiefpunkt seiner Karriere beginnt ihr größter Höhepunkt.",
+          "isTrue": false
+        },
+        {
+          "text": "Die Teilnehmenden wollen vor allem weniger über Widerstandsfähigkeit erfahren.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-08",
+      "title": "SWR Kultur Das Wissen: Echte Pausen – Warum Abschalten für unser Gehirn so wichtig ist",
+      "audioUrl": "https://swr-pd.ard-mcdn.de/swr/swrkultur/wissen/sendungen/wissen/echte-pausen-warum-abschalten-fuer-unser-gehirn-so-wichtig-ist.b78.t54.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Arbeitsintensität",
+            "statement": "Hohe Arbeitsintensität ist ein recht guter Prädiktor für den Ausfall von Pausen."
+          },
+          {
+            "term": "Mikropause",
+            "statement": "Derzeit rücken sogenannte Mikropausen in den Fokus der Forschung."
+          },
+          {
+            "term": "abschalten",
+            "statement": "Wir können am Abend schlechter abschalten von der Arbeit."
+          },
+          {
+            "term": "Arbeitsunfähigkeit",
+            "statement": "Psychische Erkrankungen gehören zu den häufigsten Ursachen für Arbeitsunfähigkeit."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Hohe Arbeitsintensität ist ein recht guter Prädiktor für den Ausfall von Pausen.",
+          "isTrue": true
+        },
+        {
+          "text": "Derzeit rücken sogenannte Mikropausen in den Fokus der Forschung.",
+          "isTrue": true
+        },
+        {
+          "text": "Hohe Arbeitsintensität gilt als guter Prädiktor für regelmäßige Pausen.",
+          "isTrue": false
+        },
+        {
+          "text": "Mikropausen gelten in der Forschung derzeit als überholt.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-09",
+      "title": "SWR Kultur Das Wissen: Zurück ins Büro – was vom Homeoffice bleibt",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swrkultur/wissen/sendungen/wissen/das-wissen-20240629-zurueck-ins-buero-was-vom-homeoffice-bleibt.m.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Anwesenheitspflicht",
+            "statement": "Es gibt schon zwei Anwesenheits-Pflichttage."
+          },
+          {
+            "term": "hybrides Arbeiten",
+            "statement": "Der Trend geht zum hybriden Arbeiten, teils von zu Hause, teils im Büro."
+          },
+          {
+            "term": "Belegschaft",
+            "statement": "Zwei Drittel würden ihre Belegschaft gerne wieder fünf Tage im Büro sehen."
+          },
+          {
+            "term": "Stichprobe",
+            "statement": "Das Future of Work Lab befragt regelmäßig eine repräsentative Stichprobe."
+          },
+          {
+            "term": "Betriebsklima",
+            "statement": "Die Neuen können kaum das Betriebsklima erschnuppern."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Es gibt schon zwei Anwesenheits-Pflichttage.",
+          "isTrue": true
+        },
+        {
+          "text": "Der Trend geht zum hybriden Arbeiten, teils von zu Hause, teils im Büro.",
+          "isTrue": true
+        },
+        {
+          "text": "Der Trend geht klar zur vollständigen Rückkehr ins Büro an fünf Tagen pro Woche.",
+          "isTrue": false
+        },
+        {
+          "text": "Das Future of Work Lab befragt ausschließlich Vorstände großer Konzerne.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "unitId": "c1x-exp-10",
+      "title": "SWR Kultur Das Wissen (Jan. 2023, historische Daten): Fachkräfte verzweifelt gesucht – Was hilft gegen die Personalnot?",
+      "audioUrl": "https://pdodswr-a.akamaihd.net/swr/swr2/wissen/sendungen/wissen/swr2wissen-20230128-fachkraefte-verzweifelt-gesucht-was-gegen-die-personalnot-hilft.m.mp3",
+      "sourceLabel": "SWR Kultur (Das Wissen)",
+      "zuordnung": {
+        "instructionDe": "Sie hören den Beitrag zweimal. Ordnen Sie jede Aussage dem passenden Begriff zu; jeder Begriff passt genau einmal.",
+        "items": [
+          {
+            "term": "Fachkräftemangel",
+            "statement": "Wir haben einen Fachkräftemangel nahezu in allen Branchen."
+          },
+          {
+            "term": "Ausbildungsplatz",
+            "statement": "Keine einzige Bewerbung für einen Ausbildungsplatz bekommen."
+          },
+          {
+            "term": "Verdienstausfall",
+            "statement": "Der Verdienstausfall summiert sich auf mehr als 80 Milliarden Euro."
+          }
+        ]
+      },
+      "statements": [
+        {
+          "text": "Wir haben einen Fachkräftemangel nahezu in allen Branchen.",
+          "isTrue": true
+        },
+        {
+          "text": "Keine einzige Bewerbung für einen Ausbildungsplatz bekommen.",
+          "isTrue": true
+        },
+        {
+          "text": "Den Fachkräftemangel gibt es nur noch in wenigen Branchen.",
+          "isTrue": false
+        },
+        {
+          "text": "Der Verdienstausfall summiert sich auf knapp acht Milliarden Euro.",
+          "isTrue": false
+        }
+      ]
+    }
+  ]
+}

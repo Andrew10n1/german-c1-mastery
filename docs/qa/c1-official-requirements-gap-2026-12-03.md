@@ -70,13 +70,16 @@ of interruptions.
   per parent scope (G2 covered T1 only).
 
 ### FIXABLE — proposals with exact targets (not applied in this pass)
-- G3 Hören has no exam-format task types in regular training. Official Hören uses
-  matching (statements → items) and stimmt/stimmt-nicht-stimmt/nicht gesagt at
-  authentic tempo, texts heard once (T1/T3) or twice (T2/T4). The app trains listening
-  via episodes/missions and reconstructs gaps (ListeningReconstructionEngine); the
-  exam simulation's ListeningProbes are the only MC-after-audio tasks. Proposal: add a
-  "Hörverstehen-Prüfungsformat" generator producing 6-item matching sets from the
-  existing 46 listening episodes (transcripts exist), marked as simulation.
+- G3 Hören exam-format tasks — FIXED 3 Dec 2026. New bank
+  app/src/main/assets/c1_hoeren_pruefungsformat_bank.json: for each of the 30 listening
+  episodes with verifiable key-term glossaries a Zuordnung set (3-5 statements → terms,
+  verbatim glosses, correct by construction) plus 4 stimmt/stimmt-nicht statements
+  (2 verbatim glosses, 2 authored counter-claims). 16 of 46 episodes have degenerate
+  source glossaries (single-letter terms) and are honestly excluded in excludedUnitIds
+  until their source content is enriched. Loader HoerenPruefungsformatLoader (data-app)
+  + HoerenPruefungsformatBankIntegrityTest (structure, honesty label, coverage ==
+  usable-source episodes, verbatim traceability, loader round-trip). Labelled format
+  simulation, not original exam material.
 - G4 Lesen Teil-1 format — FIXED 3 Dec 2026. New bank
   app/src/main/assets/c1_lesen_lueckentext_bank.json: 32 authored Lückentext-MC items
   (2 per curated passage, all 16 passages covered), gapping tested C1 features
