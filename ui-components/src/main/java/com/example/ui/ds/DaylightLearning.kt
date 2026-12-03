@@ -105,9 +105,7 @@ fun DaylightExerciseCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
-            .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
-            .padding(20.dp)
+            .padding(vertical = 8.dp)
             .testTag("daylight_exercise_card"),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -241,9 +239,9 @@ fun daylightIvoryCardPalette(base: com.example.ui.theme.VibePalette): com.exampl
     // 3 Dec 2026 Berlin, Instinct: despite the name this is now the DARK card palette (Night glass, ivory text,
     // ember action) so session cards match the rest of the app. No light slabs.
     isDark = true,
-    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
-    elevatedSurface = DaylightColors.Ivory.copy(alpha = 0.08f),
-    imprintStageBg = DaylightColors.Night.copy(alpha = 0.38f),
+    cardSurface = Color.Transparent,
+    elevatedSurface = DaylightColors.Ivory.copy(alpha = 0.06f),
+    imprintStageBg = Color.Transparent,
     imprintStageSurface = DaylightColors.Ivory.copy(alpha = 0.08f),
     imprintStageText = DaylightColors.Ivory,
     imprintStageSubtext = DaylightColors.Ivory.copy(alpha = 0.72f),

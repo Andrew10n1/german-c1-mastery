@@ -63,30 +63,24 @@ fun VocabWordCards(
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(DaylightColors.Night.copy(alpha = 0.38f))
-                .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
                 .clickable { onSpeak(word.phrase) }
-                .padding(24.dp)
-                .heightIn(min = 220.dp)
+                .padding(vertical = 8.dp)
                 .testTag("vocab_word_card"),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(DaylightSkill.LESEN.color))
-                Text("${word.source.uppercase()} · ${i + 1} VON ${words.size}", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.72f))
-            }
+            WordScene(seed = word.phrase, modifier = Modifier.fillMaxWidth().height(230.dp))
             Text(
                 word.phrase,
-                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 30.sp, lineHeight = 36.sp, color = DaylightColors.Ivory)
+                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 40.sp, lineHeight = 46.sp, color = DaylightColors.Ivory, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             )
             if (word.gloss != null) {
                 Text(
                     word.gloss,
-                    style = TextStyle(fontFamily = InterDaylightFamily, fontSize = 16.sp, lineHeight = 22.sp, color = DaylightColors.Ivory.copy(alpha = 0.78f))
+                    maxLines = 1,
+                    style = TextStyle(fontFamily = InterDaylightFamily, fontSize = 16.sp, color = DaylightColors.Ivory.copy(alpha = 0.7f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 )
             }
-            Text("Antippen zum Anhören", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.6f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             words.forEachIndexed { k, _ ->
@@ -106,5 +100,39 @@ fun VocabWordCards(
                 modifier = Modifier.weight(1.4f).heightIn(min = 48.dp).testTag("vocab_next")
             ) { Text("Nächstes Wort") }
         }
+    }
+}
+
+/**
+ * Abstract drawn scene per word (Lane J, 3 Dec 2026 Berlin, Instinct): a sun disc on a horizon with
+ * layered hills and a few stars, seeded by the word so each card looks different. Ember and ivory only.
+ */
+@Composable
+private fun WordScene(seed: String, modifier: Modifier = Modifier) {
+    val h = seed.hashCode()
+    val sunX = 0.25f + ((h and 0xFF) / 255f) * 0.5f
+    val sunY = 0.30f + (((h shr 8) and 0xFF) / 255f) * 0.18f
+    val hill = 0.62f + (((h shr 16) and 0x3F) / 63f) * 0.12f
+    val ember = DaylightColors.Ember
+    val ivory = DaylightColors.Ivory
+    androidx.compose.foundation.Canvas(modifier.testTag("word_scene")) {
+        val w = size.width; val ht = size.height
+        val sun = androidx.compose.ui.geometry.Offset(w * sunX, ht * sunY)
+        drawCircle(ember.copy(alpha = 0.18f), radius = ht * 0.34f, center = sun)
+        drawCircle(ember, radius = ht * 0.17f, center = sun)
+        repeat(7) { i ->
+            val sx = w * (((h shr (i + 3)) and 0x7F) / 127f)
+            val sy = ht * (0.06f + (((h shr (i + 9)) and 0x3F) / 63f) * 0.3f)
+            drawCircle(ivory.copy(alpha = 0.6f), radius = 2.dp.toPx(), center = androidx.compose.ui.geometry.Offset(sx, sy))
+        }
+        val far = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f, ht * (hill - 0.04f)); quadraticBezierTo(w * 0.3f, ht * (hill - 0.2f), w * 0.6f, ht * (hill - 0.05f)); quadraticBezierTo(w * 0.85f, ht * (hill + 0.05f), w, ht * (hill - 0.08f)); lineTo(w, ht); lineTo(0f, ht); close()
+        }
+        drawPath(far, ivory.copy(alpha = 0.14f))
+        val near = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f, ht * (hill + 0.12f)); quadraticBezierTo(w * 0.35f, ht * (hill - 0.02f), w * 0.7f, ht * (hill + 0.14f)); quadraticBezierTo(w * 0.88f, ht * (hill + 0.2f), w, ht * (hill + 0.1f)); lineTo(w, ht); lineTo(0f, ht); close()
+        }
+        drawPath(near, ivory.copy(alpha = 0.3f))
+        drawLine(ivory.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, ht - 1.dp.toPx()), androidx.compose.ui.geometry.Offset(w, ht - 1.dp.toPx()), strokeWidth = 1.dp.toPx())
     }
 }

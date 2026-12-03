@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,26 +85,13 @@ fun UnitVisualLearningExperience(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(ivory.visualStyle.cardRadiusDp.dp),
-            color = ivory.cardSurface,
-            border = BorderStroke(1.dp, ivory.borderStroke)
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = when (stage) { 0 -> "Idee"; 1 -> "Vergleich"; else -> "Abruf" },
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = ivory.textPrimary
-                )
-                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary)
-                if (stage == 0) {
-                    if (steps.isNotEmpty()) {
-                        Text("Idee ${stepIndex.coerceIn(0, steps.lastIndex) + 1} von ${steps.size}", style = MaterialTheme.typography.bodySmall, color = ivory.textSecondary)
-                    }
-                }
-            }
-        }
+        Text(
+            text = when (stage) { 0 -> deck.modelTitle; 1 -> "Vergleich"; else -> "Abruf" },
+            style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
+            color = ivory.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
 
         when (stage) {
             0 -> {
@@ -327,8 +315,8 @@ private fun ContextComparison(
                         .weight(1f)
                         .heightIn(min = 190.dp)
                         .clip(tileShape)
-                        .background(if (lit) ember.copy(alpha = 0.16f) else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.38f))
-                        .border(if (picked) 2.dp else 1.dp, if (picked) ember else ivoryC.copy(alpha = 0.22f), tileShape)
+                        .background(if (lit) ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
+                        .border(if (picked) 2.dp else 1.dp, if (picked) ember else ivoryC.copy(alpha = 0.14f), tileShape)
                         .clickable { onChoose(i) }
                         .padding(16.dp)
                         .testTag("visual_comparison_$i"),
@@ -384,13 +372,8 @@ private fun ConceptStage(
     ivory: com.example.ui.theme.VibePalette
 ) {
     val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
-    Surface(
-        modifier = Modifier.fillMaxWidth().testTag("concept_stage"),
-        shape = RoundedCornerShape(ivory.visualStyle.cardRadiusDp.dp),
-        color = ivory.cardSurface,
-        border = BorderStroke(1.dp, ivory.borderStroke)
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+    Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(total) { i ->
                     androidx.compose.foundation.layout.Box(
@@ -406,12 +389,12 @@ private fun ConceptStage(
                 highlightIndex = highlightIndex,
                 accent = com.example.ui.ds.DaylightColors.Ember,
                 ink = com.example.ui.ds.DaylightColors.Ivory,
-                height = 280.dp
+                height = 340.dp
             )
             if (focus.isNotBlank()) {
-                Text(focus, style = MaterialTheme.typography.headlineSmall.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
-            Text(step.caption, style = MaterialTheme.typography.bodyLarge, color = ivory.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(step.caption, style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

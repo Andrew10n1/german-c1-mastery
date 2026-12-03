@@ -32,9 +32,7 @@ fun IvoryCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
             modifier = modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(DaylightColors.Night.copy(alpha = 0.38f))
-                .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
-                .padding(20.dp),
+                .padding(vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             content = content
         )
