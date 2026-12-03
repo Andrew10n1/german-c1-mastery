@@ -757,7 +757,8 @@ private fun FortschrittHero(
         DrawnGlowField(
             modifier = Modifier.matchParentSize().haze(hazeState),
             glowX = 0.78f,
-            glowY = 0.22f
+            glowY = 0.22f,
+            transparentTop = true
         )
         Text(
             text = "FORTSCHRITT",
