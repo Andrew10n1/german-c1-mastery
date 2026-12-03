@@ -15,6 +15,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -33,6 +35,11 @@ import com.example.ui.ds.DsSegmentedControl
 import com.example.ui.ds.DsToggle
 import com.example.ui.ds.PaletteB
 import com.example.ui.icons.AppIcon
+import androidx.compose.ui.test.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.performSemanticsAction
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -147,6 +154,44 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         }
         settle()
         shot("lane_l_sprechen")
+    }
+
+    /**
+     * Day-mode A/B for the owner's decision (Main, 3 Dec 2026, 6:07 PM): the REAL
+     * Register-Leiter screen (Tageslicht) with (A) the current cream/ink
+     * DaylightPrimaryButton and (B) the new violet/blue DsCta on the same surface.
+     * Uses the quiz state so a primary button sits above the fold.
+     */
+    private fun driveToQuizButton() {
+        compose.setContent {
+            GermanC1Theme {
+                RegisterLeiterScreen(onBack = {})
+            }
+        }
+        settle()
+        compose.onNodeWithTag("register-start-quiz").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(700)
+        compose.waitForIdle()
+        val optionMatcher = SemanticsMatcher("register-option prefix") {
+            (it.config.getOrNull(SemanticsProperties.TestTag) ?: "").startsWith("register-option-")
+        }
+        compose.onAllNodes(optionMatcher)[0].performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.waitForIdle()
+        compose.onNodeWithTag("register-next").assertExists()
+    }
+
+    @Test
+    fun daylightButtonsAB() {
+        daylightPrimaryButtonABRenderer = null
+        driveToQuizButton()
+        shot("lane_l_daylight_buttons_A")
+        daylightPrimaryButtonABRenderer = { text, onClick, modifier, enabled, tag ->
+            com.example.ui.ds.DsCta(text = text, onClick = onClick, modifier = modifier, enabled = enabled, tag = tag)
+        }
+        driveToQuizButton()
+        shot("lane_l_daylight_buttons_B")
+        daylightPrimaryButtonABRenderer = null
     }
 
     @Test

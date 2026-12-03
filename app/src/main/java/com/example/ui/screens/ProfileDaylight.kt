@@ -310,6 +310,13 @@ internal fun DaylightSectionHeader(
 }
 
 /**
+ * 3 Dec 2026 (Instinct, lane L): A/B render seam for the day-mode button decision.
+ * Null in production. The lane-L shot test installs a DsButton-family renderer to
+ * produce variant B on the real screen. REMOVE once the owner picks a look.
+ */
+internal var daylightPrimaryButtonABRenderer: (@Composable (text: String, onClick: () -> Unit, modifier: Modifier, enabled: Boolean, testTag: String?) -> Unit)? = null
+
+/**
  * Tageslicht primary button: Cream pill, Ink Inter Bold 16sp, 56dp.
  * Drop-in for DsGlowButton in Night screens; [mood] and [icon] are accepted
  * for call-site compatibility and ignored (one accent: Cream).
@@ -324,6 +331,11 @@ internal fun DaylightPrimaryButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
+    val ab = daylightPrimaryButtonABRenderer
+    if (ab != null) {
+        ab(text, onClick, modifier, enabled, testTag)
+        return
+    }
     // Lane J (3 Dec 2026 Berlin, Instinct): inside the flat session the primary button is ember on charcoal.
     val flat = com.example.ui.ds.LocalFlatCards.current
     Box(
