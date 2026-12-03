@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,6 +27,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
  * Navigation stays on the article's own host; anything else is ignored, so
  * the reader never becomes a general browser. HTTPS only.
  */
+/**
+ * 3 Dec 2026 (Instinct): switch for the embedded WebView. Always on in the app.
+ * Unit tests turn it off: a real WebView.loadUrl on a Robolectric main looper
+ * starts asynchronous page loading that keeps Compose non-idle intermittently
+ * (ArticleReaderInteractionTest failedState_* shard hangs).
+ */
+val LocalInAppWebArticleEnabled = staticCompositionLocalOf { true }
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun InAppWebArticle(
@@ -36,6 +45,7 @@ fun InAppWebArticle(
     val uri = remember(url) { Uri.parse(url) }
     val host = uri.host?.lowercase().orEmpty()
     if (uri.scheme != "https" || host.isEmpty()) return
+    if (!LocalInAppWebArticleEnabled.current) return
     fun sameSite(h: String?): Boolean {
         val x = h?.lowercase() ?: return false
         val root = host.removePrefix("www.")
