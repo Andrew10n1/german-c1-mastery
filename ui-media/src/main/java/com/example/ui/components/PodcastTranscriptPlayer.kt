@@ -61,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -2089,7 +2090,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.goldAccent
+    val accent = MaterialTheme.colorScheme.primary
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
         modifier = modifier
@@ -2097,15 +2098,15 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        palette.goldAccent.copy(alpha = if (palette.isDark) 0.30f else 0.18f),
-                        palette.heroSecondaryAccent.copy(alpha = 0.08f),
-                        palette.cardSurface
+                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
+                        Color(0xFF0B0B0D),
+                        Color(0xFF0B0B0D)
                     )
                 )
             )
             .auroraWash(
                 base = palette.imprintStageBg,
-                accent = palette.goldAccent,
+                accent = MaterialTheme.colorScheme.primary,
                 accentAlpha = 0.16f,
                 fillBase = false
             )
