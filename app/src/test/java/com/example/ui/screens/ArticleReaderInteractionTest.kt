@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.CompositionLocalProvider
+import com.example.ui.components.LocalInAppWebArticleEnabled
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
@@ -154,6 +155,7 @@ class ArticleReaderInteractionTest {
             renderArgs = androidx.compose.runtime.mutableStateOf(args)
             val current = renderArgs!!
             compose.setContent {
+                CompositionLocalProvider(LocalInAppWebArticleEnabled provides false) {
                 GermanC1Theme {
                     androidx.compose.runtime.key(generation.intValue) {
                         val a = current.value
@@ -175,6 +177,7 @@ class ArticleReaderInteractionTest {
                             )
                         }
                     }
+                }
                 }
             }
         }
