@@ -192,7 +192,9 @@ fun HeuteFocusPanel(
     mixLabel: String,
     modifier: Modifier = Modifier
 ) {
-    val focus = focusLine?.trim().orEmpty()
+    // The engine's focus text can carry its own "Fokus heute:" prefix; the
+    // kicker says that, so the headline drops it.
+    val focus = focusLine?.trim()?.removePrefix("Fokus heute:")?.trim().orEmpty()
     if (focus.isEmpty() && mixLabel.isBlank()) return
     val b = PaletteB
     val fields = mixLabel.split("·").map { it.trim() }.filter { it.isNotEmpty() }
@@ -214,7 +216,7 @@ fun HeuteFocusPanel(
             .testTag("heute_personalisation_strip"),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("DEIN MIX", style = DaylightLabel, color = b.AccentVioletLight)
+        Text("DEIN FOKUS HEUTE", style = DaylightLabel, color = b.AccentVioletLight)
         if (focus.isNotEmpty()) {
             Text(focus, style = daylightSerif(26.sp), color = b.TextPrimary)
         }
