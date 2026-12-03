@@ -163,7 +163,11 @@ data class C1SpeakingPromptSpec(
     val contextBrief: String,
     val difficultyLevel: String,
     val phoneticFocusWords: List<PhoneticFocusWord>,
-    val audioPromptSpeed: Float
+    val audioPromptSpeed: Float,
+    /** Fachgebiet ids and topic names for PersonalisationProfile.pick() (3 Dec 2026, Instinct). */
+    val tags: Set<String> = emptySet(),
+    /** Informell variant of the target sentence; blank = none authored. */
+    val targetSentenceInformell: String = ""
 )
 
 data class AssessmentPart(

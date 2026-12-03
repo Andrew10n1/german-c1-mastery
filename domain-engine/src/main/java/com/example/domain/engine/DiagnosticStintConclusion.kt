@@ -126,7 +126,7 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
             }
         }
 
-        val rationaleDe = buildAdaptationRationaleDe(completedSectorsCount, sessionAcc, medianSec, scoredObservations, prevMode, nextMode, focusPillar, unresolvedCount, nextControlState)
+        val rationaleDe = buildAdaptationRationaleDe(completedSectorsCount, sessionAcc, medianSec, scoredObservations, prevMode, nextMode, focusPillar, unresolvedCount, nextControlState, profile = personalisationProfileProvider())
 recordControllerDecision(
             decisionType = "NEXT_STINT",
             selectedAction = buildString {

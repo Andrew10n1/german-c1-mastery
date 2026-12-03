@@ -46,6 +46,7 @@ import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -83,7 +84,15 @@ class DiagnosticController(
     private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
     val savedVocabularyDao: SavedVocabularyDao? = null,
     private val contentAssetDao: com.example.data.local.ContentAssetDao? = null,
-    private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null
+    private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null,
+    // Lane A personalisation (3 Dec 2026, Instinct): profile spine + Lane O
+    // field banks, consumed via pick() with neutral fallback. Empty defaults
+    // keep every narrative byte-identical to the pre-personalisation build.
+    // Internal (not private) so the conclude-extension in DiagnosticStintConclusion
+    // can pass the profile to buildAdaptationRationaleDe.
+    internal val personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() },
+    internal val fieldErrorFeedbackProvider: () -> List<com.example.data.resource.FieldErrorFeedback> = { emptyList() },
+    internal val fieldScenarioProvider: () -> List<com.example.data.resource.FieldScenario> = { emptyList() }
 ) {
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -825,7 +834,8 @@ class DiagnosticController(
         declaredInterestTopics: Set<String> = emptySet(),
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
-        fieldTrackIds: List<String> = emptyList()
+        fieldTrackIds: List<String> = emptyList(),
+        personalisationProfile: PersonalisationProfile = PersonalisationProfile()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -968,14 +978,24 @@ class DiagnosticController(
         val sortedRepoUnits = repoUnitProjection.sortedRepoUnits
         val topVitalRepoUnit = repoUnitProjection.topVitalRepoUnit
 
-        val personalizedLib = curriculum.getPersonalizedLibrary()
+        // Fachgebiet (3 Dec 2026, Instinct): Lane O's lean field-scenario overlays join
+        // the Tagesplan pool here, at read time, so the personalized library's content
+        // contract (audio spec, comprehension tasks, register alternatives) keeps
+        // applying only to the full-shape base and year-pack exercises. Only overlays
+        // matching the profile join: with an empty profile or no match the pool is
+        // exactly the library, and prioritized == library still holds.
+        val personalizedLib = curriculum.getPersonalizedLibrary().let { lib ->
+            val overlays = personalisationProfile.pick(curriculum.getFieldExercises(), requireMatch = true) { it.tags }
+            if (overlays.isEmpty()) lib else lib.copy(exercises = (lib.exercises + overlays).distinctBy { it.id })
+        }
         val prioritizedPersonalized = prioritizePersonalizedExercises(
             library = personalizedLib,
             progressMap = progressMap,
             pillarSnapMap = pillarSnapMap,
             translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
             selectedTrack = selectedTrack,
-            unresolvedMistakes = unresolvedMistakes
+            unresolvedMistakes = unresolvedMistakes,
+            profile = personalisationProfile
         )
 
         val directive = synthesizeDirective(
@@ -990,7 +1010,9 @@ class DiagnosticController(
             cognitiveLoad = cognitiveLoad,
             strategyMode = strategyMode,
             dueCount = dueCount,
-            overallIndex = overallIndex
+            overallIndex = overallIndex,
+            profile = personalisationProfileProvider(),
+            sessionIndex = snapshots.size
         )
 
         val readinessProjection = projectReadiness(
@@ -1105,7 +1127,8 @@ class DiagnosticController(
             prunedItems = prunedItems,
             minutesSaved = minutesSaved,
             isAutoRotateTrack = isAutoRotateTrack,
-            selectedTrack = selectedTrack
+            selectedTrack = selectedTrack,
+            profile = personalisationProfileProvider()
         )
 
         val briefing = buildDiagnosticBriefing(
@@ -1119,7 +1142,8 @@ class DiagnosticController(
             skillEvidence = skillEvidence,
             remediationPlan = remediationPlan,
             prunedItems = prunedItems,
-            minutesSaved = minutesSaved
+            minutesSaved = minutesSaved,
+            profile = personalisationProfileProvider()
         )
 
 
@@ -2761,7 +2785,10 @@ class DiagnosticController(
             durationMinutes = plannedDurationMinutes,
             observations = coachObservations,
             unresolvedExpressions = unresolvedExpressions,
-            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title }
+            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title },
+            profile = personalisationProfileProvider(),
+            fieldErrors = fieldErrorFeedbackProvider(),
+            fieldScenarios = fieldScenarioProvider()
         ).copy(
             elapsedDurationMinutes = elapsedMinutes,
             plannedDurationMinutes = plannedDurationMinutes

@@ -149,7 +149,18 @@ data class PersonalizedExercise(
     val correctionGuidance: String,
     val transferTask: String,
     val delayedRetrievalTarget: String,
-    val reviewSchedule: String
+    val reviewSchedule: String,
+    /**
+     * Fachgebiet ids and topic names this exercise belongs to (3 Dec 2026, Instinct).
+     * PersonalisationProfile.pick() reads them; empty = untagged neutral content,
+     * which keeps its authored order under every profile.
+     */
+    val tags: Set<String> = emptySet(),
+    /** Informell register variants, selected via PersonalisationProfile.registerFor; blank = none authored. */
+    val germanInputInformell: String = "",
+    val speakingTaskInformell: String = "",
+    val interactionTaskInformell: String = "",
+    val transferTaskInformell: String = ""
 ) {
     val situationDe: String
         get() = learningObjective

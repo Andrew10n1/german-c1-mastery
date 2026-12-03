@@ -490,11 +490,23 @@ object ScenarioFamilyGenerator {
      * Batch-generate families and exercises for all missions
      */
 
-    fun generateAllFamiliesAndExercises(missions: List<AuthenticListeningMission>): Pair<List<ScenarioFamily>, List<PersonalizedExercise>> {
+    fun generateAllFamiliesAndExercises(
+        missions: List<AuthenticListeningMission>,
+        profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile()
+    ): Pair<List<ScenarioFamily>, List<PersonalizedExercise>> {
         val allFamilies = mutableListOf<ScenarioFamily>()
         val allExercises = mutableListOf<PersonalizedExercise>()
 
-        missions.forEach { mission ->
+        // Fachgebiete (3 Dec 2026, Instinct): missions whose context track belongs to a
+        // selected field generate first, weighted by field share. Stable sort, and an
+        // empty profile keeps the input order, so neutral setups are unchanged.
+        val orderedMissions = if (profile.isEmpty) missions else missions.sortedByDescending { mission ->
+            com.example.data.resource.Fachgebiet.selected(profile.fieldIds)
+                .filter { mission.contextTrack.id in it.contextTrackIds }
+                .fold(0f) { acc, f -> acc + profile.fieldShare(f.id) }
+        }
+
+        orderedMissions.forEach { mission ->
             val families = generateFromMission(mission)
             allFamilies.addAll(families)
             families.forEach { family ->

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import com.example.HangWatchdogRule
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.PrioritizedSrsCard
 import com.example.domain.engine.DailySessionBeat
@@ -60,7 +61,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class VisualSessionBeatTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val hangWatchdog = com.example.HangWatchdogRule()
+
+    @get:Rule(order = 1)
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Before

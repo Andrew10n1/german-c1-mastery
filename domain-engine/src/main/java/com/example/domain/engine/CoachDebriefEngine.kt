@@ -33,14 +33,28 @@ data class LearnerResponse(
 object CoachDebriefEngine {
 
     /** Build a debrief from today's evidence. Empty/invalid evidence yields honest "no data" text. */
+    // Lane A personalisation (3 Dec 2026, Instinct): field-tagged bank text from
+    // Lane O (c1_field_error_feedback.json, c1_field_scenarios.json), picked through
+    // [profile]. Every slot keeps evidence-first behavior: observed mistakes stay
+    // the source of the correction, bank text only fills slots without observed
+    // evidence or enriches them. An empty profile or missing bank leaves every
+    // text byte-identical to before.
     fun build(
         sessionTitleDe: String,
         durationMinutes: Int,
         observations: List<CoachObservation>,
         unresolvedExpressions: List<String> = emptyList(),
         nextSessionTitles: List<String> = emptyList(),
-        sessionId: String = ""
+        sessionId: String = "",
+        profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile(),
+        fieldErrors: List<com.example.data.resource.FieldErrorFeedback> = emptyList(),
+        fieldScenarios: List<com.example.data.resource.FieldScenario> = emptyList()
     ): CoachDebrief {
+        val pickedError = profile.pick(fieldErrors, limit = 1, requireMatch = true) { it.tags }.firstOrNull()
+        val pickedScenario = profile.pick(fieldScenarios, limit = 1, requireMatch = true) { it.tags }.firstOrNull()
+        val pickedFieldLabel = pickedError?.fieldId?.let { fid ->
+            com.example.data.resource.Fachgebiet.byId(fid)?.labelDe
+        } ?: profile.fieldFor(0)?.labelDe
         val valid = observations.filter { it.isValid && it.scorePercent != null }
         val assessed = valid.map { it.skill }.distinct()
         if (valid.isEmpty()) {
@@ -105,9 +119,26 @@ object CoachDebriefEngine {
             else ->
                 "Bisher nur Einzelbeobachtungen. Daraus leite ich noch keine dauerhafte Stärke oder Schwäche ab."
         }
+        // Correction: the observed mistake stays the source when there is one;
+        // otherwise the picked field item gives a concrete typical-error example.
         val correction = valid.firstOrNull { it.noteDe.isNotBlank() }?.noteDe
+            ?: pickedError?.takeIf { it.correctedDe.isNotBlank() }?.let { err ->
+                val explanation = err.explanationFor(profile.registerFor(0))
+                val base = "Statt „${err.typicalErrorDe}“ – richtig: „${err.correctedDe}“"
+                if (explanation.isNotBlank()) "$base. $explanation" else base
+            }
         val retention = unresolvedExpressions.takeIf { it.isNotEmpty() }?.let {
-            "Zum Wiederholen: ${it.take(3).joinToString(", ")}."
+            val base = "Zum Wiederholen: ${it.take(3).joinToString(", ")}."
+            val alternatives = pickedError?.c1AlternativesDe?.takeIf { a -> a.isNotEmpty() }
+            if (alternatives != null && pickedFieldLabel != null) {
+                base + " C1-Alternativen aus ${pickedFieldLabel}: " + alternatives.take(3).joinToString(", ") + "."
+            } else {
+                base
+            }
+        } ?: pickedError?.takeIf {
+            it.c1AlternativesDe.isNotEmpty() && pickedFieldLabel != null
+        }?.let {
+            "C1-Alternativen aus ${pickedFieldLabel}: " + it.c1AlternativesDe.take(3).joinToString(", ") + "."
         }
 
         // Build the visible plan only from repeated/cross-session evidence.
@@ -120,7 +151,12 @@ object CoachDebriefEngine {
                 )
                 C1SkillDomain.SPEAKING -> plan += CoachPlanItem(
                     CoachPlanKind.MORE_SPONTANEITY, "Mehr spontane Reaktionen",
-                    "Weniger vorbereitete Fragen, häufiger unerwartete Gesprächssituationen."
+                    "Weniger vorbereitete Fragen, häufiger unerwartete Gesprächssituationen." +
+                        if (pickedScenario != null && pickedScenario.title.isNotBlank()) {
+                            " Z. B. „${pickedScenario.title}“."
+                        } else {
+                            ""
+                        }
                 )
                 C1SkillDomain.WRITING -> plan += CoachPlanItem(
                     CoachPlanKind.MORE_WRITING, "Schreibkompetenz gezielt vertiefen",
@@ -155,7 +191,12 @@ object CoachDebriefEngine {
 
         val action = plan.firstOrNull()?.headlineDe ?: "Weitere Evidenz sammeln"
         val next = if (nextSessionTitles.isNotEmpty()) {
-            "Als Nächstes: ${nextSessionTitles.first()}"
+            val base = "Als Nächstes: ${nextSessionTitles.first()}"
+            if (pickedScenario != null && pickedScenario.title.isNotBlank()) {
+                base + " – z. B. „${pickedScenario.title}“"
+            } else {
+                base
+            }
         } else if (plan.isEmpty()) {
             "Die nächste Session sammelt weitere Belege, bevor ich dein Skillprofil dauerhaft anpasse."
         } else {

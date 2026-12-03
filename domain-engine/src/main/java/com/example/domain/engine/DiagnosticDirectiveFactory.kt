@@ -22,7 +22,11 @@ fun synthesizeDirective(
         cognitiveLoad: CognitiveLoadLevel,
         strategyMode: ControllerStrategyMode,
         dueCount: Int,
-        overallIndex: Float
+        overallIndex: Float,
+        // Lane A personalisation (3 Dec 2026, Instinct): rationale track labels
+        // get the profile-driven field label; empty profile keeps the old text.
+        profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile(),
+        sessionIndex: Int = 0
     ): ControllerDirective {
         val topVital = snapshots.first()
         val targetModId = orderedModules.firstOrNull { it.module.pillar == topVital.pillar }?.module?.id
@@ -46,10 +50,12 @@ fun synthesizeDirective(
         if (topRepoUnit != null && topRepoUnit.completedStepsCount < 3) {
             val bookBadge = topRepoUnit.unit.bookBridge?.shortBookBadge ?: "Stufe ${topRepoUnit.unit.stage}"
             val ctxGoal = topRepoUnit.unit.contexts[selectedTrack].orEmpty()
+            val fieldLabel = profile.fieldFor(sessionIndex)?.labelDe
             return ControllerDirective(
                 actionType = DirectiveActionType.LAUNCH_REPO_UNIT,
                 headline = topRepoUnit.unit.title,
-                rationale = "[$bookBadge · ${selectedTrack.shortLabel}] $ctxGoal",
+                rationale = "[$bookBadge · ${selectedTrack.shortLabel}" +
+                    (fieldLabel?.let { " · $it" } ?: "") + "] $ctxGoal",
                 badgeText = "80/20 VITAL UNIT",
                 roiBadgeText = roiTag,
                 targetPillar = topRepoUnit.unit.mappedPillar,

@@ -105,12 +105,12 @@ class PersonalisationProfileTest {
     }
 
     @Test fun mixLabelShowsShares() {
-        assertEquals("Ingenieur  ·  Fußball-Coaching", autoCoach.mixLabel().replace(" 50", ""))
+        assertEquals("Automotive 50  ·  Coaching 50", autoCoach.mixLabel())
     }
 
     @Test fun payoffLineNamesFieldsAndCounts() {
         val line = autoCoach.payoffLine(readings = 2, speakingRounds = 1)
-        assertEquals("Heute: 2 Lesetexte zu Automotive und Fußball-Coaching, 1 Sprechrunde", line)
+        assertEquals("Heute: 2 Lesetexte zu Automotive und Coaching, 1 Sprechrunde", line)
         assertEquals("", com.example.data.resource.PersonalisationProfile().payoffLine(2, 1))
     }
 

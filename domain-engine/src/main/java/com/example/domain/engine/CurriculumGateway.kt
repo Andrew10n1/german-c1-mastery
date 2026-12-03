@@ -35,6 +35,12 @@ interface CurriculumGateway {
     fun getAllRepoUnits(): List<RepoCurriculumUnit>
     fun getRepoUnitById(unitId: String): RepoCurriculumUnit?
     fun getPersonalizedLibrary(): PersonalizedLibraryBundle
+    /**
+     * Lane O's field-scenario overlays (3 Dec 2026, Instinct): lean, register-variant
+     * exercises kept out of the personalized library's content contract. Consumers merge
+     * them at read time; default empty so other gateways stay valid.
+     */
+    fun getFieldExercises(): List<PersonalizedExercise> = emptyList()
     fun getPersonalizedExerciseById(id: String): PersonalizedExercise?
     fun getMediaImmersionMissions(): List<MediaImmersionMission>
     fun getMediaImmersionMissionById(id: String): MediaImmersionMission?

@@ -250,16 +250,17 @@ internal fun DaylightProfileHeader(
  * (PaletteB) scrim that deepens to the canvas colour at the bottom so it fades into the content.
  */
 @Composable
-internal fun MastheadPhoto(photo: Int, focusY: Float, modifier: Modifier = Modifier) {
+internal fun MastheadPhoto(photo: Int, focusY: Float, modifier: Modifier = Modifier, scrimTop: Float = 0.35f, scrimMid: Float = 0.45f, washAlpha: Float = 1f, brightness: Float = 0.95f) {
     val b = com.example.ui.ds.PaletteB
     androidx.compose.foundation.layout.Box(modifier = modifier) {
         com.example.ui.ds.DaylightPhoto(
             imageRes = photo,
             focusY = focusY,
-            wash = listOf(0f to b.BgMid, 1f to b.BgTop),
+            wash = listOf(0f to b.BgMid.copy(alpha = washAlpha), 1f to b.BgTop.copy(alpha = washAlpha)),
+            brightness = brightness,
             scrim = listOf(
-                0f to b.BgBase.copy(alpha = 0.35f),
-                0.55f to b.BgMid.copy(alpha = 0.45f),
+                0f to b.BgBase.copy(alpha = scrimTop),
+                0.55f to b.BgMid.copy(alpha = scrimMid),
                 1f to b.BgBase
             ),
             modifier = Modifier.matchParentSize()

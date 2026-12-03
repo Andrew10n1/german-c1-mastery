@@ -108,8 +108,7 @@ data class PersonalisationProfile(
     fun mixLabel(): String {
         if (activeFields.isEmpty()) return ""
         return activeFields.joinToString("  ·  ") { f ->
-            val name = f.labelDe.substringBefore(" &").substringBefore("wesen")
-            "$name ${(fieldShare(f.id) * 100).toInt()}"
+            "${f.shortDe} ${(fieldShare(f.id) * 100).toInt()}"
         }
     }
 
@@ -133,7 +132,7 @@ data class PersonalisationProfile(
      */
     fun payoffLine(readings: Int, speakingRounds: Int): String {
         if (activeFields.isEmpty()) return ""
-        val names = activeFields.map { it.labelDe.substringBefore(" &").substringBefore("wesen").let { n -> if (n == "Ingenieur") "Automotive" else n } }
+        val names = activeFields.map { it.shortDe }
         val where = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " und " + names.last()
         val parts = mutableListOf<String>()
         if (readings > 0) parts += "$readings ${if (readings == 1) "Lesetext" else "Lesetexte"} zu $where"
@@ -153,6 +152,104 @@ data class PersonalisationProfile(
             if (selectedIds.isEmpty()) return null
             if (lastSuggestedEpochDay >= 0 && todayEpochDay - lastSuggestedEpochDay < SUGGESTION_INTERVAL_DAYS) return null
             return Fachgebiet.ALL.firstOrNull { it.id !in selectedIds }
+        }
+    }
+}
+
+// Lane A + Lane O (3 Dec 2026, Instinct): field-tagged text banks the consumers
+// read through PersonalisationProfile.pick(). A missing or non-matching bank
+// falls back to the existing neutral text; nothing below invents evidence.
+// Schemas follow Lane O's c1_field_*.json bank layout (tags opt into the mix).
+
+/** One field-specific typical-error item (c1_field_error_feedback.json). */
+data class FieldErrorFeedback(
+    val id: String,
+    val fieldId: String = "",
+    val pillarId: String = "",
+    val archetypeId: String = "",
+    val skillDomain: String = "",
+    val contextSnippet: String = "",
+    val situationDe: String = "",
+    val typicalErrorDe: String = "",
+    val correctedDe: String = "",
+    val explanationDe: String = "",
+    val explanationDeInformell: String = "",
+    val c1AlternativesDe: List<String> = emptyList(),
+    val tags: Set<String> = emptySet()
+) {
+    /** Explanation in the register the profile assigns to [index]. */
+    fun explanationFor(register: Register): String =
+        if (register == Register.INFORMELL && explanationDeInformell.isNotBlank()) {
+            explanationDeInformell
+        } else {
+            explanationDe
+        }
+
+    companion object {
+        fun fromJsonArray(json: String): List<FieldErrorFeedback> {
+            // Lane O bank envelope: {"version":..., "provenance":..., "errorFeedback":[...]};
+            // a bare array is accepted too.
+            val arr = runCatching { org.json.JSONObject(json).optJSONArray("errorFeedback") }.getOrNull()
+                ?: org.json.JSONArray(json)
+            return (0 until arr.length()).map { i ->
+                val o = arr.getJSONObject(i)
+                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
+                    ?: emptyList()
+                val field = o.optString("field").ifBlank { o.optString("fieldId") }
+                FieldErrorFeedback(
+                    id = o.optString("id"),
+                    fieldId = field,
+                    pillarId = o.optString("pillarId"),
+                    archetypeId = o.optString("archetypeId"),
+                    skillDomain = o.optString("skillDomain"),
+                    contextSnippet = o.optString("contextSnippet"),
+                    situationDe = o.optString("situationDe"),
+                    typicalErrorDe = o.optString("typicalErrorDe"),
+                    correctedDe = o.optString("correctedDe"),
+                    explanationDe = o.optString("explanationDe"),
+                    explanationDeInformell = o.optString("explanationDeInformell"),
+                    c1AlternativesDe = o.optJSONArray("c1AlternativesDe")
+                        ?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
+                    tags = (tags + field).filter { it.isNotBlank() }.toSet()
+                )
+            }.filter { it.id.isNotBlank() }
+        }
+    }
+}
+
+/** One field-specific scenario entry (c1_field_scenarios.json, year-pack shape + tags). */
+data class FieldScenario(
+    val id: String,
+    val scenarioFamilyId: String = "",
+    val title: String = "",
+    val skill: String = "",
+    val context: String = "",
+    val subRegister: String = "",
+    val difficulty: String = "",
+    val tags: Set<String> = emptySet()
+) {
+    companion object {
+        fun fromJsonArray(json: String): List<FieldScenario> {
+            // Lane O bank envelope: {"version":..., "provenance":..., "scenarios":[...]};
+            // a bare array is accepted too.
+            val arr = runCatching { org.json.JSONObject(json).optJSONArray("scenarios") }.getOrNull()
+                ?: org.json.JSONArray(json)
+            return (0 until arr.length()).map { i ->
+                val o = arr.getJSONObject(i)
+                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
+                    ?: emptyList()
+                FieldScenario(
+                    id = o.optString("id"),
+                    scenarioFamilyId = o.optString("scenarioFamilyId"),
+                    title = o.optString("title"),
+                    skill = o.optString("skill"),
+                    context = o.optString("context"),
+                    subRegister = o.optString("subRegister"),
+                    difficulty = o.optString("difficulty"),
+                    tags = (tags + o.optString("context") + o.optString("subRegister"))
+                        .filter { it.isNotBlank() }.toSet()
+                )
+            }.filter { it.id.isNotBlank() }
         }
     }
 }
