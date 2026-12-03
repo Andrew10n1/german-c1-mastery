@@ -1658,7 +1658,7 @@ private fun DrawerLesenSection(
 }
 
 @Composable
-private fun ArticleContextDrawer(
+internal fun ArticleContextDrawer(
     open: Boolean,
     wordLookupState: WordLookupUiState,
     lastWord: String?,
