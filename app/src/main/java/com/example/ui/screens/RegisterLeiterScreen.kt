@@ -1,0 +1,212 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.domain.registerladder.RegisterLadder
+import com.example.domain.registerladder.RegisterLevel
+import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.daylightSerif
+
+/**
+ * Register-Leiter screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
+ *
+ * Two modes: browse the authored ladders, or quiz yourself on which
+ * expression fits a register. Content comes from [RegisterLadder.entries].
+ */
+
+internal fun registerLevelLabel(level: RegisterLevel): String = when (level) {
+    RegisterLevel.COLLOQUIAL -> "Umgangssprachlich"
+    RegisterLevel.NEUTRAL -> "Neutral"
+    RegisterLevel.FORMAL -> "Formell"
+}
+
+internal const val REGISTER_PAGE_SIZE = 4
+
+@Composable
+fun RegisterLeiterScreen(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var quizMode by remember { mutableStateOf(false) }
+
+    LaneHDaylightScreen(
+        kicker = "Register-Leiter",
+        title = if (quizMode) "Welches Wort passt?" else "Drei Leitern, ein Wissen.",
+        subtitle = if (quizMode) "Wähle den Ausdruck, der zum Register passt."
+        else "Dieselbe Sache, dreimal gesagt: locker, neutral, formell.",
+        onBack = onBack,
+        modifier = modifier,
+    ) {
+        if (quizMode) {
+            RegisterQuiz(onExitQuiz = { quizMode = false })
+        } else {
+            // Render ladders in pages: a short first screen keeps the tree small.
+            var visibleCount by remember { mutableIntStateOf(REGISTER_PAGE_SIZE) }
+            RegisterLadder.entries.take(visibleCount).forEach { entry ->
+                DaylightCard {
+                    Text(
+                        text = entry.concept.uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                    )
+                    RegisterLevel.entries.forEach { level ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = registerLevelLabel(level),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = DaylightColors.Ivory.copy(alpha = 0.6f),
+                                modifier = Modifier.weight(0.38f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = entry.expressionFor(level),
+                                style = daylightSerif(18.sp),
+                                color = DaylightColors.Ivory,
+                                modifier = Modifier.weight(0.62f),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    Text(
+                        text = entry.note,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (visibleCount < RegisterLadder.entries.size) {
+                DaylightPrimaryButton(
+                    text = "Mehr Leitern zeigen",
+                    onClick = { visibleCount += REGISTER_PAGE_SIZE },
+                    testTag = "register-show-more",
+                )
+            }
+            DaylightPrimaryButton(
+                text = "Quiz starten",
+                onClick = { quizMode = true },
+                testTag = "register-start-quiz",
+            )
+        }
+        // Audit fix (3 Dec 2026, Instinct): the ladder content is marked as
+        // machine-reviewed so nobody reads it as an editor-curated source.
+        Text(
+            text = RegisterLadder.CONTENT_REVIEW_NOTE,
+            style = MaterialTheme.typography.bodySmall,
+            color = DaylightColors.Ivory.copy(alpha = 0.55f),
+            modifier = Modifier.testTag("register-review-note"),
+        )
+    }
+}
+
+@Composable
+private fun RegisterQuiz(onExitQuiz: () -> Unit) {
+    val quizEntries = remember { RegisterLadder.fullSpreadEntries() }
+    var index by remember { mutableIntStateOf(0) }
+    var target by remember { mutableStateOf(RegisterLevel.FORMAL) }
+    var picked by remember { mutableStateOf<String?>(null) }
+
+    if (index >= quizEntries.size) {
+        DaylightCard {
+            Text(
+                text = "Geschafft.",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = DaylightColors.Ivory,
+            )
+            Text(
+                text = "${quizEntries.size} Registerfragen beantwortet.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = DaylightColors.Ivory.copy(alpha = 0.72f),
+            )
+        }
+        DaylightPrimaryButton(text = "Zurück zur Leiter", onClick = onExitQuiz, testTag = "register-quiz-done")
+        return
+    }
+
+    val entry = quizEntries[index]
+    val item = remember(entry.id, target) {
+        RegisterLadder.quizItem(entry.id, target, shuffleSeed = index)!!
+    }
+
+    DaylightCard {
+        Text(
+            text = "FRAGE ${index + 1} VON ${quizEntries.size}",
+            style = MaterialTheme.typography.labelSmall,
+            color = DaylightColors.Cream.copy(alpha = 0.85f),
+        )
+        Text(
+            text = "„${item.concept}“ · ${registerLevelLabel(item.targetLevel)}?",
+            style = daylightSerif(22.sp),
+            color = DaylightColors.Ivory,
+        )
+        item.options.forEach { option ->
+            val isCorrect = option == item.correctOption
+            val showState = picked != null
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clickable(enabled = picked == null, role = Role.Button) { picked = option }
+                    .testTag("register-option-$option"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = option,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = when {
+                        showState && isCorrect -> DaylightColors.Hoeren
+                        showState && option == picked -> DaylightColors.Sprechen
+                        else -> DaylightColors.Ivory
+                    },
+                )
+            }
+        }
+        if (picked != null) {
+            Text(
+                text = if (picked == item.correctOption) "Richtig." else "Passend wäre: ${item.correctOption}",
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = DaylightColors.Ivory,
+                modifier = Modifier.testTag("register-feedback"),
+            )
+        }
+    }
+
+    if (picked != null) {
+        DaylightPrimaryButton(
+            text = if (index + 1 < quizEntries.size) "Weiter" else "Ergebnis",
+            onClick = {
+                index += 1
+                target = RegisterLevel.entries[index % RegisterLevel.entries.size]
+                picked = null
+            },
+            testTag = "register-next",
+        )
+    }
+}

@@ -99,6 +99,16 @@ internal suspend fun MainViewModel.runWritingEvaluation(
                         confidence = assessment.confidence
                     )
                     diagnosticController.recordWritingDiagnostic(diagnostic)
+                    // Lane H Fehler-Journal write path (3 Dec 2026, Instinct): real phrase pairs only.
+                    diagnostic.transformations
+                        .filter { it.originalValidity == com.example.domain.model.WritingOriginalValidity.INCORRECT }
+                        .forEach { t ->
+                            journalMistake(
+                                com.example.domain.errorjournal.MistakeCategory.GRAMMAR,
+                                com.example.domain.errorjournal.MistakeSkill.WRITING,
+                                t.originalPhrase, t.upgradedPhrase, t.explanation,
+                            )
+                        }
                     _writingState.value = WritingEvalUiState.Success(
                         result = diagnostic,
                         roundNumber = step.round.roundNumber,

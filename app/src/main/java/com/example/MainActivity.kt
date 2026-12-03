@@ -49,12 +49,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.example.data.settings.errorJournalDataStore
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -72,6 +74,7 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.MainViewModel
+import com.example.ui.journalMistake
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.toProficiencyProfile
@@ -858,8 +861,210 @@ fun GermanC1AppRoot(
                             learningInsights = learningInsights,
                             progressionReport = progressionReport,
                             accentStyle = accentStyle,
-                            onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) }
+                            onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
+                            onOpenTool = { route -> openSubScreen(route) },
                         )
+                    }
+
+                    // ── Lane H new features (2 Dec 2026, Instinct) ──────────────────
+                    // Six feature screens, data comes from the existing viewModel state
+                    // plus the ErrorJournal DataStore. Entries are reachable from the
+                    // "Werkzeuge" section in Fortschritt.
+                    composable(ROUTE_FEHLER_JOURNAL) {
+                        val context = LocalContext.current
+                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
+                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                        }
+                        journalRecords?.let { records ->
+                            val nowSec = System.currentTimeMillis() / 1000
+                            com.example.ui.screens.FehlerJournalScreen(
+                                digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
+                                stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_WORT_SICHTUNGEN) {
+                        val context = LocalContext.current
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val exploreState by viewModel.exploreState.collectAsStateWithLifecycle()
+                        // Loaded off the main path (3 Dec 2026, Instinct): the full cached
+                        // article body is used when one was fetched, otherwise the
+                        // title/summary/context fallback. Published dates that fail to
+                        // parse stay 0 and the screen hides them instead of showing 1970.
+                        val sightings by produceState<List<com.example.domain.wordsightings.WordSighting>?>(
+                            null,
+                            savedWords,
+                            exploreState.report,
+                        ) {
+                            val words = savedWords.map {
+                                com.example.domain.wordsightings.SavedWord(
+                                    lemma = it.word.lemma.ifBlank { it.word.word },
+                                    forms = listOf(it.word.lemma, it.word.word).filter { f -> f.isNotBlank() }.distinct(),
+                                )
+                            }
+                            val resources = exploreState.report?.resources.orEmpty()
+                            val articleDao = runCatching {
+                                com.example.data.local.AppDatabase.getInstance(context).cachedArticleDao()
+                            }.getOrNull()
+                            val feedItems = resources.map { res ->
+                                val body = articleDao?.let { dao ->
+                                    runCatching { dao.get(res.url)?.body }.getOrNull()
+                                }
+                                com.example.domain.wordsightings.FeedItem(
+                                    id = res.id,
+                                    source = res.sourceName,
+                                    title = res.title,
+                                    text = if (!body.isNullOrBlank()) {
+                                        body
+                                    } else {
+                                        listOf(res.title, res.summaryDe, res.sourceTextContextDe.orEmpty()).joinToString("\n")
+                                    },
+                                    publishedEpochSec = res.publishedAt?.let { p ->
+                                        runCatching { java.time.OffsetDateTime.parse(p).toEpochSecond() }.getOrNull()
+                                            ?: runCatching { java.time.LocalDate.parse(p).atStartOfDay(java.time.ZoneOffset.UTC).toEpochSecond() }.getOrNull()
+                                    } ?: 0L,
+                                    url = res.url.ifBlank { null },
+                                )
+                            }
+                            value = com.example.domain.wordsightings.WordSightingsEngine
+                                .findSightings(words, feedItems).values.flatten()
+                        }
+                        sightings?.let {
+                            com.example.ui.screens.WortSichtungenScreen(
+                                sightings = it,
+                                onBack = { popOrGoHome() },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_DIKTAT) {
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val reference = remember(savedWords) {
+                            savedWords.map { it.word }
+                                .filter { it.exampleDe.trim().split(Regex("\\s+")).size >= 4 }
+                                .randomOrNull()?.exampleDe
+                                ?: savedWords.map { it.word }
+                                    .filter { it.contextSentence.trim().split(Regex("\\s+")).size >= 4 }
+                                    .randomOrNull()?.contextSentence
+                                ?: ""
+                        }
+                        com.example.ui.screens.DiktatScreen(
+                            reference = reference,
+                            onBack = { popOrGoHome() },
+                            onPlayAudio = { viewModel.speakGermanWord(reference) },
+                            onMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING,
+                                    wrong,
+                                    correct,
+                                    "Diktat: $reference",
+                                )
+                            },
+                        )
+                    }
+
+                    composable(ROUTE_REGISTER_LEITER) {
+                        com.example.ui.screens.RegisterLeiterScreen(
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
+                    composable(ROUTE_SRS_PROGNOSE) {
+                        val context = LocalContext.current
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        // Capacity comes from the learner's own review history
+                        // (srs_card_state.lastReviewedAt), not a hardcoded number
+                        // (3 Dec 2026, Instinct).
+                        val forecast by produceState<com.example.domain.reviewforecast.ReviewForecast?>(
+                            null,
+                            savedWords,
+                        ) {
+                            val nowSec = System.currentTimeMillis() / 1000
+                            val reviewedAt = runCatching {
+                                com.example.data.local.AppDatabase.getInstance(context)
+                                    .diagnosticDao()
+                                    .getAllSrsStatesOnce()
+                                    .map { it.lastReviewedAt }
+                                    .filter { it > 0L }
+                            }.getOrDefault(emptyList())
+                            val capacity = com.example.domain.reviewforecast.ReviewForecastEngine
+                                .suggestDailyCapacity(reviewedAt, nowSec)
+                            value = com.example.domain.reviewforecast.ReviewForecastEngine.forecast(
+                                dueEpochSecs = savedWords.mapNotNull { it.nextReviewAt }.map { it / 1000 },
+                                nowEpochSec = nowSec,
+                                dailyCapacity = capacity,
+                            )
+                        }
+                        forecast?.let {
+                            com.example.ui.screens.ReviewForecastScreen(
+                                forecast = it,
+                                onBack = { popOrGoHome() },
+                                onStartReview = { openSubScreen(ROUTE_PROFILE) },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_WOCHEN_BRIEF) {
+                        val context = LocalContext.current
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val lessonStages by viewModel.authenticLessonStages.collectAsStateWithLifecycle()
+                        val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
+                            value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                        }
+                        journalRecords?.let { records ->
+                            val stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records)
+                            val now = java.time.LocalDate.now()
+                            val weekStart = now.minusDays(6)
+                            val weekStartMillis = weekStart
+                                .atStartOfDay(java.time.ZoneId.systemDefault())
+                                .toInstant()
+                                .toEpochMilli()
+                            val weekStartEpochSec = weekStartMillis / 1000
+                            val nowEpochSec = System.currentTimeMillis() / 1000
+                            // Real inputs only (3 Dec 2026, Instinct): sessions = distinct
+                            // session ids with scored evidence this week; minutes = estimated
+                            // minutes of authentic lesson stages completed this week; words =
+                            // saved this week by createdAt; mistakesNew = journal records first
+                            // seen this week.
+                            val weekObservations = learningObservations.filter { it.createdAt >= weekStartMillis }
+                            val sessionsThisWeek = weekObservations.mapNotNull { it.sessionId }.distinct().size
+                            val minutesThisWeek = lessonStages
+                                .filter { it.status == "COMPLETED" && (it.completedAt ?: 0L) >= weekStartMillis }
+                                .sumOf { it.estimatedMinutes }
+                            val wordsSavedThisWeek = savedWords.count { it.word.createdAt >= weekStartMillis }
+                            val digest = com.example.domain.errorjournal.ErrorJournalEngine
+                                .digest(records, nowEpochSec, limit = 3)
+                            val topThemes = digest.map { entry ->
+                                com.example.ui.screens.journalCategoryLabel(entry.record.category)
+                            }
+                            val dueReviews = savedWords.count {
+                                ((it.nextReviewAt ?: Long.MAX_VALUE) / 1000) <= nowEpochSec
+                            }
+                            val focus = com.example.domain.weeklyletter.WeeklyLetterFocus.choose(
+                                topMistakeThemes = topThemes,
+                                sessionsThisWeek = sessionsThisWeek,
+                                dueReviews = dueReviews,
+                            )
+                            val letterContext = com.example.domain.weeklyletter.WeeklyLetterContext(
+                                learnerName = "",
+                                weekLabel = "KW " + now.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR),
+                                sessionsCompleted = sessionsThisWeek,
+                                minutesLearned = minutesThisWeek,
+                                wordsSaved = wordsSavedThisWeek,
+                                mistakesNew = records.count { it.firstSeenEpochSec >= weekStartEpochSec },
+                                mistakesMastered = stats.mastered,
+                                topMistakeThemes = topThemes,
+                                nextWeekFocus = focus,
+                            )
+                            com.example.ui.screens.WochenBriefScreen(
+                                letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
                     }
 
                     composable(

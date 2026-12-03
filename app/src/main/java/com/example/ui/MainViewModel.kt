@@ -701,6 +701,11 @@ class MainViewModel internal constructor(
         personalVocabularyRepository.words
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** Authentic lesson stages, read-only; the Wochen-Brief sums real completed-stage minutes (Lane H, 3 Dec 2026, Instinct). */
+    val authenticLessonStages: StateFlow<List<com.example.data.local.AuthenticLessonStageEntity>> =
+        (diagnosticController.authenticLessonStages ?: kotlinx.coroutines.flow.flowOf(emptyList()))
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     // Save failures used to vanish in empty catch blocks. They are logged and surfaced once as a
     // short German line that MainActivity shows in a snackbar.
     private val _userMessages = MutableSharedFlow<String>(
@@ -1602,6 +1607,8 @@ class MainViewModel internal constructor(
     fun recordPilotPuzzleFirstWrong(unitId: String, pillarId: String, submittedOrder: String, targetOrder: String, syntaxRule: String) {
         viewModelScope.launch {
             diagnosticController.recordPilotPuzzleFirstWrong(unitId, pillarId, submittedOrder, targetOrder, syntaxRule)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            journalMistake(com.example.domain.errorjournal.MistakeCategory.WORD_ORDER, com.example.domain.errorjournal.MistakeSkill.QUIZ, submittedOrder, targetOrder, syntaxRule)
         }
     }
 
@@ -1624,6 +1631,9 @@ class MainViewModel internal constructor(
     ) {
         viewModelScope.launch {
             diagnosticController.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosenText, correctText, explanation, isCorrect)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            if (isCorrect) journalCorrectForm(correctText)
+            else journalMistake(com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE, com.example.domain.errorjournal.MistakeSkill.QUIZ, chosenText, correctText, prompt)
         }
     }
 
@@ -1640,6 +1650,9 @@ class MainViewModel internal constructor(
     ) {
         viewModelScope.launch {
             diagnosticController.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosenText, correctText, sceneLabel, grammarHint, isCorrect)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            if (isCorrect) journalCorrectForm(correctText)
+            else journalMistake(com.example.domain.errorjournal.MistakeCategory.REGISTER, com.example.domain.errorjournal.MistakeSkill.QUIZ, chosenText, correctText, sceneLabel)
         }
     }
 
