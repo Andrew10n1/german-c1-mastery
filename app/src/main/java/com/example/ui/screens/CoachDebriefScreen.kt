@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +38,7 @@ import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.LearnerResponse
 import com.example.ui.components.visuallearning.MascotTyping
+import com.example.ui.ds.DsCard
 import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -116,7 +119,11 @@ fun CoachDebriefScreen(
 
     // Daylight page (2 Dec 2026): Night scaffold with the compact masthead shared with the Coach
     // hub; the celebration verdict follows it.
-    DaylightProfilePage(modifier = modifier) {
+    // 3 Dec 2026, Instinct (lane A, Andrew): "Weiter" leaves the scroll flow and pins
+    // to the bottom over a fade scrim, visible without the long scroll; the page's
+    // 120dp bottom padding keeps the last section clear of the bar.
+    Box(modifier = modifier.fillMaxSize()) {
+    DaylightProfilePage {
         DaylightProfileHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
@@ -179,6 +186,21 @@ fun CoachDebriefScreen(
             }
         }
 
+        // 3 Dec 2026, Instinct (lane A, Andrew's reference): the coach speaks from one
+        // distinct card straight under the numbers - sparkle, "Dein Coach", the strength
+        // in serif, the action below. Real engine text only, no invented copy.
+        DsCard(modifier = Modifier.testTag("debrief_coach_card")) {
+            Row(
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                Text("\u2726", style = MaterialTheme.typography.titleSmall, color = Color(0xFFF1C987))
+                Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
+            }
+            Text(current.feedback.strength, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f), color = ivory.copy(alpha = 0.92f))
+            Text(current.feedback.action, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+        }
+
         if (current.skillScores.isNotEmpty()) {
             DaylightSectionHeader(title = "DEINE BEREICHE HEUTE")
             Column(modifier = Modifier.testTag("debrief_skill_bars"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -197,20 +219,11 @@ fun CoachDebriefScreen(
             }
         }
 
-        DaylightSectionHeader(title = "FEEDBACK DEINES COACHS")
-        Column(modifier = Modifier.testTag("debrief_coach_card"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Text(current.feedback.strength, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f), color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.92f))
-            Text(current.feedback.action, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
-        }
-
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
-
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
         DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        // Fux presents the four readings — he frames the real
-        // linguistic reasons the engine found; he replaces no
-        // content and adds no copy.
+        // The four readings as one tight card group (3 Dec 2026, Instinct, lane A).
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",
@@ -238,6 +251,7 @@ fun CoachDebriefScreen(
                     ?: "Keine Ausdrücke zum Wiederholen in dieser Session.",
                 palette = palette
             )
+        }
 
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
@@ -324,11 +338,42 @@ fun CoachDebriefScreen(
             }
             }
 
-        DsGlowButton(text = "Weiter", onClick = onClose, mood = DsMood.PRIMARY, testTag = "debrief_continue")
+    }
+    // Sticky bottom bar: the one cream pill over a night fade.
+    Column(
+        modifier = Modifier
+            .align(androidx.compose.ui.Alignment.BottomCenter)
+            .fillMaxWidth()
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(
+                        Color.Transparent,
+                        com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.92f),
+                        com.example.ui.ds.DaylightColors.Night
+                    )
+                )
+            )
+            .padding(top = 32.dp)
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 16.dp),
+            contentAlignment = androidx.compose.ui.Alignment.Center
+        ) {
+            DsGlowButton(
+                text = "Weiter",
+                onClick = onClose,
+                mood = DsMood.PRIMARY,
+                testTag = "debrief_continue",
+                modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
+            )
+        }
+    }
     }
 }
 
-/** One of the four readings (§3.5): a numbered concept, its own words, no score. */
+/** One of the four readings (§3.5): a numbered concept, its own words, no score.
+ *  3 Dec 2026, Instinct (lane A, Andrew): each reading sits on its own quiet
+ *  rounded surface so the four stay readable as cards. */
 @Composable
 private fun ConceptReading(
     number: Int,
@@ -336,7 +381,14 @@ private fun ConceptReading(
     text: String,
     palette: com.example.ui.theme.VibePalette
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f))
+            .padding(DsSpace.md),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+    ) {
         Text(
             "$number · $title",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
