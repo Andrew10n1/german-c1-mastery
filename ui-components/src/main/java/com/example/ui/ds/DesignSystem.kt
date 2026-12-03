@@ -341,10 +341,10 @@ fun DsCard(
             .background(
                 // Lane N: charcoal values shared with Lane I: card 1D1E22, elevated 26272C, border 3A3B40.
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color(0xFF1B1E47), Color(0xFF14173A))
+                    listOf(PaletteB.ElevatedSurface, PaletteB.CardSurface)
                 )
             )
-            .border(BorderStroke(1.dp, Color(0xFF2E3366)), shape)
+            .border(BorderStroke(1.dp, PaletteB.BorderStroke), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)

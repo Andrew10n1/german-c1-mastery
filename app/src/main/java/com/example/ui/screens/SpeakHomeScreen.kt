@@ -182,19 +182,20 @@ fun SpeakHomeScreen(
                 .height(168.dp)
                 .clip(RoundedCornerShape(20.dp))
         ) {
-            Image(
-                painter = painterResource(com.example.R.drawable.photo_speak_munich),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+            // Lane N: no stock photo. A navy field with one violet glow; the headline is the image.
             Box(
                 modifier = Modifier.fillMaxSize().background(
                     androidx.compose.ui.graphics.Brush.verticalGradient(
-                        listOf(
-                            androidx.compose.ui.graphics.Color(0x66141210),
-                            androidx.compose.ui.graphics.Color(0xF2141210)
-                        )
+                        listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgBase)
+                    )
+                )
+            )
+            Box(
+                modifier = Modifier.fillMaxSize().background(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f), androidx.compose.ui.graphics.Color.Transparent),
+                        center = androidx.compose.ui.geometry.Offset(900f, 60f),
+                        radius = 700f
                     )
                 )
             )
@@ -209,8 +210,8 @@ fun SpeakHomeScreen(
                 )
                 Text(
                     text = "Sag es auf Deutsch.",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = androidx.compose.ui.graphics.Color(0xFFF2EDE3)
+                    style = com.example.ui.ds.daylightHero(44.sp),
+                    color = com.example.ui.ds.PaletteB.TextPrimary
                 )
             }
         }

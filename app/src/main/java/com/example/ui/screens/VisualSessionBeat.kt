@@ -1361,7 +1361,7 @@ internal fun renderVisualMediaBeat(
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
             // Lane N (3 Dec 2026): no outline, one line of task, a drawn 5-W grid instead of two paragraphs.
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = Color(0xFF14173A)) {
+            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = com.example.ui.ds.PaletteB.CardSurface) {
                 Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
@@ -1370,7 +1370,7 @@ internal fun renderVisualMediaBeat(
                     Row(Modifier.fillMaxWidth().padding(top = DsSpace.xs), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf("Wer", "Was", "Wo", "Wann", "Warum").forEach { w ->
                             Box(
-                                Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF1B1E47)),
+                                Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.PaletteB.ElevatedSurface),
                                 contentAlignment = Alignment.Center
                             ) { Text(w, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight, maxLines = 1) }
                         }
