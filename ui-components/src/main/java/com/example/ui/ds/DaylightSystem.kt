@@ -63,20 +63,27 @@ import com.example.uicomponents.R
  * see docs/ASSET-LICENSES.md. No photograph in this system shows a person.
  */
 object DaylightColors {
+    // Dark-first (3 Dec 2026, owner direction via the parent agent): the daylight palette is
+    // replaced, not skinned. Grounds are charcoal, ink is ivory, the one accent is ember.
+    // v2 (3 Dec 2026): Ivory/Cream/Ink are SEMANTIC (ivory type vs dark ink); screens use Ink for
+    // dark text on light chips and Ivory as light type over photos. v1 inverted them and broke
+    // legibility (run 47088262531), so they keep their meaning; only dark grounds change here.
     val Ivory = Color(0xFFFFF1DE)
     val Cream = Color(0xFFF6E9DC)
     val Ink = Color(0xFF1A0D16)
-    val Night = Color(0xFF0A0710)
+    val Night = Color(0xFF0B0C0E)
     /** Neutral near-black for full-bleed session screens, no plum tint (3 Dec 2026 Berlin, Instinct). */
     val Charcoal = Color(0xFF0B0B0D)
-    val Lesen = Color(0xFFFFD36A)
+    // Skill colors re-harmonized for charcoal: no gold, no violet (owner direction).
+    // Lesen = warm paper, Hoeren = teal, Sprechen = rose, Schreiben = ember-family clay.
+    val Lesen = Color(0xFFF2E8D8)
     val Hoeren = Color(0xFF7FE6DC)
     val Sprechen = Color(0xFFFF7FB4)
-    val Schreiben = Color(0xFFA99BFF)
+    val Schreiben = Color(0xFFC98A5F)
     val Ember = Color(0xFFFF9A5C)
 
     /** Ink of the global photo dim. */
-    val PhotoDimInk = Color(0xFF08040A)
+    val PhotoDimInk = Color(0xFF07080A)
 
     /** Global reduced photo opacity: every photograph is dimmed by 22% (value 22% relayed by the parent agent 2 Dec 2026, matches the existing dim). */
     const val PHOTO_DIM = 0.22f
