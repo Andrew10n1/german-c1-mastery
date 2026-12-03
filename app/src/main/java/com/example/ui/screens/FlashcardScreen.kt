@@ -347,6 +347,13 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             Spacer(Modifier.weight(1f))
             if (result == null) {
                 if (!revealed) {
+                    // Persistent input label (audit, 3 Dec 2026): a placeholder is not a
+                    // label, so the caption stays on screen while typing.
+                    Text(
+                        if (hasCloze) "FEHLENDES WORT EINTIPPEN" else "AUSDRUCK EINTIPPEN",
+                        style = DaylightLabel, color = Soft, textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("flashcards_input_label")
+                    )
                     if (hasCloze) {
                         // Inline typing: the hidden field captures the keys, the blank in the
                         // sentence fills with what is typed (Lingvist feel, 3 Dec 2026).
@@ -367,7 +374,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                                     keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
                                     modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
                                 )
-                                if (typed.isEmpty()) Text("Ausdruck eintippen", style = daylightSerif(20.sp, italic = true), color = Soft)
+                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.55f))
                             }
                             Box(Modifier.width(220.dp).height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                         }
