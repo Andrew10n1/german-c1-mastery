@@ -108,22 +108,12 @@ internal fun ExploreFeedCard(
             // (publisher image missing, loading or failed), ITS credit renders on the card.
             // Previously the hero displayed uncredited and the long-press menu still named
             // the failed publisher photo — wrong attribution both ways.
-            fallbackCredit = hero?.credit,
+            fallbackCredit = null, // drawn glow cover instead of stock hero (3 Dec 2026, Instinct)
             modifier = Modifier.fillMaxSize()
         ) {
             when {
-                hero != null -> Image(
-                    painter = painterResource(hero.resId),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
-                else -> Box(
-                    Modifier.fillMaxSize().background(
-                        Brush.verticalGradient(listOf(Color(0xFF24211F), Color(0xFF0F0F11)))
-                    )
-                )
+                else -> DrawnGlowField(modifier = Modifier.fillMaxSize(), glowX = 0.75f, glowY = 0.3f)
             }
         }
         // Legibility scrim: clear down to ~50%, then darkening to 0.85 at the bottom.

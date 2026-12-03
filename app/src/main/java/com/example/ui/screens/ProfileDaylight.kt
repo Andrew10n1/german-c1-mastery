@@ -64,9 +64,9 @@ import com.example.ui.theme.LocalVibePalette
 internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
     isDark = true,
     canvasBg = DaylightColors.Night,
-    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
-    elevatedSurface = Color.White.copy(alpha = 0.08f),
-    borderStroke = Color.White.copy(alpha = 0.28f),
+    cardSurface = com.example.ui.ds.PaletteB.CardSurface, // audit 2 (3 Dec 2026, lane I): charcoal, no white-alpha glass
+    elevatedSurface = com.example.ui.ds.PaletteB.ElevatedSurface,
+    borderStroke = com.example.ui.ds.PaletteB.BorderStroke,
     textPrimary = DaylightColors.Ivory,
     textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
     primaryAccent = DaylightColors.Cream,
@@ -83,9 +83,7 @@ internal fun Modifier.daylightGlassSurface(
     return this
         .shadow(shadowElevation, shape, ambientColor = Color.Black, spotColor = Color.Black)
         .clip(shape)
-        .background(DaylightColors.Night.copy(alpha = 0.38f))
-        .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))
-        .border(1.dp, Color.White.copy(alpha = 0.28f), shape)
+        .background(com.example.ui.ds.PaletteB.CardSurface)
 }
 
 /** Re-provides the palette, content colour and Inter / Instrument Serif Material typography. */
@@ -165,9 +163,9 @@ internal fun DaylightProfileHeader(
     height: androidx.compose.ui.unit.Dp = 140.dp,
     subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp,
     // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
-    // can sit on Lane J's flat charcoal; defaults are lane N dark charcoal (merged 3 Dec 2026, Instinct).
-    gradientColors: List<Color> = listOf(Color(0xFF121214), Color(0xFF161412), Color(0xFF0B0B0D)),
-    glowColor: Color = Color(0xFFFF9A5C),
+    // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
+    gradientColors: List<Color> = listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgMid, com.example.ui.ds.PaletteB.BgBase),
+    glowColor: Color = com.example.ui.ds.PaletteB.BgTop,
     contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
 ) {
     val ivory = DaylightColors.Ivory

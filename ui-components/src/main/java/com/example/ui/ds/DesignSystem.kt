@@ -567,10 +567,10 @@ fun DsIconAction(
             modifier = Modifier
                 .size(size)
                 .clip(MaterialTheme.shapes.medium)
-                .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+                .background(if (mood == DsMood.NEUTRAL) palette.elevatedSurface else accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
             contentAlignment = Alignment.Center
         ) {
-            ThemeIcon(icon = icon, size = size * 0.52f, tint = accent)
+            ThemeIcon(icon = icon, size = size * 0.52f, tint = if (mood == DsMood.NEUTRAL) palette.textPrimary else accent)
         }
     }
 }
@@ -911,10 +911,10 @@ fun DsBackAction(
             modifier = Modifier
                 .size(chipSize)
                 .clip(MaterialTheme.shapes.medium)
-                .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+                .background(palette.elevatedSurface),
             contentAlignment = Alignment.Center
         ) {
-            ThemeIcon(icon = AppIcon.CHEVRON_LEFT, size = chipSize * 0.52f, tint = accent)
+            ThemeIcon(icon = AppIcon.CHEVRON_LEFT, size = chipSize * 0.52f, tint = palette.textPrimary)
         }
         Text(
             text = text,

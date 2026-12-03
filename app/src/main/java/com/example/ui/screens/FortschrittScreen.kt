@@ -734,7 +734,6 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .fillMaxWidth()
-            .background(com.example.ui.ds.DaylightColors.Night)
             .padding(horizontal = 24.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -755,20 +754,11 @@ private fun FortschrittHero(
             .height(790.dp)
             .background(com.example.ui.ds.DaylightColors.Night)
     ) {
-        com.example.ui.ds.DaylightPhoto(
-            imageRes = com.example.ui.ds.DaylightPlaces.rothenburg,
-            focusY = 0.6f,
-            saturation = 0.8f,
-            contrast = 1.2f,
-            brightness = 0.8f,
-            wash = listOf(0f to com.example.ui.ds.PaletteB.BorderStroke, 1f to com.example.ui.ds.PaletteB.AccentViolet),
-            scrim = listOf(
-                0f to Color(0xFF1A110B).copy(alpha = 0.5f),
-                0.25f to Color(0xFF0A0A0B).copy(alpha = 0.2f),
-                0.8f to Color(0xFF08040A).copy(alpha = 0.95f),
-                1f to Color(0xFF08040A)
-            ),
-            modifier = Modifier.matchParentSize().haze(hazeState)
+        // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
+        DrawnGlowField(
+            modifier = Modifier.matchParentSize().haze(hazeState),
+            glowX = 0.78f,
+            glowY = 0.22f
         )
         Text(
             text = "FORTSCHRITT",
@@ -815,23 +805,13 @@ private fun FortschrittHero(
                             ) + if (done) ": gelernt" else ": noch offen"
                         }
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(if (done) Color(0xFFFFD9A8) else Color.Transparent)
-                        .then(
-                            if (done) Modifier else Modifier.drawBehind {
-                                drawCircle(
-                                    color = Color(0xFFFFD9A8).copy(alpha = 0.18f),
-                                    radius = size.minDimension / 2f + 4.dp.toPx()
-                                )
-                                drawCircle(
-                                    color = Color.White.copy(alpha = 0.65f),
-                                    radius = size.minDimension / 2f - 1.dp.toPx(),
-                                    style = androidx.compose.ui.graphics.drawscope.Stroke(
-                                        width = 1.5.dp.toPx(),
-                                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
-                                            floatArrayOf(4.dp.toPx(), 4.dp.toPx())
-                                        )
-                                    )
-                                )
+                        // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
+                        // today = ember.
+                        .background(
+                            when {
+                                offset == 0 -> com.example.ui.ds.DaylightColors.Ember
+                                done -> com.example.ui.ds.DaylightColors.Ivory
+                                else -> com.example.ui.ds.PaletteB.ElevatedSurface
                             }
                         ),
                     contentAlignment = Alignment.Center
@@ -839,15 +819,15 @@ private fun FortschrittHero(
                     Text(
                         text = letter,
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                        color = if (done) com.example.ui.ds.DaylightColors.Ink else ivory
+                        color = if (done || offset == 0) com.example.ui.ds.PaletteB.BgBase else ivory
                     )
                 }
             }
         }
-        com.example.ui.ds.DaylightGlass(
-            hazeState = hazeState,
-            radius = 28.dp,
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth()
+        com.example.ui.ds.DsCard(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
+            contentPadding = 0.dp,
+            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
@@ -872,7 +852,7 @@ private fun FortschrittHero(
                                 .weight(1f)
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(if (skill in doneToday) skill.color else Color.White.copy(alpha = 0.25f))
+                                .background(if (skill in doneToday) skill.color else com.example.ui.ds.PaletteB.BorderStroke)
                         )
                     }
                 }
@@ -883,10 +863,10 @@ private fun FortschrittHero(
                 )
             }
         }
-        com.example.ui.ds.DaylightGlass(
-            hazeState = hazeState,
-            radius = 28.dp,
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth()
+        com.example.ui.ds.DsCard(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
+            contentPadding = 0.dp,
+            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
@@ -919,7 +899,7 @@ private fun FortschrittHero(
                                 .fillMaxWidth()
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(Color.White.copy(alpha = 0.2f))
+                                .background(com.example.ui.ds.PaletteB.BorderStroke)
                         ) {
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier
