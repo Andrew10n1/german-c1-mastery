@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -97,5 +99,17 @@ class LaneHShotTest : BeatShotTestBase() {
         )
         compose.setContent { GermanC1Theme { WochenBriefScreen(letter = letter, onBack = {}) } }
         shot("lane_h_wochen_brief")
+    }
+
+    @Test
+    fun werkzeugeList() {
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Column(
+                    modifier = androidx.compose.ui.Modifier.padding(16.dp),
+                ) { FortschrittWerkzeugeCard(onOpenTool = {}) }
+            }
+        }
+        shot("lane_h_werkzeuge")
     }
 }

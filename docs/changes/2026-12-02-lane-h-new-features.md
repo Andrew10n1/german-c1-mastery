@@ -317,3 +317,7 @@ green full-suite run on the branch tip has NOT been obtained yet.
 ## DiktatScreenTest idle hang: root cause and fix (3 Dec 2026, Instinct)
 
 Lane K merge run 47056420744 shard 2: all six DiktatScreenTest tests failed with AppNotIdleException at `compose.setContent`. Bisected with a temporary single-fork CI job (removed): the hang needs `MainActivityNavigationTest`, then a `SpeechPipelineE2eTest` test that constructs `GermanSpeechRecognizerController` (Compose `mutableStateOf` fields written outside a composition), then any later compose test in the same fork. Runs: 47061715387 (green without MainActivityNavigation), 47063119749, 47065951742 (green), 47067368863 and 47068843664 (hung), 47070471024 (per-method matrix: only controller-using tests hang), 47072145518 (green with fix). Fix: SpeechPipelineE2eTest builds and drives the controller inside `Snapshot.withMutableSnapshot`. No production code or other lanes' files changed.
+
+## 3 Dec 2026 (Instinct): layout tune
+- Wochen-Brief title is now "Dein Wochenbrief" with "KW nn · ..." as the subtitle; hero is a drawn glowing letter page (LaneHHero.BRIEF).
+- Werkzeuge card extracted to `FortschrittWerkzeugeCard` (internal) so LaneHShotTest renders it alone (lane_h_werkzeuge).
