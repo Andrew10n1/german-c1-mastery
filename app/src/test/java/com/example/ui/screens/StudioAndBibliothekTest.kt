@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import com.example.data.local.SavedWordReviewItem
@@ -193,9 +194,22 @@ class StudioAndBibliothekTest {
     // before the toggle had its click action. Click again only while the row is still absent.
     /** Bibliothek has two tabs now (3 Dec 2026, Instinct): Wörter (default) and Texte. */
     private fun openTexteTab() {
-        compose.onNodeWithTag("library_filter_1").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(500)
-        compose.waitForIdle()
+        // 3 Dec 2026 (Instinct): CI run 47126981425 showed one semantics click did not switch the
+        // tab. Alternate touch click and semantics click until the chip reports selected.
+        var attempts = 0
+        fun selected() = compose.onAllNodes(
+            androidx.compose.ui.test.hasTestTag("library_filter_1") and
+                androidx.compose.ui.test.SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)
+        ).fetchSemanticsNodes().isNotEmpty()
+        while (!selected() && attempts++ < 4) {
+            val chip = compose.onNodeWithTag("library_filter_1")
+            if (attempts % 2 == 1) chip.performClick() else chip.performSemanticsAction(SemanticsActions.OnClick)
+            compose.mainClock.advanceTimeBy(500)
+            compose.waitForIdle()
+        }
+        if (!selected()) {
+            println("TEXTE-TAB-DIAG " + compose.onRoot().printToString())
+        }
     }
 
     private fun expandUntilRowExists(toggleTag: String, rowTag: String) {
