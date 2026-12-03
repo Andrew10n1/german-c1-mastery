@@ -58,7 +58,12 @@ internal fun ExploreHero(
     // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
     // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+        // Narrow or large-text screens: "Neu heute" must not run off the right edge.
+        val w = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+        val fit = if (isLargeText() || w < 340) minOf(78f, (w - 44) / 4.1f) else 78f
+        fit.dp.toSp()
+    }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)

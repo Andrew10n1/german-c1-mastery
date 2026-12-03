@@ -352,9 +352,9 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             Triple("SCHREIBEN", 336f, 104f)
         )
         // Large text: these four labels sit on a fixed drawing, so their size is capped at
-        // 1.3x of the base (the rest of the screen still scales fully).
+        // 1.15x of the base (the rest of the screen still scales fully).
         val fs = androidx.compose.ui.platform.LocalDensity.current.fontScale
-        val labelSp = (11f * minOf(fs, 1.3f) / fs).sp
+        val labelSp = (11f * minOf(fs, 1.15f) / fs).sp
         points.forEachIndexed { i, (label, x, y) ->
             Box(
                 modifier = Modifier
