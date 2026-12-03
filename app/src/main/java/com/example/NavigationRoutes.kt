@@ -20,7 +20,6 @@ const val ROUTE_LESESAAL = "lesesaal"
 // top-level destination, and the old Üben hub (curriculum modules + embedded
 // quiz) moved to a workshop sub-screen under Studio.
 const val ROUTE_BIBLIOTHEK = "bibliothek"
-const val ROUTE_WERKSTATT = "werkstatt"
 /** Four-room practice surface; ROUTE_UBEN below stays the curriculum workshop. */
 const val ROUTE_STUDIO = "studio"
 // GAP-2 option C (29 Nov 2026, owner decision): dedicated Hören + Schreiben
@@ -99,7 +98,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
     ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
-    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
 }
 
