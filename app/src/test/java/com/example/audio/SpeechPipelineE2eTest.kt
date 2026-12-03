@@ -96,10 +96,12 @@ class SpeechPipelineE2eTest {
 
     @Test
     fun `transcript triggers prosody feedback with filler detection and flow score`() {
-        val controller = GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        val controller = Snapshot.withMutableSnapshot {
+            GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        }
         val transcript = "ähm das Meeting wurde verschoben, also das Meeting wurde verschoben"
 
-        controller.analyzeProsody(transcript, customDurationSec = 12f)
+        Snapshot.withMutableSnapshot { controller.analyzeProsody(transcript, customDurationSec = 12f) }
 
         val metrics = controller.prosodyMetrics
         assertNotNull("analyzeProsody produced no metrics", metrics)
@@ -158,8 +160,10 @@ class SpeechPipelineE2eTest {
 
         // The Android SpeechRecognizer is unavailable under Robolectric; the controller
         // must report the German availability message rather than silently succeeding.
-        val controller = GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
-        controller.startListening()
+        val controller = Snapshot.withMutableSnapshot {
+            GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        }
+        Snapshot.withMutableSnapshot { controller.startListening() }
         assertTrue(!controller.isListening)
         assertEquals(
             "Spracherkennung ist auf diesem Gerät nicht verfügbar.",
