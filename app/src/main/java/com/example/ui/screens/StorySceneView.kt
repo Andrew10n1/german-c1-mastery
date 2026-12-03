@@ -112,7 +112,7 @@ fun characterImageResFor(speakerId: String): Int? = when (speakerId) {
     else -> null
 }
 
-private val CHARACTER_COLOR_POOL = listOf(0xFFE8A33D, 0xFF7FB8C9, 0xFFC9A0DC, 0xFFE0B084, 0xFF9BC9A8, 0xFFD9A0A0)
+private val CHARACTER_COLOR_POOL = listOf(0xFF9D8CFF, 0xFF6E7CFF, 0xFFB48CFF, 0xFF8FA0FF, 0xFFC9BFFF, 0xFF7A5CFF)
 
 /** Deterministic avatar color per character; real art replaces this later. */
 fun stableColorForCharacter(speakerId: String): Color =
