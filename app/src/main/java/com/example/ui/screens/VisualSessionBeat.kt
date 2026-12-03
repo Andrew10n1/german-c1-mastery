@@ -769,11 +769,11 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotListeningInteractionTransferCards() {
             if (unit.content.interaction.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         "SCHRITT 5/6 · INTERAKTION · ZU ZWEIT",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_interaction_task")
                     )
                     Text(
@@ -789,11 +789,11 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (unit.content.transfer.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         "SCHRITT 6/6 · TRANSFER · NEUE SITUATION",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_transfer_task")
                     )
                     Text(
@@ -959,12 +959,24 @@ internal fun renderVisualLessonBeat(
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                OutlinedTextField(
+                androidx.compose.material3.TextField(
                     value = retrievalText,
                     onValueChange = { retrievalText = it },
                     enabled = !solutionRevealed,
                     minLines = 3,
                     placeholder = { Text("Dein Abruf aus dem Gedächtnis …") },
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    colors = androidx.compose.material3.TextFieldDefaults.colors(
+                        focusedContainerColor = palette.cardSurface,
+                        unfocusedContainerColor = palette.cardSurface,
+                        disabledContainerColor = palette.cardSurface,
+                        focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        focusedTextColor = palette.textPrimary,
+                        unfocusedTextColor = palette.textPrimary,
+                        disabledTextColor = palette.textSecondary
+                    ),
                     modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
                 )
                 if (!solutionRevealed) {
@@ -1006,10 +1018,10 @@ internal fun renderVisualLessonBeat(
         val questionBlock: @Composable () -> Unit = {
             if (retrievalMode) {
                 task?.let { currentTask ->
-                    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                    Column {
                         InteractiveExercise(
                             kicker = "ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
-                            kickerColor = pillarColor,
+                            kickerColor = palette.textSecondary,
                             prompt = currentTask.question,
                             options = currentTask.options,
                             correctIndex = currentTask.correctIndex,
@@ -1070,13 +1082,12 @@ internal fun renderVisualLessonBeat(
         val readingFooterExtra: @Composable ColumnScope.() -> Unit = {
             if (!retrievalMode || showText) {
                 if (glosses.isNotEmpty()) {
-                    Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                     glosses.forEachIndexed { glossIndex, gloss ->
                         val glossOpen = openGloss == glossIndex
                         Surface(
                             shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                            color = palette.cardSurface,
-                            border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
+                            color = if (glossOpen) palette.cardSurface else androidx.compose.ui.graphics.Color.Transparent,
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                         ) {
                             Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1097,14 +1108,9 @@ internal fun renderVisualLessonBeat(
                     onClick = { showText = false }
                 )
             } else {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = palette.cardSurface
-                ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
-                        modifier = Modifier.padding(DsSpace.md),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -1399,11 +1405,12 @@ internal fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = palette.imprintStageBg, border = BorderStroke(1.5.dp, palette.borderStroke)) {
-                Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat listening header, no box, neutral labels.
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(vertical = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                    Text(mission.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
+                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }

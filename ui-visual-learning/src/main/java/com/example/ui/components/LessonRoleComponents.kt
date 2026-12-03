@@ -459,13 +459,7 @@ fun LessonSummaryVisual(
                     )
                 }
             }
-            recallPoints.forEach { point ->
-                Text(
-                    text = "• $point",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
-                )
-            }
+            // Lane J (3 Dec 2026 Berlin, Instinct): bullets dropped, the numbered nodes already say it.
             if (hasSurgery) {
                 OutlinedButton(
                     onClick = { showSurgeryComparison = !showSurgeryComparison },
