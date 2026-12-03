@@ -973,10 +973,12 @@ class DiagnosticController(
         // Fachgebiet (3 Dec 2026, Instinct): Lane O's lean field-scenario overlays join
         // the Tagesplan pool here, at read time, so the personalized library's content
         // contract (audio spec, comprehension tasks, register alternatives) keeps
-        // applying only to the full-shape base and year-pack exercises.
+        // applying only to the full-shape base and year-pack exercises. Only overlays
+        // matching the profile join: with an empty profile or no match the pool is
+        // exactly the library, and prioritized == library still holds.
         val personalizedLib = curriculum.getPersonalizedLibrary().let { lib ->
-            val field = curriculum.getFieldExercises()
-            if (field.isEmpty()) lib else lib.copy(exercises = (lib.exercises + field).distinctBy { it.id })
+            val overlays = personalisationProfile.pick(curriculum.getFieldExercises(), requireMatch = true) { it.tags }
+            if (overlays.isEmpty()) lib else lib.copy(exercises = (lib.exercises + overlays).distinctBy { it.id })
         }
         val prioritizedPersonalized = prioritizePersonalizedExercises(
             library = personalizedLib,

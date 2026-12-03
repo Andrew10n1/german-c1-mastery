@@ -38,8 +38,10 @@ byte-identical to before.
    library breaks its content contract (ExampleRobolectricTest, r49 failure). The
    Tagesplan mix merges them at read time — `CurriculumGateway.getFieldExercises()`
    (default empty), `C1CurriculumRepository` override, and `DiagnosticController`
-   appends them to the projector input. Field speaking prompts merge into
-   `speakingPrompts` directly (full shape, ids disjoint from the base bank).
+   appends only profile-MATCHING overlays (requireMatch) to the projector input, so an
+   empty profile yields exactly the library and the prioritized == library invariant
+   holds. Field speaking prompts merge into `speakingPrompts` directly (full shape, ids
+   disjoint from the base bank).
 4. `ScenarioFamilyGenerator.generateAllFamiliesAndExercises(missions, profile)` — missions
    whose track belongs to a selected field generate first, weighted by field share
    (stable; empty profile keeps input order).
