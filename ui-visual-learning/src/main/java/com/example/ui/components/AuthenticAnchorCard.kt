@@ -1,6 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -80,28 +83,6 @@ fun AuthenticAnchorCard(
                     color = palette.textPrimary
                 )
             }
-            if (anchor.objectives.isNotEmpty()) {
-                Text(
-                    text = "LERNZIELE",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accent,
-                    modifier = Modifier.testTag("authentic_anchor_objectives_label")
-                )
-                anchor.objectives.forEachIndexed { index, objective ->
-                    Text(
-                        text = "— $objective",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textPrimary,
-                        modifier = Modifier.testTag("authentic_anchor_objective_$index")
-                    )
-                }
-            }
-            Text(
-                text = AuthenticReadingLoader.toLearningResource(anchor).accessNoteDe,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                modifier = Modifier.testTag("authentic_anchor_access_note")
-            )
             when (anchor.availability) {
                 AuthenticAnchorAvailability.VERIFIED, AuthenticAnchorAvailability.PARTIAL ->
                     DsGlowButton(
@@ -122,6 +103,38 @@ fun AuthenticAnchorCard(
                         color = palette.textSecondary,
                         modifier = Modifier.testTag("authentic_anchor_unresolved")
                     )
+            }
+            Text(
+                text = AuthenticReadingLoader.toLearningResource(anchor).accessNoteDe,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.testTag("authentic_anchor_access_note")
+            )
+            // 3 Dec 2026, Instinct (lane A): passage first. The summary and the open button lead;
+            // the goals are collapsed behind one toggle, the access note sits below the button.
+            if (anchor.objectives.isNotEmpty()) {
+                var goalsOpen by rememberSaveable(anchor.unitId) { mutableStateOf(false) }
+                Text(
+                    text = if (goalsOpen) "LERNZIELE AUSBLENDEN" else "LERNZIELE ANZEIGEN (${anchor.objectives.size})",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                    color = accent,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable { goalsOpen = !goalsOpen }
+                        .wrapContentHeight(Alignment.CenterVertically)
+                        .testTag("authentic_anchor_objectives_label")
+                )
+                if (goalsOpen) {
+                    anchor.objectives.forEachIndexed { index, objective ->
+                        Text(
+                            text = "— $objective",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary,
+                            modifier = Modifier.testTag("authentic_anchor_objective_$index")
+                        )
+                    }
+                }
             }
             anchor.fallback?.let {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

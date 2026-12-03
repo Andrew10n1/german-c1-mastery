@@ -98,22 +98,23 @@ fun ImprintMentalModelCanvas(
             Text(modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
             nodes.forEachIndexed { index, node ->
                 if (index > 0) {
-                    Text(
-                        text = when {
-                            comparison -> "  ·  ·  ·"
-                            diagramType == MentalDiagramArchetype.SPECTRUM -> "  ↕"
-                            else -> "  ↓"
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = palette.imprintStageSubtext
-                    )
+                    // 3 Dec 2026, Instinct (lane A): no dotted connector for comparisons (it read as
+                    // filler); arrows stay for flows and spectra.
+                    if (!comparison) {
+                        Text(
+                            text = if (diagramType == MentalDiagramArchetype.SPECTRUM) "  ↕" else "  ↓",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = palette.imprintStageSubtext
+                        )
+                    }
                 }
                 val highlighted = index == highlightIndex
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                    color = palette.imprintStageSurface,
-                    border = BorderStroke(if (highlighted) 2.dp else 1.dp, if (highlighted) accent else palette.borderStroke)
+                    // Only the focused node is boxed; the others are plain rows (no nested boxes).
+                    color = if (highlighted) palette.imprintStageSurface else androidx.compose.ui.graphics.Color.Transparent,
+                    border = if (highlighted) BorderStroke(2.dp, accent) else null
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(12.dp),

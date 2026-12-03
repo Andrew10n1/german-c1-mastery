@@ -12,6 +12,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -79,7 +88,9 @@ fun CoachDebriefScreen(
     onClose: () -> Unit,
     adjustmentSummaryDe: String? = null,
     savedResponse: CoachFeedbackRequest? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    stepsDone: Int? = null,
+    stepsTotal: Int? = null
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
     var current by remember { mutableStateOf(debrief) }
@@ -119,25 +130,77 @@ fun CoachDebriefScreen(
             modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            Text("SESSION ABGESCHLOSSEN", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.75f))
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color(0xFFF1C987)),
+                    contentAlignment = androidx.compose.ui.Alignment.Center
+                ) { Text("✓", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink) }
+                Spacer(Modifier.width(12.dp))
+                Text("SESSION ABGESCHLOSSEN", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.75f))
+            }
             Text(
-                current.sessionTitleDe,
-                style = com.example.ui.ds.daylightSerif(32.sp, italic = true),
-                color = ivory
+                "Session geschafft",
+                style = com.example.ui.ds.daylightSerif(34.sp, italic = true),
+                color = ivory,
+                modifier = Modifier.testTag("debrief_title")
             )
+            if (current.sessionTitleDe.isNotBlank()) {
+                Text(current.sessionTitleDe, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.7f))
+            }
+            val elapsed = current.elapsedDurationMinutes
+            val planned = current.plannedDurationMinutes
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.sm),
                 horizontalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                if (current.durationMinutes > 0) DebriefNumber("${current.durationMinutes}", "Minuten", Modifier.weight(1f))
-                if (current.assessedSkills.isNotEmpty()) DebriefNumber("${current.assessedSkills.size}", "Bereiche geprüft", Modifier.weight(1f))
-                if (best != null) DebriefNumber("${best.value} %", "Bestwert: ${best.key.labelDe}", Modifier.weight(1f))
+                if (elapsed != null) {
+                    DebriefNumber(
+                        if (planned != null && planned > 0) "$elapsed/$planned" else "$elapsed",
+                        "Minuten",
+                        Modifier.weight(0.9f)
+                    )
+                }
+                if (stepsDone != null) {
+                    DebriefNumber(
+                        if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal" else "$stepsDone",
+                        "Schritte",
+                        Modifier.weight(0.9f)
+                    )
+                }
+                if (best != null) {
+                    // 3 Dec 2026, Instinct (lane A): "Bestwert: <skill>" wrapped mid-word in a
+                    // third-width column, so the score names its skill on a second line and
+                    // the wider column keeps long skill names ("Leseverstehen") on one line.
+                    DebriefNumber("${best.value} %", "Bestwert", Modifier.weight(1.2f), sublabel = best.key.labelDe)
+                }
             }
-            Text(
-                current.feedback.strength,
-                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
-                color = ivory.copy(alpha = 0.92f)
-            )
+        }
+
+        if (current.skillScores.isNotEmpty()) {
+            DaylightSectionHeader(title = "DEINE BEREICHE HEUTE")
+            Column(modifier = Modifier.testTag("debrief_skill_bars"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                current.skillScores.entries.sortedByDescending { it.value }.forEach { (skill, score) ->
+                    val pct = score.coerceIn(0, 100)
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                            Text("$pct %", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                        }
+                        Box(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f))) {
+                            Box(modifier = Modifier.fillMaxWidth(pct / 100f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFFF1C987)))
+                        }
+                    }
+                }
+            }
+        }
+
+        DaylightSectionHeader(title = "FEEDBACK DEINES COACHS")
+        Column(modifier = Modifier.testTag("debrief_coach_card"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text(current.feedback.strength, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f), color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.92f))
+            Text(current.feedback.action, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
         }
 
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
@@ -261,7 +324,7 @@ fun CoachDebriefScreen(
             }
             }
 
-        DsGlowButton(text = "Zurück zur Heute-Ansicht", onClick = onClose, mood = DsMood.NEUTRAL)
+        DsGlowButton(text = "Weiter", onClick = onClose, mood = DsMood.PRIMARY, testTag = "debrief_continue")
     }
 }
 
@@ -293,9 +356,12 @@ private fun PlanRow(index: Int, item: CoachPlanItem) {
 }
 
 @Composable
-private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier) {
+private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier, sublabel: String? = null) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(value, style = com.example.ui.ds.daylightSerif(40.sp), color = com.example.ui.ds.DaylightColors.Ivory)
         Text(label, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f))
+        if (sublabel != null) {
+            Text(sublabel, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.55f))
+        }
     }
 }

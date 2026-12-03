@@ -181,16 +181,22 @@ fun VisualLessonDeck(
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            // 3 Dec 2026, Instinct (lane A): without a weight the long module title
+            // claimed the full row and squeezed the stage label into a one-letter-wide
+            // column that wrapped vertically; the title now ellipsizes instead.
             Text(
                 "${module.title.uppercase()} · KARTE ${step.slide + 1}/${slides.size}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textSecondary,
-                maxLines = 1
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
             Text(
                 step.stage.label + if (slide.isAiSynthesized) " · KI-generiert" else "",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
+                color = palette.primaryAccent,
+                maxLines = 1
             )
         }
 
