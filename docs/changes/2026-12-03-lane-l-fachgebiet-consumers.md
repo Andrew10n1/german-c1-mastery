@@ -31,6 +31,15 @@ byte-identical to before.
    `tags`, `germanInputInformell`, `speakingTaskInformell`, `interactionTaskInformell`,
    `transferTaskInformell` on exercises; `tags`, `targetSentenceInformell` on speaking
    prompts. Existing packs have no such keys and parse unchanged.
+
+   Field scenarios land in a separate `LoadedYearExpansion.fieldExercises` pool, NOT in
+   `extraExercises`: all 48 entries are lean (no audio spec, comprehension tasks,
+   register alternatives, speech reductions), so merging them into the personalized
+   library breaks its content contract (ExampleRobolectricTest, r49 failure). The
+   Tagesplan mix merges them at read time — `CurriculumGateway.getFieldExercises()`
+   (default empty), `C1CurriculumRepository` override, and `DiagnosticController`
+   appends them to the projector input. Field speaking prompts merge into
+   `speakingPrompts` directly (full shape, ids disjoint from the base bank).
 4. `ScenarioFamilyGenerator.generateAllFamiliesAndExercises(missions, profile)` — missions
    whose track belongs to a selected field generate first, weighted by field share
    (stable; empty profile keeps input order).

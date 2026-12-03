@@ -970,7 +970,14 @@ class DiagnosticController(
         val sortedRepoUnits = repoUnitProjection.sortedRepoUnits
         val topVitalRepoUnit = repoUnitProjection.topVitalRepoUnit
 
-        val personalizedLib = curriculum.getPersonalizedLibrary()
+        // Fachgebiet (3 Dec 2026, Instinct): Lane O's lean field-scenario overlays join
+        // the Tagesplan pool here, at read time, so the personalized library's content
+        // contract (audio spec, comprehension tasks, register alternatives) keeps
+        // applying only to the full-shape base and year-pack exercises.
+        val personalizedLib = curriculum.getPersonalizedLibrary().let { lib ->
+            val field = curriculum.getFieldExercises()
+            if (field.isEmpty()) lib else lib.copy(exercises = (lib.exercises + field).distinctBy { it.id })
+        }
         val prioritizedPersonalized = prioritizePersonalizedExercises(
             library = personalizedLib,
             progressMap = progressMap,

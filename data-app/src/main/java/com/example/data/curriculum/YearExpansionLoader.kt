@@ -36,6 +36,14 @@ data class LoadedYearExpansion(
     val rawAuditReport: YearReleaseAuditReport,
     val extraFamilies: List<ScenarioFamily>,
     val extraExercises: List<PersonalizedExercise>,
+    /**
+     * Lane O's field-scenario overlays (c1_field_scenarios.json, 3 Dec 2026, Instinct).
+     * Deliberately NOT part of [extraExercises]: these entries are lean (no audio spec,
+     * comprehension tasks, register alternatives or speech reductions), so they must not
+     * flow into the personalized library, whose content contract asserts those shapes.
+     * Consumers (Tagesplan mix) merge them at read time via CurriculumGateway.getFieldExercises.
+     */
+    val fieldExercises: List<PersonalizedExercise>,
     val readingPassages: List<C1ReadingPassage>,
     val mediaMissions: List<MediaImmersionMission>,
     val authenticListeningMissions: List<AuthenticListeningMission>,
@@ -99,9 +107,11 @@ object YearExpansionLoader {
                 PersonalizedLibraryLoader.parseExercisesArray(pack1Root.optJSONArray("exercises")) +
                     PersonalizedLibraryLoader.parseExercisesArray(pack2Root.optJSONArray("exercises")) +
                     PersonalizedLibraryLoader.parseExercisesArray(pack3Root.optJSONArray("exercises")) +
-                    PersonalizedLibraryLoader.parseExercisesArray(generalDomainRoot.optJSONArray("newExercises")) +
-                    PersonalizedLibraryLoader.parseExercisesArray(fieldScenarioRoot.optJSONArray("exercises"))
+                    PersonalizedLibraryLoader.parseExercisesArray(generalDomainRoot.optJSONArray("newExercises"))
                 ).distinctBy { it.id }
+            val fieldExercises = PersonalizedLibraryLoader.parseExercisesArray(
+                fieldScenarioRoot.optJSONArray("exercises")
+            ).distinctBy { it.id }
             val readingPassages = parseReadingPassages(readingRoot.optJSONArray("readingPassages")) +
                 parseReadingPassages(
                     readJsonObject(context, "c1_reading_passages_expansion.json")
@@ -164,6 +174,7 @@ object YearExpansionLoader {
                 rawAuditReport = parsedAudit,
                 extraFamilies = extraFamilies,
                 extraExercises = extraExercises,
+                fieldExercises = fieldExercises,
                 readingPassages = readingPassages,
                 mediaMissions = missions,
                 authenticListeningMissions = authenticMissions,
@@ -190,6 +201,7 @@ object YearExpansionLoader {
         rawAuditReport = parseAuditReport(JSONObject()),
         extraFamilies = emptyList(),
         extraExercises = emptyList(),
+        fieldExercises = emptyList(),
         readingPassages = emptyList(),
         mediaMissions = emptyList(),
         authenticListeningMissions = emptyList(),

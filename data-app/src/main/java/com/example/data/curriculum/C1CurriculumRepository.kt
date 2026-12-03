@@ -137,6 +137,9 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
 
     override fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
+    /** Lane O's field-scenario overlays, kept out of the library contract (3 Dec 2026, Instinct). */
+    override fun getFieldExercises(): List<PersonalizedExercise> = yearExpansion.fieldExercises
+
     override fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
         allExercisesCache.find { it.id == id }
 
@@ -234,7 +237,7 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
 
     /** The merged exercise pool ordered for this profile (tags plus track-mapped field ids). */
     fun getAllExercises(profile: com.example.data.resource.PersonalisationProfile): List<PersonalizedExercise> =
-        profile.pick(allExercisesCache) { it.tags + trackFieldTags(it.mappedContextTrack) }
+        profile.pick((allExercisesCache + yearExpansion.fieldExercises).distinctBy { it.id }) { it.tags + trackFieldTags(it.mappedContextTrack) }
 
     override fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
 
