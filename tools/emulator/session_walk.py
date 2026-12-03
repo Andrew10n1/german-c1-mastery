@@ -45,7 +45,7 @@ time.sleep(14)
 last = ''
 covers = []   # Lane P: per-session cover signature (the "„Quelle/Thema“" line shown before Beginnen)
 tags = []     # Lane P: every "Tag N' / M'" value seen, in order
-CAND = ['Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
+CAND = ['Nächste Session direkt starten', 'Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
         'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
 for i in range(1, 19):
     n = '%02d' % i
