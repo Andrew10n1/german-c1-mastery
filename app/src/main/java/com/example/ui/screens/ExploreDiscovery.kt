@@ -125,23 +125,13 @@ internal fun ExploreFilterChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(20.dp)
-    val ink = if (selected) DaylightColors.Ink else DaylightColors.Ivory
-    Text(
+    // 3 Dec 2026 (lane I, audit 2 #6): ghost outline chips are gone; the shared DsChip is
+    // charcoal fill + ivory text, selected = ivory fill.
+    com.example.ui.ds.DsChip(
         text = label,
-        style = MaterialTheme.typography.labelLarge,
-        color = ink,
-        maxLines = 1,
-        modifier = modifier
-            .heightIn(min = 40.dp)
-            .clip(shape)
-            .then(
-                if (selected) Modifier.background(DaylightColors.Ivory)
-                else Modifier.border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.4f)), shape)
-            )
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics { this.selected = selected }
-            .padding(horizontal = 14.dp, vertical = 9.dp)
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier.semantics { this.selected = selected }
     )
 }
 

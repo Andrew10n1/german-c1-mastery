@@ -105,19 +105,22 @@ internal fun HeuteCover(
         DaylightPhoto(
             imageRes = DaylightPlaces.hamburg,
             focusY = 0.55f,
+            // Audit 2 (3 Dec 2026, lane I): no violet sky. Charcoal top, ember horizon, and a
+            // mid scrim so the journey labels keep contrast over the sun glare (#4).
             wash = listOf(
-                0f to Color(0xFF3A2660),
-                0.28f to Color(0xFFC2506A),
+                0f to Color(0xFF1A1B1F),
+                0.28f to Color(0xFF8A4A2E),
                 0.42f to Color(0xFFFFA064),
                 0.58f to Color.Transparent,
                 1f to Color.Transparent
             ),
             scrim = listOf(
-                0f to Color(0xFF3C1E64).copy(alpha = 0.55f),
-                0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
-                0.50f to Color.Transparent,
-                0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
-                1f to Color(0xFF08040A).copy(alpha = 0.97f)
+                0f to Color(0xFF0B0B0D).copy(alpha = 0.55f),
+                0.30f to Color(0xFF0B0B0D).copy(alpha = 0.30f),
+                0.50f to Color(0xFF0B0B0D).copy(alpha = 0.32f),
+                0.70f to Color(0xFF0B0B0D).copy(alpha = 0.50f),
+                0.88f to Color(0xFF0B0B0D).copy(alpha = 0.97f),
+                1f to Color(0xFF0B0B0D).copy(alpha = 0.97f)
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -176,11 +179,13 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
-            DaylightGlass(
-                hazeState = hazeState,
-                modifier = Modifier.fillMaxWidth()
+            // Audit 2 #1: charcoal DsCard instead of plum-grey glass.
+            com.example.ui.ds.DsCard(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = 22.dp,
+                surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
             ) {
-                Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
+                Column {
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -219,8 +224,6 @@ internal fun HeuteCover(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
-                    Spacer(Modifier.width(8.dp))
-                    Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ink)
                 }
             }
         }

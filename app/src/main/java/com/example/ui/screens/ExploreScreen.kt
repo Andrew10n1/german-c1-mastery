@@ -372,10 +372,15 @@ fun ExploreScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
-                        DsPill(
+                        // Audit 2 #7 (3 Dec 2026, lane I): charcoal chip, ivory text; no gold outline.
+                        Text(
                             text = if (resources.size == 1) "1 Ressource" else "${resources.size} Ressourcen",
-                            mood = DsMood.PRIMARY,
-                            icon = AppIcon.SEARCH
+                            style = MaterialTheme.typography.labelLarge,
+                            color = com.example.ui.ds.DaylightColors.Ivory,
+                            modifier = Modifier
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                                .background(androidx.compose.ui.graphics.Color(0xFF26272C))
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                         // 2 Dec 2026: feed failures are never shown on the main screen. Curated
                         // content simply stays; the global offline banner covers true offline.
