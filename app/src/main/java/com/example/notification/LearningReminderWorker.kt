@@ -143,6 +143,7 @@ object LearningReminderScheduler {
         val workManager = WorkManager.getInstance(context)
         if (!preferences.remindersEnabled) {
             workManager.cancelUniqueWork(LearningReminderWorker.WORK_NAME)
+            workManager.cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
             return
         }
 
@@ -157,9 +158,26 @@ object LearningReminderScheduler {
             ExistingPeriodicWorkPolicy.UPDATE,
             workRequest
         )
+
+        // Evening light review (4 Dec 2026, Instinct): separate periodic work so
+        // either reminder can be cancelled without touching the other.
+        if (preferences.eveningLightReviewEnabled) {
+            val eveningRequest = PeriodicWorkRequestBuilder<EveningLightReviewWorker>(24, TimeUnit.HOURS)
+                .setInitialDelay(preferences.calculateEveningInitialDelayMillis(), TimeUnit.MILLISECONDS)
+                .addTag("c1_evening_light_review")
+                .build()
+            workManager.enqueueUniquePeriodicWork(
+                EveningLightReviewWorker.WORK_NAME,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                eveningRequest
+            )
+        } else {
+            workManager.cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
+        }
     }
 
     fun cancel(context: Context) {
         WorkManager.getInstance(context).cancelUniqueWork(LearningReminderWorker.WORK_NAME)
+        WorkManager.getInstance(context).cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
     }
 }

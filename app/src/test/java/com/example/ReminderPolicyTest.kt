@@ -35,6 +35,50 @@ class ReminderPolicyTest {
     }
 
     @Test
+    fun `evening light review only on active days`() {
+        assertTrue(ReminderPolicy.shouldSendEveningLightReview(today, today))
+        assertFalse(ReminderPolicy.shouldSendEveningLightReview(today, today - 1))
+        assertFalse(ReminderPolicy.shouldSendEveningLightReview(today, today - 7))
+    }
+
+    @Test
+    fun `evening light review never fires for future-dated activity`() {
+        assertFalse(ReminderPolicy.shouldSendEveningLightReview(today, today + 1))
+    }
+
+    @Test
+    fun `evening hour moves earlier out of quiet hours`() {
+        // Quiet hours 20:00-07:00 with a 21:00 evening wish: the top-up slides
+        // back to 19:00 instead of crossing into quiet time or the next morning.
+        val prefs = com.example.notification.NotificationPreferences(
+            quietHoursStartHour = 20,
+            quietHoursEndHour = 7,
+            eveningLightReviewHour = 21
+        )
+        val now = java.util.Calendar.getInstance().apply {
+            set(2026, 11, 4, 12, 0, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val fireAt = now + prefs.calculateEveningInitialDelayMillis(now)
+        val fireHour = java.util.Calendar.getInstance().apply { timeInMillis = fireAt }
+            .get(java.util.Calendar.HOUR_OF_DAY)
+        assertEquals(19, fireHour)
+    }
+
+    @Test
+    fun `evening delay targets same day when hour still ahead`() {
+        val prefs = com.example.notification.NotificationPreferences(eveningLightReviewHour = 21)
+        val now = java.util.Calendar.getInstance().apply {
+            set(2026, 11, 4, 18, 30, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val fireAt = now + prefs.calculateEveningInitialDelayMillis(now)
+        val fireCal = java.util.Calendar.getInstance().apply { timeInMillis = fireAt }
+        assertEquals(21, fireCal.get(java.util.Calendar.HOUR_OF_DAY))
+        assertEquals(4, fireCal.get(java.util.Calendar.DAY_OF_MONTH))
+    }
+
+    @Test
     fun `broken streak shows zero`() {
         assertEquals(5, ReminderPolicy.effectiveStreakDays(5, today, today))
         assertEquals(5, ReminderPolicy.effectiveStreakDays(5, today, today - 1))

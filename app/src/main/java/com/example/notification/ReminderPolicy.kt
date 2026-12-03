@@ -22,6 +22,14 @@ object ReminderPolicy {
         }
     }
 
+    /**
+     * Evening light review (4 Dec 2026, Instinct; learning-lane matrix, model-only
+     * +2-4% retention claim): a short recall top-up in the evening, sent ONLY on
+     * days the learner was already active. No night nudge to inactive learners.
+     */
+    fun shouldSendEveningLightReview(todayEpochDay: Long, lastActiveEpochDay: Long): Boolean =
+        todayEpochDay == lastActiveEpochDay
+
     /** Display value: a streak whose last active day is older than yesterday is already broken. */
     fun effectiveStreakDays(storedStreak: Int, todayEpochDay: Long, lastActiveEpochDay: Long): Int =
         if (lastActiveEpochDay >= todayEpochDay - 1L) storedStreak else 0
