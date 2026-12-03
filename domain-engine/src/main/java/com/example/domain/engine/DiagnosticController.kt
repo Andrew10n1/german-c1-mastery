@@ -46,6 +46,7 @@ import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -825,7 +826,8 @@ class DiagnosticController(
         declaredInterestTopics: Set<String> = emptySet(),
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
-        fieldTrackIds: List<String> = emptyList()
+        fieldTrackIds: List<String> = emptyList(),
+        personalisationProfile: PersonalisationProfile = PersonalisationProfile()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -975,7 +977,8 @@ class DiagnosticController(
             pillarSnapMap = pillarSnapMap,
             translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
             selectedTrack = selectedTrack,
-            unresolvedMistakes = unresolvedMistakes
+            unresolvedMistakes = unresolvedMistakes,
+            profile = personalisationProfile
         )
 
         val directive = synthesizeDirective(

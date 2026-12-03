@@ -305,7 +305,14 @@ object PersonalizedLibraryLoader {
                 correctionGuidance = e.optString("correctionGuidance"),
                 transferTask = e.optString("transferTask"),
                 delayedRetrievalTarget = e.optString("delayedRetrievalTarget"),
-                reviewSchedule = e.optString("reviewSchedule")
+                reviewSchedule = e.optString("reviewSchedule"),
+                // Fachgebiet/Register-Erweiterung (3 Dec 2026, Instinct): beide Keys sind
+                // optional; Packs ohne sie laden unverändert als neutrale Inhalte.
+                tags = e.optJSONArray("tags").toStringList().toSet(),
+                germanInputInformell = e.optString("germanInputInformell"),
+                speakingTaskInformell = e.optString("speakingTaskInformell"),
+                interactionTaskInformell = e.optString("interactionTaskInformell"),
+                transferTaskInformell = e.optString("transferTaskInformell")
             )
             }.onFailure {
                 Log.w(TAG, "Skipping library exercise ${e.optString("id", "?")}: ${it.message}")
