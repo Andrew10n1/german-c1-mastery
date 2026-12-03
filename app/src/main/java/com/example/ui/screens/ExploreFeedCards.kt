@@ -91,7 +91,7 @@ internal fun ExploreFeedCard(
     val formatName = feedCardFormatLabel(resource.format)
     Box(
         modifier = modifier
-            .height(height)
+            .then(if (isLargeText()) Modifier.heightIn(min = height) else Modifier.height(height))
             .testTag("explore_card_${resource.id}")
             .clip(shape)
             .background(DaylightColors.Night)
@@ -140,6 +140,7 @@ internal fun ExploreFeedCard(
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                .padding(top = if (isLargeText()) 56.dp else 0.dp)
         ) {
             Text(
                 text = resource.title,

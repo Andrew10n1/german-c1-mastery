@@ -96,13 +96,13 @@ internal fun ExploreHero(
         )
         Text(
             text = "ENTDECKEN",
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory,
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
             text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .align(Alignment.TopEnd)
