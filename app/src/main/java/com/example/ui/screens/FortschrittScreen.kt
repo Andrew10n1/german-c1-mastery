@@ -707,6 +707,12 @@ private fun FortschrittHero(
             color = ivory,
             modifier = Modifier.padding(start = 26.dp, top = 248.dp)
         )
+        // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
+        // and clipped the last day; shrink the dots on narrow screens.
+        val dayDot = minOf(
+            38.dp,
+            ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
+        )
         androidx.compose.foundation.layout.Row(
             modifier = Modifier.padding(start = 24.dp, top = 306.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -719,7 +725,7 @@ private fun FortschrittHero(
                 ).uppercase()
                 androidx.compose.foundation.layout.Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(dayDot)
                         .semantics(mergeDescendants = true) {
                             contentDescription = day.dayOfWeek.getDisplayName(
                                 java.time.format.TextStyle.FULL, java.util.Locale.GERMAN
