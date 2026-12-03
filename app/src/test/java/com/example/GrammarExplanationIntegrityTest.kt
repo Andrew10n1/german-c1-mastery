@@ -30,8 +30,10 @@ class GrammarExplanationIntegrityTest {
     }
 
     @Test
-    fun grammarSyllabusHasEighteenTopics() {
+    fun grammarSyllabusHasTwentyOneTopics() {
+        // 3 Dec 2026, Instinct: syllabus grew 18 -> 21 with the G5 modules
+        // (Futur II, Wortstellung/Informationsstruktur, Negation).
         val map = JSONObject(File(listOf("src/main/assets/c1_curriculum_map.json", "app/src/main/assets/c1_curriculum_map.json").first { File(it).exists() }).readText())
-        assertTrue("expected 18 grammar topics", map.getJSONArray("grammarSyllabus").length() == 18)
+        assertTrue("expected 21 grammar topics", map.getJSONArray("grammarSyllabus").length() == 21)
     }
 }
