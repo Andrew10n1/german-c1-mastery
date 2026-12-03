@@ -48,7 +48,13 @@ internal fun PlacementResultScreen(
     onFinished: () -> Unit
 ) {
         DaylightProfilePage {
-            DaylightProfileHeader(kicker = "Dein Startpunkt", title = "Startpunkt", subtitle = null)
+            DaylightProfileHeader(
+                kicker = "Dein Startpunkt",
+                title = "Startpunkt",
+                subtitle = null,
+                photo = com.example.R.drawable.photo_heute_stuttgart,
+                photoFocusY = 0.5f
+            )
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 com.example.ui.ds.DsCard {
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {

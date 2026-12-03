@@ -80,7 +80,7 @@ class VisualResponsiveVerificationTest {
         compose.onNodeWithText("Beim Anbieter öffnen").assertIsDisplayed()
         compose.onNodeWithTag("video_fallback_cover").assertIsDisplayed()
         compose.onNodeWithText("Stadtgrün gegen Hitze").assertIsDisplayed()
-        compose.onNodeWithText("Foto: Pexels · Pixabay").assertIsDisplayed()
+        compose.onNodeWithText("Foto: Dietmar Rabich · CC BY-SA 4.0").assertIsDisplayed()
         val label = if (autoCaptions) "Auto-Untertitel ungeprüft · nicht als Lerntext"
         else "Kein geprüftes Transkript verfügbar"
         compose.onNodeWithText(label).assertIsDisplayed()

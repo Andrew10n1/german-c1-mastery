@@ -258,7 +258,7 @@ fun UebenHubScreen(
                 onCheckpointAnswer = onCheckpointAnswer,
                 onFinished = { checkModule = null }
             )
-            DsGhostAction(text = "Check beenden", onClick = { checkModule = null })
+            com.example.ui.ds.DsButton(text = "Check beenden", onClick = { checkModule = null }, tone = com.example.ui.ds.DsButtonTone.Secondary)
         } else if (modules.isNotEmpty()) {
             // Quiet list, not a card: the module check is one row per module.
             var showAllModules by remember { mutableStateOf(false) }
@@ -266,17 +266,20 @@ fun UebenHubScreen(
                 DsSectionHeader(title = "Modul-Check")
                 val visibleModules = if (showAllModules) modules else modules.take(4)
                 visibleModules.forEach { module ->
-                    DsGhostAction(
+                    com.example.ui.ds.DsButton(
                         text = module.title,
                         onClick = { checkModule = module },
-                        testTag = "uben_module_${module.id}"
+                        tone = com.example.ui.ds.DsButtonTone.Secondary,
+                        modifier = Modifier.padding(bottom = DsSpace.sm),
+                        tag = "uben_module_${module.id}"
                     )
                 }
                 if (modules.size > 4) {
-                    DsGhostAction(
+                    com.example.ui.ds.DsButton(
                         text = if (showAllModules) "Weniger Module anzeigen" else "Alle ${modules.size} Module anzeigen",
                         onClick = { showAllModules = !showAllModules },
-                        testTag = "uben_module_show_all"
+                        tone = com.example.ui.ds.DsButtonTone.Secondary,
+                        tag = "uben_module_show_all"
                     )
                 }
             }
