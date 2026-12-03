@@ -35,14 +35,15 @@ fun ConceptDrawing(
     highlightIndex: Int,
     accent: Color,
     ink: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    height: androidx.compose.ui.unit.Dp = 132.dp
 ) {
     val n = nodeCount.coerceIn(1, 6)
     val hi = highlightIndex.coerceIn(0, n - 1)
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(132.dp)
+            .height(height)
             .semantics { contentDescription = "Skizze: ${diagramType.name.lowercase()} mit $n Teilen, Teil ${hi + 1} im Fokus" }
             .testTag("concept_drawing")
     ) {

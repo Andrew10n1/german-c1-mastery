@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -580,7 +582,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
                 DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
-                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = palette.elevatedSurface)
+                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = androidx.compose.ui.graphics.Color.Transparent)
             }
         }
         }
@@ -610,9 +612,10 @@ internal fun renderVisualLessonBeat(
             IvoryCard {
                 val palette = LocalVibePalette.current
                 Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                ListeningDrawing()
                 if (episode != null) {
-                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, maxLines = 2)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
                         "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)} · " +
@@ -621,7 +624,6 @@ internal fun renderVisualLessonBeat(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
-                    DsGhostAction(text = "Quellseite öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
@@ -645,28 +647,61 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_listening_dialogue")
                     )
                     Text(
-                        "Synthetische Stimme · lokale Sprachausgabe, offline und kostenlos",
+                        "Synthetische Stimme",
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
+                    val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct().take(4) }
+                    val ember = com.example.ui.ds.DaylightColors.Ember
+                    val ivoryC = com.example.ui.ds.DaylightColors.Ivory
+                    @Composable
+                    fun Avatar(name: String, size: androidx.compose.ui.unit.Dp, ring: Boolean) {
+                        Box(
+                            Modifier.size(size).clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(ivoryC.copy(alpha = 0.10f))
+                                .border(if (ring) 2.dp else 1.dp, if (ring) ember else ivoryC.copy(alpha = 0.3f), androidx.compose.foundation.shape.CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(name.take(1).uppercase(), style = androidx.compose.ui.text.TextStyle(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontSize = (size.value * 0.46f).sp, color = ivoryC))
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().testTag("dialogue_avatar_strip"), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        speakers.forEachIndexed { i, name ->
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Avatar(name, 52.dp, ring = i == 0)
+                                Text(name.take(10), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1)
+                            }
+                        }
+                    }
                     unit.content.listening.lines().forEach { line ->
                         if (line.isBlank()) return@forEach
                         val speaker = line.substringBefore(": ", missingDelimiterValue = "")
                         if (speaker.isBlank() || speaker == line) {
                             Text(line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         } else {
-                            Text(
-                                buildAnnotatedString {
-                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = palette.textPrimary)) {
-                                        append("$speaker: ")
-                                    }
-                                    withStyle(SpanStyle(color = palette.textSecondary)) {
-                                        append(line.substringAfter(": "))
-                                    }
-                                },
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                            val right = speakers.indexOf(speaker) % 2 == 1
+                            val bubble: @Composable () -> Unit = {
+                                Box(
+                                    Modifier.widthIn(max = 270.dp)
+                                        .background(if (right) ember.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                                ) {
+                                    Text(
+                                        buildAnnotatedString {
+                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ember)) { append("$speaker: ") }
+                                            append(line.substringAfter(": "))
+                                        },
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textPrimary
+                                    )
+                                }
+                            }
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = if (right) Arrangement.End else Arrangement.Start, verticalAlignment = Alignment.Bottom) {
+                                if (!right) { Avatar(speaker, 30.dp, false); Spacer(Modifier.width(8.dp)) }
+                                bubble()
+                                if (right) { Spacer(Modifier.width(8.dp)); Avatar(speaker, 30.dp, false) }
+                            }
                         }
                     }
                     DsGhostAction(

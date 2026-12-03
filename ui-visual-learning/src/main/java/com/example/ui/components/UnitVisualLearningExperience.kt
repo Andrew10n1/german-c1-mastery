@@ -1,7 +1,12 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +66,7 @@ fun UnitVisualLearningExperience(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val ivory = com.example.ui.ds.daylightIvoryCardPalette(palette)
+    val ivory = palette
     val steps = remember(deck) {
         val validOrder = deck.motionSpec.revealOrder.filter { it in deck.steps.indices }.distinct()
         (validOrder + deck.steps.indices.filterNot { it in validOrder }).map { deck.steps[it] }
@@ -80,26 +85,13 @@ fun UnitVisualLearningExperience(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(ivory.visualStyle.cardRadiusDp.dp),
-            color = ivory.cardSurface,
-            border = BorderStroke(1.dp, ivory.borderStroke)
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = when (stage) { 0 -> "Idee"; 1 -> "Vergleich"; else -> "Abruf" },
-                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = ivory.textPrimary
-                )
-                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = ivory.textPrimary)
-                if (stage == 0) {
-                    if (steps.isNotEmpty()) {
-                        Text("Idee ${stepIndex.coerceIn(0, steps.lastIndex) + 1} von ${steps.size}", style = MaterialTheme.typography.bodySmall, color = ivory.textSecondary)
-                    }
-                }
-            }
-        }
+        Text(
+            text = when (stage) { 0 -> deck.modelTitle; 1 -> "Vergleich"; else -> "Abruf" },
+            style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
+            color = ivory.textSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
 
         when (stage) {
             0 -> {
@@ -112,17 +104,15 @@ fun UnitVisualLearningExperience(
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
-                    androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides ivory) {
-                        ConceptVisual(
-                            diagramType = deck.diagramType,
-                            modelTitle = step.title,
-                            visualHook = step.caption,
-                            nodes = step.nodes,
-                            highlightIndex = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex },
-                            motionSpec = deck.motionSpec,
-                            accent = com.example.ui.ds.DaylightColors.Ember
-                        )
-                    }
+                    val hi = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex }
+                    ConceptStage(
+                        deck = deck,
+                        step = step,
+                        highlightIndex = hi,
+                        position = safeIndex,
+                        total = steps.size,
+                        ivory = ivory
+                    )
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { stepIndex = safeIndex - 1; onPageChanged() },
@@ -144,7 +134,7 @@ fun UnitVisualLearningExperience(
                                 }
                                 onPageChanged()
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                            colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                             modifier = Modifier.weight(1.6f).heightIn(min = 48.dp).testTag("visual_next_idea")
                         ) {
                             Text(if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich", maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -193,7 +183,7 @@ fun UnitVisualLearningExperience(
                     Button(
                         onClick = { stage = 2; onPageChanged() },
                         enabled = branchChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                         modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("visual_to_recall")
                     ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
@@ -206,6 +196,14 @@ fun UnitVisualLearningExperience(
             }
             else -> {
                 val check = deck.microCheck
+                ConceptDrawing(
+                    diagramType = deck.diagramType,
+                    nodeCount = (deck.steps.lastOrNull()?.nodes?.size ?: 3).coerceAtLeast(2),
+                    highlightIndex = 0,
+                    accent = com.example.ui.ds.DaylightColors.Ember,
+                    ink = com.example.ui.ds.DaylightColors.Ivory,
+                    height = 150.dp
+                )
                 DaylightExerciseCard(
                     skill = DaylightSkill.LESEN,
                     kicker = "Abruf",
@@ -236,7 +234,7 @@ fun UnitVisualLearningExperience(
                 )
                 if (recallChoice != -1) {
                     Text(
-                        text = if (recallChoice == check.correctIndex) check.explanation else "Tippe eine Antwort noch einmal an.",
+                        text = if (recallChoice == check.correctIndex) check.explanation else "Tippe eine andere Antwort.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textSecondary
                     )
@@ -279,7 +277,7 @@ fun UnitVisualLearningExperience(
                     Button(
                         onClick = { onProceedToPractice(); onPageChanged() },
                         enabled = recallChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("visual_to_puzzle")
                     ) { Text("Weiter zum Satzpuzzle", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
@@ -299,27 +297,53 @@ private fun ContextComparison(
 ) {
     val palette = LocalVibePalette.current
     val phrases = if (targetIndex == 0) listOf(context.c1Phrase, context.avoidPhrase) else listOf(context.avoidPhrase, context.c1Phrase)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        DaylightExerciseCard(
-            skill = DaylightSkill.SPRECHEN,
-            kicker = context.sceneLabel,
-            prompt = "Welche Formulierung passt besser?",
-            options = phrases,
-            rowStates = phrases.indices.map { i ->
-                when {
-                    choice == -1 || i != choice -> ExerciseRowState.IDLE
-                    i == targetIndex -> ExerciseRowState.FITS
-                    else -> ExerciseRowState.RETRY
-                }
-            },
-            onSelect = onChoose,
-            answerTagPrefix = "visual_comparison_"
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(
+            context.sceneLabel.uppercase(),
+            style = com.example.ui.ds.DaylightLabel,
+            color = palette.textSecondary
         )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            phrases.forEachIndexed { i, phrase ->
+                val lit = choice != -1 && i == choice && i == targetIndex
+                val picked = choice != -1 && i == choice
+                val ember = com.example.ui.ds.DaylightColors.Ember
+                val ivoryC = com.example.ui.ds.DaylightColors.Ivory
+                val tileShape = RoundedCornerShape(22.dp)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 190.dp)
+                        .clip(tileShape)
+                        .background(if (lit) ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
+                        .border(if (picked) 2.dp else 1.dp, if (picked) ember else ivoryC.copy(alpha = 0.14f), tileShape)
+                        .clickable { onChoose(i) }
+                        .padding(16.dp)
+                        .testTag("visual_comparison_$i"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                ) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(56.dp)) {
+                        val y = size.height / 2
+                        val stroke = 3.dp.toPx()
+                        drawLine(ivoryC.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                        val x = if (i == 0) size.width * 0.28f else size.width * 0.72f
+                        drawCircle(if (lit) ember else ivoryC.copy(alpha = 0.85f), radius = 14.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y), style = if (lit || choice == -1) androidx.compose.ui.graphics.drawscope.Fill else androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                    }
+                    Text(
+                        phrase,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
+                        color = palette.textPrimary,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    )
+                }
+            }
+        }
         run {
             if (choice != -1) {
                 Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(if (choice == targetIndex) "Passt zur Situation" else "Noch einmal: die andere Zeile passt besser", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                        Text(if (choice == targetIndex) "Diese Zeile trägt die Situation" else "Die andere Zeile trägt die Situation", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                         Text("${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
                     }
                 }
@@ -330,6 +354,47 @@ private fun ContextComparison(
                     Text("Passende Variante anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+        }
+    }
+}
+
+/**
+ * One idea per screen (Lane J, 3 Dec 2026 Berlin, Instinct): a big drawn diagram with the focused part
+ * lit, one focus word and one caption line. No text rows.
+ */
+@Composable
+private fun ConceptStage(
+    deck: UnitVisualDeck,
+    step: com.example.domain.model.VisualStepCard,
+    highlightIndex: Int,
+    position: Int,
+    total: Int,
+    ivory: com.example.ui.theme.VibePalette
+) {
+    val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
+    Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(total) { i ->
+                    androidx.compose.foundation.layout.Box(
+                        Modifier.size(if (i == position) 22.dp else 8.dp, 8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(if (i == position) com.example.ui.ds.DaylightColors.Ember else ivory.textSecondary.copy(alpha = 0.3f))
+                    )
+                }
+            }
+            ConceptDrawing(
+                diagramType = deck.diagramType,
+                nodeCount = step.nodes.size.coerceAtLeast(2),
+                highlightIndex = highlightIndex,
+                accent = com.example.ui.ds.DaylightColors.Ember,
+                ink = com.example.ui.ds.DaylightColors.Ivory,
+                height = 340.dp
+            )
+            if (focus.isNotBlank()) {
+                Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            Text(step.caption.substringBefore(";").take(70), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
