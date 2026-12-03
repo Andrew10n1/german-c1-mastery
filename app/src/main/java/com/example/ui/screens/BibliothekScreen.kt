@@ -507,21 +507,20 @@ private fun WordEntry(
             .padding(DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Row(verticalAlignment = Alignment.Bottom) {
+        // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
+        Column {
             Text(
                 text = word.lemma.ifBlank { word.word },
                 style = daylightSerif(30.sp, italic = true),
                 color = DaylightColors.Ivory,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
-            Spacer(Modifier.width(DsSpace.sm))
             Text(
                 text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
                 style = daylightSerif(16.sp),
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -844,7 +843,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = "LESEN →",
+            text = "LESEN",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,
