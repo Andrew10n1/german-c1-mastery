@@ -1026,6 +1026,8 @@ class MainViewModel internal constructor(
     val adaptiveProductionEval: StateFlow<AdaptiveProductionEvalUiState> =
         _adaptiveProductionEval.asStateFlow()
 
+    private var enrichJob: kotlinx.coroutines.Job? = null
+
     private val _exploreState = MutableStateFlow(
         ExploreUiState(
             report = ResourceDiscoveryReport(
@@ -1094,6 +1096,9 @@ class MainViewModel internal constructor(
             diagnosticController.ensureInitialized()
         }
         viewModelScope.launch { observeRemediationPlansForAdaptiveTasks() }
+        // 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to
+        // run only after a manual refresh, so a fresh open never got original images.
+        enrichExploreImages()
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
@@ -1470,7 +1475,8 @@ class MainViewModel internal constructor(
         val imageless = _exploreState.value.report?.resources.orEmpty()
             .filter { it.imageUrl == null && com.example.data.resource.ArticleImageEnricher.isEligible(it) }
         if (imageless.isEmpty()) return
-        viewModelScope.launch {
+        enrichJob?.cancel()
+        enrichJob = viewModelScope.launch {
             try {
                 imageless.chunked(12).forEach { chunk ->
                     com.example.data.resource.ArticleImageEnricher.warmAll(chunk) { feedId ->
