@@ -182,23 +182,8 @@ fun SpeakHomeScreen(
                 .height(168.dp)
                 .clip(RoundedCornerShape(20.dp))
         ) {
-            // Lane N: no stock photo. A navy field with one violet glow; the headline is the image.
-            Box(
-                modifier = Modifier.fillMaxSize().background(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                        listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgBase)
-                    )
-                )
-            )
-            Box(
-                modifier = Modifier.fillMaxSize().background(
-                    androidx.compose.ui.graphics.Brush.radialGradient(
-                        colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f), androidx.compose.ui.graphics.Color.Transparent),
-                        center = androidx.compose.ui.geometry.Offset(900f, 60f),
-                        radius = 700f
-                    )
-                )
-            )
+            // City photo with the shared palette B scrim (same as Bibliothek and Profil).
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.rothenburgGasse, 0.5f, Modifier.fillMaxSize())
             Column(
                 modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.lg),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
