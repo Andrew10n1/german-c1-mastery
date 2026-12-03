@@ -507,6 +507,13 @@ fun GermanC1AppRoot(
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                        val fieldTrack = com.example.domain.model.ContextTrack.fromId(
+                            fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
+                        )
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack
+                        ) {
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -527,6 +534,7 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord
                         )
+                        }
                     }
 
                     composable(ROUTE_LESESAAL) {

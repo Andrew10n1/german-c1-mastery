@@ -112,13 +112,13 @@ class MainViewModel internal constructor(
         this(application, database, initializeBackgroundTasks = true)
 
     internal val geminiService = GeminiC1Service(
-        learnerProfileProvider = { currentLearnerProfile() },
+        learnerProfileProvider = { promptLearnerContext() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
     val diagnosticController = createDiagnosticController(
         context = application,
         geminiService = geminiService,
-        learnerProfileProvider = { currentLearnerProfile() },
+        learnerProfileProvider = { promptLearnerContext() },
         database = database
     )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
@@ -1566,6 +1566,18 @@ class MainViewModel internal constructor(
     }
 
     internal fun currentLearnerProfile(): String = _learnerProfile.value
+
+    /**
+     * Learner context for AI prompts: the user's own text plus the personalisation line
+     * (field mix, interests, register). The 500-character limit applies to the total, so a
+     * long user text is shortened to leave room for the line.
+     */
+    internal fun promptLearnerContext(): String {
+        val line = personalisationProfile.value.promptLine()
+        if (line.isBlank()) return _learnerProfile.value
+        val room = com.example.domain.model.LearnerProfileDefaults.MAX_LENGTH - line.length - 1
+        return (_learnerProfile.value.take(room.coerceAtLeast(0)) + " " + line).trim()
+    }
 
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
     /**
