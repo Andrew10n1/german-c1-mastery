@@ -243,8 +243,8 @@ internal fun ExamIntro(
             kicker = "Sonare · Prüfung",
             title = "Prüfung",
             subtitle = null,
-            photo = com.example.R.drawable.photo_heute_stuttgart,
-            photoFocusY = 0.5f
+            photo = com.example.ui.ds.DaylightPlaces.esslingenBurg,
+            photoFocusY = 0.45f
         )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             com.example.ui.ds.DaylightSplitBar(
@@ -280,7 +280,7 @@ internal fun ExamIntro(
                                 color = palette.textPrimary
                             )
                             Text(
-                                "${section.taskCount} Aufgaben",
+                                if (section.taskCount == 1) "1 Aufgabe" else "${section.taskCount} Aufgaben",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textSecondary
                             )

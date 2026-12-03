@@ -183,7 +183,7 @@ fun SpeakHomeScreen(
                 .clip(RoundedCornerShape(20.dp))
         ) {
             // City photo with the shared palette B scrim (same as Bibliothek and Profil).
-            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.35f, Modifier.fillMaxSize())
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.3f, Modifier.fillMaxSize())
             // Left scrim: keeps the white serif title readable on the bright photo.
             Box(
                 modifier = Modifier.matchParentSize().background(

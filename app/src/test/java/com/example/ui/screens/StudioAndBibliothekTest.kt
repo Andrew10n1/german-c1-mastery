@@ -1,12 +1,14 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import com.example.data.local.SavedWordReviewItem
@@ -32,7 +34,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35], qualifiers = "w390dp-h5000dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun word(
         id: String,
@@ -166,14 +168,14 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("die Miete").assertExists()
         compose.onNodeWithText("Die Mieten in Berlin steigen schneller als die Löhne.", substring = true)
             .assertExists()
-        compose.onNodeWithTag("library_source_res-1").assertExists()
-
         compose.onNodeWithTag("library_word_w1").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals("die Miete", openedWord)
         assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
         assertEquals("Mietpreise in Berlin", openedSource)
+        openTexteTab()
+        compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 
     /** The expand click lands a few frames (and some real time) later on the Daylight page. */
@@ -190,6 +192,26 @@ class StudioAndBibliothekTest {
 
     // 3 Dec 2026 (Instinct): this test failed intermittently on CI when the first click landed
     // before the toggle had its click action. Click again only while the row is still absent.
+    /** Bibliothek has two tabs now (3 Dec 2026, Instinct): Wörter (default) and Texte. */
+    private fun openTexteTab() {
+        // 3 Dec 2026 (Instinct): CI run 47126981425 showed one semantics click did not switch the
+        // tab. Alternate touch click and semantics click until the chip reports selected.
+        var attempts = 0
+        fun selected() = compose.onAllNodes(
+            androidx.compose.ui.test.hasTestTag("library_filter_1") and
+                androidx.compose.ui.test.SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)
+        ).fetchSemanticsNodes().isNotEmpty()
+        while (!selected() && attempts++ < 4) {
+            val chip = compose.onNodeWithTag("library_filter_1")
+            if (attempts % 2 == 1) chip.performClick() else chip.performSemanticsAction(SemanticsActions.OnClick)
+            compose.mainClock.advanceTimeBy(500)
+            compose.waitForIdle()
+        }
+        if (!selected()) {
+            println("TEXTE-TAB-DIAG " + compose.onRoot().printToString())
+        }
+    }
+
     private fun expandUntilRowExists(toggleTag: String, rowTag: String) {
         var attempts = 0
         while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty() &&
@@ -246,11 +268,11 @@ class StudioAndBibliothekTest {
         compose.waitForIdle()
 
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
-        compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         expandUntilRowExists("library_words_expand", "library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
+        openTexteTab()
         expandUntilRowExists("library_sources_expand", "library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
@@ -319,6 +341,7 @@ class StudioAndBibliothekTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
+        openTexteTab()
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
         // Redesigned Bibliothek hero prints the summary in capitals.

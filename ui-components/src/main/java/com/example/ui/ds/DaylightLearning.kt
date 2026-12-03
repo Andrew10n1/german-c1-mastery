@@ -152,11 +152,11 @@ private fun DaylightAnswerRow(
     val shape = RoundedCornerShape(14.dp)
     val edge = when (state) {
         ExerciseRowState.IDLE -> DaylightColors.Ivory.copy(alpha = 0.2f)
-        ExerciseRowState.CHOSEN, ExerciseRowState.FITS -> skill.color
+        ExerciseRowState.CHOSEN, ExerciseRowState.FITS -> PaletteB.AccentVioletLight
         ExerciseRowState.RETRY -> DaylightColors.Ivory.copy(alpha = 0.55f)
     }
     val edgeWidth = if (state == ExerciseRowState.IDLE) 1.dp else 2.dp
-    val fill = if (state == ExerciseRowState.IDLE) Color.Transparent else DaylightColors.Ember.copy(alpha = 0.10f)
+    val fill = if (state == ExerciseRowState.IDLE) Color.Transparent else PaletteB.AccentViolet.copy(alpha = 0.16f)
     val marker = state.markerDe
     Row(
         modifier = modifier
@@ -173,7 +173,7 @@ private fun DaylightAnswerRow(
     ) {
         Box(
             Modifier.padding(end = 14.dp).size(30.dp).clip(CircleShape)
-                .border(1.5.dp, if (state == ExerciseRowState.IDLE) DaylightColors.Ivory.copy(alpha = 0.4f) else DaylightColors.Ember, CircleShape),
+                .border(1.5.dp, if (state == ExerciseRowState.IDLE) DaylightColors.Ivory.copy(alpha = 0.4f) else PaletteB.AccentVioletLight, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(letter, style = androidx.compose.ui.text.TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 16.sp, color = DaylightColors.Ivory))

@@ -91,14 +91,15 @@ fun ImprintMentalModelCanvas(
     // 3 Dec 2026, Instinct (lane A): the stage box is gone - the drawing sits directly on
     // the screen, no card. SCALE drawing marks use PaletteB tokens (owner direction via Main).
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // 3 Dec 2026, Instinct (lane A): modelTitle line removed - the host card already
+            // shows the same title directly above; only the archetype heading stays.
             Text(heading, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
-            Text(modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
             if (nodes.isNotEmpty()) {
                 ConceptDrawing(
                     diagramType = diagramType,
                     nodeCount = nodes.size,
                     highlightIndex = highlightIndex,
-                    accent = if (diagramType == MentalDiagramArchetype.SCALE) com.example.ui.ds.PaletteB.PrimaryFill else accent,
+                    accent = accent,  // ConceptDrawing maps to PaletteB internally (3 Dec 2026, lane A)
                     ink = palette.imprintStageText
                 )
             }

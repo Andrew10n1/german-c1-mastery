@@ -79,7 +79,7 @@ jobs:
   unit-tests:
     name: Unit tests (shard ${{ matrix.shard }}/3) and androidTest compile
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

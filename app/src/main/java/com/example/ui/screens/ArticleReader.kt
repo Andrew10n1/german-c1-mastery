@@ -101,6 +101,8 @@ import com.example.ui.theme.SpectralReadingFamily
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.paperVibePalette
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
@@ -265,8 +267,13 @@ private fun articleStageVisualFor(
     sourceName: String?,
     heroDomain: String?
 ): ArticleStageVisual? = when {
-    !imageUrl.isNullOrBlank() && !imageCreditDe.isNullOrBlank() ->
-        ArticleStageVisual.Publisher(imageUrl, imageCreditDe)
+    // 3 Dec 2026 (Instinct): the original image comes first even when the feed carried no credit
+    // string; the credit falls back to the source name, never to drawn art.
+    !imageUrl.isNullOrBlank() ->
+        ArticleStageVisual.Publisher(
+            imageUrl,
+            imageCreditDe?.takeIf { it.isNotBlank() } ?: sourceName?.takeIf { it.isNotBlank() } ?: "Originalquelle"
+        )
     else -> editorialHeroFor(sourceName, heroDomain)?.let { ArticleStageVisual.AppPhoto(it) }
 }
 
@@ -936,14 +943,17 @@ fun ArticleReaderOverlay(
     }
     LaunchedEffect(articleKey) {
         if (articleKey.isBlank()) return@LaunchedEffect
-        var lastSaved = -1
-        while (true) {
-            delay(1200)
-            // Never write before the restore ran: the first poll would save
-            // offset 0 over the stored position and break return-to-reading.
-            val value = scrollState.value
-            if (positionRestored && value != lastSaved) {
-                lastSaved = value
+        // 3 Dec 2026 (Instinct): was `while (true) { delay(1200); ... }`, an endless
+        // timer that never lets Compose go idle (intermittent AppNotIdle hang in
+        // ArticleReaderInteractionTest on shard 3). Now event-driven: nothing is
+        // scheduled until the offset changes, then the settled value is saved
+        // after 1.2 s (collectLatest restarts the wait on every new offset).
+        // Never write before the restore ran (-1 is not saved).
+        snapshotFlow { if (positionRestored) scrollState.value else -1 }
+            .distinctUntilChanged()
+            .collectLatest { value ->
+                if (value < 0) return@collectLatest
+                delay(1200)
                 try {
                     readerDataStore.edit { it[ReaderPrefs.scrollPosition(articleKey)] = value }
                 } catch (error: IOException) {
@@ -958,7 +968,6 @@ fun ArticleReaderOverlay(
                     }
                 }
             }
-        }
     }
     DisposableEffect(articleKey) {
         onDispose {
@@ -1719,7 +1728,7 @@ internal fun ArticleContextDrawer(
                     .testTag("article_context_drawer")
             ) {
                 MastheadPhoto(
-                    com.example.R.drawable.photo_heute_stuttgart,
+                    com.example.ui.ds.DaylightPlaces.stuttgartSchillerplatz,
                     0.5f,
                     Modifier.fillMaxWidth().height(180.dp)
                 )
