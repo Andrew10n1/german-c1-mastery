@@ -2,7 +2,8 @@ package com.example
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.ui.icons.appIconSet
@@ -19,7 +20,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class MainActivityNavigationTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     // 30 Nov 2026 overhaul: the shell is four destinations. Coach and Profil
     // are contextual entries (Heute masthead), not dock tabs. This replaces the
