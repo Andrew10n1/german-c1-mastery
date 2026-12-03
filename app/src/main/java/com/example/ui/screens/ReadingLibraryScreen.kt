@@ -358,61 +358,37 @@ private fun DomainRail(
 @Composable
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
-    val hero = variedDomainHero(passage.domain, passage.id)
-    val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
     // Lane N: filled charcoal DsCard (no glass), photo desaturated so no warm architecture tone.
     com.example.ui.ds.DsCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        if (licensedPhoto != null) {
-            // Verified licensed photo for this passage (photo-licences
-            // lane, 29 Nov 2026): it wins over the rotated domain hero,
-            // so the photo that renders is one whose source + licence are
-            // recorded in credits.md. This check has to come first: the
-            // old code only consulted the licensed map when
-            // variedDomainHero returned null, which never happens for a
-            // non-blank passage id — the map was unreachable dead code.
-            com.example.ui.components.ScenePhotoHero(
-                contentId = passage.id,
-                accent = palette.primaryAccent,
-                ground = palette.cardSurface
-            )
-            Spacer(Modifier.height(DsSpace.md))
-        } else if (hero != null) {
-            Image(
-                painter = painterResource(hero.resId),
-                contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
-                contentScale = ContentScale.Crop,
-                colorFilter = androidx.compose.ui.graphics.ColorFilter.colorMatrix(
-                    androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) }
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 7f)
-                    .clip(MaterialTheme.shapes.medium)
-            )
-            // Mandatory photo credit (29 Nov 2026, visual pass): the card
-            // rendered the domain hero with no credit at all, while the
-            // reader below shows it — the credit travels with the hero
-            // (DomainHeroes.kt rule). Same line as PassageReader.
-            Text(
-                text = hero.credit,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
-            )
-            Spacer(Modifier.height(DsSpace.md))
-        } else {
-            // No photo for this domain and none licensed for this passage:
-            // visual silence (a 1dp rule) — never a generated stand-in
-            // scene (lane 7, 29 Nov 2026).
-            com.example.ui.components.ScenePhotoHero(
-                contentId = passage.id,
-                accent = palette.primaryAccent,
-                ground = palette.cardSurface
-            )
-            Spacer(Modifier.height(DsSpace.md))
-        }
+        // Lane N: drawn glow field instead of a stock photo (no photos on cards).
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 7f)
+                .clip(MaterialTheme.shapes.medium)
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)
+                    )
+                )
+                .background(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(
+                            com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
+                            androidx.compose.ui.graphics.Color.Transparent
+                        ),
+                        center = androidx.compose.ui.geometry.Offset(
+                            x = 160f + (passage.id.hashCode().and(0x7fffffff) % 5) * 150f,
+                            y = 90f
+                        ),
+                        radius = 520f
+                    )
+                )
+        )
+        Spacer(Modifier.height(DsSpace.md))
         Row(verticalAlignment = Alignment.Top) {
             // Margin annotation rail — the spine the composition is built on.
             // Static accent rail: the spine the composition is built on. The
@@ -441,17 +417,9 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "Marginale: ${passage.comprehensionTasks.size} Verständnisfragen · " +
-                        "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
+                    text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
-                )
-                Text(
-                    text = passage.text,
-                    style = DsReadingBody,
-                    color = palette.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

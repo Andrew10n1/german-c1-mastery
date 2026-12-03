@@ -57,32 +57,28 @@ fun DaylightEmptyVisual(
         val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
         when (kind) {
             EmptyVisualKind.WORDS -> {
-                // Three fanned word cards; the front one carries an ember underline.
-                val cw = w.coerceAtMost(220.dp.toPx()) * 0.5f
-                val ch = h * 0.7f
-                val left = (w - cw) / 2f
-                val top = (h - ch) / 2f
-                for (i in 2 downTo 0) {
-                    val dx = (i - 0) * 14.dp.toPx()
-                    val dy = -(i) * 6.dp.toPx()
+                // A soft violet glow with three filled word bars; no outlines.
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(accent.copy(alpha = 0.30f), Color.Transparent),
+                        center = Offset(w / 2f, h / 2f),
+                        radius = h * 0.95f,
+                    ),
+                    radius = h * 0.95f,
+                    center = Offset(w / 2f, h / 2f),
+                )
+                val bw = w.coerceAtMost(220.dp.toPx()) * 0.5f
+                val x0 = (w - bw) / 2f
+                val bh = 6.dp.toPx()
+                val fracs = floatArrayOf(1f, 0.7f, 0.45f)
+                for (i in 0..2) {
                     drawRoundRect(
-                        color = if (i == 0) accent.copy(alpha = 0.10f) else Color.Transparent,
-                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
-                        size = Size(cw, ch),
-                        cornerRadius = CornerRadius(10.dp.toPx()),
-                    )
-                    drawRoundRect(
-                        color = line.copy(alpha = line.alpha * (1f - i * 0.28f)),
-                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
-                        size = Size(cw, ch),
-                        cornerRadius = CornerRadius(10.dp.toPx()),
-                        style = stroke,
+                        color = if (i == 0) accent else line,
+                        topLeft = Offset(x0, h * 0.30f + i * 16.dp.toPx()),
+                        size = Size(bw * fracs[i], bh),
+                        cornerRadius = CornerRadius(bh / 2f),
                     )
                 }
-                val ux = left - 14.dp.toPx() + cw * 0.18f
-                val uy = top + 6.dp.toPx() + ch * 0.62f
-                drawLine(accent, Offset(ux, uy), Offset(ux + cw * 0.5f, uy), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
-                drawLine(line, Offset(ux, uy - ch * 0.22f), Offset(ux + cw * 0.3f, uy - ch * 0.22f), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
             }
             EmptyVisualKind.EAR -> {
                 // A waveform: ivory bars with an ember peak.
