@@ -68,6 +68,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -86,6 +87,8 @@ import com.example.ui.components.domainHero
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.rememberCollocationsFor
 import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.DsIconAction
+import com.example.ui.icons.AppIcon
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsShape
@@ -405,6 +408,85 @@ private fun ArticleReaderHeader(
     }
 }
 
+/**
+ * Render-only deck concept (3 Dec 2026, Instinct), owner feedback "the upper
+ * deck is very basic": one calm editorial bar instead of the glass card with
+ * three text buttons. Back as a chevron, the honest reading count small and
+ * centred, Kontext / Original öffnen / more as quiet icons (48dp targets,
+ * the existing words kept as content descriptions). No card, no outline
+ * buttons, no new colours — night chrome tokens only, also over paper. The
+ * thin progress line above the bar stays the progress element. The overflow
+ * icon stands for the Story action moving into a menu. Not wired into the
+ * app; only ArticleReaderDeckShotTest renders it.
+ */
+@Composable
+private fun ArticleReaderDeckConcept(
+    readyState: ArticleReaderUiState.Ready?,
+    palette: VibePalette,
+    paragraphsRead: Int,
+    totalParagraphs: Int,
+    onClose: () -> Unit,
+    onOpenContextDrawer: () -> Unit,
+    onOpenOriginal: (String) -> Unit,
+    onOpenSourceStory: ((String) -> Unit)?
+) {
+    // Chrome stays Daylight Night, also in paper mode, same as the current header.
+    val nightPalette = daylightNightPalette(palette)
+    DaylightNightScope {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .testTag("article_deck_bar"),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DsIconAction(
+                icon = AppIcon.CHEVRON_LEFT,
+                contentDescription = "Zurück",
+                onClick = onClose,
+                modifier = Modifier.testTag("article_deck_close_btn")
+            )
+            if (readyState != null && totalParagraphs > 0) {
+                Text(
+                    text = "IM TEXT · $paragraphsRead/$totalParagraphs",
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = nightPalette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("article_deck_reading_progress")
+                )
+            } else {
+                Box(modifier = Modifier.weight(1f))
+            }
+            DsIconAction(
+                icon = AppIcon.SETTINGS,
+                contentDescription = "Kontext",
+                onClick = onOpenContextDrawer,
+                modifier = Modifier.testTag("article_deck_context_btn")
+            )
+            if (readyState != null) {
+                DsIconAction(
+                    icon = AppIcon.OPEN_IN_NEW,
+                    contentDescription = "Original öffnen",
+                    onClick = { onOpenOriginal(readyState.article.sourceUrl) },
+                    modifier = Modifier.testTag("article_deck_open_original_btn")
+                )
+                if (onOpenSourceStory != null) {
+                    DsIconAction(
+                        icon = AppIcon.OVERFLOW_VERTICAL,
+                        contentDescription = "Weitere Aktionen",
+                        onClick = { onOpenSourceStory(readyState.resource.id) },
+                        modifier = Modifier.testTag("article_deck_more_btn")
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ArticleReaderBody(
     state: ArticleReaderUiState,
@@ -686,7 +768,13 @@ fun ArticleReaderOverlay(
     onRetry: (() -> Unit)? = null,
     onOpenSourceStory: ((String) -> Unit)? = null,
     /** Render-only: forces paper mode with this palette (used by screenshot tests to compare paper variants). */
-    paperPaletteOverride: com.example.ui.theme.VibePalette? = null
+    paperPaletteOverride: com.example.ui.theme.VibePalette? = null,
+    /**
+     * Render-only concept (3 Dec 2026, Instinct): swaps the glass header card
+     * for the calm editorial deck in [ArticleReaderDeckConcept]. Only the
+     * deck shot test sets this; the app always uses the existing header.
+     */
+    deckConcept: Boolean = false
 ) {
     if (state == ArticleReaderUiState.Idle) return
     // Paper mode (29 Nov 2026): light reading for the article only — the
@@ -1116,7 +1204,19 @@ fun ArticleReaderOverlay(
                         .testTag("article_progress_fill")
                 )
             }
-            if (!immersive) {
+            if (!immersive && deckConcept) {
+                ArticleReaderDeckConcept(
+                    readyState = readyState,
+                    palette = palette,
+                    paragraphsRead = paragraphsRead,
+                    totalParagraphs = totalParagraphs,
+                    onClose = onClose,
+                    onOpenContextDrawer = { contextDrawerOpen = true },
+                    onOpenOriginal = onOpenOriginal,
+                    onOpenSourceStory = onOpenSourceStory
+                )
+            }
+            if (!immersive && !deckConcept) {
                 ArticleReaderHeader(
                     state = state,
                     readyState = readyState,
