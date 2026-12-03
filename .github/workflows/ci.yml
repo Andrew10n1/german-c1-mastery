@@ -250,7 +250,13 @@ jobs:
       - name: Split app test classes into shards
         id: split
         run: |
-          find app/src/test -name '*Test.kt' | sed 's|app/src/test/java/||; s|/|.|g; s|\.kt$||' | sort | awk -v s="${{ matrix.shard }}" 'NR%3==s-1' > shard-tests.txt
+          # 3 Dec 2026 (Instinct): shard by hash of the class name, not by sorted position
+          # (NR%3). Adding a test class used to shift every later class to another shard and
+          # changed which classes share a JVM fork; now only the new class is placed.
+          find app/src/test -name '*Test.kt' | sed 's|app/src/test/java/||; s|/|.|g; s|\.kt$||' | sort | while read -r cls; do
+            h=$(printf '%s' "$cls" | cksum | cut -d' ' -f1)
+            if [ $((h % 3)) -eq $(( ${{ matrix.shard }} - 1 )) ]; then echo "$cls"; fi
+          done > shard-tests.txt
           echo "shard test classes: $(wc -l < shard-tests.txt)"
           count=$(wc -l < shard-tests.txt | tr -d ' ')
           echo "count=$count" >> "$GITHUB_OUTPUT"
