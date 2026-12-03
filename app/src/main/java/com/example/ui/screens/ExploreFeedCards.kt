@@ -356,7 +356,7 @@ private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = 
                 val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
                 val h = maxH * fraction
                 drawRoundRect(
-                    color = Color(0xFFFFD9A8).copy(alpha = 0.9f),
+                    color = DaylightColors.Ember.copy(alpha = 0.9f),
                     topLeft = androidx.compose.ui.geometry.Offset(startX + index * pitch, cy - h / 2f),
                     size = androidx.compose.ui.geometry.Size(barW, h),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2f)

@@ -187,7 +187,8 @@ fun DaylightPhoto(
     focusY: Float = 0.5f,
     saturation: Float = 0.8f,
     contrast: Float = 1.15f,
-    brightness: Float = 0.95f
+    brightness: Float = 0.95f,
+    contentDescription: String? = null
 ) {
     Box(modifier = modifier) {
         Box(
@@ -197,7 +198,7 @@ fun DaylightPhoto(
         ) {
             Image(
                 painter = painterResource(imageRes),
-                contentDescription = null,
+                contentDescription = contentDescription,
                 contentScale = ContentScale.Crop,
                 alignment = BiasAlignment(0f, focusY * 2f - 1f),
                 colorFilter = ColorFilter.colorMatrix(daylightGradeMatrix(saturation, contrast, brightness)),
