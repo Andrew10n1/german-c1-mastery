@@ -285,27 +285,21 @@ private fun ClauseSnapActionRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedButton(
-                    onClick = onReset,
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary),
-                    border = BorderStroke(1.dp, palette.textPrimary.copy(alpha = 0.4f)),
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("Reset", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                com.example.ui.ds.DsButton(
+                    text = "Reset", onClick = onReset,
+                    tone = com.example.ui.ds.DsButtonTone.Chip,
+                    modifier = Modifier.weight(1f)
+                )
                 Button(
                     onClick = onCheck,
                     enabled = checkEnabled,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent),
+                        containerColor = com.example.ui.ds.DaylightColors.Ember,
+                        contentColor = com.example.ui.ds.DaylightColors.Charcoal,
                         disabledContainerColor = palette.textPrimary.copy(alpha = 0.14f),
                         disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
                     ),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    shape = RoundedCornerShape(24.dp),
                     modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
                 ) {
                     Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)

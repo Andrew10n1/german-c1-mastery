@@ -432,11 +432,9 @@ private fun VisualBeatBottomAction(
             .fillMaxWidth()
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        DaylightPrimaryButton(
-            text = "Weiter zum nächsten Schritt",
-            onClick = onContinue,
-            mood = pillarMood(beat.targetPillar)
-        )
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            com.example.ui.ds.DsButton(text = "Weiter zum nächsten Schritt", onClick = onContinue)
+        }
     }
 }
 
@@ -581,8 +579,8 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) { DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar)) }
-                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = androidx.compose.ui.graphics.Color.Transparent)
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }) }
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, tone = com.example.ui.ds.DsButtonTone.Text) }
             }
         }
         }
@@ -600,7 +598,7 @@ internal fun renderVisualLessonBeat(
             }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
-            androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) { DaylightPrimaryButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar)) }
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }) }
         }
         }
         pilotStageVocab()
@@ -895,7 +893,7 @@ internal fun renderVisualLessonBeat(
                 }
                 }
             }
-            DaylightPrimaryButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Video", onClick = { advanceTo(3) }) }
         }
         }
         pilotStageListening()
