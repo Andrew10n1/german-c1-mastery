@@ -1,0 +1,37 @@
+package com.example.ui.screens
+
+import com.example.domain.engine.DailyBeatType
+
+/**
+ * Friendly step titles for the session cover rail (Lane J, 2026-12-03 Berlin, Instinct).
+ * The engine titles read like internals ("Lokaler SRS-Satzrahmen-Anker (3 Kollokationen)").
+ * The cover shows a short German verb phrase plus, when there is one, the topic.
+ */
+object SessionStepTitles {
+    private val engineWords = listOf("SRS", "Anker", "Kollokation", "Satzrahmen", "Burst", "Stint", "Lokaler")
+
+    fun friendly(type: DailyBeatType, engineTitle: String): String {
+        val label = when (type) {
+            DailyBeatType.ADAPTIVE_PROBE_BURST -> "Kurz testen"
+            DailyBeatType.ADAPTIVE_PRODUCTION -> "Selbst formulieren"
+            DailyBeatType.BLIND_LISTENING_SCENE -> "Zuhören"
+            DailyBeatType.SPONTANEOUS_SPEAKING -> "Frei sprechen"
+            DailyBeatType.NATIVE_MEDIA_IMMERSION -> "Echtes Deutsch hören"
+            DailyBeatType.SRS_VOCAB_BURST -> "Wörter festigen"
+            DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> "Satzbau sehen"
+            DailyBeatType.LIVE_TACTICAL_TRANSFER,
+            DailyBeatType.DELAYED_TRANSFER -> "Anwenden"
+        }
+        val topic = topicOf(engineTitle)
+        return if (topic == null) label else "$label: $topic"
+    }
+
+    internal fun topicOf(engineTitle: String): String? {
+        val idx = engineTitle.indexOf(':')
+        if (idx < 0) return null
+        val t = engineTitle.substring(idx + 1).trim()
+        if (t.isEmpty() || t.length > 34) return null
+        if (engineWords.any { t.contains(it, ignoreCase = true) }) return null
+        return t
+    }
+}
