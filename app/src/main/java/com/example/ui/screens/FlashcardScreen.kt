@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -84,11 +85,11 @@ import kotlinx.coroutines.withContext
  * icon actions only, and results land as full-screen wash moments. Overview is drawn
  * on the open canvas, not boxed. Real repo vocabulary only.
  */
-private val StageBg = Color(0xFF0B0C0E)
-private val OnDark = DaylightColors.Ivory
-private val Ember = DaylightColors.Ember
-private val OnEmber = DaylightColors.Ink
-private val Soft = DaylightColors.Ivory.copy(alpha = 0.6f)
+private val StageBg = Color(0xFF07091C)
+private val OnDark = Color(0xFFF2F3FF)
+private val Ember = Color(0xFF9D8CFF) // accentVioletLight (palette B, 3 Dec 2026)
+private val OnEmber = Color(0xFFF2F3FF)
+private val Soft = Color(0xFFE9EAFF).copy(alpha = 0.65f)
 
 private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
@@ -126,7 +127,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
-    Box(modifier.fillMaxSize().background(StageBg).statusBarsPadding()) {
+    Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF171238), Color(0xFF0A0D24), StageBg))).statusBarsPadding()) {
         val d = data
         when {
             d == null -> Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center))
@@ -163,9 +164,12 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
         }
         Spacer(Modifier.height(8.dp))
-        Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.testTag("flashcards_count"))
+        Box(Modifier.fillMaxWidth().height(96.dp)) {
+            // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
+            Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
+            Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
+        }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
-        Text("Dein Wortschatz an einem Ort: was du speicherst, wird hier trainiert.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_home"))
         val mineCount = d.deck.count { it.mine }
         if (mineCount > 0) Text("$mineCount Karten aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
         else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
@@ -327,9 +331,12 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 Box(Modifier.padding(start = 8.dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
-            Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
+                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
+                Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
-                val shown = if (result != null && hasCloze) card.exampleDe else prompt
+                val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
                 Text(
                     emberBlanks(shown, if (hasCloze && result == null && !revealed) typed else null),
                     style = daylightSerif(30.sp),
@@ -342,6 +349,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 AnimatedVisibility(visible = hint && result == null, enter = fadeIn(), exit = fadeOut()) {
                     Text("Beginnt mit „${answer.take(1)}“", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp))
+                }
                 }
             }
             Spacer(Modifier.weight(1f))
@@ -388,7 +396,6 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
                         Spacer(Modifier.height(8.dp))
-                        Text(card.exampleDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(18.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             DsButton("Nochmal", { finish(CardGrade.MISSED) }, tone = DsButtonTone.Chip, tag = "flashcards_again")
@@ -416,7 +423,7 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
     }
     Box(
         Modifier.fillMaxSize()
-            .background(StageBg.copy(alpha = 0.78f))
+            .background(StageBg.copy(alpha = 0.95f))
             .background(glow)
             .clickable(onClick = onContinue)
             .testTag("flashcards_next"),
