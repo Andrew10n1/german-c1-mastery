@@ -50,6 +50,7 @@ class GeneratedAudioCacheProbeTest {
         val cacheDir = File(context.cacheDir, "gemini_studio_wav").apply { mkdirs() }
         val cachedFile = File(cacheDir, "$cacheKey.wav")
         cachedFile.delete()
+        File(cacheDir, "$cacheKey.meta").delete()
 
         // 1s of 440 Hz mono 16 kHz PCM16, wrapped with the app's own encoder.
         val pcm = ByteArray(16_000 * 2)
@@ -57,7 +58,12 @@ class GeneratedAudioCacheProbeTest {
         for (i in 0 until 16_000) {
             buf.putShort((sin(2.0 * Math.PI * 440.0 * i / 16_000.0) * 12_000).toInt().toShort())
         }
-        cachedFile.writeBytes(WavPcmEncoder.wrapPcm16MonoToWav(pcm, sampleRate = 16_000))
+        val wavBytes = WavPcmEncoder.wrapPcm16MonoToWav(pcm, sampleRate = 16_000)
+        cachedFile.writeBytes(wavBytes)
+        // The controller only serves a cached WAV with an integrity sidecar: "<length> <sha256>".
+        val wavHash = MessageDigest.getInstance("SHA-256").digest(wavBytes)
+            .joinToString("") { "%02x".format(it) }
+        File(cacheDir, "$cacheKey.meta").writeText("${wavBytes.size} $wavHash")
         assertTrue("planted WAV must clear the controller's >128 byte cache check", cachedFile.length() > 128)
 
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
