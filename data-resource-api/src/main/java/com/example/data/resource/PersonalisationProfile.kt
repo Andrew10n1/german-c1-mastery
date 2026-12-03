@@ -126,4 +126,33 @@ data class PersonalisationProfile(
         }
         return if (parts.isEmpty()) "" else parts.joinToString("; ") + "."
     }
+
+    /**
+     * Live payoff line while the user turns the dial, e.g. "Heute: 2 Lesetexte zu Automotive
+     * und Coaching, 1 Sprechrunde". Empty without fields. Counts come from the Tagesplan preview.
+     */
+    fun payoffLine(readings: Int, speakingRounds: Int): String {
+        if (activeFields.isEmpty()) return ""
+        val names = activeFields.map { it.labelDe.substringBefore(" &").substringBefore("wesen").let { n -> if (n == "Ingenieur") "Automotive" else n } }
+        val where = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " und " + names.last()
+        val parts = mutableListOf<String>()
+        if (readings > 0) parts += "$readings ${if (readings == 1) "Lesetext" else "Lesetexte"} zu $where"
+        if (speakingRounds > 0) parts += "$speakingRounds ${if (speakingRounds == 1) "Sprechrunde" else "Sprechrunden"}"
+        return if (parts.isEmpty()) "" else "Heute: " + parts.joinToString(", ")
+    }
+
+    companion object {
+        const val SUGGESTION_INTERVAL_DAYS = 14
+
+        /**
+         * One new field to suggest every two weeks, as a quiet card on Heute (no notification).
+         * Null while the interval has not passed, when no fields are chosen yet, or when all
+         * fields are selected. [lastSuggestedEpochDay] < 0 means never suggested.
+         */
+        fun suggestField(selectedIds: Set<String>, lastSuggestedEpochDay: Long, todayEpochDay: Long): Fachgebiet? {
+            if (selectedIds.isEmpty()) return null
+            if (lastSuggestedEpochDay >= 0 && todayEpochDay - lastSuggestedEpochDay < SUGGESTION_INTERVAL_DAYS) return null
+            return Fachgebiet.ALL.firstOrNull { it.id !in selectedIds }
+        }
+    }
 }

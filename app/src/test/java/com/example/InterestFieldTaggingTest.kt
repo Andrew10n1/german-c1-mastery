@@ -107,4 +107,20 @@ class PersonalisationProfileTest {
     @Test fun mixLabelShowsShares() {
         assertEquals("Ingenieur  ·  Fußball-Coaching", autoCoach.mixLabel().replace(" 50", ""))
     }
+
+    @Test fun payoffLineNamesFieldsAndCounts() {
+        val line = autoCoach.payoffLine(readings = 2, speakingRounds = 1)
+        assertEquals("Heute: 2 Lesetexte zu Automotive und Fußball-Coaching, 1 Sprechrunde", line)
+        assertEquals("", com.example.data.resource.PersonalisationProfile().payoffLine(2, 1))
+    }
+
+    @Test fun fieldSuggestionEveryTwoWeeksOnly() {
+        val sel = setOf("ENGINEERING_AUTOMOTIVE")
+        val P = com.example.data.resource.PersonalisationProfile
+        assertEquals(null, P.suggestField(emptySet(), -1, 100))
+        assertEquals("FOOTBALL_COACHING", P.suggestField(sel, -1, 100)?.id)
+        assertEquals(null, P.suggestField(sel, 90, 100))
+        assertEquals("FOOTBALL_COACHING", P.suggestField(sel, 86, 100)?.id)
+        assertEquals(null, P.suggestField(com.example.data.resource.Fachgebiet.ALL.map { it.id }.toSet(), -1, 100))
+    }
 }
