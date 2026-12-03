@@ -650,7 +650,7 @@ private fun RepairDrillCard() {
             }
         }
         Text(
-            "Kuratiertes Training, kein KI-Inhalt. Sag deine Antwort laut — das Live-Gespräch ist dein Übungsraum.",
+            "Kuratiertes Training, kein KI-Inhalt.",
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
