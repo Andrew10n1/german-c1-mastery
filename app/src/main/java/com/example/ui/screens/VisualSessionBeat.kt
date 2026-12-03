@@ -770,11 +770,11 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotListeningInteractionTransferCards() {
             if (unit.content.interaction.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         "SCHRITT 5/6 · INTERAKTION · ZU ZWEIT",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_interaction_task")
                     )
                     Text(
@@ -790,11 +790,11 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (unit.content.transfer.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
                         "SCHRITT 6/6 · TRANSFER · NEUE SITUATION",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_transfer_task")
                     )
                     Text(
@@ -905,16 +905,16 @@ internal fun renderVisualLessonBeat(
         fun pilotStageVideo() {
         val video = unit.video
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 if (video != null) {
-                    Text(video.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(video.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
                     Text("Aufgabe: ${video.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(
                         "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    DsGhostAction(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
+                    com.example.ui.ds.DsButton(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) }, tone = com.example.ui.ds.DsButtonTone.Secondary)
                 } else {
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
@@ -928,7 +928,9 @@ internal fun renderVisualLessonBeat(
                         onWordTapped(word, sentence, it.title, it.url)
                     },
                     onOpenOriginal = { uriHandler.openUri(it.url) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    showSourcePill = false,
+                    showOpenLink = false
                 )
                 }
             }
@@ -954,15 +956,28 @@ internal fun renderVisualLessonBeat(
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat, no card around the recall prompt.
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                OutlinedTextField(
+                androidx.compose.material3.TextField(
                     value = retrievalText,
                     onValueChange = { retrievalText = it },
                     enabled = !solutionRevealed,
                     minLines = 3,
                     placeholder = { Text("Dein Abruf aus dem Gedächtnis …") },
+                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    colors = androidx.compose.material3.TextFieldDefaults.colors(
+                        focusedContainerColor = palette.cardSurface,
+                        unfocusedContainerColor = palette.cardSurface,
+                        disabledContainerColor = palette.cardSurface,
+                        focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                        focusedTextColor = palette.textPrimary,
+                        unfocusedTextColor = palette.textPrimary,
+                        disabledTextColor = palette.textSecondary
+                    ),
                     modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
                 )
                 if (!solutionRevealed) {
@@ -1004,10 +1019,10 @@ internal fun renderVisualLessonBeat(
         val questionBlock: @Composable () -> Unit = {
             if (retrievalMode) {
                 task?.let { currentTask ->
-                    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                    Column {
                         InteractiveExercise(
                             kicker = "ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
-                            kickerColor = pillarColor,
+                            kickerColor = palette.textSecondary,
                             prompt = currentTask.question,
                             options = currentTask.options,
                             correctIndex = currentTask.correctIndex,
@@ -1068,13 +1083,12 @@ internal fun renderVisualLessonBeat(
         val readingFooterExtra: @Composable ColumnScope.() -> Unit = {
             if (!retrievalMode || showText) {
                 if (glosses.isNotEmpty()) {
-                    Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                    Text("MARKANTE WÖRTER · IM TEXT MARKIERT, HIER ERKLÄRT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                     glosses.forEachIndexed { glossIndex, gloss ->
                         val glossOpen = openGloss == glossIndex
                         Surface(
                             shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                            color = palette.cardSurface,
-                            border = BorderStroke(1.dp, if (glossOpen) palette.primaryAccent else palette.borderStroke),
+                            color = if (glossOpen) palette.cardSurface else androidx.compose.ui.graphics.Color.Transparent,
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                         ) {
                             Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1095,14 +1109,9 @@ internal fun renderVisualLessonBeat(
                     onClick = { showText = false }
                 )
             } else {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = palette.cardSurface
-                ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
-                        modifier = Modifier.padding(DsSpace.md),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -1397,21 +1406,14 @@ internal fun renderVisualMediaBeat(
                 creditUrl = null,
                 imageModifier = Modifier.aspectRatio(16f / 9f)
             )
-            // Lane N (3 Dec 2026): no outline, one line of task, a drawn 5-W grid instead of two paragraphs.
-            Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp), color = com.example.ui.ds.PaletteB.CardSurface) {
-                Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = if (mission.authenticityVerified) palette.tertiaryAccent else palette.warningRed)
-                    Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                    Row(Modifier.fillMaxWidth().padding(top = DsSpace.xs), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("Wer", "Was", "Wo", "Wann", "Warum").forEach { w ->
-                            Box(
-                                Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.PaletteB.ElevatedSurface),
-                                contentAlignment = Alignment.Center
-                            ) { Text(w, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight, maxLines = 1) }
-                        }
-                    }
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat listening header, no box, neutral labels.
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(vertical = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                    Text(mission.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
+                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
             }
             sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
@@ -1640,8 +1642,9 @@ private fun PilotMediaQuizCard(
     // First tap per question is the comprehension evidence; later taps are practice.
     val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
     var firstChoiceReported by remember(questions) { mutableStateOf(false) }
-    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+    // Lane J (3 Dec 2026 Berlin, Instinct): flat quiz, no card, neutral kicker.
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         presentedQuestions.forEachIndexed { questionIndex, question ->
             // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov

@@ -128,7 +128,7 @@ class VisualResponsiveVerificationTest {
             }
         }
         compose.onNodeWithTag("video_fallback_cover").assertIsDisplayed()
-        compose.onNodeWithText("VIDEO").assertIsDisplayed()
+        compose.onNodeWithTag("video_fallback_play").assertIsDisplayed()
         compose.onNodeWithText("Beim Anbieter öffnen").assertIsDisplayed()
     }
 }
