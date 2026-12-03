@@ -246,9 +246,8 @@ internal fun HeuteCover(
             Text(
                 text = headline,
                 style = daylightSerif(21.sp, italic = true),
-                color = ivory.copy(alpha = 0.92f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                color = ivory.copy(alpha = 0.92f)
+                // Lane N (3 Dec 2026, truncation audit): the headline wraps fully.
             )
             Spacer(Modifier.height(14.dp))
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -263,9 +262,8 @@ internal fun HeuteCover(
                 Text(
                     text = phrase?.german ?: standfirst ?: headline,
                     style = daylightSerif(28.sp),
-                    color = ivory,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    color = ivory
+                    // Lane N (3 Dec 2026, truncation audit): the phrase wraps fully.
                 )
                 Spacer(Modifier.height(18.dp))
                 // 320dp (3 Dec 2026, Instinct, lane I): the label may wrap to two lines instead of

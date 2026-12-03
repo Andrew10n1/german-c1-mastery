@@ -173,16 +173,14 @@ internal fun TodayRoute(
                 Text(
                     text = lead.title,
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
+                    color = palette.textPrimary
+                    // Lane N (3 Dec 2026, truncation audit): the lead title wraps fully.
                 )
                 Text(
                     text = routeWhyToday(lead),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    color = palette.textSecondary
+                    // Lane N (3 Dec 2026, truncation audit): the reason wraps fully.
                 )
             }
             if (onStart != null && startLabel != null) {
@@ -265,9 +263,8 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
                 Text(
                     text = beat.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    color = palette.textPrimary
+                    // Lane N (3 Dec 2026, truncation audit): the route title wraps fully.
                 )
             }
         }

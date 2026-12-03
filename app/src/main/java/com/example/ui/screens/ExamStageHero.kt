@@ -135,8 +135,7 @@ internal fun ExamStageHero(
                     fontWeight = FontWeight.Medium
                 ),
                 color = palette.imprintStageText.copy(alpha = 0.92f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                // Lane N (3 Dec 2026, truncation audit): the greeting wraps fully.
                 modifier = Modifier.weight(1f)
             )
             Spacer(modifier = Modifier.width(DsSpace.md))
@@ -152,9 +151,8 @@ internal fun ExamStageHero(
         Text(
             text = headline,
             style = MaterialTheme.typography.displaySmall,
-            color = palette.imprintStageText,
-            maxLines = 4,
-            overflow = TextOverflow.Ellipsis
+            color = palette.imprintStageText
+            // Lane N (3 Dec 2026, truncation audit): the headline wraps fully.
         )
 
         if (!standfirst.isNullOrBlank()) {
@@ -170,8 +168,7 @@ internal fun ExamStageHero(
                     text = standfirst,
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.imprintStageSubtext,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
+                    // Lane N (3 Dec 2026, truncation audit): the standfirst wraps fully.
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -202,17 +199,15 @@ internal fun ExamStageHero(
                             fontStyle = FontStyle.Italic,
                             fontWeight = FontWeight.Medium
                         ),
-                        color = palette.goldAccent,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        color = palette.goldAccent
+                        // Lane N (3 Dec 2026, truncation audit): the phrase wraps fully.
                     )
                     if (!phrase.meaning.isNullOrBlank()) {
                         Text(
                             text = phrase.meaning,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.imprintStageSubtext,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            color = palette.imprintStageSubtext
+                            // Lane N (3 Dec 2026, truncation audit): the meaning wraps fully.
                         )
                     }
                 }
