@@ -86,6 +86,25 @@ data class DayLine(val time: String, val text: String, val kind: String)
 
 private const val STAGE_COUNT = 4
 
+/** "Ich arbeite in X, lese gern über Y und möchte Z klingen." Parts that are empty drop out. */
+fun personalSentence(fields: List<String>, interests: List<String>, style: String?): String? {
+    fun join(l: List<String>) = when (l.size) {
+        0 -> ""
+        1 -> l[0]
+        else -> l.dropLast(1).joinToString(", ") + " und " + l.last()
+    }
+    val parts = buildList {
+        if (fields.isNotEmpty()) add("arbeite in ${join(fields)}")
+        if (interests.isNotEmpty()) add("lese gern über ${join(interests)}")
+        if (!style.isNullOrBlank()) add("möchte $style klingen")
+    }
+    if (parts.isEmpty()) return null
+    return "Ich " + parts.joinToString(", ").let { p ->
+        val i = p.lastIndexOf(", ")
+        if (i > 0) p.substring(0, i) + " und" + p.substring(i + 1) else p
+    } + "."
+}
+
 @Composable
 fun PersonalisationFlow(
     options: List<LensOption>,
@@ -99,7 +118,9 @@ fun PersonalisationFlow(
     openingPhoto: Int = LensPhotoPool.first(),
     openingPlace: String = "",
     payoff: ((LensOption) -> String)? = null,
-    soundEnabled: Boolean = false
+    soundEnabled: Boolean = false,
+    /** One-sentence result for the reveal, see [personalSentence]; null hides it. */
+    sentence: String? = null
 ) {
     val b = PaletteB
     var stage by rememberSaveable { mutableIntStateOf(0) }
@@ -126,7 +147,7 @@ fun PersonalisationFlow(
                     soundEnabled = soundEnabled
                 )
                 2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
-                else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, onFinish)
+                else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
             }
         }
         // One progress line across all stages.
@@ -364,7 +385,7 @@ private fun MixLight(
 
 /** Reveal: the title settles, then the first day's lines draw in, staggered (UX idea 2). */
 @Composable
-private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, onFinish: () -> Unit) {
+private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, sentence: String?, onFinish: () -> Unit) {
     val b = PaletteB
     val title = remember { Animatable(0f) }
     val rows = remember(lines) { lines.map { Animatable(0f) } }
@@ -397,6 +418,17 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, o
             Column(Modifier.graphicsLayer { alpha = title.value; translationY = (1f - title.value) * 30f }) {
                 Text("Dein", style = daylightSerif(78.sp, lineHeightEm = 0.92f), color = b.TextPrimary)
                 Text("Deutsch.", style = daylightSerif(78.sp, italic = true, lineHeightEm = 0.92f), color = b.AccentVioletLight)
+            }
+            if (!sentence.isNullOrBlank()) {
+                Spacer(Modifier.size(18.dp))
+                Text(
+                    sentence,
+                    style = daylightSerif(26.sp, italic = true),
+                    color = b.TextPrimary,
+                    modifier = Modifier
+                        .graphicsLayer { alpha = title.value }
+                        .testTag("flow_sentence")
+                )
             }
             Spacer(Modifier.weight(1f))
             lines.forEachIndexed { i, l ->

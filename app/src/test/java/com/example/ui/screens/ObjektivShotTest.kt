@@ -97,6 +97,7 @@ class ObjektivShotTest : BeatShotTestBase() {
                     ),
                     onFinish = {},
                     openingPlace = "Hamburg · 06:40",
+                    sentence = personalSentence(listOf("IT", "Medizin"), listOf("Technologie"), "klar und professionell"),
                     payoff = { "Heute: 2 Lesetexte zu ${it.label}" }
                 )
             }
