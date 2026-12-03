@@ -1,0 +1,1032 @@
+{
+  "version": 1,
+  "provenance": {
+    "created": "3 Dec 2026 (Lane O, Instinct)",
+    "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes. Lane A schema (3 Dec): pillarId/archetypeId/skillDomain/contextSnippet map items into the mistake-ledger SRS path (id = itemVersion; situationDe/typicalErrorDe/correctedDe = context/wrongChoice/correctForm)."
+  },
+  "errorFeedback": [
+    {
+      "id": "fe_auto_01",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Abstimmungsmail an das Projektteam nach einer Messreihe",
+      "typicalErrorDe": "Die Werte sind schlecht geworden, wir müssen da was machen.",
+      "correctedDe": "Die Messwerte haben sich gegenüber der Referenzserie deutlich verschlechtert; wir sollten die Ursache vor dem nächsten Lauf eingrenzen.",
+      "c1AlternativesDe": [
+        "Gegenüber der Referenzserie zeigen die Messwerte eine deutliche Verschlechterung, deren Ursache wir vor dem nächsten Lauf eingrenzen sollten.",
+        "Die aktuelle Messreihe fällt signifikant hinter die Referenz zurück; ich schlage vor, die Ursachenanalyse noch vor dem Folgelauf anzusetzen."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („schlecht geworden“) durch eine präzise Abweichungsbeschreibung mit Vergleichsgröße und leiten daraus eine konkrete, terminierte Handlung ab.",
+      "explanationDeInformell": "Auf C1 sagst du nicht einfach „die Werte sind schlecht“, sondern was genau schlechter ist im Vergleich wozu, und was als Nächstes passieren soll.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Messreihen-Mail ans Projektteam"
+    },
+    {
+      "id": "fe_auto_02",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Mündliche Rückfrage in der Fertigungsplanung",
+      "typicalErrorDe": "Ich habe nicht verstanden, was du mit Taktzeit meinst, erklär mal.",
+      "correctedDe": "Könnten Sie kurz erläutern, was in diesem Zusammenhang genau unter Taktzeit zu verstehen ist?",
+      "c1AlternativesDe": [
+        "Nur damit ich den Begriff richtig einordne: Was meinen Sie hier konkret mit Taktzeit?",
+        "Darf ich kurz nachhaken: Bezieht sich die Taktzeit hier auf die Station oder auf die gesamte Linie?"
+      ],
+      "explanationDe": "Fachliche Rückfragen wirken auf C1-Niveau souverän, wenn sie die Verständnislücke präzise lokalisieren, statt pauschal „nicht verstanden“ zu melden, und den Gesprächspartner nicht brüskieren.",
+      "explanationDeInformell": "Auf C1 fragst du nicht einfach „was heißt das?“, sondern zeigst genau, wo du nicht mitgekommen bist, und bleibst dabei freundlich.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Rückfrage in der Fertigungsplanung"
+    },
+    {
+      "id": "fe_auto_03",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Vermerk nach einer Prüfstandsmessung",
+      "typicalErrorDe": "Trotz dem kalten Prüfraum blieben die Werte stabil.",
+      "correctedDe": "Trotz des kalten Prüfraums blieben die Werte stabil.",
+      "c1AlternativesDe": [
+        "Die Werte blieben trotz des kalten Prüfraums stabil.",
+        "Dem kalten Prüfraum zum Trotz zeigten die Werte keine nennenswerte Streuung."
+      ],
+      "explanationDe": "„Trotz“ verlangt auf C1-Niveau sicher den Genitiv („des Prüfraums“). Der Dativ nach „trotz“ ist umgangssprachlich verbreitet, gilt aber in geschriebenen Techniktexten als Fehler.",
+      "explanationDeInformell": "Nach „trotz“ kommt auf C1 der Genitiv: „trotz des Prüfraums“. Den Dativ hört man zwar oft, in sauberen Techniktexten gilt er aber als falsch.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nomen_verb",
+      "archetypeId": "CASE_GOVERNMENT",
+      "skillDomain": "GRAMMAR",
+      "contextSnippet": "Vermerk nach Prüfstandsmessung"
+    },
+    {
+      "id": "fe_auto_04",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Statusbericht an die Projektleitung",
+      "typicalErrorDe": "Weil die Lieferung verzögert war, die Fertigung musste den Anlauf verschieben.",
+      "correctedDe": "Weil die Lieferung verzögert war, musste die Fertigung den Anlauf verschieben.",
+      "c1AlternativesDe": [
+        "Die Fertigung musste den Anlauf verschieben, weil die Lieferung verzögert war.",
+        "Da die Lieferung verzögert war, musste die Fertigung den Anlauf verschieben."
+      ],
+      "explanationDe": "Nach einem weil-Nebensatz voran steht das finite Verb im Hauptsatz an erster Stelle: „Weil … war, musste …“. Die Verbspaltung ist einer der häufigsten C1-Stolpersteine in Berichten.",
+      "explanationDeInformell": "Wenn der weil-Satz vorne steht, kommt danach sofort das Verb: „Weil … war, musste …“. Nicht „…, die Fertigung musste“.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "GRAMMAR",
+      "contextSnippet": "Statusbericht an Projektleitung"
+    },
+    {
+      "id": "fe_auto_05",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Mündliche Einschätzung in der Technikrunde",
+      "typicalErrorDe": "Die Ursache ist sicher der neue Sensor.",
+      "correctedDe": "Die Ursache dürfte der neue Sensor sein.",
+      "c1AlternativesDe": [
+        "Es spricht einiges dafür, dass der neue Sensor die Ursache ist.",
+        "Nach dem derzeitigen Stand kommt vor allem der neue Sensor als Ursache infrage."
+      ],
+      "explanationDe": "Auf C1-Niveau kennzeichnen Sie Vermutungen sprachlich — etwa mit dem Modalverb „dürfte“ oder vorsichtigen Wendungen — statt sie mit „sicher“ als Tatsache auszugeben. Das schützt Ihre Glaubwürdigkeit, wenn sich die Vermutung nicht bestätigt.",
+      "explanationDeInformell": "Auf C1 sagst du nicht „ist sicher“, wenn du vermutest. „Dürfte sein“ oder „spricht einiges dafür“ klingt souveräner und schützt dich, wenn es am Ende doch etwas anderes war.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "konjunktiv",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Einschätzung in Technikrunde"
+    },
+    {
+      "id": "fe_auto_06",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Freigabedokument für eine Baugruppe",
+      "typicalErrorDe": "Die aus drei Modulen bestehende und vor dem Einbau kalibrierte Steuerung wurde freigegeben.",
+      "correctedDe": "Die Steuerung, die aus drei Modulen besteht und vor dem Einbau kalibriert wurde, wurde freigegeben.",
+      "c1AlternativesDe": [
+        "Die aus drei Modulen bestehende, vor dem Einbau kalibrierte Steuerung wurde freigegeben.",
+        "Freigegeben wurde die Steuerung, die aus drei Modulen besteht und vor dem Einbau kalibriert wurde."
+      ],
+      "explanationDe": "Verschachtelte Partizipialattribute wirken schnell überladen. Auf C1-Niveau wählen Sie bewusst: Kurzform mit Komma (zweite Alternative) oder Relativsatz für volle Klarheit — je nach Dokumenttyp.",
+      "explanationDeInformell": "Lange Partizipialketten vor dem Substantiv sind schwer lesbar. Auf C1 entscheidest du bewusst: kurze Partizipialform mit Komma oder sauberer Relativsatz.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "PARTICIPLE_AGREEMENT",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Freigabedokument Baugruppe"
+    },
+    {
+      "id": "fe_auto_07",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Wöchentlicher Qualitätsbericht",
+      "typicalErrorDe": "Wir haben diese Woche zwölf Messungen an der Linie gemacht.",
+      "correctedDe": "Wir haben diese Woche zwölf Messungen an der Linie durchgeführt.",
+      "c1AlternativesDe": [
+        "Diese Woche wurden zwölf Messungen an der Linie vorgenommen.",
+        "An der Linie fanden diese Woche zwölf Messungen statt."
+      ],
+      "explanationDe": "„Messungen machen“ ist Alltagssprache. Die passende Funktionsverbgefüge-Kollokation lautet „Messungen durchführen“ oder „vornehmen“. Solche Kollokationen tragen den sachlichen Ton des Berichts.",
+      "explanationDeInformell": "Man „macht“ keine Messungen, man „führt sie durch“ oder „nimmt sie vor“. Das klingt im Bericht sofort professioneller.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nomen_verb",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "COLLOCATIONS",
+      "contextSnippet": "Wöchentlicher Qualitätsbericht"
+    },
+    {
+      "id": "fe_auto_08",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "E-Mail an einen externen Dienstleister",
+      "typicalErrorDe": "Wir haben die Halterung geändert, damit sie länger hält.",
+      "correctedDe": "Zur Verlängerung der Standzeit wurde die Halterung konstruktiv angepasst.",
+      "c1AlternativesDe": [
+        "Mit dem Ziel einer längeren Standzeit wurde die Halterung konstruktiv angepasst.",
+        "Die Halterung wurde konstruktiv angepasst, um ihre Standzeit zu verlängern."
+      ],
+      "explanationDe": "In formellen Schreiben hebt die Nominalisierung („Zur Verlängerung der Standzeit“) Zweck und Maßnahme präzise hervor. Der umgangssprachliche „damit“-Satz ist nicht falsch, aber für externe Dokumente unter C1-Niveau.",
+      "explanationDeInformell": "Im offiziellen Schreiben klingt „Zur Verlängerung der Standzeit wurde … angepasst“ professioneller als „damit sie länger hält“. Beides versteht man, nur das Niveau ist anders.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nominalisierung",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Mail an externen Dienstleister"
+    },
+    {
+      "id": "fe_auto_09",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Informelle Rückmeldung in der Teambesprechung",
+      "typicalErrorDe": "Dein Vorschlag funktioniert nicht.",
+      "correctedDe": "Dein Vorschlag funktioniert so leider nicht ganz.",
+      "c1AlternativesDe": [
+        "Ich glaube, dein Vorschlag funktioniert so noch nicht ganz.",
+        "Der Ansatz ist gut, aber so funktioniert es leider nicht ganz."
+      ],
+      "explanationDe": "Im informellen Register mildern Modalpartikeln („so“, „leider“, „noch ganz“) und Abschwächungen wie „Ich glaube“ eine Absage, ohne sie inhaltlich zu verwässern. Die nackte Verneinung wirkt brüsk und belastet die Zusammenarbeit.",
+      "explanationDeInformell": "„Funktioniert nicht“ ist hart. Ein kleines „so leider nicht ganz“ oder „ich glaube“ nimmt die Schärfe raus, ohne dass du inhaltlich zurückweichst.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "modalpartikeln",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Teambesprechung informell"
+    },
+    {
+      "id": "fe_auto_10",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Schichtübergabe in der Fertigung",
+      "typicalErrorDe": "Die Anlage läuft seit dem Neustart wieder stabil ohne weitere Störungen.",
+      "correctedDe": "Die Anlage läuft seit dem Neustart ohne weitere Störungen wieder stabil.",
+      "c1AlternativesDe": [
+        "Seit dem Neustart läuft die Anlage ohne weitere Störungen stabil.",
+        "Nach dem Neustart läuft die Anlage wieder stabil; weitere Störungen traten nicht auf."
+      ],
+      "explanationDe": "Angaben stehen im Mittelfeld in der Reihenfolge temporal–kausal–modal–lokal. „Ohne weitere Störungen“ (modal) gehört vor das Schlussverb-nahe „stabil“-Ergebnis, sonst hakt der Satzrhythmus und die Aussage wirkt unsauber.",
+      "explanationDeInformell": "Die Reihenfolge im Satz ist: wann – warum – wie – wo. „Ohne weitere Störungen“ steht vor „wieder stabil“, sonst klingt der Satz holprig.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Schichtübergabe Fertigung"
+    },
+    {
+      "id": "fe_auto_11",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Abweichungsbericht an die Entwicklung",
+      "typicalErrorDe": "Es gab eine starke Abweichung bei den Verbrauchswerten.",
+      "correctedDe": "Es gab eine deutliche Abweichung bei den Verbrauchswerten.",
+      "c1AlternativesDe": [
+        "Die Verbrauchswerte wichen deutlich vom Soll ab.",
+        "Bei den Verbrauchswerten zeigte sich eine erhebliche Abweichung vom Sollwert."
+      ],
+      "explanationDe": "Kollokationen sind feste Paarungen: Eine Abweichung ist „deutlich“ oder „erheblich“, nicht „stark“. „Stark“ passt zu Regen, Kaffee oder Schmerzen — im Technikbericht verrät die falsche Wahl sofort das unsichere Sprachgefühl.",
+      "explanationDeInformell": "Eine Abweichung ist „deutlich“ oder „erheblich“, nicht „stark“. Solche festen Wortpaare sind reine Übungssache, fallen aber sofort auf.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "adjektiv_nomen",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "COLLOCATIONS",
+      "contextSnippet": "Abweichungsbericht Entwicklung"
+    },
+    {
+      "id": "fe_auto_12",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Protokoll eines Kundengesprächs",
+      "typicalErrorDe": "Der Kunde sagte, dass er mit dem neuen Terminplan nicht einverstanden ist.",
+      "correctedDe": "Der Kunde sagte, er sei mit dem neuen Terminplan nicht einverstanden.",
+      "c1AlternativesDe": [
+        "Der Kunde erklärte, mit dem neuen Terminplan nicht einverstanden zu sein.",
+        "Der Kunde gab zu verstehen, dass der neue Terminplan für ihn so nicht tragbar sei."
+      ],
+      "explanationDe": "In der wiedergegebenen Rede des Protokolls steht auf C1-Niveau der Konjunktiv I („er sei“) oder ein Infinitiv mit „zu“. Der Indikativ nach „sagte, dass“ ist gesprochen üblich, im Protokoll aber stilistisch unsauber.",
+      "explanationDeInformell": "Im Protokoll schreibt man indirekte Rede mit Konjunktiv I: „er sei nicht einverstanden“. „…, dass er nicht einverstanden ist“ ist Alltagssprache.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "konjunktiv",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Protokoll Kundengespräch"
+    },
+    {
+      "id": "fe_fball_01",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Halbzeitansprache bei einem 0:2-Rückstand",
+      "typicalErrorDe": "Jungs, das erste Halbzeit war schlecht, jetzt müssen wir mehr Gas geben und die Tore machen.",
+      "correctedDe": "Jungs, wir liegen 0:2 zurück, weil wir zweimal den Ball im eigenen Aufbau verloren haben; in der zweiten Halbzeit spielen wir den Aufbau breiter und besetzen die Räume hinter ihrer ersten Linie früher.",
+      "c1AlternativesDe": [
+        "Das 0:2 ist die Folge zweier Ballverluste im eigenen Aufbau, nicht des Spielverlaufs; wir stellen den Aufbau breiter und laufen die Räume hinter ihrer ersten Linie früher an.",
+        "Zwei vermeidbare Ballverluste haben uns diesen Rückstand eingebrockt; korrigieren wir den Aufbau, kommen wir zurück in dieses Spiel."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie in der Ansprache die konkrete Ursache (Ballverluste im Aufbau) statt einer pauschalen Bewertung und verbinden sie mit zwei konkreten taktischen Korrekturen; Appelle wie „mehr Gas geben“ ersetzen keine Anweisung.",
+      "explanationDeInformell": "Auf C1 sagst du in der Ansprache genau, warum es 0:2 steht und was sich ändert, statt nur „mehr Gas“ zu fordern; die Mannschaft braucht zwei klare Ansagen, keinen Motivationsspruch.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Halbzeitansprache bei Rückstand"
+    },
+    {
+      "id": "fe_fball_02",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Pressekonferenz nach einem umstrittenen Elfmeter",
+      "typicalErrorDe": "Der Schiedsrichter war eine Katastrophe und hat uns das Spiel geklaut, das muss man so deutlich sagen dürfen.",
+      "correctedDe": "Die Elfmeterentscheidung in der Nachspielzeit halte ich für falsch, und ich werde sie dem Schiedsrichtergespann auch so spiegeln; entschieden haben wir das Spiel aber selbst, weil wir unsere Chancen vorher nicht genutzt haben.",
+      "c1AlternativesDe": [
+        "So klar die Fehlentscheidung für mich ist, so wenig will ich sie zum Alibi machen: Wir hatten vorher Chancen genug, das Spiel selbst zu entscheiden.",
+        "Über die Szene darf man streiten, und ich tue das auch intern; nach außen sage ich: Wer in der Nachspielzeit noch auf einen Pfiff angewiesen ist, hat vorher zu wenig aus seinen Möglichkeiten gemacht."
+      ],
+      "explanationDe": "Auf C1-Niveau bewerten Sie die Szene klar, ohne den Schiedsrichter persönlich abzuwerten („Katastrophe“, „geklaut“), und verknüpfen die Kritik mit der Eigenverantwortung Ihrer Mannschaft; das schützt Sie vor einem Verfahren und wirkt souveräner.",
+      "explanationDeInformell": "Auf C1 sagst du klar, dass du den Pfiff für falsch hältst, aber ohne den Schiri persönlich fertigzumachen, und du hängst sofort dran, was eure eigene Mannschaft besser machen muss.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "PK nach umstrittenem Elfmeter"
+    },
+    {
+      "id": "fe_fball_03",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Vieraugengespräch mit dem Kapitän über seinen Formabfall",
+      "typicalErrorDe": "Du spielst im Moment nicht gut, und wenn das so weitergeht, bist du halt nicht mehr dabei.",
+      "correctedDe": "Deine Zweikampfwerte und Passquoten liegen seit vier Spielen deutlich unter deinem Schnitt, und ich will mit dir klären, was dahintersteckt; dir muss aber klar sein, dass ich den Stammplatz an der Leistung festmachen muss.",
+      "c1AlternativesDe": [
+        "Die Zahlen der letzten vier Spiele liegen deutlich unter dem, was du kannst; hilf mir zu verstehen, was los ist, und wisse: Über den Stammplatz entscheidet die Leistung, nicht die Vergangenheit.",
+        "Ich spreche dich an, weil deine Werte seit einem Monat nach unten zeigen; lass uns die Gründe klären, bevor ich eine Entscheidung über die Startelf treffen muss."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die pauschale Feststellung („nicht gut“) durch konkrete Daten, öffnen mit einer echten Frage den Raum für Gründe und benennen die Konsequenz sachlich statt als Drohung („dann bist du halt nicht mehr dabei“).",
+      "explanationDeInformell": "Auf C1 legst du konkrete Zahlen auf den Tisch statt „du spielst nicht gut“, fragst ehrlich nach den Gründen und sagst die Konsequenz sachlich, nicht als Drohung.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Vieraugengespräch mit dem Kapitän"
+    },
+    {
+      "id": "fe_fball_04",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Staffbesprechung zur Belastungssteuerung in einer englischen Woche",
+      "typicalErrorDe": "Wir machen diese Woche weniger Training, weil die Spieler müde sind und wir kein Risiko eingehen wollen.",
+      "correctedDe": "Vier Spieler zeigen erhöhte Ermüdungswerte, zwei kommen gerade aus muskulären Verletzungen; ich reduziere den Umfang diese Woche, weil das Verletzungsrisiko bei unveränderter Belastung den Trainingsgewinn klar übersteigt.",
+      "c1AlternativesDe": [
+        "Die Ermüdungsdaten von vier Spielern und die beiden Rückkehrer sprechen für eine reduzierte Woche; der Trainingsgewinn voller Einheiten stünde in keinem Verhältnis zum Verletzungsrisiko.",
+        "Bei dieser Datenlage wäre eine Woche mit vollem Umfang fahrlässig; wir reduzieren, beobachten die Werte und steuern nächste Woche nach."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Entscheidung mit Daten und einer Risiko-Nutzen-Abwägung („übersteigt“, „in keinem Verhältnis zu“), statt mit der vagen Beobachtung, die Spieler seien „müde“; das macht die Entscheidung gegenüber dem Staff vertretbar.",
+      "explanationDeInformell": "Auf C1 begründest du die Reduktion mit Zahlen und einer Abwägung, nicht mit „die Jungs sind müde“; nur so überzeugst du einen Athletiktrainer, der mehr machen will.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Belastungssteuerung im Staff"
+    },
+    {
+      "id": "fe_fball_05",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Elterngespräch über den Wechsel eines Jugendspielers zu den Herren",
+      "typicalErrorDe": "Ihr Sohn ist richtig gut, und wenn er so weitermacht, wird er bestimmt Profi.",
+      "correctedDe": "Ihr Sohn hat eine herausragende A-Jugend-Saison gespielt und wird künftig regelmäßig bei den Herren mittrainieren; der Schritt ist eine Chance, keine Garantie, und wir wollen seine körperliche und spielerische Entwicklung in Ruhe begleiten.",
+      "c1AlternativesDe": [
+        "Dass Ihr Sohn ab sofort bei den Herren mittrainiert, ist die Anerkennung einer starken Saison; was daraus wird, hängt von seiner Entwicklung ab, und die wollen wir ohne Zeitdruck gestalten.",
+        "Wir sehen ein großes Talent, und der Schritt zu den Herren ist verdient; zugleich bitte ich Sie um Geduld, denn körperlich und spielerisch hat er noch Entwicklungszeit vor sich."
+      ],
+      "explanationDe": "Auf C1-Niveau verbinden Sie Anerkennung mit einer realistischen Einordnung („Chance, keine Garantie“) und vermeiden Versprechen („wird bestimmt Profi“), die weder Sie noch der Verein einlösen können und später falsche Erwartungen nähren.",
+      "explanationDeInformell": "Auf C1 lobst du die Leistung, sagst aber klar, dass Mittrainieren eine Chance ist und kein Profiversprechen; leere Versprechen holen dich später ein.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Elterngespräch im Nachwuchsbereich"
+    },
+    {
+      "id": "fe_fball_06",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Videoanalyse vor dem Spiel gegen den Tabellenführer",
+      "typicalErrorDe": "Der Gegner presst sehr gut und spielt flexibel, deshalb müssen wir auf alles gefasst sein und einfach konzentriert spielen.",
+      "correctedDe": "Der Gegner presst nach Ballverlust fünf Sekunden mit fünf Mann, stellt im Spielaufbau auf eine Dreierkette um und schaltet über den linken Halbraum; unsere Antworten: schnelle erste zwei Kontakte, Flügelwechsel in die Tiefe, Geduld gegen die Fünferkette.",
+      "c1AlternativesDe": [
+        "Drei Dinge prägen ihr Spiel: Fünf-Sekunden-Gegenpressing, Umstellung auf die Dreierkette im Aufbau, Spiel über den linken Halbraum; für jeden Punkt haben wir eine klare Antwort, die wir morgen trainieren.",
+        "Ihr Positionsspiel ist flexibel, aber es folgt drei erkennbaren Mustern; wer die Muster kennt, spielt gegen sie nicht aufgeregt, sondern mit einem Plan."
+      ],
+      "explanationDe": "Auf C1-Niveau verdichten Sie die Analyse auf konkrete, beobachtbare Muster mit Zahlen und Räumen und koppeln jeden Punkt an ein eigenes Verhalten; Floskeln wie „auf alles gefasst sein“ geben der Mannschaft nichts zum Umsetzen.",
+      "explanationDeInformell": "Auf C1 sagst du genau, was der Gegner tut und was ihr dagegen tut, statt „auf alles gefasst sein“; die Mannschaft braucht Muster und Antworten, keine Floskeln.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Videoanalyse vor dem Topspiel"
+    },
+    {
+      "id": "fe_fball_07",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Kaderplanung vor dem Vorstand",
+      "typicalErrorDe": "Wir brauchen unbedingt neue Spieler, sondern wird das mit dem Aufstieg nichts, das muss man einfach so klar sagen.",
+      "correctedDe": "Um die angehobene Zielsetzung realistisch zu erreichen, brauchen wir zwei gezielte Verstärkungen und drei Vertragsverlängerungen; ich habe die Prioritäten mit Kostenrahmen aufgelistet, und ich sage Ihnen ehrlich, welche Zielsetzung mit welchem Budget erreichbar ist.",
+      "c1AlternativesDe": [
+        "Mein Kaderplan sieht zwei Verstärkungen und drei Verlängerungen vor, mit klaren Prioritäten und Kosten; was davon finanzierbar ist, entscheidet darüber, welche Zielsetzung realistisch bleibt.",
+        "Ich übersetze die sportliche Zielsetzung in einen konkreten Kaderplan: zwei Positionen, drei Verlängerungen, ein Kostenrahmen; je nach Freigabe sage ich Ihnen, welches Saisonziel damit haltbar ist."
+      ],
+      "explanationDe": "Auf C1-Niveau übersetzen Sie sportliche Forderungen in einen Plan mit Prioritäten und Kostenrahmen und verknüpfen Budget und Zielsetzung transparent; Drohungen („sonst wird das nichts“) ersetzen keine Argumentation vor einem Vorstand.",
+      "explanationDeInformell": "Auf C1 bringst du dem Vorstand einen Plan mit Prioritäten und Zahlen statt einer Drohung; nur so kann er entscheiden, und nur so bleibt die Zieldebatte ehrlich.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wirtschaft"
+      ],
+      "pillarId": "nominalisierung",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Kaderbudget vor dem Vorstand"
+    },
+    {
+      "id": "fe_fball_08",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Interview nach einer 0:4-Derbyniederlage",
+      "typicalErrorDe": "Es war einfach ein beschissener Tag, so etwas passiert im Fußball, und jetzt müssen wir nach vorne schauen.",
+      "correctedDe": "Wir haben das Derby verdient verloren: In den entscheidenden Zweikämpfen waren wir zu spät, und meine taktische Anpassung kam zu zögerlich; in der kommenden Woche arbeiten wir genau an diesen beiden Punkten, und mehr als das verspreche ich heute Abend nicht.",
+      "c1AlternativesDe": [
+        "Die Niederlage ist in ihrer Höhe verdient, weil wir die entscheidenden Zweikämpfe verloren und ich zu spät reagiert habe; die Antwort geben wir auf dem Trainingsplatz, nicht am Mikrofon.",
+        "Es gibt keinen Grund, diese 0:4 schönzureden: zu spät in den Zweikämpfen, zu zögerlich auf der Linie, meine Verantwortung eingeschlossen; ab Montag arbeiten wir an genau diesen Punkten."
+      ],
+      "explanationDe": "Auf C1-Niveau ordnen Sie eine Niederlage mit konkreten Gründen und eigenem Verantwortungsanteil ein, statt sie mit Floskeln („passiert im Fußball“) oder Kraftausdrücken abzutun; Glaubwürdigkeit entsteht durch Analyse und eine konkrete, begrenzte Zusage.",
+      "explanationDeInformell": "Auf C1 sagst du, warum ihr verloren habt und was dein Anteil daran ist, statt „blöder Tag“; die Fans merken, ob du analysierst oder ausweichst.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Interview nach der Derbyniederlage"
+    },
+    {
+      "id": "fe_fball_09",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Mannschaftsbesprechung zur Integration der Neuzugänge",
+      "typicalErrorDe": "Es gibt Spieler, die sich nicht gut einbringen, und ich erwarte, dass sich das ändert, sonst müssen wir über Konsequenzen reden.",
+      "correctedDe": "Unsere drei Neuzugänge brauchen unsere aktive Unterstützung, um anzukommen; ich erwarte von den Erfahrenen, dass sie die Integration als ihre Aufgabe begreifen, und von den Neuen, dass sie sich einbringen, auch wenn das am Anfang Überwindung kostet.",
+      "c1AlternativesDe": [
+        "Integration ist keine Einbahnstraße: Die Erfahrenen öffnen die Gruppe, die Neuen gehen hinein; beides erwarte ich, und beides werde ich in den nächsten Wochen beobachten.",
+        "Dass sich ein Neuzugang zurückhält, liegt auch an uns als Gruppe; ich nehme die Erfahrenen in die Pflicht, ihn einzubeziehen, und ihn in die Pflicht, sich zu zeigen."
+      ],
+      "explanationDe": "Auf C1-Niveau sprechen Sie das Thema ohne anonyme Anklage („es gibt Spieler“) an, verteilen die Verantwortung auf beide Seiten und ersetzen die Drohkulisse („Konsequenzen“) durch eine beobachtbare Erwartung; so erreichen Sie Verhaltensänderung statt Abwehr.",
+      "explanationDeInformell": "Auf C1 sprichst du das Thema an, ohne jemanden anzuschwärzen, und verteilst die Verantwortung auf Erfahrene und Neue; Drohungen erzeugen nur Abwehr.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Teamkultur und Integration"
+    },
+    {
+      "id": "fe_fball_10",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Mitgliederversammlung nach fünf sieglosen Spielen",
+      "typicalErrorDe": "Ich verstehe euren Frust nicht so ganz, wir geben doch alles, und Fußball ist eben manchmal so.",
+      "correctedDe": "Ich verstehe den Unmut nach fünf Spielen ohne Sieg, und ich teile ihn; zugleich stehe ich zu unserer Spielidee, weil die zugrunde liegenden Leistungsdaten stimmen, und ich sage Ihnen konkret, woran Sie die Wende in den nächsten Spielen festmachen können.",
+      "c1AlternativesDe": [
+        "Fünf Spiele ohne Sieg sind zu wenig, daran gibt es nichts zu deuteln; was mich überzeugt, sind die Leistungsdaten dahinter, und woran Sie die Wende erkennen werden, sage ich Ihnen gern konkret.",
+        "Ihren Frust nehme ich ernst, weil er berechtigt ist; meine Bitte: Messen Sie uns an den drei Punkten, die ich Ihnen nenne, dann sehen Sie, ob sich die Entwicklung in Ergebnisse übersetzt."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie die Kritik als berechtigt, beziehen mit einer Begründung Position („weil die Leistungsdaten stimmen“) und bieten den Mitgliedern konkrete Beobachtungspunkte an; die schwammige Vertröstung („Fußball ist eben manchmal so“) bestätigt nur den Eindruck von Planlosigkeit.",
+      "explanationDeInformell": "Auf C1 nimmst du den Frust ernst, stehst aber mit Begründung zu deiner Arbeit und sagst konkret, woran die Mitglieder die Wende erkennen; „ist eben so“ klingt wie Planlosigkeit.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Mitgliederversammlung in der Krise"
+    },
+    {
+      "id": "fe_fball_11",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Staffbesprechung zum Förderplan eines siebzehnjährigen Talents",
+      "typicalErrorDe": "Der Junge ist super talentiert, also werfen wir ihn einfach rein, wer gut genug ist, ist alt genug.",
+      "correctedDe": "Der Junge ist leistungsfähig genug für Herren-Training, aber noch nicht belastbar für den Rhythmus von Herren-Spielen; wir staffeln seine Einsatzfenster, definieren klare Entwicklungsziele und schützen ihn vor einem Druck, der seine Entwicklung bremst statt beschleunigt.",
+      "c1AlternativesDe": [
+        "Zwischen Leistungsfähigkeit und Belastbarkeit liegen bei einem Siebzehnjährigen oft zwei Jahre; deshalb bekommt er definierte Einsatzfenster und klare Entwicklungsziele statt der vollen Last.",
+        "Wir fördern ihn gestuft: feste Einsatzfenster, messbare Entwicklungsziele, Schutz vor externem Druck; wer ihn jetzt überlastet, verliert ihn in zwei Jahren."
+      ],
+      "explanationDe": "Auf C1-Niveau unterscheiden Sie präzise zwischen Leistungsfähigkeit und Belastbarkeit und begründen die Staffelung als Entwicklungslogik statt als Zögern; der Spruch „wer gut genug ist, ist alt genug“ blendet die körperliche Reife aus.",
+      "explanationDeInformell": "Auf C1 trennst du sauber zwischen „kann es schon“ und „hält es dauerhaft aus“ und begründest die Staffelung als Entwicklungslogik; der Spruch mit dem Alter klingt gut, ignoriert aber die körperliche Reife.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Förderplan für ein Talent"
+    },
+    {
+      "id": "fe_fball_12",
+      "field": "FOOTBALL_COACHING",
+      "situationDe": "Saisonabschlussanalyse mit dem Staff nach verfehltem Ziel",
+      "typicalErrorDe": "Die Saison war insgesamt okay, wir hatten viel Pech mit Verletzungen, und nächstes Jahr wird es besser.",
+      "correctedDe": "Wir haben das ausgerufene Ziel klar verfehlt, und die Verletzungsmisere erklärt nur einen Teil davon; zwei unserer Annahmen aus der Vorbereitung haben nicht getragen, meine späte Umstellung eingeschlossen, und daraus leiten wir heute drei Änderungen für die neue Vorbereitung ab.",
+      "c1AlternativesDe": [
+        "Das Ziel haben wir verfehlt, und ehrlich aufgearbeitet bleibt von der Verletzungsmisere nur eine Teilerklärung; die anderen Gründe liegen bei unseren Annahmen und meinen Entscheidungen, und genau daraus machen wir heute drei Änderungen.",
+        "Wer die Saison auf Pech schiebt, wiederholt sie; unsere Analyse zeigt zwei falsche Annahmen und eine zu späte Umstellung meinerseits, und die drei Ableitungen daraus besprechen wir jetzt."
+      ],
+      "explanationDe": "Auf C1-Niveau öffnen Sie die Analyse mit einer unbeschönigten Bestandsaufnahme, relativieren externe Erklärungen („Pech mit Verletzungen“) zu einer Teilerklärung und benennen den eigenen Anteil, bevor Sie zu Ableitungen übergehen; „wird schon besser“ ist keine Analyse.",
+      "explanationDeInformell": "Auf C1 sagst du ungeschönt, dass das Ziel verfehlt wurde, lässt die Verletzungen nur als Teilerklärung gelten und nennst deinen eigenen Anteil, bevor es um die Änderungen geht; „wird schon“ ist keine Analyse.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Saisonanalyse mit dem Staff"
+    },
+    {
+      "id": "fe_med_01",
+      "field": "MEDICINE",
+      "situationDe": "Übergabe eines Patienten an die Spätschicht",
+      "typicalErrorDe": "Der Patient kam mit Schmerzen, Werte sind nicht ganz gut, schauen Sie mal drauf.",
+      "correctedDe": "Der Patient wurde am Vormittag mit Brustschmerzen aufgenommen; das Troponin ist leicht erhöht, das EKG unauffällig, die Schmerzen sind rückläufig. Bitte kontrollieren Sie um 22 Uhr die Vitalwerte und um 6 Uhr das Troponin.",
+      "c1AlternativesDe": [
+        "Aufgenommen am Vormittag wegen Brustschmerzen: Troponin leicht erhöht, EKG unauffällig, Schmerzen aktuell rückläufig; zu erledigen sind die Vitalzeichen um 22 Uhr und die Troponin-Kontrolle um 6 Uhr.",
+        "Brustschmerz-Patient von heute Vormittag: leicht erhöhtes Troponin bei unauffälligem EKG, rückläufige Schmerzen; ich bitte um Vitalwerte um 22 Uhr und Troponin-Kontrolle um 6 Uhr."
+      ],
+      "explanationDe": "Auf C1-Niveau übergeben Sie nach einem festen Schema mit Zeiten und konkreten Werten, statt mit vagen Angaben („nicht ganz gut“, „mal drauf schauen“); die übernehmende Schicht muss ohne Rückfragen handeln können.",
+      "explanationDeInformell": "Auf C1 übergibst du mit konkreten Werten und festen Zeiten statt mit „nicht ganz gut“; die nächste Schicht muss ohne Nachfragen wissen, was zu tun ist.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Übergabe an die Spätschicht"
+    },
+    {
+      "id": "fe_med_02",
+      "field": "MEDICINE",
+      "situationDe": "Aufklärung vor einer Darmspiegelung",
+      "typicalErrorDe": "Da kann schon mal was passieren, aber das ist selten, unterschreiben Sie einfach hier.",
+      "correctedDe": "Der Eingriff ist gut verträglich; ernsthafte Komplikationen wie eine Verletzung der Darmwand sind sehr selten, treten aber in etwa einem von tausend Fällen auf, und darüber muss ich Sie aufklären, bevor Sie einwilligen.",
+      "c1AlternativesDe": [
+        "Ich muss Sie über zwei Risiken aufklären: eine Verletzung der Darmwand und Nachblutungen; beide sind mit etwa eins zu tausend sehr selten, aber rechtlich und medizinisch gehören sie in dieses Gespräch.",
+        "Die Darmspiegelung ist ein Routineeingriff mit sehr seltenern ernsten Komplikationen; ich erkläre Ihnen die beiden wichtigsten, damit Ihre Einwilligung informiert ist."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die wesentlichen Risiken konkret und mit einer Größenordnung, ohne zu dramatisieren oder zu bagatellisieren; „unterschreiben Sie einfach“ unterläuft den Sinn der Aufklärung, nämlich eine informierte Einwilligung.",
+      "explanationDeInformell": "Auf C1 nennst du die Risiken konkret mit Größenordnung, ohne Panik zu machen und ohne sie kleinzureden; „einfach unterschreiben“ macht die Aufklärung wertlos.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Aufklärung vor Endoskopie"
+    },
+    {
+      "id": "fe_med_03",
+      "field": "MEDICINE",
+      "situationDe": "Visite: geänderte Medikation erklären",
+      "typicalErrorDe": "Ihre Nierenwerte sind nicht so toll, deshalb setzen wir das alte Medikament ab und geben Ihnen ein anderes.",
+      "correctedDe": "Ihre Blutwerte zeigen, dass Ihre Nieren zurzeit etwas schwächer arbeiten; das bisherige Medikament belastet die Nieren zusätzlich, deshalb tauschen wir es gegen ein nierenschonenderes aus.",
+      "c1AlternativesDe": [
+        "Die Nierenwerte sind leicht verschlechtert; weil Ihr bisheriges Medikament die Nieren belasten kann, stellen wir auf ein schonenderes Präparat um.",
+        "Ihre Nieren arbeiten im Moment nicht mit voller Leistung, und genau deshalb wechseln wir das Medikament: Das neue schont die Nieren und wirkt bei Ihnen genauso zuverlässig."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („nicht so toll“) durch eine verständliche Befundbeschreibung und verknüpfen sie kausal mit der Therapieänderung („weil..., deshalb...“); so kann die Patientin die Entscheidung nachvollziehen.",
+      "explanationDeInformell": "Auf C1 sagst du, was genau los ist, und begründest die Änderung mit einem klaren weil-deshalb statt mit „nicht so toll“; nur so kann die Patientin mitdenken.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Visite: Medikationswechsel"
+    },
+    {
+      "id": "fe_med_04",
+      "field": "MEDICINE",
+      "situationDe": "Gespräch über fehlende Pflegedokumentation",
+      "typicalErrorDe": "Sie haben wieder nicht dokumentiert, das kann so nicht weitergehen, das wissen Sie doch.",
+      "correctedDe": "Bei zwei Patienten fehlt in Ihrer Dokumentation die Medikamentengabe vom Dienstag; ich will zuerst verstehen, wie es dazu kam, und zugleich klarstellen: Die lückenlose Dokumentation ist nicht verhandelbar, sie ist medizinisch und rechtlich verbindlich.",
+      "c1AlternativesDe": [
+        "Mir ist aufgefallen, dass am Dienstag bei zwei Patienten die Medikamentengabe in Ihrer Dokumentation fehlt; erzählen Sie mir, wie die Nacht lief, und lassen Sie uns klären, wie wir die Lücken künftig vermeiden.",
+        "Zwei fehlende Einträge zur Medikamentengabe vom Dienstag sind der Anlass dieses Gesprächs; mich interessiert, was dahintersteckt, und zugleich muss ich sagen: Die Dokumentation ist eine Pflicht, keine Kür."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie den Sachverhalt konkret und datiert, öffnen mit einer offenen Frage den Raum für Gründe und formulieren die Pflicht als klare Grenze statt als pauschalen Vorwurf („wieder nicht“, „das wissen Sie doch“).",
+      "explanationDeInformell": "Auf C1 sagst du konkret, was wann fehlt, fragst ehrlich nach den Gründen und ziehst die Grenze klar statt mit „wieder nicht“ Vorwürfe zu machen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Dokumentationsmängel ansprechen"
+    },
+    {
+      "id": "fe_med_05",
+      "field": "MEDICINE",
+      "situationDe": "Fallbesprechung: konservative Therapieoption vertreten",
+      "typicalErrorDe": "Ich wäre eher dagegen, die Frau zu operieren, das ist mir zu riskant in dem Alter.",
+      "correctedDe": "Angesichts ihres Zustands halte ich das Operationsrisiko für höher als den zu erwartenden Gewinn; die Patientin selbst schwankt, und solange die Lebensqualität mit der konservativen Therapie gesichert ist, empfehle ich, diesen Weg zuerst konsequent zu gehen.",
+      "c1AlternativesDe": [
+        "Meine Empfehlung ist die konservative Therapie: Das Operationsrisiko übersteigt bei ihr den erwarteten Nutzen, und ihr eigener Unwille spricht dafür, den schonenden Weg konsequent zu gehen.",
+        "Bevor wir operieren, sollten wir die konservative Option ausschöpfen: Das Risiko des Eingriffs ist in ihrem Zustand erheblich, ihr Wille schwankt, und die Lebensqualität ist medikamentös gut zu halten."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Position mit einer Nutzen-Risiko-Abwägung und dem Patientenwillen statt mit Gefühl („wäre eher dagegen“) und Alterspauschale; die Runde braucht gewichtete Argumente, keine Bauchgefühle.",
+      "explanationDeInformell": "Auf C1 begründest du mit Nutzen, Risiko und Patientenwille statt mit Bauchgefühl und Alter; in der Fallbesprechung zählen gewichtete Argumente.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Fallbesprechung: Therapieoptionen"
+    },
+    {
+      "id": "fe_med_06",
+      "field": "MEDICINE",
+      "situationDe": "Beschwerde über Wartezeit in der Notaufnahme",
+      "typicalErrorDe": "Da kann ich auch nichts machen, wir sind halt voll, Sie müssen sich gedulden wie alle anderen.",
+      "correctedDe": "Ich verstehe, dass zwei Stunden Warten mit einer kranken Mutter sehr belastend sind; die Reihenfolge richtet sich nach der Dringlichkeit, nicht nach der Ankunftszeit. Ihre Mutter ist stabil und überwacht, und ich erkundige mich jetzt, wann sie an der Reihe ist.",
+      "c1AlternativesDe": [
+        "Dass Sie sich sorgen, ist völlig verständlich; bei uns entscheidet die Dringlichkeit über die Reihenfolge, nicht die Wartezeit. Ihre Mutter wird überwacht, und ich schaue jetzt konkret nach, wo sie steht.",
+        "Zwei Stunden sind lang, wenn man wartet und sich sorgt; die Ordnung in der Notaufnahme folgt der Dringlichkeit. Ihre Mutter ist stabil, und ich gebe Ihnen in zehn Minuten einen aktuellen Stand."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie zuerst die emotionale Lage, erklären dann die Triage-Logik verständlich und enden mit einem konkreten, haltbaren Schritt; Abwimmeln („da kann ich nichts machen“) eskaliert die Situation zuverlässig.",
+      "explanationDeInformell": "Auf C1 nimmst du zuerst den Ärger ernst, erklärst dann die Triage-Logik und bietest einen konkreten Schritt an; „da kann ich nichts machen“ macht alles schlimmer.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Wartezeit-Beschwerde deeskalieren"
+    },
+    {
+      "id": "fe_law_01",
+      "field": "LAW",
+      "situationDe": "Erstberatung mit lückenhafter Beweislage",
+      "typicalErrorDe": "Ohne Vertrag sieht es schlecht aus, da kann man wahrscheinlich nichts machen.",
+      "correctedDe": "Der fehlende schriftliche Vertrag erschwert die Beweisführung, macht Ihren Anspruch aber nicht wertlos; entscheidend ist, was sich aus E-Mails, Rechnungen und Zeugen rekonstruieren lässt, und genau das prüfen wir als Nächstes.",
+      "c1AlternativesDe": [
+        "Ein schriftlicher Vertrag fehlt, doch Ansprüche lassen sich auch aus dem Schriftverkehr, aus Rechnungen und aus Zeugenaussagen beweisen; ich schlage vor, diese Spuren zuerst zu sichern und dann die Aussichten zu bewerten.",
+        "Die Beweislage ist lückenhaft, aber nicht hoffnungslos: Was E-Mails, Rechnungen und Zeugen hergeben, entscheidet über die Chancen, und diese Prüfung ist der erste Schritt."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die Schwäche der Beweislage und zugleich die verbleibenden Beweismittel mit einem konkreten nächsten Schritt; ein pauschales ‚da kann man nichts machen‘ ist rechtlich falsch und verprellt den Mandanten.",
+      "explanationDeInformell": "Auf C1 sagst du, was die Lage erschwert und was trotzdem geht, und nennst den nächsten Schritt; ‚da kann man nichts machen‘ ist falsch und verprellt den Mandanten.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Erstberatung Beweislage"
+    },
+    {
+      "id": "fe_law_02",
+      "field": "LAW",
+      "situationDe": "Verhandlung einer einseitigen Haftungsklausel",
+      "typicalErrorDe": "Diese Klausel ist unfair und so nicht akzeptabel, das werden Sie doch einsehen.",
+      "correctedDe": "Die Klausel verlagert auch die Schäden aus Ihren eigenen Leistungen auf meinen Mandanten; das widerspricht dem Grundsatz, dass jede Seite für ihren Bereich haftet, und ich schlage eine spiegelbildliche Regelung vor, die beide Seiten gleich behandelt.",
+      "c1AlternativesDe": [
+        "So wie sie formuliert ist, haftet mein Mandant sogar für Ihre Leistungsanteile; eine ausgewogene Klausel ordnet jedem sein Risiko zu, und genau so fassen wir sie gern neu.",
+        "Die Klausel überzieht das Haftungsrisiko meines Mandanten erheblich; wir schlagen eine spiegelbildliche Fassung vor, bei der beide Seiten für ihren Verantwortungsbereich einstehen."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie das Urteil ‚unfair‘ durch die konkrete Wirkung der Klausel und ein tragfähiges Prinzip (‚jede Seite haftet für ihren Bereich‘), aus dem Ihre Alternative folgt; Appelle (‚das werden Sie doch einsehen‘) verhandeln nicht.",
+      "explanationDeInformell": "Auf C1 sagst du, was die Klausel konkret falsch macht, und begründest deine Alternative mit einem fairen Prinzip statt mit Appellen; ‚unfair‘ allein verhandelt nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Haftungsklausel verhandeln"
+    },
+    {
+      "id": "fe_law_03",
+      "field": "LAW",
+      "situationDe": "Fallbesprechung: Teilklage als Strategie",
+      "typicalErrorDe": "Wir klagen erst mal einen Teil, dann verlieren wir nicht so viel Geld, wenn es schiefgeht.",
+      "correctedDe": "Mit der Teilklage begrenzen wir das Kostenrisiko auf einen überschaubaren Streitwert und testen zugleich, wie das Gericht unsere Argumentation aufnimmt; läuft sie gut, ziehen wir den Rest nach, läuft sie schlecht, ist der Schaden begrenzt.",
+      "c1AlternativesDe": [
+        "Die Teilklage begrenzt das Kostenrisiko und gibt uns einen Prüfstein für die Argumentation; je nach Ausgang erweitern wir die Klage oder sparen uns ein teures volles Verfahren.",
+        "Statt sofort in voller Höhe zu klagen, begrenzen wir den Streitwert zunächst: geringeres Kostenrisiko, ein erster Eindruck vom Gericht und volle Flexibilität für den Rest."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Strategie mit ihren zwei Funktionen (Kostenbegrenzung, Test der Argumentation) und den beiden Szenarien, statt sie auf ‚weniger Geld verlieren‘ zu verkürzen.",
+      "explanationDeInformell": "Auf C1 begründest du die Teilklage mit Kostenbegrenzung und Probelauf-Effekt und sagst, was in beiden Szenarien folgt; ‚dann verlieren wir weniger Geld‘ reicht nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Prozessstrategie abstimmen"
+    },
+    {
+      "id": "fe_law_04",
+      "field": "LAW",
+      "situationDe": "Vergleichsgespräch eröffnen",
+      "typicalErrorDe": "Meine Mandantin ist bereit nachzugeben, wenn Ihre Seite auch endlich vernünftig wird.",
+      "correctedDe": "Beide Seiten haben viel in Gutachten investiert und beide tragen das Risiko eines Urteils, das sie belastet; genau deshalb schlagen wir vor, den Streit an den Interessen zu lösen statt an den Positionen, und ich eröffne mit einem konkreten Rahmen.",
+      "c1AlternativesDe": [
+        "Ein Urteil ist für beide Seiten ein Risiko, die Gutachterkosten laufen weiter; lassen Sie uns deshalb über eine Lösung sprechen, bei der beide Seiten ihre Kerninteressen sichern, und ich beginne mit einem konkreten Vorschlag.",
+        "Statt die Positionen weiter zu verhärten, schlagen wir einen Vergleichsrahmen vor, der beiden Seiten ihr Gesicht und ihre Kerninteressen lässt; ich skizziere ihn gern."
+      ],
+      "explanationDe": "Auf C1-Niveau eröffnen Sie mit den gemeinsamen Interessen und dem beidseitigen Urteilsrisiko statt mit einer Zugeständnis-Ankündigung plus Vorwurf (‚endlich vernünftig‘); wer das Gesicht der Gegenseite bedroht, verspielt den Vergleich.",
+      "explanationDeInformell": "Auf C1 eröffnest du mit dem gemeinsamen Interesse und dem Risiko für beide Seiten statt mit Vorwurf und Vorleistung; wer die Gegenseite bloßstellt, verspielt den Vergleich.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Vergleichsgespräch eröffnen"
+    },
+    {
+      "id": "fe_law_05",
+      "field": "LAW",
+      "situationDe": "Beschwerde über eine Anwaltsrechnung",
+      "typicalErrorDe": "Die Rechnung ist korrekt, mehr gibt es dazu eigentlich nicht zu sagen.",
+      "correctedDe": "Ihren Ärger über die Höhe nehme ich ernst; die Rechnung setzt sich aus dem Gegenstandswert und dem aufgewendeten Schriftverkehr zusammen, den ich Ihnen gern Position für Position erkläre, und für künftige Aufträge vereinbaren wir gern vorab einen Kostenrahmen.",
+      "c1AlternativesDe": [
+        "Dass die Rechnung über Ihrer Erwartung liegt, sehe ich; sie folgt aus Gegenstandswert und Aufwand, und ich gehe sie gern Position für Position mit Ihnen durch, damit jede Zahl nachvollziehbar wird.",
+        "Ich erkläre Ihnen gern jede Position: Gegenstandswert, Schriftsätze, Termine; und damit Sie künftig nicht überrascht werden, schlage ich vor, dass wir vor jedem Auftrag einen Kostenrahmen vereinbaren."
+      ],
+      "explanationDe": "Auf C1-Niveau nehmen Sie den Ärger ernst, machen die Rechnung transparent und bieten eine künftige Steuerung an; ‚die Rechnung ist korrekt‘ mag stimmen, beantwortet aber weder den Ärger noch erhält es das Mandat.",
+      "explanationDeInformell": "Auf C1 nimmst du den Ärger ernst, erklärst jede Position und bietest für die Zukunft einen Kostenrahmen an; ‚ist korrekt‘ stimmt vielleicht, reicht aber nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Rechnungsbeschwerde"
+    },
+    {
+      "id": "fe_law_06",
+      "field": "LAW",
+      "situationDe": "Feedback zu einem polemischen Schriftsatz",
+      "typicalErrorDe": "Der Schriftsatz ist zu emotional und schlecht strukturiert, das müssen Sie komplett neu machen.",
+      "correctedDe": "Der Vortrag ist engagiert und materialstark; für das Gericht wird er überzeugender, wenn die Subsumtion sauber durchgezogen ist und die Bewertung der Gegenseite aus den Tatsachen spricht statt aus scharfen Worten, und ich zeige Ihnen an zwei Stellen, wie das geht.",
+      "c1AlternativesDe": [
+        "Die Substanz ist stark; was den Schriftsatz schwächt, sind die Sprünge in der Subsumtion und die Polemik, die das Gericht eher gegen uns aufbringt. Lassen Sie uns an zwei Stellen gemeinsam die schärfere, sachlichere Fassung erarbeiten.",
+        "Sie haben das Material hervorragend aufgearbeitet; zwei Dinge mache ich zur Bedingung für die Einreichung: eine durchgezogene Subsumtion und ein Ton, der die Dreistigkeit der Gegenseite durch Fakten belegt statt durch Adjektive."
+      ],
+      "explanationDe": "Auf C1-Niveau geben Sie Feedback mit Anerkennung der Stärken, präziser Benennung der Schwächen und ihrer Wirkung auf den Adressaten sowie einem konkreten Arbeitsauftrag; ‚komplett neu machen‘ zerstört Motivation, ohne den Weg zu zeigen.",
+      "explanationDeInformell": "Auf C1 lobst du die Stärken, benennst die Schwächen mit ihrer Wirkung und gibst einen konkreten Arbeitsauftrag; ‚alles neu‘ demotiviert und zeigt keinen Weg.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Schriftsatz-Review"
+    },
+    {
+      "id": "fe_it_01",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Postmortem nach einem Produktionsausfall",
+      "typicalErrorDe": "Der Kollege hat die Migration falsch gemacht, deshalb war die Plattform down, und das muss Konsequenzen haben.",
+      "correctedDe": "Ausgelöst wurde der Ausfall durch eine Migration ohne Probelauf; dass ein einzelner Schritt ohne Sicherung produktiv gehen konnte, ist aber ein Versäumnis unserer Prozesse, und genau dort setzen die Maßnahmen an.",
+      "c1AlternativesDe": [
+        "Der Auslöser war eine Migration ohne Probelauf, die Ursache liegt tiefer: Unsere Prozesse ließen einen Produktivschritt ohne Sicherung zu. Die drei Maßnahmen schließen genau diese Lücke.",
+        "Ein Mensch hat einen Fehler gemacht, ein System hat ihn durchgelassen; das Postmortem richtet sich an das System: Probelauf-Pflicht, Vier-Augen-Freigabe, abgesicherter Rückbau."
+      ],
+      "explanationDe": "Auf C1-Niveau trennen Sie Auslöser und Rahmenbedingungen und leiten Maßnahmen aus dem systemischen Beitrag ab; eine Analyse, die beim ‚schuldigen Kollegen‘ stehen bleibt, verhindert den nächsten Ausfall nicht.",
+      "explanationDeInformell": "Auf C1 trennst du Auslöser und Systembeitrag und hängst die Maßnahmen ans System; wer nur den Kollegen benennt, verhindert den nächsten Ausfall nicht.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Postmortem eröffnen"
+    },
+    {
+      "id": "fe_it_02",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Sprint-Review: Verzug erklären",
+      "typicalErrorDe": "Die Integration war komplizierter als gedacht, das konnte niemand ahnen, nächstes Mal wird es besser.",
+      "correctedDe": "Wir haben die Integration in das Altsystem in der Schätzung unterschätzt, und dafür trage ich die Verantwortung; fertig sind zwei Funktionen, und für die beiden offenen schlage ich vor, sie mit Ihnen gegen die neuen Kampagnentermine zu priorisieren.",
+      "c1AlternativesDe": [
+        "Die halbe Kapazität ging in eine Integration, deren Aufwand wir falsch eingeschätzt haben, meine Verantwortung; schauen wir gemeinsam, welche der offenen Funktionen Ihre Kampagne wirklich braucht.",
+        "Zwei von vier Funktionen sind fertig; die anderen scheitern an einer unterschätzten Integration, und die Fehleinschätzung geht auf mich. Ich schlage vor, wir priorisieren die offenen Punkte gegen Ihre Termine."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die Fehleinschätzung als eigene Verantwortung und enden mit einem handhabbaren Vorschlag; ‚das konnte niemand ahnen‘ schiebt die Verantwortung weg, und ‚wird besser‘ ist keine Steuerung.",
+      "explanationDeInformell": "Auf C1 übernimmst du die Fehleinschätzung und endest mit einem konkreten Vorschlag; ‚konnte niemand ahnen‘ schiebt die Verantwortung weg.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Verzug im Review"
+    },
+    {
+      "id": "fe_it_03",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Architekturabwägung Rewrite versus Modernisierung",
+      "typicalErrorDe": "Ein Rewrite ist viel zu riskant, das macht man einfach nicht, das ist bekannt.",
+      "correctedDe": "Ein vollständiger Rewrite bindet ein Jahr Kapazität, in der das Altsystem trotzdem gepflegt werden muss, und frühere Projekte zeigen, dass solche Vorhaben selten im Rahmen bleiben; ich empfehle die schrittweise Modernisierung, beginnend mit der Schnittstelle, die heute am meisten kostet.",
+      "c1AlternativesDe": [
+        "Die Erfahrung aus zwei früheren Rewrite-Versuchen spricht dagegen: Kapazitätsbindung, Parallelbetrieb, Terminrisiko. Die schrittweise Modernisierung liefert denselben Endzustand in Etappen, die jederzeit lieferfähig bleiben.",
+        "Ich rate von einem Big-Bang-Rewrite ab: Ein Jahr Parallelbetrieb, unsichere Termine, doppelte Pflege. Stattdessen modernisieren wir in Etappen, beginnend mit der teuersten Schnittstelle."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie mit Risiken, Kosten und Erfahrungswerten und enden mit einer Empfehlung samt erstem Schritt; Berufsmythen (‚das macht man nicht‘) ersetzen keine Abwägung.",
+      "explanationDeInformell": "Auf C1 begründest du mit Risiken, Kosten und Erfahrung und endest mit einer Empfehlung plus erstem Schritt; ‚das macht man nicht‘ ist kein Argument.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Rewrite-Abwägung"
+    },
+    {
+      "id": "fe_it_04",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Anforderungsgespräch mit vagem Kundenwunsch",
+      "typicalErrorDe": "Schneller und einfacher ist zu vage, das müssen Sie schon genauer sagen, sonst können wir nichts machen.",
+      "correctedDe": "Damit wir richtig bauen, brauche ich ein Bild vom Alltag: Welche Schritte dauern heute am längsten, wer arbeitet damit, und woran würden Sie festmachen, dass es besser geworden ist?",
+      "c1AlternativesDe": [
+        "Helfen Sie mir, den Wunsch konkret zu machen: Welcher Ablauf bremst Sie am meisten aus, wer nutzt die Auswertung, und welches Ergebnis muss am Ende auf einen Blick sichtbar sein?",
+        "Ich übersetze ‚schneller und einfacher‘ gern in Anforderungen; dafür brauche ich drei Dinge: den langsamsten Schritt, den typischen Nutzer und das Ergebnis, das zählt."
+      ],
+      "explanationDe": "Auf C1-Niveau übersetzen Sie Vagheit durch gezielte, alltagsnahe Rückfragen in prüfbare Anforderungen; die Zurückweisung (‚zu vage, sonst können wir nichts machen‘) verlagert die Analysearbeit auf den Kunden.",
+      "explanationDeInformell": "Auf C1 holst du mit gezielten Rückfragen aus dem Alltag heraus, was konkret gemeint ist; ‚zu vage‘ schiebt die Analysearbeit auf den Kunden ab.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Anforderungen schärfen"
+    },
+    {
+      "id": "fe_it_05",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Retrospektive: Konflikt zwischen Entwicklung und QS moderieren",
+      "typicalErrorDe": "Ihr müsst euch einfach besser abstimmen, beide Seiten haben ja irgendwie recht.",
+      "correctedDe": "Die Entwicklung fühlt sich durch späte Rückmeldungen blockiert, die QS durch den Endspurt überrannt; das Muster dahinter ist, dass Testen erst am Sprintende beginnt, und genau dafür vereinbaren wir heute eine frühere Übergabe mit festem Termin.",
+      "c1AlternativesDe": [
+        "Beide Seiten haben einen berechtigten Punkt, und beide beschreiben dasselbe Muster: Das Testen beginnt zu spät. Die Vereinbarung für den nächsten Sprint lautet daher: Übergabe der ersten Stories ab Mitte des Sprints, fester Termin, fester Ansprechpartner.",
+        "Blockierte Entwickler und eine überrannte QS sind zwei Seiten eines Musters: Wir testen zu spät. Statt Schuld zu verteilen, vereinbaren wir eine gestaffelte Übergabe und prüfen sie im nächsten Sprint."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie beide Perspektiven, machen das dahinterliegende Muster sichtbar und fixieren eine verbindliche Vereinbarung mit Prüfpunkt; die ausgewogene Phrase (‚beide haben recht‘) moderiert nichts.",
+      "explanationDeInformell": "Auf C1 würdigst du beide Seiten, zeigst das Muster dahinter und fixierst eine Vereinbarung mit Prüfpunkt; ‚beide haben recht‘ moderiert nichts.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Konflikt in der Retro"
+    },
+    {
+      "id": "fe_it_06",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Übergabe eines Altsystems",
+      "typicalErrorDe": "Schreiben Sie mir bitte alles Wichtige auf, dann kriege ich das schon hin.",
+      "correctedDe": "Lassen Sie uns die Übergabe nach Risiken strukturieren: Was darf unter keinen Umständen angefasst werden, welche Fehler treten regelmäßig auf, wen rufe ich beim Kunden an, und was davon dokumentieren wir bis zu Ihrem Ausscheiden schriftlich?",
+      "c1AlternativesDe": [
+        "Ich schlage vor, wir gehen das System nach Fallstricken durch: heikle Stellen im Code, wiederkehrende Fehler, informelle Absprachen mit dem Kunden, und wir legen fest, was davon bis zum Abschied schriftlich festgehalten wird.",
+        "Damit die Übergabe trägt, strukturieren wir sie nach Risiken und Kontakten statt nach Codemodulen: Was ist gefährlich, was ist Routine, wer ist wichtig, und was wird noch dokumentiert?"
+      ],
+      "explanationDe": "Auf C1-Niveau strukturieren Sie die Übergabe aktiv nach Risiken, Mustern und Kontakten und fixieren den Dokumentationsumfang; die passive Bitte (‚schreiben Sie alles auf‘) verlässt sich darauf, dass der Gehende weiß, was Sie nicht wissen.",
+      "explanationDeInformell": "Auf C1 strukturierst du die Übergabe aktiv nach Risiken und Kontakten und fixierst, was dokumentiert wird; ‚schreib mir alles auf‘ setzt voraus, dass der Gehende weiß, was du nicht weißt.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Altsystem-Übergabe"
+    },
+    {
+      "id": "fe_edu_01",
+      "field": "EDUCATION",
+      "situationDe": "Elterngespräch über Leistungsabfall",
+      "typicalErrorDe": "Ihr Sohn hat total nachgelassen, und wenn das so weitergeht, wird er das Jahr nicht schaffen.",
+      "correctedDe": "Seit den Herbstferien beobachte ich drei Veränderungen: Er meldet sich kaum noch, zwei Arbeiten sind deutlich unter seinem Niveau, und er wirkt oft müde; bevor wir über Konsequenzen reden, möchte ich verstehen, wie Sie ihn zu Hause erleben.",
+      "c1AlternativesDe": [
+        "Ich habe Ihren Sohn als aufmerksamen und klugen Schüler kennengelernt, und genau deshalb fallen mir seit den Herbstferien drei Veränderungen auf; mich interessiert, wie Sie ihn zu Hause erleben, bevor wir gemeinsam überlegen, was hilft.",
+        "Drei Dinge haben sich seit den Herbstferien verändert: die mündliche Beteiligung, die Arbeitsergebnisse, seine Konzentration; ich will keine Diagnose stellen, sondern mit Ihnen zusammen verstehen, was dahintersteht."
+      ],
+      "explanationDe": "Auf C1-Niveau schildern Sie konkrete, datierte Beobachtungen statt eines Gesamturteils (‚total nachgelassen‘) und öffnen mit einer echten Frage die Zusammenarbeit, statt mit einer Drohung (‚wird das Jahr nicht schaffen‘) die Eltern gegen sich aufzubringen.",
+      "explanationDeInformell": "Auf C1 nennst du konkrete Beobachtungen mit Zeitraum statt ‚total nachgelassen‘ und fragst ehrlich nach der Sicht der Eltern, statt mit dem Sitzenbleiben zu drohen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Elterngespräch Leistungsabfall"
+    },
+    {
+      "id": "fe_edu_02",
+      "field": "EDUCATION",
+      "situationDe": "Gespräch mit einem Schüler über Störverhalten",
+      "typicalErrorDe": "Du störst ständig und bist respektlos, so geht es nicht weiter, merk dir das.",
+      "correctedDe": "Drei Dinge müssen sich ändern: die Zwischenrufe ohne Melden, die lauten Nebengespräche und die Bemerkung über deine Mitschülerin am Dienstag; das eine ist Arbeitsweise, das andere ist Respekt, und bei beidem ist meine Grenze erreicht.",
+      "c1AlternativesDe": [
+        "Ich benenne, was ich sehe: Zwischenrufe, Nebengespräche und am Dienstag eine abfällige Bemerkung, die eine Mitschülerin verletzt hat. Ab hier gilt: Melden, zuhören, respektvoll reden, und ich achte ab morgen darauf.",
+        "Dein Verhalten hat ein Muster, und das Muster hat am Dienstag eine Grenze überschritten, als du eine Mitschülerin lächerlich gemacht hast; ich lade dich ein, das zu ändern, und ich meine es ernst."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie konkrete Vorfälle mit Datum und Wirkung und unterscheiden Arbeitsstörung von Respektverletzung; Pauschalurteile (‚ständig‘, ‚respektlos‘) plus Drohung (‚merk dir das‘) erzeugen Trotz statt Veränderung.",
+      "explanationDeInformell": "Auf C1 nennst du konkrete Vorfälle und ihre Wirkung und unterscheidest Störung von Respektverletzung; ‚ständig‘ und Drohungen erzeugen nur Trotz.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Störverhalten ansprechen"
+    },
+    {
+      "id": "fe_edu_03",
+      "field": "EDUCATION",
+      "situationDe": "Konferenz: Projektwoche begründen",
+      "typicalErrorDe": "Die Projektwoche ist einfach gut für die Schüler, und die Bedenken sind eigentlich nur Bequemlichkeit.",
+      "correctedDe": "Die Projektwoche verfolgt drei didaktische Ziele: Quellenkritik, Gruppenarbeit über Fächergrenzen und Präsentation vor echtem Publikum; die organisatorischen Bedenken sind berechtigt, und ich habe für Vertretung und Ablauf konkrete Vorschläge vorbereitet.",
+      "c1AlternativesDe": [
+        "Didaktisch geht es um Quellenkritik, fächerübergreifende Arbeit und echte Präsentationssituationen; zur Organisation lege ich einen Vertretungsplan und eine Aufgabenverteilung vor, damit die Woche nicht an drei Personen hängen bleibt.",
+        "Ich bitte um Zustimmung zu drei Zielen: Quellenkritik, Kollaboration, Präsentation; und weil die Bedenken zu Aufwand und Vertretungen real sind, habe ich beides durchgeplant und lege die Pläne hier aus."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie mit konkreten didaktischen Zielen und nehmen die Bedenken als berechtigt an, indem Sie sie mit Plänen beantworten; die Abqualifizierung (‚nur Bequemlichkeit‘) erzeugt Opposition, die das Vorhaben zu Fall bringt.",
+      "explanationDeInformell": "Auf C1 begründest du mit konkreten Zielen und beantwortest die Bedenken mit fertigen Plänen; ‚nur Bequemlichkeit‘ macht aus Skeptikern Gegner.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Projektwoche in der Konferenz"
+    },
+    {
+      "id": "fe_edu_04",
+      "field": "EDUCATION",
+      "situationDe": "Nachbesprechung einer hospitierten Stunde",
+      "typicalErrorDe": "Die Stunde war insgesamt okay, aber die Gesprächsführung müssen Sie noch üben.",
+      "correctedDe": "Fachlich war die Stunde stark: Ihre Einführung hat den roten Faden gesetzt, und die Arbeitsblätter waren präzise. Einen Punkt würde ich zum Entwicklungsziel machen: In der Diskussion kamen nur die Lauten zu Wort; für die nächste Stunde vereinbaren wir eine Technik, mit der Sie gezielt die Leisen einbeziehen.",
+      "c1AlternativesDe": [
+        "Zwei Stärken nehme ich mit: die klare Einführung und die präzisen Materialien. Ihr Entwicklungsziel aus dieser Stunde: die Gesprächsführung, konkret das Einbeziehen der stillen Schüler; dafür probieren wir nächste Woche eine konkrete Technik aus.",
+        "Die Stunde hatte ein starkes fachliches Gerüst; wo sie kippte, war die Diskussion, weil die Lauten dominierten. Lassen Sie uns genau daran arbeiten, mit einer Technik, die Sie in der nächsten Stunde ausprobieren."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie Stärken konkret, benennen genau einen Entwicklungspunkt mit Beleg aus der Stunde und vereinbaren einen Übungsschritt; ‚insgesamt okay‘ würdigt nichts, und ‚müssen Sie noch üben‘ zeigt keinen Weg.",
+      "explanationDeInformell": "Auf C1 würdigst du die Stärken konkret, nennst einen Entwicklungspunkt mit Beleg und vereinbarst einen Übungsschritt; ‚war okay‘ und ‚musst du üben‘ helfen niemandem weiter.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Hospitation nachbesprechen"
+    },
+    {
+      "id": "fe_edu_05",
+      "field": "EDUCATION",
+      "situationDe": "Förderplan bei Lese-Rechtschreib-Schwäche vorstellen",
+      "typicalErrorDe": "Er hat eine Rechtschreibschwäche, deshalb braucht er Förderung, und Sie müssen zu Hause mit ihm üben.",
+      "correctedDe": "Die Diagnose heißt Lese-Rechtschreib-Schwäche, und sie sagt etwas über einen Lernbereich aus, nichts über seine Klugheit; der Plan sieht zwei Förderstunden pro Woche und eine Technik für Diktate vor, und wir prüfen in acht Wochen gemeinsam, was getragen hat.",
+      "c1AlternativesDe": [
+        "Rechtschreibung ist für ihn derzeit ein Engpass, kein Urteil über ihn; wir fördern zweimal pro Woche gezielt, ich nutze in der Klasse eine fehlerfreundliche Korrekturtechnik, und in acht Wochen schauen wir uns die Wirkung an.",
+        "Der Plan hat drei Teile: zwei Förderstunden, eine Technik für den Unterricht und einen Termin in acht Wochen, an dem wir sehen, was trägt; die Diagnose beschreibt einen Lernbereich, sie definiert nicht Ihren Sohn."
+      ],
+      "explanationDe": "Auf C1-Niveau entstigmatisieren Sie die Diagnose (‚sagt etwas über einen Lernbereich aus, nichts über seine Klugheit‘), machen Maßnahmen und Prüftermin konkret und beteiligen die Familie statt ihr Pflichten zuzuweisen (‚Sie müssen üben‘).",
+      "explanationDeInformell": "Auf C1 nimmst du der Diagnose das Stigma, machst Maßnahmen und Prüftermin konkret und beteiligst die Familie, statt ihr Pflichten aufzuerlegen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Förderplan vorstellen"
+    },
+    {
+      "id": "fe_edu_06",
+      "field": "EDUCATION",
+      "situationDe": "Streit zwischen zwei Schülerinnen moderieren",
+      "typicalErrorDe": "Egal wer angefangen hat, ihr habt beide Mist gebaut, und jetzt vertragt euch wieder.",
+      "correctedDe": "Bevor wir darüber reden, was passiert ist, zwei Dinge: Hier wird niemand beschimpft, und beide bekommen die gleiche Zeit, ihre Sicht zu erzählen; dass Gewalt und Beschimpfungen nicht gehen, ist keine Frage von Schuld, sondern eine Regel, die für beide gilt.",
+      "c1AlternativesDe": [
+        "Ich moderiere das Gespräch, ich urteile nicht: Ihr erzählt nacheinander, ohne Unterbrechung, was euch verletzt hat; klar ist aber auch: Beschimpfungen und Handgreiflichkeiten enden heute, egal, wie der Streit begann.",
+        "Eure Sichtweisen höre ich beide vollständig an; zuerst lege ich den Rahmen: keine Unterbrechungen, keine Beschimpfungen, und am Ende steht eine Vereinbarung, an die ihr euch beide haltet."
+      ],
+      "explanationDe": "Auf C1-Niveau setzen Sie zuerst Rahmen und Regeln, sichern beidseitiges Gehörtwerden zu und trennen die unverhandelbare Grenze von der Schuldfrage; der lapidare Vergleich (‚beide Mist gebaut, vertragt euch‘) überspringt genau das, was die Moderation leisten muss.",
+      "explanationDeInformell": "Auf C1 setzt du zuerst den Rahmen, sicherst, dass beide gehört werden, und trennst die klare Grenze von der Schuldfrage; ‚vertragt euch wieder‘ moderiert nichts.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Konfliktmoderation"
+    }
+  ]
+}
