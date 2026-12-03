@@ -137,6 +137,9 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
 
     override fun getPersonalizedLibrary(): PersonalizedLibraryBundle = personalizedBundle
 
+    /** Lane O's field-scenario overlays, kept out of the library contract (3 Dec 2026, Instinct). */
+    override fun getFieldExercises(): List<PersonalizedExercise> = yearExpansion.fieldExercises
+
     override fun getPersonalizedExerciseById(id: String): PersonalizedExercise? =
         allExercisesCache.find { it.id == id }
 
@@ -193,6 +196,48 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
     override fun getConversations(): List<ConversationScenarioItem> = bundle.conversations
 
     override fun getMediations(): List<MediationScenarioItem> = bundle.mediations
+
+    // ------------------------------------------------------------------
+    // Fachgebiet-aware selectors (3 Dec 2026, Instinct, lane L).
+    //
+    // Every overload takes the PersonalisationProfile as a parameter (never raw
+    // preferences) and orders its pool with profile.pick(): best field/topic match
+    // first, original order when the profile is empty or nothing matches. The
+    // no-arg getters above are untouched, so every existing caller keeps today's
+    // neutral behavior. Scoring, rubrics and item content are never modified.
+    // ------------------------------------------------------------------
+
+    /** Fachgebiet ids whose context tracks contain [track]; the field signal for untagged items. */
+    private fun trackFieldTags(track: ContextTrack): Set<String> =
+        com.example.data.resource.Fachgebiet.ALL
+            .filter { track.id in it.contextTrackIds }
+            .map { it.id }
+            .toSet()
+
+    fun getSpeakingPrompts(profile: com.example.data.resource.PersonalisationProfile): List<C1SpeakingPromptSpec> =
+        profile.pick(getSpeakingPrompts()) { it.tags + setOf(it.title, it.category) }
+
+    fun getGoetheSpeakingScenarios(profile: com.example.data.resource.PersonalisationProfile): List<GoetheSpeakingScenario> =
+        profile.pick(getGoetheSpeakingScenarios()) { trackFieldTags(it.contextTrack) + it.topic }
+
+    fun getWritingPrompts(profile: com.example.data.resource.PersonalisationProfile): List<WritingPromptSpec> =
+        profile.pick(getWritingPrompts()) { trackFieldTags(it.contextTrack) + it.topic }
+
+    fun getReadingPassages(profile: com.example.data.resource.PersonalisationProfile): List<C1ReadingPassage> =
+        profile.pick(getReadingPassages()) { setOf(it.domain, it.textType, it.title) }
+
+    fun getAuthenticListeningMissions(profile: com.example.data.resource.PersonalisationProfile): List<AuthenticListeningMission> =
+        profile.pick(getAuthenticListeningMissions()) { trackFieldTags(it.contextTrack) + it.title }
+
+    fun getConversations(profile: com.example.data.resource.PersonalisationProfile): List<ConversationScenarioItem> =
+        profile.pick(getConversations()) { setOf(it.title, it.environment) }
+
+    fun getMediations(profile: com.example.data.resource.PersonalisationProfile): List<MediationScenarioItem> =
+        profile.pick(getMediations()) { setOf(it.title, it.mediationType) }
+
+    /** The merged exercise pool ordered for this profile (tags plus track-mapped field ids). */
+    fun getAllExercises(profile: com.example.data.resource.PersonalisationProfile): List<PersonalizedExercise> =
+        profile.pick((allExercisesCache + yearExpansion.fieldExercises).distinctBy { it.id }) { it.tags + trackFieldTags(it.mappedContextTrack) }
 
     override fun getFootballScenarios(): List<FootballTacticalScenario> = bundle.footballScenarios
 

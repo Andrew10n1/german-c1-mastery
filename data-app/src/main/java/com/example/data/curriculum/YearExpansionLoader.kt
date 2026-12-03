@@ -36,6 +36,14 @@ data class LoadedYearExpansion(
     val rawAuditReport: YearReleaseAuditReport,
     val extraFamilies: List<ScenarioFamily>,
     val extraExercises: List<PersonalizedExercise>,
+    /**
+     * Lane O's field-scenario overlays (c1_field_scenarios.json, 3 Dec 2026, Instinct).
+     * Deliberately NOT part of [extraExercises]: these entries are lean (no audio spec,
+     * comprehension tasks, register alternatives or speech reductions), so they must not
+     * flow into the personalized library, whose content contract asserts those shapes.
+     * Consumers (Tagesplan mix) merge them at read time via CurriculumGateway.getFieldExercises.
+     */
+    val fieldExercises: List<PersonalizedExercise>,
     val readingPassages: List<C1ReadingPassage>,
     val mediaMissions: List<MediaImmersionMission>,
     val authenticListeningMissions: List<AuthenticListeningMission>,
@@ -86,6 +94,10 @@ object YearExpansionLoader {
             val speakingPromptsRoot = readJsonObject(context, "c1_speaking_prompts.json")
             val assessmentRoot = readJsonObject(context, "c1_assessment_bank.json")
             val dialogueBriefsRoot = readJsonObject(context, "c1_owned_dialogue_briefs.json")
+            // Fachgebiet-Textbanken (3 Dec 2026, Instinct): fehlende Dateien lesen sich
+            // wie jedes andere fehlende Jahr-Pack als leeres Objekt (fail-closed).
+            val fieldScenarioRoot = readJsonObject(context, "c1_field_scenarios.json")
+            val fieldSpeakingRoot = readJsonObject(context, "c1_field_speaking_prompts.json")
 
             val extraFamilies = (
                 parseFamilies(auditRoot.optJSONArray("extraScenarioFamilies")) +
@@ -97,6 +109,9 @@ object YearExpansionLoader {
                     PersonalizedLibraryLoader.parseExercisesArray(pack3Root.optJSONArray("exercises")) +
                     PersonalizedLibraryLoader.parseExercisesArray(generalDomainRoot.optJSONArray("newExercises"))
                 ).distinctBy { it.id }
+            val fieldExercises = PersonalizedLibraryLoader.parseExercisesArray(
+                fieldScenarioRoot.optJSONArray("exercises")
+            ).distinctBy { it.id }
             val readingPassages = parseReadingPassages(readingRoot.optJSONArray("readingPassages")) +
                 parseReadingPassages(
                     readJsonObject(context, "c1_reading_passages_expansion.json")
@@ -115,7 +130,10 @@ object YearExpansionLoader {
             val authenticMissions = parseAuthenticMissions(missionsRoot.optJSONArray("authenticMissions"))
             val goetheSpeakingScenarios = parseGoetheSpeakingScenarios(speakingRoot.optJSONArray("speakingScenarios"))
             val baseWritingPrompts = parseWritingPrompts(writingRoot.optJSONArray("writingPrompts"))
-            val speakingPrompts = parseSpeakingPrompts(speakingPromptsRoot.optJSONArray("speakingPrompts"))
+            val speakingPrompts = (
+                parseSpeakingPrompts(speakingPromptsRoot.optJSONArray("speakingPrompts")) +
+                    parseSpeakingPrompts(fieldSpeakingRoot.optJSONArray("speakingPrompts"))
+                ).distinctBy { it.id }
             val assessmentTasks = parseAssessmentTasks(assessmentRoot.optJSONArray("assessmentTasks"))
             val ownedDialogueBriefs = parseOwnedDialogueBriefs(dialogueBriefsRoot.optJSONArray("ownedDialogueBriefs"))
             // The assessment bank doubles as a writing source: every task with
@@ -156,6 +174,7 @@ object YearExpansionLoader {
                 rawAuditReport = parsedAudit,
                 extraFamilies = extraFamilies,
                 extraExercises = extraExercises,
+                fieldExercises = fieldExercises,
                 readingPassages = readingPassages,
                 mediaMissions = missions,
                 authenticListeningMissions = authenticMissions,
@@ -182,6 +201,7 @@ object YearExpansionLoader {
         rawAuditReport = parseAuditReport(JSONObject()),
         extraFamilies = emptyList(),
         extraExercises = emptyList(),
+        fieldExercises = emptyList(),
         readingPassages = emptyList(),
         mediaMissions = emptyList(),
         authenticListeningMissions = emptyList(),
@@ -209,7 +229,9 @@ object YearExpansionLoader {
                         PhoneticFocusWord(word.getString("word"), word.getString("ipa"),
                             word.getString("focusArea"), word.getString("tipDe"))
                     },
-                    audioPromptSpeed = p.optDouble("audioPromptSpeed", 1.0).toFloat().coerceIn(0.7f, 1.2f)
+                    audioPromptSpeed = p.optDouble("audioPromptSpeed", 1.0).toFloat().coerceIn(0.7f, 1.2f),
+                    tags = p.optJSONArray("tags").toStringList().toSet(),
+                    targetSentenceInformell = p.optString("targetSentenceInformell")
                 )
             }.onFailure { Log.w(TAG, "Skipping speaking prompt ${p.optString("id", "?")}: ${it.message}") }.getOrNull()
         }
