@@ -323,6 +323,9 @@ fun DsSectionHeader(
 // Surfaces
 // ---------------------------------------------------------------------------
 
+/** Lane J (3 Dec 2026 Berlin, Instinct): session screens set this so DsCard draws no plum slab, only content on the canvas. */
+val LocalFlatCards = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /** Standard padded content card: flat Graphite surface, 1dp hairline (audit G12, 2 Dec 2026, Instinct). */
 @Composable
 fun DsCard(
@@ -338,12 +341,15 @@ fun DsCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color(0xFF211827), Color(0xFF141018))
-                )
+            .then(
+                if (LocalFlatCards.current) Modifier else Modifier
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(Color(0xFF211827), Color(0xFF141018))
+                        )
+                    )
+                    .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
             )
-            .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)

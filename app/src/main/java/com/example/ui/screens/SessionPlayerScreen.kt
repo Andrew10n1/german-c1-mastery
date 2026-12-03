@@ -569,6 +569,7 @@ fun SessionPlayerScreen(
                                             }
                                     ) {
                                         DaylightNightScope {
+                                        androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {
                                         Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(
@@ -622,6 +623,7 @@ fun SessionPlayerScreen(
                                             onExitToHome = onExitToHome,
                                             onOpenLessonArticle = onOpenLessonArticle
                                         )
+                                        }
                                         }
                                         }
                                         }

@@ -73,7 +73,8 @@ class LaneJPlayerShotTest {
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(DaylightColors.Charcoal).padding(horizontal = 18.dp)) {
-                    CompositionLocalProvider(LocalVibePalette provides daylightIvoryCardPalette(LocalVibePalette.current)) {
+                    CompositionLocalProvider(LocalVibePalette provides daylightIvoryCardPalette(LocalVibePalette.current), com.example.ui.ds.LocalFlatCards provides true) {
+                      androidx.compose.material3.MaterialTheme(colorScheme = androidx.compose.material3.MaterialTheme.colorScheme.copy(primary = DaylightColors.Ember)) {
                         PodcastPlayerCard(
                             mission = mission,
                             audioController = controller,
@@ -81,6 +82,7 @@ class LaneJPlayerShotTest {
                             episodeOverride = episode,
                             scrollableContent = false
                         )
+                      }
                     }
                 }
             }
