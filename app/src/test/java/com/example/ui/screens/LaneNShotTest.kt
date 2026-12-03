@@ -159,4 +159,57 @@ class LaneNShotTest : ScreenCoverageBase() {
         settle()
         shot("lane_n_lesesaal_390")
     }
+
+    // Heute streak/progress/focus redesign (3 Dec 2026, Instinct, lane N): the current
+    // pieces exactly as CoachHomeScreen wires them today, as the before frame.
+    @Test fun heuteProgressBefore() = runTestBlock {
+        val mix = com.example.data.resource.PersonalisationProfile(
+            fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)
+        ).mixLabel()
+        compose.setContent {
+            GermanC1Theme {
+                Column(
+                    Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg).padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
+                    PersonalisationStrip(mixLabel = mix)
+                    MeinMixChip(label = "Mein Mix", onClick = {})
+                    HeuteNextStepBlock(
+                        step = heuteNextStep(
+                            resumeAvailable = false, dueReviewCount = 5,
+                            openMistakeCount = 0, leadMinutes = 15
+                        ),
+                        streakLine = heuteStreakLine(12),
+                        minutesLine = heuteMinutesLine(12, 30)
+                    )
+                    heuteCoachNote("Kasus & Rektion", "3 offene Fehler")?.let { note ->
+                        HeuteCoachCard(note = note, onOpenCoach = {})
+                    }
+                }
+            }
+        }
+        settle()
+        shot("lane_n_heute_progress_before")
+    }
+
+    @Test fun heuteHomeBefore() = runTestBlock {
+        val mix = com.example.data.resource.PersonalisationProfile(
+            fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)
+        ).mixLabel()
+        val state = realState(returning = true)
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    CoachHomeScreen(
+                        controlState = state,
+                        learningObservations = emptyList(),
+                        onStartSession = {},
+                        personalisationMix = mix
+                    )
+                }
+            }
+        }
+        settle()
+        shot("lane_n_heute_home_before")
+    }
 }
