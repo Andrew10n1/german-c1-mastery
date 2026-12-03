@@ -226,8 +226,12 @@ fun CoachHomeScreen(
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
+        }
         // 3 Dec 2026 (Instinct, lane N): the streak text line and the one-line
-        // mix strip become the streak ring and the focus panel.
+        // mix strip become the streak ring and the focus panel. (r77 merge fix:
+        // the lane branches dropped the closing brace of the else block, which
+        // broke compilation; ring and panel render for both states, as the
+        // PersonalisationStrip did on main.)
         HeuteStreakRing(
             streakDays = controlState.streakDays,
             minutesToday = controlState.minutesToday,
