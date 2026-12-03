@@ -160,22 +160,9 @@ private fun SessionAmbientBackdrop(
     palette: com.example.ui.theme.VibePalette,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        EnergyFlowBackdrop(palette = palette)
+    // Lane J (3 Dec 2026 Berlin, Instinct): one flat charcoal field, no drifting lines, no palette tint.
+    Box(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            palette.canvasBg.copy(alpha = 0.0f),
-                            palette.canvasBg.copy(alpha = 0.15f),
-                            palette.canvasBg.copy(alpha = 0.35f)
-                        )
-                    )
-                )
-        )
     }
 }
 

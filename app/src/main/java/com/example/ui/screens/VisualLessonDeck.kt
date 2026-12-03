@@ -297,8 +297,7 @@ private fun SeeStage(
             slide.highlightRule,
             style = MaterialTheme.typography.bodyLarge,
             color = palette.textSecondary,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            maxLines = 2,
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
