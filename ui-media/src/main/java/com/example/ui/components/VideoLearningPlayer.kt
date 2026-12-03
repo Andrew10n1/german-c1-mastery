@@ -16,6 +16,11 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -1102,13 +1107,64 @@ private fun TranscriptStrip(
     onWordTapped: (String, String) -> Unit
 ) {
     val palette = LocalVibePalette.current
+    val listState = rememberLazyListState()
+    val now = playheadMs?.value ?: positionMs
+    val activeIndex = cues.indexOfFirst { activeCue(it.startMs, it.endMs, now) }
+    var follow by remember { mutableStateOf(true) }
+    val dragging by listState.interactionSource.collectIsDraggedAsState()
+    var userExpanded by remember { mutableStateOf<Boolean?>(null) }
+    val expanded = userExpanded ?: true
+    LaunchedEffect(dragging) { if (dragging) follow = false }
+    LaunchedEffect(activeIndex, follow, expanded) {
+        if (follow && expanded && activeIndex >= 0) listState.animateScrollToItem(activeIndex)
+    }
+    // 3 Dec 2026 (Instinct, Lane J): follow resumes 6 s after the reader lets go.
+    LaunchedEffect(follow, dragging, listState.isScrollInProgress) {
+        if (!follow && !dragging && !listState.isScrollInProgress) {
+            kotlinx.coroutines.delay(6_000)
+            follow = true
+        }
+    }
     DsCard {
         Text(
             "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
             style = DaylightLabel,
             color = DaylightColors.Cream
         )
-        cues.forEach { cue ->
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (!follow && activeIndex >= 0) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { follow = true }
+                        .testTag("video_jump_current")
+                ) { DsPill(text = "Zur aktuellen Zeile", mood = DsMood.PRIMARY) }
+            }
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Button) { userExpanded = !expanded }
+                    .testTag("video_transcript_expand")
+            ) { DsPill(text = if (expanded) "Kompakt" else "Alle Zeilen", mood = DsMood.NEUTRAL) }
+        }
+        if (!expanded) {
+            cues.getOrNull(activeIndex)?.let { c ->
+                TappableGermanText(
+                    text = c.text,
+                    onWordTapped = onWordTapped,
+                    color = palette.textPrimary,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+        if (expanded) LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp)
+        ) { itemsIndexed(cues) { _, cue ->
             // B-P1-2 (29 Nov 2026): the cue Row used to be clickable for seek
             // while the word text inside it also fired onWordTapped — one tap
             // sought the video AND opened the word sheet. Seek now lives only
@@ -1148,7 +1204,7 @@ private fun TranscriptStrip(
                     modifier = Modifier.weight(1f)
                 )
             }
-        }
+        } }
     }
 }
 
