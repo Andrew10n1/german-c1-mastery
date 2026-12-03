@@ -244,8 +244,9 @@ fun SpeakHomeScreen(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
+            // Lane N: no card around the deck; it sits on the canvas (no box in a box).
+            color = androidx.compose.ui.graphics.Color.Transparent,
+            border = null
         ) {
             androidx.compose.foundation.layout.Column {
             LiveVoiceRoleplayDeck(

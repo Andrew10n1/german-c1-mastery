@@ -68,7 +68,7 @@ internal fun ExploreHero(
         com.example.ui.ds.DaylightPhoto(
             imageRes = com.example.ui.ds.DaylightPlaces.berlin,
             focusY = 0.45f,
-            wash = listOf(0f to Color(0xFF2A1A12), 1f to Color(0xFFC8602E)),
+            wash = listOf(0f to Color(0xFF1A1613), 1f to Color(0xFF8A4A2A)),
             scrim = listOf(
                 0f to Color(0xFF121214).copy(alpha = 0.55f),
                 0.6f to Color(0xFF15110E).copy(alpha = 0.55f),
@@ -80,7 +80,7 @@ internal fun ExploreHero(
             modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     0f to Color(0xFF121214),
-                    0.6f to Color(0xFF1E1612),
+                    0.6f to Color(0xFF161412),
                     1f to Color(0xFF0B0B0D)
                 )
             )
@@ -88,7 +88,7 @@ internal fun ExploreHero(
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.radialGradient(
-                    colors = listOf(Color(0xFFC8602E).copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(Color(0xFFFF9A5C).copy(alpha = 0.28f), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
                     radius = 900f
                 )
