@@ -839,7 +839,7 @@ class DiagnosticController(
         val selectedTrack = if (isAutoRotateTrack) {
             // Fachgebiete (3 Dec 2026, Instinct): with fields selected, auto rotation cycles
             // only through their tracks, so several fields alternate per stint.
-            val order = fieldTrackIds.map { ContextTrack.fromId(it) }.distinct().ifEmpty { AUTO_ROTATION_ORDER }
+            val order = fieldTrackIds.map { ContextTrack.fromId(it) }.ifEmpty { AUTO_ROTATION_ORDER }
             order[stintOffset.coerceAtLeast(0) % order.size]
         } else {
             ContextTrack.fromId(config.selectedContextTrackId)
