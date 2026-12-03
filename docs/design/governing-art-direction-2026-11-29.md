@@ -1,3 +1,5 @@
+> Superseded by [DESIGN.md](DESIGN.md) (3 Dec 2026, Instinct). Kept only because `credits.md` cites it; colour and palette text below is outdated.
+
 # Governing art direction — German C1 Mastery (29 Nov 2026)
 
 

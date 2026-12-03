@@ -105,7 +105,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 ((done.toFloat() / total) * segments.size).toInt().coerceIn(0, segments.size)
             } else 0
             segments.forEachIndexed { index, segId ->
-                setInt(segId, "setBackgroundColor", if (index < filled) 0xFFE8A33D.toInt() else 0x33E8A33D.toInt())
+                setInt(segId, "setBackgroundColor", if (index < filled) 0xFF9D8CFF.toInt() else 0x339D8CFF.toInt())
             }
         }
     }

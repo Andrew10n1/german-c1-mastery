@@ -54,7 +54,7 @@ Gradle modules: `app` (screens, navigation, ViewModels), `core-model`, `core-dia
 | [Current state, 3 Dec 2026](docs/CURRENT-STATE-2026-12-03.md) | What is on `main`, what is on lane branches, how it was verified, open items |
 | [Session log, 3 Dec 2026](docs/changes/2026-12-03-session-log.md) | Dated record of the day's lane work and CI runs |
 | [Open items, 3 Dec 2026](docs/OPEN-ITEMS-2026-12-03.md) | The current to-do list |
-| [Design system](docs/design/DAYLIGHT-DESIGN-SYSTEM.md) | Palette, type, surfaces, screens, owner rules |
+| [Design](docs/design/DESIGN.md) | Palette B, owner rules |
 | [Navigation map](docs/ui/NAVIGATION-MAP.md) | Dock, routes, parents, back-stack rules |
 | [Master specification](docs/MASTER-SPEC.md) | Requirements baseline. The four-destination shell supersedes its §05 and §47.1 wording; the rewrite of that body text is assigned to the audit-fix lane |
 | [Master-spec traceability](docs/qa/master-spec-traceability.md) | Requirement-level status with dated evidence |

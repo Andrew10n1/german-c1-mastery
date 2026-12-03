@@ -42,8 +42,8 @@ import kotlinx.coroutines.delay
 // amber fur with a deeper amber shade for the plush pile, cream
 // muzzle and chest, deep-ink headset and nose, dark laptop. The blush
 // is a soft warm rose, used only for the cheek dots.
-private val MascotAmber = Color(0xFFE8A33D)
-private val MascotAmberDeep = Color(0xFFD98E2B)
+private val MascotAmber = com.example.ui.ds.PaletteB.PrimaryFill
+private val MascotAmberDeep = com.example.ui.ds.PaletteB.AccentViolet
 private val MascotCream = Color(0xFFF5EFE3)
 private val MascotInk = Color(0xFF0E1513)
 private val MascotLaptop = Color(0xFF26262A)
