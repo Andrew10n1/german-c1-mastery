@@ -96,6 +96,15 @@ fun ImprintMentalModelCanvas(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(heading, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageSubtext)
             Text(modelTitle, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+            if (nodes.isNotEmpty()) {
+                ConceptDrawing(
+                    diagramType = diagramType,
+                    nodeCount = nodes.size,
+                    highlightIndex = highlightIndex,
+                    accent = accent,
+                    ink = palette.imprintStageText
+                )
+            }
             nodes.forEachIndexed { index, node ->
                 if (index > 0) {
                     // 3 Dec 2026, Instinct (lane A): no dotted connector for comparisons (it read as

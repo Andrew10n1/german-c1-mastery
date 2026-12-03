@@ -607,14 +607,17 @@ internal fun renderVisualLessonBeat(
     if (unit != null && pilotStage == 2) {
         @Composable
         fun pilotListeningEpisodeCard(episode: ListeningEpisodeInfo?, playableEpisode: PodcastEpisodeItem?) {
-            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-                Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            IvoryCard {
+                val palette = LocalVibePalette.current
+                Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
-                        "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)}" + if (episode.optionalWarmup) " · Warm-up, optional" else "",
+                        "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)} · " +
+                            (if (episode.review == "metadata_only") "nur Quellseite geprüft" else "Transkript geprüft") +
+                            (if (episode.optionalWarmup) " · Warm-up, optional" else ""),
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
@@ -633,11 +636,12 @@ internal fun renderVisualLessonBeat(
                 onDispose { dialogueTts.release() }
             }
             if (unit.content.listening.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                IvoryCard {
+                val palette = LocalVibePalette.current
                     Text(
                         "DIALOG DER EINHEIT · MITLESEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_listening_dialogue")
                     )
                     Text(
@@ -702,11 +706,12 @@ internal fun renderVisualLessonBeat(
             }
             val speakingTask = anchorSpeakingPrompt ?: unit.content.speaking
             if (speakingTask.isNotBlank()) {
-                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                IvoryCard {
+                val palette = LocalVibePalette.current
                     Text(
-                        "SCHRITT 4/6 · SPRECHEN · LAUT AUSSPRECHEN",
+                        "SPRECHEN · LAUT AUSSPRECHEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = pillarColor,
+                        color = palette.textSecondary,
                         modifier = Modifier.testTag("unit_speaking_task")
                     )
                     Text(
