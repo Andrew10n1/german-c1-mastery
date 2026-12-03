@@ -2,9 +2,9 @@ package com.example
 
 import com.example.data.local.MistakeLedgerEntity
 import com.example.data.local.SrsCardStateEntity
-import com.example.domain.engine.CognitiveLoadLevel
-import com.example.domain.engine.ContextTrack
-import com.example.domain.engine.ControllerStrategyMode
+import com.example.domain.model.CognitiveLoadLevel
+import com.example.domain.model.ContextTrack
+import com.example.domain.model.ControllerStrategyMode
 import com.example.domain.engine.PillarDiagnosticSnapshot
 import com.example.domain.engine.PillarStatusTag
 import com.example.domain.engine.PrioritizedSrsCard

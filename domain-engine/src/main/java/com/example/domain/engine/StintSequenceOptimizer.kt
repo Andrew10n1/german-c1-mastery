@@ -72,7 +72,7 @@ object StintSequenceOptimizer {
      * Bounded novelty bonus: formats/topics absent from the recent log earn a lift;
      * empty recency sets mean "no history" and earn nothing (legacy behavior).
      */
-    internal fun noveltyBonus(
+    fun noveltyBonus(
         beatType: String,
         topicKey: String?,
         recentSessionFormats: Set<String>,
