@@ -51,3 +51,60 @@ class InterestFieldTaggingTest {
         Fachgebiet.ALL.forEach { f -> assertTrue(f.id, InterestTopics.ALL.containsAll(f.topics)) }
     }
 }
+
+// Proof harness for the personalisation spine: two profiles must produce different output.
+class PersonalisationProfileTest {
+    private val autoCoach = com.example.data.resource.PersonalisationProfile(
+        fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)
+    )
+    private val lawIt = com.example.data.resource.PersonalisationProfile(
+        fields = mapOf("LAW" to 50, "IT_SOFTWARE" to 50)
+    )
+    private data class Item(val name: String, val tags: Set<String>)
+    private val items = listOf(
+        Item("Vertrag prüfen", setOf("LAW")),
+        Item("Getriebe erklären", setOf("ENGINEERING_AUTOMOTIVE")),
+        Item("Training planen", setOf("FOOTBALL_COACHING")),
+        Item("Schnittstelle dokumentieren", setOf("IT_SOFTWARE")),
+        Item("Neutral", emptySet())
+    )
+
+    @Test fun differentProfilesPickDifferentHeads() {
+        val a = autoCoach.pick(items, limit = 2) { it.tags }.map { it.name }.toSet()
+        val b = lawIt.pick(items, limit = 2) { it.tags }.map { it.name }.toSet()
+        assertEquals(setOf("Getriebe erklären", "Training planen"), a)
+        assertEquals(setOf("Vertrag prüfen", "Schnittstelle dokumentieren"), b)
+    }
+
+    @Test fun sameProfileSameOutput() {
+        assertEquals(autoCoach.pick(items) { it.tags }, autoCoach.pick(items) { it.tags })
+    }
+
+    @Test fun emptyProfileKeepsOrder() {
+        assertEquals(items, com.example.data.resource.PersonalisationProfile().pick(items) { it.tags })
+    }
+
+    @Test fun requireMatchDropsNeutral() {
+        assertFalse(autoCoach.pick(items, requireMatch = true) { it.tags }.any { it.name == "Neutral" })
+    }
+
+    @Test fun weightedRotationFavoursHeavierField() {
+        val p = com.example.data.resource.PersonalisationProfile(
+            fields = mapOf("ENGINEERING_AUTOMOTIVE" to 75, "FOOTBALL_COACHING" to 25)
+        )
+        val ids = (0 until 4).map { p.fieldFor(it)!!.id }
+        assertEquals(3, ids.count { it == "ENGINEERING_AUTOMOTIVE" })
+    }
+
+    @Test fun registerFollowsStyleWeights() {
+        val std = com.example.data.resource.PersonalisationProfile()
+        assertEquals(com.example.data.resource.Register.NEUTRAL, std.registerFor(0))
+        val both = com.example.data.resource.PersonalisationProfile(styles = mapOf("STANDARD" to 50, "UMGANGSSPRACHE" to 50))
+        val regs = (0 until 4).map { both.registerFor(it) }.toSet()
+        assertEquals(setOf(com.example.data.resource.Register.NEUTRAL, com.example.data.resource.Register.INFORMELL), regs)
+    }
+
+    @Test fun mixLabelShowsShares() {
+        assertEquals("Ingenieur  ·  Fußball-Coaching", autoCoach.mixLabel().replace(" 50", ""))
+    }
+}
