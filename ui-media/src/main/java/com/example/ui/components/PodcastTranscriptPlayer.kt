@@ -2090,7 +2090,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = Color(0xFFFF9A5C) // Lane J: ember, not theme gold
     val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
@@ -2099,7 +2099,7 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
+                        Color(0xFFFF9A5C).copy(alpha = 0.16f),
                         Color(0xFF0B0B0D),
                         Color(0xFF0B0B0D)
                     )
@@ -2107,8 +2107,8 @@ fun EditorialCoverPanel(
             )
             .auroraWash(
                 base = Color(0xFF0B0B0D),
-                accent = MaterialTheme.colorScheme.primary,
-                accentAlpha = 0.08f,
+                accent = Color(0xFFFF9A5C),
+                accentAlpha = 0.06f,
                 fillBase = false
             )
             .testTag("podcast_cover")
