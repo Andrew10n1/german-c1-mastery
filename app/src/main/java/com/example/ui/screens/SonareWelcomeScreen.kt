@@ -50,11 +50,11 @@ fun SonareWelcomeScreen(
     Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
         DaylightPhoto(
             imageRes = R.drawable.photo_heute_stuttgart,
-            wash = listOf(0f to Color(0xFFB8642F), 1f to Color(0xFFFF9A5C)),
+            wash = listOf(0f to Color(0xFF171238), 1f to Color(0xFF5B6CFF)),
             scrim = listOf(
                 0f to Color.Black.copy(alpha = 0.55f),
-                0.45f to Color(0xFF0F0C0A).copy(alpha = 0.40f),
-                1f to Color(0xFF05030A).copy(alpha = 0.88f)
+                0.45f to Color(0xFF0A0D24).copy(alpha = 0.40f),
+                1f to Color(0xFF07091C).copy(alpha = 0.88f)
             ),
             modifier = Modifier.fillMaxSize()
         )

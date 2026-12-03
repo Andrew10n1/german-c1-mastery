@@ -155,22 +155,22 @@ fun darkVibePalette(): VibePalette = VibePalette(
     imprintStageText = Color(0xFFF2F3FF),    // Editorial Paper
     imprintStageSubtext = Color(0xFFE9EAFF),
     borderStroke = Color(0xFF2E3366),
-    primaryAccent = Color(0xFF8B5CF6),       // Ember, the single app accent (3 Dec 2026, owner direction)
-    onPrimaryAccent = Color(0xFF07091C),
+    primaryAccent = Color(0xFF8B5CF6),       // accentViolet, palette B (Andrew 12:24 via parent) (3 Dec 2026, owner direction)
+    onPrimaryAccent = Color(0xFFF2F3FF),
     secondaryAccent = Color(0xFFE9EAFF),     // Warm stone, not a competing brand color
     onSecondaryAccent = Color(0xFF07091C),
     tertiaryAccent = Color(0xFFF2F3FF),      // Ivory; sage removed (audit 2 RC1)
-    goldAccent = Color(0xFF8B5CF6),          // Ember; the gold system is phased out (3 Dec 2026)
+    goldAccent = Color(0xFF9D8CFF),          // Ember; the gold system is phased out (3 Dec 2026)
     warningRed = Color(0xFFF47D6D),
     textPrimary = Color(0xFFF2F3FF),
     textSecondary = Color(0xFFE9EAFF),
-    heroTintTop = Color(0x30111214),
-    heroTintBottom = Color(0xEC111214),
-    heroSecondaryAccent = Color(0xFF9D8CFF), // Ember-light; the gold tint is phased out
+    heroTintTop = Color(0x3007091C),
+    heroTintBottom = Color(0xEC07091C),
+    heroSecondaryAccent = Color(0xFF5B6CFF), // Ember-light; the gold tint is phased out
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x1AFF9A5C),         // Subtle ember ambient tint
+    ambientGlow = Color(0x1A8B5CF6),         // Subtle ember ambient tint
     surfaceBorderRim = Color(0x14FFFFFF),
-    dockSurface = Color(0xF2242427)
+    dockSurface = Color(0xF20D1028)
 )
 
 /**

@@ -468,7 +468,7 @@ private fun RowScope.DockItem(
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
-        targetValue = if (selected) Color(0xFFF1C987) else Color(0xFFF2F3FF).copy(alpha = 0.55f),
+        targetValue = if (selected) Color(0xFF9D8CFF) else Color(0xFFF2F3FF).copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockTint"
     )

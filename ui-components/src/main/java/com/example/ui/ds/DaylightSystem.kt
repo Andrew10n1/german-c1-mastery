@@ -312,24 +312,24 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 moveTo(24f * s, 190f * s)
                 quadraticTo(70f * s, 70f * s, 112f * s, 56f * s)
             }
-            drawPath(lit, Color(0xFFFFE6C4), style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
+            drawPath(lit, Color(0xFFE9EAFF), style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
             val sun = Offset(112f * s, 56f * s)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0f to Color(0xFFFFF6DC),
-                    0.35f to Color(0xFFFFB46A).copy(alpha = 0.9f),
-                    1f to Color(0xFFFF7A4A).copy(alpha = 0f),
+                    0f to Color(0xFFF2F3FF),
+                    0.35f to Color(0xFFB48CFF).copy(alpha = 0.9f),
+                    1f to Color(0xFF8B5CF6).copy(alpha = 0f),
                     center = sun,
                     radius = 60f * s
                 ),
                 radius = 60f * s,
                 center = sun
             )
-            drawCircle(Color(0xFFFFF6DC), radius = 11f * s, center = sun)
+            drawCircle(Color(0xFFF2F3FF), radius = 11f * s, center = sun)
             val nodes = listOf(Offset(195f * s, 30f * s), Offset(278f * s, 56f * s), Offset(336f * s, 120f * s))
             nodes.forEachIndexed { i, o ->
                 val isLit = i + 2 <= litSteps
-                if (isLit) drawCircle(Color(0xFFFFE6C4), radius = 5f * s, center = o)
+                if (isLit) drawCircle(Color(0xFFE9EAFF), radius = 5f * s, center = o)
                 else drawCircle(Color.White, radius = 5f * s, center = o, style = Stroke(width = 1.5f * s))
             }
         }
