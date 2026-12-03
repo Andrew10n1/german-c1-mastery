@@ -534,7 +534,7 @@ fun SessionPlayerScreen(
                                 Crossfade(
                                     targetState = activeBeat,
                                     animationSpec = tween(
-                                        durationMillis = Motion.LAYOUT_MS,
+                                        durationMillis = Motion.ENTER_MS,
                                         easing = Motion.easeEnter
                                     ),
                                     label = "beatTransition"
@@ -545,7 +545,7 @@ fun SessionPlayerScreen(
                                     LaunchedEffect(beatForRender) {
                                         slide.animateTo(
                                             0f,
-                                            tween(durationMillis = Motion.LAYOUT_MS, easing = Motion.easeEnter)
+                                            tween(durationMillis = Motion.ENTER_MS, easing = Motion.easeEnter)
                                         )
                                     }
                                     Box(
