@@ -102,25 +102,62 @@ internal fun HeuteCover(
             .height(coverHeight)
             .background(DaylightColors.Charcoal)
     ) {
-        DaylightPhoto(
-            imageRes = DaylightPlaces.hamburg,
-            focusY = 0.55f,
-            // Lane J (3 Dec 2026 Berlin, Instinct): charcoal and ember only, no plum or rose wash.
-            wash = listOf(
-                0f to Color(0xFF0B0B0D),
-                0.35f to Color(0xFF3A2216),
-                0.5f to Color.Transparent,
-                1f to Color.Transparent
-            ),
-            scrim = listOf(
-                0f to Color(0xFF0B0B0D).copy(alpha = 0.70f),
-                0.30f to Color(0xFF0B0B0D).copy(alpha = 0.35f),
-                0.50f to Color.Transparent,
-                0.80f to Color(0xFF0B0B0D).copy(alpha = 0.92f),
-                1f to Color(0xFF0B0B0D)
-            ),
-            modifier = Modifier.matchParentSize().haze(hazeState)
-        )
+        // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
+        // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
+        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize().haze(hazeState)) {
+            val w = size.width
+            val h = size.height
+            val ground = h * 0.62f
+            drawRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to Color(0xFF0B0B0D),
+                    0.45f to Color(0xFF0B0B0D),
+                    0.62f to Color(0xFF2A1810),
+                    1f to Color(0xFF0B0B0D)
+                )
+            )
+            val roof = Color(0xFF131316)
+            val sil = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, ground)
+                // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
+                val blocks = listOf(
+                    Triple(0.00f, 0.14f, 0.10f), Triple(0.14f, 0.27f, 0.15f),
+                    Triple(0.27f, 0.36f, 0.08f), Triple(0.36f, 0.44f, 0.26f),
+                    Triple(0.44f, 0.58f, 0.12f), Triple(0.58f, 0.72f, 0.17f),
+                    Triple(0.72f, 0.84f, 0.09f), Triple(0.84f, 1.00f, 0.14f)
+                )
+                for ((x0, x1, bh) in blocks) {
+                    val top = ground - h * bh
+                    lineTo(w * x0, top + 14.dp.toPx())
+                    lineTo(w * (x0 + x1) / 2f, top)
+                    lineTo(w * x1, top + 14.dp.toPx())
+                    lineTo(w * x1, ground)
+                }
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
+            drawPath(sil, roof)
+            // tower spire on the tallest block
+            drawLine(
+                color = roof,
+                start = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.26f),
+                end = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.33f),
+                strokeWidth = 3.dp.toPx()
+            )
+            // a few lit windows, ember only
+            val ember = DaylightColors.Ember
+            for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
+                drawCircle(ember.copy(alpha = 0.75f), radius = 2.5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * fx, ground - h * fy + 18.dp.toPx()))
+            }
+            // flat lower fade into the text area
+            drawRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0.62f to Color.Transparent,
+                    0.85f to Color(0xFF0B0B0D)
+                )
+            )
+        }
         Text(
             text = dateline.uppercase(),
             style = DaylightLabel,
