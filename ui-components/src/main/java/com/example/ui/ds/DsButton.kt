@@ -131,7 +131,7 @@ fun DsButton(
                     else if (pressed) lerp(PaletteB.ElevatedSurface, Color.Black, 0.14f)
                     else PaletteB.ElevatedSurface
                 )
-                .border(1.dp, PaletteB.BorderStroke, shape)
+                // Lane N (3 Dec 2026, via Main): fully filled Secondary, no outline.
         }
         DsButtonTone.Chip -> {
             labelColor = if (enabled) PaletteB.TextPrimary else PaletteB.TextSecondary.copy(alpha = 0.5f)
