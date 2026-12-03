@@ -1602,6 +1602,8 @@ class MainViewModel internal constructor(
     fun recordPilotPuzzleFirstWrong(unitId: String, pillarId: String, submittedOrder: String, targetOrder: String, syntaxRule: String) {
         viewModelScope.launch {
             diagnosticController.recordPilotPuzzleFirstWrong(unitId, pillarId, submittedOrder, targetOrder, syntaxRule)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            journalMistake(com.example.domain.errorjournal.MistakeCategory.WORD_ORDER, com.example.domain.errorjournal.MistakeSkill.QUIZ, submittedOrder, targetOrder, syntaxRule)
         }
     }
 
@@ -1624,6 +1626,9 @@ class MainViewModel internal constructor(
     ) {
         viewModelScope.launch {
             diagnosticController.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosenText, correctText, explanation, isCorrect)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            if (isCorrect) journalCorrectForm(correctText)
+            else journalMistake(com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE, com.example.domain.errorjournal.MistakeSkill.QUIZ, chosenText, correctText, prompt)
         }
     }
 
@@ -1640,6 +1645,9 @@ class MainViewModel internal constructor(
     ) {
         viewModelScope.launch {
             diagnosticController.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosenText, correctText, sceneLabel, grammarHint, isCorrect)
+            // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
+            if (isCorrect) journalCorrectForm(correctText)
+            else journalMistake(com.example.domain.errorjournal.MistakeCategory.REGISTER, com.example.domain.errorjournal.MistakeSkill.QUIZ, chosenText, correctText, sceneLabel)
         }
     }
 

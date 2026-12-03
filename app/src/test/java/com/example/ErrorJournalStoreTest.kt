@@ -83,4 +83,53 @@ class ErrorJournalStoreTest {
         ErrorJournalStore.clear(store)
         assertTrue(ErrorJournalStore.load(store).isEmpty())
     }
+
+    @Test
+    fun `corrupt payload decodes to an empty journal and a bad record is skipped`() {
+        assertTrue(ErrorJournalStore.decode("not json at all").isEmpty())
+        val good = ErrorJournalStore.encode(
+            com.example.domain.errorjournal.ErrorJournalEngine.record(emptyList(), obs())
+        )
+        // Append a broken record (missing fields) after the good one.
+        val withBad = good.dropLast(1) + ",{\"key\":\"x\"}]"
+        assertEquals(1, ErrorJournalStore.decode(withBad).size)
+    }
+
+    @Test
+    fun `cap evicts oldest active records but never mastered ones`() {
+        var records = com.example.domain.errorjournal.ErrorJournalEngine.record(
+            emptyList(), obs(wrong = "alt", correct = "neu", at = 1L)
+        )
+        val key = records.single().key
+        repeat(MASTERY_STREAK) {
+            records = com.example.domain.errorjournal.ErrorJournalEngine.markCorrect(records, key)
+        }
+        assertTrue(records.single().mastered)
+        val many = (1..250).fold(records) { acc, i ->
+            com.example.domain.errorjournal.ErrorJournalEngine.record(acc, obs(wrong = "f$i", correct = "r$i", at = 10L + i))
+        }
+        val capped = ErrorJournalStore.capRecords(many)
+        assertTrue(capped.any { it.key == key && it.mastered })
+        assertEquals(200, capped.count { !it.mastered })
+    }
+
+    @Test
+    fun `markCorrectForm retires matching patterns after a streak`() = runBlocking {
+        val store = newStore("correctform.preferences_pb")
+        ErrorJournalStore.record(store, obs(wrong = "dem Haus", correct = "das Haus"))
+        repeat(MASTERY_STREAK) { ErrorJournalStore.markCorrectForm(store, "Das Haus") }
+        val loaded = ErrorJournalStore.load(store)
+        assertTrue(loaded.single().mastered)
+    }
+
+    @Test
+    fun `concurrent records are all kept`() = runBlocking {
+        val store = newStore("concurrent.preferences_pb")
+        (1..20).map { i ->
+            kotlinx.coroutines.async(kotlinx.coroutines.Dispatchers.IO) {
+                ErrorJournalStore.record(store, obs(wrong = "w$i", correct = "c$i", at = i.toLong()))
+            }
+        }.forEach { it.await() }
+        assertEquals(20, ErrorJournalStore.load(store).size)
+    }
 }

@@ -33,35 +33,57 @@ object ErrorJournalStore {
         return decode(raw)
     }
 
-    /** Record a mistake sighting and persist. Returns the updated journal. */
+    /**
+     * Record a mistake sighting and persist. The read-merge-write runs inside one
+     * [DataStore.edit] transaction so concurrent callers cannot lose updates.
+     * Returns the updated journal.
+     */
     suspend fun record(
         dataStore: DataStore<Preferences>,
         observation: MistakeObservation,
-    ): List<MistakeRecord> {
-        val updated = ErrorJournalEngine.record(load(dataStore), observation)
-            .sortedByDescending { it.lastSeenEpochSec }
-            .take(MAX_RECORDS)
-        save(dataStore, updated)
-        return updated
-    }
+    ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.record(it, observation) }
 
     /** Mark a correct production for [key] and persist. Returns the updated journal. */
     suspend fun markCorrect(
         dataStore: DataStore<Preferences>,
         key: String,
+    ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.markCorrect(it, key) }
+
+    /**
+     * Mark a correct production of [correctForm] against every open record whose
+     * correct form matches it (case-insensitive). Callers that only know the right
+     * answer (quiz picks) use this to retire matching patterns.
+     */
+    suspend fun markCorrectForm(
+        dataStore: DataStore<Preferences>,
+        correctForm: String,
+    ): List<MistakeRecord> = update(dataStore) { records ->
+        val target = correctForm.trim().lowercase()
+        records.filter { !it.mastered && it.correctForm.trim().lowercase() == target }
+            .fold(records) { acc, r -> ErrorJournalEngine.markCorrect(acc, r.key) }
+    }
+
+    private suspend fun update(
+        dataStore: DataStore<Preferences>,
+        transform: (List<MistakeRecord>) -> List<MistakeRecord>,
     ): List<MistakeRecord> {
-        val updated = ErrorJournalEngine.markCorrect(load(dataStore), key)
-        save(dataStore, updated)
-        return updated
+        var result: List<MistakeRecord> = emptyList()
+        dataStore.edit { prefs ->
+            val current = prefs[KEY_JOURNAL]?.let { decode(it) } ?: emptyList()
+            result = capRecords(transform(current))
+            prefs[KEY_JOURNAL] = encode(result)
+        }
+        return result
+    }
+
+    /** Active records are capped by recency; mastered records are never evicted. */
+    internal fun capRecords(records: List<MistakeRecord>): List<MistakeRecord> {
+        val (mastered, active) = records.partition { it.mastered }
+        return active.sortedByDescending { it.lastSeenEpochSec }.take(MAX_RECORDS) + mastered
     }
 
     suspend fun clear(dataStore: DataStore<Preferences>) {
         dataStore.edit { it.remove(KEY_JOURNAL) }
-    }
-
-    private suspend fun save(dataStore: DataStore<Preferences>, records: List<MistakeRecord>) {
-        val encoded = encode(records)
-        dataStore.edit { it[KEY_JOURNAL] = encoded }
     }
 
     internal fun encode(records: List<MistakeRecord>): String {
@@ -84,18 +106,25 @@ object ErrorJournalStore {
         return array.toString()
     }
 
+    /** Corrupt payloads yield an empty journal; a single bad record is skipped, not fatal. */
     internal fun decode(raw: String): List<MistakeRecord> {
-        val array = JSONArray(raw)
+        val array = runCatching { JSONArray(raw) }.getOrNull() ?: return emptyList()
         val out = mutableListOf<MistakeRecord>()
         for (i in 0 until array.length()) {
-            val o = array.getJSONObject(i)
+            val record = runCatching { decodeRecord(array.getJSONObject(i)) }.getOrNull() ?: continue
+            out += record
+        }
+        return out
+    }
+
+    private fun decodeRecord(o: JSONObject): MistakeRecord {
             val skillsJson = o.getJSONArray("skills")
             val skills = buildSet {
                 for (j in 0 until skillsJson.length()) {
                     runCatching { MistakeSkill.valueOf(skillsJson.getString(j)) }.getOrNull()?.let { add(it) }
                 }
             }
-            out += MistakeRecord(
+            return MistakeRecord(
                 key = o.getString("key"),
                 category = runCatching { MistakeCategory.valueOf(o.getString("category")) }
                     .getOrDefault(MistakeCategory.WORD_CHOICE),
@@ -109,8 +138,6 @@ object ErrorJournalStore {
                 consecutiveCorrect = o.optInt("consecutiveCorrect", 0),
                 mastered = o.optBoolean("mastered", false),
             )
-        }
-        return out
     }
 }
 
