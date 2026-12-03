@@ -352,10 +352,10 @@ fun ExploreScreen(
                             key = { index -> "tab:${ExploreTab.entries[index].name}" }
                         ) { index ->
                             val tab = ExploreTab.entries[index]
-                            ExploreSectionIndexItem(
+                            // One chip system for both Entdecken rows, no outline ghosts (3 Dec 2026, Instinct).
+                            ExploreFilterChip(
                                 label = tab.label,
                                 selected = selectedTab == tab,
-                                palette = palette,
                                 onClick = { selectedTab = tab }
                             )
                         }
