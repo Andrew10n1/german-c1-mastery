@@ -81,14 +81,13 @@ of interruptions.
   is not trained as such. Closest existing: chunk probes (vocab cloze) and reading
   passage comprehension tasks. Proposal: derive Lückentext sets from the 16 curated
   passages (gap the tested connectors/particles, 4-option MC).
-- G5 Grammar canon vs C1 inventory: the 12-area published syllabus covers the hard
-  C1 core (Nominalisierung, Passiv+Ersatz, Konjunktiv I/II, subjektive Modalverben,
-  Partizipialattribute, Konnektoren, Funktionsverbgefüge, Pronominaladverbien,
-  Relativsätze, Modalpartikeln, Register). Areas a C1 canon usually adds that have
-  NO authored topic: Futur II (Vermutung über Vergangenes), Wortstellung/
-  Informationsstruktur (Vorfeldwahl, Thema-Rhema), differenzierte Negation.
-  Proposal: 3 new grammar topics + at least one unit hook each; content must be
-  authored, not generated ad hoc (German correctness needs review).
+- G5 Grammar canon vs C1 inventory — FIXED 3 Dec 2026. Three new authored topics
+  added: futur2-vermutung, informationsstruktur, negation-differenziert, each with
+  a 3-slide checkpointed visual module (C1GrammarTopicModulesData: mod_futur2,
+  mod_informationsstruktur, mod_negation) and two unit hooks each in the curriculum
+  map (s1-uncertainty + c1x-data-evidence; s5-revise + c1x-revise-cohesion;
+  s5-nuance + s4-challenge). Grammar syllabus now 21 topics, coverage test still
+  requires every topic to be unit-hooked. Machine-reviewed, no human sign-off.
 
 ### STRUCTURAL / already covered elsewhere
 
