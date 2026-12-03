@@ -44,7 +44,7 @@ fun IvoryCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
 fun ListeningDrawing(modifier: Modifier = Modifier) {
     val ink = DaylightColors.Ivory
     val accent = DaylightColors.Ember
-    androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(120.dp).testTag("listening_drawing")) {
+    androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(180.dp).testTag("listening_drawing")) {
         val w = size.width; val h = size.height
         val heights = floatArrayOf(.25f,.5f,.8f,.45f,.95f,.6f,.3f,.7f,.9f,.4f,.65f,.35f,.8f,.5f,.25f)
         val gap = w / (heights.size * 2f)
