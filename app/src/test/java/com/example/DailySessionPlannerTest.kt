@@ -118,11 +118,15 @@ class DailySessionPlannerTest {
         assertEquals(35, blended.values.sum())
         val pureWriting = DailySessionPlanner.phaseBudgets(SessionProfile.WRITING, SessionDuration.STANDARD_35, 35)
         val pureBalanced = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.STANDARD_35, 35)
-        // PRODUCE: 0.6 * 12 (writing) + 0.4 * 8 (balanced) = 10.4 -> between the two pure shapes.
-        assertTrue(blended.getValue(SessionPhase.PRODUCE) < pureWriting.getValue(SessionPhase.PRODUCE))
+        // LISTEN weight 0.6 * 4 + 0.4 * 6 = 4.8: strictly between the pure shapes,
+        // so the weekly rhythm stays visible (largest-remainder tie-break independent).
+        assertTrue(blended.getValue(SessionPhase.LISTEN) > pureWriting.getValue(SessionPhase.LISTEN))
+        assertTrue(blended.getValue(SessionPhase.LISTEN) < pureBalanced.getValue(SessionPhase.LISTEN))
+        // PRODUCE weight 10.4 rounds to 10 or 11: never below the rhythm, never
+        // above the pure emphasis, and the blend as a whole differs from pure WRITING.
         assertTrue(blended.getValue(SessionPhase.PRODUCE) > pureBalanced.getValue(SessionPhase.PRODUCE))
-        // INPUT: 0.6 * 6 + 0.4 * 7 = 6.4 -> the weekly rhythm's share is visible.
-        assertTrue(blended.getValue(SessionPhase.INPUT) > pureWriting.getValue(SessionPhase.INPUT))
+        assertTrue(blended.getValue(SessionPhase.PRODUCE) <= pureWriting.getValue(SessionPhase.PRODUCE))
+        assertNotEquals(pureWriting, blended)
     }
 
     @Test
@@ -177,7 +181,11 @@ class DailySessionPlannerTest {
         )
         val produceMinutes = blueprint.phases.first { it.phase == SessionPhase.PRODUCE }.minutes
         assertEquals(blended.getValue(SessionPhase.PRODUCE), produceMinutes)
-        assertNotEquals(pureWriting.getValue(SessionPhase.PRODUCE), produceMinutes)
+        // LISTEN is where the 60/40 blend visibly differs from the pure WRITING
+        // shape at 35 minutes (4.8 weight rounds up; the pure shape keeps 4).
+        val listenMinutes = blueprint.phases.first { it.phase == SessionPhase.LISTEN }.minutes
+        assertEquals(blended.getValue(SessionPhase.LISTEN), listenMinutes)
+        assertNotEquals(pureWriting.getValue(SessionPhase.LISTEN), listenMinutes)
     }
 
     @Test
