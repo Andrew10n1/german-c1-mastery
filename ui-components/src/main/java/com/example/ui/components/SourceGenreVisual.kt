@@ -1,6 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -101,17 +104,20 @@ fun sourceGenreFor(vararg hints: String?): SourceGenre? {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
+fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier, flat: Boolean = false) {
     val palette = LocalVibePalette.current
     val spec = sourceGenreSpec(genre)
     val colors: List<Color> = listOf(palette.primaryAccent, palette.secondaryAccent, palette.goldAccent, palette.tertiaryAccent, palette.primaryAccent)
+    // flat = true: used inside another card (no card in card, 3 Dec 2026, Instinct): no fill,
+    // no outline, a divider on top instead.
     Surface(
         modifier = modifier.fillMaxWidth().testTag("source_genre_visual_${genre.name}"),
         shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.2.dp, palette.borderStroke)
+        color = if (flat) Color.Transparent else palette.cardSurface,
+        border = if (flat) null else BorderStroke(1.2.dp, palette.borderStroke)
     ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Column(modifier = Modifier.padding(if (flat) PaddingValues(vertical = 10.dp) else PaddingValues(14.dp)), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (flat) androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
             Text(
                 "APP-GRAFIK · NICHT VOM ANBIETER",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),

@@ -102,7 +102,7 @@ private const val MASCOT_TYPE_RESET_MS = 300L
  * Text: the only string is a code snippet (default `fun main() { }`) —
  * code glyphs, no German UI string is invented.
  */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(eyesOpen: Boolean) {
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(eyesOpen: Boolean, fur: Color = MascotAmber, furDeep: Color = MascotAmberDeep) {
                 val w = size.width
                 val h = size.height
 
@@ -122,12 +122,12 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                 }
                 drawPath(
                     path = tailPath,
-                    color = MascotAmberDeep,
+                    color = furDeep,
                     style = Stroke(width = w * 0.13f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                 )
                 drawPath(
                     path = tailPath,
-                    color = MascotAmber,
+                    color = fur,
                     style = Stroke(width = w * 0.11f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                 )
                 drawCircle(
@@ -167,8 +167,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                     lineTo(w * 0.56f, h * 0.24f)
                     close()
                 }
-                drawPath(leftEar, MascotAmber)
-                drawPath(rightEar, MascotAmber)
+                drawPath(leftEar, fur)
+                drawPath(rightEar, fur)
                 val leftInnerEar = Path().apply {
                     moveTo(w * 0.30f, h * 0.26f)
                     lineTo(w * 0.325f, h * 0.15f)
@@ -187,7 +187,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                 // Head: a rounder, wider amber oval — the face is a
                 // soft circle now, not a tall oval.
                 drawOval(
-                    color = MascotAmber,
+                    color = fur,
                     topLeft = Offset(w * 0.17f, h * 0.20f),
                     size = Size(w * 0.66f, h * 0.46f)
                 )
@@ -197,22 +197,22 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                 // behind each tuft, offset slightly outward, so the
                 // cheeks read fluffy, not flat.
                 drawOval(
-                    color = MascotAmberDeep,
+                    color = furDeep,
                     topLeft = Offset(w * 0.115f, h * 0.47f),
                     size = Size(w * 0.10f, h * 0.15f)
                 )
                 drawOval(
-                    color = MascotAmberDeep,
+                    color = furDeep,
                     topLeft = Offset(w * 0.765f, h * 0.47f),
                     size = Size(w * 0.10f, h * 0.15f)
                 )
                 drawOval(
-                    color = MascotAmber,
+                    color = fur,
                     topLeft = Offset(w * 0.13f, h * 0.48f),
                     size = Size(w * 0.09f, h * 0.14f)
                 )
                 drawOval(
-                    color = MascotAmber,
+                    color = fur,
                     topLeft = Offset(w * 0.78f, h * 0.48f),
                     size = Size(w * 0.09f, h * 0.14f)
                 )
@@ -386,12 +386,12 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMascotFigure(ey
                 // Paws resting forward on the laptop edge — rounder
                 // and a touch bigger now.
                 drawCircle(
-                    color = MascotAmber,
+                    color = fur,
                     radius = w * 0.055f,
                     center = Offset(w * 0.30f, h * 0.82f)
                 )
                 drawCircle(
-                    color = MascotAmber,
+                    color = fur,
                     radius = w * 0.055f,
                     center = Offset(w * 0.70f, h * 0.82f)
                 )
@@ -402,7 +402,10 @@ fun MascotTyping(
     modifier: Modifier = Modifier,
     codeSnippet: String = "fun main() { }",
     showTerminal: Boolean = true,
-    compact: Boolean = false
+    compact: Boolean = false,
+    /** Render-only colour override for comparison shots; defaults keep the current amber. */
+    fur: Color = MascotAmber,
+    furDeep: Color = MascotAmberDeep
 ) {
     val palette = LocalVibePalette.current
     var typedCount by remember(codeSnippet) {
@@ -452,7 +455,7 @@ fun MascotTyping(
                 .offset(y = bobDp)
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                drawMascotFigure(eyesOpen = eyesOpen)
+                drawMascotFigure(eyesOpen = eyesOpen, fur = fur, furDeep = furDeep)
             }
         }
 

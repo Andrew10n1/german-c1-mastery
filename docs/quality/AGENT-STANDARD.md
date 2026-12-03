@@ -86,7 +86,7 @@ is acting in when a change crosses boundaries.
 ### Compose UI engineer
 
 - **Owns:** screens, components, design tokens, motion, states.
-- **How:** read `docs/design/experience-direction-2026-11-29.md` and
+- **How:** read `docs/design/DESIGN.md` and
   `docs/visuals/themes-and-visuals.md` first; consume `LocalVibePalette`,
   `MaterialTheme.shapes` and the `ui/ds` primitives instead of ad-hoc colours;
   repository reads belong in `LaunchedEffect`/`remember(key)`, not in composition

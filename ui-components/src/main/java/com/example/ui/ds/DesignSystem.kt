@@ -105,7 +105,7 @@ import com.example.ui.theme.tactilePressScale
  * screen, compact cards, tight vertical rhythm, detail behind taps" density
  * principle, which prescribed the uniformity the new direction removes. The
  * repo-specific redesign directive at
- * docs/design/redesign-directive-2026-11-29.md governs the per-screen
+ * docs/design/DESIGN.md governs the per-screen
  * redesign; this header records the direction it must follow. The shipped
  * system is Antique Gold #D2A452 + Spectral (owner decision 29 Nov 2026,
  * superseding the directive §1.4's amber #E8A33D); the spec's lime /

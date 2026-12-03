@@ -270,7 +270,8 @@ fun SpeakHomeScreen(
                     .padding(DsSpace.sm)
             )
                 wordAudio.errorMessage?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
+                    // 3 Dec 2026 (owner, colour board 4): session error text in neutral secondary.
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
                         modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
                 }
             }
@@ -882,7 +883,7 @@ private fun NaturalnessCoachCard(
                             Text("Gespeichert — die Spaced-Repetition bringt die Formulierung später zurück.", style = MaterialTheme.typography.labelMedium, color = palette.tertiaryAccent)
                         } else {
                             state.saveError?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
                             DsGlowButton(
                                 text = if (state.saving) "Wird gespeichert …" else "Zum Wiederholen speichern",
@@ -936,7 +937,7 @@ private fun NaturalnessCoachCard(
                     )
                 }
                 if (state is NaturalnessCoachUiState.Error) {
-                    Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
+                    Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
                 if (spokenUtterance.isNotBlank()) {
                     DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })

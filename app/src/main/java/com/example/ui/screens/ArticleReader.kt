@@ -205,18 +205,23 @@ private fun ArticleOpeningStage(
                 .padding(horizontal = DsSpace.xl, vertical = DsSpace.xl),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            // Kicker on an opaque pill: amber text on a photo needs scrim >= 0.78
-            // where it sits, which would kill the photo; the pill (same pattern as
-            // the DomainHeroBand badge) is photo-independent at 8.77:1.
+            // Kicker on an opaque pill: text on a photo needs scrim >= 0.78 where
+            // it sits, which would kill the photo; the pill (same pattern as the
+            // DomainHeroBand badge) is photo-independent. Dark mode keeps the
+            // existing cream accent pill. Paper mode (3 Dec 2026, owner: no amber)
+            // rides the dark stage tokens instead of print amber: stage text on
+            // stage ink, so the light pill still pops on the photo.
+            val kickerPillBg = if (palette.isDark) palette.primaryAccent else palette.imprintStageText
+            val kickerPillText = if (palette.isDark) palette.onPrimaryAccent else palette.imprintStageBg
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.onPrimaryAccent,
+                color = kickerPillText,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .background(
-                        color = palette.primaryAccent,
+                        color = kickerPillBg,
                         shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -684,7 +689,9 @@ fun ArticleReaderOverlay(
     onOpenOriginal: (String) -> Unit,
     /** Optional host-supplied article reload. Never rendered as a dead button. */
     onRetry: (() -> Unit)? = null,
-    onOpenSourceStory: ((String) -> Unit)? = null
+    onOpenSourceStory: ((String) -> Unit)? = null,
+    /** Render-only: forces paper mode with this palette (used by screenshot tests to compare paper variants). */
+    paperPaletteOverride: com.example.ui.theme.VibePalette? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
     // Paper mode (29 Nov 2026): light reading for the article only — the
@@ -716,7 +723,7 @@ fun ArticleReaderOverlay(
     // the dark stage palette otherwise. The Surface below also provides it
     // as LocalVibePalette, so the drawer, masthead, word sheet and pills —
     // which read the local, not this variable — follow it too.
-    val palette = if (paperMode) paperVibePalette() else daylightNightPalette(LocalVibePalette.current)
+    val palette = if (paperMode || paperPaletteOverride != null) (paperPaletteOverride ?: paperVibePalette()) else daylightNightPalette(LocalVibePalette.current)
     val accent = palette.accentFor(DsMood.PRIMARY)
     val readyState = state as? ArticleReaderUiState.Ready
     val articleKicker = readyState?.let { ready ->
@@ -1227,7 +1234,7 @@ fun ArticleReaderOverlay(
                 onNotesChange = { notes = it },
                 immersive = immersive,
                 onToggleImmersive = { immersive = !immersive },
-                paperMode = paperMode,
+                paperMode = paperMode || paperPaletteOverride != null,
                 onTogglePaperMode = { paperMode = !paperMode },
                 sentenceTranslationState = sentenceTranslationState,
                 onTranslateSentence = onTranslateSentence,

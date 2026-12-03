@@ -315,7 +315,7 @@ private fun SessionHeader(
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
                                     when {
-                                        done -> androidx.compose.ui.graphics.Color(0xFFF1C987)
+                                        done -> com.example.ui.ds.PaletteB.AccentVioletLight
                                         current -> com.example.ui.ds.DaylightColors.Ivory
                                         else -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
                                     }
@@ -345,7 +345,7 @@ private fun SessionHeader(
                     Text(
                         text = whyLabel,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.DaylightColors.Ember
+                        color = com.example.ui.ds.PaletteB.AccentVioletLight
                     )
                 }
                 if (showWhyStep) {

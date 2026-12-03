@@ -1609,21 +1609,14 @@ private fun PodcastWorkflowQuestionStage(
                     val correct = optionIndex == question.correctIndex
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
+                        // Flat option rows inside the Hörweg card (no card in card, 3 Dec 2026, Instinct):
+                        // no fill or outline until answered; a divider separates the rows.
                         color = when {
-                            selectedAnswers[questionIndex] == null -> palette.elevatedSurface
+                            selectedAnswers[questionIndex] == null -> androidx.compose.ui.graphics.Color.Transparent
                             correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
                             chosen -> palette.warningRed.copy(alpha = 0.14f)
-                            else -> palette.elevatedSurface
+                            else -> androidx.compose.ui.graphics.Color.Transparent
                         },
-                        border = BorderStroke(
-                            1.dp,
-                            when {
-                                selectedAnswers[questionIndex] == null -> palette.borderStroke
-                                correct -> palette.tertiaryAccent
-                                chosen -> palette.warningRed
-                                else -> palette.borderStroke
-                            }
-                        ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
@@ -1646,12 +1639,15 @@ private fun PodcastWorkflowQuestionStage(
                                 }
                             }
                     ) {
-                        Text(
-                            text = option,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
-                        )
+                        Column {
+                            Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
+                            Text(
+                                text = option,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textPrimary,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp)
+                            )
+                        }
                     }
                 }
                 if (selectedAnswers[questionIndex] != null) {

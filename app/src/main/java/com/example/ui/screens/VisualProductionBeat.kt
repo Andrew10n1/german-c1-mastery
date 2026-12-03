@@ -350,7 +350,9 @@ internal fun renderVisualProductionBeat(
                 is WritingEvalUiState.Error -> {
                     Text(
                         writingEvalState.message,
-                        color = palette.warningRed,
+                        // 3 Dec 2026 (owner, colour board 4): session error text
+                        // reads neutral secondary instead of coral.
+                        color = palette.textSecondary,
                         // 28 Nov 2026 (worker A): bare over the stage
                         // backdrop; the opaque pill makes it 4.85:1 instead
                         // of 1.40:1 at the top of the stage (scrim 0.55).

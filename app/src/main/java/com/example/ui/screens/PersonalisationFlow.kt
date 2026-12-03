@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -84,7 +85,6 @@ import kotlin.math.roundToInt
  */
 data class DayLine(val time: String, val text: String, val kind: String)
 
-private const val STAGE_COUNT = 4
 
 /** "Ich arbeite in X, lese gern über Y und möchte Z klingen." Parts that are empty drop out. */
 fun personalSentence(fields: List<String>, interests: List<String>, style: String?): String? {
@@ -122,15 +122,31 @@ fun PersonalisationFlow(
     /** One-sentence result for the reveal, see [personalSentence]; null hides it. */
     sentence: String? = null,
     /** Quiet "Später" top right during opening, dial and mix; null hides it. */
-    onSkip: (() -> Unit)? = null
+    onSkip: (() -> Unit)? = null,
+    /** First-run setup shown between mix and reveal (3 Dec 2026, lane I); null skips it. */
+    setupContent: (@Composable (onDone: () -> Unit) -> Unit)? = null
 ) {
     val b = PaletteB
+    val revealStage = if (setupContent != null) 4 else 3
+    val stageCount = revealStage + 1
     var stage by rememberSaveable { mutableIntStateOf(0) }
     val chosen = options.filter { it.id in selected }
     val roomPhoto = chosen.firstOrNull()?.photo ?: openingPhoto
 
+    // B1 (3 Dec 2026, lane I): one camera for the whole first start. It pushes in a little with each
+    // stage and drifts sideways, so the stages read as one continuous move, not separate screens.
+    // Reduce-motion: no move.
+    val reduceMotion = rememberReduceMotion()
+    val camera = remember { Animatable(0f) }
+    LaunchedEffect(stage) { camera.animateTo(stage.toFloat(), tween(if (reduceMotion) 0 else 1400)) }
     Box(modifier.fillMaxSize().background(b.BgBase).testTag("flow_root")) {
         AnimatedContent(
+            modifier = Modifier.graphicsLayer {
+                val c = if (reduceMotion) 0f else camera.value
+                val z = 1f + 0.022f * c
+                scaleX = z; scaleY = z
+                translationX = -14f * c
+            },
             targetState = stage,
             transitionSpec = { fadeIn(tween(700)) togetherWith fadeOut(tween(700)) },
             label = "flow_stage"
@@ -149,10 +165,11 @@ fun PersonalisationFlow(
                     soundEnabled = soundEnabled
                 )
                 2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
+                3 -> if (setupContent != null) setupContent { stage = 4 } else FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
                 else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
             }
         }
-        if (onSkip != null && stage < 3) {
+        if (onSkip != null && stage < revealStage) {
             Text(
                 "SPÄTER", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f),
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 12.dp)
@@ -160,21 +177,10 @@ fun PersonalisationFlow(
                     .padding(horizontal = 12.dp, vertical = 14.dp).testTag("flow_skip")
             )
         }
-        // One progress line across all stages.
-        Row(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            repeat(STAGE_COUNT) { i ->
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .height(2.dp)
-                        .clip(RoundedCornerShape(1.dp))
-                        .background(if (i <= stage) b.TextPrimary else b.TextPrimary.copy(alpha = 0.25f))
-                )
-            }
-        }
+        // B2 (3 Dec 2026, lane I): one sound-wave line is the progress. It fills left to right with the
+        // stage, ripples while a stage is active and goes flat and calm on the reveal. Reduce-motion: a
+        // still line with no ripple.
+        FlowWave(stage = stage, stageCount = stageCount, modifier = Modifier.align(Alignment.TopCenter))
     }
 }
 
@@ -519,4 +525,39 @@ fun HeuteAndersSwitch(on: Boolean, onToggle: () -> Unit, modifier: Modifier = Mo
         Spacer(Modifier.width(10.dp))
         Text("HEUTE ANDERS", style = DaylightLabel, color = b.TextSecondary)
     }
+}
+
+@Composable
+private fun FlowWave(stage: Int, stageCount: Int, modifier: Modifier = Modifier) {
+    val b = PaletteB
+    val reduce = rememberReduceMotion()
+    val fill = remember { Animatable(0f) }
+    val target = (stage + 1f) / stageCount
+    LaunchedEffect(target) { fill.animateTo(target, tween(if (reduce) 0 else 900)) }
+    val phase by rememberInfiniteTransition(label = "wave")
+        .animateFloat(0f, 6.2832f, infiniteRepeatable(tween(2600, easing = LinearEasing)), label = "ph")
+    val calm = stage >= stageCount - 1
+    Box(
+        modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp).height(20.dp)
+            .drawBehind {
+                val w = size.width
+                val mid = size.height / 2f
+                val amp = if (calm || reduce) 0f else 7.dp.toPx()
+                val path = androidx.compose.ui.graphics.Path()
+                val steps = 90
+                for (k in 0..steps) {
+                    val x = w * k / steps
+                    // Envelope: strongest at the fill edge, fading back toward the start.
+                    val u = x / w
+                    val env = (1f - kotlin.math.abs(u - fill.value) * 3f).coerceIn(0.25f, 1f)
+                    val y = mid + amp * env * kotlin.math.sin(u * 22f - phase)
+                    if (k == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, b.TextPrimary.copy(alpha = 0.22f), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+                clipRect(right = w * fill.value) {
+                    drawPath(path, b.AccentVioletLight, style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                }
+            }
+            .testTag("flow_wave")
+    )
 }

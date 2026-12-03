@@ -474,12 +474,8 @@ fun SentenceSurgeryVisualCard(
             }
 
             // Before
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.warningRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.28f))
-            ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.before,
@@ -490,7 +486,6 @@ fun SentenceSurgeryVisualCard(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text("Diagnose: ${surgery.diagnosis}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                }
             }
 
             // Surgical Steps: tap a step to isolate exactly which spans it changes.
@@ -525,12 +520,8 @@ fun SentenceSurgeryVisualCard(
             }
 
             // After
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.tertiaryAccent.copy(alpha = 0.10f),
-                border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.4f))
-            ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(palette.borderStroke.copy(alpha = 0.6f)))
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.after,
@@ -539,7 +530,6 @@ fun SentenceSurgeryVisualCard(
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = palette.textPrimary
                     )
-                }
             }
 
             val usedRoles = (surgery.beforeSpans + surgery.afterSpans).map { it.role }.distinct()
@@ -556,18 +546,18 @@ fun SentenceSurgeryVisualCard(
 /**
  * Fixed muted role colors for the grammar legend; readable on the dark canvas.
  * A local semantic palette, not theme tokens: the roles' colours are fixed
- * identities (also reused by the visual-learning GrammarDiagrams), and the
- * PRAEDIKAT amber must not follow the "Dein Stil" accent swap. Keep local
- * and fixed; do not "tokenise" into primaryAccent etc. (28 Nov 2026,
- * completion run, worker A — reviewed, deliberately unchanged.)
+ * identities (also reused by the visual-learning GrammarDiagrams). 3 Dec 2026
+ * (owner approved, colour board 1): amber/yellow/coral/green are out; the set
+ * is now violet/blue/lavender/teal/white with no amber. Keep local and fixed;
+ * do not "tokenise" into primaryAccent etc.
  */
 fun grammarRoleColor(role: GrammarRole): Color = when (role) {
-    GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
-    GrammarRole.PRAEDIKAT -> Color(0xFFE8A33D)
-    GrammarRole.OBJEKT -> Color(0xFFFFB4A2)
-    GrammarRole.ANGABE -> Color(0xFF8FE3B0)
-    GrammarRole.KONNEKTOR -> Color(0xFFFFD479)
-    GrammarRole.NOMINALSTIL -> Color(0xFFD7B4FF)
+    GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)     // blue (unchanged)
+    GrammarRole.PRAEDIKAT -> Color(0xFF9D8CFF)   // violet (was amber E8A33D)
+    GrammarRole.OBJEKT -> Color(0xFF7FD8CE)      // teal (was coral FFB4A2)
+    GrammarRole.ANGABE -> Color(0xFFC9B8FF)      // lavender (was green 8FE3B0)
+    GrammarRole.KONNEKTOR -> Color(0xFFF2F3FF)   // white (was yellow FFD479)
+    GrammarRole.NOMINALSTIL -> Color(0xFFD7B4FF) // existing lavender (unchanged)
 }
 
 /** Colors each annotated role span's first occurrence inside the sentence. */

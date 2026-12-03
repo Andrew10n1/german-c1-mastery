@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -380,11 +381,24 @@ private fun Dial(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
+                // 3 Dec 2026 (Instinct, lane I; user 19:10): a soft dark pool under the label keeps the
+                // approved photo lens but makes the words readable on a bright facade.
+                Box(
+                    Modifier.fillMaxSize().background(
+                        Brush.radialGradient(
+                            0f to b.BgBase.copy(alpha = 0.72f),
+                            0.55f to b.BgBase.copy(alpha = 0.5f),
+                            1f to Color.Transparent
+                        )
+                    )
+                )
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 20.dp)) {
                     Crossfade(targetState = current.label, label = "objektiv_label") { label ->
                         Text(
                             label,
-                            style = daylightSerif(if (label.length > 14) 32.sp else 46.sp),
+                            style = daylightSerif(if (label.length > 14) 32.sp else 46.sp).copy(
+                                shadow = androidx.compose.ui.graphics.Shadow(b.BgBase.copy(alpha = 0.9f), Offset(0f, 2f), 14f)
+                            ),
                             color = b.TextPrimary,
                             textAlign = TextAlign.Center,
                             maxLines = 2
@@ -393,8 +407,11 @@ private fun Dial(
                     Spacer(Modifier.size(8.dp))
                     Text(
                         (if (on) "✓  " else "") + "$unitLabel ${idx + 1} von $n".uppercase(),
-                        style = DaylightLabel,
-                        color = if (on) b.AccentVioletLight else b.TextSecondary,
+                        style = DaylightLabel.copy(
+                            shadow = androidx.compose.ui.graphics.Shadow(b.BgBase.copy(alpha = 0.9f), Offset(0f, 1f), 8f)
+                        ),
+                        // Pale lavender on the dark pool (the violet on a bright photo was too weak).
+                        color = if (on) b.GlowLavender else b.TextPrimary,
                         textAlign = TextAlign.Center
                     )
                 }

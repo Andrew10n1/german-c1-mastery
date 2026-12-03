@@ -6,7 +6,7 @@
 
 - **[Current state, 3 Dec 2026](CURRENT-STATE-2026-12-03.md)**: what is on `main`, what is only on lane branches, how it was verified. Supersedes the 1 Dec snapshot below (3 Dec 2026, Instinct).
 - **[Open items, 3 Dec 2026](OPEN-ITEMS-2026-12-03.md)** and **[session log, 3 Dec 2026](changes/2026-12-03-session-log.md)**; [integration log](changes/2026-12-03-integration-log.md), [Lane L bug scan](changes/2026-12-03-lane-l-bug-scan.md), [foreign-key deferral](changes/2026-12-03-foreign-keys-deferred.md).
-- **[Design system (Tageslicht)](design/DAYLIGHT-DESIGN-SYSTEM.md)** and **[navigation map](ui/NAVIGATION-MAP.md)** describe `main` (headers corrected 3 Dec 2026).
+- **[Design](design/DESIGN.md)** and **[navigation map](ui/NAVIGATION-MAP.md)** describe `main` (headers corrected 3 Dec 2026).
 - The 30 Nov statement below that the app is "dark editorial with a warm paper reading surface" is historical; the redesign of 2 Dec replaced it with Tageslicht.
 
 ## Authoritative status as of 1 Dec 2026 (historical)
@@ -128,7 +128,6 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 - [Content audit](content/content-audit.md) — baseline inventory, findings, and limitations of the learning material (21 Nov 2026).
 - [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 core units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Historical: the bundle has since grown to 46 units; counts here describe the audit snapshot, not the current bundle.
 - [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
-- [Visual + daily session spec](design/visual-and-daily-session-spec.md) — consolidated «Ä» visual-design and daily-session specification with a requirement-by-requirement traceability map to the code, genuine gaps and waived items (added 25 Nov 2026).
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
 - [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
 - [Learner data flow](data/data-flow.md) — local storage, external services, backup, and deletion behavior.

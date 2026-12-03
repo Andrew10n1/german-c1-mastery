@@ -194,28 +194,34 @@ fun darkVibePalette(): VibePalette = VibePalette(
  */
 fun paperVibePalette(): VibePalette = VibePalette(
     isDark = false,
-    canvasBg = Color(0xFFF2F3FF),        // Editorial Paper — reading environments (§10)
-    cardSurface = Color(0xFFF2F3FF),     // Deeper paper (drawer, cards)
+    // Cream paper approved by the owner 3 Dec 2026 (was cool white F2F3FF).
+    canvasBg = Color(0xFFEEE9DF),        // Editorial Paper, cream — reading environments (§10)
+    cardSurface = Color(0xFFEEE9DF),     // Deeper paper (drawer, cards)
     elevatedSurface = Color(0xFFE6DABD), // Paper rail/track
     imprintStageBg = Color(0xFF0C0E10),  // Photo stage stays dark
     imprintStageSurface = Color(0xFF171A1D),
     imprintStageText = Color(0xFFF2F3FF),
     imprintStageSubtext = stageSilver,
     borderStroke = Color(0xFFD5C9AC),    // Paper hairline (decorative, 1.43:1)
-    primaryAccent = Color(0xFF7C5110),   // Print amber — 5.71:1 on Editorial Paper
-    onPrimaryAccent = Color(0xFFF2F3FF), // Editorial Paper on print amber — 5.71:1
+    // Violet replacements for the warm tokens (owner approved, colour board 5, 3 Dec 2026; was print amber 7C5110 / print gold 6B5412 / F5D9A8 / 147C5110).
+    // 3 Dec 2026 (Instinct, CI fix): the board values 6A4CE0 / 8B5CF6 failed
+    // ThemeContrastTest on paper (6A4CE0 4.09:1 and 8B5CF6 ~3.2:1 on the 0.10
+    // pill tint, AA is 4.5:1). Deepened to the nearest passing violets:
+    // 5C3BC8 (worst pair 5.14:1) and 6636D6 (worst pair 4.89:1).
+    primaryAccent = Color(0xFF5C3BC8),   // Deep violet on cream — 5.95:1
+    onPrimaryAccent = Color(0xFFEEE9DF), // Cream on deep violet — 5.95:1
     secondaryAccent = Color(0xFF5F584A), // Warm stone (dark mirrors this: secondary == textSecondary)
     onSecondaryAccent = Color(0xFFF2F3FF), // Editorial Paper on warm stone — 5.82:1
     tertiaryAccent = Color(0xFF37632B),  // Print green
-    goldAccent = Color(0xFF6B5412),      // Print gold
+    goldAccent = Color(0xFF6636D6),      // Accent violet — 5.29:1 on cream
     warningRed = Color(0xFFA02C22),      // Print red
     textPrimary = Color(0xFF0E1513),     // Deep ink
     textSecondary = Color(0xFF5F584A),   // Warm stone — 5.82:1 on Editorial Paper
     heroTintTop = Color(0x300E1116),
     heroTintBottom = Color(0xEC0E1116),
-    heroSecondaryAccent = Color(0xFFF5D9A8),
+    heroSecondaryAccent = Color(0xFFC9B8FF), // Light lavender on the dark stage
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x147C5110),     // Print amber glow, dialed low
+    ambientGlow = Color(0x147A5CFF),     // Violet glow, dialed low
     surfaceBorderRim = Color(0x40FFFFFF),
     dockSurface = Color(0xF2EDE3CC)
 )
