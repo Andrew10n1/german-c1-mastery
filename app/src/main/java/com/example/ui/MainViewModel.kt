@@ -1120,7 +1120,7 @@ class MainViewModel internal constructor(
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
-            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, emptySet(), false)
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, _contentInterests.value, false)
                 .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }

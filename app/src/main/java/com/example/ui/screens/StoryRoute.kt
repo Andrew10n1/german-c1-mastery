@@ -74,7 +74,8 @@ fun PublisherSourceStoryRoute(
     onWordTapped: (word: String, sentence: String, sourceTitle: String, sourceUrl: String) -> Unit,
     onSaveTappedWord: () -> Unit,
     onDismissWordSheet: () -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    interestTopics: Set<String> = emptySet()
 ) {
     val context = LocalContext.current.applicationContext
     var source by remember(resourceId) { mutableStateOf<SourceStoryPayload?>(null) }
@@ -89,7 +90,7 @@ fun PublisherSourceStoryRoute(
                 val resource = GermanLearningResourceDiscovery.curatedForExplore(context).firstOrNull { it.id == resourceId }
                     ?: LiveResourcePool.find(resourceId)
                     ?: GermanLearningResourceDiscovery.discoverForExplore(
-                        context = context, skillFocus = null, interestTopics = emptySet(), forceRefresh = false
+                        context = context, skillFocus = null, interestTopics = interestTopics, forceRefresh = false
                     ).getOrThrow().resources.also(LiveResourcePool::update).firstOrNull { it.id == resourceId }
                     ?: error("Die ausgewählte Publisher-Quelle ist nicht mehr verfügbar.")
                 val article = NativeArticleRepository.loadWithCache(
