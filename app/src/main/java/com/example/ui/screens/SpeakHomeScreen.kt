@@ -318,31 +318,21 @@ fun SpeakHomeScreen(
                             }
                         }
                         if (recording.audioUri != null) {
-                            IconButton(
+                            com.example.ui.ds.DsIconButton(
+                                imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
                                 onClick = { onToggleRecordingPlayback(recording) },
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .testTag("speak_recording_play_${recording.recordingId}")
-                            ) {
-                                Icon(
-                                    imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
-                                    contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
-                                    tint = com.example.ui.ds.PaletteB.AccentVioletLight
-                                )
-                            }
-                        }
-                        IconButton(
-                            onClick = { onDeleteRecording(recording.recordingId) },
-                            modifier = Modifier
-                                .size(48.dp)
-                                .testTag("speak_recording_delete_${recording.recordingId}")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Delete,
-                                contentDescription = "Aufnahme löschen",
-                                tint = palette.textSecondary
+                                tone = com.example.ui.ds.DsButtonTone.Text,
+                                tag = "speak_recording_play_${recording.recordingId}"
                             )
                         }
+                        com.example.ui.ds.DsIconButton(
+                            imageVector = Icons.Rounded.Delete,
+                            contentDescription = "Aufnahme löschen",
+                            onClick = { onDeleteRecording(recording.recordingId) },
+                            tone = com.example.ui.ds.DsButtonTone.Text,
+                            tag = "speak_recording_delete_${recording.recordingId}"
+                        )
                     }
                     Spacer(Modifier.height(DsSpace.xs))
                 }

@@ -771,46 +771,11 @@ fun DsGlowButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
-    val palette = LocalVibePalette.current
-    val accent = palette.accentFor(mood)
-    val haptic = LocalHapticFeedback.current
-    // 2 Dec 2026 daylight style: one cream pill with an ink label, everywhere. [accent] is
-    // kept only for the disabled-free contract of existing callers.
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
-    val interaction = remember { MutableInteractionSource() }
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .tactilePressScale(interactionSource = interaction)
-            .clip(shape)
-            // Motion comes from the press response, not a decorative gradient, glow or shimmer.
-            .background(if (enabled) DaylightColors.Cream else palette.elevatedSurface)
-            .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null) {
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                onClick()
-            }
-            .padding(vertical = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            val contentColor =
-                if (enabled) DaylightColors.Ink else palette.textSecondary
-            if (icon != null) {
-                ThemeIcon(icon = icon, size = 18.dp, tint = contentColor)
-            }
-            Text(
-                text = text,
-                style = DaylightButtonText,
-                color = contentColor,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
+    // 3 Dec 2026 (Instinct, lane L): the hero CTA renders the premium Palette B primary -
+    // violet/blue gradient, soft lavender glow, press dim + scale, real disabled state -
+    // shared with the whole DsButton family. [mood] stays accepted for existing callers;
+    // every mood now renders the one primary treatment (one loudest element per screen).
+    DsCta(text = text, onClick = onClick, modifier = modifier, tag = testTag, leadingIcon = icon, enabled = enabled)
 }
 
 /**

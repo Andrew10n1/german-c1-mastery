@@ -222,33 +222,23 @@ private fun VoiceInputControlsRow(
 
                 // Accept & Analyze Button
                 val hasText = speechController.finalTranscription.isNotBlank() || speechController.liveTranscription.isNotBlank()
-                Button(
+                com.example.ui.ds.DsButton(
+                    text = if (speechController.isListening) "Sprechen..." else "Antwort analysieren",
                     onClick = {
                         val text = speechController.finalTranscription.ifBlank { speechController.liveTranscription }
                         if (text.isNotBlank()) {
                             onTranscriptionAccepted(text)
                         }
                     },
+                    tone = com.example.ui.ds.DsButtonTone.Primary,
                     enabled = hasText && !speechController.isListening,
-                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(50.dp)
-                        .testTag("apply_transcription_btn")
-                ) {
-                    val fg = contentColorOnAccent(palette.primaryAccent)
-                    // Decorative icon: the "Antwort analysieren" label next
-                    // to it carries the meaning, so the icon stays
-                    // undescribed (28 Nov 2026, worker A).
-                    Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = if (speechController.isListening) "Sprechen..." else "Antwort analysieren",
-                        color = fg,
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
-                    )
-                }
+                    tag = "apply_transcription_btn",
+                    modifier = Modifier.weight(1f),
+                    leadingIcon = {
+                        // Decorative icon: the label carries the meaning (28 Nov 2026, worker A).
+                        Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, tint = com.example.ui.ds.PaletteB.TextPrimary, modifier = Modifier.size(18.dp))
+                    }
+                )
             }
 }
 

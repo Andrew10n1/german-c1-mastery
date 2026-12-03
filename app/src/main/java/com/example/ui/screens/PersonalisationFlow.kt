@@ -464,22 +464,9 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
 
 @Composable
 private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
-    val b = PaletteB
-    Box(
-        modifier
-            .heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(28.dp))
-            .background(b.PrimaryFill)
-            .clickable(role = Role.Button, onClick = onClick)
-            .testTag(tag),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text, fontFamily = InterDaylightFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
-            color = b.TextPrimary, textAlign = TextAlign.Center, maxLines = 2,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
-        )
-    }
+    // Lane L button system (3 Dec 2026, Instinct): the flow's buttons render the shared
+    // premium primary CTA; the call-site modifier (e.g. width 150dp for "Weiter") still wins.
+    com.example.ui.ds.DsCta(text = text, onClick = onClick, tag = tag, modifier = modifier)
 }
 
 /**

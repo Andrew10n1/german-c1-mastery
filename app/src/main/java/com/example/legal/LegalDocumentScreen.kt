@@ -189,7 +189,7 @@ fun CreditsDocumentScreen(onBack: () -> Unit) {
                 )
             }
         }
-        Button(onClick = onBack) { Text("Zurück") }
+        com.example.ui.ds.DsButton(text = "Zurück", onClick = onBack, tone = com.example.ui.ds.DsButtonTone.Secondary)
     }
 }
 
@@ -218,6 +218,6 @@ fun LegalDocumentScreen(documentId: String, onBack: () -> Unit) {
                 lineHeight = 26.sp
             )
         )
-        Button(onClick = onBack) { Text("Zurück") }
+        com.example.ui.ds.DsButton(text = "Zurück", onClick = onBack, tone = com.example.ui.ds.DsButtonTone.Secondary)
     }
 }

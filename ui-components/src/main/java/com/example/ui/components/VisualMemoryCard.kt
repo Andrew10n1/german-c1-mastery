@@ -134,16 +134,12 @@ fun VisualMemoryCard(
                 )
             }
             if (hasDetails) {
-                OutlinedButton(
+                com.example.ui.ds.DsButton(
+                    text = if (showMeaning) "Bedeutung ausblenden" else "Bedeutung & Hinweis zeigen",
                     onClick = { showMeaning = !showMeaning },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text(
-                        text = if (showMeaning) "Bedeutung ausblenden" else "Bedeutung & Hinweis zeigen",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                    tone = com.example.ui.ds.DsButtonTone.Secondary,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 if (showMeaning) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
@@ -186,29 +182,22 @@ fun VisualMemoryCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (onSpeak != null) {
-                    OutlinedButton(
+                    com.example.ui.ds.DsButton(
+                        text = "Anhören",
                         onClick = onSpeak,
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) {
-                        Text("Anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+                        tone = com.example.ui.ds.DsButtonTone.Secondary
+                    )
                 }
-                OutlinedButton(
+                com.example.ui.ds.DsButton(
+                    text = "Nochmal",
                     onClick = { onRate(1) },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text("Nochmal", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Button(
+                    tone = com.example.ui.ds.DsButtonTone.Secondary
+                )
+                com.example.ui.ds.DsButton(
+                    text = "Gewusst",
                     onClick = { onRate(3) },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent)
-                    ),
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text("Gewusst", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                    tone = com.example.ui.ds.DsButtonTone.Primary
+                )
             }
         }
     }
