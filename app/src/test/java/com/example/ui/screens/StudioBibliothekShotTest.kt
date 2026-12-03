@@ -8,7 +8,11 @@ import androidx.compose.ui.test.onNodeWithText
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.local.SavedWordSenseEntity
 import com.example.data.resource.GermanLearningResource
+import androidx.compose.ui.test.onNodeWithTag
 import com.example.data.resource.GermanResourceFormat
+import com.example.domain.model.C1ReadingPassage
+import com.example.domain.model.ReadingComprehensionTask
+import com.example.ui.components.WordLookupUiState
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -164,5 +168,47 @@ class StudioBibliothekShotTest : BeatShotTestBase() {
         }
         compose.onNodeWithText("die Miete").assertExists()
         shot("bibliothek_phone")
+    }
+
+    // Audit P5 (3 Dec 2026, Instinct, lane I): Lesesaal had no CI pixel evidence.
+    // Deterministic fixture (passagesOverride), same pattern as WorkerDVisualPassTest.
+    private val leseSaalePassage = C1ReadingPassage(
+        id = "lesesaal-passage-1",
+        domain = "WISSENSCHAFT",
+        title = "Studienzusammenfassung: Spracherwerb im Erwachsenenalter",
+        textType = "Studienzusammenfassung",
+        cefrLevel = "C1",
+        wordCount = 320,
+        source = "Kuratiert; nicht extern zertifiziert",
+        text = "Der Text ist die Lektion. Erwachsene lernen Sprachen anders als Kinder, " +
+            "doch die Forschung zeigt, dass intensives Lesen den Wortschatz am stärksten fördert.",
+        comprehensionTasks = listOf(
+            ReadingComprehensionTask(
+                type = "GLOBAL",
+                question = "Welche Rolle spielt intensives Lesen laut dem Text?",
+                options = listOf("Zentral", "Keine"),
+                correctIndex = 0,
+                explanation = "Der Text nennt intensives Lesen als stärksten Faktor."
+            )
+        )
+    )
+
+    @Test
+    fun leseSaalPhone() {
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    ReadingLibraryScreen(
+                        wordLookupState = WordLookupUiState.Idle,
+                        onSaveTappedWord = {},
+                        onDismissWordSheet = {},
+                        onWordTapped = { _, _, _, _ -> },
+                        passagesOverride = listOf(leseSaalePassage)
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("passage_card_lesesaal-passage-1").assertExists()
+        shot("lesesaal_phone")
     }
 }

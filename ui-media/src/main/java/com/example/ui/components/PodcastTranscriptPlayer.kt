@@ -861,6 +861,12 @@ fun PodcastPlayerCard(
                     // The waveform is the episode's shape (§3.4): prominent,
                     // labelled as the transcript sections it is — not a
                     // progress bar with decoration.
+                    // Audit P2 (3 Dec 2026, Instinct, lane I): with no transcript cues,
+                    // no waveform and no live samples the section drew one dot and an
+                    // empty bar at "-:--", which read as broken. Say so honestly until
+                    // metadata exists.
+                    val hasWaveformData = cueStartsMs.isNotEmpty() || cueWaveform.isNotEmpty() || liveSamples.isNotEmpty()
+                    if (hasWaveformData) {
                     Text(
                         text = "Wellenform · Transkript-Abschnitte",
                         style = MaterialTheme.typography.labelSmall,
@@ -880,6 +886,14 @@ fun PodcastPlayerCard(
                             )
                         } else null
                     )
+                    } else {
+                    Text(
+                        text = "Wellenform folgt beim Abspielen",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("podcast_waveform_pending")
+                    )
+                    }
                     Slider(
                         value = seekPositionMs.coerceIn(0f, durationMs.coerceAtLeast(0).toFloat()),
                         onValueChange = {

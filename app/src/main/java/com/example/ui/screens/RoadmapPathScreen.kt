@@ -52,6 +52,7 @@ import com.example.domain.model.PrioritizedRepoUnit
 import com.example.domain.model.RoadmapStageGroup
 import com.example.ui.components.pillarAccentColor
 import com.example.ui.components.pillarIcon
+import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsScreenHeader
@@ -70,7 +71,10 @@ fun RoadmapPathScreen(
     onStartCurrentUnit: () -> Unit,
     modifier: Modifier = Modifier,
     unitImageUrls: Map<String, String> = emptyMap(),
-    stageImageUrls: Map<Int, String> = emptyMap()
+    stageImageUrls: Map<Int, String> = emptyMap(),
+    // Audit M2 (3 Dec 2026, Instinct, lane I): back affordance, same DsBackAction
+    // row Coach/Sprechen/Üben already use.
+    onBack: () -> Unit = {}
 ) {
     val palette = LocalVibePalette.current
     // Reduced-motion feature removed 2 Dec 2026 (Instinct): full motion always.
@@ -91,6 +95,7 @@ fun RoadmapPathScreen(
     val currentIndex = orderedUnits.indexOfFirst { it.unit.id == currentUnitId }
 
     DsScreen(modifier = modifier.testTag("roadmap_tab_screen")) {
+        DsBackAction(text = "Zurück", onClick = onBack, testTag = "roadmap_back_btn")
         Box {
             Box(
                 modifier = Modifier

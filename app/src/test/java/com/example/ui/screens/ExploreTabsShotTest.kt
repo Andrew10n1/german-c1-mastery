@@ -99,9 +99,18 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // the same production branch: a credited source photo wins over the
         // domain hero fallback.
         val photoFile = java.io.File(context.cacheDir, "featured_test_photo.jpg")
+        // 3 Dec 2026 (Instinct, lane I, audit B3): the old fixture was an unpainted
+        // 8x8 bitmap; JPEG drops alpha, so the "photo" decoded as pure black and the
+        // CI render showed a black slab that read as a broken image pipeline. Paint a
+        // real scene so the render proves the loaded-photo branch, not the fixture.
+        val photoBitmap = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(photoBitmap).apply {
+            drawRect(0f, 0f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFC2506A.toInt() })
+            drawRect(0f, 48f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFFFA064.toInt() })
+            drawCircle(48f, 40f, 14f, android.graphics.Paint().apply { color = 0xFFFFF3E0.toInt() })
+        }
         java.io.FileOutputStream(photoFile).use { out ->
-            android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.ARGB_8888)
-                .compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
+            photoBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
         }
         val featured = res("publisher-photo", "Ein eigener Bildbericht", GermanResourceFormat.ARTICLE).copy(
             heroDomain = "SCIENCE_TECHNOLOGY",

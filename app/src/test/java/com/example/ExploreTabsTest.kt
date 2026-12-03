@@ -81,9 +81,10 @@ class ExploreTabsTest {
 
     @Test fun roadmapKeepsHeuteTabSelected() {
         // 30 Nov 2026 (flat navigation): coach, progress and roadmap are branches of
-        // Heute; the skill rooms belong to Studio.
+        // Heute; the skill rooms belong to Studio. Audit M4 (3 Dec 2026, Instinct,
+        // lane I): the coach assertion now matches the comment (was Studio).
         assertEquals("hub", com.example.dockRouteFor("roadmap"))
-        assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("coach"))
+        assertEquals("hub", com.example.dockRouteFor("coach"))
         assertEquals("hub", com.example.dockRouteFor("fortschritt"))
         assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("speak"))
         assertEquals("hub", com.example.dockRouteFor("hub"))

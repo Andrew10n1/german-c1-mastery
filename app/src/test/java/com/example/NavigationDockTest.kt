@@ -13,8 +13,9 @@ class NavigationDockTest {
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_FORTSCHRITT))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_AI_TRAINING))
-        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
-        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
+        // Audit M4 (3 Dec 2026, Instinct, lane I): Coach and Profil light Heute, their single parent.
+        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
+        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_SPEAK))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_EXAM))
         assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))
