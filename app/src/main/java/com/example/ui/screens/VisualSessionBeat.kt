@@ -904,16 +904,16 @@ internal fun renderVisualLessonBeat(
         fun pilotStageVideo() {
         val video = unit.video
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (video != null) {
-                    Text(video.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(video.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
                     Text("Aufgabe: ${video.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(
                         "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    DsGhostAction(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
+                    com.example.ui.ds.DsButton(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) }, tone = com.example.ui.ds.DsButtonTone.Secondary)
                 } else {
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
