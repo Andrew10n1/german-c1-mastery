@@ -44,7 +44,7 @@ fun DaylightEmptyVisual(
     kind: EmptyVisualKind,
     modifier: Modifier = Modifier,
     line: Color = DaylightColors.Ivory.copy(alpha = 0.38f),
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     Canvas(
         modifier = modifier
@@ -132,7 +132,7 @@ fun DaylightEmptyVisual(
 fun DaylightSplitBar(
     weights: List<Float>,
     modifier: Modifier = Modifier,
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     val total = weights.sum().takeIf { it > 0f } ?: return
     Row(
@@ -164,7 +164,7 @@ fun DaylightRadar(
     values: List<Float>,
     modifier: Modifier = Modifier,
     line: Color = DaylightColors.Ivory.copy(alpha = 0.28f),
-    accent: Color = DaylightColors.Ember,
+    accent: Color = PaletteB.AccentVioletLight,
 ) {
     if (values.size < 3) return
     Canvas(

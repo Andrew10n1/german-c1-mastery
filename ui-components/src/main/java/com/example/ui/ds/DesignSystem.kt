@@ -252,7 +252,7 @@ fun DsScreenHeader(
             Text(
                 text = kicker.uppercase(),
                 style = DsKickerStyle,
-                color = DaylightColors.Ember
+                color = PaletteB.AccentVioletLight
             )
             Text(
                 text = title,
@@ -341,10 +341,10 @@ fun DsCard(
             .background(
                 // Lane N: charcoal values shared with Lane I: card 1D1E22, elevated 26272C, border 3A3B40.
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color(0xFF26272C), Color(0xFF1D1E22))
+                    listOf(Color(0xFF1B1E47), Color(0xFF14173A))
                 )
             )
-            .border(BorderStroke(1.dp, Color(0xFF3A3B40)), shape)
+            .border(BorderStroke(1.dp, Color(0xFF2E3366)), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)
@@ -526,7 +526,7 @@ fun DsIconChip(
         ThemeIcon(
             icon = icon,
             size = size * 0.72f,
-            tint = if (mood == DsMood.PRIMARY) DaylightColors.Ember else accent
+            tint = if (mood == DsMood.PRIMARY) PaletteB.AccentVioletLight else accent
         )
     }
 }
