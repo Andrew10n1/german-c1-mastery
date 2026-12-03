@@ -36,7 +36,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import com.example.ui.ds.accentFor
 import com.example.domain.engine.CoachDebrief
 import com.example.domain.engine.CoachDebriefEngine
@@ -261,7 +260,9 @@ fun CoachDebriefScreen(
                 Text(
                     answerDe,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = palette.accentFor(DsMood.SUCCESS)
+                    // 3 Dec 2026, Instinct (lane A): gold/amber banned everywhere;
+                    // accentFor(SUCCESS) maps to Ember, so the confirmation reads violet.
+                    color = PaletteB.AccentVioletLight
                 )
                 DsButton(text = "Antwort ändern", tone = DsButtonTone.Secondary, modifier = Modifier.fillMaxWidth(), onClick = { answered = false })
             } else {
@@ -270,7 +271,7 @@ fun CoachDebriefScreen(
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
                     answered = true
                     onAccept()
-                }, mood = DsMood.SUCCESS)
+                }, mood = DsMood.PRIMARY)
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
                     // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
                     // now (owner decision via Main); weights keep them side by side.
@@ -399,8 +400,7 @@ private fun SkillArc(
             skillDe,
             style = MaterialTheme.typography.bodySmall,
             color = DaylightColors.Ivory.copy(alpha = 0.65f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            maxLines = 2,
             textAlign = TextAlign.Center
         )
     }
