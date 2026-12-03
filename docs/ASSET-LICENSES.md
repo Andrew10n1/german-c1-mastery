@@ -8,7 +8,7 @@
 ## Photographs (Pexels licence: free for commercial use, no attribution required)
 Licence text: https://www.pexels.com/license/
 No photograph shows a person. Source page pattern: https://www.pexels.com/photo/<id>/
-- daylight_hamburg.webp: Pexels photo 31414923 (Speicherstadt, Hamburg)
+- daylight_hamburg.webp: Pexels photo 31414923 (Speicherstadt, Hamburg), photographer Alina Chernii, https://www.pexels.com/photo/31414923/ (page read and image compared with the bundled file on 3 Dec 2026, Instinct; Pexels licence, no attribution required)
 - daylight_rothenburg.webp: Pexels photo 36634007 (Rothenburg ob der Tauber street)
 - daylight_rothenburg_gasse.webp: Pexels photo 35413376 (Rothenburg old town)
 - daylight_heidelberg.webp: Pexels photo 16760724 (Alte Brücke, Heidelberg, night)
