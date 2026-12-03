@@ -1,0 +1,1394 @@
+{
+  "version": 1,
+  "provenance": {
+    "created": "3 Dec 2026 (Lane O, Instinct)",
+    "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+  },
+  "speakingPrompts": [
+    {
+      "id": "fsp_auto_01",
+      "title": "Abweichung vorsichtig einordnen",
+      "targetSentence": "Es deutet einiges darauf hin, dass die späte Rekuperation mit der geänderten Schaltlogik zusammenhängt; beweisen können wir das erst nach dem Vergleichslauf.",
+      "targetSentenceInformell": "Es sieht ganz so aus, als hängt die späte Rekuperation mit der neuen Schaltlogik zusammen; sicher wissen wir es erst nach dem Vergleichslauf.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Vermutung in der Technikrunde äußern, ohne sie als gesicherte Erkenntnis erscheinen zu lassen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Rekuperation",
+          "ipa": "ʁekupeʁaˈtsi̯oːn",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf der vorletzten Silbe (-a-ti-on), das anfängliche R wird im Deutschen meist uvular gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Satz zweimal langsam nachsprechen, dann frei mit eigenem Fachbeispiel umbauen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_02",
+      "title": "Termindruck sachlich formulieren",
+      "targetSentence": "Ohne die Nachlieferung bis Mittwoch können wir die Musterfreigabe nicht halten; ich bitte daher um einen verbindlichen Zwischenstand bis morgen Abend.",
+      "targetSentenceInformell": "Wenn die Lieferung nicht bis Mittwoch da ist, kriegen wir die Musterfreigabe nicht mehr hin; gib mir bitte bis morgen Abend eine Rückmeldung mit verbindlichen Terminen.",
+      "category": "PRAGMATIK_AUFFORDERUNG",
+      "contextBrief": "Verbindlichkeit einfordern, ohne unfreundlich zu wirken.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "verbindlichen",
+          "ipa": "fɛɐ̯ˈbɪntlɪçən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach l ist der helle Ich-Laut, nicht das Ach-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst langsam, dann in normalem Tempo; danach den Termin und den Punkt frei austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_03",
+      "title": "Zusammenhang vorsichtig vermuten",
+      "targetSentence": "Es spricht einiges dafür, dass der erhöhte Verschleiß mit der geänderten Beschichtung zusammenhängt; gesichert ist das aber erst, wenn die Gegenprobe aus dem Labor vorliegt.",
+      "targetSentenceInformell": "Es sieht stark danach aus, dass der hohe Verschleiß an der neuen Beschichtung liegt; sicher wissen wir es aber erst, wenn die Gegenprobe aus dem Labor da ist.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Eine Vermutung äußern, ohne sie als Tatsache zu verkaufen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Beschichtung",
+          "ipa": "bəˈʃɪçtʊŋ",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Nach i klingt das ch hell wie in ‚ich‘, nicht dunkel wie in ‚Buch‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam sprechen, dann flüssiger; danach Verschleiß und Beschichtung durch eigene Wörter ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_04",
+      "title": "Verantwortung klar zuweisen",
+      "targetSentence": "Die Entscheidung für den Termin liegt beim Projektleiter; ich kann die technischen Konsequenzen darlegen, die Terminfreigabe selbst kann ich nicht erteilen.",
+      "targetSentenceInformell": "Über den Termin entscheidet der Projektleiter; ich kann dir die Konsequenzen technisch erklären, aber freigeben kann ich ihn nicht.",
+      "category": "PRAGMATIK_ABGRENZUNG",
+      "contextBrief": "Die eigenen Zuständigkeit von der anderer abgrenzen, ohne auszuweichen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Konsequenzen",
+          "ipa": "kɔnzəˈkvɛntsən",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚quen‘; das erste e ist kurz und unbetont."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst in Ruhe, dann zügiger; am Ende Projektleiter und Terminfreigabe durch passende eigene Rollen ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_05",
+      "title": "Bedingung im Konjunktiv formulieren",
+      "targetSentence": "Hätten wir den Fehler früher erkannt, wäre die Nacharbeit in der laufenden Serie geblieben; so müssen wir mit einem Rückruf im Feld rechnen.",
+      "targetSentenceInformell": "Hätten wir den Fehler früher gemerkt, hätten wir das noch in der Serie nacharbeiten können; so wird es wohl auf einen Rückruf hinauslaufen.",
+      "category": "KONJUNKTIV_IRREALIS",
+      "contextBrief": "Über eine verpasste Möglichkeit sprechen, ohne Vorwurf.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Rückruf",
+          "ipa": "ˈʁʏkˌʁuːf",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r wird hinten im Rachen gerollt oder gerieben, nicht mit der Zungenspitze."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Gesprächstempo; danach Fehler und Rückruf austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_06",
+      "title": "Ergebnis passivisch darstellen",
+      "targetSentence": "Nach der Prüfung wurden die betroffenen Chargen gesperrt; bis zur Freigabe wird der Versand gestoppt.",
+      "targetSentenceInformell": "Nach der Prüfung sind die betroffenen Chargen gesperrt worden; bis zur Freigabe geht nichts mehr raus.",
+      "category": "PASSIV_VARIANTEN",
+      "contextBrief": "Vorgänge beschreiben, ohne einen Handelnden zu benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Chargen",
+          "ipa": "ˈʃaʁɡn̩",
+          "focusArea": "Fremdwort-Aussprache",
+          "tipDe": "Ch am Wortanfang klingt hier wie sch, nicht wie das deutsche ch."
+        }
+      ],
+      "practiceInstructionDe": "Erst langsam, dann flüssiger; danach Chargen und Versand durch andere Fachwörter ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_07",
+      "title": "Empfehlung mit Begründung",
+      "targetSentence": "Ich empfehle, die Freigabe zu verschieben, weil die Messwerte noch zu stark streuen; eine Entscheidung auf dieser Datenlage wäre fahrlässig.",
+      "targetSentenceInformell": "Ich würde die Freigabe verschieben, weil die Messwerte noch zu sehr streuen; auf der Basis zu entscheiden wäre fahrlässig.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Eine Empfehlung aussprechen und sie sachlich begründen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "streuen",
+          "ipa": "ˈʃtʁɔɪ̯ən",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "str wird wie schtr gesprochen: ein Laut, nicht zwei."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann schneller; danach Freigabe und Messwerte austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_08",
+      "title": "Zugeständnis und Gegenargument",
+      "targetSentence": "Zwar ist die Umbauzeit spürbar, doch ohne die Nachrüstung riskieren wir Stillstände, die uns weit teurer zu stehen kämen.",
+      "targetSentenceInformell": "Klar, der Umbau kostet Zeit, aber ohne die Nachrüstung riskieren wir Stillstände, die uns viel teurer kommen würden.",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
+      "contextBrief": "Ein Zugeständnis machen und trotzdem am Standpunkt bleiben.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Stillstände",
+          "ipa": "ˈʃtɪlˌʃtɛndə",
+          "focusArea": "Doppeltes sch",
+          "tipDe": "Beide st werden zu scht; das Wort enthält die Verbindung zweimal."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann flüssiger; danach Umbau und Nachrüstung austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_09",
+      "title": "Folgerung aus Daten ziehen",
+      "targetSentence": "Aus den Werten der letzten drei Messreihen lässt sich schließen, dass das Problem temperaturabhängig ist; unter zwanzig Grad tritt es praktisch nicht auf.",
+      "targetSentenceInformell": "Aus den Werten der letzten drei Messreihen kann man schließen, dass das Problem temperaturabhängig ist; unter zwanzig Grad tritt es praktisch nie auf.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Eine Schlussfolgerung aus Messdaten formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "temperaturabhängig",
+          "ipa": "tɛmpəʁaˈtuːɐ̯ʔapˌhɛŋɪç",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor ab setzt man einen kleinen Stoß; die Wortteile laufen nicht ineinander."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Präsentationstempo; danach Temperatur und Grenzwert austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_10",
+      "title": "Nominalstil in der Dokumentation",
+      "targetSentence": "Die Einführung der neuen Prüfroutine führte zu einer deutlichen Verringerung der Durchlaufzeiten und einer spürbaren Entlastung der Endkontrolle.",
+      "targetSentenceInformell": "Mit der neuen Prüfroutine wurden die Durchlaufzeiten deutlich kürzer, und die Endkontrolle wurde spürbar entlastet.",
+      "category": "GRAMMATIK_NOMINALSTIL",
+      "contextBrief": "Einen Satz im nominalen Stil formulieren, wie in Berichten üblich.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Durchlaufzeiten",
+          "ipa": "ˈdʊɐ̯çˌlaʊfˌtsaɪ̯tn̩",
+          "focusArea": "Ich-Laut im Kompositum",
+          "tipDe": "In durch steckt der helle Ich-Laut; das Wort sonst ruhig in Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Den langen Satz in Sinnabschnitten sprechen, dann am Stück; danach Prüfroutine und Endkontrolle austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_11",
+      "title": "Kritik höflich vorbringen",
+      "targetSentence": "Ich möchte anmerken, dass die Protokolle der letzten Woche an einigen Stellen unvollständig waren; für die Freigabe brauchen wir die lückenlose Dokumentation.",
+      "targetSentenceInformell": "Ich muss mal anmerken, dass die Protokolle letzte Woche stellenweise unvollständig waren; für die Freigabe brauchen wir alles lückenlos.",
+      "category": "PRAGMATIK_KRITIK",
+      "contextBrief": "Kritik an der Arbeit anderer sachlich und höflich formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "unvollständig",
+          "ipa": "ˈʊnfɔlˌʃtɛndɪç",
+          "focusArea": "Vorsilbe un-",
+          "tipDe": "un wird betont und klar gesprochen; danach folgt das st als scht."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann freundlich bestimmt; danach Protokolle und Freigabe austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_12",
+      "title": "Prioritäten begründen",
+      "targetSentence": "An oberster Stelle steht für mich die Sicherheit der Anlage; erst wenn die Schutzfunktionen nachweislich greifen, kommen die Optimierungen an die Reihe.",
+      "targetSentenceInformell": "An erster Stelle steht für mich die Sicherheit der Anlage; erst wenn die Schutzfunktionen nachweislich funktionieren, sind die Optimierungen dran.",
+      "category": "REDEMITTEL_PRIORISIERUNG",
+      "contextBrief": "Eine Reihenfolge von Aufgaben festlegen und begründen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Schutzfunktionen",
+          "ipa": "ˈʃʊtsfʊŋkˌtsjoːnən",
+          "focusArea": "Kompositum",
+          "tipDe": "In Teilen sprechen: Schutz-funk-tionen; das ts sauber verbinden."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Anlage und Optimierungen austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_13",
+      "title": "Erklärung für Laien",
+      "targetSentence": "Vereinfacht gesagt funktioniert die Steuerung wie ein aufmerksamer Beifahrer: Sie erkennt Abweichungen früh, warnt und greift ein, bevor ein Schaden entsteht.",
+      "targetSentenceInformell": "Einfach gesagt ist die Steuerung wie ein aufmerksamer Beifahrer: Sie merkt früh, wenn was nicht stimmt, warnt und greift ein, bevor was kaputtgeht.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Einen technischen Vorgang ohne Fachsprache erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Steuerung",
+          "ipa": "ˈʃtɔɪ̯əʁʊŋ",
+          "focusArea": "Diphthong",
+          "tipDe": "eu wird als geschlossenes oi gesprochen, nicht als zwei getrennte Laute."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und anschaulich, dann natürlicher; danach Steuerung und Motor austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_14",
+      "title": "Rückfrage präzisieren",
+      "targetSentence": "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem um die Auswirkungen auf die Garantie; lassen Sie mich genau dazu Stellung nehmen.",
+      "targetSentenceInformell": "Wenn ich dich richtig verstehe, geht es dir vor allem um die Auswirkungen auf die Garantie; lass mich genau dazu was sagen.",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine Rückfrage nachfassen, um sie gezielt zu beantworten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Auswirkungen",
+          "ipa": "ˈaʊsˌvɪɐ̯kʊŋən",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r in wir wird im Rachen gebildet; das Wort ruhig in Teilen üben."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Gesprächston; danach Garantie durch ein anderes Thema ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_15",
+      "title": "Standpunkt zusammenfassen",
+      "targetSentence": "Zusammenfassend lässt sich sagen: Die Datenlage reicht für eine Teilantwort, für die endgültige Ursache brauchen wir die Auswertung der nächsten Messreihe.",
+      "targetSentenceInformell": "Um es kurz zu machen: Für eine Teilantwort reichen die Daten, aber für die endgültige Ursache brauchen wir die nächste Messreihe.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Eine Diskussion mit einer klaren Zusammenfassung schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Messreihe",
+          "ipa": "ˈmɛsˌʁaɪ̯ə",
+          "focusArea": "Wortfolge",
+          "tipDe": "Nach Mess folgt Reihe mit uvularem r; das Wort in zwei Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann als Abschluss einer Präsentation; danach Messreihe und Ursache austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_fball_01",
+      "title": "Rückstand ohne Panik einordnen",
+      "targetSentence": "Das 0:2 spiegelt den Spielverlauf nicht wider; solange wir die Ballverluste im Aufbau abstellen, liegt die Wende in unserer eigenen Hand.",
+      "targetSentenceInformell": "Das 0:2 spiegelt nicht, wie das Spiel läuft; wenn wir die Ballverluste im Aufbau abstellen, haben wir die Wende selbst in der Hand.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Der Mannschaft Zuversicht vermitteln, ohne die Lage zu beschönigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "spiegelt",
+          "ipa": "ˈʃpiːɡəlt",
+          "focusArea": "Vokalwechsel",
+          "tipDe": "Das ie wird lang gesprochen, das g bleibt weich wie in ‚liegen‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Ton einer Kabinenansprache; danach Rückstand und Ursache austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_02",
+      "title": "Kritik an der Schiedsrichterleistung dosieren",
+      "targetSentence": "Über die Szene darf man geteilter Meinung sein; ich bin es, und mehr dazu werde ich intern mit dem Gespann klären, nicht über die Presse.",
+      "targetSentenceInformell": "Über die Szene kann man unterschiedlicher Meinung sein; ich bin es, und mehr dazu kläre ich intern mit dem Gespann, nicht über die Presse.",
+      "category": "PRAGMATIK_ABWAECHUNG",
+      "contextBrief": "Eine klare Haltung zeigen, ohne angreifbar zu werden.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Gespann",
+          "ipa": "ɡəˈʃpan",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "sp am Wortanfang wird schp gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und bestimmt sprechen; danach Szene durch eine andere strittige Situation ersetzen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_03",
+      "title": "Formkrise eines Spielers benennen",
+      "targetSentence": "Deine Werte liegen seit vier Spielen unter deinem Standard, und genau deshalb spreche ich dich an, bevor sich daraus ein Muster entwickelt.",
+      "targetSentenceInformell": "Deine Werte sind seit vier Spielen unter deinem Standard, und genau deshalb spreche ich dich an, bevor daraus ein Muster wird.",
+      "category": "REDEMITTEL_ANSPRACHE",
+      "contextBrief": "Ein heikles Thema früh und wertschätzend ansprechen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Standard",
+          "ipa": "ˈʃtandaʁt",
+          "focusArea": "Fremdwort",
+          "tipDe": "Das a ist kurz, das r am Ende vokalisch."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst langsam, dann im Gesprächston; danach Werte und Zeitraum austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_04",
+      "title": "Belastung begründen",
+      "targetSentence": "Die Ermüdungsdaten lassen nur einen Schluss zu: Reduzieren wir den Umfang jetzt nicht, bezahlen wir das in zwei Wochen mit Ausfällen.",
+      "targetSentenceInformell": "Die Ermüdungsdaten lassen nur einen Schluss zu: Wenn wir jetzt nicht runtergehen, zahlen wir das in zwei Wochen mit Ausfällen.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Eine unbequeme Trainingsentscheidung mit Daten begründen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Ausfällen",
+          "ipa": "ˈaʊsˌfɛlən",
+          "focusArea": "Vokalanlaut",
+          "tipDe": "Das Wort beginnt mit einem glottalen Anlaut, die Silben sauber trennen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Zeitraum und Konsequenz austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_05",
+      "title": "Erwartungen an Eltern dämpfen",
+      "targetSentence": "Das Mittrainieren bei den Herren ist ein wichtiger Schritt für Ihren Sohn, aber noch kein Versprechen; seine Entwicklung braucht Zeit und Ruhe.",
+      "targetSentenceInformell": "Dass er bei den Herren mittrainiert, ist ein wichtiger Schritt für euren Sohn, aber noch kein Versprechen; seine Entwicklung braucht Zeit und Ruhe.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Anerkennung und realistische Einordnung verbinden.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Versprechen",
+          "ipa": "fɛɐ̯ˈʃpʁɛçən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Freundlich bestimmt sprechen; danach Schritt und Person austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_06",
+      "title": "Gegnermuster verdichten",
+      "targetSentence": "Ihr Spiel folgt drei Mustern: aggressives Gegenpressing, Umstellung auf die Dreierkette, Spiel über den linken Halbraum; auf jedes Muster haben wir eine Antwort vorbereitet.",
+      "targetSentenceInformell": "Ihr Spiel folgt drei Mustern: aggressives Gegenpressing, Umstellung auf die Dreierkette, Spiel über den linken Halbraum; auf jedes haben wir eine Antwort.",
+      "category": "GRAMMATIK_AUFZAEHLUNG",
+      "contextBrief": "Eine Analyse in wenigen, merkbaren Punkten zusammenfassen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Gegenpressing",
+          "ipa": "ˈɡeːɡn̩ˌpʁɛsɪŋ",
+          "focusArea": "Kompositum",
+          "tipDe": "Das Wort in zwei Teilen sprechen: Gegen-pressing; das ng am Ende bleibt ein Laut."
+        }
+      ],
+      "practiceInstructionDe": "Die Aufzählung mit kurzen Pausen sprechen; danach die Muster durch eigene ersetzen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_07",
+      "title": "Budget und Zielsetzung verknüpfen",
+      "targetSentence": "Mit dem vorliegenden Kostenrahmen sind zwei Verstärkungen finanzierbar; welche Zielsetzung damit haltbar ist, sage ich Ihnen ebenso ehrlich wie unverbindliche Wunschziele.",
+      "targetSentenceInformell": "Mit diesem Kostenrahmen sind zwei Verstärkungen drin; welche Zielsetzung damit haltbar ist, sage ich euch genauso ehrlich wie lockere Wunschziele.",
+      "category": "TRANSFER_SPORT_WIRTSCHAFT",
+      "contextBrief": "Sportliche Planung in wirtschaftliche Sprache übersetzen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Zielsetzung",
+          "ipa": "ˈtsiːlˌzɛtsʊŋ",
+          "focusArea": "Kompositum",
+          "tipDe": "ts wird als ein Laut gesprochen; das Wort in Teilen üben: Ziel-setzung."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Sitzungston; danach Anzahl und Rahmen austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_08",
+      "title": "Verantwortung nach einer Niederlage übernehmen",
+      "targetSentence": "Die taktische Anpassung kam zu spät, und das ist meine Verantwortung; die Mannschaft hat bis zum Schluss gearbeitet, daran lag es heute nicht.",
+      "targetSentenceInformell": "Die taktische Anpassung kam zu spät, und das geht auf mich; die Mannschaft hat bis zum Schluss gearbeitet, daran hat es heute nicht gelegen.",
+      "category": "REDEMITTEL_VERANTWORTUNG",
+      "contextBrief": "Eigenen Anteil benennen und die Mannschaft schützen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "taktische",
+          "ipa": "ˈtaktɪʃə",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "kt sauber verbinden, das zweite t nicht verschlucken."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ohne Hast sprechen; danach Entscheidung und Zeitpunkt austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_09",
+      "title": "Erwartung an die Gruppe formulieren",
+      "targetSentence": "Integration ist bei uns kein Nebenthema: Die Erfahrenen öffnen die Kabine, die Neuen treten ein, und beides sehe ich mir in den nächsten Wochen genau an.",
+      "targetSentenceInformell": "Integration ist bei uns kein Nebenthema: Die Erfahrenen öffnen die Kabine, die Neuen gehen rein, und beides schaue ich mir in den nächsten Wochen genau an.",
+      "category": "REDEMITTEL_ERWARTUNG",
+      "contextBrief": "Eine Verhaltenserwartung ohne Drohkulisse formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Nebenthema",
+          "ipa": "ˈneːbn̩ˌteːma",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf der ersten Silbe ‚ne‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann bestimmt; danach die beiden Gruppen austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_10",
+      "title": "Unmut der Mitglieder anerkennen",
+      "targetSentence": "Ihr Frust nach fünf Spielen ohne Sieg ist berechtigt, und ich nehme ihn ernst; zugleich bitte ich Sie, uns an den Punkten zu messen, die ich Ihnen heute nenne.",
+      "targetSentenceInformell": "Euer Frust nach fünf Spielen ohne Sieg ist berechtigt, und ich nehme ihn ernst; aber messt uns bitte an den Punkten, die ich euch heute nenne.",
+      "category": "PRAGMATIK_KRITIKANNAHME",
+      "contextBrief": "Kritik annehmen und zugleich einen Maßstab anbieten.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "berechtigt",
+          "ipa": "bəˈʁɛçtɪçt",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Zweimal der helle Ich-Laut; das Wort ruhig in Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und aufrecht sprechen; danach Anlass und Maßstab austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_11",
+      "title": "Leistungsfähigkeit und Belastbarkeit trennen",
+      "targetSentence": "Leistungsfähig ist er schon heute, belastbar für den Herren-Rhythmus noch nicht; genau deshalb staffeln wir seine Einsätze, statt ihn zu früh zu verbrennen.",
+      "targetSentenceInformell": "Leistungsfähig genug ist er schon heute, aber den Herren-Rhythmus hält er noch nicht durch; genau deshalb staffeln wir seine Einsätze, statt ihn zu früh zu verbrennen.",
+      "category": "REDEMITTEL_UNTERSCHEIDUNG",
+      "contextBrief": "Eine zentrale fachliche Unterscheidung prägnant formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Leistungsfähig",
+          "ipa": "ˈlaɪ̯stʊŋsˌfɛːɪç",
+          "focusArea": "Langes Wort",
+          "tipDe": "In Teilen sprechen: Leis-tungs-fä-hig; das ä lang, das g am Ende wie ch."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann pointiert; danach Spieler und Kontext austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_12",
+      "title": "Falsche Annahme eingestehen",
+      "targetSentence": "Wir sind davon ausgegangen, dass der Kader die Doppelbelastung trägt; das war eine Fehleinschätzung, und sie beginnt bei mir.",
+      "targetSentenceInformell": "Wir sind davon ausgegangen, dass der Kader die Doppelbelastung packt; das war eine Fehleinschätzung, und die fängt bei mir an.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Einen eigenen Fehler ohne Abschwächung benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Fehleinschätzung",
+          "ipa": "ˈfeːlˌʔaɪ̯nˌʃɛtsʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor ein setzt ein kleiner Stoß; die Wortteile laufen nicht ineinander."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und klar sprechen; danach Annahme und Bereich austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_13",
+      "title": "Taktik für Zuhörende ohne Fachsprache erklären",
+      "targetSentence": "Vereinfacht gesagt wollen wir den Gegner dort laufen lassen, wo er uns nicht wehtut, und die Räume bespielen, die er dafür freigibt.",
+      "targetSentenceInformell": "Einfach gesagt lassen wir den Gegner dahin laufen, wo er uns nicht wehtut, und können die Räume bespielen, die er dafür freigibt.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Ein taktisches Prinzip allgemeinverständlich erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "bespielen",
+          "ipa": "bəˈʃpiːlən",
+          "focusArea": "Vorsilbe be-",
+          "tipDe": "Die Vorsilbe be wird unbetont und schnell gesprochen, die Betonung liegt auf ‚spie‘."
+        }
+      ],
+      "practiceInstructionDe": "Anschaulich und langsam sprechen; danach das Prinzip austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_fball_14",
+      "title": "Nachfrage präzisieren",
+      "targetSentence": "Wenn ich Sie richtig verstehe, geht es Ihnen weniger um die Ergebnisse als um die erkennbare Entwicklung; lassen Sie mich genau dazu Stellung nehmen.",
+      "targetSentenceInformell": "Wenn ich euch richtig verstehe, geht es euch weniger um die Ergebnisse als um die sichtbare Entwicklung; lasst mich dazu meine Stellung klar sagen.",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine kritische Frage nachfassen, um sie gezielt zu beantworten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Stellung",
+          "ipa": "ˈʃtɛlʊŋ",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "st wird scht gesprochen; das e kurz."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Diskussionston; danach Thema austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_fball_15",
+      "title": "Saisonanalyse zusammenfassen",
+      "targetSentence": "Zusammenfassend: Das Ziel haben wir verfehlt, die Ursachen liegen teils bei uns, teils in den Umständen, und die drei Ableitungen daraus sind die Grundlage der neuen Vorbereitung.",
+      "targetSentenceInformell": "Kurz gesagt: Das Ziel haben wir verpasst, die Gründe liegen teils bei uns, teils an den Umständen, und die drei Ableitungen daraus sind die Basis für die neue Vorbereitung.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Eine lange Analyse mit einer klaren Zusammenfassung schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Ableitungen",
+          "ipa": "ˈʔapˌlaɪ̯tʊŋən",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Als Abschluss einer Besprechung sprechen; danach Ziel und Anzahl austauschen.",
+      "tags": [
+        "FOOTBALL_COACHING",
+        "Sport"
+      ]
+    },
+    {
+      "id": "fsp_med_01",
+      "title": "Befund ohne Fachjargon erklären",
+      "targetSentence": "Ihre Blutwerte zeigen, dass die Nieren im Moment etwas schwächer arbeiten; das ist behandelbar, und wir passen die Medikamente entsprechend an.",
+      "targetSentenceInformell": "Deine Blutwerte zeigen, dass die Nieren gerade etwas schwächer arbeiten; das kriegen wir in den Griff, und wir passen die Medikamente an.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Einen Befund verständlich und beruhigend erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Medikamente",
+          "ipa": "medikaˈmɛntə",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚men‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und ruhig sprechen; danach Befund und Maßnahme austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_02",
+      "title": "Risiko mit Größenordnung benennen",
+      "targetSentence": "Ernsthafte Komplikationen sind bei diesem Eingriff sehr selten, etwa ein Fall von tausend; aufgeklärt werden muss ich Sie trotzdem, damit Ihre Einwilligung informiert ist.",
+      "targetSentenceInformell": "Ernsthafte Komplikationen gibt es bei diesem Eingriff sehr selten, ungefähr einmal bei tausend; aufklären muss ich dich trotzdem, damit deine Einwilligung informiert ist.",
+      "category": "PRAGMATIK_AUFKLAERUNG",
+      "contextBrief": "Ein Risiko ehrlich und proportional benennen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Einwilligung",
+          "ipa": "ˈʔaɪ̯nˌvɪlɪɡʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem Ei."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und ruhig sprechen; danach Eingriff und Größenordnung austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_03",
+      "title": "Übergabe strukturieren",
+      "targetSentence": "Aufnahmegrund war Brustschmerz, das Troponin ist leicht erhöht, das EKG unauffällig; zu erledigen sind die Vitalwerte um zweiundzwanzig Uhr und die Kontrolle um sechs.",
+      "targetSentenceInformell": "Aufnahmegrund war Brustschmerz, Troponin ist leicht erhöht, EKG unauffällig; anstehen tun die Vitalwerte um zehn und die Kontrolle um sechs.",
+      "category": "GRAMMATIK_STRUKTUR",
+      "contextBrief": "Eine Übergabe in festem Schema und knappen Sätzen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Troponin",
+          "ipa": "tʁopoˈniːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf der letzten Silbe ‚nin‘."
+        }
+      ],
+      "practiceInstructionDe": "In Sinnabschnitten sprechen; danach Werte und Zeiten austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_04",
+      "title": "Pflicht als Grenze formulieren",
+      "targetSentence": "Die lückenlose Dokumentation ist keine Frage der Gründlichkeit, sondern eine verbindliche Pflicht; sie schützt die Patienten und sie schützt Sie.",
+      "targetSentenceInformell": "Lückenlose Dokumentation ist keine Frage von Gründlichkeit, sondern eine feste Pflicht; sie schützt die Patienten und sie schützt dich.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine berufliche Pflicht klar und ohne Aggression benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "lückenlose",
+          "ipa": "ˈlʏkn̩ˌloːzə",
+          "focusArea": "Umlaut",
+          "tipDe": "Das ü wird mit gerundeten Lippen gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und bestimmt sprechen; danach Pflicht und Personenkreis austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_05",
+      "title": "Nutzen gegen Risiko abwägen",
+      "targetSentence": "Das Operationsrisiko übersteigt in ihrem Zustand den zu erwartenden Gewinn; solange die konservative Therapie die Lebensqualität sichert, ist sie der richtige Weg.",
+      "targetSentenceInformell": "Das Operationsrisiko übersteigt in ihrem Zustand den zu erwartenden Gewinn; solange die konservative Therapie die Lebensqualität hält, ist sie der richtige Weg.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Eine Abwägung prägnant formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "übersteigt",
+          "ipa": "ˌyːbɐˈʃtaɪ̯ɡt",
+          "focusArea": "Langes Wort",
+          "tipDe": "Die Betonung liegt auf ‚stei‘; das ü lang sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann in der Tonlage einer Fallbesprechung; danach Optionen austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_06",
+      "title": "Ärger ernst nehmen",
+      "targetSentence": "Ich verstehe, dass das Warten mit einer kranken Mutter zermürbend ist, und ich nehme Ihren Ärger ernst; lassen Sie mich jetzt konkret nachsehen, wo sie steht.",
+      "targetSentenceInformell": "Ich verstehe, dass das Warten mit einer kranken Mutter zermürbend ist, und ich nehme deinen Ärger ernst; lass mich jetzt konkret nachschauen, wo sie steht.",
+      "category": "PRAGMATIK_DEESKALATION",
+      "contextBrief": "Eine aufgebrachte Person beruhigen, ohne sie abzuwimmeln.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "zermürbend",
+          "ipa": "tsɛɐ̯ˈmʏʁbn̩t",
+          "focusArea": "Uvulares R",
+          "tipDe": "Beide r werden im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und freundlich sprechen; danach Anlass und nächsten Schritt austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_07",
+      "title": "Verständnis rückversichern",
+      "targetSentence": "Ich möchte sichergehen, dass ich es verständlich erklärt habe: Können Sie mir in eigenen Worten sagen, was morgen passiert und warum?",
+      "targetSentenceInformell": "Ich will sichergehen, dass ich es verständlich erklärt habe: Kannst du mir in eigenen Worten sagen, was morgen passiert und warum?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Das Verständnis des Gegenübers aktiv prüfen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "sichergehen",
+          "ipa": "ˈzɪçɐˌɡeːən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach i ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Freundlich und offen sprechen; danach Inhalt der Rückfrage austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_08",
+      "title": "Unsicherheit ehrlich benennen",
+      "targetSentence": "Ob dieser Befund bedeutsam wird, kann ich heute noch nicht sicher sagen; die Kontrolle in einer Woche gibt uns die Antwort, und bis dahin beobachten wir gezielt.",
+      "targetSentenceInformell": "Ob dieser Befund bedeutsam wird, kann ich heute noch nicht sicher sagen; die Kontrolle in einer Woche gibt uns die Antwort, und bis dahin schauen wir gezielt hin.",
+      "category": "PRAGMATIK_UNSICHERHEIT",
+      "contextBrief": "Offene diagnostische Fragen ehrlich und handlungsorientiert formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "bedeutsam",
+          "ipa": "bəˈdɔɪ̯tzaːm",
+          "focusArea": "Diphthong",
+          "tipDe": "eu wird als geschlossenes oi gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und sicher sprechen; danach Zeitraum und Kontrolle austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_01",
+      "title": "Rechtliche Lage laienverständlich skizzieren",
+      "targetSentence": "Vereinfacht gesagt hängt Ihr Fall an zwei Fragen: ob der Anspruch besteht und ob wir ihn beweisen können; die erste Frage beantworte ich mit ja, bei der zweiten müssen wir arbeiten.",
+      "targetSentenceInformell": "Einfach gesagt hängt dein Fall an zwei Fragen: ob der Anspruch besteht und ob wir ihn beweisen können; die erste kann ich mit ja beantworten, an der zweiten müssen wir arbeiten.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Eine juristische Zwei-Fragen-Struktur verständlich machen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Anspruch",
+          "ipa": "ˈʔanˌʃpʁʊx",
+          "focusArea": "Ach-Laut",
+          "tipDe": "Das ch nach u ist der dunkle Ach-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und strukturiert sprechen; danach die beiden Fragen austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_02",
+      "title": "Erfolgsaussichten ehrlich einordnen",
+      "targetSentence": "Eine seriöse Prognose kann Ihnen heute niemand geben; was ich Ihnen geben kann, ist eine ehrliche Einschätzung der Beweislage und ein Plan, wie wir sie verbessern.",
+      "targetSentenceInformell": "Eine seriöse Prognose kann dir heute niemand geben; was ich dir geben kann, ist eine ehrliche Einschätzung der Beweislage und ein Plan, wie wir sie besser machen.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Erwartungen steuern, ohne den Mandanten zu verlieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "seriöse",
+          "ipa": "zeˈʁi̯øːzə",
+          "focusArea": "Vokallänge",
+          "tipDe": "Das ö ist lang und rund."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Prognose und Plan austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_03",
+      "title": "Klauselwirkung benennen",
+      "targetSentence": "So wie die Klausel formuliert ist, haftet mein Mandant auch für Schäden aus Ihrem Verantwortungsbereich; das ist kein Verhandlungspunkt, sondern ein Grundsatz, den wir nicht aufgeben.",
+      "targetSentenceInformell": "So wie die Klausel formuliert ist, haftet mein Mandant auch für Schäden aus eurem Verantwortungsbereich; das ist kein Verhandlungspunkt, sondern ein Grundsatz, den wir nicht aufgeben.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine Grenze in der Verhandlung klar und sachlich ziehen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Verantwortungsbereich",
+          "ipa": "fɛɐ̯ˈʔantvɔʁtʊŋsbəˌʁaɪ̯ç",
+          "focusArea": "Kompositum",
+          "tipDe": "In Teilen sprechen: Ver-ant-wor-tungs-be-reich."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und bestimmt sprechen; danach Klausel und Grundsatz austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_04",
+      "title": "Strategie mit Szenarien begründen",
+      "targetSentence": "Die Teilklage begrenzt das Risiko und prüft unsere Argumentation; läuft sie gut, erweitern wir, läuft sie schlecht, haben wir ein volles Verfahren gespart.",
+      "targetSentenceInformell": "Die Teilklage begrenzt das Risiko und testet unsere Argumentation; läuft sie gut, erweitern wir, läuft sie schlecht, haben wir uns ein volles Verfahren gespart.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Eine Strategie über ihre Szenarien erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Argumentation",
+          "ipa": "ʔaʁɡumɛntaˈtsjoːn",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "In zwei Szenarien sprechen; danach Strategie und Risiken austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_05",
+      "title": "Gemeinsames Interesse eröffnen",
+      "targetSentence": "Beide Seiten fürchten das Urteil, und beide zahlen für jeden weiteren Monat des Streits; genau daraus wächst die Chance, die Sache an den Interessen zu lösen.",
+      "targetSentenceInformell": "Beide Seiten fürchten das Urteil, und beide zahlen für jeden weiteren Monat Streit; genau daraus wächst die Chance, das Ganze an den Interessen zu lösen.",
+      "category": "REDEMITTEL_EROEFFNUNG",
+      "contextBrief": "Ein Vergleichsgespräch über das Gemeinsame eröffnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Interessen",
+          "ipa": "ɪntəˈʁɛsn̩",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚res‘."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und einladend sprechen; danach die Interessen austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_06",
+      "title": "Kosten transparent machen",
+      "targetSentence": "Die Rechnung folgt aus dem Gegenstandswert und dem Schriftverkehr, und ich gehe gern jede Position mit Ihnen durch, damit keine Zahl unerklärt bleibt.",
+      "targetSentenceInformell": "Die Rechnung kommt aus dem Gegenstandswert und dem Schriftverkehr, und ich gehe gern jede Position mit dir durch, damit keine Zahl unerklärt bleibt.",
+      "category": "PRAGMATIK_TRANSPARENZ",
+      "contextBrief": "Eine Rechnung nachvollziehbar erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Gegenstandswert",
+          "ipa": "ˈɡeːɡn̩ʃtantsˌveːɐ̯t",
+          "focusArea": "Kompositum",
+          "tipDe": "Das Wort in Teilen sprechen: Gegen-stands-wert."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und offen sprechen; danach Positionen austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_07",
+      "title": "Feedback mit Anerkennung beginnen",
+      "targetSentence": "Die Substanz Ihres Entwurfs ist stark; was ihn noch überzeugender macht, ist eine durchgezogene Subsumtion, und genau daran arbeiten wir jetzt gemeinsam.",
+      "targetSentenceInformell": "Die Substanz deines Entwurfs ist stark; was ihn noch überzeugender macht, ist eine durchgezogene Subsumtion, und genau daran arbeiten wir jetzt gemeinsam.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Feedback geben, das anerkennt und zugleich klar führt.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Subsumtion",
+          "ipa": "zʊzʊmpˈtsjoːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "Wertschätzend und konkret sprechen; danach Schwäche und Arbeitsauftrag austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_08",
+      "title": "Ton der Gegenseite sachlich kontern",
+      "targetSentence": "Auf scharfe Worte antworten wir nicht mit scharfen Worten, sondern mit der Aktenlage; die spricht für sich, und das Gericht wird sie lesen.",
+      "targetSentenceInformell": "Auf scharfe Worte antworten wir nicht mit scharfen Worten, sondern mit der Aktenlage; die spricht für sich, und das Gericht liest sie.",
+      "category": "REDEMITTEL_DEESKALATION",
+      "contextBrief": "Polemik mit Sachlichkeit begegnen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Aktenlage",
+          "ipa": "ˈʔaktn̩ˌlaːɡə",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Gelassen und bestimmt sprechen; danach Mittel und Adressat austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_01",
+      "title": "Ausfall ohne Schuldzuweisung einordnen",
+      "targetSentence": "Ein Mensch hat einen Fehler gemacht, und ein System hat ihn durchgelassen; beides gehört auf den Tisch, und die Maßnahmen richten sich an das System.",
+      "targetSentenceInformell": "Ein Mensch hat einen Fehler gemacht, und ein System hat ihn durchgelassen; beides gehört auf den Tisch, und die Maßnahmen zielen aufs System.",
+      "category": "REDEMITTEL_EINORDNUNG",
+      "contextBrief": "Einen Vorfall sachlich und ohne Anklage einordnen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Maßnahmen",
+          "ipa": "ˈmaːsˌnaːmən",
+          "focusArea": "Eszett",
+          "tipDe": "Das ß steht nach langem a und wird wie ein scharfes s gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und sachlich sprechen; danach Vorfall und Maßnahmen austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_02",
+      "title": "Fehleinschätzung eingestehen",
+      "targetSentence": "Wir haben den Aufwand der Integration unterschätzt, und das ist meine Verantwortung; was jetzt zählt, ist, die offenen Funktionen gegen Ihre Termine richtig zu priorisieren.",
+      "targetSentenceInformell": "Wir haben den Aufwand der Integration unterschätzt, und das geht auf mich; was jetzt zählt, ist, die offenen Funktionen gegen eure Termine richtig zu priorisieren.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Verantwortung übernehmen und zur Lösung überleiten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Integration",
+          "ipa": "ɪntəɡʁaˈtsjoːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ohne Hast sprechen; danach Aufgabe und Termin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_03",
+      "title": "Empfehlung mit Erfahrungswerten",
+      "targetSentence": "Zwei frühere Rewrite-Versuche sind am Parallelbetrieb gescheitert; ich empfehle daher die schrittweise Modernisierung, beginnend mit der Schnittstelle, die uns heute am meisten kostet.",
+      "targetSentenceInformell": "Zwei frühere Rewrite-Versuche sind am Parallelbetrieb gescheitert; ich empfehle deshalb die schrittweise Modernisierung, angefangen bei der Schnittstelle, die uns heute am meisten kostet.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Eine Empfehlung mit Erfahrung statt mit Meinung begründen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Schnittstelle",
+          "ipa": "ˈʃnɪtˌʃtɛlə",
+          "focusArea": "Doppeltes scht",
+          "tipDe": "Beide st-Verbindungen werden zu scht."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Erfahrung und ersten Schritt austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_04",
+      "title": "Rückfrage alltagsnah stellen",
+      "targetSentence": "Zeigen Sie mir einen typischen Tag: Welcher Klickweg nervt am meisten, und wie sollte er sich anfühlen, wenn wir fertig sind?",
+      "targetSentenceInformell": "Zeig mir einen typischen Tag: Welcher Klickweg nervt am meisten, und wie soll er sich anfühlen, wenn wir fertig sind?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine Rückfrage so stellen, dass der Kunde sie beantworten kann.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Klickweg",
+          "ipa": "ˈklɪkˌveːk",
+          "focusArea": "Kompositum",
+          "tipDe": "Das ck kurz und knackig sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Neugierig und offen sprechen; danach Vorgang und Zielbild austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_05",
+      "title": "Muster hinter dem Konflikt benennen",
+      "targetSentence": "Beide Beschwerden beschreiben dasselbe Muster: Das Testen beginnt zu spät im Sprint; genau das ändern wir, nicht die Menschen.",
+      "targetSentenceInformell": "Beide Beschwerden beschreiben dasselbe Muster: Das Testen fängt zu spät im Sprint an; genau das ändern wir, nicht die Leute.",
+      "category": "REDEMITTEL_MUSTER",
+      "contextBrief": "Von Positionen zum gemeinsamen Muster überleiten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Muster",
+          "ipa": "ˈmʊstɐ",
+          "focusArea": "Kurzer Vokal",
+          "tipDe": "Das u ist kurz, das r am Ende vokalisch."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und moderierend sprechen; danach Muster und Vereinbarung austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_06",
+      "title": "Wissen jenseits des Codes benennen",
+      "targetSentence": "Im Code steht, was das System tut; nicht darin steht, warum es so wurde, welche Absprachen mit dem Kunden gelten und welche Stelle beim Anfassen bricht.",
+      "targetSentenceInformell": "Im Code steht, was das System tut; nicht drin steht, warum es so wurde, welche Absprachen mit dem Kunden gelten und welche Stelle beim Anfassen bricht.",
+      "category": "REDEMITTEL_ABGRENZUNG",
+      "contextBrief": "Implizites Wissen sichtbar machen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Absprachen",
+          "ipa": "ˈʔapˌʃpʁaxn̩",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und deutlich sprechen; danach Wissensarten austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_07",
+      "title": "Verbindlichkeit ohne falsche Zusage",
+      "targetSentence": "Ich höre, dass Ihre Kampagne auf diese Funktion angewiesen ist; versprechen kann ich erst nach der Planung am Montag, prüfen werde ich es bis dahin mit oberster Priorität.",
+      "targetSentenceInformell": "Ich höre, dass eure Kampagne auf diese Funktion angewiesen ist; versprechen kann ich erst nach der Planung am Montag, aber ich prüfe es bis dahin mit oberster Priorität.",
+      "category": "PRAGMATIK_VERBINDLICHKEIT",
+      "contextBrief": "Druck annehmen, ohne eine unhaltbare Zusage zu machen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "angewiesen",
+          "ipa": "ˈʔanɡəˌviːzn̩",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Verbindlich und ruhig sprechen; danach Anlass und Prüftermin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_08",
+      "title": "Status knapp zusammenfassen",
+      "targetSentence": "Zusammenfassend: Zwei Funktionen sind live, zwei hängen an der Integration, und am Montag entscheiden wir gemeinsam, in welcher Reihenfolge sie folgen.",
+      "targetSentenceInformell": "Kurz gesagt: Zwei Funktionen sind live, zwei hängen an der Integration, und am Montag entscheiden wir gemeinsam, in welcher Reihenfolge sie kommen.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Einen komplexen Stand in einem Satz schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Reihenfolge",
+          "ipa": "ˈʁaɪ̯ənˌfɔlɡə",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r wird im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Als Abschluss eines Reviews sprechen; danach Zahlen und Termin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_edu_01",
+      "title": "Beobachtung ohne Diagnose teilen",
+      "targetSentence": "Ich beobachte seit den Herbstferien drei Veränderungen, und ich will sie Ihnen schildern, ohne eine Erklärung vorwegzunehmen; Ihre Sicht von zu Hause fehlt mir dazu.",
+      "targetSentenceInformell": "Ich beobachte seit den Herbstferien drei Veränderungen, und ich will sie euch schildern, ohne eine Erklärung vorwegzunehmen; eure Sicht von zu Hause fehlt mir dazu.",
+      "category": "REDEMITTEL_BEOBACHTUNG",
+      "contextBrief": "Beobachtungen offen teilen, ohne zu diagnostizieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "vorwegzunehmen",
+          "ipa": "foːɐ̯ˈveːkˌneːmən",
+          "focusArea": "Vorsilben",
+          "tipDe": "Das Wort in Teilen sprechen: vor-weg-zu-nehmen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und offen sprechen; danach Beobachtungen und Zeitraum austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_02",
+      "title": "Grenze mit Wirkung benennen",
+      "targetSentence": "Die Bemerkung am Dienstag hat eine Mitschülerin verletzt, und genau dort liegt meine Grenze; über Arbeitsweise können wir verhandeln, über Respekt nicht.",
+      "targetSentenceInformell": "Die Bemerkung am Dienstag hat eine Mitschülerin verletzt, und genau da liegt meine Grenze; über Arbeitsweise können wir verhandeln, über Respekt nicht.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine Grenze klar setzen, ohne die Beziehung zu beschädigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "verhandeln",
+          "ipa": "fɛɐ̯ˈhandln̩",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚han‘."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Vorfall und Grenze austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_03",
+      "title": "Bedenken als berechtigt anerkennen",
+      "targetSentence": "Die Sorge um Aufwand und Vertretungen ist berechtigt, und genau deshalb habe ich beides durchgeplant, bevor ich hier um Zustimmung bitte.",
+      "targetSentenceInformell": "Die Sorge um Aufwand und Vertretungen ist berechtigt, und genau deshalb habe ich beides durchgeplant, bevor ich euch um Zustimmung bitte.",
+      "category": "PRAGMATIK_ZUGESTAENDNIS",
+      "contextBrief": "Skepsis aufgreifen, statt sie abzuwehren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Vertretungen",
+          "ipa": "fɛɐ̯ˈtʁeːtʊŋən",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r in tre wird im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und einladend sprechen; danach Bedenken und Vorbereitung austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "fsp_edu_04",
+      "title": "Entwicklungspunkt mit Beleg benennen",
+      "targetSentence": "In der Diskussion kamen nur die Lauten zu Wort; das war Ihr Entwicklungsmoment heute, und dafür vereinbaren wir eine Technik, die Sie nächste Woche ausprobieren.",
+      "targetSentenceInformell": "In der Diskussion kamen nur die Lauten dran; das war dein Entwicklungsmoment heute, und dafür vereinbaren wir eine Technik, die du nächste Woche ausprobierst.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Einen Entwicklungspunkt konkret und lösungsorientiert formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Technik",
+          "ipa": "ˈtɛçnɪk",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Wertschätzend und konkret sprechen; danach Szene und Technik austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_05",
+      "title": "Diagnose entstigmatisieren",
+      "targetSentence": "Die Diagnose beschreibt, wie er liest und schreibt, nicht wer er ist; und sie verändert sich, wenn wir gezielt üben.",
+      "targetSentenceInformell": "Die Diagnose beschreibt, wie er liest und schreibt, nicht wer er ist; und sie ändert sich, wenn wir gezielt üben.",
+      "category": "PRAGMATIK_ENTSTIGMATISIERUNG",
+      "contextBrief": "Eine Diagnose einordnen, ohne sie zu bagatellisieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Diagnose",
+          "ipa": "di̯aˈɡnoːzə",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚gno‘, das g wird wie in ‚Gnade‘ gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Warm und klar sprechen; danach Bereich und Person austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_06",
+      "title": "Rahmen vor Inhalt setzen",
+      "targetSentence": "Bevor jemand erzählt, gilt der Rahmen: keine Unterbrechungen, keine Beschimpfungen, und beide bekommen dieselbe Zeit.",
+      "targetSentenceInformell": "Bevor jemand erzählt, gilt der Rahmen: keine Unterbrechungen, keine Beschimpfungen, und beide kriegen dieselbe Zeit.",
+      "category": "REDEMITTEL_MODERATION",
+      "contextBrief": "Eine Moderation mit klaren Regeln eröffnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Unterbrechungen",
+          "ipa": "ʊntɐˈbʁɛçʊŋən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und strukturiert sprechen; danach Regeln austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_07",
+      "title": "Resignation ernst nehmen",
+      "targetSentence": "Dass es sich so anfühlt, als brächte es nichts, nehme ich ernst; und genau deshalb messen wir in acht Wochen nach, statt heute schon das Ergebnis zu kennen.",
+      "targetSentenceInformell": "Dass es sich so anfühlt, als würde es nichts bringen, nehme ich ernst; und genau deshalb messen wir in acht Wochen nach, statt heute schon das Ergebnis zu kennen.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Resignation anerkennen und Hoffnung an einen Prüfpunkt binden.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "anfühlt",
+          "ipa": "ˈanfyːlt",
+          "focusArea": "Umlaut",
+          "tipDe": "Das ü wird lang und mit gerundeten Lippen gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ehrlich sprechen; danach Zeitraum und Prüfpunkt austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_08",
+      "title": "Entscheidung in der Konferenz herbeiführen",
+      "targetSentence": "Ich schlage vor, wir stimmen heute über den Versuch ab: einmalige Projektwoche im Frühjahr, Auswertung im Herbst, Fortsetzung nur bei überzeugender Bilanz.",
+      "targetSentenceInformell": "Ich schlage vor, wir stimmen heute über den Versuch ab: einmalige Projektwoche im Frühjahr, Auswertung im Herbst, weiter nur bei überzeugender Bilanz.",
+      "category": "REDEMITTEL_ENTSCHEIDUNG",
+      "contextBrief": "Eine Debatte in eine entscheidbare Form bringen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Auswertung",
+          "ipa": "ˈʔaʊsˌveːɐ̯tʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Zeitraum und Bedingung austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    }
+  ]
+}

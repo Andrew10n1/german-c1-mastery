@@ -1384,13 +1384,17 @@ fun GermanC1AppRoot(
                             val examRepo = remember {
                                 com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
                             }
-                            val examAssemblyInput = remember {
+                            // Fachgebiet (3 Dec 2026, Instinct): the profile orders the
+                            // task pools, so the assembled paper prefers contexts in the
+                            // user's field. Scoring and rubrics are untouched.
+                            val examProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                            val examAssemblyInput = remember(examProfile) {
                                 ExamSimulationEngine.AssemblyInput.FromSessionState(
-                                    readingPassages = examRepo.getReadingPassages(),
+                                    readingPassages = examRepo.getReadingPassages(examProfile),
                                     quizProbes = examRepo.getAllQuizItems(),
-                                    listeningMissions = examRepo.getAuthenticListeningMissions(),
-                                    writingPrompts = examRepo.getWritingPrompts(),
-                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios()
+                                    listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
+                                    writingPrompts = examRepo.getWritingPrompts(examProfile),
+                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile)
                                 )
                             }
                             ExamSimulationScreen(

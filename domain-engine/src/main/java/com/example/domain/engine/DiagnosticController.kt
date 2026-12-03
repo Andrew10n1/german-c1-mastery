@@ -46,6 +46,7 @@ import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -825,7 +826,8 @@ class DiagnosticController(
         declaredInterestTopics: Set<String> = emptySet(),
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
-        fieldTrackIds: List<String> = emptyList()
+        fieldTrackIds: List<String> = emptyList(),
+        personalisationProfile: PersonalisationProfile = PersonalisationProfile()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -968,14 +970,22 @@ class DiagnosticController(
         val sortedRepoUnits = repoUnitProjection.sortedRepoUnits
         val topVitalRepoUnit = repoUnitProjection.topVitalRepoUnit
 
-        val personalizedLib = curriculum.getPersonalizedLibrary()
+        // Fachgebiet (3 Dec 2026, Instinct): Lane O's lean field-scenario overlays join
+        // the Tagesplan pool here, at read time, so the personalized library's content
+        // contract (audio spec, comprehension tasks, register alternatives) keeps
+        // applying only to the full-shape base and year-pack exercises.
+        val personalizedLib = curriculum.getPersonalizedLibrary().let { lib ->
+            val field = curriculum.getFieldExercises()
+            if (field.isEmpty()) lib else lib.copy(exercises = (lib.exercises + field).distinctBy { it.id })
+        }
         val prioritizedPersonalized = prioritizePersonalizedExercises(
             library = personalizedLib,
             progressMap = progressMap,
             pillarSnapMap = pillarSnapMap,
             translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
             selectedTrack = selectedTrack,
-            unresolvedMistakes = unresolvedMistakes
+            unresolvedMistakes = unresolvedMistakes,
+            profile = personalisationProfile
         )
 
         val directive = synthesizeDirective(
