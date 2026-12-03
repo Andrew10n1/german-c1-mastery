@@ -388,6 +388,10 @@ jobs:
   diktat-idle-diagnostic:
     name: Diktat idle diagnostic (single fork)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [device, controller, vadonly]
     timeout-minutes: 30
     steps:
       - name: Check out source
@@ -426,11 +430,16 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      - name: "Single-fork suspect run (no retry wrapper: one attempt)"
+      - name: "Single-fork suspect run (matrix variant)"
         run: |
+          case "${{ matrix.variant }}" in
+            device) f="com.example.audio.SpeechPipelineE2eTest.device-only*" ;;
+            controller) f="com.example.audio.SpeechPipelineE2eTest.transcript*" ;;
+            vadonly) f="com.example.audio.SpeechPipelineE2eTest.pcm*" ;;
+          esac
           ./gradlew -PskipWhisperClone -PmaxTestForks=1 "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :app:testDebugUnitTest \
             --tests com.example.MainActivityNavigationTest \
-            --tests com.example.audio.SpeechPipelineE2eTest \
+            --tests "$f" \
             --tests com.example.ui.screens.DiktatScreenTest
 
   lint:
