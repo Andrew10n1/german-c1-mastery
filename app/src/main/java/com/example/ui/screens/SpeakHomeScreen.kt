@@ -387,6 +387,15 @@ fun SpeakHomeScreen(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().height(96.dp)
                     )
+                    // 3 Dec 2026 (lane I): ctx_hero_studio is CC BY-SA 2.0 (credits.md 1b), credit must show.
+                    if (scenario.contextTrack.artworkRes == com.example.domain.model.R.drawable.ctx_hero_studio) {
+                        Text(
+                            "Foto: Will Fisher · CC BY-SA 2.0",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.padding(start = 14.dp, top = 6.dp).testTag("speak_credit_studio")
+                        )
+                    }
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(

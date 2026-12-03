@@ -247,6 +247,11 @@ and a credit line wherever `ctx_hero_studio` renders. The CC BY-SA 2.0/3.0
 licences also require a licence link; the §1a entries set the precedent of
 naming the licence in the credit line, and this file carries the source URLs.
 
+Wired (3 Dec 2026, lane I): `LICENSED_SCENE_PHOTOS` has rp_legal_02, rp_policy_04 and
+rp_environment_08 with the credit strings above; `DsTopicInterestCard` shows a credit line per
+topic (Technologie, Sport and Umwelt carry CC BY-SA); the Sprechen scenario cards show the
+`ctx_hero_studio` credit.
+
 ## 2. Other bundled photographs described as Pixabay-sourced — UNVERIFIED, no photographer recorded
 
 `app/src/main/res/drawable-nodpi/topic_*.jpg`, used by the interest cards
