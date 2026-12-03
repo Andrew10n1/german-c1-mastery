@@ -350,6 +350,9 @@ class MainViewModel internal constructor(
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
+                _examEpochDay.value = prefs[ContentPrefs.EXAM_EPOCH_DAY]
+                _appTextScale.value = (prefs[ContentPrefs.APP_TEXT_SCALE] ?: 1f).coerceIn(0.85f, 1.4f)
+                _dialTickSound.value = prefs[ContentPrefs.DIAL_TICK_SOUND] ?: false
                 _lastFieldSuggestion.value = prefs[ContentPrefs.FIELD_SUGGESTED_EPOCH_DAY] ?: -1L
                 _styleWeights.value = parseWeights(prefs[ContentPrefs.SPRACHSTIL_WEIGHTS].orEmpty())
                 _fieldWeights.value = prefs[ContentPrefs.FACHGEBIET_WEIGHTS].orEmpty().mapNotNull { e ->
@@ -469,6 +472,34 @@ class MainViewModel internal constructor(
         val w = if (i > 0) e.substring(i + 1).toIntOrNull() else null
         if (w == null) null else e.substring(0, i) to w.coerceIn(0, 100)
     }.toMap()
+
+    // First-run setup stores (3 Dec 2026, Instinct): exam date, app-wide text scale, dial tick sound.
+    private val _examEpochDay = MutableStateFlow<Long?>(null)
+    /** Exam date as epoch day, null = not set. */
+    val examEpochDay: StateFlow<Long?> = _examEpochDay.asStateFlow()
+    fun setExamEpochDay(day: Long?) {
+        _examEpochDay.value = day
+        viewModelScope.launch {
+            contentDataStore.edit { if (day == null) it.remove(ContentPrefs.EXAM_EPOCH_DAY) else it[ContentPrefs.EXAM_EPOCH_DAY] = day }
+        }
+    }
+
+    private val _appTextScale = MutableStateFlow(1f)
+    /** App-wide text size scale, 0.85-1.4, default 1.0. */
+    val appTextScale: StateFlow<Float> = _appTextScale.asStateFlow()
+    fun setAppTextScale(scale: Float) {
+        val v = scale.coerceIn(0.85f, 1.4f)
+        _appTextScale.value = v
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.APP_TEXT_SCALE] = v } }
+    }
+
+    private val _dialTickSound = MutableStateFlow(false)
+    /** Dial tick sound, default off. The UI must also respect the silent switch. */
+    val dialTickSound: StateFlow<Boolean> = _dialTickSound.asStateFlow()
+    fun setDialTickSound(enabled: Boolean) {
+        _dialTickSound.value = enabled
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.DIAL_TICK_SOUND] = enabled } }
+    }
 
     private val _lastFieldSuggestion = MutableStateFlow(-1L)
 
