@@ -228,7 +228,9 @@ fun ProfileScreen(
             kicker = "Profil",
             title = "Dein Profil.",
             subtitle = "Ziele, Stil und Einstellungen.",
-            trailing = { StyleCrest(style = accentStyle) }
+            trailing = { StyleCrest(style = accentStyle) },
+            photo = com.example.ui.ds.DaylightPlaces.heidelberg,
+            photoFocusY = 0.55f
         )
 
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the

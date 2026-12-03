@@ -835,6 +835,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 }
             }
     ) {
+        MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize())
         Text(
             text = "BIBLIOTHEK",
             style = DaylightLabel,
