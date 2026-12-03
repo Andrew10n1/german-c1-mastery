@@ -2474,6 +2474,8 @@ class MainViewModel internal constructor(
         com.example.ui.sound.FocusStageSoundManager.play(
             com.example.ui.sound.FocusStageSoundManager.Cue.SESSION_COMPLETE
         )
+        val concludeStartedAt = android.os.SystemClock.elapsedRealtime()
+        android.util.Log.i("LanePConclude", "concludeStintAndAdapt start sectors=$completedSectorsCount")
         viewModelScope.launch {
             // Pillars the finished session actually drilled: they anchor the
             // "anderes Thema" demotion for tomorrow's plan (§7.19).
@@ -2503,6 +2505,10 @@ class MainViewModel internal constructor(
                 return@launch
             }
             _postSessionAdaptation.value = summary
+            android.util.Log.i(
+                "LanePConclude",
+                "concludeStintAndAdapt done in ${android.os.SystemClock.elapsedRealtime() - concludeStartedAt} ms, debrief=${summary.coachDebrief != null}"
+            )
             summary.coachDebrief?.let { debrief ->
                 _lastCoachDebrief.value = debrief
                 try {
