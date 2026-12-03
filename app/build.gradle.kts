@@ -1,3 +1,5 @@
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.time.Duration
 import java.util.Properties
 
@@ -223,7 +225,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // (two forks run concurrently, so "last STARTED line" cannot name the stuck one). If a
   // test runs over 150 s, log its name, run jstack on every Gradle Test Executor JVM
   // (lines prefixed HANGDUMP) and kill the workers so the shard fails with evidence.
-  val activeTests = java.util.concurrent.ConcurrentHashMap<String, Long>()
+  val activeTests = ConcurrentHashMap<String, Long>()
   addTestListener(object : org.gradle.api.tasks.testing.TestListener {
     override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) {}
     override fun afterSuite(suite: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {}
@@ -244,7 +246,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
           val stuck = activeTests.filter { now - it.value > 150_000 }
           if (stuck.isNotEmpty()) {
             watchdogLog.lifecycle("HANGDUMP gradle-watchdog stuck tests: ${stuck.keys.joinToString()}")
-            val jstack = java.io.File(System.getProperty("java.home"), "bin/jstack").absolutePath
+            val jstack = File(System.getProperty("java.home"), "bin/jstack").absolutePath
             ProcessHandle.current().descendants().toList().forEach { ph ->
               val cmd = ph.info().commandLine().orElse("")
               if (cmd.contains("Gradle Test Executor")) {
