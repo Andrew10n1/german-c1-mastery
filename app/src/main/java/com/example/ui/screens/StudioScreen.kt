@@ -87,12 +87,12 @@ fun StudioScreen(
                 SkillBand(
                     skill = DaylightSkill.SCHREIBEN,
                     index = 3,
-                    photo = com.example.R.drawable.photo_heute_stuttgart,
-                    focusY = 0.3f,
+                    photo = DaylightPlaces.stuttgartSchillerplatz,
+                    focusY = 0.5f,
                     washTop = com.example.ui.ds.PaletteB.BgTop,
                     washBottom = com.example.ui.ds.PaletteB.AccentBlue,
                     tag = "Produzieren",
-                    description = "Schreiben: Neues Schloss am Schlossplatz in Stuttgart",
+                    description = "Schreiben: Stiftskirche am Schillerplatz in Stuttgart",
                     onClick = onStartWriting,
                     testTag = "studio_start_writing"
                 )
@@ -111,12 +111,12 @@ fun StudioScreen(
                 SkillBand(
                     skill = DaylightSkill.HOEREN,
                     index = 1,
-                    photo = DaylightPlaces.esslingen,
-                    focusY = 0.35f,
+                    photo = DaylightPlaces.esslingenNeckar,
+                    focusY = 0.5f,
                     washTop = com.example.ui.ds.PaletteB.ElevatedSurface,
                     washBottom = com.example.ui.ds.PaletteB.AccentVioletLight,
                     tag = "Verstehen",
-                    description = "Hören: Altes Rathaus in Esslingen am Neckar",
+                    description = "Hören: Blick über Esslingen am Neckar",
                     onClick = onStartListening,
                     testTag = "studio_start_listening"
                 )

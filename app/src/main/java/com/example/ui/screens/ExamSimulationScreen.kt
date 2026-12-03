@@ -243,8 +243,8 @@ internal fun ExamIntro(
             kicker = "Sonare · Prüfung",
             title = "Prüfung",
             subtitle = null,
-            photo = com.example.R.drawable.photo_heute_stuttgart,
-            photoFocusY = 0.5f
+            photo = com.example.ui.ds.DaylightPlaces.esslingenBurg,
+            photoFocusY = 0.45f
         )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             com.example.ui.ds.DaylightSplitBar(

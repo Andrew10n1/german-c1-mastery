@@ -232,6 +232,14 @@ pageid given for each.
 | `topic_sport.jpg` (ui-components, 960w rendition) | Replaces the UNVERIFIED §2 topic binary, same resource name | Olympiastadion Innenraum.jpg | 15393531 | MrEnglish | CC BY-SA 3.0 | `Foto: MrEnglish · CC BY-SA 3.0` |
 | `ctx_hero_studio.jpg` (core-model, 1376x768 crop) | Replaces the ctx_hero_studio binary, same resource name | Neumann U87 Condenser Microphone - Studio A, In Your Ear Studios.jpg | 38089492 | Will Fisher | CC BY-SA 2.0 | `Foto: Will Fisher · CC BY-SA 2.0` |
 
+Added later on 3 Dec 2026 (same table format, licence field read live 3 Dec 2026, no person in any frame). Wilhelmsbau Stuttgart was considered and dropped: the only usable frame shows a street with people.
+
+| File | Role | Source (Commons file) | pageid | Photographer | Licence | In-app credit |
+|---|---|---|---|---|---|---|
+| `daylight_esslingen_burg.webp` (ui-components, 1600w crop) | `DaylightPlaces.esslingenBurg`, crop of the left 60% (no roof beam) | 20220820 Burg Esslingen 06.jpg | 122739760 | Flocci Nivis | CC BY 4.0 | `Foto: Flocci Nivis · CC BY 4.0` |
+| `daylight_esslingen_neckar.webp` (ui-components, 1600w crop) | `DaylightPlaces.esslingenNeckar`, crop of the left 78% | Panorama der Stadt Esslingen von den der Burg.jpg | 57852090 | Holger Adams | CC BY 4.0 | `Foto: Holger Adams · CC BY 4.0` |
+| `daylight_stuttgart_schillerplatz.webp` (ui-components, 1600w crop) | `DaylightPlaces.stuttgartSchillerplatz`, crop | Schillerplatz und Stiftskirche Stuttgart 2013 Panorama.jpg | 27847540 | Julian Herzog | CC BY 4.0 | `Foto: Julian Herzog · CC BY 4.0` |
+
 Optional pick skipped: `rp_psychology_07` (PSYCHOLOGY_SOCIETY) — no clean
 people-free photograph fit the attention-economy piece; the honest no-photo
 fallback stays. `img_reader_hero_psychology.jpg` and
