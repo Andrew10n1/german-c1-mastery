@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -118,7 +120,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
             d.deck.isEmpty() -> Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Noch keine Karten", style = daylightSerif(28.sp), color = OnDark)
                 Spacer(Modifier.height(16.dp))
-                PillButton("Zurück", "flashcards_back", onBack)
+                PrimaryButton("Zurück", "flashcards_back", onClick = onBack)
             }
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
@@ -179,11 +181,11 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             }
             Spacer(Modifier.height(14.dp))
         }
-        PillButton(if (due > 0) "Üben · $due fällig" else "Üben", "flashcards_start") { onStart(false) }
+        PrimaryButton(if (due > 0) "Üben · $due fällig" else "Üben", "flashcards_start") { onStart(false) }
         val colloquial = d.deck.count { it.slice != null }
         if (colloquial > 0) {
             Spacer(Modifier.height(4.dp))
-            Text("Nur Umgangssprache · $colloquial", style = DaylightLabel, color = Ember, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { onStart(true) }.testTag("flashcards_start_colloquial").padding(vertical = 14.dp))
+            GhostButton("Nur Umgangssprache · $colloquial", "flashcards_start_colloquial", Modifier.fillMaxWidth()) { onStart(true) }
         }
         Spacer(Modifier.height(60.dp))
     }
@@ -252,11 +254,13 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         val newWords = states.size - trainedBefore
         Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(if (queue.isEmpty()) "Heute ist alles wiederholt" else "+$newWords neue Wörter", style = daylightSerif(40.sp), color = OnDark, modifier = Modifier.testTag("flashcards_done"))
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(14.dp))
+            EmberRule()
+            Spacer(Modifier.height(14.dp))
             if (queue.isNotEmpty()) Text("$knew von ${queue.size} gewusst", style = DaylightLabel, color = Soft)
             Text("Abdeckung ${pct(before)} → ${pct(after)}", style = DaylightLabel, color = OnDark, modifier = Modifier.testTag("flashcards_bump"))
             Spacer(Modifier.height(24.dp))
-            PillButton("Weiter", "flashcards_finish", onFinished)
+            PrimaryButton("Weiter", "flashcards_finish", onClick = onFinished)
         }
         return
     }
@@ -293,13 +297,15 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(4.dp).background(Ember))
             }
             Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-            Text("Beenden", style = DaylightLabel, color = Ember, modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back").padding(start = 12.dp, top = 14.dp, bottom = 14.dp))
+            GhostButton("Beenden", "flashcards_back", Modifier.padding(start = 12.dp), onBack)
         }
         Spacer(Modifier.height(18.dp))
         Column(Modifier.fillMaxWidth().daylightGlassSurface(26.dp).padding(22.dp).testTag("flashcards_card")) {
+            EmberRule()
+            Spacer(Modifier.height(14.dp))
             val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
             val shown = if (result != null && hasCloze) card.exampleDe else prompt
-            Text(shown, style = daylightSerif(26.sp), color = OnDark, modifier = Modifier.testTag("flashcards_prompt"))
+            Text(emberBlanks(shown), style = daylightSerif(26.sp), color = OnDark, modifier = Modifier.testTag("flashcards_prompt"))
             Spacer(Modifier.height(12.dp))
             if (hasCloze) Text(card.meaningEn, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
             else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
@@ -308,55 +314,120 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         Spacer(Modifier.height(18.dp))
         if (result == null) {
             if (!revealed) {
-                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).border(1.5.dp, OnDark.copy(alpha = 0.35f), RoundedCornerShape(16.dp)).padding(16.dp)) {
-                    BasicTextField(
-                        value = typed, onValueChange = { typed = it }, singleLine = true,
-                        textStyle = daylightSerif(22.sp).copy(color = OnDark),
-                        cursorBrush = SolidColor(Ember),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
-                        modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
-                    )
-                    if (typed.isEmpty()) Text(if (hasCloze) "Fehlenden Teil eintippen" else "Ausdruck eintippen", style = DaylightLabel, color = Soft)
+                Column(Modifier.fillMaxWidth()) {
+                    Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                        BasicTextField(
+                            value = typed, onValueChange = { typed = it }, singleLine = true,
+                            textStyle = daylightSerif(24.sp).copy(color = OnDark, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                            cursorBrush = SolidColor(Ember),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
+                            modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
+                        )
+                        if (typed.isEmpty()) Text(if (hasCloze) "Fehlenden Teil eintippen" else "Ausdruck eintippen", style = daylightSerif(20.sp, italic = true), color = Soft)
+                    }
+                    Box(Modifier.fillMaxWidth().height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                 }
-                Spacer(Modifier.height(14.dp))
-                PillButton("Prüfen", "flashcards_check") { if (typed.isNotBlank()) check() }
-                Row(Modifier.fillMaxWidth()) {
-                    Text("Hinweis", style = DaylightLabel, color = Ember, modifier = Modifier.weight(1f).heightIn(min = 48.dp).clickable(role = Role.Button) { hint = true }.testTag("flashcards_hint").padding(vertical = 14.dp))
-                    Text("Antwort zeigen", style = DaylightLabel, color = Ember, modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { revealed = true }.testTag("flashcards_reveal").padding(vertical = 14.dp))
+                Spacer(Modifier.height(16.dp))
+                PrimaryButton("Prüfen", "flashcards_check") { if (typed.isNotBlank()) check() }
+                Spacer(Modifier.height(10.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GhostButton("Hinweis", "flashcards_hint", Modifier.weight(1f)) { hint = true }
+                    GhostButton("Antwort zeigen", "flashcards_reveal", Modifier.weight(1f)) { revealed = true }
                 }
             } else {
-                Text(answer, style = daylightSerif(28.sp), color = OnDark, modifier = Modifier.testTag("flashcards_answer"))
-                Spacer(Modifier.height(6.dp))
+                EmberRule()
+                Spacer(Modifier.height(14.dp))
+                Text(answer, style = daylightSerif(40.sp), color = OnDark, modifier = Modifier.testTag("flashcards_answer"))
+                Spacer(Modifier.height(8.dp))
                 Text(card.exampleDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
-                Spacer(Modifier.height(16.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Box(Modifier.weight(1f)) { PillButton("Nochmal", "flashcards_again") { finish(CardGrade.MISSED) } }
-                    Box(Modifier.weight(1f)) { PillButton("Gewusst", "flashcards_knew") { finish(CardGrade.KNEW) } }
+                Spacer(Modifier.height(18.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    GhostButton("Nochmal", "flashcards_again", Modifier.weight(1f)) { finish(CardGrade.MISSED) }
+                    PrimaryButton("Gewusst", "flashcards_knew", Modifier.weight(1f)) { finish(CardGrade.KNEW) }
                 }
             }
         } else {
             val g = result!!
-            Text(
-                when (g) { CardGrade.KNEW -> "Richtig"; CardGrade.ALMOST -> "Fast, achte auf die Schreibung"; CardGrade.MISSED -> "Kommt gleich nochmal" },
-                style = daylightSerif(24.sp), color = OnDark, modifier = Modifier.testTag("flashcards_result")
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(answer, style = DaylightLabel.copy(fontSize = 16.sp), color = Ember)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ResultMark(g)
+                Spacer(Modifier.width(14.dp))
+                Text(
+                    when (g) { CardGrade.KNEW -> "Richtig"; CardGrade.ALMOST -> "Fast, achte auf die Schreibung"; CardGrade.MISSED -> "Kommt gleich nochmal" },
+                    style = daylightSerif(28.sp), color = OnDark, modifier = Modifier.testTag("flashcards_result")
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(answer, style = daylightSerif(20.sp), color = Ember)
             if (g != CardGrade.KNEW) {
                 Spacer(Modifier.height(18.dp))
-                PillButton("Weiter", "flashcards_next") { position++ }
+                PrimaryButton("Weiter", "flashcards_next") { position++ }
             }
         }
         Spacer(Modifier.height(60.dp))
     }
 }
 
+/** Refined primary action: the one ember fill on a screen, quiet radius, dark label. */
 @Composable
-private fun PillButton(text: String, tag: String, onClick: () -> Unit) {
+private fun PrimaryButton(text: String, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp))
+        modifier.fillMaxWidth().heightIn(min = 54.dp).clip(RoundedCornerShape(14.dp))
             .background(Ember).clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center
     ) { Text(text, style = DaylightButtonText, color = OnEmber) }
+}
+
+/** Secondary action: thin ivory outline, no fill. */
+@Composable
+private fun GhostButton(text: String, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp))
+            .border(1.dp, OnDark.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+            .clickable(role = Role.Button, onClick = onClick).testTag(tag)
+            .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) { Text(text, style = DaylightLabel, color = OnDark) }
+}
+
+/** Drawn editorial accent: a short ember rule with a dimmer tick. */
+@Composable
+private fun EmberRule() {
+    Canvas(Modifier.width(34.dp).height(3.dp)) {
+        drawRect(Ember, size = androidx.compose.ui.geometry.Size(24.dp.toPx(), size.height))
+        drawRect(Ember.copy(alpha = 0.45f), topLeft = Offset(28.dp.toPx(), 0f), size = androidx.compose.ui.geometry.Size(6.dp.toPx(), size.height))
+    }
+}
+
+/** Drawn result mark: an ember check ring for known, a ring with a dot otherwise. */
+@Composable
+private fun ResultMark(grade: CardGrade) {
+    Canvas(Modifier.size(30.dp)) {
+        val r = size.minDimension / 2
+        val ring = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.4f) else Ember
+        drawCircle(ring, r, style = Stroke(width = 2.dp.toPx()))
+        if (grade == CardGrade.KNEW) {
+            val check = Path().apply {
+                moveTo(r * 0.55f, r * 1.02f); lineTo(r * 0.9f, r * 1.38f); lineTo(r * 1.5f, r * 0.62f)
+            }
+            drawPath(check, Ember, style = Stroke(width = 2.5.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        } else {
+            drawCircle(Ember, 2.6.dp.toPx(), Offset(r, r))
+        }
+    }
+}
+
+/** The cloze blank glows ember inside the ivory sentence. */
+private fun emberBlanks(text: String) = buildAnnotatedString {
+    var i = 0
+    while (i < text.length) {
+        if (text[i] == '_') {
+            var j = i
+            while (j < text.length && text[j] == '_') j++
+            withStyle(SpanStyle(color = Ember)) { append(text.substring(i, j)) }
+            i = j
+        } else {
+            append(text[i]); i++
+        }
+    }
 }
