@@ -166,6 +166,12 @@ class RealContentNarrowShotTest : RealContentBase() {
         compose.onNodeWithText("Jetzt eintauchen", substring = true)
             .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> action(layouts) }
         assertTrue("CTA label must expose a text layout", layouts.isNotEmpty())
+        layouts.forEach {
+            System.err.println("CTA-DIAG lines=${it.lineCount} size=${it.size} overflow=${it.hasVisualOverflow} " +
+                "multi=${it.multiParagraph.maxIntrinsicWidth} text=${it.layoutInput.text.text} " +
+                "constraints=${it.layoutInput.constraints} maxLines=${it.layoutInput.maxLines} " +
+                "lastLineBottom=${it.getLineBottom(it.lineCount - 1)} fontSize=${it.layoutInput.style.fontSize}")
+        }
         assertTrue(
             "CTA label must not visually overflow at 320dp",
             layouts.none { it.hasVisualOverflow }
