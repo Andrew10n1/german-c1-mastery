@@ -28,12 +28,41 @@ data class ReviewForecast(
     val firstOverloadedDay: Int?,
     /** Suggested steady daily pace (ceil of weekTotal / 7). */
     val suggestedDailyPace: Int,
+    /** The daily capacity the overload flags were computed against. */
+    val dailyCapacity: Int,
 )
 
 object ReviewForecastEngine {
 
     const val DEFAULT_DAILY_CAPACITY: Int = 30
     private const val DAY_SECONDS: Long = 86_400
+
+    /**
+     * Daily review capacity derived from the learner's own demonstrated pace
+     * (3 Dec 2026, Instinct): the median reviews per active day over the last
+     * 14 days, clamped to 5..100. With fewer than 3 active days the history is
+     * too thin to say anything and [fallback] is used. [reviewedAtMillis] holds
+     * one lastReviewedAt timestamp per reviewed card.
+     */
+    fun suggestDailyCapacity(
+        reviewedAtMillis: List<Long>,
+        nowEpochSec: Long,
+        fallback: Int = DEFAULT_DAILY_CAPACITY,
+    ): Int {
+        val windowStart = nowEpochSec - 14 * DAY_SECONDS
+        val perDay = HashMap<Long, Int>()
+        for (ms in reviewedAtMillis) {
+            if (ms <= 0L) continue
+            val sec = ms / 1000
+            if (sec < windowStart || sec > nowEpochSec) continue
+            val day = (nowEpochSec - sec) / DAY_SECONDS
+            perDay[day] = (perDay[day] ?: 0) + 1
+        }
+        if (perDay.size < 3) return fallback
+        val sorted = perDay.values.sorted()
+        val median = sorted[sorted.size / 2]
+        return median.coerceIn(5, 100)
+    }
 
     /**
      * Build the 7-day forecast.
@@ -72,6 +101,7 @@ object ReviewForecastEngine {
             weekTotal = weekTotal,
             firstOverloadedDay = days.firstOrNull { it.overloaded }?.dayOffset,
             suggestedDailyPace = (weekTotal + 6) / 7,
+            dailyCapacity = dailyCapacity,
         )
     }
 }

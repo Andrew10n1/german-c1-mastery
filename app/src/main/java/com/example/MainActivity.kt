@@ -968,17 +968,38 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_SRS_PROGNOSE) {
+                        val context = LocalContext.current
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
-                        val forecast = remember(savedWords) {
-                            com.example.domain.reviewforecast.ReviewForecastEngine.forecast(
+                        // Capacity comes from the learner's own review history
+                        // (srs_card_state.lastReviewedAt), not a hardcoded number
+                        // (3 Dec 2026, Instinct).
+                        val forecast by produceState<com.example.domain.reviewforecast.ReviewForecast?>(
+                            null,
+                            savedWords,
+                        ) {
+                            val nowSec = System.currentTimeMillis() / 1000
+                            val reviewedAt = runCatching {
+                                com.example.data.local.AppDatabase.getInstance(context)
+                                    .diagnosticDao()
+                                    .getAllSrsStatesOnce()
+                                    .map { it.lastReviewedAt }
+                                    .filter { it > 0L }
+                            }.getOrDefault(emptyList())
+                            val capacity = com.example.domain.reviewforecast.ReviewForecastEngine
+                                .suggestDailyCapacity(reviewedAt, nowSec)
+                            value = com.example.domain.reviewforecast.ReviewForecastEngine.forecast(
                                 dueEpochSecs = savedWords.mapNotNull { it.nextReviewAt }.map { it / 1000 },
-                                nowEpochSec = System.currentTimeMillis() / 1000,
+                                nowEpochSec = nowSec,
+                                dailyCapacity = capacity,
                             )
                         }
-                        com.example.ui.screens.ReviewForecastScreen(
-                            forecast = forecast,
-                            onBack = { popOrGoHome() },
-                        )
+                        forecast?.let {
+                            com.example.ui.screens.ReviewForecastScreen(
+                                forecast = it,
+                                onBack = { popOrGoHome() },
+                                onStartReview = { openSubScreen(ROUTE_PROFILE) },
+                            )
+                        }
                     }
 
                     composable(ROUTE_WOCHEN_BRIEF) {

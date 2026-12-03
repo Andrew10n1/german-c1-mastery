@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.reviewforecast.ReviewForecast
@@ -22,28 +23,33 @@ import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DsSpace
 
 /**
- * SRS-Prognose screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
+ * SRS-Prognose screen — Lane H, 2 Dec 2026 (Instinct). Saved-word label,
+ * caller-supplied capacity and review link 3 Dec 2026 (Instinct).
+ * UNCOMPILED locally.
  *
- * Seven-day review-load outlook: one bar per day, overload marker, steady
- * pace suggestion. The caller computes the [ReviewForecast] from real
- * due-dates; this screen renders only.
+ * Seven-day review-load outlook for the learner's SAVED WORDS (the SRS cards
+ * behind Mein Wortschatz): one bar per day, overload marker against the
+ * caller-supplied daily capacity, steady pace suggestion, and a button that
+ * starts the actual review. The caller computes the [ReviewForecast] from
+ * real due-dates; this screen renders only.
  */
 @Composable
 fun ReviewForecastScreen(
     forecast: ReviewForecast,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onStartReview: () -> Unit = {},
 ) {
     LaneHDaylightScreen(
         kicker = "Wiederhol-Prognose",
         title = "Die nächsten 7 Tage.",
-        subtitle = "Wann wie viele Wiederholungen anstehen, bevor die Welle dich trifft.",
+        subtitle = "Fällige Wiederholungen deiner gespeicherten Wörter, bevor die Welle dich trifft.",
         onBack = onBack,
         modifier = modifier,
     ) {
         DaylightCard {
             Text(
-                text = "HEUTE",
+                text = "HEUTE · GESPEICHERTE WÖRTER",
                 style = MaterialTheme.typography.labelSmall,
                 color = DaylightColors.Cream.copy(alpha = 0.85f),
             )
@@ -56,6 +62,14 @@ fun ReviewForecastScreen(
                 text = "Diese Woche insgesamt ${forecast.weekTotal}. Ein ruhiges Tempo wären ${forecast.suggestedDailyPace} pro Tag.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = DaylightColors.Ivory.copy(alpha = 0.72f),
+            )
+        }
+
+        if (forecast.dueToday > 0) {
+            DaylightPrimaryButton(
+                text = "Wiederholungen starten",
+                onClick = onStartReview,
+                testTag = "forecast-start-review",
             )
         }
 
@@ -96,7 +110,7 @@ fun ReviewForecastScreen(
             }
             forecast.firstOverloadedDay?.let { offset ->
                 Text(
-                    text = "${dayLabel(offset)} wird voll. Verteile vorher ein paar Wiederholungen.",
+                    text = "${dayLabel(offset)} wird voll (mehr als ${forecast.dailyCapacity} pro Tag). Verteile vorher ein paar Wiederholungen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = DaylightColors.Lesen,
                     maxLines = 2,

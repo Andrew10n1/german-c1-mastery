@@ -67,4 +67,48 @@ class ReviewForecastEngineTest {
         assertEquals(0, forecast.suggestedDailyPace)
         assertEquals(7, forecast.days.size)
     }
+
+    @Test
+    fun `capacity suggestion falls back with thin history`() {
+        val reviewed = listOf(now * 1000, (now - 86_400) * 1000)
+        assertEquals(
+            ReviewForecastEngine.DEFAULT_DAILY_CAPACITY,
+            ReviewForecastEngine.suggestDailyCapacity(reviewed, now),
+        )
+    }
+
+    @Test
+    fun `capacity suggestion uses the median active day`() {
+        // 4 active days with 10, 20, 30, 40 reviews -> median 30 (sorted[4/2]).
+        val reviewed = buildList {
+            repeat(10) { add((now - 86_400) * 1000) }
+            repeat(20) { add((now - 2 * 86_400) * 1000) }
+            repeat(30) { add((now - 3 * 86_400) * 1000) }
+            repeat(40) { add((now - 4 * 86_400) * 1000) }
+        }
+        assertEquals(30, ReviewForecastEngine.suggestDailyCapacity(reviewed, now))
+    }
+
+    @Test
+    fun `capacity suggestion clamps to a sane range`() {
+        val tiny = List(3) { d -> List(1) { (now - (d + 1) * 86_400) * 1000 } }.flatten()
+        assertEquals(5, ReviewForecastEngine.suggestDailyCapacity(tiny, now))
+        val huge = List(3) { d -> List(500) { (now - (d + 1) * 86_400) * 1000 } }.flatten()
+        assertEquals(100, ReviewForecastEngine.suggestDailyCapacity(huge, now))
+    }
+
+    @Test
+    fun `capacity suggestion ignores reviews outside the 14 day window`() {
+        val old = List(4) { d -> List(50) { (now - (20L + d) * 86_400) * 1000 } }.flatten()
+        assertEquals(
+            ReviewForecastEngine.DEFAULT_DAILY_CAPACITY,
+            ReviewForecastEngine.suggestDailyCapacity(old, now),
+        )
+    }
+
+    @Test
+    fun `forecast reports the capacity it used`() {
+        val forecast = ReviewForecastEngine.forecast(listOf(now), now, dailyCapacity = 12)
+        assertEquals(12, forecast.dailyCapacity)
+    }
 }

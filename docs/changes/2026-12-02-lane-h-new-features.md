@@ -258,3 +258,24 @@ green full-suite run on the branch tip has NOT been obtained yet.
   verb, participle, umlaut plural, declined adjective, boundary guard, url
   propagation), WortSichtungenScreenTest +2 (no 1970 date, source link).
 - UNCOMPILED locally; CI proof pending.
+
+### Audit fix chunk 16: SRS-Prognose label, real capacity, review link (3 Dec 2026, Instinct)
+
+- Audit item 5:
+  - Label: subtitle and the Heute card now say explicitly these are reviews
+    of the saved words ("Fällige Wiederholungen deiner gespeicherten Wörter",
+    "HEUTE · GESPEICHERTE WÖRTER").
+  - Capacity: new ReviewForecastEngine.suggestDailyCapacity derives the daily
+    capacity from the learner's own review history (median reviews per active
+    day over the last 14 days from srs_card_state.lastReviewedAt, clamped to
+    5..100, DEFAULT_DAILY_CAPACITY fallback when history is thin). MainActivity
+    passes it into forecast; the overload callout names the capacity used.
+    ReviewForecast carries dailyCapacity.
+  - Link: "Wiederholungen starten" button (when something is due today) opens
+    the saved-word review in the profile screen (ROUTE_PROFILE, where
+    SavedWordsCard grades due words).
+- Other-lane file edits: MainActivity.kt (SRS-Prognose wiring block).
+- Tests: ReviewForecastEngineTest +5 (fallback, median, clamping, window,
+  capacity carried), ReviewForecastScreenTest +2/-updated (start button shows
+  and invokes callback, hidden on quiet week, overload text names capacity).
+- UNCOMPILED locally; CI proof pending.
