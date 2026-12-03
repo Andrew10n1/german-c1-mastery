@@ -296,8 +296,10 @@ fun CoachDebriefScreen(
                     onAccept()
                 }, mood = DsMood.SUCCESS)
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-                    DsGhostAction(text = "Anpassen", onClick = { showAdjust = true })
-                    DsGhostAction(text = "Feedback zum Feedback geben", onClick = { showDisagree = true })
+                    // DsGhostAction fills max width internally, so both need a
+                    // weight or the second is pushed off-screen.
+                    DsGhostAction(text = "Anpassen", modifier = Modifier.weight(1f), onClick = { showAdjust = true })
+                    DsGhostAction(text = "Feedback zum Feedback geben", modifier = Modifier.weight(1f), onClick = { showDisagree = true })
                 }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
