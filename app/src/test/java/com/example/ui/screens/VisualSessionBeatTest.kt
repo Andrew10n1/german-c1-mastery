@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import com.example.HangWatchdogRule
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.PrioritizedSrsCard
 import com.example.domain.engine.DailySessionBeat
