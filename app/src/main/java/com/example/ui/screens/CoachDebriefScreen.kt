@@ -160,17 +160,22 @@ fun CoachDebriefScreen(
                     DebriefNumber(
                         if (planned != null && planned > 0) "$elapsed/$planned" else "$elapsed",
                         "Minuten",
-                        Modifier.weight(1f)
+                        Modifier.weight(0.9f)
                     )
                 }
                 if (stepsDone != null) {
                     DebriefNumber(
                         if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal" else "$stepsDone",
                         "Schritte",
-                        Modifier.weight(1f)
+                        Modifier.weight(0.9f)
                     )
                 }
-                if (best != null) DebriefNumber("${best.value} %", "Bestwert: ${best.key.labelDe}", Modifier.weight(1f))
+                if (best != null) {
+                    // 3 Dec 2026, Instinct (lane A): "Bestwert: <skill>" wrapped mid-word in a
+                    // third-width column, so the score names its skill on a second line and
+                    // the wider column keeps long skill names ("Leseverstehen") on one line.
+                    DebriefNumber("${best.value} %", "Bestwert", Modifier.weight(1.2f), sublabel = best.key.labelDe)
+                }
             }
         }
 
@@ -351,9 +356,12 @@ private fun PlanRow(index: Int, item: CoachPlanItem) {
 }
 
 @Composable
-private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier) {
+private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier, sublabel: String? = null) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(value, style = com.example.ui.ds.daylightSerif(40.sp), color = com.example.ui.ds.DaylightColors.Ivory)
         Text(label, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f))
+        if (sublabel != null) {
+            Text(sublabel, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.55f))
+        }
     }
 }
