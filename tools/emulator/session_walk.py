@@ -8,6 +8,9 @@ def sh(cmd, timeout=40):
         return subprocess.run(cmd, shell=True, timeout=timeout, capture_output=True, text=True)
     except Exception as e:
         log.write('ERR %s %s\n' % (cmd, e)); return None
+def device_alive():
+    r = sh('adb get-state', 10)
+    return bool(r) and r.stdout.strip() == 'device'
 def shot(name):
     sh('adb exec-out screencap -p > emulator-shots/%s.png' % name, 40)
 def dump(name):
@@ -44,6 +47,8 @@ CAND = ['Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Lo
         'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
 for i in range(1, 19):
     n = '%02d' % i
+    if not device_alive():
+        log.write('EMULATOR DIED before step %s (adb get-state is not device); stopping, this is not an app verdict\n' % n); break
     shot('sess_%s' % n)
     xml = dump('sess_%s_ui' % n)
     texts = ' | '.join(l for l, _, _ in nodes(xml))[:400]
