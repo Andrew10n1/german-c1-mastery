@@ -190,6 +190,7 @@ fun CoachHomeScreen(
             )
         } else {
         HeuteCover(
+            onOpenCredits = { openSubScreen(com.example.legalRoute("credits")) },
             skillsDoneToday = skillsDoneToday,
             dateline = dateline,
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
@@ -385,9 +386,11 @@ fun CoachHomeScreen(
         }
         adaptiveTaskPreparationError?.let { error ->
             DsStateView(
-                kind = DsStateKind.ERROR,
-                title = "Gleich nochmal",
-                body = error
+                // 3 Dec 2026 (lane N, user-approved via Main 22:15): calm honest
+                // wording instead of an error callout; what is saved stays available.
+                kind = DsStateKind.EMPTY,
+                title = "Gerade nicht erreichbar.",
+                body = "Gespeichertes bleibt verfügbar. Versuch es gleich nochmal."
             )
         }
 
