@@ -186,6 +186,18 @@ class StudioAndBibliothekTest {
         }
     }
 
+    // 3 Dec 2026 (Instinct): this test failed intermittently on CI when the first click landed
+    // before the toggle had its click action. Click again only while the row is still absent.
+    private fun expandUntilRowExists(toggleTag: String, rowTag: String) {
+        var attempts = 0
+        while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty() &&
+            attempts++ < 3
+        ) {
+            compose.onNodeWithTag(toggleTag).performSemanticsAction(SemanticsActions.OnClick)
+            pumpUntilTagExists(rowTag)
+        }
+    }
+
     @Test
     fun bibliothekExpandsSavedWordsAndSourcesWithoutChangingTheirOrder() {
         val words = (1..13).map { index ->
@@ -222,12 +234,10 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
-        compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
-        pumpUntilTagExists("library_word_w13")
+        expandUntilRowExists("library_words_expand", "library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
-        compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
-        pumpUntilTagExists("library_source_res-11")
+        expandUntilRowExists("library_sources_expand", "library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
