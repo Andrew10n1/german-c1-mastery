@@ -80,4 +80,18 @@ class LaneNShotTest : ScreenCoverageBase() {
         settle()
         shot("lane_n_placement_result_390")
     }
+
+    @Test fun bibliothekEmptyInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                BibliothekScreen(
+                    savedWords = emptyList(), savedResources = emptyList(), dueReviewCount = 0,
+                    onOpenWord = { _, _, _, _ -> }, onReviewWords = {}, onOpenResource = {},
+                    onOpenReadingRoom = {}, onExploreMore = {}
+                )
+            }
+        }
+        settle()
+        shot("lane_n_bibliothek_empty_390")
+    }
 }
