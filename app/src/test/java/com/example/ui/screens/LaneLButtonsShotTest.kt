@@ -18,12 +18,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.PlayArrow
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsChip
+import com.example.ui.ds.DsFab
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.DsIconButton
+import com.example.ui.ds.DsSegmentedControl
+import com.example.ui.ds.DsToggle
 import com.example.ui.ds.PaletteB
+import com.example.ui.icons.AppIcon
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -57,7 +65,11 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         DsButton(text = "Weiter", onClick = {})
+                        DsButton(text = "Weiter", onClick = {}, enabled = false)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         DsButton(text = "Details", onClick = {}, tone = DsButtonTone.Secondary)
+                        DsButton(text = "Details", onClick = {}, tone = DsButtonTone.Secondary, enabled = false)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         DsButton(text = "Später", onClick = {}, tone = DsButtonTone.Chip)
@@ -66,9 +78,27 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         DsChip(text = "Lesen", selected = true, onClick = {})
                         DsChip(text = "Hören", selected = false, onClick = {})
+                        DsChip(text = "Schreiben", selected = false, onClick = {}, enabled = false)
                     }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DsIconButton(icon = AppIcon.PLAY, contentDescription = "Abspielen", onClick = {}, tone = DsButtonTone.Primary)
+                        DsIconButton(icon = AppIcon.SEARCH, contentDescription = "Suchen", onClick = {}, tone = DsButtonTone.Secondary)
+                        DsIconButton(imageVector = Icons.Rounded.PlayArrow, contentDescription = "Aufnahme", onClick = {}, tone = DsButtonTone.Text)
+                        DsIconButton(icon = AppIcon.SETTINGS, contentDescription = "Einstellungen", onClick = {}, enabled = false)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DsToggle(checked = true, onCheckedChange = {}, label = "Ton an")
+                        DsToggle(checked = false, onCheckedChange = {})
+                        DsToggle(checked = false, onCheckedChange = {}, enabled = false)
+                    }
+                    DsSegmentedControl(options = listOf("Woche", "Monat", "Jahr"), selectedIndex = 1, onSelect = {})
                     DsGlowButton(text = "Session starten", onClick = {})
+                    DsGlowButton(text = "Session starten", onClick = {}, enabled = false)
                     DsGhostAction(text = "Zurück", onClick = {})
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DsFab(icon = AppIcon.CONVERSATION, contentDescription = "Sprechen", onClick = {})
+                        DsFab(icon = AppIcon.MISSION, contentDescription = "Hinzufügen", onClick = {}, enabled = false)
+                    }
                 }
             }
         }
