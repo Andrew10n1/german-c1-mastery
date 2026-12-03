@@ -165,6 +165,60 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         shot("explore_source_photo_preferred")
     }
 
+    /**
+     * 3 Dec 2026 (Instinct): article, video and podcast items that DO carry an original image
+     * (og:image, video thumbnail, podcast cover). The mock files are neutral noisy gradients,
+     * stand-ins for real files; the render proves the original-image-first path for every format.
+     */
+    @Test fun feedCardsShowTheOriginalImageFirstForEveryFormat() {
+        fun mock(name: String, top: Int, bottom: Int): String {
+            val file = java.io.File(context.cacheDir, name)
+            val bmp = android.graphics.Bitmap.createBitmap(320, 200, android.graphics.Bitmap.Config.ARGB_8888)
+            val rnd = java.util.Random(name.hashCode().toLong())
+            for (y in 0 until 200) for (x in 0 until 320) {
+                val t = y / 199f
+                fun ch(a: Int, b: Int, sh: Int) =
+                    (((a shr sh) and 0xFF) * (1 - t) + ((b shr sh) and 0xFF) * t + rnd.nextInt(17) - 8).toInt().coerceIn(0, 255)
+                bmp.setPixel(x, y, (0xFF shl 24) or (ch(top, bottom, 16) shl 16) or (ch(top, bottom, 8) shl 8) or ch(top, bottom, 0))
+            }
+            java.io.FileOutputStream(file).use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+            return android.net.Uri.fromFile(file).toString()
+        }
+        val items = listOf(
+            res("img-a", "Artikel mit Originalbild", GermanResourceFormat.ARTICLE)
+                .copy(imageUrl = mock("mock_article.jpg", 0x6F7A8C, 0x2B3140), imageCreditDe = "Testquelle"),
+            res("img-v", "Video mit Vorschaubild", GermanResourceFormat.VIDEO)
+                .copy(imageUrl = mock("mock_video.jpg", 0x8C7F6F, 0x40372B)),
+            res("img-p", "Podcast mit Cover", GermanResourceFormat.PODCAST)
+                .copy(imageUrl = mock("mock_podcast.jpg", 0x6F8C84, 0x2B403A), imageCreditDe = "Testquelle")
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    ExploreScreen(
+                        state = ExploreUiState(report = ResourceDiscoveryReport(items, emptyList())),
+                        interestTopics = emptySet(), onRefresh = {}, onToggleSave = {}, isSaved = { false }
+                    )
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
+        settle()
+        var loaded = false
+        repeat(100) {
+            if (!loaded) {
+                compose.mainClock.advanceTimeBy(100)
+                compose.waitForIdle()
+                Thread.sleep(50)
+                loaded = compose.onAllNodesWithTag("topic_image_loaded", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+        settle()
+        compose.onAllNodesWithTag("topic_image_loaded", useUnmergedTree = true)[0].assertExists()
+        shot("explore_feed_original_images")
+    }
+
     @Test fun failedPublisherPhotoFallsBackToCreditedDomainHero() {
         val featured = res("broken-photo", "Bild mit lokaler Rettung", GermanResourceFormat.ARTICLE).copy(
             heroDomain = "SCIENCE_TECHNOLOGY",
