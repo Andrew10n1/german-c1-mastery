@@ -565,14 +565,22 @@ private fun VideoFallbackCover(
                 modifier = Modifier.fillMaxSize()
             )
             else -> {
-                Text(
-                    text = "VIDEO",
-                    style = daylightHero(dpSp(96)).copy(
-                        color = DaylightColors.Cream.copy(alpha = 0.28f),
-                        letterSpacing = 8.sp
-                    ),
-                    modifier = Modifier.align(Alignment.Center)
-                )
+                // Lane J (3 Dec 2026 Berlin, Instinct): drawn play mark replaces the ghost "VIDEO" word.
+                androidx.compose.foundation.Canvas(Modifier.align(Alignment.Center).size(96.dp)) {
+                    val c = center
+                    val r = size.minDimension / 2f
+                    drawCircle(
+                        color = DaylightColors.Cream.copy(alpha = 0.16f),
+                        radius = r
+                    )
+                    val tri = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(c.x - r * 0.22f, c.y - r * 0.38f)
+                        lineTo(c.x + r * 0.42f, c.y)
+                        lineTo(c.x - r * 0.22f, c.y + r * 0.38f)
+                        close()
+                    }
+                    drawPath(tri, DaylightColors.Cream.copy(alpha = 0.85f))
+                }
             }
         }
         Box(
