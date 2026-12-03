@@ -6,7 +6,9 @@ import com.example.domain.errorjournal.MASTERY_STREAK
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeObservation
 import com.example.domain.errorjournal.MistakeSkill
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -125,11 +127,13 @@ class ErrorJournalStoreTest {
     @Test
     fun `concurrent records are all kept`() = runBlocking {
         val store = newStore("concurrent.preferences_pb")
-        (1..20).map { i ->
-            kotlinx.coroutines.async(kotlinx.coroutines.Dispatchers.IO) {
-                ErrorJournalStore.record(store, obs(wrong = "w$i", correct = "c$i", at = i.toLong()))
-            }
-        }.forEach { it.await() }
+        coroutineScope {
+            (1..20).map { i ->
+                async(kotlinx.coroutines.Dispatchers.IO) {
+                    ErrorJournalStore.record(store, obs(wrong = "w$i", correct = "c$i", at = i.toLong()))
+                }
+            }.forEach { it.await() }
+        }
         assertEquals(20, ErrorJournalStore.load(store).size)
     }
 }
