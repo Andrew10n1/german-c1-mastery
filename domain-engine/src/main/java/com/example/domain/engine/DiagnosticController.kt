@@ -1065,6 +1065,12 @@ class DiagnosticController(
             writingPrompts = curriculum.getWritingPrompts(),
             readingPassages = curriculum.getReadingPassages(),
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
+            // Coverage-targeted input (owner-approved teaching fix, 4 Dec 2026,
+            // Instinct): known = cards recalled at least once (repetitions >= 1).
+            knownVocabTokens = com.example.domain.vocabulary.VocabCoverage.knownTokens(
+                srsStates.filter { it.repetitions >= 1 }
+                    .mapNotNull { st -> mergedVocab.firstOrNull { it.id == st.cardId }?.expression }
+            ),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             declaredInterestTopics = declaredInterestTopics,
             liveDiscoverPick = com.example.data.resource.LiveResourcePool.pick(
