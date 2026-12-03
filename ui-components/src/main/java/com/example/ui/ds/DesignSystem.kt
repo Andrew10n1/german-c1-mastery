@@ -339,12 +339,12 @@ fun DsCard(
             .fillMaxWidth()
             .clip(shape)
             .background(
-                // Lane N: neutral lifted charcoal (white overlay on the canvas), no plum.
+                // Lane N: charcoal values shared with Lane I: card 1D1E22, elevated 26272C, border 3A3B40.
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color.White.copy(alpha = 0.075f), Color.White.copy(alpha = 0.04f))
+                    listOf(Color(0xFF26272C), Color(0xFF1D1E22))
                 )
             )
-            .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
+            .border(BorderStroke(1.dp, Color(0xFF3A3B40)), shape)
             .then(
                 if (onClick != null) Modifier
                     .tactilePressScale(interactionSource = interaction)
