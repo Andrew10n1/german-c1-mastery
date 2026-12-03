@@ -57,7 +57,8 @@ class FieldBankLoaderTest {
 
     @Test fun slotsRotateAcrossSelectedFields() {
         val items = FieldBankLoader.parse(sample, FieldBankKind.SCENARIOS)
-        val ids = (0 until 2).map { FieldBankLoader.pickForSlot(items, autoCoach, it)!!.id }
+        // 50/50 gives two slots per field: [A, A, C, C]
+        val ids = (0 until 4).map { FieldBankLoader.pickForSlot(items, autoCoach, it)!!.id }
         assertEquals(setOf("a", "c"), ids.toSet())
     }
 
