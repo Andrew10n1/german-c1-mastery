@@ -338,21 +338,14 @@ fun SpeakHomeScreen(
         }
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
-        Text(
-            text = if (showMoreSpeak) "Weniger ↑" else "Mehr Übungen ↓",
-            style = MaterialTheme.typography.labelLarge,
-            color = com.example.ui.ds.DaylightColors.Ember,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clickable { showMoreSpeak = !showMoreSpeak }
-                .testTag("speak_more_btn")
+        com.example.ui.ds.DsActionTile(
+            text = if (showMoreSpeak) "Weniger" else "Mehr Übungen",
+            icon = if (showMoreSpeak) com.example.ui.icons.AppIcon.CHEVRON_UP else com.example.ui.icons.AppIcon.CHEVRON_DOWN,
+            onClick = { showMoreSpeak = !showMoreSpeak },
+            testTag = "speak_more_btn"
         )
         if (showMoreSpeak) {
-        Text(
-            text = "Szenarien",
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
-        )
+        SpeakSectionHeader("Szenarien", com.example.ui.icons.AppIcon.CONVERSATION)
 
         // WS04: echte Prüfungsszenarien (T1/T2) + Mediation – aus dem Bundle, nicht aus Templates.
         var expandedScenarioId by remember { mutableStateOf<String?>(null) }
@@ -422,11 +415,7 @@ fun SpeakHomeScreen(
         }
 
         if (mediationScenarios.isNotEmpty()) {
-            Text(
-                text = "Mediation: Vermitteln statt übersetzen",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
+            SpeakSectionHeader("Mediation", com.example.ui.icons.AppIcon.TRANSFER)
             mediationScenarios.forEach { med ->
                 // §06 (29 Nov 2026): no typed mediation. The learner speaks
                 // the mediation in the live conversation above; the last
@@ -517,11 +506,7 @@ fun SpeakHomeScreen(
         // Quick-reply drills (§17): spontaneous, idiomatic short replies for the
         // coworker everyday — ask to repeat, quick yes/no with a reason, small talk.
         if (com.example.domain.engine.SimulationEngine.quickReplyDrills.isNotEmpty()) {
-            Text(
-                text = "Blitzantworten: kurze Reaktionen im Kollegenalltag",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary
-            )
+            SpeakSectionHeader("Blitzantworten", com.example.ui.icons.AppIcon.TIMER)
             com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
                 // §06 (29 Nov 2026): no typed quick reply. The learner speaks
                 // the reply in the live conversation above; the last spoken
@@ -1320,5 +1305,22 @@ private fun ListeningCard(
                 }
             }
         }
+    }
+}
+
+/** Lane N: a drawn glyph plus a two-word title replaces the long section sentences. */
+@Composable
+private fun SpeakSectionHeader(title: String, icon: com.example.ui.icons.AppIcon) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = DsSpace.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        com.example.ui.ds.DsIconChip(icon = icon, mood = com.example.ui.ds.DsMood.PRIMARY, size = 32.dp)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = LocalVibePalette.current.textPrimary
+        )
     }
 }
