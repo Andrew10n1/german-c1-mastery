@@ -680,6 +680,182 @@
         "FOOTBALL_COACHING",
         "Sport"
       ]
+    },
+    {
+      "id": "fsp_med_01",
+      "title": "Befund ohne Fachjargon erklären",
+      "targetSentence": "Ihre Blutwerte zeigen, dass die Nieren im Moment etwas schwächer arbeiten; das ist behandelbar, und wir passen die Medikamente entsprechend an.",
+      "targetSentenceInformell": "Deine Blutwerte zeigen, dass die Nieren gerade etwas schwächer arbeiten; das kriegen wir in den Griff, und wir passen die Medikamente an.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Einen Befund verständlich und beruhigend erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Medikamente",
+          "ipa": "medikaˈmɛntə",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚men‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und ruhig sprechen; danach Befund und Maßnahme austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_02",
+      "title": "Risiko mit Größenordnung benennen",
+      "targetSentence": "Ernsthafte Komplikationen sind bei diesem Eingriff sehr selten, etwa ein Fall von tausend; aufgeklärt werden muss ich Sie trotzdem, damit Ihre Einwilligung informiert ist.",
+      "targetSentenceInformell": "Ernsthafte Komplikationen gibt es bei diesem Eingriff sehr selten, ungefähr einmal bei tausend; aufklären muss ich dich trotzdem, damit du informiert einwilligst.",
+      "category": "PRAGMATIK_AUFKLAERUNG",
+      "contextBrief": "Ein Risiko ehrlich und proportional benennen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Einwilligung",
+          "ipa": "ˈʔaɪ̯nˌvɪlɪɡʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem Ei."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und ruhig sprechen; danach Eingriff und Größenordnung austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_03",
+      "title": "Übergabe strukturieren",
+      "targetSentence": "Aufnahmegrund war Brustschmerz, das Troponin ist leicht erhöht, das EKG unauffällig; zu erledigen sind die Vitalwerte um zweiundzwanzig Uhr und die Kontrolle um sechs.",
+      "targetSentenceInformell": "Aufnahmegrund war Brustschmerz, Troponin ist leicht erhöht, EKG unauffällig; anstehen tun die Vitalwerte um zehn und die Kontrolle um sechs.",
+      "category": "GRAMMATIK_STRUKTUR",
+      "contextBrief": "Eine Übergabe in festem Schema und knappen Sätzen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Troponin",
+          "ipa": "tʁopoˈniːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf der letzten Silbe ‚nin‘."
+        }
+      ],
+      "practiceInstructionDe": "In Sinnabschnitten sprechen; danach Werte und Zeiten austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_04",
+      "title": "Pflicht als Grenze formulieren",
+      "targetSentence": "Die lückenlose Dokumentation ist keine Frage der Gründlichkeit, sondern eine verbindliche Pflicht; sie schützt die Patienten und sie schützt Sie.",
+      "targetSentenceInformell": "Lückenlose Dokumentation ist keine Frage von Gründlichkeit, sondern eine feste Pflicht; sie schützt die Patienten und sie schützt dich.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine berufliche Pflicht klar und ohne Aggression benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "lückenlose",
+          "ipa": "ˈlʏkn̩ˌloːzə",
+          "focusArea": "Umlaut",
+          "tipDe": "Das ü wird mit gerundeten Lippen gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und bestimmt sprechen; danach Pflicht und Personenkreis austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_05",
+      "title": "Nutzen gegen Risiko abwägen",
+      "targetSentence": "Das Operationsrisiko übersteigt in ihrem Zustand den zu erwartenden Gewinn; solange die konservative Therapie die Lebensqualität sichert, ist sie der richtige Weg.",
+      "targetSentenceInformell": "Das Operationsrisiko ist in ihrem Zustand größer als der zu erwartende Gewinn; solange die konservative Therapie die Lebensqualität hält, ist sie der richtige Weg.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Eine Abwägung prägnant formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "übersteigt",
+          "ipa": "ˌyːbɐˈʃtaɪ̯ɡt",
+          "focusArea": "Langes Wort",
+          "tipDe": "Die Betonung liegt auf ‚stei‘; das ü lang sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann in der Tonlage einer Fallbesprechung; danach Optionen austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_06",
+      "title": "Ärger ernst nehmen",
+      "targetSentence": "Ich verstehe, dass das Warten mit einer kranken Mutter zermürbend ist, und ich nehme Ihren Ärger ernst; lassen Sie mich jetzt konkret nachsehen, wo sie steht.",
+      "targetSentenceInformell": "Ich verstehe, dass das Warten mit einer kranken Mutter zermürbend ist, und ich nehme deinen Ärger ernst; lass mich jetzt konkret nachschauen, wo sie steht.",
+      "category": "PRAGMATIK_DEESKALATION",
+      "contextBrief": "Eine aufgebrachte Person beruhigen, ohne sie abzuwimmeln.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "zermürbend",
+          "ipa": "tsɛɐ̯ˈmʏʁbn̩t",
+          "focusArea": "Uvulares R",
+          "tipDe": "Beide r werden im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und freundlich sprechen; danach Anlass und nächsten Schritt austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_07",
+      "title": "Verständnis rückversichern",
+      "targetSentence": "Ich möchte sichergehen, dass ich es verständlich erklärt habe: Können Sie mir in eigenen Worten sagen, was morgen passiert und warum?",
+      "targetSentenceInformell": "Ich will sichergehen, dass ich es verständlich erklärt habe: Kannst du mir in eigenen Worten sagen, was morgen passiert und warum?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Das Verständnis des Gegenübers aktiv prüfen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "sichergehen",
+          "ipa": "ˈzɪçɐˌɡeːən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach i ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Freundlich und offen sprechen; danach Inhalt der Rückfrage austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_med_08",
+      "title": "Unsicherheit ehrlich benennen",
+      "targetSentence": "Ob dieser Befund bedeutsam wird, kann ich heute noch nicht sicher sagen; die Kontrolle in einer Woche gibt uns die Antwort, und bis dahin beobachten wir gezielt.",
+      "targetSentenceInformell": "Ob dieser Befund wichtig wird, kann ich heute noch nicht sicher sagen; die Kontrolle in einer Woche gibt uns die Antwort, und bis dahin schauen wir gezielt hin.",
+      "category": "PRAGMATIK_UNSICHERHEIT",
+      "contextBrief": "Offene diagnostische Fragen ehrlich und handlungsorientiert formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "bedeutsam",
+          "ipa": "bəˈdɔɪ̯tzaːm",
+          "focusArea": "Diphthong",
+          "tipDe": "eu wird als geschlossenes oi gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und sicher sprechen; danach Zeitraum und Kontrolle austauschen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ]
     }
   ]
 }

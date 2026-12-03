@@ -552,6 +552,141 @@
         "FOOTBALL_COACHING",
         "Sport"
       ]
+    },
+    {
+      "id": "fs_med_01",
+      "scenarioFamilyId": "fam_med_uebergabe",
+      "title": "Übergabegespräch: Patientenlage knapp und vollständig übergeben",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Klinische Information strukturiert und priorisiert weitergeben",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Eine Patientenübergabe nach festem Schema strukturieren: Aufnahmegrund, aktueller Status, kritische Befunde, offene Aufgaben.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nSie übernehmen im fiktiven Klinikum am Stadtpark die Spätschicht auf der Inneren Station. Der Kollegin des Frühdienstes übergeben Sie einen Patienten, der am Vormittag mit Brustschmerzen aufgenommen wurde: Troponin leicht erhöht, EKG unauffällig, Schmerzen aktuell rückläufig. Die Kollegin ist im Zeitdruck. Übergeben Sie strukturiert: Aufnahmegrund, bisheriger Verlauf, kritische Werte, was in Ihrer Schicht zu beobachten und zu erledigen ist.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDu übernimmst im fiktiven Klinikum am Stadtpark die Spätschicht auf der Inneren. Der Kollegin vom Frühdienst übergibst du einen Patienten, der am Vormittag mit Brustschmerzen gekommen ist: Troponin leicht erhöht, EKG unauffällig, Schmerzen gehen zurück. Die Kollegin hat es eilig. Übergib strukturiert: Aufnahmegrund, Verlauf, kritische Werte, was in deiner Schicht zu beobachten und zu erledigen ist.",
+      "speakingTask": "Übergeben Sie den Patienten in vier bis fünf Sätzen: Aufnahmegrund, Verlauf, kritische Werte, Beobachtungs- und Aufgabenliste für die Spätschicht.",
+      "interactionTask": "Die Kollegin fragt knapp: ‚Muss da nachts noch was gemacht werden?‘ Antworten Sie verbindlich und benennen Sie die Kontrollpunkte.",
+      "speakingTaskInformell": "Übergib den Patienten in vier, fünf Sätzen: Aufnahmegrund, Verlauf, kritische Werte, und was in der Spätschicht ansteht.",
+      "interactionTaskInformell": "Die Kollegin fragt knapp: ‚Muss da nachts noch was laufen?‘ Antworte verbindlich und nenn die Kontrollpunkte.",
+      "transferTask": "Übertragen Sie das Übergabeschema auf eine telefonische Übergabe an den Notarztdienst, bei der keine Unterlagen sichtbar sind.",
+      "transferTaskInformell": "Übertrag das Übergabeschema auf eine telefonische Übergabe an den Notarztdienst, wo niemand die Unterlagen sieht.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_02",
+      "scenarioFamilyId": "fam_med_aufklaerung",
+      "title": "Aufklärungsgespräch: Eingriff verständlich und rechtssicher erklären",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Medizinische Inhalte laienverständlich und rechtssicher vermitteln",
+      "context": "MEDICINE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine geplante Darmspiegelung so aufklären, dass Nutzen, Ablauf und Risiken verstanden werden, ohne den Patienten zu verängstigen oder Fakten zu verschweigen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark klären Sie einen 58-jährigen Patienten über eine für morgen geplante Darmspiegelung auf. Der Patient ist sichtlich angespannt und wirkt von den Formularen überfordert. Erklären Sie Nutzen und Ablauf des Eingriffs in verständlicher Sprache, benennen Sie die wesentlichen Risiken ehrlich und stellen Sie sicher, dass der Patient die Informationen verarbeitet hat, bevor er unterschreibt.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark klärst du einen 58-jährigen Patienten über die morgige Darmspiegelung auf. Der Patient ist sichtlich angespannt und wirkt von den Formularen überfordert. Erklär Nutzen und Ablauf verständlich, nenn die wichtigsten Risiken ehrlich und stell sicher, dass er alles verarbeitet hat, bevor er unterschreibt.",
+      "speakingTask": "Erklären Sie in fünf Sätzen: Ziel des Eingriffs, Ablauf in einfachen Worten, die zwei wesentlichen Risiken, und prüfen Sie das Verständnis mit einer Rückfrage.",
+      "interactionTask": "Der Patient fragt: ‚Und wenn Sie da was finden, ist es dann schon Krebs?‘ Antworten Sie ehrlich und beruhigend, ohne etwas zu versprechen.",
+      "speakingTaskInformell": "Erklär in fünf Sätzen: Ziel des Eingriffs, Ablauf in einfachen Worten, die zwei wichtigsten Risiken, und prüf mit einer Rückfrage, ob er es verstanden hat.",
+      "interactionTaskInformell": "Der Patient fragt: ‚Und wenn ihr da was findet, ist es dann schon Krebs?‘ Antworte ehrlich und beruhigend, ohne etwas zu versprechen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf die Aufklärung eines Angehörigen, der für einen betreuten Patienten entscheiden muss.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf die Aufklärung eines Angehörigen, der für einen betreuten Patienten entscheiden muss.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fs_med_03",
+      "scenarioFamilyId": "fam_med_visite",
+      "title": "Visite: Befund dem Patienten vermitteln und Therapie begründen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Befund und Therapieentscheidung am Bett verständlich begründen",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "In der Visite einen Befund und die daraus folgende Therapie so erklären, dass der Patient die Entscheidung nachvollziehen kann und Fragen Raum bekommen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAuf der Visite im fiktiven Klinikum am Stadtpark stehen Sie am Bett einer Patientin, deren Blutwerte auf eine beginnende Nierenfunktionsstörung hinweisen. Die bisherige Medikation muss angepasst werden. Die Patientin hat Ihre Visite bisher als Flucht aus Fachbegriffen erlebt. Vermitteln Sie den Befund verständlich, begründen Sie die geänderte Medikation und geben Sie ihren Fragen Raum, ohne den Visitenrhythmus zu sprengen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAuf der Visite im fiktiven Klinikum am Stadtpark stehst du am Bett einer Patientin, deren Blutwerte auf eine beginnende Nierenfunktionsstörung hindeuten. Die bisherige Medikation muss angepasst werden. Die Patientin hat eure Visiten bisher als Flucht aus Fachbegriffen erlebt. Vermittle den Befund verständlich, begründe die neue Medikation und gib ihren Fragen Raum, ohne den Rhythmus zu sprengen.",
+      "speakingTask": "Erklären Sie in vier Sätzen: den Befund in einfachen Worten, warum die Medikation geändert wird, was die Patientin beobachten soll, und öffnen Sie für Fragen.",
+      "interactionTask": "Die Patientin sagt: ‚Die Tabletten habe ich jahrelang vertragen, warum jetzt auf einmal nicht mehr?‘ Erklären Sie den Zusammenhang ohne Fachjargon.",
+      "speakingTaskInformell": "Erklär in vier Sätzen: den Befund in einfachen Worten, warum die Medikation geändert wird, worauf sie achten soll, und öffne für Fragen.",
+      "interactionTaskInformell": "Die Patientin sagt: ‚Die Tabletten hab ich jahrelang vertragen, warum jetzt auf einmal nicht mehr?‘ Erklär den Zusammenhang ohne Fachjargon.",
+      "transferTask": "Übertragen Sie dieselbe Erklärleistung auf ein Gespräch mit einem Patienten, der eine empfohlene Therapie ablehnt.",
+      "transferTaskInformell": "Übertrag dieselbe Erklärleistung auf ein Gespräch mit einem Patienten, der eine empfohlene Therapie ablehnt.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_04",
+      "scenarioFamilyId": "fam_med_team",
+      "title": "Mitarbeitergespräch: Fehler in der Pflegedokumentation ansprechen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Fehler wertschätzend ansprechen und Verantwortung klären",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einer erfahrenen Pflegekraft Dokumentationsmängel so spiegeln, dass der medizinische und rechtliche Ernst klar wird, ohne sie zu demotivieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark ist aufgefallen, dass die Medikamentengabe bei zwei Patienten in der Dokumentation einer erfahrenen Pflegekraft fehlt. Rechtlich und medizinisch ist das gravierend. Im Vieraugengespräch wollen Sie den Sachverhalt ansprechen, die Gründe erfragen und die Bedeutung der lückenlosen Dokumentation klarmachen, ohne der Kollegin pauschal Nachlässigkeit zu unterstellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark ist aufgefallen, dass bei zwei Patienten die Medikamentengabe in der Dokumentation einer erfahrenen Pflegekraft fehlt. Rechtlich und medizinisch ist das heikel. Im Vieraugengespräch willst du den Sachverhalt ansprechen, nach den Gründen fragen und klarstellen, wie wichtig lückenlose Dokumentation ist, ohne der Kollegin pauschal Schlamperei vorzuwerfen.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: Sachverhalt ohne Vorwurf, Warum-dahinter-Frage, Bedeutung der Dokumentation, gemeinsamer nächster Schritt.",
+      "interactionTask": "Die Kollegin sagt: ‚In der Nacht waren wir zu zweit für dreißig Patienten, da bleibt was liegen.‘ Nehmen Sie die Arbeitsbelastung ernst, ohne die Dokumentationspflicht zu relativieren.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: Sachverhalt ohne Vorwurf, die Frage nach den Gründen, warum Dokumentation zählt, gemeinsamer nächster Schritt.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Nachts waren wir zu zweit für dreißig Patienten, da bleibt halt was liegen.‘ Nimm die Belastung ernst, ohne die Dokumentationspflicht weichzuspülen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf ein Gespräch mit einer jungen Kollegin, die aus Unsicherheit dokumentationspflichtige Schritte überspringt.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf ein Gespräch mit einer jungen Kollegin, die aus Unsicherheit Pflichtschritte überspringt.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_05",
+      "scenarioFamilyId": "fam_med_fallbesprechung",
+      "title": "Fallbesprechung: Therapieoptionen im Team abwägen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Optionen mit Evidenz und Patientenwille abwägen",
+      "context": "MEDICINE",
+      "difficulty": "C1.2",
+      "learningObjective": "In der interdisziplinären Fallbesprechung Therapieoptionen strukturiert abwägen: Nutzen, Risiken, Lebensqualität, Wunsch der Patientin.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der Fallbesprechung des fiktiven Klinikums am Stadtpark geht es um eine 74-jährige Patientin mit fortgeschrittener Herzerkrankung: Eine Operation könnte die Prognose verbessern, birgt aber in ihrem Zustand erhebliche Risiken; die Patientin selbst schwankt. Sie vertreten in der Runde die konservative Option. Wägen Sie Nutzen, Risiken und Lebensqualität strukturiert ab und binden Sie den geäußerten Wunsch der Patientin ein, ohne die Runde in eine Grundsatzdebatte kippen zu lassen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der Fallbesprechung des fiktiven Klinikums am Stadtpark geht es um eine 74-jährige Patientin mit fortgeschrittener Herzerkrankung: Eine Operation könnte die Prognose verbessern, ist in ihrem Zustand aber riskant; die Patientin schwankt selbst. Du vertrittst in der Runde die konservative Option. Wäge Nutzen, Risiken und Lebensqualität strukturiert ab und binde den Wunsch der Patientin ein, ohne die Runde in eine Grundsatzdebatte kippen zu lassen.",
+      "speakingTask": "Tragen Sie Ihre Position in vier Sätzen vor: Optionen, Nutzen-Risiko-Abwägung, Stellenwert des Patientenwillens, Ihre Empfehlung.",
+      "interactionTask": "Ein Chirurg sagt: ‚Konservativ heißt hier doch nur aufschieben.‘ Begegnen Sie dem Einwand mit der Abwägung, nicht mit einer Gegenbehauptung.",
+      "speakingTaskInformell": "Trag deine Position in vier Sätzen vor: Optionen, Nutzen und Risiken, der Stellenwert des Patientenwillens, deine Empfehlung.",
+      "interactionTaskInformell": "Ein Chirurg sagt: ‚Konservativ heißt hier doch nur aufschieben.‘ Kontere mit der Abwägung, nicht mit einer Gegenbehauptung.",
+      "transferTask": "Übertragen Sie die Abwägungsstruktur auf das anschließende Gespräch mit der Patientin, in dem dieselben Optionen laienverständlich werden müssen.",
+      "transferTaskInformell": "Übertrag die Abwägungsstruktur auf das Gespräch mit der Patientin, wo dieselben Optionen laienverständlich werden müssen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_06",
+      "scenarioFamilyId": "fam_med_beschwerde",
+      "title": "Beschwerdegespräch: Wartezeit im Notaufnahme-Bereich deeskalieren",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Beschwerde anhören, Triage erklären, Vertrauen zurückgewinnen",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Eine eskalierende Beschwerde über die Wartezeit in der Notaufnahme deeskalieren: Ärger ernst nehmen, die Triage-Logik erklären, konkreten nächsten Schritt anbieten.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin Angehöriger beschwert sich im fiktiven Klinikum am Stadtpark lautstark: Seine Mutter warte seit zwei Stunden in der Notaufnahme, während später Gekommene vorgezogen würden. Die Situation droht zu eskalieren, andere Wartende hören zu. Nehmen Sie den Ärger ernst, erklären Sie verständlich, wie die Dringlichkeit eingeschätzt wird, und bieten Sie einen konkreten nächsten Schritt an, ohne Zusagen zu machen, die Sie nicht halten können.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin Angehöriger beschwert sich im fiktiven Klinikum am Stadtpark lautstark: Seine Mutter wartet seit zwei Stunden in der Notaufnahme, während später Gekommene vorgezogen würden. Die Lage droht zu kippen, andere Wartende hören zu. Nimm den Ärger ernst, erklär verständlich, wie die Dringlichkeit eingeschätzt wird, und biete einen konkreten nächsten Schritt an, ohne etwas zu versprechen, das du nicht halten kannst.",
+      "speakingTask": "Deeskalieren Sie in vier Sätzen: Ärger würdigen, Triage-Logik erklären, aktueller Stand der Mutter, konkreter nächster Schritt.",
+      "interactionTask": "Der Angehörige sagt: ‚Erst schreien muss man hier, damit was passiert!‘ Bleiben Sie ruhig und greifen Sie den Kern des Vorwurfs sachlich auf.",
+      "speakingTaskInformell": "Deeskaliere in vier Sätzen: Ärger ernst nehmen, Triage-Logik erklären, aktueller Stand der Mutter, konkreter nächster Schritt.",
+      "interactionTaskInformell": "Der Angehörige sagt: ‚Erst schreien muss man hier, damit was passiert!‘ Bleib ruhig und nimm den Kern des Vorwurfs sachlich auf.",
+      "transferTask": "Übertragen Sie die Deeskalation auf ein Beschwerdegespräch über einen vermeintlichen Behandlungsfehler, bei dem Fakten noch unklar sind.",
+      "transferTaskInformell": "Übertrag die Deeskalation auf ein Beschwerdegespräch über einen vermeintlichen Behandlungsfehler, wo die Fakten noch unklar sind.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
     }
   ],
   "exercises": [
@@ -1100,6 +1235,141 @@
       "tags": [
         "FOOTBALL_COACHING",
         "Sport"
+      ]
+    },
+    {
+      "id": "fs_med_01",
+      "scenarioFamilyId": "fam_med_uebergabe",
+      "title": "Übergabegespräch: Patientenlage knapp und vollständig übergeben",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Klinische Information strukturiert und priorisiert weitergeben",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Eine Patientenübergabe nach festem Schema strukturieren: Aufnahmegrund, aktueller Status, kritische Befunde, offene Aufgaben.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nSie übernehmen im fiktiven Klinikum am Stadtpark die Spätschicht auf der Inneren Station. Der Kollegin des Frühdienstes übergeben Sie einen Patienten, der am Vormittag mit Brustschmerzen aufgenommen wurde: Troponin leicht erhöht, EKG unauffällig, Schmerzen aktuell rückläufig. Die Kollegin ist im Zeitdruck. Übergeben Sie strukturiert: Aufnahmegrund, bisheriger Verlauf, kritische Werte, was in Ihrer Schicht zu beobachten und zu erledigen ist.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDu übernimmst im fiktiven Klinikum am Stadtpark die Spätschicht auf der Inneren. Der Kollegin vom Frühdienst übergibst du einen Patienten, der am Vormittag mit Brustschmerzen gekommen ist: Troponin leicht erhöht, EKG unauffällig, Schmerzen gehen zurück. Die Kollegin hat es eilig. Übergib strukturiert: Aufnahmegrund, Verlauf, kritische Werte, was in deiner Schicht zu beobachten und zu erledigen ist.",
+      "speakingTask": "Übergeben Sie den Patienten in vier bis fünf Sätzen: Aufnahmegrund, Verlauf, kritische Werte, Beobachtungs- und Aufgabenliste für die Spätschicht.",
+      "interactionTask": "Die Kollegin fragt knapp: ‚Muss da nachts noch was gemacht werden?‘ Antworten Sie verbindlich und benennen Sie die Kontrollpunkte.",
+      "speakingTaskInformell": "Übergib den Patienten in vier, fünf Sätzen: Aufnahmegrund, Verlauf, kritische Werte, und was in der Spätschicht ansteht.",
+      "interactionTaskInformell": "Die Kollegin fragt knapp: ‚Muss da nachts noch was laufen?‘ Antworte verbindlich und nenn die Kontrollpunkte.",
+      "transferTask": "Übertragen Sie das Übergabeschema auf eine telefonische Übergabe an den Notarztdienst, bei der keine Unterlagen sichtbar sind.",
+      "transferTaskInformell": "Übertrag das Übergabeschema auf eine telefonische Übergabe an den Notarztdienst, wo niemand die Unterlagen sieht.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_02",
+      "scenarioFamilyId": "fam_med_aufklaerung",
+      "title": "Aufklärungsgespräch: Eingriff verständlich und rechtssicher erklären",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Medizinische Inhalte laienverständlich und rechtssicher vermitteln",
+      "context": "MEDICINE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine geplante Darmspiegelung so aufklären, dass Nutzen, Ablauf und Risiken verstanden werden, ohne den Patienten zu verängstigen oder Fakten zu verschweigen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark klären Sie einen 58-jährigen Patienten über eine für morgen geplante Darmspiegelung auf. Der Patient ist sichtlich angespannt und wirkt von den Formularen überfordert. Erklären Sie Nutzen und Ablauf des Eingriffs in verständlicher Sprache, benennen Sie die wesentlichen Risiken ehrlich und stellen Sie sicher, dass der Patient die Informationen verarbeitet hat, bevor er unterschreibt.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark klärst du einen 58-jährigen Patienten über die morgige Darmspiegelung auf. Der Patient ist sichtlich angespannt und wirkt von den Formularen überfordert. Erklär Nutzen und Ablauf verständlich, nenn die wichtigsten Risiken ehrlich und stell sicher, dass er alles verarbeitet hat, bevor er unterschreibt.",
+      "speakingTask": "Erklären Sie in fünf Sätzen: Ziel des Eingriffs, Ablauf in einfachen Worten, die zwei wesentlichen Risiken, und prüfen Sie das Verständnis mit einer Rückfrage.",
+      "interactionTask": "Der Patient fragt: ‚Und wenn Sie da was finden, ist es dann schon Krebs?‘ Antworten Sie ehrlich und beruhigend, ohne etwas zu versprechen.",
+      "speakingTaskInformell": "Erklär in fünf Sätzen: Ziel des Eingriffs, Ablauf in einfachen Worten, die zwei wichtigsten Risiken, und prüf mit einer Rückfrage, ob er es verstanden hat.",
+      "interactionTaskInformell": "Der Patient fragt: ‚Und wenn ihr da was findet, ist es dann schon Krebs?‘ Antworte ehrlich und beruhigend, ohne etwas zu versprechen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf die Aufklärung eines Angehörigen, der für einen betreuten Patienten entscheiden muss.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf die Aufklärung eines Angehörigen, der für einen betreuten Patienten entscheiden muss.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fs_med_03",
+      "scenarioFamilyId": "fam_med_visite",
+      "title": "Visite: Befund dem Patienten vermitteln und Therapie begründen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Befund und Therapieentscheidung am Bett verständlich begründen",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "In der Visite einen Befund und die daraus folgende Therapie so erklären, dass der Patient die Entscheidung nachvollziehen kann und Fragen Raum bekommen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAuf der Visite im fiktiven Klinikum am Stadtpark stehen Sie am Bett einer Patientin, deren Blutwerte auf eine beginnende Nierenfunktionsstörung hinweisen. Die bisherige Medikation muss angepasst werden. Die Patientin hat Ihre Visite bisher als Flucht aus Fachbegriffen erlebt. Vermitteln Sie den Befund verständlich, begründen Sie die geänderte Medikation und geben Sie ihren Fragen Raum, ohne den Visitenrhythmus zu sprengen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAuf der Visite im fiktiven Klinikum am Stadtpark stehst du am Bett einer Patientin, deren Blutwerte auf eine beginnende Nierenfunktionsstörung hindeuten. Die bisherige Medikation muss angepasst werden. Die Patientin hat eure Visiten bisher als Flucht aus Fachbegriffen erlebt. Vermittle den Befund verständlich, begründe die neue Medikation und gib ihren Fragen Raum, ohne den Rhythmus zu sprengen.",
+      "speakingTask": "Erklären Sie in vier Sätzen: den Befund in einfachen Worten, warum die Medikation geändert wird, was die Patientin beobachten soll, und öffnen Sie für Fragen.",
+      "interactionTask": "Die Patientin sagt: ‚Die Tabletten habe ich jahrelang vertragen, warum jetzt auf einmal nicht mehr?‘ Erklären Sie den Zusammenhang ohne Fachjargon.",
+      "speakingTaskInformell": "Erklär in vier Sätzen: den Befund in einfachen Worten, warum die Medikation geändert wird, worauf sie achten soll, und öffne für Fragen.",
+      "interactionTaskInformell": "Die Patientin sagt: ‚Die Tabletten hab ich jahrelang vertragen, warum jetzt auf einmal nicht mehr?‘ Erklär den Zusammenhang ohne Fachjargon.",
+      "transferTask": "Übertragen Sie dieselbe Erklärleistung auf ein Gespräch mit einem Patienten, der eine empfohlene Therapie ablehnt.",
+      "transferTaskInformell": "Übertrag dieselbe Erklärleistung auf ein Gespräch mit einem Patienten, der eine empfohlene Therapie ablehnt.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_04",
+      "scenarioFamilyId": "fam_med_team",
+      "title": "Mitarbeitergespräch: Fehler in der Pflegedokumentation ansprechen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Fehler wertschätzend ansprechen und Verantwortung klären",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einer erfahrenen Pflegekraft Dokumentationsmängel so spiegeln, dass der medizinische und rechtliche Ernst klar wird, ohne sie zu demotivieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark ist aufgefallen, dass die Medikamentengabe bei zwei Patienten in der Dokumentation einer erfahrenen Pflegekraft fehlt. Rechtlich und medizinisch ist das gravierend. Im Vieraugengespräch wollen Sie den Sachverhalt ansprechen, die Gründe erfragen und die Bedeutung der lückenlosen Dokumentation klarmachen, ohne der Kollegin pauschal Nachlässigkeit zu unterstellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Klinikum am Stadtpark ist aufgefallen, dass bei zwei Patienten die Medikamentengabe in der Dokumentation einer erfahrenen Pflegekraft fehlt. Rechtlich und medizinisch ist das heikel. Im Vieraugengespräch willst du den Sachverhalt ansprechen, nach den Gründen fragen und klarstellen, wie wichtig lückenlose Dokumentation ist, ohne der Kollegin pauschal Schlamperei vorzuwerfen.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: Sachverhalt ohne Vorwurf, Warum-dahinter-Frage, Bedeutung der Dokumentation, gemeinsamer nächster Schritt.",
+      "interactionTask": "Die Kollegin sagt: ‚In der Nacht waren wir zu zweit für dreißig Patienten, da bleibt was liegen.‘ Nehmen Sie die Arbeitsbelastung ernst, ohne die Dokumentationspflicht zu relativieren.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: Sachverhalt ohne Vorwurf, die Frage nach den Gründen, warum Dokumentation zählt, gemeinsamer nächster Schritt.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Nachts waren wir zu zweit für dreißig Patienten, da bleibt halt was liegen.‘ Nimm die Belastung ernst, ohne die Dokumentationspflicht weichzuspülen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf ein Gespräch mit einer jungen Kollegin, die aus Unsicherheit dokumentationspflichtige Schritte überspringt.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf ein Gespräch mit einer jungen Kollegin, die aus Unsicherheit Pflichtschritte überspringt.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_05",
+      "scenarioFamilyId": "fam_med_fallbesprechung",
+      "title": "Fallbesprechung: Therapieoptionen im Team abwägen",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Optionen mit Evidenz und Patientenwille abwägen",
+      "context": "MEDICINE",
+      "difficulty": "C1.2",
+      "learningObjective": "In der interdisziplinären Fallbesprechung Therapieoptionen strukturiert abwägen: Nutzen, Risiken, Lebensqualität, Wunsch der Patientin.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der Fallbesprechung des fiktiven Klinikums am Stadtpark geht es um eine 74-jährige Patientin mit fortgeschrittener Herzerkrankung: Eine Operation könnte die Prognose verbessern, birgt aber in ihrem Zustand erhebliche Risiken; die Patientin selbst schwankt. Sie vertreten in der Runde die konservative Option. Wägen Sie Nutzen, Risiken und Lebensqualität strukturiert ab und binden Sie den geäußerten Wunsch der Patientin ein, ohne die Runde in eine Grundsatzdebatte kippen zu lassen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der Fallbesprechung des fiktiven Klinikums am Stadtpark geht es um eine 74-jährige Patientin mit fortgeschrittener Herzerkrankung: Eine Operation könnte die Prognose verbessern, ist in ihrem Zustand aber riskant; die Patientin schwankt selbst. Du vertrittst in der Runde die konservative Option. Wäge Nutzen, Risiken und Lebensqualität strukturiert ab und binde den Wunsch der Patientin ein, ohne die Runde in eine Grundsatzdebatte kippen zu lassen.",
+      "speakingTask": "Tragen Sie Ihre Position in vier Sätzen vor: Optionen, Nutzen-Risiko-Abwägung, Stellenwert des Patientenwillens, Ihre Empfehlung.",
+      "interactionTask": "Ein Chirurg sagt: ‚Konservativ heißt hier doch nur aufschieben.‘ Begegnen Sie dem Einwand mit der Abwägung, nicht mit einer Gegenbehauptung.",
+      "speakingTaskInformell": "Trag deine Position in vier Sätzen vor: Optionen, Nutzen und Risiken, der Stellenwert des Patientenwillens, deine Empfehlung.",
+      "interactionTaskInformell": "Ein Chirurg sagt: ‚Konservativ heißt hier doch nur aufschieben.‘ Kontere mit der Abwägung, nicht mit einer Gegenbehauptung.",
+      "transferTask": "Übertragen Sie die Abwägungsstruktur auf das anschließende Gespräch mit der Patientin, in dem dieselben Optionen laienverständlich werden müssen.",
+      "transferTaskInformell": "Übertrag die Abwägungsstruktur auf das Gespräch mit der Patientin, wo dieselben Optionen laienverständlich werden müssen.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_med_06",
+      "scenarioFamilyId": "fam_med_beschwerde",
+      "title": "Beschwerdegespräch: Wartezeit im Notaufnahme-Bereich deeskalieren",
+      "skill": "MEDICAL_COMMUNICATION",
+      "subskill": "Beschwerde anhören, Triage erklären, Vertrauen zurückgewinnen",
+      "context": "MEDICINE",
+      "difficulty": "C1.1",
+      "learningObjective": "Eine eskalierende Beschwerde über die Wartezeit in der Notaufnahme deeskalieren: Ärger ernst nehmen, die Triage-Logik erklären, konkreten nächsten Schritt anbieten.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin Angehöriger beschwert sich im fiktiven Klinikum am Stadtpark lautstark: Seine Mutter warte seit zwei Stunden in der Notaufnahme, während später Gekommene vorgezogen würden. Die Situation droht zu eskalieren, andere Wartende hören zu. Nehmen Sie den Ärger ernst, erklären Sie verständlich, wie die Dringlichkeit eingeschätzt wird, und bieten Sie einen konkreten nächsten Schritt an, ohne Zusagen zu machen, die Sie nicht halten können.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin Angehöriger beschwert sich im fiktiven Klinikum am Stadtpark lautstark: Seine Mutter wartet seit zwei Stunden in der Notaufnahme, während später Gekommene vorgezogen würden. Die Lage droht zu kippen, andere Wartende hören zu. Nimm den Ärger ernst, erklär verständlich, wie die Dringlichkeit eingeschätzt wird, und biete einen konkreten nächsten Schritt an, ohne etwas zu versprechen, das du nicht halten kannst.",
+      "speakingTask": "Deeskalieren Sie in vier Sätzen: Ärger würdigen, Triage-Logik erklären, aktueller Stand der Mutter, konkreter nächster Schritt.",
+      "interactionTask": "Der Angehörige sagt: ‚Erst schreien muss man hier, damit was passiert!‘ Bleiben Sie ruhig und greifen Sie den Kern des Vorwurfs sachlich auf.",
+      "speakingTaskInformell": "Deeskaliere in vier Sätzen: Ärger ernst nehmen, Triage-Logik erklären, aktueller Stand der Mutter, konkreter nächster Schritt.",
+      "interactionTaskInformell": "Der Angehörige sagt: ‚Erst schreien muss man hier, damit was passiert!‘ Bleib ruhig und nimm den Kern des Vorwurfs sachlich auf.",
+      "transferTask": "Übertragen Sie die Deeskalation auf ein Beschwerdegespräch über einen vermeintlichen Behandlungsfehler, bei dem Fakten noch unklar sind.",
+      "transferTaskInformell": "Übertrag die Deeskalation auf ein Beschwerdegespräch über einen vermeintlichen Behandlungsfehler, wo die Fakten noch unklar sind.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
       ]
     }
   ]

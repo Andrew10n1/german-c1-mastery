@@ -517,6 +517,132 @@
       "archetypeId": "MOOD_MODALITY",
       "skillDomain": "SPEAKING",
       "contextSnippet": "Saisonanalyse mit dem Staff"
+    },
+    {
+      "id": "fe_med_01",
+      "field": "MEDICINE",
+      "situationDe": "Übergabe eines Patienten an die Spätschicht",
+      "typicalErrorDe": "Der Patient kam mit Schmerzen, Werte sind nicht ganz gut, schauen Sie mal drauf.",
+      "correctedDe": "Der Patient wurde am Vormittag mit Brustschmerzen aufgenommen; das Troponin ist leicht erhöht, das EKG unauffällig, die Schmerzen sind rückläufig. Bitte kontrollieren Sie um 22 Uhr die Vitalwerte und um 6 Uhr das Troponin.",
+      "c1AlternativesDe": [
+        "Aufgenommen am Vormittag wegen Brustschmerzen: Troponin leicht erhöht, EKG unauffällig, Schmerzen aktuell rückläufig; zu erledigen sind die Vitalzeichen um 22 Uhr und die Troponin-Kontrolle um 6 Uhr.",
+        "Brustschmerz-Patient von heute Vormittag: leicht erhöhtes Troponin bei unauffälligem EKG, rückläufige Schmerzen; ich bitte um Vitalwerte um 22 Uhr und Troponin-Kontrolle um 6 Uhr."
+      ],
+      "explanationDe": "Auf C1-Niveau übergeben Sie nach einem festen Schema mit Zeiten und konkreten Werten, statt mit vagen Angaben („nicht ganz gut“, „mal drauf schauen“); die übernehmende Schicht muss ohne Rückfragen handeln können.",
+      "explanationDeInformell": "Auf C1 übergibst du mit konkreten Werten und festen Zeiten statt mit „nicht ganz gut“; die nächste Schicht muss ohne Nachfragen wissen, was zu tun ist.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Übergabe an die Spätschicht"
+    },
+    {
+      "id": "fe_med_02",
+      "field": "MEDICINE",
+      "situationDe": "Aufklärung vor einer Darmspiegelung",
+      "typicalErrorDe": "Da kann schon mal was passieren, aber das ist selten, unterschreiben Sie einfach hier.",
+      "correctedDe": "Der Eingriff ist gut verträglich; ernsthafte Komplikationen wie eine Verletzung der Darmwand sind sehr selten, treten aber in etwa einem von tausend Fällen auf, und darüber muss ich Sie aufklären, bevor Sie einwilligen.",
+      "c1AlternativesDe": [
+        "Ich muss Sie über zwei Risiken aufklären: eine Verletzung der Darmwand und Nachblutungen; beide sind mit etwa eins zu tausend sehr selten, aber rechtlich und medizinisch gehören sie in dieses Gespräch.",
+        "Die Darmspiegelung ist ein Routineeingriff mit sehr seltenern ernsten Komplikationen; ich erkläre Ihnen die beiden wichtigsten, damit Ihre Einwilligung informiert ist."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die wesentlichen Risiken konkret und mit einer Größenordnung, ohne zu dramatisieren oder zu bagatellisieren; „unterschreiben Sie einfach“ unterläuft den Sinn der Aufklärung, nämlich eine informierte Einwilligung.",
+      "explanationDeInformell": "Auf C1 nennst du die Risiken konkret mit Größenordnung, ohne Panik zu machen und ohne sie kleinzureden; „einfach unterschreiben“ macht die Aufklärung wertlos.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Aufklärung vor Endoskopie"
+    },
+    {
+      "id": "fe_med_03",
+      "field": "MEDICINE",
+      "situationDe": "Visite: geänderte Medikation erklären",
+      "typicalErrorDe": "Ihre Nierenwerte sind nicht so toll, deshalb setzen wir das alte Medikament ab und geben Ihnen ein anderes.",
+      "correctedDe": "Ihre Blutwerte zeigen, dass Ihre Nieren zurzeit etwas schwächer arbeiten; das bisherige Medikament belastet die Nieren zusätzlich, deshalb tauschen wir es gegen ein nierenschonenderes aus.",
+      "c1AlternativesDe": [
+        "Die Nierenwerte sind leicht verschlechtert; weil Ihr bisheriges Medikament die Nieren belasten kann, stellen wir auf ein schonenderes Präparat um.",
+        "Ihre Nieren arbeiten im Moment nicht mit voller Leistung, und genau deshalb wechseln wir das Medikament: Das neue schont die Nieren und wirkt bei Ihnen genauso zuverlässig."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („nicht so toll“) durch eine verständliche Befundbeschreibung und verknüpfen sie kausal mit der Therapieänderung („weil..., deshalb...“); so kann die Patientin die Entscheidung nachvollziehen.",
+      "explanationDeInformell": "Auf C1 sagst du, was genau los ist, und begründest die Änderung mit einem klaren weil-deshalb statt mit „nicht so toll“; nur so kann die Patientin mitdenken.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Visite: Medikationswechsel"
+    },
+    {
+      "id": "fe_med_04",
+      "field": "MEDICINE",
+      "situationDe": "Gespräch über fehlende Pflegedokumentation",
+      "typicalErrorDe": "Sie haben wieder nicht dokumentiert, das kann so nicht weitergehen, das wissen Sie doch.",
+      "correctedDe": "Bei zwei Patienten fehlt in Ihrer Dokumentation die Medikamentengabe vom Dienstag; ich will zuerst verstehen, wie es dazu kam, und zugleich klarstellen: Die lückenlose Dokumentation ist nicht verhandelbar, sie ist medizinisch und rechtlich verbindlich.",
+      "c1AlternativesDe": [
+        "Mir ist aufgefallen, dass am Dienstag bei zwei Patienten die Medikamentengabe in Ihrer Dokumentation fehlt; erzählen Sie mir, wie die Nacht lief, und lassen Sie uns klären, wie wir die Lücken künftig vermeiden.",
+        "Zwei fehlende Einträge zur Medikamentengabe vom Dienstag sind der Anlass dieses Gesprächs; mich interessiert, was dahintersteckt, und zugleich muss ich sagen: Die Dokumentation ist eine Pflicht, keine Kür."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie den Sachverhalt konkret und datiert, öffnen mit einer offenen Frage den Raum für Gründe und formulieren die Pflicht als klare Grenze statt als pauschalen Vorwurf („wieder nicht“, „das wissen Sie doch“).",
+      "explanationDeInformell": "Auf C1 sagst du konkret, was wann fehlt, fragst ehrlich nach den Gründen und ziehst die Grenze klar statt mit „wieder nicht“ Vorwürfe zu machen.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Dokumentationsmängel ansprechen"
+    },
+    {
+      "id": "fe_med_05",
+      "field": "MEDICINE",
+      "situationDe": "Fallbesprechung: konservative Therapieoption vertreten",
+      "typicalErrorDe": "Ich wäre eher dagegen, die Frau zu operieren, das ist mir zu riskant in dem Alter.",
+      "correctedDe": "Angesichts ihres Zustands halte ich das Operationsrisiko für höher als den zu erwartenden Gewinn; die Patientin selbst schwankt, und solange die Lebensqualität mit der konservativen Therapie gesichert ist, empfehle ich, diesen Weg zuerst konsequent zu gehen.",
+      "c1AlternativesDe": [
+        "Meine Empfehlung ist die konservative Therapie: Das Operationsrisiko übersteigt bei ihr den erwarteten Nutzen, und ihr eigener Unwille spricht dafür, den schonenden Weg konsequent zu gehen.",
+        "Bevor wir operieren, sollten wir die konservative Option ausschöpfen: Das Risiko des Eingriffs ist in ihrem Zustand erheblich, ihr Wille schwankt, und die Lebensqualität ist medikamentös gut zu halten."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Position mit einer Nutzen-Risiko-Abwägung und dem Patientenwillen statt mit Gefühl („wäre eher dagegen“) und Alterspauschale; die Runde braucht gewichtete Argumente, keine Bauchgefühle.",
+      "explanationDeInformell": "Auf C1 begründest du mit Nutzen, Risiko und Patientenwille statt mit Bauchgefühl und Alter; in der Fallbesprechung zählen gewichtete Argumente.",
+      "tags": [
+        "MEDICINE",
+        "Wissenschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Fallbesprechung: Therapieoptionen"
+    },
+    {
+      "id": "fe_med_06",
+      "field": "MEDICINE",
+      "situationDe": "Beschwerde über Wartezeit in der Notaufnahme",
+      "typicalErrorDe": "Da kann ich auch nichts machen, wir sind halt voll, Sie müssen sich gedulden wie alle anderen.",
+      "correctedDe": "Ich verstehe, dass zwei Stunden Warten mit einer kranken Mutter sehr belastend sind; die Reihenfolge richtet sich nach der Dringlichkeit, nicht nach der Ankunftszeit. Ihre Mutter ist stabil und überwacht, und ich erkundige mich jetzt, wann sie an der Reihe ist.",
+      "c1AlternativesDe": [
+        "Dass Sie sich sorgen, ist völlig verständlich; bei uns entscheidet die Dringlichkeit über die Reihenfolge, nicht die Wartezeit. Ihre Mutter wird überwacht, und ich schaue jetzt konkret nach, wo sie steht.",
+        "Zwei Stunden sind lang, wenn man wartet und sich sorgt; die Ordnung in der Notaufnahme folgt der Dringlichkeit. Ihre Mutter ist stabil, und ich gebe Ihnen in zehn Minuten einen aktuellen Stand."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie zuerst die emotionale Lage, erklären dann die Triage-Logik verständlich und enden mit einem konkreten, haltbaren Schritt; Abwimmeln („da kann ich nichts machen“) eskaliert die Situation zuverlässig.",
+      "explanationDeInformell": "Auf C1 nimmst du zuerst den Ärger ernst, erklärst dann die Triage-Logik und bietest einen konkreten Schritt an; „da kann ich nichts machen“ macht alles schlimmer.",
+      "tags": [
+        "MEDICINE",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Wartezeit-Beschwerde deeskalieren"
     }
   ]
 }
