@@ -279,6 +279,10 @@ fun SessionPlayerScreen(
         session.activeBeat?.let { finished ->
             session.completeBeat(finished)?.let { completed ->
                 onSessionBeatNavigated(completed.id)
+                // SessionController is not Compose state: without an explicit
+                // invalidation the next beat only renders once some other state
+                // changes (observed on device as dead "Weiter" taps).
+                sessionUiRevision += 1
             }
         }
     }
