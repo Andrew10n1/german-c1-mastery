@@ -252,7 +252,7 @@ fun DsScreenHeader(
             Text(
                 text = kicker.uppercase(),
                 style = DsKickerStyle,
-                color = palette.accentFor(DsMood.PRIMARY)
+                color = DaylightColors.Ember
             )
             Text(
                 text = title,

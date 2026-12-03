@@ -205,7 +205,7 @@ fun SpeakHomeScreen(
                 Text(
                     text = "SPRECHEN",
                     style = MaterialTheme.typography.labelMedium,
-                    color = palette.primaryAccent
+                    color = com.example.ui.ds.DaylightColors.Ember
                 )
                 Text(
                     text = "Sag es auf Deutsch.",
@@ -228,14 +228,14 @@ fun SpeakHomeScreen(
                         .clickable { voiceController.selectPersona(persona) }
                         .testTag("live_persona_${persona.id}"),
                     shape = DsShape.pill,
-                    color = if (on) palette.primaryAccent.copy(alpha = 0.18f) else palette.cardSurface,
-                    border = BorderStroke(1.dp, if (on) palette.primaryAccent else palette.borderStroke)
+                    color = if (on) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.18f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, if (on) com.example.ui.ds.DaylightColors.Ember else palette.borderStroke)
                 ) {
                     Text(
                         text = persona.badgeDe,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (on) palette.primaryAccent else palette.textPrimary,
+                        color = if (on) com.example.ui.ds.DaylightColors.Ember else palette.textPrimary,
                         maxLines = 1
                     )
                 }
@@ -315,7 +315,7 @@ fun SpeakHomeScreen(
                                 Icon(
                                     imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                                     contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
-                                    tint = palette.primaryAccent
+                                    tint = com.example.ui.ds.DaylightColors.Ember
                                 )
                             }
                         }
@@ -341,7 +341,7 @@ fun SpeakHomeScreen(
         Text(
             text = if (showMoreSpeak) "Weniger ↑" else "Mehr Übungen ↓",
             style = MaterialTheme.typography.labelLarge,
-            color = palette.primaryAccent,
+            color = com.example.ui.ds.DaylightColors.Ember,
             modifier = Modifier
                 .heightIn(min = 48.dp)
                 .clickable { showMoreSpeak = !showMoreSpeak }
@@ -406,14 +406,14 @@ fun SpeakHomeScreen(
                             Text("· $c", style = MaterialTheme.typography.bodySmall, color = palette.tertiaryAccent)
                         }
                         Text(
-                            "Musterantwort (nicht auswendig lernen – Struktur und Kollokationen übernehmen):",
+                            "Musterantwort",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary
                         )
                         Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
                     DsGhostAction(
-                        text = if (expandedScenarioId == scenario.id) "Weniger anzeigen" else "Rückfragen, Kollokationen & Musterantwort",
+                        text = if (expandedScenarioId == scenario.id) "Weniger" else "Musterantwort",
                         onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
                     )
                     }
@@ -629,7 +629,7 @@ private fun RepairDrillCard() {
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         if (drill.targetObjectiveDe.isNotBlank()) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalAlignment = Alignment.CenterVertically) {
-                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                 Text(drill.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             }
         }
@@ -729,7 +729,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "NATÜRLICHERE FASSUNG" + (chosenOption?.let { " · ${it.labelDe}" } ?: ""),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
+                    color = com.example.ui.ds.DaylightColors.Ember
                 )
                 Text(
                     chosenOption?.textDe ?: "Wähle unten eine Fassung.",
@@ -746,7 +746,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "VIER BLICKWINKEL — KEINE NOTE",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
+                    color = com.example.ui.ds.DaylightColors.Ember
                 )
                 listOf(
                     "1 · Grammatisch richtig" to
@@ -775,12 +775,12 @@ private fun NaturalnessCoachCard(
                     val chosen = selected == index
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        color = if (chosen) palette.primaryAccent.copy(alpha = 0.12f) else palette.elevatedSurface,
-                        border = BorderStroke(1.dp, if (chosen) palette.primaryAccent else palette.borderStroke),
+                        color = if (chosen) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.12f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                        border = BorderStroke(1.dp, if (chosen) com.example.ui.ds.DaylightColors.Ember else palette.borderStroke),
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                             Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
                     }
@@ -789,7 +789,7 @@ private fun NaturalnessCoachCard(
                     Text(
                         "DEINE NÄCHSTE AUFGABE",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent
+                        color = com.example.ui.ds.DaylightColors.Ember
                     )
                     Text(challenge, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
@@ -834,7 +834,7 @@ private fun NaturalnessCoachCard(
                         )
                     }
                     SpeakingReformulationLoop.Stage.TRANSFER -> {
-                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                         Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         // Spoken transfer: a fresh turn for the new situation
                         // — not the coached sentence, not the reformulation,
@@ -891,7 +891,7 @@ private fun NaturalnessCoachCard(
             }
             NaturalnessCoachUiState.Loading -> {
                 listOf(14, 64, 14).forEach { h ->
-                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = palette.elevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
+                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth().height(h.dp)) {}
                 }
             }
             else -> {
@@ -972,15 +972,15 @@ private fun DiscussionCard(
             DiscussionEngine.topics.forEach { t ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
-                    border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.borderStroke),
+                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.DaylightColors.Ember else palette.borderStroke),
                     // (Bug scan A-03, 29 Nov 2026.) The chip was ~26 dp tall;
                     // heightIn(48.dp) + symmetric 16 dp vertical padding make
                     // it a 48 dp touch target with a centred label.
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
-                        color = if (t.id == selectedTopicId && aiTopic == null) palette.primaryAccent else palette.textSecondary,
+                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.DaylightColors.Ember else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
@@ -1143,28 +1143,28 @@ private fun SimulationCard(
             SimulationEngine.scenarios.forEach { s ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
-                    border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.borderStroke),
+                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) com.example.ui.ds.DaylightColors.Ember else palette.borderStroke),
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
-                        color = if (s.id == selectedId && aiTurn == null) palette.primaryAccent else palette.textSecondary,
+                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.DaylightColors.Ember else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
         scenario?.let { s ->
             Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = palette.secondaryAccent)
+            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.DaylightColors.Ember)
             turn?.let { t ->
-                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                         // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
                         t.unexpectedDevelopmentDe?.let {
-                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
+                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                         }
                     }
                 }
@@ -1238,13 +1238,13 @@ private fun ListeningCard(
             listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (mode == idx) palette.primaryAccent.copy(alpha = 0.14f) else palette.elevatedSurface,
-                    border = BorderStroke(1.dp, if (mode == idx) palette.primaryAccent else palette.borderStroke),
+                    color = if (mode == idx) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, if (mode == idx) com.example.ui.ds.DaylightColors.Ember else palette.borderStroke),
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
-                        color = if (mode == idx) palette.primaryAccent else palette.textSecondary,
+                        color = if (mode == idx) com.example.ui.ds.DaylightColors.Ember else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
@@ -1276,12 +1276,12 @@ private fun ListeningCard(
                 Text(
                     "Textabdeckung $coverage% · keine Aussprachebewertung",
                     style = MaterialTheme.typography.labelSmall,
-                    color = palette.primaryAccent
+                    color = com.example.ui.ds.DaylightColors.Ember
                 )
             }
         } else {
             gaps.firstOrNull()?.let { gap ->
-                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ember)
                 // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                 Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
                 // §06: the reconstruction is spoken aloud, not typed —
