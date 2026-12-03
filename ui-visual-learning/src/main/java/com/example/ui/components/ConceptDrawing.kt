@@ -47,17 +47,22 @@ fun ConceptDrawing(
             .semantics { contentDescription = "Skizze: ${diagramType.name.lowercase()} mit $n Teilen, Teil ${hi + 1} im Fokus" }
             .testTag("concept_drawing")
     ) {
-        val faint = ink.copy(alpha = 0.28f)
+        // 3 Dec 2026, Instinct (lane A): all archetype colours come from PaletteB (owner
+        // direction via Main) - violet focus marks, blue-grey neutrals instead of warm
+        // ivory/ember. The accent/ink params stay for source compatibility.
+        val drawAccent = com.example.ui.ds.PaletteB.PrimaryFill
+        val drawInk = com.example.ui.ds.PaletteB.TextPrimary
+        val faint = drawInk.copy(alpha = 0.28f)
         val stroke = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
         when (diagramType) {
-            MentalDiagramArchetype.PIPELINE -> pipeline(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.SPECTRUM -> spectrum(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.BRACKET -> bracket(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.MATRIX_2X2 -> matrix(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.SCALE -> scale(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.BRIDGE -> bridge(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.FUNNEL -> funnel(n, hi, accent, ink, faint, stroke)
-            MentalDiagramArchetype.LOOP -> loop(n, hi, accent, ink, faint, stroke)
+            MentalDiagramArchetype.PIPELINE -> pipeline(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.SPECTRUM -> spectrum(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.BRACKET -> bracket(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.MATRIX_2X2 -> matrix(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.SCALE -> scale(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.BRIDGE -> bridge(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.FUNNEL -> funnel(n, hi, drawAccent, drawInk, faint, stroke)
+            MentalDiagramArchetype.LOOP -> loop(n, hi, drawAccent, drawInk, faint, stroke)
         }
     }
 }
