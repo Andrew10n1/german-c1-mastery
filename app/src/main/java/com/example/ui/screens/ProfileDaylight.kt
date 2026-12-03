@@ -198,7 +198,7 @@ internal fun DaylightProfileHeader(
                 measurer.measure(
                     text = title,
                     style = daylightHero(with(density) { candidate.toSp() }),
-                    maxLines = adaptiveMaxLines(1),
+                    maxLines = 1,
                     softWrap = false
                 ).size.width <= availablePx
             }
