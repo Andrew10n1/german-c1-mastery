@@ -56,16 +56,20 @@ of interruptions.
   (Schreiben 80 → official 75 min; Sprechen 24 → official 20 min).
   Fixed in ExamSimulationEngine.SectionKind; Lesen 65 / Hören 40 already matched.
   No test pinned the old values (checked ExamSimulationEngineTest).
+- G2 Schreiben T1 length (fixed 3 Dec 2026). All 24 "Schreiben T1" prompts now ask
+  minWords 230 with "(ca. 230 Wörter)" inline (forum_03/forum_04: "von circa 230
+  Wörtern"). Every modelResponse was re-authored to 216–256 words (centered on ~230)
+  in the prompt's own register and collocation set — expanded argumentation, extra
+  evidence/counter-argument blocks, original openings kept where sound; three
+  grammatically broken openings (t1_07, t1_09, t1_10) were repaired. T2 prompts
+  intentionally unchanged. WritingPromptFormatIntegrityTest pins writingType fields
+  only, no word counts (checked).
+
+- G2 Schreiben T1 length below official — FIXED 3 Dec 2026 (see FIXED section below).
+  T2 note still open: app T2 asks 120–220 words, official T2 is ~120; left unchanged
+  per parent scope (G2 covered T1 only).
 
 ### FIXABLE — proposals with exact targets (not applied in this pass)
-
-- G2 Schreiben T1 length below official. The 24 "Schreiben T1" prompts ask
-  minWords 120–180 ("ca. 150–180 Wörter" inline); official T1 is ~230 words and the
-  module total is ≥350. Recommendation: raise T1 minWords to ~230 and T2 to ~120
-  (official T2 is ~120; app T2 asks 120–220, partly far above). Text types themselves
-  are appropriate (Forum/Stellungnahme/Leserbrief ≈ Diskussionsbeitrag; formal E-Mail/
-  Beschwerde = T2). Not mass-edited here: every prompt carries the word count inline
-  in its German instruction, so this is 24+10 careful text edits, not a constant flip.
 - G3 Hören has no exam-format task types in regular training. Official Hören uses
   matching (statements → items) and stimmt/stimmt-nicht-stimmt/nicht gesagt at
   authentic tempo, texts heard once (T1/T3) or twice (T2/T4). The app trains listening
