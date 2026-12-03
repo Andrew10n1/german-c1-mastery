@@ -2091,6 +2091,7 @@ fun EditorialCoverPanel(
 ) {
     val palette = LocalVibePalette.current
     val accent = MaterialTheme.colorScheme.primary
+    val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
         modifier = modifier
@@ -2105,9 +2106,9 @@ fun EditorialCoverPanel(
                 )
             )
             .auroraWash(
-                base = palette.imprintStageBg,
+                base = Color(0xFF0B0B0D),
                 accent = MaterialTheme.colorScheme.primary,
-                accentAlpha = 0.16f,
+                accentAlpha = 0.08f,
                 fillBase = false
             )
             .testTag("podcast_cover")
@@ -2157,8 +2158,8 @@ fun EditorialCoverPanel(
                 drawRect(
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            palette.goldAccent.copy(alpha = 0.40f),
-                            palette.goldAccent.copy(alpha = 0.10f),
+                            ember.copy(alpha = 0.26f),
+                            ember.copy(alpha = 0.05f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         start = Offset(w * 0.98f, 0f),
@@ -2168,7 +2169,7 @@ fun EditorialCoverPanel(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            palette.heroSecondaryAccent.copy(alpha = 0.52f),
+                            ember.copy(alpha = 0.22f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         center = Offset(w * 0.82f, h * 0.18f),
@@ -2180,7 +2181,7 @@ fun EditorialCoverPanel(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            palette.heroSecondaryAccent.copy(alpha = 0.22f),
+                            ember.copy(alpha = 0.08f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         center = Offset(w * 0.10f, h * 0.94f),
