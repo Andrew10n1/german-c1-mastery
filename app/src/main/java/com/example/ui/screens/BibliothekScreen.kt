@@ -499,12 +499,11 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
-            .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
             .clickable(role = Role.Button) {
                 if (meaningHidden) revealed = true
                 else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(DsSpace.lg),
+            .padding(vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
@@ -532,7 +531,7 @@ private fun WordEntry(
                 style = daylightSerif(18.sp, italic = true),
                 fontStyle = FontStyle.Italic,
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 2,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
