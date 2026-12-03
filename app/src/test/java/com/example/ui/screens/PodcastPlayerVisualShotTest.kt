@@ -137,6 +137,6 @@ class PodcastPlayerVisualShotTest {
     fun podcastPlayerAt840() = render(840, "podcast_player_editorial")
 
     @Test
-    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    @Config(sdk = [35], qualifiers = "w390dp-h1700dp-xxhdpi")
     fun podcastPlayerWithTranscriptAt390() = render(390, "podcast_player_transcript", withTranscript = true)
 }
