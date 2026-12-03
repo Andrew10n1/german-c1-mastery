@@ -1719,7 +1719,7 @@ internal fun ArticleContextDrawer(
                     .testTag("article_context_drawer")
             ) {
                 MastheadPhoto(
-                    com.example.ui.ds.DaylightPlaces.heidelberg,
+                    com.example.R.drawable.photo_heute_stuttgart,
                     0.5f,
                     Modifier.fillMaxWidth().height(180.dp)
                 )

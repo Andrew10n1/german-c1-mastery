@@ -52,8 +52,8 @@ internal fun PlacementResultScreen(
                 kicker = "Dein Startpunkt",
                 title = "Startpunkt",
                 subtitle = null,
-                photo = com.example.ui.ds.DaylightPlaces.berlin,
-                photoFocusY = 0.3f
+                photo = com.example.ui.ds.DaylightPlaces.esslingen,
+                photoFocusY = 0.35f
             )
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 com.example.ui.ds.DsCard {

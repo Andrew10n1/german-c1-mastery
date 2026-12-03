@@ -183,7 +183,17 @@ fun SpeakHomeScreen(
                 .clip(RoundedCornerShape(20.dp))
         ) {
             // City photo with the shared palette B scrim (same as Bibliothek and Profil).
-            MastheadPhoto(com.example.ui.ds.DaylightPlaces.rothenburgGasse, 0.5f, Modifier.fillMaxSize())
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.35f, Modifier.fillMaxSize())
+            // Left scrim: keeps the white serif title readable on the bright photo.
+            Box(
+                modifier = Modifier.matchParentSize().background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f),
+                        0.6f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
+                        1f to androidx.compose.ui.graphics.Color.Transparent
+                    )
+                )
+            )
             Column(
                 modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.lg),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
