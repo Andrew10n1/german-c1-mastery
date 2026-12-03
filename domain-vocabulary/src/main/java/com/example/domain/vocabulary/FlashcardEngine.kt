@@ -38,6 +38,12 @@ object FlashcardEngine {
             .map { buildCard(it) }
             .toList()
 
+    /** The learner's own words first; a library card with the same expression is dropped. */
+    fun mergeDecks(mine: List<Flashcard>, library: List<Flashcard>): List<Flashcard> {
+        val seen = mine.map { it.expression.lowercase().trim() }.toSet()
+        return mine + library.filter { it.expression.lowercase().trim() !in seen }
+    }
+
     fun buildCard(card: C1VocabCard): Flashcard {
         val cloze = makeCloze(card.expression, card.exampleDe)
         return Flashcard(
@@ -130,7 +136,7 @@ object FlashcardEngine {
      * Session queue: due cards first (most overdue first), then new cards in a
      * day-rotated order so each day starts at a different place of the deck.
      */
-    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6): List<Flashcard> {
+    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6, rankOf: ((Flashcard) -> Int)? = null): List<Flashcard> {
         val due = deck.filter { states[it.id]?.let { s -> s.dueDay <= today } == true }
             .sortedBy { states.getValue(it.id).dueDay }
         val picked = due.take(size)
@@ -138,7 +144,8 @@ object FlashcardEngine {
         val fresh = deck.filter { it.id !in states }
         val newCards = if (fresh.isEmpty()) emptyList() else {
             val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
-            val rotated = fresh.drop(start) + fresh.take(start)
+            // Frequency recipe: when ranks are known, the most frequent expressions come first.
+            val rotated = if (rankOf != null) fresh.sortedBy { rankOf(it) } else fresh.drop(start) + fresh.take(start)
             // The learner's own saved words are introduced before the built-in deck.
             (rotated.filter { it.mine } + rotated.filter { !it.mine }).take(minOf(maxNew, room))
         }

@@ -94,7 +94,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
                         .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
                 }.getOrDefault(emptyList())
-                val deck = mine + FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards)
+                val deck = FlashcardEngine.mergeDecks(mine, FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards))
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
@@ -230,7 +230,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
     val states = remember { store.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
     val trainedBefore = remember { states.size }
-    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today)) } }
+    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
     var position by remember { mutableStateOf(0) }
     var knew by remember { mutableStateOf(0) }
     var requeued by remember { mutableStateOf(setOf<String>()) }

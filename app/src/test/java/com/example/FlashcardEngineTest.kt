@@ -62,6 +62,15 @@ class FlashcardEngineTest {
         assertEquals("saved-word:1", s.first().id)
     }
 
+    @Test fun newCardsFollowFrequencyAndDuplicatesDrop() {
+        val ranks = mapOf("c1" to 900, "c2" to 50, "c3" to 400)
+        val deck = listOf(card("c1"), card("c2"), card("c3"))
+        val s = FlashcardEngine.buildSession(deck, emptyMap(), today = 7, size = 5, maxNew = 3, rankOf = { ranks.getValue(it.id) })
+        assertEquals(listOf("c2", "c3", "c1"), s.map { it.id })
+        val mine = Flashcard("m", "C2", "x", "s", null, null, mine = true)
+        assertEquals(listOf("m", "c1", "c3"), FlashcardEngine.mergeDecks(listOf(mine), deck).map { it.id })
+    }
+
     @Test fun sessionPutsDueFirstThenNew() {
         val deck = (1..10).map { card("c$it") }
         val states = mapOf("c3" to CardState(1, 90), "c4" to CardState(1, 200))
