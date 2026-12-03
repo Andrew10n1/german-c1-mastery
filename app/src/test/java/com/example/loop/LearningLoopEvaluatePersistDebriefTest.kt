@@ -212,7 +212,7 @@ class LearningLoopEvaluatePersistDebriefTest {
             }
             pending.await()
         }
-        assertEquals("Die Auswertung der Sitzung konnte nicht gespeichert werden.", received)
+        assertEquals("Das hat gerade nicht geklappt. Versuch es gleich nochmal.", received)
         assertNull(viewModel.postSessionAdaptation.value)
     }
 

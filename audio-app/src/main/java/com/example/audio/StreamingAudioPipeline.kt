@@ -11,7 +11,7 @@ suspend fun processStreamingAudio(
         if (chunk.isEmpty()) break
         val result = transcribe(chunk, false)
         if (!result.isSuccess) {
-            onError(result.error ?: "Transkription fehlgeschlagen.")
+            onError(result.error ?: "Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
         } else if (result.text.isNotBlank()) {
             onResult(result)
         }
@@ -19,7 +19,7 @@ suspend fun processStreamingAudio(
 
     val finalResult = transcribe(floatArrayOf(), true)
     if (!finalResult.isSuccess) {
-        onError(finalResult.error ?: "Abschließende Transkription fehlgeschlagen.")
+        onError(finalResult.error ?: "Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
     } else if (finalResult.text.isNotBlank()) {
         onResult(finalResult)
     }

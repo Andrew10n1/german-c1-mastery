@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import android.app.Application
 import java.io.File
 import androidx.lifecycle.viewModelScope
@@ -88,7 +89,7 @@ internal fun MainViewModel.startArenaSessionImpl(
                 if (requestId == arenaSessionRequestId && mode == ArenaMode.AI_CUSTOM_DRILLS) {
                     _arenaState.value = ArenaUiState(mode = mode, totalQuestions = 0, sessionFinished = true)
                     _drillGenState.value = DrillGenUiState.Error(
-                        error.localizedMessage ?: "Die Übungen konnten nicht geladen werden. Bitte erneut versuchen."
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             }
@@ -166,7 +167,7 @@ internal fun MainViewModel.submitArenaAnswerImpl() {
                             state.copy(
                                 isSubmitted = true,
                                 isRecording = false,
-                                submissionError = "Die Antwort wurde angezeigt, aber der Lernfortschritt konnte nicht sicher gespeichert werden. Diese Antwort wird nicht erneut gewertet."
+                                submissionError = "Die Antwort ist zu sehen, der Fortschritt ist aber noch nicht sicher gespeichert. Diese Antwort wird nicht erneut gewertet."
                             )
                         } else state
                     }
@@ -233,8 +234,7 @@ internal fun MainViewModel.advanceArenaQuestionImpl() {
                     _arenaState.update { active ->
                         if (active.currentItem?.id == currentItemId) active.copy(
                             isAdvancing = false,
-                            submissionError = error.localizedMessage
-                                ?: "Die nächste Aufgabe konnte nicht geladen werden. Bitte erneut versuchen."
+                            submissionError = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         ) else active
                     }
                 }

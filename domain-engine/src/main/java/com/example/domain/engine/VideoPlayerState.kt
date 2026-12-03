@@ -51,7 +51,7 @@ data class VideoPlayerState(
             if (state.sourceKey == null) state else state.copy(isBuffering = true, isPlaying = false)
 
         fun onError(state: VideoPlayerState, message: String): VideoPlayerState =
-            state.copy(isPlaying = false, isBuffering = false, errorMessage = message.ifBlank { "Wiedergabe fehlgeschlagen." })
+            state.copy(isPlaying = false, isBuffering = false, errorMessage = message.ifBlank { "Das hat gerade nicht geklappt. Versuch es gleich nochmal." })
 
         fun onRecovered(state: VideoPlayerState): VideoPlayerState =
             state.copy(errorMessage = null, isBuffering = false)

@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.PersonalizedExercise
 import kotlinx.coroutines.CancellationException
@@ -47,7 +48,7 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
                     )
                     if (requestId == spontaneousEvalRequestId) {
                         _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                            error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
+                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         )
                     }
                 }
@@ -57,7 +58,7 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
         } catch (error: Exception) {
             if (requestId == spontaneousEvalRequestId) {
                 _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                    error.localizedMessage ?: "AI-Gegenpart-Analyse fehlgeschlagen."
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                 )
             }
         }
@@ -103,7 +104,7 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
                     if (error is CancellationException) throw error
                     if (requestId == naturalnessCoachRequestId) {
                         _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                            error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                            error.userFacingGerman("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
                         )
                     }
                 }
@@ -113,7 +114,7 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
         } catch (error: Exception) {
             if (requestId == naturalnessCoachRequestId) {
                 _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                    error.localizedMessage ?: "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+                    error.userFacingGerman("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
                 )
             }
         }

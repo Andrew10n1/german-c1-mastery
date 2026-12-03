@@ -1,5 +1,6 @@
 package com.example.audio
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
@@ -88,7 +89,7 @@ class StreamingAsrClient(context: Context) {
                 appContext.stopService(serviceIntent)
                 mutableState.value = StreamingAsrState(
                     hasAttempted = true,
-                    error = "Der lokale Aufnahmedienst konnte nicht gestartet werden."
+                    error = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 )
             }
         } catch (error: Exception) {
@@ -100,7 +101,7 @@ class StreamingAsrClient(context: Context) {
             appContext.stopService(serviceIntent)
             mutableState.value = StreamingAsrState(
                 hasAttempted = true,
-                error = error.localizedMessage ?: "Der lokale Aufnahmedienst konnte nicht gestartet werden."
+                error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             )
         }
     }
@@ -134,7 +135,7 @@ class StreamingAsrClient(context: Context) {
         val boundService = service ?: run {
             mutableState.value = mutableState.value.copy(
                 isRecording = false,
-                error = "Der lokale Aufnahmedienst konnte nicht verbunden werden."
+                error = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             )
             return
         }

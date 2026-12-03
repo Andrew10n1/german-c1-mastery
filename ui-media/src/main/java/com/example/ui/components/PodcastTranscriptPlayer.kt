@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -325,7 +326,7 @@ fun PodcastPlayerCard(
                     feedError = if (!onlineNow) {
                         "Keine Verbindung. Der RSS-Feed ist offline nicht erreichbar."
                     } else {
-                        it.localizedMessage ?: "RSS-Feed nicht erreichbar."
+                        it.userFacingGerman("RSS-Feed nicht erreichbar.")
                     }
                 }
             )
@@ -566,8 +567,7 @@ fun PodcastPlayerCard(
             onSuccess = { TranscriptUi.Ready(it) },
             onFailure = {
                 TranscriptUi.Unavailable(
-                    it.localizedMessage
-                        ?: "Für diese Folge ist kein Transkript verfügbar."
+                    it.userFacingGerman("Für diese Folge ist kein Transkript verfügbar.")
                 )
             }
         )
@@ -615,8 +615,7 @@ fun PodcastPlayerCard(
                 asr.createLocalTranscript(ep).fold(
                     onSuccess = { transcriptState = TranscriptUi.Ready(it) },
                     onFailure = {
-                        createErrorDe = it.localizedMessage
-                            ?: "Transkript konnte nicht erstellt werden."
+                        createErrorDe = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     }
                 )
             } finally {
@@ -1371,7 +1370,7 @@ fun PodcastPlayerCard(
                                 }
                             }
                             "FAILED" -> Text(
-                                text = asrStatus.errorDe ?: "Transkript konnte nicht erstellt werden.",
+                                text = asrStatus.errorDe ?: "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.DANGER)
                             )
@@ -1415,7 +1414,7 @@ fun PodcastPlayerCard(
                             Text(
                                 text = when {
                                     asrStatus.phase == "FAILED" && forThisEpisode ->
-                                        "Whisper-Transkription fehlgeschlagen."
+                                        "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                                     asrStatus.phase == "CANCELLED" && forThisEpisode ->
                                         "Transkription abgebrochen; du kannst sie erneut starten."
                                     else ->

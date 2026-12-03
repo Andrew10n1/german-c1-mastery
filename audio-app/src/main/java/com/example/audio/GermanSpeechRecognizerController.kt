@@ -86,7 +86,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
                 }
             }.onFailure {
                 isAvailable = false
-                errorMessage = "Spracherkennung konnte nicht initialisiert werden: ${it.message}"
+                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             }
         }
     }

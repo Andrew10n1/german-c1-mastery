@@ -55,7 +55,7 @@ class DialogueTtsController(context: Context) {
                         @Deprecated("Deprecated in API 21")
                         override fun onError(utteranceId: String?) {
                             isSpeaking = false
-                            errorMessage = "Sprachausgabe fehlgeschlagen."
+                            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                         }
                     })
                     isEngineReady = true
@@ -81,7 +81,7 @@ class DialogueTtsController(context: Context) {
             TextToSpeech.SUCCESS
         if (!started) {
             isSpeaking = false
-            errorMessage = "Sprachausgabe fehlgeschlagen."
+            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
         }
     }
 
