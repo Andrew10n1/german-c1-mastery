@@ -581,7 +581,7 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
+                androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) { DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar)) }
                 DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = androidx.compose.ui.graphics.Color.Transparent)
             }
         }
@@ -600,7 +600,7 @@ internal fun renderVisualLessonBeat(
             }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
-            DaylightPrimaryButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
+            androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) { DaylightPrimaryButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar)) }
         }
         }
         pilotStageVocab()
