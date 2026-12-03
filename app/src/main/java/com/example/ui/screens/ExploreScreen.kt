@@ -883,7 +883,7 @@ private fun ExploreSectionIndexItem(
             text = label,
             style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
             color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -917,14 +917,14 @@ private fun ExpressionEntry(
                 text = "„$sentence“",
                 style = DsReadingBody,
                 color = palette.textPrimary,
-                maxLines = 3,
+                maxLines = adaptiveMaxLines(3),
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = "— ${resource.sourceName} · ${resource.format.displayLabel()}",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }

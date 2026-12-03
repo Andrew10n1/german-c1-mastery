@@ -360,9 +360,15 @@ private fun RowScope.SegmentedPillOption(
             .testTag(testTag),
         contentAlignment = Alignment.Center
     ) {
+        // Large text: equal-width segments in a fixed-height pill cannot wrap, so the
+        // label grows at most to 1.15x of the base size (other text still scales fully).
+        val fs = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val base = MaterialTheme.typography.labelLarge
+        val capped = if (fs > 1.15f) base.fontSize * (1.15f / fs) else base.fontSize
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge.copy(
+            style = base.copy(
+                fontSize = capped,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
             ),
             color = textColor,

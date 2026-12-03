@@ -140,14 +140,14 @@ fun FortschrittScreen(
                             insight.statementDe,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             insight.evidenceDe,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                         if (insight.suggestedActionDe.isNotBlank()) {
@@ -155,7 +155,7 @@ fun FortschrittScreen(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.PRIMARY),
-                                maxLines = 1,
+                                maxLines = adaptiveMaxLines(1),
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -234,14 +234,14 @@ fun FortschrittScreen(
                             mapping.ability,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             mapping.unitId + " · " + mapping.grammarTopicIds.joinToString(", "),
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 1,
+                            maxLines = adaptiveMaxLines(1),
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -405,7 +405,7 @@ fun FortschrittScreen(
                             text = weakness.evidenceSummaryDe,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -491,14 +491,14 @@ private fun FortschrittToolRow(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -519,7 +519,7 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             text = report.noteDe,
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
-            maxLines = 2,
+            maxLines = adaptiveMaxLines(2),
             overflow = TextOverflow.Ellipsis
         )
         Row(
@@ -757,7 +757,7 @@ private fun FortschrittHero(
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(790.dp)
+            .then(if (isLargeText()) Modifier.heightIn(min = 790.dp) else Modifier.height(790.dp))
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
@@ -766,25 +766,30 @@ private fun FortschrittHero(
             glowY = 0.22f,
             transparentTop = true
         )
+        // Large text: absolute offsets cannot hold; the same elements flow in a column.
+        val heroLarge = isLargeText()
+        fun heroPad(s: androidx.compose.ui.unit.Dp, t: androidx.compose.ui.unit.Dp, e: androidx.compose.ui.unit.Dp) =
+            Modifier.padding(start = s, end = e, top = if (heroLarge) 14.dp else t)
+        val heroContent: @Composable () -> Unit = {
         Text(
             text = "FORTSCHRITT",
             style = com.example.ui.ds.DaylightLabel,
             color = ivory,
-            modifier = Modifier.padding(start = 24.dp, top = 54.dp)
+            modifier = heroPad(24.dp, 54.dp, 0.dp)
         )
         Text(
             text = streakDays.toString(),
             style = com.example.ui.ds.daylightHero(heroSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             softWrap = false,
-            modifier = Modifier.padding(start = 20.dp, top = 80.dp)
+            modifier = heroPad(20.dp, 80.dp, 0.dp)
         )
         Text(
             text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
             style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = ivory,
-            modifier = Modifier.padding(start = 26.dp, top = 248.dp)
+            modifier = heroPad(26.dp, 248.dp, 0.dp)
         )
         // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
         // and clipped the last day; shrink the dots on narrow screens.
@@ -793,7 +798,7 @@ private fun FortschrittHero(
             ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
         )
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(start = 24.dp, top = 306.dp),
+            modifier = heroPad(24.dp, 306.dp, 0.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (offset in 6 downTo 0) {
@@ -831,7 +836,7 @@ private fun FortschrittHero(
             }
         }
         com.example.ui.ds.DsCard(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
+            modifier = heroPad(18.dp, 361.dp, 18.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -870,7 +875,7 @@ private fun FortschrittHero(
             }
         }
         com.example.ui.ds.DsCard(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
+            modifier = heroPad(18.dp, 513.dp, 18.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -918,6 +923,8 @@ private fun FortschrittHero(
                 }
             }
         }
+        }
+        if (heroLarge) Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) { heroContent() } else heroContent()
     }
     }
 }

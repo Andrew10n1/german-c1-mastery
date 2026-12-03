@@ -180,7 +180,7 @@ fun SessionCover(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
                             color = if (current) ivory else ivory.copy(alpha = 0.6f),
-                            maxLines = 1,
+                            maxLines = adaptiveMaxLines(1),
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }

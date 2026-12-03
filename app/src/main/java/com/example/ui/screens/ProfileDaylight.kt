@@ -198,7 +198,7 @@ internal fun DaylightProfileHeader(
                 measurer.measure(
                     text = title,
                     style = daylightHero(with(density) { candidate.toSp() }),
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     softWrap = false
                 ).size.width <= availablePx
             }
@@ -221,7 +221,7 @@ internal fun DaylightProfileHeader(
                 text = kicker.uppercase(),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f),
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 modifier = Modifier.padding(start = 2.dp)
             )
             Text(
@@ -237,7 +237,7 @@ internal fun DaylightProfileHeader(
                     text = if (subtitleCaps) subtitle.uppercase() else subtitle,
                     style = if (subtitleCaps) DaylightLabel else com.example.ui.ds.daylightSerif(subtitleSize, italic = true),
                     color = ivory.copy(alpha = 0.8f),
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -299,7 +299,7 @@ internal fun DaylightSectionHeader(
             text = title.uppercase(),
             style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            maxLines = 2,
+            maxLines = adaptiveMaxLines(2),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(title); heading() }
         )
@@ -329,7 +329,7 @@ internal fun DaylightPrimaryButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .heightIn(min = 56.dp)
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(28.dp))
             .background((if (flat) DaylightColors.Ember else DaylightColors.Cream).copy(alpha = if (enabled) 1f else 0.4f))
@@ -343,7 +343,9 @@ internal fun DaylightPrimaryButton(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 fontSize = 16.sp
             ),
-            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink
+            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
         )
     }
 }

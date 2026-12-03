@@ -312,7 +312,7 @@ fun SpeakHomeScreen(
                                     text = recording.transcript.take(120),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = palette.textPrimary,
-                                    maxLines = 2,
+                                    maxLines = adaptiveMaxLines(2),
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
@@ -472,7 +472,7 @@ fun SpeakHomeScreen(
                             med.sourceMaterial,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 3,
+                            maxLines = adaptiveMaxLines(3),
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         Text(
@@ -494,7 +494,7 @@ fun SpeakHomeScreen(
                             med.targetReformulationModel,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 3,
+                            maxLines = adaptiveMaxLines(3),
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         // Mediation depth: free answer instead of only reading the model.

@@ -234,13 +234,13 @@ fun UebenHubScreen(
                             text = category.title,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 1
+                            maxLines = adaptiveMaxLines(1)
                         )
                         Text(
                             text = category.caption,
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
-                            maxLines = 2
+                            maxLines = adaptiveMaxLines(2)
                         )
                     }
                 }
