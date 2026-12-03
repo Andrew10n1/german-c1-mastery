@@ -195,9 +195,7 @@ fun CoachDebriefScreen(
             Text(
                 current.feedback.strength,
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
-                color = ivory.copy(alpha = 0.92f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = ivory.copy(alpha = 0.92f)
             )
         }
 
@@ -221,24 +219,22 @@ fun CoachDebriefScreen(
             }
         }
 
-        // Four readings of the session just finished (§3.5): visual chips, each with
-        // a drawn glyph, the concept in 1-2 words, the reading cut to one line.
+        // Four readings of the session just finished (§3.5). Debrief layout
+        // rebuild (3 Dec 2026, Instinct, lane A — user direction via Main: no
+        // cut-off text anywhere, one focused item per section, stacked
+        // full-width rows instead of two-column chips): the correction is the
+        // hero reading in large wrapping serif; the other readings are
+        // full-width rows whose text always wraps, never ellipsizes.
         DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        val readings = listOf(
-            Triple(1, "Grammatisch richtig", current.feedback.correction ?: "Keine Korrektur vermerkt."),
-            Triple(2, "Natürlichkeit", current.feedback.pattern),
-            Triple(3, "Präzision", current.feedback.weakness ?: "Kein Schwachpunkt vermerkt."),
-            Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            readings.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    pair.forEach { (number, title, text) ->
-                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f))
-                    }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                }
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            ReadingHero(
+                number = 1,
+                title = "Grammatisch richtig",
+                text = current.feedback.correction ?: "Keine Korrektur vermerkt."
+            )
+            ReadingRow(number = 2, title = "Natürlichkeit", text = current.feedback.pattern)
+            ReadingRow(number = 3, title = "Präzision", text = current.feedback.weakness ?: "Kein Schwachpunkt vermerkt.")
+            ReadingRow(number = 4, title = "C1-Alternative", text = current.feedback.retention ?: "Nichts zu wiederholen.")
         }
 
         // The plan: summary line, then a drawn timeline of the next steps.
@@ -252,7 +248,7 @@ fun CoachDebriefScreen(
                     modifier = Modifier.padding(top = DsSpace.xs)
                 )
             }
-        PlanTimeline(plan = current.plan.take(3))
+        PlanSteps(plan = current.plan.take(3))
 
         // Learner can respond (§7.19). Andrew's call (3 Dec 2026): no section
         // header - the actions speak for themselves.
@@ -410,15 +406,44 @@ private fun SkillArc(
     }
 }
 
-/** One reading as a visual chip: drawn glyph, concept in 1-2 words, one-line text. */
+/** The focused reading (the correction): glyph + quiet label, then the text in
+ *  large wrapping serif — the one element the learner should actually read. */
 @Composable
-private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifier = Modifier) {
+private fun ReadingHero(number: Int, title: String, text: String) {
     val palette = daylightNightPalette(LocalVibePalette.current)
     Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
             .background(DaylightColors.Ivory.copy(alpha = 0.05f))
-            .padding(DsSpace.sm),
+            .padding(DsSpace.md),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
+            ChipGlyph(number)
+            Text(
+                title,
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+        }
+        Text(
+            text,
+            style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.35f),
+            color = palette.textPrimary
+        )
+    }
+}
+
+/** One secondary reading as a full-width row: glyph + label, text wraps below. */
+@Composable
+private fun ReadingRow(number: Int, title: String, text: String) {
+    val palette = daylightNightPalette(LocalVibePalette.current)
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.xs),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Row(
@@ -429,17 +454,13 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
             Text(
                 title,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = palette.textPrimary
             )
         }
         Text(
             text,
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary
         )
     }
 }
@@ -470,52 +491,40 @@ private fun ChipGlyph(number: Int) {
     }
 }
 
-/** The next steps as a drawn timeline: violet nodes on one hairline, each with its
- *  numbered label (the "1. <headline>" node keeps AiTrainingInteractionTest green). */
+/** The next steps as stacked full-width rows: violet node, numbered headline
+ *  ("1. <headline>" keeps AiTrainingInteractionTest green), detail wrapped
+ *  underneath. No timeline truncation — every step gets its full row. */
 @Composable
-private fun PlanTimeline(plan: List<CoachPlanItem>) {
+private fun PlanSteps(plan: List<CoachPlanItem>) {
     if (plan.isEmpty()) return
     val palette = daylightNightPalette(LocalVibePalette.current)
-    Box(modifier = Modifier.fillMaxWidth().padding(top = DsSpace.xs)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 44.dp)
-                .padding(top = 6.dp)
-                .height(1.5.dp)
-                .background(DaylightColors.Ivory.copy(alpha = 0.14f))
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
-            plan.forEachIndexed { index, item ->
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(13.dp)
-                            .clip(CircleShape)
-                            .background(PaletteB.PrimaryFill)
-                    )
-                    Spacer(Modifier.height(DsSpace.xs))
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = DsSpace.xs),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        plan.forEachIndexed { index, item ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+                verticalAlignment = Alignment.Top
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 4.dp)
+                        .size(13.dp)
+                        .clip(CircleShape)
+                        .background(PaletteB.PrimaryFill)
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         "${index + 1}. ${item.headlineDe}",
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                        color = palette.textPrimary
                     )
                     Text(
                         item.detailDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
                     )
                 }
             }
