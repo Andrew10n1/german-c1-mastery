@@ -50,7 +50,10 @@ class ExamStageShotTest : BeatShotTestBase() {
     fun phoneStage() {
         home(listOf(ExamStageTestState.leadBeat()))
         compose.onNodeWithText("Mietpreise in Berlin").assertExists()
-        compose.onNodeWithText("Schlüsselphrase").assertExists()
+        // 3 Dec 2026 (Instinct, lane I): the Tageslicht Heute cover quotes the day's key
+        // phrase itself in the glass card; the "Schlüsselphrase" caption belonged to the
+        // retired exam-stage hero. Assert the phrase, not the retired label.
+        compose.onNodeWithText("die Kaltmiete").assertExists()
         compose.onNodeWithTag("start_session_btn").assertExists()
         shot("exam_stage_phone_home")
     }

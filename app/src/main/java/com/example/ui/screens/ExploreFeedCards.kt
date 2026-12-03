@@ -104,6 +104,11 @@ internal fun ExploreFeedCard(
     ) {
         FeedCardPhoto(
             resource = resource,
+            // 3 Dec 2026 (Instinct, lane I): while the fallback hero is the photo on show
+            // (publisher image missing, loading or failed), ITS credit renders on the card.
+            // Previously the hero displayed uncredited and the long-press menu still named
+            // the failed publisher photo — wrong attribution both ways.
+            fallbackCredit = hero?.credit,
             modifier = Modifier.fillMaxSize()
         ) {
             when {
@@ -177,6 +182,9 @@ internal fun ExploreFeedCard(
                 )
             }
             val credit = resource.imageCreditDe
+            // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
+            // While the publisher photo is not displayed, the fallback hero's credit is
+            // already on the card (badge), so no stale publisher credit is offered here.
             if (!credit.isNullOrBlank()) {
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text("Bild: $credit") },
@@ -252,18 +260,25 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
 private fun FeedCardPhoto(
     resource: GermanLearningResource,
     modifier: Modifier = Modifier,
+    fallbackCredit: String? = null,
     fallback: @Composable () -> Unit
 ) {
     val imageUrl = resource.imageUrl
     val creditDe = resource.imageCreditDe
     if (imageUrl.isNullOrBlank() || creditDe.isNullOrBlank()) {
-        fallback()
+        Box(modifier = modifier) {
+            fallback()
+            FeedCardFallbackCredit(fallbackCredit)
+        }
         return
     }
     var imageFailed by remember(imageUrl) { mutableStateOf(false) }
     var imageLoaded by remember(imageUrl) { mutableStateOf(false) }
     if (imageFailed) {
-        fallback()
+        Box(modifier = modifier) {
+            fallback()
+            FeedCardFallbackCredit(fallbackCredit)
+        }
         return
     }
     Box(modifier = modifier) {
@@ -290,7 +305,28 @@ private fun FeedCardPhoto(
             },
             onError = { imageFailed = true }
         )
+        if (!imageLoaded) FeedCardFallbackCredit(fallbackCredit)
     }
+}
+
+/**
+ * 3 Dec 2026 (Instinct, lane I): the fallback photograph's credit, bottom-end over the
+ * card's scrim. Renders only while the fallback is the photo on show (no publisher
+ * image, or it is loading / failed) — once the publisher photo loads, its own credit
+ * lives in the long-press menu instead. 11sp minimum per the daylight type rules.
+ */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(credit: String?) {
+    if (credit.isNullOrBlank()) return
+    Text(
+        text = credit,
+        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 11.sp),
+        color = DaylightColors.Ivory.copy(alpha = 0.75f),
+        maxLines = 1,
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .padding(end = 12.dp, bottom = 10.dp)
+    )
 }
 
 /**

@@ -54,6 +54,10 @@ import com.example.ui.ds.daylightSerif
  * start button, film grain. Presentation only: every string and callback comes from
  * CoachHomeScreen. Test tags (start_session_btn, heute_action_*) are unchanged.
  * The glass card blurs the photo behind it with Haze (RenderEffect on API 31+, scrim below).
+ * 3 Dec 2026 (Instinct, lane I): the cover was a fixed 775dp box, so on small phones
+ * (320x640dp) the start button sat below the fold (RealContentNarrowShotTest). The cover
+ * height now caps at the viewport and the location/headline/glass-card cluster anchors to
+ * the bottom, so the CTA is visible on open at any size; at 775dp the layout is unchanged.
  */
 @Composable
 internal fun HeuteCover(
@@ -74,6 +78,10 @@ internal fun HeuteCover(
     val hazeState = remember { HazeState() }
     val density = LocalDensity.current
     val heroSize = with(density) { 148.dp.toSp() }
+    // 3 Dec 2026 (lane I): viewport-capped height; 775dp on phones from ~840dp up.
+    val coverHeight = with(androidx.compose.ui.platform.LocalConfiguration.current) {
+        minOf(775.dp, (screenHeightDp.dp * 0.96f))
+    }
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
     }
@@ -87,7 +95,7 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(775.dp)
+            .height(coverHeight)
             .background(DaylightColors.Night)
     ) {
         DaylightPhoto(
@@ -140,26 +148,35 @@ internal fun HeuteCover(
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
         DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
-        Text(
-            text = "HAMBURG · SPEICHERSTADT",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.8f),
-            maxLines = 1,
-            modifier = Modifier.offset(x = 24.dp, y = 464.dp)
-        )
-        Text(
-            text = headline,
-            style = daylightSerif(21.sp, italic = true),
-            color = ivory.copy(alpha = 0.92f),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.offset(x = 24.dp, y = 484.dp).width(330.dp)
-        )
-        DaylightGlass(
-            hazeState = hazeState,
-            modifier = Modifier.offset(y = 542.dp).padding(horizontal = 18.dp).fillMaxWidth()
+        // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
+        // CTA card flow upward from the bottom edge, so the start button stays visible when
+        // the cover is viewport-capped on small phones.
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
         ) {
-            Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
+            Text(
+                text = "HAMBURG · SPEICHERSTADT",
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.8f),
+                maxLines = 1
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = headline,
+                style = daylightSerif(21.sp, italic = true),
+                color = ivory.copy(alpha = 0.92f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(14.dp))
+            DaylightGlass(
+                hazeState = hazeState,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -199,6 +216,7 @@ internal fun HeuteCover(
                     Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ink)
                 }
             }
+        }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())
     }

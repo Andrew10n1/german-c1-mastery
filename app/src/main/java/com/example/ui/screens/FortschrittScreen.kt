@@ -644,6 +644,28 @@ private fun FortschrittHero(
     val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.toSp() }
     Column {
+    // 3 Dec 2026 (Instinct, lane I): the title block leads the screen. It used to sit
+    // UNDER the fixed 790dp photo hero, so on small phones (320x640dp) the screen opened
+    // with no heading at all and ScreenCoverageNarrowShotTest.fortschrittNarrow failed.
+    Column(
+        modifier = Modifier
+            .bleedWidth(18.dp)
+            .fillMaxWidth()
+            .background(com.example.ui.ds.DaylightColors.Night)
+            .padding(horizontal = 24.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(
+            text = title,
+            style = com.example.ui.ds.daylightSerif(32.sp),
+            color = ivory
+        )
+        Text(
+            text = subtitle,
+            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
+            color = ivory.copy(alpha = 0.75f)
+        )
+    }
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
@@ -822,24 +844,5 @@ private fun FortschrittHero(
             }
         }
     }
-        Column(
-            modifier = Modifier
-                .bleedWidth(18.dp)
-                .fillMaxWidth()
-                .background(com.example.ui.ds.DaylightColors.Night)
-                .padding(horizontal = 24.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Text(
-                text = title,
-                style = com.example.ui.ds.daylightSerif(32.sp),
-                color = ivory
-            )
-            Text(
-                text = subtitle,
-                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
-                color = ivory.copy(alpha = 0.75f)
-            )
-        }
     }
 }

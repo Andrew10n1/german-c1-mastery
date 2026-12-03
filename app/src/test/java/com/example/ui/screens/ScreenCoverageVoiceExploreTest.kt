@@ -53,9 +53,11 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
         settle()
         // 2 Dec 2026 (redesign): Szenarien + the coach sit behind the
         // collapsed "Mehr Uebungen" toggle - expand it first.
-        compose.onNodeWithTag("speak_more_btn").performScrollTo().performClick()
-        settle()
-        compose.onNodeWithText("Szenarien", substring = true).performScrollTo().assertIsDisplayed()
+        // 3 Dec 2026 (Instinct, lane I): performScrollTo's animated scroll never settles
+        // under the hand-stepped clock; the toggle click needs no viewport, and the
+        // verticalScroll page composes every child, so existence is the assertion.
+        expandToggleUntilExists("speak_more_btn", androidx.compose.ui.test.hasText("Szenarien", substring = true), "Szenarien section")
+        compose.onNodeWithText("Szenarien", substring = true).assertExists()
         shot("redesign_sprechen_real_390")
     }
 
@@ -85,10 +87,15 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
         compose.onNodeWithText("Deine Reaktion auf Deutsch").assertDoesNotExist()
         compose.onNodeWithText("Deine Vermittlung für den Adressaten").assertDoesNotExist()
         // 2 Dec 2026 (redesign): the coach sits behind the collapsed
-        // "Mehr Uebungen" toggle - expand it, then scroll it into view.
-        compose.onNodeWithTag("speak_more_btn").performScrollTo().performClick()
-        settle()
-        compose.onNodeWithText("Natürlichkeits-Coach", substring = true).performScrollTo().assertIsDisplayed()
+        // "Mehr Uebungen" toggle - expand it, then check it is there.
+        // 3 Dec 2026 (Instinct, lane I): this test hung the pilot-b shard for 39
+        // minutes (run 47021791629) because performScrollTo's animated scroll never
+        // settles under the frozen clock. Semantics click + retry pump instead; the
+        // verticalScroll page composes all children, so existence assertions suffice
+        // for below-the-fold content. The back action sits at the top and stays
+        // assertIsDisplayed.
+        expandToggleUntilExists("speak_more_btn", androidx.compose.ui.test.hasText("Natürlichkeits-Coach", substring = true), "Natürlichkeits-Coach")
+        compose.onNodeWithText("Natürlichkeits-Coach", substring = true).assertExists()
         compose.onNodeWithTag("speak_back_btn").assertIsDisplayed()
     }
 
