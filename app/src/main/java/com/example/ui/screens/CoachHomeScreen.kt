@@ -155,11 +155,13 @@ fun CoachHomeScreen(
     // evidence summary; the directive's headline; nothing (masthead omits
     // the standfirst rather than inventing one).
     val evidenceReport = controlState.learnerEvidenceReport
-    val focusLine: String? = when {
+    // 3 Dec 2026 (Instinct, lane N): the focus moves out of the cover standfirst
+    // into HeuteFocusPanel, where it sits next to the chosen fields. Evidence
+    // only: the directive headline stays on the cover and is not repeated here.
+    val panelFocus: String? = when {
         evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() ->
             evidenceReport.todayFocusDe
-        weakest != null -> "Fokus heute: ${weakest.pillar.shortLabel}"
-        directive.headline.isNotBlank() -> directive.headline
+        weakest != null -> weakest.pillar.shortLabel
         else -> null
     }
 
@@ -187,13 +189,17 @@ fun CoachHomeScreen(
             )
         } else {
         HeuteCover(
+            onOpenCredits = { openSubScreen(com.example.legalRoute("credits")) },
             skillsDoneToday = skillsDoneToday,
             dateline = dateline,
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Deutsch. Mit Haltung.",
             standfirst = if (stageLead != null) {
-                focusLine?.takeIf { it != stageLead.title } ?: routeWhyToday(stageLead)
+                // Lane N (3 Dec 2026): the focus line lives in HeuteFocusPanel
+                // below; the stage standfirst stays a few words, never a
+                // truncated sentence.
+                "Fokus: ${stageLead.targetPillar.titleDe}"
             } else {
                 "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
             },
@@ -219,8 +225,15 @@ fun CoachHomeScreen(
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
-        }
-        PersonalisationStrip(mixLabel = personalisationMix)
+        // 3 Dec 2026 (Instinct, lane N): the streak text line and the one-line
+        // mix strip become the streak ring and the focus panel.
+        HeuteStreakRing(
+            streakDays = controlState.streakDays,
+            minutesToday = controlState.minutesToday,
+            dailyGoalMinutes = controlState.dailyGoalMinutes,
+            skillsDoneToday = skillsDoneToday
+        )
+        HeuteFocusPanel(focusLine = panelFocus, mixLabel = personalisationMix)
         // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
         MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
 
@@ -234,8 +247,10 @@ fun CoachHomeScreen(
                 openMistakeCount = 0,
                 leadMinutes = stageLead?.estimatedMinutes ?: 0
             ),
-            streakLine = heuteStreakLine(controlState.streakDays),
-            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes)
+            // Lane N (3 Dec 2026): streak and minutes render on HeuteStreakRing;
+            // the next-step block keeps only the step itself.
+            streakLine = null,
+            minutesLine = null
         )
 
         // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.
@@ -370,9 +385,11 @@ fun CoachHomeScreen(
         }
         adaptiveTaskPreparationError?.let { error ->
             DsStateView(
-                kind = DsStateKind.ERROR,
-                title = "Gleich nochmal",
-                body = error
+                // 3 Dec 2026 (lane N, user decision 19:25): calm honest wording
+                // instead of an error callout; what is saved stays available.
+                kind = DsStateKind.EMPTY,
+                title = "Gerade nicht erreichbar.",
+                body = "Gespeichertes bleibt verfügbar. Versuch es gleich nochmal."
             )
         }
 

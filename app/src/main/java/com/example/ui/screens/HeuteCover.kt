@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -71,6 +72,10 @@ internal fun HeuteCover(
     onOpenProfile: () -> Unit,
     onOpenCoach: () -> Unit,
     onOpenFortschritt: () -> Unit = {},
+    // 3 Dec 2026 (lane N, user decision 19:25 via Main): the cover photo is a
+    // licensed Commons photo; a small quiet "i" beside the place caption opens
+    // Profil > Bildnachweise. Credits live behind the "i", never on the photo.
+    onOpenCredits: () -> Unit = {},
     skillsDoneToday: Set<DaylightSkill> = emptySet(),
     modifier: Modifier = Modifier
 ) {
@@ -237,19 +242,46 @@ internal fun HeuteCover(
                 .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
                 .padding(top = if (isLargeText()) (470f + largeTextExtraDp(80f)).dp else 0.dp)
         ) {
-            Text(
-                text = "HAMBURG · SPEICHERSTADT",
-                style = DaylightLabel,
-                color = ivory.copy(alpha = 0.8f),
-                maxLines = adaptiveMaxLines(1)
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "HAMBURG · SPEICHERSTADT",
+                    style = DaylightLabel,
+                    color = ivory.copy(alpha = 0.8f),
+                    maxLines = adaptiveMaxLines(1)
+                )
+                // 3 Dec 2026 (lane N, user decision 19:25): quiet "i" opens the
+                // Bildnachweise for the licensed cover photo. 44dp touch target,
+                // 18dp visual, no clutter on the photo itself.
+                Box(
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .size(44.dp)
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenCredits)
+                        .semantics { contentDescription = "Bildnachweise öffnen" }
+                        .testTag("heute_cover_credits"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(com.example.ui.ds.PaletteB.ElevatedSurface.copy(alpha = 0.85f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "i",
+                            style = daylightSerif(11.sp, italic = true),
+                            color = ivory.copy(alpha = 0.85f)
+                        )
+                    }
+                }
+            }
             Spacer(Modifier.height(8.dp))
             Text(
                 text = headline,
                 style = daylightSerif(21.sp, italic = true),
-                color = ivory.copy(alpha = 0.92f),
-                maxLines = adaptiveMaxLines(2),
-                overflow = TextOverflow.Ellipsis
+                color = ivory.copy(alpha = 0.92f)
+                // Lane N (3 Dec 2026, truncation audit): the headline wraps fully.
             )
             Spacer(Modifier.height(14.dp))
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -264,9 +296,8 @@ internal fun HeuteCover(
                 Text(
                     text = phrase?.german ?: standfirst ?: headline,
                     style = daylightSerif(28.sp),
-                    color = ivory,
-                    maxLines = adaptiveMaxLines(2),
-                    overflow = TextOverflow.Ellipsis
+                    color = ivory
+                    // Lane N (3 Dec 2026, truncation audit): the phrase wraps fully.
                 )
                 Spacer(Modifier.height(18.dp))
                 // 320dp (3 Dec 2026, Instinct, lane I): the label may wrap to two lines instead of
