@@ -717,7 +717,10 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_FLASHCARDS) {
-                        com.example.ui.screens.FlashcardScreen(onBack = { popOrGoHome() })
+                        com.example.ui.screens.FlashcardScreen(
+                            onBack = { popOrGoHome() },
+                            onRateCard = { card, quality -> viewModel.rateSrsCard(card, quality) }
+                        )
                     }
 
                     // GAP-2 option C (29 Nov 2026): dedicated writing route —

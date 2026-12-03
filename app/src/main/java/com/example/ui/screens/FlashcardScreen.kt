@@ -75,12 +75,12 @@ private val Ember = DaylightColors.Ember
 private val OnEmber = DaylightColors.Ink
 private val Soft = DaylightColors.Ivory.copy(alpha = 0.6f)
 
-private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>)
+private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
 @Composable
-fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit = { _, _ -> }) {
     val context = LocalContext.current
     val store = remember { FlashcardStore(context) }
     var data by remember { mutableStateOf<FlashData?>(null) }
@@ -94,16 +94,17 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
                         .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
                 }.getOrDefault(emptyList())
+                val libraryCards = bundle.repoVocabCards + expansion.extraVocabCards
                 val deck = FlashcardEngine.mergeDecks(
                     mine,
-                    FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards) +
+                    FlashcardEngine.buildDeck(libraryCards) +
                         com.example.domain.registerladder.RegisterLadder.entries.map { FlashcardEngine.fromRegisterEntry(it.id, it.concept, it.colloquial, it.note) }
                 )
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
-                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) })
-            }.getOrDefault(FlashData(emptyList(), null, emptyList()))
+                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id })
+            }.getOrDefault(FlashData(emptyList(), null, emptyList(), emptyMap()))
         }
     }
     val today = remember { System.currentTimeMillis() / 86_400_000L }
@@ -119,7 +120,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 Spacer(Modifier.height(16.dp))
                 PillButton("Zurück", "flashcards_back", onBack)
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
         }
     }
@@ -235,7 +236,7 @@ private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int) {
 }
 
 @Composable
-private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit) {
+private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit) {
     val deck = d.deck
     val states = remember { store.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
@@ -272,6 +273,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         val ns = FlashcardEngine.nextState(states[card.id], grade, today)
         states[card.id] = ns
         store.save(card.id, ns)
+        // Lane P audit: grades also flow into the shared SRS/mastery path, so
+        // Fortschritt, the Heute due badge and the SRS-Prognose count flashcard work.
+        onRateCard(FlashcardEngine.srsCardFor(card, d.byId), FlashcardEngine.srsQuality(grade))
         if (grade == CardGrade.KNEW) knew++
         if (grade == CardGrade.MISSED && card.id !in requeued) {
             requeued = requeued + card.id

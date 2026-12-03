@@ -166,4 +166,36 @@ object FlashcardEngine {
 
     fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
         deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
+
+    /**
+     * Engine SRS bridge (Lane P audit, 3 Dec 2026, Instinct): flashcard grades also feed the
+     * shared srs_card_state / mastery path, so Fortschritt, the Heute due badge and the
+     * SRS-Prognose see flashcard work. Typed exact recall maps to 4, one typo to 2, a miss to 1.
+     */
+    fun srsQuality(grade: CardGrade): Int = when (grade) {
+        CardGrade.KNEW -> 4
+        CardGrade.ALMOST -> 2
+        CardGrade.MISSED -> 1
+    }
+
+    /**
+     * The C1VocabCard a flashcard grade is recorded against. Library cards keep their original
+     * card (and pillar) so the shared SRS state per card id stays one schedule across surfaces.
+     * Saved words keep their "saved-word:" id, which the engine attributes to the neutral
+     * personal-vocabulary bucket; register-ladder and other authored cards fall back to
+     * NOMEN_VERB, the closest vocabulary pillar.
+     */
+    fun srsCardFor(f: Flashcard, libraryById: Map<String, C1VocabCard>): C1VocabCard =
+        libraryById[f.id] ?: C1VocabCard(
+            id = f.id,
+            pillar = com.example.domain.model.C1Pillar.NOMEN_VERB,
+            expression = f.expression,
+            grammarTag = if (f.mine) "Eigenes Wort" else "Vokabelkarte",
+            register = if (f.slice == SLICE_COLLOQUIAL) "umgangssprachlich" else "",
+            meaningEn = f.meaningEn,
+            exampleDe = f.exampleDe,
+            trapWarning = "",
+            visualHint = "",
+            diagramType = com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
 }

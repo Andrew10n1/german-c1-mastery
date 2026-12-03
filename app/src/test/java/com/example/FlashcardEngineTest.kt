@@ -112,4 +112,32 @@ class VocabCoverageTest {
         assertEquals(listOf(4..9, 18..25), com.example.domain.vocabulary.VocabCoverage.highlightSpans(text, setOf("ziehen", "betracht")))
         assertEquals(0.4, com.example.domain.vocabulary.VocabCoverage.knownCoverage(com.example.domain.vocabulary.VocabCoverage.tokenize(text), setOf("ziehen", "betracht")), 1e-9)
     }
+
+    @Test fun srsQualityMapping() {
+        assertEquals(4, FlashcardEngine.srsQuality(CardGrade.KNEW))
+        assertEquals(2, FlashcardEngine.srsQuality(CardGrade.ALMOST))
+        assertEquals(1, FlashcardEngine.srsQuality(CardGrade.MISSED))
+    }
+
+    @Test fun srsCardKeepsLibraryCardAndPillar() {
+        val lib = com.example.domain.model.C1VocabCard(
+            id = "yr_voc_1", pillar = com.example.domain.model.C1Pillar.RHETORIK,
+            expression = "e", grammarTag = "g", register = "r", meaningEn = "m",
+            exampleDe = "s", trapWarning = "t", visualHint = "v",
+            diagramType = com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
+        val f = Flashcard("yr_voc_1", "e", "m", "s", null, null)
+        assertEquals(lib, FlashcardEngine.srsCardFor(f, mapOf(lib.id to lib)))
+    }
+
+    @Test fun srsCardSynthesizedForSavedAndRegisterCards() {
+        val mine = Flashcard("saved-word:1", "Rückgrat", "backbone", "s", null, null, mine = true)
+        val a = FlashcardEngine.srsCardFor(mine, emptyMap())
+        assertEquals("saved-word:1", a.id)
+        assertEquals("Eigenes Wort", a.grammarTag)
+        assertEquals(com.example.domain.model.C1Pillar.NOMEN_VERB, a.pillar)
+        val reg = FlashcardEngine.srsCardFor(Flashcard("reg_1", "x", "y", "z", null, null, slice = FlashcardEngine.SLICE_COLLOQUIAL), emptyMap())
+        assertEquals("reg_1", reg.id)
+        assertEquals("umgangssprachlich", reg.register)
+    }
 }
