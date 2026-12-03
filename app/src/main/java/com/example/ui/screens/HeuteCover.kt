@@ -126,11 +126,36 @@ internal fun HeuteCover(
                     Triple(0.44f, 0.58f, 0.12f), Triple(0.58f, 0.72f, 0.17f),
                     Triple(0.72f, 0.84f, 0.09f), Triple(0.84f, 1.00f, 0.14f)
                 )
-                for ((x0, x1, bh) in blocks) {
+                for ((i, blk) in blocks.withIndex()) {
+                    val (x0, x1, bh) = blk
                     val top = ground - h * bh
-                    lineTo(w * x0, top + 14.dp.toPx())
-                    lineTo(w * (x0 + x1) / 2f, top)
-                    lineTo(w * x1, top + 14.dp.toPx())
+                    val step = 6.dp.toPx()
+                    val bw = w * (x1 - x0)
+                    if (i == 3) {
+                        // the tower: straight shoulders, a pointed spire roof
+                        lineTo(w * x0, top + 26.dp.toPx())
+                        lineTo(w * x0 + bw * 0.12f, top + 26.dp.toPx())
+                        lineTo(w * x0 + bw * 0.12f, top)
+                        lineTo(w * (x0 + x1) / 2f, top - 34.dp.toPx())
+                        lineTo(w * x1 - bw * 0.12f, top)
+                        lineTo(w * x1 - bw * 0.12f, top + 26.dp.toPx())
+                        lineTo(w * x1, top + 26.dp.toPx())
+                    } else {
+                        // crow-stepped Speicherstadt gable: three steps up, three down
+                        val mid = w * (x0 + x1) / 2f
+                        val sw = bw / 8f
+                        lineTo(w * x0, top + 3 * step)
+                        for (k in 0..2) {
+                            lineTo(w * x0 + sw * (k + 1), top + (3 - k) * step)
+                            lineTo(w * x0 + sw * (k + 1), top + (2 - k) * step)
+                        }
+                        lineTo(mid, top - 6.dp.toPx())
+                        for (k in 0..2) {
+                            lineTo(w * x1 - sw * (3 - k), top + (k) * step)
+                            lineTo(w * x1 - sw * (3 - k), top + (k + 1) * step)
+                        }
+                        lineTo(w * x1, top + 3 * step)
+                    }
                     lineTo(w * x1, ground)
                 }
                 lineTo(w, h)
@@ -138,13 +163,6 @@ internal fun HeuteCover(
                 close()
             }
             drawPath(sil, roof)
-            // tower spire on the tallest block
-            drawLine(
-                color = roof,
-                start = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.26f),
-                end = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.33f),
-                strokeWidth = 3.dp.toPx()
-            )
             // a few lit windows, ember only
             val ember = com.example.ui.ds.PaletteB.AccentVioletLight
             for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
