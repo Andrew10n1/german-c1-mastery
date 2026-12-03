@@ -352,23 +352,27 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             Triple("SPRECHEN", 278f, 38f),
             Triple("SCHREIBEN", 336f, 104f)
         )
-        // Large text: these four labels sit on a fixed drawing, so their size is capped at
-        // 1.15x of the base (the rest of the screen still scales fully).
+        // Large text: these four labels sit on a fixed drawing, so they render at a FIXED
+        // visual size (cap 1.0x; the rest of the screen still scales fully). 3 Dec 2026:
+        // the 1.15x cap let the labels grow into their node circles at 2.0x; letterSpacing
+        // is capped the same way so SCHREIBEN keeps its measured width.
         val fs = androidx.compose.ui.platform.LocalDensity.current.fontScale
-        val labelSp = (11f * minOf(fs, 1.15f) / fs).sp
+        val labelSp = (11f * minOf(fs, 1.0f) / fs).sp
+        val labelSpacing = (1.6f * minOf(fs, 1.0f) / fs).sp
         points.forEachIndexed { i, (label, x, y) ->
             Box(
                 modifier = Modifier
                     .width(110.dp)
                     // Clamp so the last label never runs past the right edge on narrow screens.
-                    .offset(x = minOf((x * k).dp - 55.dp, maxWidth - 110.dp), y = (y * k).dp),
+                    // 8dp right inset: the clamp kept SCHREIBEN flush with the screen edge.
+                    .offset(x = minOf((x * k).dp - 55.dp, maxWidth - 110.dp - 8.dp), y = (y * k).dp),
                 contentAlignment = Alignment.TopCenter
             ) {
                 Text(
                     text = label,
                     style = DaylightLabel.copy(
                         fontSize = labelSp,
-                        letterSpacing = 1.6.sp,
+                        letterSpacing = labelSpacing,
                         textAlign = TextAlign.Center
                     ),
                     // 3 Dec 2026 (owner decision): the next-step label is violet everywhere,

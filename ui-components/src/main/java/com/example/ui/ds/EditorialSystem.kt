@@ -116,7 +116,9 @@ fun EditorialStoryCard(
             Text(
                 text = kicker,
                 style = DsKickerStyle,
-                color = palette.goldAccent,
+                // Over a photo the medium violet (goldAccent = Ember 8B5CF6) reads too
+                // dark; the light violet token keeps the accent identity with contrast.
+                color = com.example.ui.ds.PaletteB.AccentVioletLight,
                 maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
