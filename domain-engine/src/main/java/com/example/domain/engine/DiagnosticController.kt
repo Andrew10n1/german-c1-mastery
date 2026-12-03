@@ -862,6 +862,9 @@ class DiagnosticController(
         val resolvedMistakesCount = mistakes.count { it.isResolved }
         val mistakesByPillar = unresolvedMistakes.groupBy { it.pillarId }
         val skillEvidence = AdaptiveRemediationPlanner.summarize(learningObservations)
+        // Per-skill EMA mastery tracker (approved 2026-12-03, Instinct): drives the
+        // progress display and the daily plan, never FSRS review timing.
+        val skillMastery = SkillMasteryTracker.update(learningObservations, now)
         // Outcome-learned gap weighting: refresh the planner's weight from the evidence
         // before building the plan (shrunk toward 0.14, bounded 0.05..0.30).
         SkillGapPlanner.setLearnedGapWeight(skillEvidence)
@@ -1072,7 +1075,17 @@ class DiagnosticController(
                 stintOffset
             ),
             speakingPrompts = curriculum.getSpeakingPrompts(),
-            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
+            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now).toMutableMap().apply {
+                // EMA mastery raises plan priority for weak, confidently measured
+                // skills on the same 0..MAX_BONUS scale (max-wins with evidence gaps).
+                skillMastery.values.forEach { m ->
+                    val w = SkillMasteryTracker.weaknessWeight(m)
+                    if (w > 0.0) {
+                        val bonus = (w * SkillGapPlanner.MAX_BONUS).toFloat().coerceIn(0f, SkillGapPlanner.MAX_BONUS)
+                        this[m.skill] = maxOf(this[m.skill] ?: 0f, bonus)
+                    }
+                }
+            },
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
@@ -1203,6 +1216,7 @@ class DiagnosticController(
             decisionFeed = decisionFeed,
             skillEvidence = skillEvidence,
             learnerEvidenceReport = learnerEvidenceReport,
+            skillMastery = skillMastery.values.toList(),
             contentLibrarySummary = run {
                 val dao = contentAssetDao ?: return@run null
                 val assets = try { kotlinx.coroutines.withTimeoutOrNull(2_000) { dao.reusable() } } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel } catch (_: Exception) { null } ?: return@run null

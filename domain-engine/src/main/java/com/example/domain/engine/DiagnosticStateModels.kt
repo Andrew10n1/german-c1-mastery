@@ -358,6 +358,8 @@ data class MasterControlState(
     val skillEvidence: List<SkillEvidenceSnapshot> = emptyList(),
     /** Longitudinal evidence answers for the coach's seven questions (spec 25 Nov 2026). */
     val learnerEvidenceReport: LearnerEvidenceEngine.LearnerEvidenceReport? = null,
+    /** Per-skill EMA mastery (2026-12-03, Instinct): display + daily plan, never review timing. */
+    val skillMastery: List<SkillMasteryTracker.SkillMastery> = emptyList(),
     val contentLibrarySummary: ContentAssetPipeline.ContentAssetLibrarySummary? = null,
     /** Per-pillar exam-readiness forecast: mastery minus uncertainty discount. */
     val pillarReadiness: List<PillarReadiness> = emptyList(),
