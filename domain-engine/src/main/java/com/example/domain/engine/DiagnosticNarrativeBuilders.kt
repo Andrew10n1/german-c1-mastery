@@ -41,7 +41,10 @@ fun buildAdaptationRationaleDe(
         nextMode: ControllerStrategyMode,
         focusPillar: String,
         unresolvedCount: Int,
-        nextControlState: MasterControlState
+        nextControlState: MasterControlState,
+        // Lane A personalisation (3 Dec 2026, Instinct): names the profile's
+        // active field in the podcast hint; empty profile keeps the old text.
+        profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile()
     ): String = buildString {
         append("$completedSectorsCount Trainingsschritte abgeschlossen. ")
         if (sessionAcc != null && medianSec != null) {
@@ -65,7 +68,8 @@ fun buildAdaptationRationaleDe(
         if (unresolvedCount > 0) {
             append("$unresolvedCount offene Fehler werden als nächstes in Sektor 1 repariert. ")
         } else {
-            append("Nächster Zyklus priorisiert $focusPillar + frischen Fach-/Alltags-Podcast. ")
+            val podcastField = profile.fieldFor(0)?.labelDe ?: "Fach-/Alltags"
+            append("Nächster Zyklus priorisiert $focusPillar + frischen ${podcastField}-Podcast. ")
         }
         if (nextControlState.isAutoRotateTrack) {
             append("Kontext rotiert automatisch weiter zu: ${nextControlState.selectedContextTrack.shortLabel}.")

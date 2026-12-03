@@ -84,7 +84,15 @@ class DiagnosticController(
     private val vocabularyRanker: com.example.domain.vocabulary.VocabularyFrequencyRanker? = null,
     val savedVocabularyDao: SavedVocabularyDao? = null,
     private val contentAssetDao: com.example.data.local.ContentAssetDao? = null,
-    private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null
+    private val cachedArticleDao: com.example.data.local.CachedArticleDao? = null,
+    // Lane A personalisation (3 Dec 2026, Instinct): profile spine + Lane O
+    // field banks, consumed via pick() with neutral fallback. Empty defaults
+    // keep every narrative byte-identical to the pre-personalisation build.
+    // Internal (not private) so the conclude-extension in DiagnosticStintConclusion
+    // can pass the profile to buildAdaptationRationaleDe.
+    internal val personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() },
+    internal val fieldErrorFeedbackProvider: () -> List<com.example.data.resource.FieldErrorFeedback> = { emptyList() },
+    internal val fieldScenarioProvider: () -> List<com.example.data.resource.FieldScenario> = { emptyList() }
 ) {
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -1002,7 +1010,9 @@ class DiagnosticController(
             cognitiveLoad = cognitiveLoad,
             strategyMode = strategyMode,
             dueCount = dueCount,
-            overallIndex = overallIndex
+            overallIndex = overallIndex,
+            profile = personalisationProfileProvider(),
+            sessionIndex = snapshots.size
         )
 
         val readinessProjection = projectReadiness(
@@ -1117,7 +1127,8 @@ class DiagnosticController(
             prunedItems = prunedItems,
             minutesSaved = minutesSaved,
             isAutoRotateTrack = isAutoRotateTrack,
-            selectedTrack = selectedTrack
+            selectedTrack = selectedTrack,
+            profile = personalisationProfileProvider()
         )
 
         val briefing = buildDiagnosticBriefing(
@@ -1131,7 +1142,8 @@ class DiagnosticController(
             skillEvidence = skillEvidence,
             remediationPlan = remediationPlan,
             prunedItems = prunedItems,
-            minutesSaved = minutesSaved
+            minutesSaved = minutesSaved,
+            profile = personalisationProfileProvider()
         )
 
 
@@ -2773,7 +2785,10 @@ class DiagnosticController(
             durationMinutes = plannedDurationMinutes,
             observations = coachObservations,
             unresolvedExpressions = unresolvedExpressions,
-            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title }
+            nextSessionTitles = nextControlState.dailySessionQueue.take(3).map { it.title },
+            profile = personalisationProfileProvider(),
+            fieldErrors = fieldErrorFeedbackProvider(),
+            fieldScenarios = fieldScenarioProvider()
         ).copy(
             elapsedDurationMinutes = elapsedMinutes,
             plannedDurationMinutes = plannedDurationMinutes

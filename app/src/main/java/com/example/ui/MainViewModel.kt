@@ -119,7 +119,8 @@ class MainViewModel internal constructor(
         context = application,
         geminiService = geminiService,
         learnerProfileProvider = { promptLearnerContext() },
-        database = database
+        database = database,
+        personalisationProfileProvider = { personalisationProfile.value }
     )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
