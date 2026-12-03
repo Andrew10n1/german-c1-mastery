@@ -46,7 +46,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.AlertDialog
@@ -114,10 +113,10 @@ private fun LiveVoiceConsentDialog(
                 )
             },
             confirmButton = {
-                TextButton(onClick = onConsent) { Text("Zustimmen") }
+                com.example.ui.ds.DsButton(text = "Zustimmen", onClick = onConsent, tone = com.example.ui.ds.DsButtonTone.Primary)
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) { Text("Nicht jetzt") }
+                com.example.ui.ds.DsButton(text = "Nicht jetzt", onClick = onDismiss, tone = com.example.ui.ds.DsButtonTone.Text)
             }
         )
 }
@@ -173,16 +172,18 @@ private fun LiveMicDeniedCard(
                                 modifier = Modifier.testTag("live_mic_denied_text")
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(
-                                    onClick = {
-                                        onRetryPermission()
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_retry_btn")
-                                ) { Text("Erneut versuchen") }
-                                TextButton(
+                                com.example.ui.ds.DsButton(
+                                    text = "Erneut versuchen",
+                                    onClick = { onRetryPermission() },
+                                    tone = com.example.ui.ds.DsButtonTone.Secondary,
+                                    tag = "live_mic_retry_btn"
+                                )
+                                com.example.ui.ds.DsButton(
+                                    text = "Einstellungen öffnen",
                                     onClick = onOpenSettings,
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_settings_btn")
-                                ) { Text("Einstellungen öffnen") }
+                                    tone = com.example.ui.ds.DsButtonTone.Text,
+                                    tag = "live_mic_settings_btn"
+                                )
                             }
                         }
                     }
@@ -234,7 +235,7 @@ private fun LiveVoiceControlsRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val ink = com.example.ui.ds.PaletteB.BgBase
+                    val ink = com.example.ui.ds.PaletteB.TextPrimary
                     com.example.ui.ds.DsButton(
                         text = when {
                             isConnecting -> "Verbinde..."
