@@ -35,7 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -267,6 +270,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
 
     val card = queue[position]
     var typed by remember(position) { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     var hint by remember(position) { mutableStateOf(false) }
@@ -288,8 +292,13 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         }
     }
     fun check() = finish(FlashcardEngine.checkAnswer(typed, answer))
-    // Fast pacing: a correct answer moves on by itself.
+    // Fast pacing: a correctly typed word completes the card by itself, and a
+    // correct answer moves on by itself.
+    LaunchedEffect(typed, position) {
+        if (result == null && !revealed && typed.isNotBlank() && FlashcardEngine.checkAnswer(typed, answer) == CardGrade.KNEW) finish(CardGrade.KNEW)
+    }
     LaunchedEffect(result) { if (result == CardGrade.KNEW) { delay(550); position++ } }
+    LaunchedEffect(position) { if (hasCloze) runCatching { focusRequester.requestFocus() } }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -300,12 +309,12 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             GhostButton("Beenden", "flashcards_back", Modifier.padding(start = 12.dp), onBack)
         }
         Spacer(Modifier.height(18.dp))
-        Column(Modifier.fillMaxWidth().daylightGlassSurface(26.dp).padding(22.dp).testTag("flashcards_card")) {
+        Column(Modifier.fillMaxWidth().daylightGlassSurface(26.dp).clickable { runCatching { focusRequester.requestFocus() } }.padding(22.dp).testTag("flashcards_card")) {
             EmberRule()
             Spacer(Modifier.height(14.dp))
             val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
             val shown = if (result != null && hasCloze) card.exampleDe else prompt
-            Text(emberBlanks(shown), style = daylightSerif(26.sp), color = OnDark, modifier = Modifier.testTag("flashcards_prompt"))
+            Text(emberBlanks(shown, if (hasCloze && result == null && !revealed) typed else null), style = daylightSerif(26.sp), color = OnDark, modifier = Modifier.testTag("flashcards_prompt"))
             Spacer(Modifier.height(12.dp))
             if (hasCloze) Text(card.meaningEn, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
             else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
@@ -314,19 +323,31 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         Spacer(Modifier.height(18.dp))
         if (result == null) {
             if (!revealed) {
-                Column(Modifier.fillMaxWidth()) {
-                    Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                        BasicTextField(
-                            value = typed, onValueChange = { typed = it }, singleLine = true,
-                            textStyle = daylightSerif(24.sp).copy(color = OnDark, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
-                            cursorBrush = SolidColor(Ember),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                            keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
-                            modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
-                        )
-                        if (typed.isEmpty()) Text(if (hasCloze) "Fehlenden Teil eintippen" else "Ausdruck eintippen", style = daylightSerif(20.sp, italic = true), color = Soft)
+                if (hasCloze) {
+                    // Inline typing: the hidden field captures the keys, the blank in the
+                    // sentence fills with what is typed (Lingvist feel, 3 Dec 2026).
+                    BasicTextField(
+                        value = typed, onValueChange = { typed = it }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
+                        modifier = Modifier.size(1.dp).alpha(0f).focusRequester(focusRequester).testTag("flashcards_input")
+                    )
+                    Text("FEHLENDES WORT EINTIPPEN", style = DaylightLabel, color = Soft, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                } else {
+                    Column(Modifier.fillMaxWidth()) {
+                        Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                            BasicTextField(
+                                value = typed, onValueChange = { typed = it }, singleLine = true,
+                                textStyle = daylightSerif(24.sp).copy(color = OnDark, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                                cursorBrush = SolidColor(Ember),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
+                                modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
+                            )
+                            if (typed.isEmpty()) Text("Ausdruck eintippen", style = daylightSerif(20.sp, italic = true), color = Soft)
+                        }
+                        Box(Modifier.fillMaxWidth().height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                     }
-                    Box(Modifier.fillMaxWidth().height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                 }
                 Spacer(Modifier.height(16.dp))
                 PrimaryButton("Prüfen", "flashcards_check") { if (typed.isNotBlank()) check() }
@@ -417,14 +438,22 @@ private fun ResultMark(grade: CardGrade) {
     }
 }
 
-/** The cloze blank glows ember inside the ivory sentence. */
-private fun emberBlanks(text: String) = buildAnnotatedString {
+/** The cloze blank glows ember inside the ivory sentence; while typing, the blank shows the typed letters. */
+private fun emberBlanks(text: String, typed: String? = null) = buildAnnotatedString {
     var i = 0
+    var blankFilled = false
     while (i < text.length) {
         if (text[i] == '_') {
             var j = i
             while (j < text.length && text[j] == '_') j++
-            withStyle(SpanStyle(color = Ember)) { append(text.substring(i, j)) }
+            if (!blankFilled && typed != null && typed.isNotEmpty()) {
+                blankFilled = true
+                withStyle(SpanStyle(color = Ember)) { append(typed) }
+                val rest = (j - i) - typed.length
+                if (rest > 0) withStyle(SpanStyle(color = Ember.copy(alpha = 0.4f))) { append("_".repeat(rest)) }
+            } else {
+                withStyle(SpanStyle(color = Ember)) { append(text.substring(i, j)) }
+            }
             i = j
         } else {
             append(text[i]); i++
