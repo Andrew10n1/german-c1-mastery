@@ -203,20 +203,21 @@ fun paperVibePalette(): VibePalette = VibePalette(
     imprintStageText = Color(0xFFF2F3FF),
     imprintStageSubtext = stageSilver,
     borderStroke = Color(0xFFD5C9AC),    // Paper hairline (decorative, 1.43:1)
-    primaryAccent = Color(0xFF7C5110),   // Print amber — 5.71:1 on Editorial Paper
-    onPrimaryAccent = Color(0xFFF2F3FF), // Editorial Paper on print amber — 5.71:1
+    // Violet replacements for the warm tokens (owner approved, colour board 5, 3 Dec 2026; was print amber 7C5110 / print gold 6B5412 / F5D9A8 / 147C5110).
+    primaryAccent = Color(0xFF6A4CE0),   // Deep violet on cream
+    onPrimaryAccent = Color(0xFFEEE9DF), // Cream on deep violet
     secondaryAccent = Color(0xFF5F584A), // Warm stone (dark mirrors this: secondary == textSecondary)
     onSecondaryAccent = Color(0xFFF2F3FF), // Editorial Paper on warm stone — 5.82:1
     tertiaryAccent = Color(0xFF37632B),  // Print green
-    goldAccent = Color(0xFF6B5412),      // Print gold
+    goldAccent = Color(0xFF8B5CF6),      // Accent violet
     warningRed = Color(0xFFA02C22),      // Print red
     textPrimary = Color(0xFF0E1513),     // Deep ink
     textSecondary = Color(0xFF5F584A),   // Warm stone — 5.82:1 on Editorial Paper
     heroTintTop = Color(0x300E1116),
     heroTintBottom = Color(0xEC0E1116),
-    heroSecondaryAccent = Color(0xFFF5D9A8),
+    heroSecondaryAccent = Color(0xFFC9B8FF), // Light lavender on the dark stage
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x147C5110),     // Print amber glow, dialed low
+    ambientGlow = Color(0x147A5CFF),     // Violet glow, dialed low
     surfaceBorderRim = Color(0x40FFFFFF),
     dockSurface = Color(0xF2EDE3CC)
 )

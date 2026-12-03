@@ -15,7 +15,7 @@ object PaletteB {
     val ElevatedSurface = Color(0xFF1B1E47)
     val BorderStroke = Color(0xFF2E3366)
     val TextPrimary = Color(0xFFF2F3FF)
-    val TextSecondary = Color(0xFFE9EAFF)
+    val TextSecondary = Color(0xFFB7BAD8) // softer grey-lavender (owner approved, colour board 2, 3 Dec 2026; was E9EAFF)
     val InkOnLight = Color(0xFF14163A)
     val AccentBlue = Color(0xFF5B6CFF)
     val AccentViolet = Color(0xFF8B5CF6)
