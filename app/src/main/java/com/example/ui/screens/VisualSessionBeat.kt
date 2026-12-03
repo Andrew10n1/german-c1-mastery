@@ -905,7 +905,7 @@ internal fun renderVisualLessonBeat(
         val video = unit.video
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 if (video != null) {
                     Text(video.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
                     Text("Aufgabe: ${video.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
@@ -927,7 +927,9 @@ internal fun renderVisualLessonBeat(
                         onWordTapped(word, sentence, it.title, it.url)
                     },
                     onOpenOriginal = { uriHandler.openUri(it.url) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    showSourcePill = false,
+                    showOpenLink = false
                 )
                 }
             }
@@ -953,8 +955,9 @@ internal fun renderVisualLessonBeat(
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat, no card around the recall prompt.
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+                Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 OutlinedTextField(
                     value = retrievalText,
@@ -1631,8 +1634,9 @@ private fun PilotMediaQuizCard(
     // First tap per question is the comprehension evidence; later taps are practice.
     val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
     var firstChoiceReported by remember(questions) { mutableStateOf(false) }
-    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+    // Lane J (3 Dec 2026 Berlin, Instinct): flat quiz, no card, neutral kicker.
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         presentedQuestions.forEachIndexed { questionIndex, question ->
             // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov
