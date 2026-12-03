@@ -16,7 +16,9 @@ data class Flashcard(
     /** Sentence with the target replaced by blanks, or null when the target does not occur in it. */
     val clozeSentence: String?,
     /** The exact text the learner has to type for the cloze (inflected form as in the sentence). */
-    val clozeAnswer: String?
+    val clozeAnswer: String?,
+    /** True for words the learner saved from a reader, video or audio (they come first). */
+    val mine: Boolean = false
 )
 
 enum class CardGrade { KNEW, ALMOST, MISSED }
@@ -46,6 +48,17 @@ object FlashcardEngine {
             clozeSentence = cloze?.first,
             clozeAnswer = cloze?.second
         )
+    }
+
+    /**
+     * A learner-saved word becomes a card: the sentence it was tapped in is the cloze context,
+     * the saved translation is the hint. Null when there is no sentence to build on.
+     */
+    fun fromSavedWord(id: String, word: String, translation: String, contextSentence: String, exampleDe: String): Flashcard? {
+        val sentence = contextSentence.trim().ifBlank { exampleDe.trim() }
+        if (word.isBlank() || sentence.isBlank()) return null
+        val cloze = makeCloze(word, sentence)
+        return Flashcard(id, word.trim(), translation.trim(), sentence, cloze?.first, cloze?.second, mine = true)
     }
 
     /** Returns (sentence with blank, answer) or null. */
@@ -125,7 +138,9 @@ object FlashcardEngine {
         val fresh = deck.filter { it.id !in states }
         val newCards = if (fresh.isEmpty()) emptyList() else {
             val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
-            (fresh.drop(start) + fresh.take(start)).take(minOf(maxNew, room))
+            val rotated = fresh.drop(start) + fresh.take(start)
+            // The learner's own saved words are introduced before the built-in deck.
+            (rotated.filter { it.mine } + rotated.filter { !it.mine }).take(minOf(maxNew, room))
         }
         return picked + newCards
     }

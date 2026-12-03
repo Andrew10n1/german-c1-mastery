@@ -89,7 +89,12 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             runCatching {
                 val bundle = com.example.data.curriculum.RepoBundleLoader.load(context)
                 val expansion = com.example.data.curriculum.YearExpansionLoader.load(context)
-                val deck = FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards)
+                // His own words first: every word saved from the reader, video or audio is a card.
+                val mine = runCatching {
+                    com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
+                        .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
+                }.getOrDefault(emptyList())
+                val deck = mine + FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards)
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
@@ -139,6 +144,9 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         Spacer(Modifier.height(6.dp))
         Text("$inTraining", style = daylightSerif(72.sp), color = Ink, modifier = Modifier.testTag("flashcards_count"))
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
+        val mineCount = d.deck.count { it.mine }
+        if (mineCount > 0) Text("$mineCount davon aus deinen gespeicherten Wörtern", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
+        else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
         Spacer(Modifier.height(18.dp))
 
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Card).padding(18.dp).testTag("flashcards_sample")) {

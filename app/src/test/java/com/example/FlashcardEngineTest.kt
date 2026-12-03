@@ -51,6 +51,17 @@ class FlashcardEngineTest {
         assertEquals(CardState(2, 106), FlashcardEngine.nextState(b, CardGrade.ALMOST, 105))
     }
 
+    @Test fun savedWordBecomesCardAndComesFirst() {
+        val c = FlashcardEngine.fromSavedWord("saved-word:1", "Rückgrat", "backbone", "Das Rückgrat der Wirtschaft ist der Mittelstand.", "")
+        assertNotNull(c)
+        assertEquals("Rückgrat", c!!.clozeAnswer)
+        assertTrue(c.mine)
+        assertNull(FlashcardEngine.fromSavedWord("x", "Wort", "word", "", ""))
+        val deck = (1..10).map { card("c$it") } + c
+        val s = FlashcardEngine.buildSession(deck, emptyMap(), today = 100, size = 5, maxNew = 3)
+        assertEquals("saved-word:1", s.first().id)
+    }
+
     @Test fun sessionPutsDueFirstThenNew() {
         val deck = (1..10).map { card("c$it") }
         val states = mapOf("c3" to CardState(1, 90), "c4" to CardState(1, 200))
