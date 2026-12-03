@@ -144,7 +144,7 @@ internal fun ExploreFeedCard(
                 text = resource.title,
                 style = daylightSerif(titleSize, italic = true),
                 color = ivory,
-                maxLines = 3,
+                maxLines = 4, // ellipsis-ok: list title
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(6.dp))
@@ -152,8 +152,6 @@ internal fun ExploreFeedCard(
                 text = feedCardMeta(resource),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         }
         DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
@@ -234,7 +232,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
                 fontSize = 13.sp
             ),
             color = DaylightColors.Ivory,
-            maxLines = 1
+            maxLines = 1 // ellipsis-ok: chip label
         )
     }
 }
@@ -310,7 +308,6 @@ private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(c
         text = credit,
         style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 11.sp),
         color = DaylightColors.Ivory.copy(alpha = 0.75f),
-        maxLines = 1,
         modifier = Modifier
             .align(Alignment.BottomEnd)
             .padding(end = 12.dp, bottom = 10.dp)

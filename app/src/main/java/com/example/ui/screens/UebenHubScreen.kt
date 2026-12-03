@@ -234,13 +234,12 @@ fun UebenHubScreen(
                             text = category.title,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 1
+                            maxLines = 3 // ellipsis-ok: list title
                         )
                         Text(
                             text = category.caption,
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
-                            maxLines = 2
                         )
                     }
                 }

@@ -305,15 +305,13 @@ private fun WordEntry(
                 text = word.lemma.ifBlank { word.word },
                 style = daylightSerif(30.sp, italic = true),
                 color = DaylightColors.Ivory,
-                maxLines = 2,
+                maxLines = 3, // ellipsis-ok: list title
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
                 style = daylightSerif(16.sp),
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         }
         val sentence = word.contextSentence.trim()
@@ -323,8 +321,6 @@ private fun WordEntry(
                 style = daylightSerif(18.sp, italic = true),
                 fontStyle = FontStyle.Italic,
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
         }
         if (word.sourceTitle.isNotBlank()) {
@@ -332,7 +328,7 @@ private fun WordEntry(
                 text = word.sourceTitle.uppercase(),
                 style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.7f).copy(alpha = 0.75f),
-                maxLines = 1,
+                maxLines = 1, // ellipsis-ok: meta
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -409,7 +405,7 @@ private fun SourcesIndex(
                         text = resource.title,
                         style = daylightSerif(22.sp),
                         color = DaylightColors.Ivory,
-                        maxLines = 2,
+                        maxLines = 3, // ellipsis-ok: list title
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
@@ -545,14 +541,14 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             text = "BIBLIOTHEK",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: label
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
             text = "LESEN",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: label
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(end = 6.dp, top = 38.dp)
@@ -569,7 +565,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 text = "Fundstücke",
                 style = daylightHero(heroSize),
                 color = ivory,
-                maxLines = 1,
+                maxLines = 1, // ellipsis-ok: label
                 softWrap = false,
                 modifier = Modifier.semantics { heading() }
             )
@@ -577,7 +573,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 text = summary.uppercase(),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.8f),
-                maxLines = 1,
+                maxLines = 1, // ellipsis-ok: label
                 overflow = TextOverflow.Ellipsis
             )
         }

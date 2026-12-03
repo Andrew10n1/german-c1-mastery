@@ -140,23 +140,19 @@ fun FortschrittScreen(
                             insight.statementDe,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 2,
+                            maxLines = 3, // ellipsis-ok: row title
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             insight.evidenceDe,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
                         )
                         if (insight.suggestedActionDe.isNotBlank()) {
                             Text(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.PRIMARY),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -234,15 +230,13 @@ fun FortschrittScreen(
                             mapping.ability,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 2,
+                            maxLines = 3, // ellipsis-ok: row title
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             mapping.unitId + " · " + mapping.grammarTopicIds.joinToString(", "),
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -405,8 +399,6 @@ fun FortschrittScreen(
                             text = weakness.evidenceSummaryDe,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -491,15 +483,13 @@ private fun FortschrittToolRow(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary,
-                maxLines = 1,
+                maxLines = 3, // ellipsis-ok: row title
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         Text(
@@ -519,8 +509,6 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             text = report.noteDe,
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -776,7 +764,7 @@ private fun FortschrittHero(
             text = streakDays.toString(),
             style = com.example.ui.ds.daylightHero(heroSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: number
             softWrap = false,
             modifier = Modifier.padding(start = 20.dp, top = 80.dp)
         )

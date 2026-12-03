@@ -203,7 +203,7 @@ fun CoachHubScreen(
                                         event.titleDe,
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                         color = palette.textPrimary,
-                                        maxLines = 1,
+                                        maxLines = 1, // ellipsis-ok: list title
                                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                     )
                                     if (event.detailDe.isNotBlank()) {
@@ -211,8 +211,6 @@ fun CoachHubScreen(
                                             event.detailDe,
                                             style = MaterialTheme.typography.labelSmall,
                                             color = palette.textSecondary,
-                                            maxLines = 2,
-                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                         )
                                     }
                                 }

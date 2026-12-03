@@ -198,7 +198,7 @@ internal fun DaylightProfileHeader(
                 measurer.measure(
                     text = title,
                     style = daylightHero(with(density) { candidate.toSp() }),
-                    maxLines = 1,
+                    maxLines = 1, // ellipsis-ok: hero
                     softWrap = false
                 ).size.width <= availablePx
             }
@@ -221,14 +221,14 @@ internal fun DaylightProfileHeader(
                 text = kicker.uppercase(),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f),
-                maxLines = 1,
+                maxLines = 1, // ellipsis-ok: kicker
                 modifier = Modifier.padding(start = 2.dp)
             )
             Text(
                 text = title,
                 style = daylightHero(heroSize),
                 color = ivory,
-                maxLines = effectiveMaxLines,
+                maxLines = effectiveMaxLines, // ellipsis-ok: hero
                 softWrap = effectiveMaxLines > 1,
                 modifier = Modifier.semantics { heading() }
             )
@@ -237,7 +237,7 @@ internal fun DaylightProfileHeader(
                     text = if (subtitleCaps) subtitle.uppercase() else subtitle,
                     style = if (subtitleCaps) DaylightLabel else com.example.ui.ds.daylightSerif(subtitleSize, italic = true),
                     color = ivory.copy(alpha = 0.8f),
-                    maxLines = 1,
+                    maxLines = 1, // ellipsis-ok: kicker
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -299,7 +299,7 @@ internal fun DaylightSectionHeader(
             text = title.uppercase(),
             style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            maxLines = 2,
+            maxLines = 2, // ellipsis-ok: label
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(title); heading() }
         )

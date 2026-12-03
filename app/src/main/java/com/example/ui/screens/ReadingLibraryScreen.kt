@@ -433,14 +433,14 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY),
-                    maxLines = 1,
+                    maxLines = 2, // ellipsis-ok: kicker
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = passage.title,
                     style = DsArticleTitle,
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = 3, // ellipsis-ok: list title
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -775,14 +775,14 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                     text = "AUTHENTISCH · ${anchor.primary.publisher.uppercase()}",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY),
-                    maxLines = 1,
+                    maxLines = 1, // ellipsis-ok: kicker
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = anchor.primary.title,
                     style = DsArticleTitle,
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = 3, // ellipsis-ok: list title
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -806,8 +806,6 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                         text = anchor.summaryDe,
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

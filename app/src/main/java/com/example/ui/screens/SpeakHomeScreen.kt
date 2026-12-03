@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -309,11 +310,9 @@ fun SpeakHomeScreen(
                             )
                             if (recording.transcript.isNotBlank()) {
                                 Text(
-                                    text = recording.transcript.take(120),
+                                    text = recording.transcript,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = palette.textPrimary,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
@@ -410,8 +409,6 @@ fun SpeakHomeScreen(
                         scenario.promptDe,
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary,
-                        maxLines = if (expandedScenarioId == scenario.id) Int.MAX_VALUE else 2,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                     if (expandedScenarioId == scenario.id) {
                         Text(
@@ -472,8 +469,6 @@ fun SpeakHomeScreen(
                             med.sourceMaterial,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 3,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         Text(
                             "Adressat: ${med.recipientContext}",
@@ -494,8 +489,6 @@ fun SpeakHomeScreen(
                             med.targetReformulationModel,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 3,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         // Mediation depth: free answer instead of only reading the model.
                         // Spoken, not typed: the draft is the last spoken turn.
@@ -1181,9 +1174,9 @@ private fun SimulationCard(
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
-                    Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
+                    Text(s.situationDe, style = MaterialTheme.typography.labelSmall,
                         color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
+                        modifier = Modifier.widthIn(max = 220.dp).padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }

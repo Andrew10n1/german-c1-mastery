@@ -343,7 +343,7 @@ fun ProfileScreen(
                     onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
-                    maxLines = 4,
+                    maxLines = 4, // ellipsis-ok: text input
                     label = { Text("Lernkontext") }
                 )
                 DsGlowButton(
@@ -1137,7 +1137,7 @@ private fun SavedWordListItem(
                                         text = "Quelle: ${item.word.sourceTitle}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = palette.textSecondary,
-                                        maxLines = 1,
+                                        maxLines = 1, // ellipsis-ok: meta
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 }
@@ -1216,8 +1216,6 @@ private fun SavedWordsCard(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         } else {
             // Collections view (feature review #7): group the flat list by real
@@ -1277,7 +1275,7 @@ private fun SelectablePill(
             modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
             color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: label
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -1319,8 +1317,6 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
                 text = line,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         }
         report.skills

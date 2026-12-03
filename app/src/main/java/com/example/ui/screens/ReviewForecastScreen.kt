@@ -114,8 +114,6 @@ fun ReviewForecastScreen(
                     text = "${dayLabel(offset)} wird voll (mehr als ${forecast.dailyCapacity} pro Tag). Verteile vorher ein paar Wiederholungen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = DaylightColors.Lesen,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

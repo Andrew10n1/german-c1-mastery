@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
@@ -250,7 +251,7 @@ private fun ContextComparison(
             style = com.example.ui.ds.DaylightLabel,
             color = palette.textSecondary
         )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             phrases.forEachIndexed { i, phrase ->
                 val lit = choice != -1 && i == choice && i == targetIndex
                 val picked = choice != -1 && i == choice
@@ -260,6 +261,7 @@ private fun ContextComparison(
                 Column(
                     Modifier
                         .weight(1f)
+                        .fillMaxHeight()
                         .heightIn(min = 190.dp)
                         .clip(tileShape)
                         .background(if (lit) ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
@@ -281,8 +283,6 @@ private fun ContextComparison(
                         phrase,
                         style = MaterialTheme.typography.bodyLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
                         color = palette.textPrimary,
-                        maxLines = 5,
-                        overflow = TextOverflow.Ellipsis,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                 }
@@ -343,7 +343,7 @@ private fun ConceptStage(
             if (focus.isNotBlank()) {
                 Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
-            Text(step.caption.substringBefore(";").take(70), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(step.caption.substringBefore(";"), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

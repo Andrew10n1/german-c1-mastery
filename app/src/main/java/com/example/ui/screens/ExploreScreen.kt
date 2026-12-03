@@ -352,16 +352,14 @@ fun ExploreScreen(
                         duration = selectedDuration,
                         onPickDuration = { selectedDuration = it }
                     )
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth().fadeEndEdge().testTag("explore_section_index"),
+                    // Wrapping rows, never a clipped scroller (3 Dec 2026, Instinct): every chip is visible.
+                    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                    androidx.compose.foundation.layout.FlowRow(
+                        modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        items(
-                            count = ExploreTab.entries.size,
-                            key = { index -> "tab:${ExploreTab.entries[index].name}" }
-                        ) { index ->
-                            val tab = ExploreTab.entries[index]
+                        ExploreTab.entries.forEach { tab ->
                             // One chip system for both Entdecken rows, no outline ghosts (3 Dec 2026, Instinct).
                             ExploreFilterChip(
                                 label = tab.label,
@@ -883,7 +881,7 @@ private fun ExploreSectionIndexItem(
             text = label,
             style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
             color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory,
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: chip label
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -917,14 +915,12 @@ private fun ExpressionEntry(
                 text = "„$sentence“",
                 style = DsReadingBody,
                 color = palette.textPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = "— ${resource.sourceName} · ${resource.format.displayLabel()}",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
-                maxLines = 1,
+                maxLines = 1, // ellipsis-ok: meta
                 overflow = TextOverflow.Ellipsis
             )
         }

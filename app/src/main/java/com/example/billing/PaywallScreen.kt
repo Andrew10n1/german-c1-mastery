@@ -165,8 +165,6 @@ fun PaywallScreen(
                                     offer.title,
                                     style = MaterialTheme.typography.titleMedium,
                                     color = palette.textPrimary,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
                                     if (offer.isSubscription) "ABO" else "EINMALIGER KAUF",

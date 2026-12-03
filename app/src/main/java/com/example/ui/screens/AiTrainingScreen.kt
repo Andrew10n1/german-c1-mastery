@@ -226,8 +226,6 @@ private fun AiTrainingDrillSection(
                         drillGenState.message,
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.warningRed,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
                     )
                     DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
                 }
@@ -290,8 +288,6 @@ private fun AiTrainingTutorSection(
                     t.message,
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.warningRed,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
                 )
             }
             // (Bug scan A-08, 29 Nov 2026.) The question was plain

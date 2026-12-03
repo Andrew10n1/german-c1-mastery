@@ -116,7 +116,7 @@ internal fun ExploreHero(
             text = "Neu heute",
             style = daylightHero(heroSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = 1, // ellipsis-ok: hero
             softWrap = false,
             modifier = Modifier.align(Alignment.TopStart).padding(start = 22.dp, top = 70.dp)
         )
@@ -201,15 +201,12 @@ internal fun ExploreTopicStrip(
                             text = label,
                             style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
                             color = DaylightColors.Ivory,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
                         )
                         if (photo != null) {
                             Text(
                                 text = photo.second,
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                                maxLines = 1
                             )
                         }
                     }

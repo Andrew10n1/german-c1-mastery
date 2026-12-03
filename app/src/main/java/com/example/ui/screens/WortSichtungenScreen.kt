@@ -60,15 +60,13 @@ fun WortSichtungenScreen(
                         text = sighting.lemma,
                         style = MaterialTheme.typography.labelLarge,
                         color = DaylightColors.Cream,
-                        maxLines = 1,
+                        maxLines = 2, // ellipsis-ok: lemma title
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = sighting.sentence,
                         style = daylightSerif(19.sp),
                         color = DaylightColors.Ivory,
-                        maxLines = 5,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     val meta = sightingMeta(sighting)
                     val url = sighting.sourceUrl
@@ -80,8 +78,6 @@ fun WortSichtungenScreen(
                         } else {
                             DaylightColors.Ivory.copy(alpha = 0.72f)
                         },
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = if (url != null) {
                             Modifier
                                 .clickable { uriHandler.openUri(url) }

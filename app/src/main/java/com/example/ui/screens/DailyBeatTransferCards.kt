@@ -290,7 +290,7 @@ internal fun StintCompletedCard(
                                     text = adaptationSummary.weakestPillarLabel,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = palette.accentFor(DsMood.PRIMARY),
-                                    maxLines = 1,
+                                    maxLines = 1, // ellipsis-ok: label
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
@@ -309,7 +309,7 @@ internal fun StintCompletedCard(
                                     text = adaptationSummary.strongestPillarLabel,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                     color = palette.accentFor(DsMood.SUCCESS),
-                                    maxLines = 1,
+                                    maxLines = 1, // ellipsis-ok: label
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
@@ -398,8 +398,6 @@ internal fun StintCompletedCard(
                             text = "Nächster Fokus: $line",
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                             color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
