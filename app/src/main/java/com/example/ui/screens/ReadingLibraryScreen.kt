@@ -359,35 +359,61 @@ private fun DomainRail(
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
     // Lane N: filled charcoal DsCard (no glass), photo desaturated so no warm architecture tone.
+    val hero = variedDomainHero(passage.domain, passage.id)
+    val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
     com.example.ui.ds.DsCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
-        // Lane N: drawn glow field instead of a stock photo (no photos on cards).
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(16f / 7f)
-                .clip(MaterialTheme.shapes.medium)
-                .background(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                        listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)
+        // Content images first (Andrew, 3 Dec 2026): the passage's own licensed photo, then
+        // the domain photo with its credit. Drawn glow field only when neither exists.
+        if (licensedPhoto != null) {
+            com.example.ui.components.ScenePhotoHero(
+                contentId = passage.id,
+                accent = palette.primaryAccent,
+                ground = palette.cardSurface
+            )
+        } else if (hero != null) {
+            Image(
+                painter = painterResource(hero.resId),
+                contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 7f)
+                    .clip(MaterialTheme.shapes.medium)
+            )
+            Text(
+                text = hero.credit,
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(16f / 7f)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)
+                        )
                     )
-                )
-                .background(
-                    androidx.compose.ui.graphics.Brush.radialGradient(
-                        colors = listOf(
-                            com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = androidx.compose.ui.geometry.Offset(
-                            x = 160f + (passage.id.hashCode().and(0x7fffffff) % 5) * 150f,
-                            y = 90f
-                        ),
-                        radius = 520f
+                    .background(
+                        androidx.compose.ui.graphics.Brush.radialGradient(
+                            colors = listOf(
+                                com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
+                                androidx.compose.ui.graphics.Color.Transparent
+                            ),
+                            center = androidx.compose.ui.geometry.Offset(
+                                x = 160f + (passage.id.hashCode().and(0x7fffffff) % 5) * 150f,
+                                y = 90f
+                            ),
+                            radius = 520f
+                        )
                     )
-                )
-        )
+            )
+        }
         Spacer(Modifier.height(DsSpace.md))
         Row(verticalAlignment = Alignment.Top) {
             // Margin annotation rail — the spine the composition is built on.

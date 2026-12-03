@@ -73,9 +73,8 @@ class WorkerDVisualPassTest {
                 }
             }
         }
-        // Lane N (3 Dec 2026): the card is a drawn glow field, no stock photo,
-        // so it carries no photo credit. The reader still shows the credit.
-        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(0)
+        // Content images win (Andrew, 3 Dec 2026): the card shows the real photo with its credit.
+        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(1)
     }
 
     @Test
