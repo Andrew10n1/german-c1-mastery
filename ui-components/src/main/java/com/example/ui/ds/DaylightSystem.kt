@@ -72,7 +72,9 @@ object DaylightColors {
     val Lesen = Color(0xFFFFD36A)
     val Hoeren = Color(0xFF7FE6DC)
     val Sprechen = Color(0xFFFF7FB4)
-    val Schreiben = Color(0xFFA99BFF)
+    // Warm sand, night-light of the four skills (3 Dec 2026, Instinct, lane I): no violet
+    // anywhere (owner direction); stays clear of Lesen gold, Hoeren teal, Sprechen rose.
+    val Schreiben = Color(0xFFB89B72)
     val Ember = Color(0xFFFF9A5C)
 
     /** Ink of the global photo dim. */

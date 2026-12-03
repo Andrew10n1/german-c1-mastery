@@ -120,6 +120,9 @@ class RedesignShotTest : BeatShotTestBase() {
         // cover — goal progress lives in Fortschritt.
         compose.onNodeWithText("geschafft", substring = true).assertDoesNotExist()
         compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
+        // Audit P3 (3 Dec 2026, Instinct, lane I): the reached-goal CTA no longer
+        // contradicts the footer's "20 von 20 Min".
+        compose.onNodeWithText("Ziel erreicht", substring = true).assertExists()
         shot("redesign_home_goal_reached")
     }
 

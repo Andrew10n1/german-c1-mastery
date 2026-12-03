@@ -46,6 +46,7 @@ import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.model.C1SkillDomain
+import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsDrawOnBars
 import com.example.ui.ds.DsMood
@@ -94,11 +95,15 @@ fun FortschrittScreen(
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     onOpenTool: (String) -> Unit = {},
+    // Audit M2 (3 Dec 2026, Instinct, lane I): back affordance, same DsBackAction
+    // row Coach/Sprechen/Üben already use.
+    onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
     var showAllCurriculumMappings by remember { mutableStateOf(false) }
     DsScreen(modifier = modifier) {
+        DsBackAction(text = "Zurück", onClick = onBack, testTag = "fortschritt_back_btn")
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
         // header. The header leads plain.
