@@ -60,7 +60,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class VisualSessionBeatTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val hangWatchdog = com.example.HangWatchdogRule()
+
+    @get:Rule(order = 1)
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Before

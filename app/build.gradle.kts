@@ -210,16 +210,15 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
   // inside a single fork while three runner cores sit idle.
   maxParallelForks = providers.gradleProperty("maxTestForks").orNull?.toIntOrNull() ?: 1
-  // 3 Dec 2026 (Instinct): LauncherIconRenderTest is gated on BEAT_SCREENSHOTS (its
-  // first line is an assumption), but Robolectric still builds its own sandbox first
-  // (GraphicsMode.NATIVE + xxxhdpi qualifier). In two independent shard-3 runs
-  // (47142151747, 47142174042) the log ended with that class as the last test started
-  // and total silence after, while passing runs moved on to the next class. Skip the
-  // class entirely outside the screenshots workflows instead of paying for a sandbox
-  // that cannot run anything.
-  if (System.getenv("BEAT_SCREENSHOTS") == null) {
-    filter { excludeTestsMatching("com.example.ui.theme.LauncherIconRenderTest") }
-  }
+  // 3 Dec 2026 (Instinct): HangWatchdogRule (app test sources) prints a full thread dump
+  // as lines starting with HANGDUMP and halts the fork when a test runs past its limit.
+  // Surface those lines in the Gradle log immediately, so a hang names its own stack
+  // instead of ending in silence until the job is cancelled.
+  addTestOutputListener(object : org.gradle.api.tasks.testing.TestOutputListener {
+    override fun onOutput(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor, outputEvent: org.gradle.api.tasks.testing.TestOutputEvent) {
+      if (outputEvent.message.contains("HANGDUMP")) logger.lifecycle(outputEvent.message.trimEnd())
+    }
+  })
 }
 
 // The commented-out dependencies below are PARKED, not dead: Retrofit + Moshi
