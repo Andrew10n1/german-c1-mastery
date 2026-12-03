@@ -40,8 +40,8 @@ class WochenBriefScreenTest {
                 WochenBriefScreen(letter = letter, onBack = {})
             }
         }
-        compose.onNodeWithText("Dein Wochenbrief (KW 49)").assertExists()
-        compose.onNodeWithText("Lokal erstellt, ohne KI.").assertExists()
+        compose.onNodeWithText("Dein Wochenbrief").assertExists()
+        compose.onNodeWithText("KW 49 · Lokal erstellt, ohne KI.").assertExists()
         compose.onNodeWithText("Hallo Andrew,", substring = true).assertExists()
         compose.onNodeWithText("Hörverstehen: Nachrichten", substring = true).assertExists()
     }
@@ -53,7 +53,7 @@ class WochenBriefScreenTest {
                 WochenBriefScreen(letter = letter.copy(offlineFallback = false), onBack = {})
             }
         }
-        compose.onNodeWithText("Von deinem KI-Coach geschrieben.").assertExists()
-        compose.onNodeWithText("Lokal erstellt, ohne KI.").assertDoesNotExist()
+        compose.onNodeWithText("KW 49 · Von deinem KI-Coach geschrieben.").assertExists()
+        compose.onNodeWithText("KW 49 · Lokal erstellt, ohne KI.").assertDoesNotExist()
     }
 }
