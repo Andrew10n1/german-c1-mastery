@@ -1784,15 +1784,40 @@ private fun PodcastTranscriptReadyContent(
     }
     LaunchedEffect(activeCueIndex, autoFollow, isActive) {
         if (autoFollow && isActive && activeCueIndex >= 0) {
-                            transcriptListState.animateScrollToItem(activeCueIndex)
-            
+            transcriptListState.animateScrollToItem(activeCueIndex)
         }
     }
+    // 3 Dec 2026 (Instinct, Lane J): after the reader stops touching the list for
+    // 6 s while audio plays, follow resumes by itself.
+    LaunchedEffect(autoFollow, isDraggingTranscript, transcriptListState.isScrollInProgress, isActive) {
+        if (!autoFollow && isActive && !isDraggingTranscript && !transcriptListState.isScrollInProgress) {
+            kotlinx.coroutines.delay(6_000)
+            onAutoFollowChanged(true)
+        }
+    }
+    // null = automatic: full list while paused, compact 3 lines while playing.
+    var userExpanded by remember { mutableStateOf<Boolean?>(null) }
+    val expanded = userExpanded ?: !isActive
 
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.End
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically
     ) {
+        if (!autoFollow && activeCueIndex >= 0) {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clickable(role = Role.Button) { onAutoFollowChanged(true) }
+                    .testTag("podcast_jump_current")
+            ) { DsPill(text = "Zur aktuellen Zeile", mood = DsMood.PRIMARY) }
+        }
+        Box(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { userExpanded = !expanded }
+                .testTag("podcast_transcript_expand")
+        ) { DsPill(text = if (expanded) "Kompakt" else "Alle Zeilen", mood = DsMood.NEUTRAL) }
         Box(
             modifier = Modifier
                 .heightIn(min = 48.dp)
@@ -1829,7 +1854,7 @@ private fun PodcastTranscriptReadyContent(
             ) { Text("Zur Stelle") }
         }
     }
-    LazyColumn(
+    if (expanded) LazyColumn(
         state = transcriptListState,
         modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp)
     ) {
