@@ -265,6 +265,8 @@ topic (Technologie, Sport and Umwelt carry CC BY-SA); the Sprechen scenario card
 `app/src/main/res/drawable-nodpi/topic_*.jpg`, used by the interest cards
 (`app/src/main/java/com/example/ui/components/DsTopicInterestCard.kt`,
 blob SHA `96e87279aca85765c7aa388f7268a00c9146be37`, re-verified at `4d251078`; was `8d8a180466ee197dc6a9272a78389f95dd8061d5` at `d5b6f78b`):
+> 3 Dec 2026 (Instinct): Space Grotesk, Plus Jakarta Sans, JetBrains Mono and Spectral were removed from the app (two families remain: Instrument Serif and Inter, plus Bodoni Moda for hero words above 28sp). Their rows are deleted below.
+
 
 | File | Blob SHA | What the repo records |
 |---|---|---|
@@ -395,12 +397,6 @@ Version 1.1.”
 
 | File | Blob SHA | Copyright (nameID 0, verbatim from the file) | Licence URL (nameID 14) | Licence |
 |---|---|---|---|---|
-| `jetbrains_mono.ttf` | `782d62044b89a4c85489948200b30b8edc00e3e1` | `Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
-| `plus_jakarta_sans.ttf` | `1f61e250dc577b8f9785bd440d41054a4c7b75a3` | `Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
-| `space_grotesk.ttf` | `c057ee6d30a1b11d30f3dbdf52c871bb14ad4949` | `Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)` | `https://scripts.sil.org/OFL` | SIL OFL 1.1 — VERIFIED |
-| `spectral_medium.ttf` | `3f68b8c56dbe0e7efac6b5468783a4424ce47f3c` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
-| `spectral_regular.ttf` | `3dc172aac303a7a6233a4c2b526be4ed6c1d6964` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
-| `spectral_semibold.ttf` | `2563a12ceeabe96bd2edae1867bd2cd9f5545413` | `Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)` | `https://openfontlicense.org` | SIL OFL 1.1 — VERIFIED |
 
 **CORRECTED 29 Nov 2026:** the old table listed `spectral_semibold.ttf`
 as blob `2b075cf23b72670b9d270e15a4698d945ba4a18f` — stale. The live blob at `4d251078` is `2563a12ceeabe96bd2edae1867bd2cd9f5545413` (171,516 bytes). The other five blob SHAs were re-verified unchanged.

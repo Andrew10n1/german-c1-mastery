@@ -8,38 +8,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.uicomponents.R
 
-val SpaceGroteskFamily = FontFamily(
-    Font(R.font.space_grotesk, FontWeight.Normal),
-    Font(R.font.space_grotesk, FontWeight.Medium),
-    Font(R.font.space_grotesk, FontWeight.SemiBold),
-    Font(R.font.space_grotesk, FontWeight.Bold)
-)
+// 3 Dec 2026 (Instinct, lane I; user decision 19:25): two families only, one display serif
+// (Instrument Serif) and Inter. Bodoni Moda stays only for hero words above 28sp (daylightHero).
+// Space Grotesk, Plus Jakarta Sans, JetBrains Mono and Spectral are removed; the old names stay
+// as aliases so call sites and the reader's saved font choice keep working.
+val InterFamily = com.example.ui.ds.InterDaylightFamily
+val SerifFamily = com.example.ui.ds.InstrumentSerifFamily
+val SpaceGroteskFamily: FontFamily = InterFamily
+val PlusJakartaSansFamily: FontFamily = InterFamily
+val JetBrainsMonoFamily: FontFamily = InterFamily
 
-val PlusJakartaSansFamily = FontFamily(
-    Font(R.font.plus_jakarta_sans, FontWeight.Normal),
-    Font(R.font.plus_jakarta_sans, FontWeight.Medium),
-    Font(R.font.plus_jakarta_sans, FontWeight.SemiBold),
-    Font(R.font.plus_jakarta_sans, FontWeight.Bold)
-)
-
-val JetBrainsMonoFamily = FontFamily(
-    Font(R.font.jetbrains_mono, FontWeight.Normal),
-    Font(R.font.jetbrains_mono, FontWeight.Medium),
-    Font(R.font.jetbrains_mono, FontWeight.Bold)
-)
-
-/**
- * Editorial serif (Spectral) — the Focus Stage display face: every screen
- * headline and the reading body sit on the serif; app chrome stays sans.
- * The owner picked Spectral over Playfair Display and Lora in the Nov 22
- * render comparison. The family ships 400/500/600; Bold resolves to the
- * SemiBold cut.
- */
-val SpectralReadingFamily = FontFamily(
-    Font(R.font.spectral_regular, FontWeight.Normal),
-    Font(R.font.spectral_medium, FontWeight.Medium),
-    Font(R.font.spectral_semibold, FontWeight.SemiBold)
-)
+/** The one display/reading serif. Instrument Serif has a single weight, so every weight maps to it. */
+val SpectralReadingFamily: FontFamily = SerifFamily
 
 /** Article headline on editorial surfaces (reading mode, magazine cards). */
 val DsArticleTitle = TextStyle(

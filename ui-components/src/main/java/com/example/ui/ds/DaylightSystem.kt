@@ -111,10 +111,15 @@ val BodoniItalicFamily = FontFamily(
 
 val InstrumentSerifFamily = FontFamily(
     Font(R.font.instrument_serif_regular, FontWeight.Normal, FontStyle.Normal),
-    Font(R.font.instrument_serif_italic, FontWeight.Normal, FontStyle.Italic)
+    Font(R.font.instrument_serif_regular, FontWeight.Medium, FontStyle.Normal),
+    Font(R.font.instrument_serif_regular, FontWeight.SemiBold, FontStyle.Normal),
+    Font(R.font.instrument_serif_italic, FontWeight.Normal, FontStyle.Italic),
+    Font(R.font.instrument_serif_italic, FontWeight.Medium, FontStyle.Italic),
+    Font(R.font.instrument_serif_italic, FontWeight.SemiBold, FontStyle.Italic)
 )
 
 val InterDaylightFamily = FontFamily(
+    Font(R.font.inter_medium, FontWeight.Normal),
     Font(R.font.inter_medium, FontWeight.Medium),
     Font(R.font.inter_semibold, FontWeight.SemiBold),
     Font(R.font.inter_bold, FontWeight.Bold)
@@ -131,7 +136,8 @@ val DaylightLabel = TextStyle(
 
 /** Giant Bodoni italic word; line height 0.9, tracking -0.04em. */
 fun daylightHero(size: TextUnit): TextStyle = TextStyle(
-    fontFamily = BodoniItalicFamily,
+    // Bodoni only above 28sp; smaller hero words use the one display serif (user, 3 Dec 2026).
+    fontFamily = if (size.value > 28f) BodoniItalicFamily else InstrumentSerifFamily,
     fontWeight = FontWeight.SemiBold,
     fontStyle = FontStyle.Italic,
     fontSize = size,
