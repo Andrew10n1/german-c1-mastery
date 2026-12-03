@@ -107,7 +107,11 @@ fun ObjektivPicker(
     modifier: Modifier = Modifier,
     unitLabel: String = "Feld",
     doneLabel: String = "Weiter",
-    onDone: (() -> Unit)? = null
+    onDone: (() -> Unit)? = null,
+    /** Live payoff line for the focused option (UX idea 1), e.g. "Heute: 2 Lesetexte zu Antrieb". */
+    payoff: ((LensOption) -> String)? = null,
+    /** Soft click per stop; default off. playSoundEffect honours the system touch-sound setting. */
+    soundEnabled: Boolean = false
 ) {
     if (options.isEmpty()) return
     val b = PaletteB
@@ -118,9 +122,11 @@ fun ObjektivPicker(
     val current = options[Math.floorMod(focus, n)]
     val isOn = current.id in selected
 
+    val view = androidx.compose.ui.platform.LocalView.current
     fun turn(by: Int) {
         focus += by
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        if (soundEnabled) view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
     }
 
     Column(
@@ -175,6 +181,18 @@ fun ObjektivPicker(
             }
         }
 
+        if (payoff != null && !listMode) {
+            Crossfade(targetState = payoff(current), label = "objektiv_payoff") { line ->
+                Text(
+                    line,
+                    style = daylightSerif(21.sp, italic = true),
+                    color = b.TextSecondary,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("objektiv_payoff")
+                )
+            }
+        }
         if (selected.isNotEmpty()) {
             Spacer(Modifier.size(8.dp))
             Text("GEWÄHLT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.6f))

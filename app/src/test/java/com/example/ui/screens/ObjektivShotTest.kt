@@ -77,4 +77,45 @@ class ObjektivShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("objektiv_primary").performClick()
         assertEquals(emptySet<String>(), last)
     }
+
+    @Test
+    fun flowAllStages() {
+        compose.setContent {
+            GermanC1Theme {
+                var sel by remember { mutableStateOf(setOf("ENGINEERING_AUTOMOTIVE", "IT_SOFTWARE", "MEDICINE")) }
+                var w by remember { mutableStateOf(mapOf("ENGINEERING_AUTOMOTIVE" to 90, "IT_SOFTWARE" to 55, "MEDICINE" to 15)) }
+                PersonalisationFlow(
+                    options = options,
+                    selected = sel,
+                    weights = w,
+                    onToggle = { id -> sel = if (id in sel) sel - id else sel + id },
+                    onWeight = { id, v -> w = w + (id to v) },
+                    dayLines = listOf(
+                        DayLine("08:10", "Lies: Neuer Takt im Elektroauto-Werk", "Lesen"),
+                        DayLine("12:30", "Hör: Wie klingt ein Arztbrief?", "Hören"),
+                        DayLine("19:00", "Sprich: Dein Training in 60 Sekunden", "Sprechen")
+                    ),
+                    onFinish = {},
+                    openingPlace = "Hamburg · 06:40",
+                    payoff = { "Heute: 2 Lesetexte zu ${it.label}" }
+                )
+            }
+        }
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("flow_opening").assertExists()
+        shot("flow_1_opening")
+        compose.onNodeWithTag("flow_start").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("objektiv_dial").assertExists()
+        shot("flow_2_dial")
+        compose.onNodeWithTag("objektiv_primary").performClick()
+        compose.onNodeWithTag("objektiv_done").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("flow_mix").assertExists()
+        shot("flow_3_mix")
+        compose.onNodeWithTag("mix_next").performClick()
+        compose.mainClock.advanceTimeBy(4000)
+        compose.onNodeWithTag("flow_reveal").assertExists()
+        shot("flow_4_reveal")
+    }
 }
