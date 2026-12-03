@@ -349,6 +349,7 @@ class MainViewModel internal constructor(
                 _accentStyle.value = accent
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
+                _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
                 _learnerProfile.value = LearnerProfileDefaults.normalize(
                     prefs[ContentPrefs.LEARNER_PROFILE] ?: LearnerProfileDefaults.NEUTRAL
                 )
@@ -442,6 +443,16 @@ class MainViewModel internal constructor(
     private val sessionQueueOrder = MutableStateFlow<List<DailyBeatType>?>(null)
     private val _contentInterests = MutableStateFlow(emptySet<String>())
     val contentInterests: StateFlow<Set<String>> = _contentInterests.asStateFlow()
+
+    // Fachgebiete (3 Dec 2026, Instinct): multi-select, stored like interests. Their topics are
+    // merged into [effectiveInterests], which every content ranking reads.
+    private val _contentFields = MutableStateFlow(emptySet<String>())
+    val contentFields: StateFlow<Set<String>> = _contentFields.asStateFlow()
+    val effectiveInterests: StateFlow<Set<String>> = combine(_contentInterests, _contentFields) { i, f ->
+        com.example.data.resource.Fachgebiet.effectiveInterests(i, f)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+    private fun effectiveNow(): Set<String> =
+        com.example.data.resource.Fachgebiet.effectiveInterests(_contentInterests.value, _contentFields.value)
     private val _learnerProfile = MutableStateFlow(LearnerProfileDefaults.NEUTRAL)
     val learnerProfile: StateFlow<String> = _learnerProfile.asStateFlow()
     private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
@@ -649,8 +660,13 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         practicePreferencesRevision,
-        _contentInterests
-    ) { sources, durationOverride, manualOrder, _, interests ->
+        combine(_contentInterests, _contentFields) { i, f -> i to f }
+    ) { sources, durationOverride, manualOrder, _, interestsAndFields ->
+        val interests = com.example.data.resource.Fachgebiet.effectiveInterests(
+            interestsAndFields.first, interestsAndFields.second
+        )
+        val fieldTrackIds = com.example.data.resource.Fachgebiet.selected(interestsAndFields.second)
+            .flatMap { it.contextTrackIds }.distinct()
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -680,7 +696,8 @@ class MainViewModel internal constructor(
             practicePreferences = practicePreferences(),
             evpmPredictions = sources.evpmPredictions,
             declaredInterestTopics = interests,
-            coachFeedbackRequests = sources.coachFeedbackRequests
+            coachFeedbackRequests = sources.coachFeedbackRequests,
+            fieldTrackIds = fieldTrackIds
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -1122,13 +1139,13 @@ class MainViewModel internal constructor(
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
-            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, _contentInterests.value, false)
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
                 .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
             ?: return
         try {
-            val interests = _contentInterests.value
+            val interests = effectiveNow()
             val epochDay = System.currentTimeMillis().let { now ->
                 Math.floorDiv(now + java.util.TimeZone.getDefault().getOffset(now), 86_400_000L)
             }
@@ -1233,7 +1250,7 @@ class MainViewModel internal constructor(
         val report = GermanLearningResourceDiscovery.discover(
             getApplication(),
             plan,
-            _contentInterests.value
+            effectiveNow()
         ).getOrNull()
         if (task != null) {
             val url = task.sourceResourceUrl ?: return null
@@ -1413,6 +1430,14 @@ class MainViewModel internal constructor(
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.INTEREST_TOPICS] = updated } }
     }
 
+    fun toggleContentField(fieldId: String) {
+        val updated = _contentFields.value.toMutableSet().apply {
+            if (!add(fieldId)) remove(fieldId)
+        }.toSet()
+        _contentFields.value = updated
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FACHGEBIETE] = updated } }
+    }
+
     fun saveLearnerProfile(value: String) {
         val normalized = LearnerProfileDefaults.normalize(value)
         _learnerProfile.value = normalized
@@ -1536,7 +1561,7 @@ class MainViewModel internal constructor(
         viewModelScope.launch {
             try {
                 GermanLearningResourceDiscovery.discoverForExplore(
-                    getApplication(), focusSkill, _contentInterests.value, forceRefresh = true
+                    getApplication(), focusSkill, effectiveNow(), forceRefresh = true
                 ).fold(
                     onSuccess = { report ->
                         _exploreState.value = ExploreUiState(
