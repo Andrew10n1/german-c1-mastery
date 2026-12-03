@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "provenance": {
+    "created": "3 Dec 2026 (Lane O, Instinct)",
+    "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+  },
+  "speakingPrompts": [
+    {
+      "id": "fsp_auto_01",
+      "title": "Abweichung vorsichtig einordnen",
+      "targetSentence": "Es deutet einiges darauf hin, dass die späte Rekuperation mit der geänderten Schaltlogik zusammenhängt; beweisen können wir das erst nach dem Vergleichslauf.",
+      "targetSentenceInformell": "Es sieht ganz so aus, als hängt die späte Rekuperation mit der neuen Schaltlogik zusammen; sicher wissen wir es erst nach dem Vergleichslauf.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Vermutung in der Technikrunde äußern, ohne sie als gesicherte Erkenntnis erscheinen zu lassen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Rekuperation",
+          "ipa": "ʁekupeʁaˈtsi̯oːn",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf der vorletzten Silbe (-a-ti-on), das anfängliche R wird im Deutschen meist uvular gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Satz zweimal langsam nachsprechen, dann frei mit eigenem Fachbeispiel umbauen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_02",
+      "title": "Termindruck sachlich formulieren",
+      "targetSentence": "Ohne die Nachlieferung bis Mittwoch können wir die Musterfreigabe nicht halten; ich bitte daher um einen verbindlichen Zwischenstand bis morgen Abend.",
+      "targetSentenceInformell": "Wenn die Lieferung nicht bis Mittwoch da ist, kriegen wir die Musterfreigabe nicht mehr hin; gib mir bitte bis morgen Abend eine feste Rückmeldung.",
+      "category": "PRAGMATIK_AUFFORDERUNG",
+      "contextBrief": "Verbindlichkeit einfordern, ohne unfreundlich zu wirken.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "verbindlichen",
+          "ipa": "fɛɐ̯ˈbɪntlɪçən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach l ist der helle Ich-Laut, nicht das Ach-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst langsam, dann in normalem Tempo; danach den Termin und den Punkt frei austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    }
+  ]
+}

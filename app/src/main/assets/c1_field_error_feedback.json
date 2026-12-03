@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "provenance": {
+    "created": "3 Dec 2026 (Lane O, Instinct)",
+    "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+  },
+  "errorFeedback": [
+    {
+      "id": "fe_auto_01",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Abstimmungsmail an das Projektteam nach einer Messreihe",
+      "typicalErrorDe": "Die Werte sind schlecht geworden, wir müssen da was machen.",
+      "correctedDe": "Die Messwerte haben sich gegenüber der Referenzserie deutlich verschlechtert; wir sollten die Ursache vor dem nächsten Lauf eingrenzen.",
+      "c1AlternativesDe": [
+        "Gegenüber der Referenzserie zeigen die Messwerte eine deutliche Verschlechterung, deren Ursache wir vor dem nächsten Lauf eingrenzen sollten.",
+        "Die aktuelle Messreihe fällt signifikant hinter die Referenz zurück; ich schlage vor, die Ursachenanalyse noch vor dem Folgelauf anzusetzen."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie die vage Bewertung („schlecht geworden“) durch eine präzise Abweichungsbeschreibung mit Vergleichsgröße und leiten daraus eine konkrete, terminierte Handlung ab.",
+      "explanationDeInformell": "Auf C1 sagst du nicht einfach „die Werte sind schlecht“, sondern was genau schlechter ist im Vergleich wozu, und was als Nächstes passieren soll.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fe_auto_02",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Mündliche Rückfrage in der Fertigungsplanung",
+      "typicalErrorDe": "Ich habe nicht verstanden, was du mit Taktzeit meinst, erklär mal.",
+      "correctedDe": "Könnten Sie kurz erläutern, was in diesem Zusammenhang genau unter Taktzeit zu verstehen ist?",
+      "c1AlternativesDe": [
+        "Nur damit ich den Begriff richtig einordne: Was meinen Sie hier konkret mit Taktzeit?",
+        "Darf ich kurz nachhaken: Bezieht sich die Taktzeit hier auf die Station oder auf die gesamte Linie?"
+      ],
+      "explanationDe": "Fachliche Rückfragen wirken auf C1-Niveau souverän, wenn sie die Verständnislücke präzise lokalisieren, statt pauschal „nicht verstanden“ zu melden, und den Gesprächspartner nicht brüskieren.",
+      "explanationDeInformell": "Auf C1 fragst du nicht einfach „was heißt das?“, sondern zeigst genau, wo du nicht mitgekommen bist, und bleibst dabei freundlich.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    }
+  ]
+}

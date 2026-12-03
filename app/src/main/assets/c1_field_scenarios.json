@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "provenance": {
+    "created": "3 Dec 2026 (Lane O, Instinct)",
+    "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+  },
+  "scenarios": [
+    {
+      "id": "fs_auto_01",
+      "scenarioFamilyId": "fam_auto_abstimmung",
+      "title": "Abstimmungsrunde: Reichweitenverlust nach Software-Update einordnen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Technische Abweichung sachlich einordnen und Handlungsoptionen abwägen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine messbare Abweichung vom Soll-Verhalten präzise beschreiben, Ursachen hypothesenweise gewichten und einen Prüfauftrag formulieren.",
+      "germanInput": "Nach dem jüngsten Software-Update berichten mehrere Testfahrer im Alltagszyklus von einem spürbaren Reichweitenverlust. Die Logdaten zeigen, dass die Rekuperation im Stadtverkehr später einsetzt als zuvor. Ordnen Sie das Phänomen in der Runde ein, benennen Sie zwei plausible Ursachen und schlagen Sie vor, wie die Abweichung bis Freitag abgesichert werden kann.",
+      "germanInputInformell": "Seit dem letzten Software-Update meckern einige Testfahrer, dass das Auto im Alltag spürbar weniger weit kommt. In den Logs sieht man: Die Rekuperation setzt in der Stadt später ein als vorher. Sag in der Runde, was da wahrscheinlich los ist, nenn zwei mögliche Gründe und schlag vor, wie wir das bis Freitag abklären.",
+      "transferTask": "Übertragen Sie die Struktur auf ein Statusmeeting: Ein Kollege meldet, dass die Ladedauer an der Schnellladesäule seit dem Update gestiegen ist. Reagieren Sie sachlich, ohne vorschnell eine Ursache zuzusichern.",
+      "transferTaskInformell": "Jetzt du im Statusmeeting: Ein Kollege sagt, dass das Schnellladen seit dem Update länger dauert. Reagier sachlich, ohne gleich eine Ursache festzuzusagen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_auto_02",
+      "scenarioFamilyId": "fam_auto_lieferanten",
+      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil eskalationsfrei ansprechen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Verbindlichkeit einfordern, ohne die Zusammenarbeit zu beschädigen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Lieferverzug klar benennen, die Auswirkungen auf die eigene Fertigung darlegen und eine verbindliche Nachbesserung mit Termin vereinbaren.",
+      "germanInput": "Ein Zulieferer hat die zweite Mustercharge eines sicherheitsrelevanten Bauteils erneut nicht termingerecht geliefert. Ihre Fertigungsplanung gerät dadurch unter Druck. Sprechen Sie den Verzug im Termin klar an, lassen Sie sich die Gründe erläutern und vereinbaren Sie einen belastbaren Nachliefertermin mit Zwischenstand.",
+      "germanInputInformell": "Ein Zulieferer hat zum zweiten Mal Muster eines sicherheitsrelevanten Bauteils zu spät geschickt, und eure Fertigungsplanung wackelt deswegen. Sprich das im Termin klar an, lass dir die Gründe erklären und mach einen festen Nachliefertermin mit Zwischenmeldung aus.",
+      "transferTask": "Übertragen Sie die Struktur auf ein Telefonat mit einem Werkstattpartner, der eine bestellte Messeinrichtung nicht wie zugesagt geliefert hat.",
+      "transferTaskInformell": "Gleiche Struktur, anderes Telefonat: Ein Werkstattpartner hat eine bestellte Messeinrichtung nicht wie versprochen geliefert.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    }
+  ]
+}
