@@ -1158,7 +1158,8 @@ internal fun renderVisualLessonBeat(
                 kicker = "LESEN · ${passage.wordCount} WÖRTER · ≈${((passage.wordCount + 119) / 120).coerceAtLeast(1)} MIN · ${passage.textType}",
                 // No type token (28 Nov 2026): 16.sp/26.sp reading body is a single use; DsReadingBody is 17.sp/28.sp.
                 bodyStyle = com.example.ui.theme.DsReadingBody.copy(fontSize = 16.sp, lineHeight = 26.sp),
-                kickerColor = pillarColor,
+                kickerColor = palette.textSecondary,
+                wrapInStageSurface = false,
                 title = passage.title,
                 sourceLine = passage.source,
                 bodyParagraphs = if (!retrievalMode || showText) listOf(passage.text) else emptyList(),
