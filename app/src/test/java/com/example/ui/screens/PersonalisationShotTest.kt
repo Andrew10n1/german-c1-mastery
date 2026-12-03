@@ -98,7 +98,7 @@ class PersonalisationShotTest : BeatShotTestBase() {
 
     private fun bank(kind: com.example.data.curriculum.FieldBankKind): List<com.example.data.curriculum.FieldBankItem> {
         val f = listOf("src/main/assets/${kind.assetName}", "app/src/main/assets/${kind.assetName}")
-            .map(java.io.File::new).first { it.exists() }
+            .map { java.io.File(it) }.first { it.exists() }
         return com.example.data.curriculum.FieldBankLoader.parse(f.readText(), kind)
     }
 
