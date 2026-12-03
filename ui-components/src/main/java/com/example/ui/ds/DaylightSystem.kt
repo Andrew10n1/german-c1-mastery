@@ -65,10 +65,12 @@ import com.example.uicomponents.R
 object DaylightColors {
     // Dark-first (3 Dec 2026, owner direction via the parent agent): the daylight palette is
     // replaced, not skinned. Grounds are charcoal, ink is ivory, the one accent is ember.
-    // Token names stay for one commit so call sites compile unchanged; rename follows.
-    val Ivory = Color(0xFF131417)
-    val Cream = Color(0xFF1B1C20)
-    val Ink = Color(0xFFF3EDE4)
+    // v2 (3 Dec 2026): Ivory/Cream/Ink are SEMANTIC (ivory type vs dark ink); screens use Ink for
+    // dark text on light chips and Ivory as light type over photos. v1 inverted them and broke
+    // legibility (run 47088262531), so they keep their meaning; only dark grounds change here.
+    val Ivory = Color(0xFFFFF1DE)
+    val Cream = Color(0xFFF6E9DC)
+    val Ink = Color(0xFF1A0D16)
     val Night = Color(0xFF0B0C0E)
     /** Neutral near-black for full-bleed session screens, no plum tint (3 Dec 2026 Berlin, Instinct). */
     val Charcoal = Color(0xFF0B0B0D)
