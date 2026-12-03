@@ -870,6 +870,7 @@ fun GermanC1AppRoot(
                                 onWordFeedback = viewModel::recordWordFeedback,
                                 pronunciationDrills = pronunciationDrills,
                                 speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
+                                fieldPersonas = remember { viewModel.fieldPersonas() },
                                 mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
                                 aiSimulationTurn = aiSimulationTurn,

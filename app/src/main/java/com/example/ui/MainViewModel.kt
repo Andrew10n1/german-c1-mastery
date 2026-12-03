@@ -2331,6 +2331,21 @@ class MainViewModel internal constructor(
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
         C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios(personalisationProfile.value)
 
+    /** Sprechen personas for the learner's field mix (3 Dec 2026, Instinct); empty without a field profile. */
+    fun fieldPersonas(): List<com.example.audio.FieldPersona> {
+        val profile = personalisationProfile.value
+        val bank = com.example.data.curriculum.FieldBankLoader.load(getApplication(), com.example.data.curriculum.FieldBankKind.PERSONAS)
+        return com.example.data.curriculum.FieldBankLoader.pickDistinct(bank, profile, 4).mapIndexed { i, it ->
+            val reg = profile.registerFor(i)
+            com.example.audio.FieldPersona(
+                id = it.id,
+                badgeDe = it.json.optString("badgeDe"),
+                roleDe = it.json.optString("roleDe"),
+                systemPromptDe = it.text("systemPromptDe", reg)
+            )
+        }.filter { it.systemPromptDe.isNotBlank() && it.badgeDe.isNotBlank() }
+    }
+
     fun getMediationScenarios(): List<MediationScenarioItem> =
         C1CurriculumRepository.getInstance(getApplication()).getMediations(personalisationProfile.value)
 

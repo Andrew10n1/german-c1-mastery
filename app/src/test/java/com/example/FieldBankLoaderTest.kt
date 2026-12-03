@@ -55,6 +55,13 @@ class FieldBankLoaderTest {
         assertTrue("c" !in b)
     }
 
+    @Test fun pickDistinctCoversEachField() {
+        val items = FieldBankLoader.parse(sample, FieldBankKind.SCENARIOS)
+        val ids = FieldBankLoader.pickDistinct(items, autoCoach, 4).map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+        assertEquals(setOf("a", "c"), ids.toSet())
+    }
+
     @Test fun slotsRotateAcrossSelectedFields() {
         val items = FieldBankLoader.parse(sample, FieldBankKind.SCENARIOS)
         // 50/50 gives two slots per field: [A, A, C, C]
