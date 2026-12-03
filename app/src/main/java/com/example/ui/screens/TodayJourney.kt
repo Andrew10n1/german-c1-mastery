@@ -306,7 +306,7 @@ internal fun DurationSegments(
                     // the 48 dp touch-target directive.
                     .heightIn(min = 48.dp)
                     .clip(DsShape.pill)
-                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else androidx.compose.ui.graphics.Color(0xFF26272C))
+                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.PaletteB.ElevatedSurface)
                     .clickable { onSelect(minutes) }
                     .semantics { contentDescription = "$minutes Minuten" }
                     .testTag("duration_$minutes"),

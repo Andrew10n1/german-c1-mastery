@@ -283,7 +283,7 @@ private fun LiveVoiceControlsRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val ink = com.example.ui.ds.DaylightColors.Charcoal
+                    val ink = com.example.ui.ds.PaletteB.BgBase
                     com.example.ui.ds.DsButton(
                         text = when {
                             isConnecting -> "Verbinde..."
@@ -318,7 +318,7 @@ private fun LiveVoiceControlsRow(
                                 Icon(
                                     imageVector = if (liveController.isPartnerSpeaking) Icons.Rounded.PanTool else Icons.Rounded.Bolt,
                                     contentDescription = "Unterbrechen üben",
-                                    tint = com.example.ui.ds.DaylightColors.Ember,
+                                    tint = com.example.ui.ds.PaletteB.AccentVioletLight,
                                     modifier = Modifier.size(16.dp)
                                 )
                             }
@@ -439,7 +439,7 @@ fun LiveVoiceRoleplayDeck(
     ) {
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = androidx.compose.ui.graphics.Color(0xFF1D1E22)
+            color = com.example.ui.ds.PaletteB.CardSurface
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -459,7 +459,7 @@ fun LiveVoiceRoleplayDeck(
                                 .background(
                                     when (liveController.connectionState) {
                                         LiveConnectionState.ERROR -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.4f)
-                                        else -> com.example.ui.ds.DaylightColors.Ember
+                                        else -> com.example.ui.ds.PaletteB.AccentVioletLight
                                     }
                                 )
                         )
@@ -478,7 +478,7 @@ fun LiveVoiceRoleplayDeck(
                     if (liveController.interruptionCount > 0) {
                         Surface(
                             shape = DsShape.pill,
-                            color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
+                            color = com.example.ui.ds.PaletteB.ElevatedSurface
                         ) {
                             Text(
                                 text = "${liveController.interruptionCount}× Einwand",
@@ -509,11 +509,11 @@ fun LiveVoiceRoleplayDeck(
                     }
                     Switch(
                         colors = androidx.compose.material3.SwitchDefaults.colors(
-                            checkedThumbColor = com.example.ui.ds.DaylightColors.Charcoal,
-                            checkedTrackColor = com.example.ui.ds.DaylightColors.Ember,
+                            checkedThumbColor = com.example.ui.ds.PaletteB.BgBase,
+                            checkedTrackColor = com.example.ui.ds.PaletteB.AccentVioletLight,
                             checkedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
                             uncheckedThumbColor = com.example.ui.ds.DaylightColors.Ivory,
-                            uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFF26272C),
+                            uncheckedTrackColor = com.example.ui.ds.PaletteB.ElevatedSurface,
                             uncheckedBorderColor = androidx.compose.ui.graphics.Color.Transparent
                         ),
                         checked = liveController.keepSpeakingRecordings,

@@ -651,7 +651,7 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
                     val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct().take(4) }
-                    val ember = com.example.ui.ds.DaylightColors.Ember
+                    val ember = com.example.ui.ds.PaletteB.AccentVioletLight
                     val ivoryC = com.example.ui.ds.DaylightColors.Ivory
                     @Composable
                     fun Avatar(name: String, size: androidx.compose.ui.unit.Dp, ring: Boolean) {
@@ -849,7 +849,7 @@ internal fun renderVisualLessonBeat(
             }
             if (episode != null && playableEpisode != null && audioController != null) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides com.example.ui.ds.daylightIvoryCardPalette(LocalVibePalette.current)) {
-                androidx.compose.material3.MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = com.example.ui.ds.DaylightColors.Ember)) {
+                androidx.compose.material3.MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = com.example.ui.ds.PaletteB.AccentVioletLight)) {
                 PodcastPlayerCard(
                     mission = MediaImmersionMission(
                         id = "lesson_${episode.unitId}",

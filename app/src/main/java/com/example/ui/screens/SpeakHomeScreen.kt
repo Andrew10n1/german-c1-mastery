@@ -233,7 +233,7 @@ fun SpeakHomeScreen(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = androidx.compose.ui.graphics.Color(0xFF1D1E22)
+            color = com.example.ui.ds.PaletteB.CardSurface
         ) {
             androidx.compose.foundation.layout.Column {
             LiveVoiceRoleplayDeck(

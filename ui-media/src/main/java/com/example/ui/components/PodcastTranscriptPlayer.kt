@@ -2090,7 +2090,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = com.example.ui.ds.DaylightColors.Ember // Lane J: ember, not theme gold
+    val accent = com.example.ui.ds.PaletteB.AccentVioletLight // Lane J: ember, not theme gold
     val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
@@ -2099,15 +2099,15 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        com.example.ui.ds.DaylightColors.Charcoal,
-                        com.example.ui.ds.DaylightColors.Charcoal,
-                        com.example.ui.ds.DaylightColors.Charcoal
+                        com.example.ui.ds.PaletteB.BgBase,
+                        com.example.ui.ds.PaletteB.BgBase,
+                        com.example.ui.ds.PaletteB.BgBase
                     )
                 )
             )
             .auroraWash(
-                base = com.example.ui.ds.DaylightColors.Charcoal,
-                accent = com.example.ui.ds.DaylightColors.Charcoal,
+                base = com.example.ui.ds.PaletteB.BgBase,
+                accent = com.example.ui.ds.PaletteB.BgBase,
                 accentAlpha = 0f,
                 fillBase = false
             )

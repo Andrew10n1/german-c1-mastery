@@ -99,11 +99,11 @@ fun SessionCover(
     val photo = photos[kotlin.math.abs(beat.targetPillar.name.hashCode()) % photos.size]
     val parts = totalBeats.coerceAtLeast(1)
 
-    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.DaylightColors.Charcoal)) {
+    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.PaletteB.BgBase)) {
         // Lane J (3 Dec 2026 Berlin, Instinct): no photo, no wash. A drawn rising-path line on charcoal, ember only.
         androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width; val h = size.height
-            val ember = com.example.ui.ds.DaylightColors.Ember
+            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
             val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(-w * 0.05f, h * 0.22f)
                 cubicTo(w * 0.25f, h * 0.22f, w * 0.30f, h * 0.10f, w * 0.55f, h * 0.14f)
@@ -173,7 +173,7 @@ fun SessionCover(
                             modifier = Modifier
                                 .size(if (current) 12.dp else 8.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(if (current) com.example.ui.ds.DaylightColors.Ember else ivory.copy(alpha = 0.35f))
+                                .background(if (current) com.example.ui.ds.PaletteB.AccentVioletLight else ivory.copy(alpha = 0.35f))
                         )
                         Spacer(Modifier.width(if (current) 14.dp else 16.dp))
                         Text(

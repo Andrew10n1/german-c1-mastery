@@ -100,7 +100,7 @@ internal fun HeuteCover(
         modifier = modifier
             .bleedWidth(18.dp)
             .height(coverHeight)
-            .background(DaylightColors.Charcoal)
+            .background(com.example.ui.ds.PaletteB.BgBase)
     ) {
         // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
         // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
@@ -110,13 +110,13 @@ internal fun HeuteCover(
             val ground = h * 0.62f
             drawRect(
                 brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to com.example.ui.ds.DaylightColors.Charcoal,
-                    0.45f to com.example.ui.ds.DaylightColors.Charcoal,
-                    0.62f to com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.22f),
-                    1f to com.example.ui.ds.DaylightColors.Charcoal
+                    0f to com.example.ui.ds.PaletteB.BgBase,
+                    0.45f to com.example.ui.ds.PaletteB.BgBase,
+                    0.62f to com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.22f),
+                    1f to com.example.ui.ds.PaletteB.BgBase
                 )
             )
-            val roof = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
+            val roof = com.example.ui.ds.PaletteB.ElevatedSurface
             val sil = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, ground)
                 // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
@@ -146,7 +146,7 @@ internal fun HeuteCover(
                 strokeWidth = 3.dp.toPx()
             )
             // a few lit windows, ember only
-            val ember = DaylightColors.Ember
+            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
             for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
                 drawCircle(ember.copy(alpha = 0.75f), radius = 2.5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * fx, ground - h * fy + 18.dp.toPx()))
             }
@@ -154,7 +154,7 @@ internal fun HeuteCover(
             drawRect(
                 brush = androidx.compose.ui.graphics.Brush.verticalGradient(
                     0.62f to Color.Transparent,
-                    0.85f to com.example.ui.ds.DaylightColors.Charcoal
+                    0.85f to com.example.ui.ds.PaletteB.BgBase
                 )
             )
         }
