@@ -761,12 +761,12 @@ private fun FortschrittHero(
             saturation = 0.8f,
             contrast = 1.2f,
             brightness = 0.8f,
-            wash = listOf(0f to Color(0xFF5A2A6A), 1f to Color(0xFFFF9A5C)),
+            wash = listOf(0f to Color(0xFF1A1B1F), 1f to Color(0xFFFF9A5C)), // audit 2: no plum (3 Dec 2026, lane I)
             scrim = listOf(
-                0f to Color(0xFF1E0A32).copy(alpha = 0.5f),
-                0.25f to Color(0xFF0A050C).copy(alpha = 0.2f),
-                0.8f to Color(0xFF08040A).copy(alpha = 0.95f),
-                1f to Color(0xFF08040A)
+                0f to Color(0xFF0B0B0D).copy(alpha = 0.5f),
+                0.25f to Color(0xFF0B0B0D).copy(alpha = 0.2f),
+                0.8f to Color(0xFF0B0B0D).copy(alpha = 0.95f),
+                1f to Color(0xFF0B0B0D)
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -815,23 +815,13 @@ private fun FortschrittHero(
                             ) + if (done) ": gelernt" else ": noch offen"
                         }
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(if (done) Color(0xFFFFD9A8) else Color.Transparent)
-                        .then(
-                            if (done) Modifier else Modifier.drawBehind {
-                                drawCircle(
-                                    color = Color(0xFFFFD9A8).copy(alpha = 0.18f),
-                                    radius = size.minDimension / 2f + 4.dp.toPx()
-                                )
-                                drawCircle(
-                                    color = Color.White.copy(alpha = 0.65f),
-                                    radius = size.minDimension / 2f - 1.dp.toPx(),
-                                    style = androidx.compose.ui.graphics.drawscope.Stroke(
-                                        width = 1.5.dp.toPx(),
-                                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
-                                            floatArrayOf(4.dp.toPx(), 4.dp.toPx())
-                                        )
-                                    )
-                                )
+                        // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
+                        // today = ember.
+                        .background(
+                            when {
+                                offset == 0 -> com.example.ui.ds.DaylightColors.Ember
+                                done -> com.example.ui.ds.DaylightColors.Ivory
+                                else -> Color(0xFF26272C)
                             }
                         ),
                     contentAlignment = Alignment.Center
@@ -839,15 +829,15 @@ private fun FortschrittHero(
                     Text(
                         text = letter,
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                        color = if (done) com.example.ui.ds.DaylightColors.Ink else ivory
+                        color = if (done || offset == 0) Color(0xFF0B0C0E) else ivory
                     )
                 }
             }
         }
-        com.example.ui.ds.DaylightGlass(
-            hazeState = hazeState,
-            radius = 28.dp,
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth()
+        com.example.ui.ds.DsCard(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
+            contentPadding = 0.dp,
+            surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
@@ -872,7 +862,7 @@ private fun FortschrittHero(
                                 .weight(1f)
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(if (skill in doneToday) skill.color else Color.White.copy(alpha = 0.25f))
+                                .background(if (skill in doneToday) skill.color else Color(0xFF3A3B40))
                         )
                     }
                 }
@@ -883,10 +873,10 @@ private fun FortschrittHero(
                 )
             }
         }
-        com.example.ui.ds.DaylightGlass(
-            hazeState = hazeState,
-            radius = 28.dp,
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth()
+        com.example.ui.ds.DsCard(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
+            contentPadding = 0.dp,
+            surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
@@ -919,7 +909,7 @@ private fun FortschrittHero(
                                 .fillMaxWidth()
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(Color.White.copy(alpha = 0.2f))
+                                .background(Color(0xFF3A3B40))
                         ) {
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier

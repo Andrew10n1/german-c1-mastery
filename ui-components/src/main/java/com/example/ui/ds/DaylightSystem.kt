@@ -76,9 +76,9 @@ object DaylightColors {
     val Charcoal = Color(0xFF0B0B0D)
     // Skill colors re-harmonized for charcoal: no gold, no violet (owner direction).
     // Lesen = warm paper, Hoeren = teal, Sprechen = rose, Schreiben = ember-family clay.
-    val Lesen = Color(0xFFF2E8D8)
-    val Hoeren = Color(0xFF7FE6DC)
-    val Sprechen = Color(0xFFFF7FB4)
+    val Lesen = Color(0xFFF2E8D8) // ivory
+    val Hoeren = Color(0xFFFFC39E) // ember-light (audit 2 RC2: no skill rainbow)
+    val Sprechen = Color(0xFFFF9A5C) // ember
     val Schreiben = Color(0xFFC98A5F)
     val Ember = Color(0xFFFF9A5C)
 

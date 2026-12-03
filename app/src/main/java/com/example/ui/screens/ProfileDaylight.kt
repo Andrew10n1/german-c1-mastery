@@ -64,9 +64,9 @@ import com.example.ui.theme.LocalVibePalette
 internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
     isDark = true,
     canvasBg = DaylightColors.Night,
-    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
-    elevatedSurface = Color.White.copy(alpha = 0.08f),
-    borderStroke = Color.White.copy(alpha = 0.28f),
+    cardSurface = Color(0xFF1D1E22), // audit 2 (3 Dec 2026, lane I): charcoal, no white-alpha glass
+    elevatedSurface = Color(0xFF26272C),
+    borderStroke = Color(0xFF3A3B40),
     textPrimary = DaylightColors.Ivory,
     textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
     primaryAccent = DaylightColors.Cream,
@@ -83,9 +83,7 @@ internal fun Modifier.daylightGlassSurface(
     return this
         .shadow(shadowElevation, shape, ambientColor = Color.Black, spotColor = Color.Black)
         .clip(shape)
-        .background(DaylightColors.Night.copy(alpha = 0.38f))
-        .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))
-        .border(1.dp, Color.White.copy(alpha = 0.28f), shape)
+        .background(Color(0xFF1D1E22))
 }
 
 /** Re-provides the palette, content colour and Inter / Instrument Serif Material typography. */
@@ -166,8 +164,8 @@ internal fun DaylightProfileHeader(
     subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp,
     // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
     // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
-    gradientColors: List<Color> = listOf(Color(0xFF14123A), Color(0xFF2A1840), Color(0xFF0A0814)),
-    glowColor: Color = Color(0xFF8A3E7A),
+    gradientColors: List<Color> = listOf(Color(0xFF0B0B0D), Color(0xFF15161A), Color(0xFF0B0B0D)),
+    glowColor: Color = Color(0xFF3A2418),
     contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
 ) {
     val ivory = DaylightColors.Ivory

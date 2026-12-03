@@ -162,11 +162,11 @@ fun CoachHubScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
-                            DsGhostAction(text = "Debrief öffnen", onClick = onOpenDebrief)
+                            DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Debrief öffnen", onClick = onOpenDebrief)
                         }
                     }
                 }
-                DsGhostAction(
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
                     text = "KI-Training öffnen",
                     testTag = "coach_ai_training_btn",
                     onClick = onOpenAiTraining
@@ -273,7 +273,7 @@ fun CoachHubScreen(
                             }
                         }
                     }
-                    DsGhostAction(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
+                    DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
                 }
                 // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
                 // seven questions, each with the evidence behind the claim.
@@ -429,7 +429,7 @@ fun CoachHubScreen(
 
         // Bug-scan fix E-P1-2 (29 Nov 2026): the placement quiz was registered
         // but reachable from nowhere in the app — this row opens it.
-        DsGhostAction(
+        DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
             text = "Einstufungstest starten",
             onClick = onOpenPlacement,
             testTag = "coach_placement_btn"

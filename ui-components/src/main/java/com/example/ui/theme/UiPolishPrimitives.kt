@@ -273,9 +273,9 @@ fun SegmentedPillMenu(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = DsShape.pill,
-        color = palette.cardSurface,
-        border = BorderStroke(1.dp, palette.borderStroke),
-        shadowElevation = if (palette.isDark) 0.dp else 2.dp
+        // Audit 2 #32 (3 Dec 2026, lane I): filled charcoal container, no outline; selected = ivory pill.
+        color = Color(0xFF26272C),
+        shadowElevation = 0.dp
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -299,7 +299,7 @@ fun SegmentedPillMenu(
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .clip(DsShape.pill)
-                    .background(palette.primaryAccent)
+                    .background(Color(0xFFF3EDE4))
             )
 
             Row(
@@ -338,7 +338,7 @@ private fun RowScope.SegmentedPillOption(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val textColor by animateColorAsState(
-        targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
+        targetValue = if (selected) Color(0xFF0B0C0E) else Color(0xFFF3EDE4).copy(alpha = 0.78f),
         animationSpec = tween(220, easing = FastOutSlowInEasing),
         label = "segLabel"
     )
