@@ -162,9 +162,9 @@ class RealContentNarrowShotTest : RealContentBase() {
     @Test fun homeFreshNarrowCtaLabelFits() = runTestBlock {
         val state = realState(returning = false)
         showHome(state)
-        val node = compose.onNodeWithText("Jetzt eintauchen", substring = true).fetchSemanticsNode()
         val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
-        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        compose.onNodeWithText("Jetzt eintauchen", substring = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> action(layouts) }
         assertTrue("CTA label must expose a text layout", layouts.isNotEmpty())
         assertTrue(
             "CTA label must not visually overflow at 320dp",
