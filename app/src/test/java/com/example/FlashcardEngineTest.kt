@@ -61,3 +61,26 @@ class FlashcardEngineTest {
         assertEquals(1, FlashcardEngine.dueCount(deck, states, 100))
     }
 }
+
+class VocabCoverageTest {
+    private val ranks = mapOf("die" to 1, "und" to 2, "haus" to 300, "forschung" to 3000)
+    private val rankOf = { w: String -> ranks[w] ?: Int.MAX_VALUE }
+
+    @Test fun coverageGrowsWithRank() {
+        val t = com.example.domain.vocabulary.VocabCoverage.tokenize("Die Forschung und das Haus")
+        assertEquals(5, t.size)
+        val c = com.example.domain.vocabulary.VocabCoverage.curve(t, rankOf, listOf(10, 500, 5000))
+        assertEquals(0.4, c[0].second, 1e-9)
+        assertEquals(0.6, c[1].second, 1e-9)
+        assertEquals(0.8, c[2].second, 1e-9)
+        assertEquals(0.5, com.example.domain.vocabulary.VocabCoverage.interpolate(c, 255), 0.2)
+    }
+
+    @Test fun knownWordsAndHighlights() {
+        val known = com.example.domain.vocabulary.VocabCoverage.knownTokens(listOf("etwas in Betracht ziehen"))
+        assertEquals(setOf("betracht", "ziehen"), known)
+        val text = "Wir ziehen das in Betracht."
+        assertEquals(listOf(4..9, 18..25), com.example.domain.vocabulary.VocabCoverage.highlightSpans(text, setOf("ziehen", "betracht")))
+        assertEquals(0.4, com.example.domain.vocabulary.VocabCoverage.knownCoverage(com.example.domain.vocabulary.VocabCoverage.tokenize(text), setOf("ziehen", "betracht")), 1e-9)
+    }
+}
