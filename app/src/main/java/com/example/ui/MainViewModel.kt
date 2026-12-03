@@ -698,16 +698,19 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         practicePreferencesRevision,
-        combine(_contentInterests, _contentFields, _fieldWeights) { i, f, w -> Triple(i, f, w) }
-    ) { sources, durationOverride, manualOrder, _, interestsAndFields ->
-        val interests = com.example.data.resource.Fachgebiet.effectiveInterests(
-            interestsAndFields.first, interestsAndFields.second
-        )
-        val fieldWeights = interestsAndFields.third
+        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
+            com.example.data.resource.PersonalisationProfile(
+                fields = f.associateWith { w[it] ?: 50 },
+                interests = i,
+                styles = sw
+            )
+        }
+    ) { sources, durationOverride, manualOrder, _, profile ->
+        val interests = profile.effectiveInterests()
         // Track rotation repeats each field's tracks by weight (one slot per 25 points), so a
         // 75/25 mix spends three of four stints on the heavier field.
-        val fieldTrackIds = com.example.data.resource.Fachgebiet.selected(interestsAndFields.second)
-            .flatMap { f -> List((fieldWeights[f.id] ?: 50).div(25).coerceAtLeast(1)) { f.contextTrackIds }.flatten() }
+        val fieldTrackIds = com.example.data.resource.Fachgebiet.selected(profile.fieldIds)
+            .flatMap { f -> List(((profile.fields[f.id] ?: 50)).div(25).coerceAtLeast(1)) { f.contextTrackIds }.flatten() }
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -738,7 +741,8 @@ class MainViewModel internal constructor(
             evpmPredictions = sources.evpmPredictions,
             declaredInterestTopics = interests,
             coachFeedbackRequests = sources.coachFeedbackRequests,
-            fieldTrackIds = fieldTrackIds
+            fieldTrackIds = fieldTrackIds,
+            personalisationProfile = profile
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -2263,10 +2267,10 @@ class MainViewModel internal constructor(
     }
 
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
-        C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios()
+        C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios(personalisationProfile.value)
 
     fun getMediationScenarios(): List<MediationScenarioItem> =
-        C1CurriculumRepository.getInstance(getApplication()).getMediations()
+        C1CurriculumRepository.getInstance(getApplication()).getMediations(personalisationProfile.value)
 
     /** AI writing feedback state (item 5). */
     private val _writingFeedbackState = kotlinx.coroutines.flow.MutableStateFlow<
