@@ -47,6 +47,216 @@
       "archetypeId": "REGISTER_COLLOCATION",
       "skillDomain": "SPEAKING",
       "contextSnippet": "Rückfrage in der Fertigungsplanung"
+    },
+    {
+      "id": "fe_auto_03",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Vermerk nach einer Prüfstandsmessung",
+      "typicalErrorDe": "Trotz dem kalten Prüfraum blieben die Werte stabil.",
+      "correctedDe": "Trotz des kalten Prüfraums blieben die Werte stabil.",
+      "c1AlternativesDe": [
+        "Die Werte blieben trotz des kalten Prüfraums stabil.",
+        "Dem kalten Prüfraum zum Trotz zeigten die Werte keine nennenswerte Streuung."
+      ],
+      "explanationDe": "„Trotz“ verlangt auf C1-Niveau sicher den Genitiv („des Prüfraums“). Der Dativ nach „trotz“ ist umgangssprachlich verbreitet, gilt aber in geschriebenen Techniktexten als Fehler.",
+      "explanationDeInformell": "Nach „trotz“ kommt auf C1 der Genitiv: „trotz des Prüfraums“. Den Dativ hört man zwar oft, in sauberen Techniktexten gilt er aber als falsch.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nomen_verb",
+      "archetypeId": "CASE_GOVERNMENT",
+      "skillDomain": "GRAMMAR",
+      "contextSnippet": "Vermerk nach Prüfstandsmessung"
+    },
+    {
+      "id": "fe_auto_04",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Statusbericht an die Projektleitung",
+      "typicalErrorDe": "Weil die Lieferung verzögert war, die Fertigung musste den Anlauf verschieben.",
+      "correctedDe": "Weil die Lieferung verzögert war, musste die Fertigung den Anlauf verschieben.",
+      "c1AlternativesDe": [
+        "Die Fertigung musste den Anlauf verschieben, weil die Lieferung verzögert war.",
+        "Da die Lieferung verzögert war, musste die Fertigung den Anlauf verschieben."
+      ],
+      "explanationDe": "Nach einem weil-Nebensatz voran steht das finite Verb im Hauptsatz an erster Stelle: „Weil … war, musste …“. Die Verbspaltung ist einer der häufigsten C1-Stolpersteine in Berichten.",
+      "explanationDeInformell": "Wenn der weil-Satz vorne steht, kommt danach sofort das Verb: „Weil … war, musste …“. Nicht „…, die Fertigung musste“.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "GRAMMAR",
+      "contextSnippet": "Statusbericht an Projektleitung"
+    },
+    {
+      "id": "fe_auto_05",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Mündliche Einschätzung in der Technikrunde",
+      "typicalErrorDe": "Die Ursache ist sicher der neue Sensor.",
+      "correctedDe": "Die Ursache dürfte der neue Sensor sein.",
+      "c1AlternativesDe": [
+        "Es spricht einiges dafür, dass der neue Sensor die Ursache ist.",
+        "Nach dem derzeitigen Stand kommt vor allem der neue Sensor als Ursache infrage."
+      ],
+      "explanationDe": "Auf C1-Niveau kennzeichnen Sie Vermutungen sprachlich — etwa mit dem Modalverb „dürfte“ oder vorsichtigen Wendungen — statt sie mit „sicher“ als Tatsache auszugeben. Das schützt Ihre Glaubwürdigkeit, wenn sich die Vermutung nicht bestätigt.",
+      "explanationDeInformell": "Auf C1 sagst du nicht „ist sicher“, wenn du vermutest. „Dürfte sein“ oder „spricht einiges dafür“ klingt souveräner und schützt dich, wenn es am Ende doch etwas anderes war.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "konjunktiv",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Einschätzung in Technikrunde"
+    },
+    {
+      "id": "fe_auto_06",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Freigabedokument für eine Baugruppe",
+      "typicalErrorDe": "Die aus drei Modulen bestehende und vor dem Einbau kalibrierte Steuerung wurde freigegeben.",
+      "correctedDe": "Die Steuerung, die aus drei Modulen besteht und vor dem Einbau kalibriert wurde, wurde freigegeben.",
+      "c1AlternativesDe": [
+        "Die aus drei Modulen bestehende, vor dem Einbau kalibrierte Steuerung wurde freigegeben.",
+        "Freigegeben wurde die Steuerung, die aus drei Modulen besteht und vor dem Einbau kalibriert wurde."
+      ],
+      "explanationDe": "Verschachtelte Partizipialattribute wirken schnell überladen. Auf C1-Niveau wählen Sie bewusst: Kurzform mit Komma (zweite Alternative) oder Relativsatz für volle Klarheit — je nach Dokumenttyp.",
+      "explanationDeInformell": "Lange Partizipialketten vor dem Substantiv sind schwer lesbar. Auf C1 entscheidest du bewusst: kurze Partizipialform mit Komma oder sauberer Relativsatz.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "PARTICIPLE_AGREEMENT",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Freigabedokument Baugruppe"
+    },
+    {
+      "id": "fe_auto_07",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Wöchentlicher Qualitätsbericht",
+      "typicalErrorDe": "Wir haben diese Woche zwölf Messungen an der Linie gemacht.",
+      "correctedDe": "Wir haben diese Woche zwölf Messungen an der Linie durchgeführt.",
+      "c1AlternativesDe": [
+        "Diese Woche wurden zwölf Messungen an der Linie vorgenommen.",
+        "An der Linie fanden diese Woche zwölf Messungen statt."
+      ],
+      "explanationDe": "„Messungen machen“ ist Alltagssprache. Die passende Funktionsverbgefüge-Kollokation lautet „Messungen durchführen“ oder „vornehmen“. Solche Kollokationen tragen den sachlichen Ton des Berichts.",
+      "explanationDeInformell": "Man „macht“ keine Messungen, man „führt sie durch“ oder „nimmt sie vor“. Das klingt im Bericht sofort professioneller.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nomen_verb",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "COLLOCATIONS",
+      "contextSnippet": "Wöchentlicher Qualitätsbericht"
+    },
+    {
+      "id": "fe_auto_08",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "E-Mail an einen externen Dienstleister",
+      "typicalErrorDe": "Wir haben die Halterung geändert, damit sie länger hält.",
+      "correctedDe": "Zur Verlängerung der Standzeit wurde die Halterung konstruktiv angepasst.",
+      "c1AlternativesDe": [
+        "Mit dem Ziel einer längeren Standzeit wurde die Halterung konstruktiv angepasst.",
+        "Die Halterung wurde konstruktiv angepasst, um ihre Standzeit zu verlängern."
+      ],
+      "explanationDe": "In formellen Schreiben hebt die Nominalisierung („Zur Verlängerung der Standzeit“) Zweck und Maßnahme präzise hervor. Der umgangssprachliche „damit“-Satz ist nicht falsch, aber für externe Dokumente unter C1-Niveau.",
+      "explanationDeInformell": "Im offiziellen Schreiben klingt „Zur Verlängerung der Standzeit wurde … angepasst“ professioneller als „damit sie länger hält“. Beides versteht man, nur das Niveau ist anders.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "nominalisierung",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Mail an externen Dienstleister"
+    },
+    {
+      "id": "fe_auto_09",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Informelle Rückmeldung in der Teambesprechung",
+      "typicalErrorDe": "Dein Vorschlag funktioniert nicht.",
+      "correctedDe": "Dein Vorschlag funktioniert so leider nicht ganz.",
+      "c1AlternativesDe": [
+        "Ich glaube, dein Vorschlag funktioniert so noch nicht ganz.",
+        "Der Ansatz ist gut, aber so funktioniert es leider nicht ganz."
+      ],
+      "explanationDe": "Im informellen Register mildern Modalpartikeln („so“, „leider“, „noch ganz“) und Abschwächungen wie „Ich glaube“ eine Absage, ohne sie inhaltlich zu verwässern. Die nackte Verneinung wirkt brüsk und belastet die Zusammenarbeit.",
+      "explanationDeInformell": "„Funktioniert nicht“ ist hart. Ein kleines „so leider nicht ganz“ oder „ich glaube“ nimmt die Schärfe raus, ohne dass du inhaltlich zurückweichst.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "modalpartikeln",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Teambesprechung informell"
+    },
+    {
+      "id": "fe_auto_10",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Schichtübergabe in der Fertigung",
+      "typicalErrorDe": "Die Anlage läuft seit dem Neustart wieder stabil ohne weitere Störungen.",
+      "correctedDe": "Die Anlage läuft seit dem Neustart ohne weitere Störungen wieder stabil.",
+      "c1AlternativesDe": [
+        "Seit dem Neustart läuft die Anlage ohne weitere Störungen stabil.",
+        "Nach dem Neustart läuft die Anlage wieder stabil; weitere Störungen traten nicht auf."
+      ],
+      "explanationDe": "Angaben stehen im Mittelfeld in der Reihenfolge temporal–kausal–modal–lokal. „Ohne weitere Störungen“ (modal) gehört vor das Schlussverb-nahe „stabil“-Ergebnis, sonst hakt der Satzrhythmus und die Aussage wirkt unsauber.",
+      "explanationDeInformell": "Die Reihenfolge im Satz ist: wann – warum – wie – wo. „Ohne weitere Störungen“ steht vor „wieder stabil“, sonst klingt der Satz holprig.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Schichtübergabe Fertigung"
+    },
+    {
+      "id": "fe_auto_11",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Abweichungsbericht an die Entwicklung",
+      "typicalErrorDe": "Es gab eine starke Abweichung bei den Verbrauchswerten.",
+      "correctedDe": "Es gab eine deutliche Abweichung bei den Verbrauchswerten.",
+      "c1AlternativesDe": [
+        "Die Verbrauchswerte wichen deutlich vom Soll ab.",
+        "Bei den Verbrauchswerten zeigte sich eine erhebliche Abweichung vom Sollwert."
+      ],
+      "explanationDe": "Kollokationen sind feste Paarungen: Eine Abweichung ist „deutlich“ oder „erheblich“, nicht „stark“. „Stark“ passt zu Regen, Kaffee oder Schmerzen — im Technikbericht verrät die falsche Wahl sofort das unsichere Sprachgefühl.",
+      "explanationDeInformell": "Eine Abweichung ist „deutlich“ oder „erheblich“, nicht „stark“. Solche festen Wortpaare sind reine Übungssache, fallen aber sofort auf.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "adjektiv_nomen",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "COLLOCATIONS",
+      "contextSnippet": "Abweichungsbericht Entwicklung"
+    },
+    {
+      "id": "fe_auto_12",
+      "field": "ENGINEERING_AUTOMOTIVE",
+      "situationDe": "Protokoll eines Kundengesprächs",
+      "typicalErrorDe": "Der Kunde sagte, dass er mit dem neuen Terminplan nicht einverstanden ist.",
+      "correctedDe": "Der Kunde sagte, er sei mit dem neuen Terminplan nicht einverstanden.",
+      "c1AlternativesDe": [
+        "Der Kunde erklärte, mit dem neuen Terminplan nicht einverstanden zu sein.",
+        "Der Kunde gab zu verstehen, dass der neue Terminplan für ihn so nicht tragbar sei."
+      ],
+      "explanationDe": "In der wiedergegebenen Rede des Protokolls steht auf C1-Niveau der Konjunktiv I („er sei“) oder ein Infinitiv mit „zu“. Der Indikativ nach „sagte, dass“ ist gesprochen üblich, im Protokoll aber stilistisch unsauber.",
+      "explanationDeInformell": "Im Protokoll schreibt man indirekte Rede mit Konjunktiv I: „er sei nicht einverstanden“. „…, dass er nicht einverstanden ist“ ist Alltagssprache.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "pillarId": "konjunktiv",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Protokoll Kundengespräch"
     }
   ]
 }

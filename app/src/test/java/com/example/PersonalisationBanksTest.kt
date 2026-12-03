@@ -91,13 +91,28 @@ class PersonalisationBanksTest {
 
     @Test
     fun scenariosValid() {
-        val arr = asset("c1_field_scenarios.json").getJSONArray("scenarios")
+        val root = asset("c1_field_scenarios.json")
+        val arr = root.getJSONArray("scenarios")
+        // Lane L (3 Dec): the pack parser reads a top-level "exercises" array; it mirrors "scenarios".
+        val exercises = root.getJSONArray("exercises")
+        assertEquals("exercises must mirror scenarios", arr.length(), exercises.length())
+        (0 until arr.length()).forEach { i ->
+            assertEquals("exercises[$i] id must mirror scenarios[$i]",
+                arr.getJSONObject(i).getString("id"), exercises.getJSONObject(i).getString("id"))
+        }
         (0 until arr.length()).forEach { i ->
             val item = arr.getJSONObject(i)
             assertTagsValid(item, "scenarios")
             assertNoRealCompanyOrPerson(item, "scenarios")
             assertEquals(item.getString("id"), item.getString("context"), tagsOf(item).first())
-            assertBothRegisters(item, listOf("germanInput" to "germanInputInformell", "transferTask" to "transferTaskInformell"), "scenarios")
+            // Lane L (3 Dec): speakingTask/interactionTask ship Standard + informell variants,
+            // alongside germanInput/transferTask. Prüfung items keep exam register only.
+            assertBothRegisters(item, listOf(
+                "germanInput" to "germanInputInformell",
+                "transferTask" to "transferTaskInformell",
+                "speakingTask" to "speakingTaskInformell",
+                "interactionTask" to "interactionTaskInformell"
+            ), "scenarios")
         }
         assertArrayCoversFields(arr, "scenarios", MIN_PER_TYPE)
     }

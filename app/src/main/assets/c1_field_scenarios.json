@@ -3,7 +3,7 @@
   "provenance": {
     "created": "3 Dec 2026 (Lane O, Instinct)",
     "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
-    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+    "batch": "1: ENGINEERING_AUTOMOTIVE complete (12/12/15/3), FOOTBALL_COACHING pending. Lane L schema (3 Dec): speakingTask/interactionTask + informell variants; root mirrors exercises for the pack parser."
   },
   "scenarios": [
     {
@@ -23,7 +23,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Fassen Sie in drei bis vier Sätzen zusammen, was sich seit dem Update geändert hat, welche zwei Ursachen am wahrscheinlichsten sind und wie die Absicherung bis Freitag aussieht.",
+      "interactionTask": "Der Erprobungsleiter hakt nach: ‚Wenn es die Schaltlogik wäre, hätten wir das doch auf dem Prüfstand sehen müssen — oder?‘ Antworten Sie souverän, ohne den Einwand abzutun.",
+      "speakingTaskInformell": "Fass in drei, vier Sätzen zusammen, was sich seit dem Update geändert hat, welche zwei Gründe am wahrscheinlichsten sind und wie die Absicherung bis Freitag aussieht.",
+      "interactionTaskInformell": "Der Erprobungsleiter fragt dazwischen: ‚Wenn es die Schaltlogik wäre, hätten wir das doch auf dem Prüfstand gesehen, oder?‘ Antworte souverän, ohne ihn abzubügeln."
     },
     {
       "id": "fs_auto_02",
@@ -42,7 +46,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Erklären Sie dem Lieferanten in zwei, drei ruhigen Sätzen, welche Auswirkungen der erneute Verzug auf Ihre Fertigungsplanung hat.",
+      "interactionTask": "Der Lieferant wendet ein: ‚Ihre Spezifikation kam ja auch zwei Tage später als vereinbart.‘ Reagieren Sie sachlich, ohne die Verantwortung für den Gesamtverzug zu übernehmen.",
+      "speakingTaskInformell": "Erklär dem Lieferanten in zwei, drei ruhigen Sätzen, was der erneute Verzug bei euch in der Planung anrichtet.",
+      "interactionTaskInformell": "Der Lieferant kontert: ‚Eure Spezifikation kam doch auch zwei Tage zu spät.‘ Bleib sachlich, ohne den Gesamtverzug auf dich zu nehmen."
     },
     {
       "id": "fs_auto_03",
@@ -61,7 +69,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Tragen Sie in vier Sätzen vor, warum die Abweichung vom Lastenheft technisch notwendig ist und welche Konsequenzen sie für Service und Fertigung hat.",
+      "interactionTask": "Die Qualitätssicherung fragt: ‚Und wer trägt die Verantwortung, wenn der Servicefall eintritt?‘ Antworten Sie klar und schlagen Sie eine dokumentierte Regelung vor.",
+      "speakingTaskInformell": "Trag in vier Sätzen vor, warum die Abweichung vom Lastenheft technisch nötig ist und was das für Service und Fertigung bedeutet.",
+      "interactionTaskInformell": "Die Qualitätssicherung fragt: ‚Und wer ist dran, wenn der Servicefall kommt?‘ Antworte klar und schlag eine schriftliche Regelung vor."
     },
     {
       "id": "fs_auto_04",
@@ -80,7 +92,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Teilen Sie die Verzögerung in drei Sätzen so mit, dass Ursache, neue Termine und der Schutz der kritischen Meilensteine klar werden.",
+      "interactionTask": "Der Kunde wird ungehalten: ‚Das ist schon die zweite Verschiebung in diesem Projekt.‘ Nehmen Sie den Unmut ernst, ohne Zusagen zu machen, die Sie nicht halten können.",
+      "speakingTaskInformell": "Sag die Verzögerung in drei Sätzen so an, dass Ursache, neue Termine und die geschützten Meilensteine klar rüberkommen.",
+      "interactionTaskInformell": "Der Kunde ist sauer: ‚Schon die zweite Verschiebung in dem Projekt.‘ Nimm das ernst, ohne etwas zu versprechen, das du nicht halten kannst."
     },
     {
       "id": "fs_auto_05",
@@ -99,7 +115,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wissenschaft"
-      ]
+      ],
+      "speakingTask": "Stellen Sie das Ausfallmuster in vier Sätzen vor: Datenlage, gesicherter Befund, offene Vermutung, nächster Schritt.",
+      "interactionTask": "Ein Kollege fragt: ‚Kann das nicht einfach an der Charge des Zulieferers liegen?‘ Ordnen Sie die Hypothese ein, ohne sie zu über- oder unterbewerten.",
+      "speakingTaskInformell": "Stell das Ausfallmuster in vier Sätzen vor: Datenlage, sicherer Befund, offene Vermutung, nächster Schritt.",
+      "interactionTaskInformell": "Ein Kollege fragt: ‚Kann das nicht einfach an der Charge vom Zulieferer liegen?‘ Ordne die Vermutung fair ein, ohne sie klein- oder großzureden."
     },
     {
       "id": "fs_auto_06",
@@ -117,7 +137,11 @@
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
         "Technologie"
-      ]
+      ],
+      "speakingTask": "Fassen Sie den Stand in drei Sätzen zusammen und schließen Sie mit den drei nächsten Schritten samt Verantwortlichen und Zeiten.",
+      "interactionTask": "Der Schichtleiter der Nachtschicht sagt: ‚Bei uns lief alles normal, das Problem kam erst gegen vier Uhr.‘ Stellen Sie zwei gezielte Nachfragen, ohne Vorwurf.",
+      "speakingTaskInformell": "Fass den Stand in drei Sätzen zusammen und schließ mit den drei nächsten Schritten, wer sie macht und bis wann.",
+      "interactionTaskInformell": "Der Nachtschichtleiter sagt: ‚Bei uns lief alles normal, das Problem kam erst gegen vier.‘ Stell zwei gezielte Nachfragen, ganz ohne Vorwurf."
     },
     {
       "id": "fs_auto_07",
@@ -136,7 +160,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Begründen Sie den Änderungsantrag in vier Sätzen: technische Notwendigkeit, Alternativen, Empfehlung, Folgen für Kosten und Termin.",
+      "interactionTask": "Die Projektleitung fragt: ‚Warum kommt das erst jetzt?‘ Beantworten Sie die Frage ehrlich, ohne sich oder andere unnötig zu belasten.",
+      "speakingTaskInformell": "Begründ den Änderungsantrag in vier Sätzen: warum nötig, welche Alternativen, deine Empfehlung, was es kostet und heißt für den Termin.",
+      "interactionTaskInformell": "Die Projektleitung fragt: ‚Warum kommt das erst jetzt?‘ Antworte ehrlich, ohne dich oder andere unnötig in die Bredouille zu bringen."
     },
     {
       "id": "fs_auto_08",
@@ -155,7 +183,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Gesellschaft"
-      ]
+      ],
+      "speakingTask": "Erklären Sie einer fachfremden Besuchergruppe in vier, fünf Sätzen, warum ein Prüfschritt mitten im Fertigungsablauf liegt.",
+      "interactionTask": "Eine Besucherin fragt: ‚Würde es nicht reichen, erst am Ende zu prüfen?‘ Antworten Sie allgemeinverständlich, ohne die Frage abzuwerten.",
+      "speakingTaskInformell": "Erklär einer fachfremden Besuchergruppe in vier, fünf Sätzen, warum ein Prüfschritt mitten im Ablauf liegt.",
+      "interactionTaskInformell": "Eine Besucherin fragt: ‚Würde es nicht reichen, erst am Ende zu prüfen?‘ Antworte verständlich, ohne die Frage doof zu finden."
     },
     {
       "id": "fs_auto_09",
@@ -174,7 +206,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Formulieren Sie die Feststellung in drei neutralen Sätzen: was dokumentiert sein müsste, was vorgefunden wurde, welche Maßnahme vereinbart ist.",
+      "interactionTask": "Die Schichtleitung sagt: ‚Das lag an der Personallage im September.‘ Gehen Sie auf die Erklärung ein, ohne die Feststellung zurückzunehmen.",
+      "speakingTaskInformell": "Formulier die Feststellung in drei neutralen Sätzen: was dokumentiert sein müsste, was ihr vorgefunden habt, welche Maßnahme vereinbart ist.",
+      "interactionTaskInformell": "Die Schichtleitung sagt: ‚Das lag an der Personallage im September.‘ Geh darauf ein, ohne die Feststellung zurückzunehmen."
     },
     {
       "id": "fs_auto_10",
@@ -193,7 +229,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wissenschaft"
-      ]
+      ],
+      "speakingTask": "Skizzieren Sie den Vortragseinstieg: Ausgangslage, Prinzip des neuen Verfahrens und eine Grenze — in vier Sätzen.",
+      "interactionTask": "Ein erfahrener Kollege unterbricht: ‚Das haben wir vor zehn Jahren schon einmal versucht.‘ Reagieren Sie souverän und binden Sie ihn ein.",
+      "speakingTaskInformell": "Skizzier den Einstieg deines Vortrags: Ausgangslage, Prinzip und eine Grenze des neuen Verfahrens — in vier Sätzen.",
+      "interactionTaskInformell": "Ein erfahrener Kollege ruft dazwischen: ‚Das haben wir vor zehn Jahren schon mal probiert.‘ Reagier souverän und hol ihn ins Boot."
     },
     {
       "id": "fs_auto_11",
@@ -212,7 +252,11 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wirtschaft"
-      ]
+      ],
+      "speakingTask": "Legen Sie den Bedarf in vier Sätzen dar: Auslastung heute, Engpass ab wann, Folge bei Nichtbereitstellung, Zwischenlösung.",
+      "interactionTask": "Ein Bereichsleiter kontert: ‚Wir haben doch überall Leerläufe zwischen den Messungen.‘ Begegnen Sie dem Einwand mit Ihren Daten.",
+      "speakingTaskInformell": "Leg den Bedarf in vier Sätzen dar: Auslastung heute, Engpass ab wann, was ohne den Platz passiert, deine Zwischenlösung.",
+      "interactionTaskInformell": "Ein Bereichsleiter kontert: ‚Überall gibt es doch Leerläufe zwischen den Messungen.‘ Kontere mit deinen Daten."
     },
     {
       "id": "fs_auto_12",
@@ -231,7 +275,288 @@
         "ENGINEERING_AUTOMOTIVE",
         "Technologie",
         "Wissenschaft"
-      ]
+      ],
+      "speakingTask": "Eröffnen Sie die Lessons-Learned-Runde in drei Sätzen: Ziel der ursprünglichen Annahme, Ergebnis, Regeln der Runde.",
+      "interactionTask": "Eine Teamkollegin sagt: ‚Hätten wir die zweite Charge gleich geprüft, wäre uns das erspart geblieben.‘ Nehmen Sie den Punkt sachlich auf, ohne die Runde in Richtung Schuldzuweisung kippen zu lassen.",
+      "speakingTaskInformell": "Eröffne die Lessons-Learned-Runde in drei Sätzen: was die ursprüngliche Annahme war, was rauskam, nach welchen Regeln ihr redet.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Hätten wir die zweite Charge gleich geprüft, wäre uns das erspart geblieben.‘ Nimm den Punkt sachlich auf, ohne dass es Richtung Schuldfrage kippt."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fs_auto_01",
+      "scenarioFamilyId": "fam_auto_abstimmung",
+      "title": "Abstimmungsrunde: Reichweitenverlust nach Software-Update einordnen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Technische Abweichung sachlich einordnen und Handlungsoptionen abwägen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine messbare Abweichung vom Soll-Verhalten präzise beschreiben, Ursachen hypothesenweise gewichten und einen Prüfauftrag formulieren.",
+      "germanInput": "Nach dem jüngsten Software-Update berichten mehrere Testfahrer im Alltagszyklus von einem spürbaren Reichweitenverlust. Die Logdaten zeigen, dass die Rekuperation im Stadtverkehr später einsetzt als zuvor. Ordnen Sie das Phänomen in der Runde ein, benennen Sie zwei plausible Ursachen und schlagen Sie vor, wie die Abweichung bis Freitag abgesichert werden kann.",
+      "germanInputInformell": "Seit dem letzten Software-Update meckern einige Testfahrer, dass das Auto im Alltag spürbar weniger weit kommt. In den Logs sieht man: Die Rekuperation setzt in der Stadt später ein als vorher. Sag in der Runde, was da wahrscheinlich los ist, nenn zwei mögliche Gründe und schlag vor, wie wir das bis Freitag abklären.",
+      "transferTask": "Übertragen Sie die Struktur auf ein Statusmeeting: Ein Kollege meldet, dass die Ladedauer an der Schnellladesäule seit dem Update gestiegen ist. Reagieren Sie sachlich, ohne vorschnell eine Ursache zuzusichern.",
+      "transferTaskInformell": "Jetzt du im Statusmeeting: Ein Kollege sagt, dass das Schnellladen seit dem Update länger dauert. Reagier sachlich, ohne gleich eine Ursache festzuzusagen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Fassen Sie in drei bis vier Sätzen zusammen, was sich seit dem Update geändert hat, welche zwei Ursachen am wahrscheinlichsten sind und wie die Absicherung bis Freitag aussieht.",
+      "interactionTask": "Der Erprobungsleiter hakt nach: ‚Wenn es die Schaltlogik wäre, hätten wir das doch auf dem Prüfstand sehen müssen — oder?‘ Antworten Sie souverän, ohne den Einwand abzutun.",
+      "speakingTaskInformell": "Fass in drei, vier Sätzen zusammen, was sich seit dem Update geändert hat, welche zwei Gründe am wahrscheinlichsten sind und wie die Absicherung bis Freitag aussieht.",
+      "interactionTaskInformell": "Der Erprobungsleiter fragt dazwischen: ‚Wenn es die Schaltlogik wäre, hätten wir das doch auf dem Prüfstand gesehen, oder?‘ Antworte souverän, ohne ihn abzubügeln."
+    },
+    {
+      "id": "fs_auto_02",
+      "scenarioFamilyId": "fam_auto_lieferanten",
+      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil eskalationsfrei ansprechen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Verbindlichkeit einfordern, ohne die Zusammenarbeit zu beschädigen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Lieferverzug klar benennen, die Auswirkungen auf die eigene Fertigung darlegen und eine verbindliche Nachbesserung mit Termin vereinbaren.",
+      "germanInput": "Ein Zulieferer hat die zweite Mustercharge eines sicherheitsrelevanten Bauteils erneut nicht termingerecht geliefert. Ihre Fertigungsplanung gerät dadurch unter Druck. Sprechen Sie den Verzug im Termin klar an, lassen Sie sich die Gründe erläutern und vereinbaren Sie einen belastbaren Nachliefertermin mit Zwischenstand.",
+      "germanInputInformell": "Ein Zulieferer hat zum zweiten Mal Muster eines sicherheitsrelevanten Bauteils zu spät geschickt, und eure Fertigungsplanung wackelt deswegen. Sprich das im Termin klar an, lass dir die Gründe erklären und mach einen festen Nachliefertermin mit Zwischenmeldung aus.",
+      "transferTask": "Übertragen Sie die Struktur auf ein Telefonat mit einem Werkstattpartner, der eine bestellte Messeinrichtung nicht wie zugesagt geliefert hat.",
+      "transferTaskInformell": "Gleiche Struktur, anderes Telefonat: Ein Werkstattpartner hat eine bestellte Messeinrichtung nicht wie versprochen geliefert.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Erklären Sie dem Lieferanten in zwei, drei ruhigen Sätzen, welche Auswirkungen der erneute Verzug auf Ihre Fertigungsplanung hat.",
+      "interactionTask": "Der Lieferant wendet ein: ‚Ihre Spezifikation kam ja auch zwei Tage später als vereinbart.‘ Reagieren Sie sachlich, ohne die Verantwortung für den Gesamtverzug zu übernehmen.",
+      "speakingTaskInformell": "Erklär dem Lieferanten in zwei, drei ruhigen Sätzen, was der erneute Verzug bei euch in der Planung anrichtet.",
+      "interactionTaskInformell": "Der Lieferant kontert: ‚Eure Spezifikation kam doch auch zwei Tage zu spät.‘ Bleib sachlich, ohne den Gesamtverzug auf dich zu nehmen."
+    },
+    {
+      "id": "fs_auto_03",
+      "scenarioFamilyId": "fam_auto_freigabe",
+      "title": "Freigabemeeting: Abweichung vom Lastenheft vertreten",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Abweichungen begründen und dokumentierte Entscheidungen herbeiführen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine bewusste Abweichung von einer Anforderung sachlich darzulegen, Risiken zu benennen und eine dokumentierte Freigabeentscheidung zu erreichen.",
+      "germanInput": "Im Freigabemeeting liegt ein Punkt auf dem Tisch, bei dem Ihr Team bewusst vom Lastenheft abweicht: Die geforderte Erreichbarkeit einer Verschraubung ist aus Bauraumgründen nur mit Spezialwerkzeug möglich. Tragen Sie die Gründe vor, benennen Sie die Konsequenzen für Service und Fertigung und bringen Sie die Runde zu einer dokumentierten Entscheidung.",
+      "germanInputInformell": "Im Freigabemeeting geht es um einen Punkt, bei dem euer Team bewusst vom Lastenheft abweicht: Eine Schraube ist wegen Platzmangels nur mit Spezialwerkzeug erreichbar. Erklär der Runde, warum das so ist, sag ehrlich, was das für Service und Fertigung heißt, und sorg dafür, dass die Entscheidung am Ende schriftlich festgehalten wird.",
+      "transferTask": "Übertragen Sie die Struktur auf eine Abweichung in der Dokumentation: Eine Prüfvorschrift kann nicht wie gefordert an jedem Bauteil, sondern nur stichprobenartig angewendet werden.",
+      "transferTaskInformell": "Gleiche Struktur, andere Abweichung: Eine Prüfvorschrift geht nicht an jedem Bauteil, sondern nur stichprobenweise.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Tragen Sie in vier Sätzen vor, warum die Abweichung vom Lastenheft technisch notwendig ist und welche Konsequenzen sie für Service und Fertigung hat.",
+      "interactionTask": "Die Qualitätssicherung fragt: ‚Und wer trägt die Verantwortung, wenn der Servicefall eintritt?‘ Antworten Sie klar und schlagen Sie eine dokumentierte Regelung vor.",
+      "speakingTaskInformell": "Trag in vier Sätzen vor, warum die Abweichung vom Lastenheft technisch nötig ist und was das für Service und Fertigung bedeutet.",
+      "interactionTaskInformell": "Die Qualitätssicherung fragt: ‚Und wer ist dran, wenn der Servicefall kommt?‘ Antworte klar und schlag eine schriftliche Regelung vor."
+    },
+    {
+      "id": "fs_auto_04",
+      "scenarioFamilyId": "fam_auto_kundentermin",
+      "title": "Kundentermin: Verzögerung im Prototypenbau kommunizieren",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Unangenehme Terminbotschaften transparent und lösungsorientiert überbringen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "Eine Verzögerung frühzeitig und ohne Beschönigung mitzuteilen, Gründe nachvollziehbar zu erläutern und einen überarbeiteten Zeitplan mit Pufferlogik zu präsentieren.",
+      "germanInput": "Der Aufbau des nächsten Prototypen verzögert sich um zwei Wochen, weil ein Prüfstand länger belegt ist als geplant. Der Kunde hat die Erprobung fest in seiner eigenen Entwicklungsplanung verankert. Informieren Sie ihn proaktiv, erklären Sie die Ursache ohne Schuldzuweisung und legen Sie einen überarbeiteten Zeitplan vor, der die kritischen Meilensteine schützt.",
+      "germanInputInformell": "Der nächste Prototyp wird zwei Wochen später fertig, weil ein Prüfstand länger belegt ist. Der Kunde hat die Erprobung fest eingeplant. Ruf ihn an, bevor er es selbst merkt, erklär, woran es liegt, ohne die Schuld hin- und herzuschieben, und zeig ihm den neuen Zeitplan, bei dem die wichtigen Termine halten.",
+      "transferTask": "Übertragen Sie die Struktur auf eine interne Eskalation: Die Verzögerung betrifft jetzt auch die Zulassungsdokumentation.",
+      "transferTaskInformell": "Gleiche Struktur, interne Runde: Die Verzögerung zieht jetzt auch die Zulassungsdokumentation nach hinten.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Teilen Sie die Verzögerung in drei Sätzen so mit, dass Ursache, neue Termine und der Schutz der kritischen Meilensteine klar werden.",
+      "interactionTask": "Der Kunde wird ungehalten: ‚Das ist schon die zweite Verschiebung in diesem Projekt.‘ Nehmen Sie den Unmut ernst, ohne Zusagen zu machen, die Sie nicht halten können.",
+      "speakingTaskInformell": "Sag die Verzögerung in drei Sätzen so an, dass Ursache, neue Termine und die geschützten Meilensteine klar rüberkommen.",
+      "interactionTaskInformell": "Der Kunde ist sauer: ‚Schon die zweite Verschiebung in dem Projekt.‘ Nimm das ernst, ohne etwas zu versprechen, das du nicht halten kannst."
+    },
+    {
+      "id": "fs_auto_05",
+      "scenarioFamilyId": "fam_auto_fehleranalyse",
+      "title": "Fehleranalyse: Ausfallmuster aus Feld-Daten vorstellen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Datengestützt argumentieren und Hypothesen sauber von Befunden trennen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein Ausfallmuster aus Felddaten verständlich vorzustellen, gesicherte Befunde von Arbeitshypothesen zu trennen und die nächsten Analyseschritte zu begründen.",
+      "germanInput": "Aus den Felddaten der letzten beiden Quartale ergibt sich ein gehäuftes Ausfallmuster bei einem Sensor, überwiegend in kalten Regionen. Stellen Sie die Datenlage in der Qualitätsrunde vor, trennen Sie sichtbar zwischen dem, was die Daten belegen, und dem, was Sie derzeit vermuten, und begründen Sie, welche Untersuchungen als Nächstes sinnvoll sind.",
+      "germanInputInformell": "In den Felddaten der letzten zwei Quartale fällt ein Sensor vor allem in kalten Regionen gehäuft aus. Stell in der Qualitätsrunde vor, was die Daten wirklich zeigen, sag klar, was bisher nur eine Vermutung ist, und begründe, welche Untersuchungen jetzt am meisten bringen.",
+      "transferTask": "Übertragen Sie die Struktur auf ein Reklamationsgespräch: Ein Kunde berichtet von Einzelfällen, die nicht ins Muster passen.",
+      "transferTaskInformell": "Gleiche Struktur, Kundengespräch: Ein Kunde meldet Fälle, die gerade nicht ins Muster passen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wissenschaft"
+      ],
+      "speakingTask": "Stellen Sie das Ausfallmuster in vier Sätzen vor: Datenlage, gesicherter Befund, offene Vermutung, nächster Schritt.",
+      "interactionTask": "Ein Kollege fragt: ‚Kann das nicht einfach an der Charge des Zulieferers liegen?‘ Ordnen Sie die Hypothese ein, ohne sie zu über- oder unterbewerten.",
+      "speakingTaskInformell": "Stell das Ausfallmuster in vier Sätzen vor: Datenlage, sicherer Befund, offene Vermutung, nächster Schritt.",
+      "interactionTaskInformell": "Ein Kollege fragt: ‚Kann das nicht einfach an der Charge vom Zulieferer liegen?‘ Ordne die Vermutung fair ein, ohne sie klein- oder großzureden."
+    },
+    {
+      "id": "fs_auto_06",
+      "scenarioFamilyId": "fam_auto_produktionsanlauf",
+      "title": "Produktionsanlauf: Stillstand zwischen zwei Schichten klären",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Unter Zeitdruck Informationen bündeln und Verantwortlichkeiten klären",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "In einer angespannten Situation sachlich zu bleiben, offene Informationslücken gezielt zu schließen und nächste Schritte mit klaren Verantwortlichkeiten zu verteilen.",
+      "germanInput": "In der Nachtschicht ist eine Linie im Anlauf für zwei Stunden stehen geblieben; die Ursache ist noch unklar, die Tagschicht wartet auf Ansagen. Führen Sie die Übergabe, stellen Sie gezielte Rückfragen, fassen Sie den gesicherten Stand zusammen und verteilen Sie die nächsten Schritte mit Namen und Uhrzeiten.",
+      "germanInputInformell": "In der Nachtschicht ist eine Linie beim Anlauf zwei Stunden stehen geblieben, keiner weiß noch genau warum, und die Tagschicht wartet auf klare Ansagen. Mach die Übergabe, frag gezielt nach, fass den gesicherten Stand zusammen und verteil die nächsten Schritte mit Namen und Zeiten.",
+      "transferTask": "Übertragen Sie die Struktur auf einen wiederkehrenden Fehler, der nur in einer bestimmten Schicht auftritt.",
+      "transferTaskInformell": "Gleiche Struktur, aber: Der Fehler tritt komischerweise nur in einer bestimmten Schicht auf.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ],
+      "speakingTask": "Fassen Sie den Stand in drei Sätzen zusammen und schließen Sie mit den drei nächsten Schritten samt Verantwortlichen und Zeiten.",
+      "interactionTask": "Der Schichtleiter der Nachtschicht sagt: ‚Bei uns lief alles normal, das Problem kam erst gegen vier Uhr.‘ Stellen Sie zwei gezielte Nachfragen, ohne Vorwurf.",
+      "speakingTaskInformell": "Fass den Stand in drei Sätzen zusammen und schließ mit den drei nächsten Schritten, wer sie macht und bis wann.",
+      "interactionTaskInformell": "Der Nachtschichtleiter sagt: ‚Bei uns lief alles normal, das Problem kam erst gegen vier.‘ Stell zwei gezielte Nachfragen, ganz ohne Vorwurf."
+    },
+    {
+      "id": "fs_auto_07",
+      "scenarioFamilyId": "fam_auto_aenderungsantrag",
+      "title": "Änderungsantrag: Zusatzkosten gegenüber der Projektleitung begründen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Kostenfolgen einer technischen Entscheidung überzeugend darlegen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine technisch notwendige Änderung samt Kostenfolge so vorzutragen, dass die Projektleitung die Abwägung nachvollziehen und entscheiden kann.",
+      "germanInput": "Die Verstärkung eines Trägers erfordert ein anderes Material als ursprünglich kalkuliert; das treibt Stückkosten und Werkzeugkosten nach oben. Bereiten Sie den Änderungsantrag vor und tragen Sie ihn der Projektleitung vor: technische Notwendigkeit, Alternativen mit ihren Folgen und Ihre Empfehlung inklusive der Auswirkungen auf Kosten und Termin.",
+      "germanInputInformell": "Ein Träger braucht ein anderes Material als geplant, und das macht Teile und Werkzeuge teurer. Bereit den Änderungsantrag vor und trag ihn der Projektleitung vor: warum es technisch nötig ist, welche Alternativen es gibt und was du empfiehlst, inklusive Kosten und Terminfolgen.",
+      "transferTask": "Übertragen Sie die Struktur auf einen Fall, in dem die günstigere Alternative langfristig die teurere ist.",
+      "transferTaskInformell": "Gleiche Struktur, aber diesmal ist die billigere Lösung auf lange Sicht die teurere.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Begründen Sie den Änderungsantrag in vier Sätzen: technische Notwendigkeit, Alternativen, Empfehlung, Folgen für Kosten und Termin.",
+      "interactionTask": "Die Projektleitung fragt: ‚Warum kommt das erst jetzt?‘ Beantworten Sie die Frage ehrlich, ohne sich oder andere unnötig zu belasten.",
+      "speakingTaskInformell": "Begründ den Änderungsantrag in vier Sätzen: warum nötig, welche Alternativen, deine Empfehlung, was es kostet und heißt für den Termin.",
+      "interactionTaskInformell": "Die Projektleitung fragt: ‚Warum kommt das erst jetzt?‘ Antworte ehrlich, ohne dich oder andere unnötig in die Bredouille zu bringen."
+    },
+    {
+      "id": "fs_auto_08",
+      "scenarioFamilyId": "fam_auto_werksfuehrung",
+      "title": "Werksführung: Fertigungskonzept einem fachfremden Besucherkreis erklären",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Komplexe Abläufe allgemeinverständlich vermitteln, ohne sie zu verfälschen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "Ein komplexes Fertigungskonzept für fachfremde Gäste verständlich zu erklären, Fachbegriffe bei Bedarf einzuführen und Rückfragen sicher aufzugreifen.",
+      "germanInput": "Eine Gruppe aus Verwaltung und Ausbildungsabteilung besichtigt die Fertigung. Erklären Sie an zwei Stationen, wie die Linie aufgebaut ist und warum bestimmte Prüfschritte mitten im Ablauf liegen. Achten Sie darauf, Fachbegriffe nur dort zu verwenden, wo Sie sie auch erklären, und greifen Sie Nachfragen aus der Gruppe auf.",
+      "germanInputInformell": "Eine Gruppe aus Verwaltung und Ausbildung kommt zur Werksführung. Erklär an zwei Stationen, wie die Linie aufgebaut ist und warum manche Prüfschritte mittendrin liegen. Benutz Fachwörter nur, wenn du sie auch erklärst, und geh auf Fragen aus der Gruppe ein.",
+      "transferTask": "Übertragen Sie die Struktur auf eine Führung mit Auszubildenden am ersten Tag.",
+      "transferTaskInformell": "Gleiche Struktur, andere Gruppe: Azubis an ihrem ersten Tag.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Gesellschaft"
+      ],
+      "speakingTask": "Erklären Sie einer fachfremden Besuchergruppe in vier, fünf Sätzen, warum ein Prüfschritt mitten im Fertigungsablauf liegt.",
+      "interactionTask": "Eine Besucherin fragt: ‚Würde es nicht reichen, erst am Ende zu prüfen?‘ Antworten Sie allgemeinverständlich, ohne die Frage abzuwerten.",
+      "speakingTaskInformell": "Erklär einer fachfremden Besuchergruppe in vier, fünf Sätzen, warum ein Prüfschritt mitten im Ablauf liegt.",
+      "interactionTaskInformell": "Eine Besucherin fragt: ‚Würde es nicht reichen, erst am Ende zu prüfen?‘ Antworte verständlich, ohne die Frage doof zu finden."
+    },
+    {
+      "id": "fs_auto_09",
+      "scenarioFamilyId": "fam_auto_normaudit",
+      "title": "Internes Audit: Nachweislücke im Prüfablauf offenlegen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Feststellungen neutral formulieren und Maßnahmen vereinbaren",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine formale Feststellung sachlich und ohne persönlichen Vorwurf vorzutragen, die betroffene Stelle zu Wort kommen zu lassen und eine korrektive Maßnahme mit Termin zu vereinbaren.",
+      "germanInput": "Beim internen Audit fällt auf, dass die Dokumentation eines Prüfschritts über mehrere Wochen lückenhaft ist. Tragen Sie die Feststellung neutral vor, geben Sie der betroffenen Schichtleitung Raum für ihre Sicht und vereinbaren Sie eine Maßnahme, mit der der Nachweis ab sofort lückenlos geführt wird.",
+      "germanInputInformell": "Beim internen Audit ist aufgefallen, dass die Doku eines Prüfschritts wochenlang Lücken hat. Trag die Feststellung sachlich vor, ohne Vorwurf, lass die Schichtleitung ihre Sicht erklären und einigt euch auf eine Maßnahme, damit der Nachweis ab jetzt lückenlos läuft.",
+      "transferTask": "Übertragen Sie die Struktur auf eine zweite Feststellung, die sich als Missverständnis herausstellt.",
+      "transferTaskInformell": "Gleiche Struktur, aber die zweite Feststellung stellt sich als Missverständnis raus.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Formulieren Sie die Feststellung in drei neutralen Sätzen: was dokumentiert sein müsste, was vorgefunden wurde, welche Maßnahme vereinbart ist.",
+      "interactionTask": "Die Schichtleitung sagt: ‚Das lag an der Personallage im September.‘ Gehen Sie auf die Erklärung ein, ohne die Feststellung zurückzunehmen.",
+      "speakingTaskInformell": "Formulier die Feststellung in drei neutralen Sätzen: was dokumentiert sein müsste, was ihr vorgefunden habt, welche Maßnahme vereinbart ist.",
+      "interactionTaskInformell": "Die Schichtleitung sagt: ‚Das lag an der Personallage im September.‘ Geh darauf ein, ohne die Feststellung zurückzunehmen."
+    },
+    {
+      "id": "fs_auto_10",
+      "scenarioFamilyId": "fam_auto_fachvortrag",
+      "title": "Fachvortrag: Neues Prüfverfahren vor der Entwicklungsmannschaft einführen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Einen Vortrag strukturieren und kritische Zwischenfragen souverän behandeln",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein neues Verfahren klar gegliedert vorzustellen, Nutzen und Grenzen ausgewogen darzustellen und kritische Zwischenfragen ohne Abwehrhaltung zu beantworten.",
+      "germanInput": "Ihr Team soll künftig ein beschleunigtes Prüfverfahren nutzen, das Teile der bisherigen Dauererprobung ersetzt. Stellen Sie das Verfahren in zehn Minuten vor: Ausgangslage, Prinzip, was es leistet, wo seine Grenzen liegen. Rechnen Sie mit skeptischen Zwischenfragen erfahrener Kolleginnen und Kollegen und beantworten Sie diese sachlich.",
+      "germanInputInformell": "Euer Team soll künftig ein schnelleres Prüfverfahren nutzen, das einen Teil der alten Dauererprobung ersetzt. Stell es in zehn Minuten vor: Ausgangslage, Prinzip, was es kann, wo es an Grenzen stößt. Rechne mit kritischen Zwischenfragen erfahrener Kollegen und beantworte sie sachlich.",
+      "transferTask": "Übertragen Sie die Struktur auf einen Vortrag vor der Fertigung, der das Verfahren zusätzlichen Aufwand beschert.",
+      "transferTaskInformell": "Gleiche Struktur, anderes Publikum: die Fertigung, die dadurch mehr Aufwand hat.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wissenschaft"
+      ],
+      "speakingTask": "Skizzieren Sie den Vortragseinstieg: Ausgangslage, Prinzip des neuen Verfahrens und eine Grenze — in vier Sätzen.",
+      "interactionTask": "Ein erfahrener Kollege unterbricht: ‚Das haben wir vor zehn Jahren schon einmal versucht.‘ Reagieren Sie souverän und binden Sie ihn ein.",
+      "speakingTaskInformell": "Skizzier den Einstieg deines Vortrags: Ausgangslage, Prinzip und eine Grenze des neuen Verfahrens — in vier Sätzen.",
+      "interactionTaskInformell": "Ein erfahrener Kollege ruft dazwischen: ‚Das haben wir vor zehn Jahren schon mal probiert.‘ Reagier souverän und hol ihn ins Boot."
+    },
+    {
+      "id": "fs_auto_11",
+      "scenarioFamilyId": "fam_auto_bedarfsmeldung",
+      "title": "Ressourcenplanung: Zusätzlichen Prüfplatz begründen",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Bedarf quantifizieren und gegen konkurrierende Prioritäten durchsetzen",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Ressourcenbedarf mit Daten zu untermauern, die Folgen einer Nichtbereitstellung realistisch darzustellen und Kompromissoptionen anzubieten.",
+      "germanInput": "Für das kommende Quartal benötigt Ihr Bereich einen zusätzlichen Prüfplatz; die Auslastungsdaten der vorhandenen Plätze liegen vor. Legen Sie in der Ressourcenrunde dar, wie sich der Bedarf ergibt, was bei Nichtbereitstellung konkret passiert und welche Zwischenlösung Sie sich vorstellen können.",
+      "germanInputInformell": "Für nächstes Quartal braucht dein Bereich einen zusätzlichen Prüfplatz, und du hast die Auslastungszahlen dabei. Zeig in der Ressourcenrunde, woher der Bedarf kommt, was konkret passiert, wenn ihr ihn nicht kriegt, und welche Zwischenlösung für dich in Ordnung wäre.",
+      "transferTask": "Übertragen Sie die Struktur auf die Forderung nach einem zweiten Messtechniker statt eines Prüfplatzes.",
+      "transferTaskInformell": "Gleiche Struktur, aber diesmal geht es um einen zweiten Messtechniker statt um einen Prüfplatz.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "speakingTask": "Legen Sie den Bedarf in vier Sätzen dar: Auslastung heute, Engpass ab wann, Folge bei Nichtbereitstellung, Zwischenlösung.",
+      "interactionTask": "Ein Bereichsleiter kontert: ‚Wir haben doch überall Leerläufe zwischen den Messungen.‘ Begegnen Sie dem Einwand mit Ihren Daten.",
+      "speakingTaskInformell": "Leg den Bedarf in vier Sätzen dar: Auslastung heute, Engpass ab wann, was ohne den Platz passiert, deine Zwischenlösung.",
+      "interactionTaskInformell": "Ein Bereichsleiter kontert: ‚Überall gibt es doch Leerläufe zwischen den Messungen.‘ Kontere mit deinen Daten."
+    },
+    {
+      "id": "fs_auto_12",
+      "scenarioFamilyId": "fam_auto_lessons_learned",
+      "title": "Lessons Learned: Gescheiterte Versuchsreihe ohne Schuldzuweisung aufarbeiten",
+      "skill": "ENGINEERING_COMMUNICATION",
+      "subskill": "Fehlerkultur praktizieren: Ursachen benennen, Lernpunkte ableiten, Vertrauen erhalten",
+      "context": "ENGINEERING_AUTOMOTIVE",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine gescheiterte Versuchsreihe so aufzubereiten, dass Ursachen und Lernpunkte klar werden, ohne Einzelne an den Pranger zu stellen.",
+      "germanInput": "Eine dreiwöchige Versuchsreihe hat das angestrebte Ergebnis nicht bestätigt und musste abgebrochen werden. Moderieren Sie die Lessons-Learned-Runde: Was war die ursprüngliche Annahme, wo lag sie daneben, was nehmen alle mit? Achten Sie darauf, dass die Runde bei Ursachen bleibt und nicht in Schuldzuweisungen kippt.",
+      "germanInputInformell": "Eine dreiwöchige Versuchsreihe hat nicht gebracht, was sie bringen sollte, und wurde abgebrochen. Moderier die Lessons-Learned-Runde: Was war die Annahme, wo lag sie falsch, was nehmen alle mit? Pass auf, dass es bei den Ursachen bleibt und nicht in Richtung Schuldzuweisung kippt.",
+      "transferTask": "Übertragen Sie die Struktur auf eine Lessons-Learned-Runde, in der ein externer Dienstleister beteiligt war.",
+      "transferTaskInformell": "Gleiche Struktur, aber diesmal war ein externer Dienstleister mit im Spiel.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wissenschaft"
+      ],
+      "speakingTask": "Eröffnen Sie die Lessons-Learned-Runde in drei Sätzen: Ziel der ursprünglichen Annahme, Ergebnis, Regeln der Runde.",
+      "interactionTask": "Eine Teamkollegin sagt: ‚Hätten wir die zweite Charge gleich geprüft, wäre uns das erspart geblieben.‘ Nehmen Sie den Punkt sachlich auf, ohne die Runde in Richtung Schuldzuweisung kippen zu lassen.",
+      "speakingTaskInformell": "Eröffne die Lessons-Learned-Runde in drei Sätzen: was die ursprüngliche Annahme war, was rauskam, nach welchen Regeln ihr redet.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Hätten wir die zweite Charge gleich geprüft, wäre uns das erspart geblieben.‘ Nimm den Punkt sachlich auf, ohne dass es Richtung Schuldfrage kippt."
     }
   ]
 }
