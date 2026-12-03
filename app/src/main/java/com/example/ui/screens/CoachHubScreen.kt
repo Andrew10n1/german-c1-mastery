@@ -140,7 +140,8 @@ fun CoachHubScreen(
                         title = "Noch kein Rückblick",
                         body = "Dein erster Rückblick kommt nach einer bewerteten Session.",
                         actionLabel = "Mit dem Coach sprechen",
-                        onAction = onTalkToCoach
+                        onAction = onTalkToCoach,
+                        visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE) }
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -230,7 +231,8 @@ fun CoachHubScreen(
                         DsStateView(
                             kind = DsStateKind.EMPTY,
                             title = "Dein Profil entsteht",
-                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit."
+                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit.",
+                            visual = { com.example.ui.ds.DaylightRadar(values = List(6) { 0.3f }) }
                         )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.

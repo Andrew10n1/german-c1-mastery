@@ -374,7 +374,9 @@ fun DsStateView(
     body: String,
     modifier: Modifier = Modifier,
     actionLabel: String? = null,
-    onAction: (() -> Unit)? = null
+    onAction: (() -> Unit)? = null,
+    /** Lane N: a drawn picture that replaces the text glyph (for example DaylightEmptyVisual). */
+    visual: (@Composable () -> Unit)? = null
 ) {
     // Both-or-neither (P2-8): a label without an action (or vice versa) used
     // to silently drop the button with no warning.
@@ -389,7 +391,7 @@ fun DsStateView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
-        Text(
+        if (visual != null) visual() else Text(
             text = when (kind) {
                 DsStateKind.EMPTY -> "· · ·"
                 DsStateKind.OFFLINE -> "— ⟶"

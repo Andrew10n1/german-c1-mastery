@@ -106,14 +106,14 @@ internal fun HeuteCover(
             imageRes = DaylightPlaces.hamburg,
             focusY = 0.55f,
             wash = listOf(
-                0f to Color(0xFF3A2660),
+                0f to Color(0xFF2B1D14),
                 0.28f to Color(0xFFC2506A),
                 0.42f to Color(0xFFFFA064),
                 0.58f to Color.Transparent,
                 1f to Color.Transparent
             ),
             scrim = listOf(
-                0f to Color(0xFF3C1E64).copy(alpha = 0.55f),
+                0f to Color(0xFF3A2214).copy(alpha = 0.55f),
                 0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
                 0.50f to Color.Transparent,
                 0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
