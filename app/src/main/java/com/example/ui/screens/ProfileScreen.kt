@@ -231,10 +231,13 @@ fun ProfileScreen(
             trailing = { StyleCrest(style = accentStyle) }
         )
 
-        DsGhostAction(
+        // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
+        // link to the progress report — as a plain ghost line it read as stray text in
+        // the renders. It is now the screen's single daylight primary action.
+        DaylightPrimaryButton(
             text = "Fortschritt ansehen",
             onClick = onOpenProgress,
-            modifier = Modifier.fillMaxWidth().testTag("profile_open_progress_btn")
+            testTag = "profile_open_progress_btn"
         )
 
         // Mein Wortschatz: personal saved senses. A separate list — these

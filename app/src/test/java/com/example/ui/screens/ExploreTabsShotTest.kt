@@ -80,9 +80,12 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         // ends up displayed after the scroll is LazyRow physics, not the
         // behaviour under test. The behaviour is: the tab exists and tapping
         // it shows completed items (asserted below).
-        compose.onNodeWithText("ABGESCHLOSSEN").assertExists()
+        // 3 Dec 2026 (Instinct, lane I): the Tageslicht tab chip renders the label as
+        // authored ("Abgeschlossen"); the uppercased assertion was left over from the
+        // pre-redesign caps styling.
+        compose.onNodeWithText("Abgeschlossen").assertExists()
         shot("explore_tabs_artikel")
-        compose.onNodeWithText("ABGESCHLOSSEN").performClick()
+        compose.onNodeWithText("Abgeschlossen").performClick()
         settle()
         compose.onNodeWithText("Fertiger Artikel", substring = true).assertIsDisplayed()
         shot("explore_tabs_abgeschlossen")
@@ -176,9 +179,23 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         }
         settle()
 
-        compose.onNodeWithContentDescription("Bild mit lokaler Rettung").assertIsDisplayed()
-        compose.onNodeWithText("Foto: luvqs · Pixabay").assertExists()
+        // 3 Dec 2026 (Instinct, lane I): the featured card is the second feed item and
+        // starts below the 891dp fold — scroll it in first (same instant ScrollToIndex
+        // the sibling test uses), then assert on the card itself: under the frozen
+        // clock Coil may never report the broken image as failed, so the loading
+        // AsyncImage (which carried the old contentDescription assertion) is not a
+        // stable target. The behaviour under test is attribution: the fallback hero
+        // now shows its own credit on the card (app fix in ExploreFeedCards), and the
+        // failed publisher photo's credit appears nowhere.
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
+        settle()
+        compose.onNodeWithTag("explore_card_broken-photo").assertExists()
+        val expectedHero = com.example.ui.components.variedDomainHero(
+            "SCIENCE_TECHNOLOGY", "https://example.org/broken-photo"
+        )
+        compose.onNodeWithText(expectedHero!!.credit).assertExists()
         compose.onAllNodesWithText("Bild: Foto: nicht geladen").assertCountEquals(0)
+        compose.onAllNodesWithText("Foto: nicht geladen").assertCountEquals(0)
     }
 }
 

@@ -114,8 +114,12 @@ abstract class ScreenCoverageBase : RealContentBase() {
         shot("redesign_profile_real_$tag")
         // 2 Dec 2026 (profile archive reveal): library areas sit behind the
         // archive toggle; expand it first.
-        compose.onNodeWithTag("archive_library_toggle").performSemanticsAction(SemanticsActions.OnClick)
-        settle()
+        // 3 Dec 2026 (Instinct, lane I): the single semantics click did not expand the
+        // section under the frozen clock (both widths failed: "Wiederholung" never
+        // appeared after the toggle click). The app's reveal itself is proven by
+        // ProfileArchiveRevealTest with real touch clicks; this shot test now expands
+        // with the retry helper used by the Bibliothek suite.
+        expandToggleUntilExists("archive_library_toggle", androidx.compose.ui.test.hasText("Wiederholung"), "Wiederholung row")
         // Library tile callback semantics: the tile is one clickable node carrying its label.
         compose.onNodeWithText("Wiederholung").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(listOf("Wiederholung"), opened) }

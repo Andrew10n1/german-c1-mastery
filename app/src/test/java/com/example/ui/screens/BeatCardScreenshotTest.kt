@@ -18,6 +18,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -125,6 +126,40 @@ abstract class BeatShotTestBase {
             view.draw(android.graphics.Canvas(bmp))
         }
         FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /**
+     * 3 Dec 2026 (Instinct, lane I): expand a toggle and wait for [content] to exist.
+     * Two frozen-clock realities drove this helper: (1) on the Daylight pages an expand
+     * click can land a few frames late (the Bibliothek suite already retries —
+     * StudioAndBibliothekTest.expandUntilRowExists), and (2) performScrollTo's animated
+     * scroll never settles under the hand-stepped clock — it hung
+     * ScreenCoverageVoiceExploreTest.sprechenHatKeinTextfeld for 39 minutes until the
+     * Gradle timeout killed the pilot-b shard (run 47021791629). Semantics OnClick needs
+     * no scroll and no viewport, so this retries it with hand-stepped pumps, then dumps
+     * the tree if the content still never appears.
+     */
+    protected fun expandToggleUntilExists(
+        toggleTag: String,
+        content: androidx.compose.ui.test.SemanticsMatcher,
+        contentName: String
+    ) {
+        var attempts = 0
+        while (compose.onAllNodes(content).fetchSemanticsNodes().isEmpty() && attempts++ < 3) {
+            compose.onNodeWithTag(toggleTag).performSemanticsAction(SemanticsActions.OnClick)
+            var guard = 0
+            while (compose.onAllNodes(content).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
+                compose.mainClock.advanceTimeBy(250)
+                compose.waitForIdle()
+                Thread.sleep(50)
+            }
+        }
+        if (compose.onAllNodes(content).fetchSemanticsNodes().isEmpty()) {
+            throw AssertionError(
+                "$contentName missing after expanding $toggleTag. Tree:\n" +
+                    compose.onRoot().printToString(maxDepth = 40).take(6000)
+            )
+        }
     }
 
     protected fun beat(passage: C1ReadingPassage?, unitId: String?): DailySessionBeat {
