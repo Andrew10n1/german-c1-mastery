@@ -45,7 +45,7 @@ enum class ExerciseRowState(val markerDe: String?) {
     IDLE(null),
     CHOSEN("Gewählt"),
     FITS("Passt"),
-    RETRY("Noch einmal")
+    RETRY("Offen")
 }
 
 /** WCAG 2.x relative luminance of an sRGB colour. */

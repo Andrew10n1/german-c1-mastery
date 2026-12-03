@@ -582,7 +582,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
                 DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
-                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = palette.elevatedSurface)
+                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = androidx.compose.ui.graphics.Color.Transparent)
             }
         }
         }
@@ -687,7 +687,14 @@ internal fun renderVisualLessonBeat(
                                         .background(if (right) ember.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
-                                    Text(line.substringAfter(": "), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                                    Text(
+                                        buildAnnotatedString {
+                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ember)) { append("$speaker: ") }
+                                            append(line.substringAfter(": "))
+                                        },
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textPrimary
+                                    )
                                 }
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = if (right) Arrangement.End else Arrangement.Start, verticalAlignment = Alignment.Bottom) {

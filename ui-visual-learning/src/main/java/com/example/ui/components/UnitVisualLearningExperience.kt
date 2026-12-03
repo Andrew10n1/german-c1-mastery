@@ -134,7 +134,7 @@ fun UnitVisualLearningExperience(
                                 }
                                 onPageChanged()
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                            colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                             modifier = Modifier.weight(1.6f).heightIn(min = 48.dp).testTag("visual_next_idea")
                         ) {
                             Text(if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich", maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -183,7 +183,7 @@ fun UnitVisualLearningExperience(
                     Button(
                         onClick = { stage = 2; onPageChanged() },
                         enabled = branchChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                         modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("visual_to_recall")
                     ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
@@ -277,7 +277,7 @@ fun UnitVisualLearningExperience(
                     Button(
                         onClick = { onProceedToPractice(); onPageChanged() },
                         enabled = recallChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent, contentColor = contentColorOnAccent(palette.primaryAccent)),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("visual_to_puzzle")
                     ) { Text("Weiter zum Satzpuzzle", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
@@ -394,7 +394,7 @@ private fun ConceptStage(
             if (focus.isNotBlank()) {
                 Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
-            Text(step.caption, style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(step.caption.substringBefore(";").take(70), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
