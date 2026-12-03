@@ -100,7 +100,7 @@ fun publisherArticleToStoryScenes(resource: GermanLearningResource, article: Nat
     return listOf(
         StoryScene.Narration(
             id = "${resource.id}_publisher_excerpt",
-            imageUrl = null,
+            imageUrl = resource.imageUrl?.takeIf { it.startsWith("https://") },
             lines = listOf(
                 StoryLine("ORIGINALAUSZUG · $publisher", excerpt),
                 StoryLine("QUELLENANGABE", "Beitrag: ${article.title}. Quelle: $publisher. Der Auszug stammt aus dem veröffentlichten Artikeltext.")
@@ -108,7 +108,7 @@ fun publisherArticleToStoryScenes(resource: GermanLearningResource, article: Nat
         ),
         StoryScene.Narration(
             id = "${resource.id}_simulation_setup",
-            imageUrl = null,
+            imageUrl = resource.imageUrl?.takeIf { it.startsWith("https://") },
             lines = listOf(
                 StoryLine("SIMULATION", "Ab hier beginnt eine Lernsimulation. Gesprächsfiguren, Fragen und Reaktionen sind von Sonare formuliert und keine Zitate aus dem Artikel."),
                 StoryLine("GESPRÄCHSPARTNER · SIMULATION", "Du hast den Beitrag gelesen. Welche Aussage kannst du tatsächlich belegen, und wo beginnt deine eigene Einordnung?")
@@ -116,7 +116,7 @@ fun publisherArticleToStoryScenes(resource: GermanLearningResource, article: Nat
         ),
         StoryScene.BranchPrompt(
             id = "${resource.id}_source_branch",
-            imageUrl = null,
+            imageUrl = resource.imageUrl?.takeIf { it.startsWith("https://") },
             promptDe = "Du ordnest den Beitrag in einem Gespräch ein. Wie formulierst du deine erste Reaktion?",
             interlocutorName = "Gesprächspartner · Simulation",
             formalRegister = true,
@@ -146,7 +146,7 @@ fun publisherArticleToStoryScenes(resource: GermanLearningResource, article: Nat
         ),
         StoryScene.SpeakPrompt(
             id = "${resource.id}_source_speak",
-            imageUrl = null,
+            imageUrl = resource.imageUrl?.takeIf { it.startsWith("https://") },
             targetSentence = "Der Auszug belegt …; daraus lässt sich … ableiten, offen bleibt jedoch …",
             verdict = null,
             verdictSummaryDe = null
