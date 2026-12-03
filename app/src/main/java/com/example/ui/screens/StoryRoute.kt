@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.domain.model.userFacingGerman
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,7 +101,7 @@ fun PublisherSourceStoryRoute(
             }
         }
         result.onSuccess { source = it }
-            .onFailure { failureMessage = it.localizedMessage ?: "Die Originalquelle konnte nicht geladen werden." }
+            .onFailure { failureMessage = it.userFacingGerman("Die Originalquelle konnte nicht geladen werden.") }
         loading = false
     }
     val ready = source

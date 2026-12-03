@@ -1,5 +1,6 @@
 package com.example.audio
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -383,7 +384,7 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Gemini Live connection failed", e)
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Gemini Live nicht verfügbar (${e.localizedMessage ?: "Netzwerk prüfen"}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                errorMessage = "Gemini Live nicht verfügbar (${e.userFacingGerman("Netzwerk prüfen")}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
                 cleanupAudioHardware()
             }
         }
@@ -592,7 +593,7 @@ class GeminiLiveVoiceController(
             withContext(Dispatchers.Main) {
                 if (connectionState == LiveConnectionState.LIVE) {
                     connectionState = LiveConnectionState.ERROR
-                    errorMessage = "Live-Audioverbindung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                    errorMessage = "Live-Audioverbindung unterbrochen: ${e.userFacingGerman("Verbindungsfehler")}"
                 }
             }
         }
@@ -624,7 +625,7 @@ class GeminiLiveVoiceController(
                 } catch (e: Exception) {
                     Log.e(TAG, "Could not save opted-in speaking recording", e)
                     withContext(Dispatchers.Main) {
-                        errorMessage = "Aufnahme konnte nicht gespeichert werden: ${e.localizedMessage ?: "Dateifehler"}"
+                        errorMessage = "Aufnahme konnte nicht gespeichert werden: ${e.userFacingGerman("Dateifehler")}"
                     }
                 }
             }
@@ -641,7 +642,7 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Could not persist speaking transcript history", e)
                 withContext(Dispatchers.Main) {
-                    errorMessage = "Sprechverlauf konnte nicht gespeichert werden: ${e.localizedMessage ?: "Datenbankfehler"}"
+                    errorMessage = "Sprechverlauf konnte nicht gespeichert werden: ${e.userFacingGerman("Datenbankfehler")}"
                 }
             }
         }
@@ -771,7 +772,7 @@ class GeminiLiveVoiceController(
                             evaluatorVersion = "evaluation-failed"
                         )
                         withContext(Dispatchers.Main) {
-                            errorMessage = "Aussprachebewertung fehlgeschlagen: ${failure.localizedMessage ?: "unbekannter Fehler"}"
+                            errorMessage = "Aussprachebewertung fehlgeschlagen: ${failure.userFacingGerman("unbekannter Fehler")}"
                         }
                     }
                 } catch (e: CancellationException) {
@@ -779,7 +780,7 @@ class GeminiLiveVoiceController(
                 } catch (e: Exception) {
                     Log.e(TAG, "Cloud phoneme evaluation or persistence failed", e)
                     withContext(Dispatchers.Main) {
-                        errorMessage = "Aussprachebewertung konnte nicht abgeschlossen werden: ${e.localizedMessage ?: "unbekannter Fehler"}"
+                        errorMessage = "Aussprachebewertung konnte nicht abgeschlossen werden: ${e.userFacingGerman("unbekannter Fehler")}"
                     }
                 } finally {
                     isAnalyzingCloudPhonemes = false
@@ -895,7 +896,7 @@ class GeminiLiveVoiceController(
             withContext(Dispatchers.Main) {
                 if (connectionState == LiveConnectionState.LIVE) {
                     connectionState = LiveConnectionState.ERROR
-                    errorMessage = "Mikrofon-Übertragung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                    errorMessage = "Mikrofon-Übertragung unterbrochen: ${e.userFacingGerman("Verbindungsfehler")}"
                 }
             }
         }

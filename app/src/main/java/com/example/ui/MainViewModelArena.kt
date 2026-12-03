@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import android.app.Application
 import java.io.File
 import androidx.lifecycle.viewModelScope
@@ -88,7 +89,7 @@ internal fun MainViewModel.startArenaSessionImpl(
                 if (requestId == arenaSessionRequestId && mode == ArenaMode.AI_CUSTOM_DRILLS) {
                     _arenaState.value = ArenaUiState(mode = mode, totalQuestions = 0, sessionFinished = true)
                     _drillGenState.value = DrillGenUiState.Error(
-                        error.localizedMessage ?: "Die Übungen konnten nicht geladen werden. Bitte erneut versuchen."
+                        error.userFacingGerman("Die Übungen konnten nicht geladen werden. Bitte erneut versuchen.")
                     )
                 }
             }
@@ -233,8 +234,7 @@ internal fun MainViewModel.advanceArenaQuestionImpl() {
                     _arenaState.update { active ->
                         if (active.currentItem?.id == currentItemId) active.copy(
                             isAdvancing = false,
-                            submissionError = error.localizedMessage
-                                ?: "Die nächste Aufgabe konnte nicht geladen werden. Bitte erneut versuchen."
+                            submissionError = error.userFacingGerman("Die nächste Aufgabe konnte nicht geladen werden. Bitte erneut versuchen.")
                         ) else active
                     }
                 }

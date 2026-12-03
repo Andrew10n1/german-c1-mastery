@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
 import com.example.data.local.AdaptiveLearningTaskEntity
 import com.example.domain.engine.AdaptiveRemediationPlanner
@@ -83,7 +84,7 @@ internal fun MainViewModel.evaluateAdaptiveProductionResponseImpl(
                 if (requestId == adaptiveProductionEvalRequestId) {
                     _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
                         prompt.promptId,
-                        error.localizedMessage ?: "Die Antwort konnte nicht bewertet oder lokal gespeichert werden."
+                        error.userFacingGerman("Die Antwort konnte nicht bewertet oder lokal gespeichert werden.")
                     )
                 }
             }
@@ -105,7 +106,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                     throw error
                 } catch (error: Exception) {
                     _drillGenState.value = DrillGenUiState.Error(
-                        error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
+                        error.userFacingGerman("Adaptive Aufgabe konnte nicht vorbereitet werden.")
                     )
                 } finally {
                     creatingAdaptivePlanKey = null
@@ -151,7 +152,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                     },
                     onFailure = { error ->
                         _drillGenState.value = DrillGenUiState.Error(
-                            error.localizedMessage ?: "Adaptive Aufgaben konnten nicht erstellt werden."
+                            error.userFacingGerman("Adaptive Aufgaben konnten nicht erstellt werden.")
                         )
                     }
                 )
@@ -159,7 +160,7 @@ internal suspend fun MainViewModel.observeRemediationPlansForAdaptiveTasks() {
                 throw error
             } catch (error: Exception) {
                 _drillGenState.value = DrillGenUiState.Error(
-                    error.localizedMessage ?: "Adaptive Aufgabe konnte nicht vorbereitet werden."
+                    error.userFacingGerman("Adaptive Aufgabe konnte nicht vorbereitet werden.")
                 )
             }
         }

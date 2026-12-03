@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import com.example.ui.components.SentenceTranslationUiState
 import com.example.ui.components.WordLookupUiState
 import android.app.Application
@@ -773,7 +774,7 @@ class MainViewModel internal constructor(
                 },
                 onFailure = {
                     ArticleReaderUiState.Failed(
-                        it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
+                        it.userFacingGerman("Der Artikeltext konnte nicht geladen werden."),
                         resource
                     )
                 }
@@ -825,7 +826,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     WordLookupUiState.Failed(
                         word,
-                        it.localizedMessage ?: "Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an."
+                        it.userFacingGerman("Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an.")
                     )
                 }
             )
@@ -853,7 +854,7 @@ class MainViewModel internal constructor(
                     if (latest?.word == current.word && latest.sentence == current.sentence) {
                         _wordLookupState.value = WordLookupUiState.Failed(
                             current.word,
-                            error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                            error.userFacingGerman("Speichern fehlgeschlagen. Bitte erneut versuchen.")
                         )
                     }
                 }
@@ -919,7 +920,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     SentenceTranslationUiState.Failed(
                         sentence,
-                        it.localizedMessage ?: "Die Übersetzung ist fehlgeschlagen. Bitte erneut versuchen."
+                        it.userFacingGerman("Die Übersetzung ist fehlgeschlagen. Bitte erneut versuchen.")
                     )
                 }
             )
@@ -965,7 +966,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     AuthenticAssessmentUiState.Error(
                         stageId,
-                        it.localizedMessage ?: "Bewertung fehlgeschlagen. Bitte erneut versuchen."
+                        it.userFacingGerman("Bewertung fehlgeschlagen. Bitte erneut versuchen.")
                     )
                 }
             )
@@ -1153,7 +1154,7 @@ class MainViewModel internal constructor(
                 onFailure = { error ->
                     _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
                         taskId = task.taskId,
-                        message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht erstellt werden."
+                        message = error.userFacingGerman("Produktionsaufgaben konnten nicht erstellt werden.")
                     )
                 }
             )
@@ -1162,7 +1163,7 @@ class MainViewModel internal constructor(
         } catch (error: Exception) {
             _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
                 taskId = task.taskId,
-                message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht vorbereitet werden."
+                message = error.userFacingGerman("Produktionsaufgaben konnten nicht vorbereitet werden.")
             )
         }
     }
@@ -1424,7 +1425,7 @@ class MainViewModel internal constructor(
                 _offlineAssessmentQueueError.value = null
             } catch (error: Exception) {
                 _learnerDataDeletionError.value =
-                    error.localizedMessage ?: "Die Lerndaten konnten nicht vollständig gelöscht werden."
+                    error.userFacingGerman("Die Lerndaten konnten nicht vollständig gelöscht werden.")
             }
         }
     }
@@ -1478,13 +1479,13 @@ class MainViewModel internal constructor(
                         enrichExploreImages()
                     },
                     onFailure = { error ->
-                        _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+                        _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Ressourcen konnten nicht geladen werden.")) }
                     }
                 )
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+                _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Ressourcen konnten nicht geladen werden.")) }
             }
         }
     }
@@ -1772,7 +1773,7 @@ class MainViewModel internal constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _recordingActionError.value = e.localizedMessage ?: "Aufnahme konnte nicht gelöscht werden."
+                _recordingActionError.value = e.userFacingGerman("Aufnahme konnte nicht gelöscht werden.")
             }
         }
     }
@@ -1792,7 +1793,7 @@ class MainViewModel internal constructor(
                 throw error
             } catch (error: Exception) {
                 _generatedContentActionError.value =
-                    error.localizedMessage ?: "Die Version konnte nicht zurückgesetzt werden."
+                    error.userFacingGerman("Die Version konnte nicht zurückgesetzt werden.")
             }
         }
     }
@@ -1865,7 +1866,7 @@ class MainViewModel internal constructor(
                 throw error
             } catch (error: Exception) {
                 _aiOrchestrationState.value = AiOrchestrationUiState.Error(
-                    error.localizedMessage ?: "KI-Inhalte konnten nicht gespeichert werden."
+                    error.userFacingGerman("KI-Inhalte konnten nicht gespeichert werden.")
                 )
             }
         }
@@ -2258,7 +2259,7 @@ class MainViewModel internal constructor(
                     if (active?.utterance == current.utterance) {
                         _naturalnessCoachState.value = active.copy(
                             saving = false,
-                            saveError = error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                            saveError = error.userFacingGerman("Speichern fehlgeschlagen. Bitte erneut versuchen.")
                         )
                     }
                 }

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -325,7 +326,7 @@ fun PodcastPlayerCard(
                     feedError = if (!onlineNow) {
                         "Keine Verbindung. Der RSS-Feed ist offline nicht erreichbar."
                     } else {
-                        it.localizedMessage ?: "RSS-Feed nicht erreichbar."
+                        it.userFacingGerman("RSS-Feed nicht erreichbar.")
                     }
                 }
             )
@@ -566,8 +567,7 @@ fun PodcastPlayerCard(
             onSuccess = { TranscriptUi.Ready(it) },
             onFailure = {
                 TranscriptUi.Unavailable(
-                    it.localizedMessage
-                        ?: "Für diese Folge ist kein Transkript verfügbar."
+                    it.userFacingGerman("Für diese Folge ist kein Transkript verfügbar.")
                 )
             }
         )
@@ -615,8 +615,7 @@ fun PodcastPlayerCard(
                 asr.createLocalTranscript(ep).fold(
                     onSuccess = { transcriptState = TranscriptUi.Ready(it) },
                     onFailure = {
-                        createErrorDe = it.localizedMessage
-                            ?: "Transkript konnte nicht erstellt werden."
+                        createErrorDe = it.userFacingGerman("Transkript konnte nicht erstellt werden.")
                     }
                 )
             } finally {

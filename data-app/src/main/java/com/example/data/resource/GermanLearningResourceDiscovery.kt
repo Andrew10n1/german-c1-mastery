@@ -1,5 +1,6 @@
 package com.example.data.resource
 
+import com.example.domain.model.userFacingGerman
 import android.content.Context
 import android.text.Html
 import android.util.Log
@@ -8,6 +9,8 @@ import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.C1SkillDomain
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
@@ -357,7 +360,7 @@ object GermanLearningResourceDiscovery {
             }.awaitAll()
         }
         val failures = results.mapNotNull { (feed, result) ->
-            result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
+            result.exceptionOrNull()?.let { "${feed.name}: ${it.userFacingGerman("Feed nicht verfügbar")}" }
                 ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
                     ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
@@ -440,7 +443,7 @@ object GermanLearningResourceDiscovery {
         interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> {
         val failures = results.mapNotNull { (feed, result) ->
-            result.exceptionOrNull()?.let { "${feed.name}: ${it.localizedMessage ?: "Feed nicht verfügbar"}" }
+            result.exceptionOrNull()?.let { "${feed.name}: ${it.userFacingGerman("Feed nicht verfügbar")}" }
                 ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
                     ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
         }
@@ -603,8 +606,17 @@ object GermanLearningResourceDiscovery {
                 ?.let { return@withContext Result.success(it.map { resource -> resource.copy(origin = ResourceOrigin.CACHED_FEED) }) }
         }
 
-        val networkResult = runCatching {
-            val connection = openFeedConnection(feed)
+        // 3 Dec 2026 (Instinct, lane L): HttpURLConnection ignores coroutine cancellation,
+        // so a cancelled caller (a closed ViewModel, a test teardown) waited out the 8 s
+        // connect and 10 s read timeouts per feed. Disconnecting the in-flight connection
+        // when the job is cancelled makes the blocked call fail at once.
+        val inFlight = java.util.concurrent.atomic.AtomicReference<HttpURLConnection?>(null)
+        val networkResult = coroutineScope {
+          val watcher = launch {
+            try { awaitCancellation() } finally { inFlight.get()?.disconnect() }
+          }
+          try { runCatching {
+            val connection = openFeedConnection(feed) { inFlight.set(it) }
             try {
                 if (connection.responseCode !in 200..299) {
                     error("HTTP ${connection.responseCode} beim Laden von ${feed.name}.")
@@ -637,6 +649,9 @@ object GermanLearningResourceDiscovery {
             } finally {
                 connection.disconnect()
             }
+          } } finally {
+            watcher.cancel()
+          }
         }
         if (networkResult.isSuccess) return@withContext networkResult
 
@@ -659,7 +674,7 @@ object GermanLearningResourceDiscovery {
      * too. Only a non-redirect response is returned; the caller's
      * responseCode check still rejects 4xx/5xx.
      */
-    private fun openFeedConnection(feed: ResourceFeed): HttpURLConnection {
+    private fun openFeedConnection(feed: ResourceFeed, onOpened: (HttpURLConnection) -> Unit = {}): HttpURLConnection {
         var current = runCatching { URI(feed.feedUrl) }.getOrNull()
             ?: error("Feed-URL ungültig: ${feed.feedUrl}")
         repeat(MAX_FEED_REDIRECTS + 1) {
@@ -682,6 +697,7 @@ object GermanLearningResourceDiscovery {
                 setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
                 setRequestProperty("Accept", "application/rss+xml, application/rdf+xml, application/xml, text/xml")
             }
+            onOpened(connection)
             val code = connection.responseCode
             if (code !in 300..399) return connection
             val location = connection.getHeaderField("Location")

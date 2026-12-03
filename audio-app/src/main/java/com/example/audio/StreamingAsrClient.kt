@@ -1,5 +1,6 @@
 package com.example.audio
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
@@ -100,7 +101,7 @@ class StreamingAsrClient(context: Context) {
             appContext.stopService(serviceIntent)
             mutableState.value = StreamingAsrState(
                 hasAttempted = true,
-                error = error.localizedMessage ?: "Der lokale Aufnahmedienst konnte nicht gestartet werden."
+                error = error.userFacingGerman("Der lokale Aufnahmedienst konnte nicht gestartet werden.")
             )
         }
     }
