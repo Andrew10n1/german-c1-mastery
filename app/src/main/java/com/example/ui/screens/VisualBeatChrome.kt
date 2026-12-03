@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -66,8 +67,7 @@ internal fun VisualBeatTopBar(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(bottomStart = palette.visualStyle.stageRadiusDp.dp, bottomEnd = palette.visualStyle.stageRadiusDp.dp),
-        color = com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.97f),
-        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.14f))
+        color = androidx.compose.ui.graphics.Color.Transparent
     ) {
         Column(
             modifier = Modifier
@@ -80,48 +80,15 @@ internal fun VisualBeatTopBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                // Compact 36dp visual, full 48dp hit area (accessibility minimum).
-                // 26 Nov 2026 (Instinct): labelled button semantics for the back target.
-                Box(
-                    modifier = Modifier
-                        .testTag("session_close_btn")
-                        .size(48.dp)
-                        .semantics {
-                            contentDescription = "Zurück"
-                            role = Role.Button
-                        }
-                        .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
-                        .clickable(role = Role.Button, onClick = onClose),
-                    contentAlignment = Alignment.Center
-                ) {
-                    DsIconChip(
-                        icon = AppIcon.CHEVRON_LEFT,
-                        mood = DsMood.NEUTRAL,
-                        size = 36.dp
-                    )
-                }
-
                 DsLinearProgress(
                     // N-A-10: a goal of 0 made this NaN (0/0), and a NaN
                     // progress is not drawable; treat "no goal" as 0 %.
                     progress = if (controlState.dailyGoalMinutes <= 0) 0f else
                         (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
                     mood = pillarMood(beat.targetPillar),
-                    modifier = Modifier.weight(1f).testTag("session_progress_bar")
+                    modifier = Modifier.weight(1f).height(1.dp).testTag("session_progress_bar")
                 )
 
-                Surface(
-                    shape = DsShape.pill,
-                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f),
-                    border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f))
-                ) {
-                    Text(
-                        text = "Tag ${controlState.minutesToday}' / ${controlState.dailyGoalMinutes}'",
-                        style = MonoTelemetryStyle.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.DaylightColors.Ivory,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
             }
 
             // 2 Dec 2026: the pillar pill and the minutes estimate row is gone; the wrapper header

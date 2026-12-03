@@ -291,14 +291,13 @@ private fun SeeStage(
             highlightIndex = 1,
             accent = com.example.ui.ds.DaylightColors.Ember,
             ink = com.example.ui.ds.DaylightColors.Ivory,
-            height = 300.dp
+            height = 230.dp
         )
         Text(
             slide.highlightRule,
             style = MaterialTheme.typography.bodyLarge,
             color = palette.textSecondary,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            maxLines = 2,
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )

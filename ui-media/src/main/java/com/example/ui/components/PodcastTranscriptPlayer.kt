@@ -2136,7 +2136,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = com.example.ui.ds.PaletteB.AccentVioletLight // Lane J: ember, not theme gold
     val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
@@ -2145,7 +2145,7 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
+                        com.example.ui.ds.PaletteB.BgBase,
                         com.example.ui.ds.PaletteB.BgBase,
                         com.example.ui.ds.PaletteB.BgBase
                     )
@@ -2153,8 +2153,8 @@ fun EditorialCoverPanel(
             )
             .auroraWash(
                 base = com.example.ui.ds.PaletteB.BgBase,
-                accent = MaterialTheme.colorScheme.primary,
-                accentAlpha = 0.08f,
+                accent = com.example.ui.ds.PaletteB.BgBase,
+                accentAlpha = 0f,
                 fillBase = false
             )
             .testTag("podcast_cover")
@@ -2191,9 +2191,8 @@ fun EditorialCoverPanel(
             }
         }
         if (artworkUrl == null) {
-            // The reference cover is warm light rather than a flat field: a gold
-            // wash from the upper right, one hot glow and a cool counter-light in
-            // the lower left — all app-made, no publisher artwork involved.
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat charcoal with one drawn ember
+            // form (sound rings and a level line), no gradient wash, no brown.
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
@@ -2201,41 +2200,28 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.26f),
-                            ember.copy(alpha = 0.05f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        start = Offset(w * 0.98f, 0f),
-                        end = Offset(w * 0.05f, h)
+                val c = Offset(w * 0.78f, h * 0.30f)
+                for (i in 1..4) {
+                    drawCircle(
+                        color = ember.copy(alpha = 0.9f - i * 0.18f),
+                        radius = w * 0.07f * i,
+                        center = c,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 2.dp.toPx())
                     )
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.22f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.82f, h * 0.18f),
-                        radius = w * 0.70f
-                    ),
-                    radius = w * 0.70f,
-                    center = Offset(w * 0.82f, h * 0.18f)
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.08f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.10f, h * 0.94f),
-                        radius = w * 0.60f
-                    ),
-                    radius = w * 0.60f,
-                    center = Offset(w * 0.10f, h * 0.94f)
-                )
+                }
+                drawCircle(color = ember, radius = 6.dp.toPx(), center = c)
+                val bars = 14
+                val bw = w * 0.5f / bars
+                for (i in 0 until bars) {
+                    val amp = 0.04f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
+                    drawLine(
+                        color = ember.copy(alpha = 0.8f),
+                        start = Offset(w * 0.08f + i * bw, h * 0.62f - h * amp),
+                        end = Offset(w * 0.08f + i * bw, h * 0.62f + h * amp),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    )
+                }
             }
         }
         Column(

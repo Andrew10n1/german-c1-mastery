@@ -356,7 +356,7 @@ fun SessionPlayerScreen(
                     .testTag("session_activity_host")
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.DaylightColors.Charcoal, com.example.ui.ds.DaylightColors.Charcoal)
+                            listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgBase)
                         )
                     )
                     .padding(horizontal = 18.dp)
@@ -434,10 +434,12 @@ fun SessionPlayerScreen(
                                 .fillMaxWidth()
                                 .testTag("session_controls"),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = if (session.paused) "Weiter" else "Pause",
+                                tone = com.example.ui.ds.DsButtonTone.Chip,
+                                tag = "session_pause",
                                 onClick = {
                                     session.togglePause()
                                     if (session.paused) stopAudio()
@@ -445,23 +447,13 @@ fun SessionPlayerScreen(
                                     // the revision so the label/scrim recompose.
                                     sessionUiRevision += 1
                                 },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("session_pause"),
-                                background = androidx.compose.ui.graphics.Color.Transparent
                             )
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = if (session.showHint) "Tipp aus" else "Tipp",
+                                tone = if (session.showHint) com.example.ui.ds.DsButtonTone.Primary else com.example.ui.ds.DsButtonTone.Text,
+                                tag = "session_hint",
                                 // S-01: bump the revision so the hint card recomposes.
-                                onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("session_hint"),
-                                // 2 Dec 2026, Instinct (lane A): visible state change, brass wash while the hint is open.
-                                background = if (session.showHint) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.30f)
-                                else androidx.compose.ui.graphics.Color.Transparent
+                                onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
                             )
                             // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
                             // or when the step changes. Skip never records evidence (unchanged).
@@ -472,8 +464,10 @@ fun SessionPlayerScreen(
                                     skipArmed = false
                                 }
                             }
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = if (skipArmed) "Wirklich überspringen?" else "Überspringen",
+                                tone = com.example.ui.ds.DsButtonTone.Text,
+                                tag = "session_skip",
                                 onClick = {
                                     if (skipArmed) {
                                         skipArmed = false
@@ -481,13 +475,7 @@ fun SessionPlayerScreen(
                                     } else {
                                         skipArmed = true
                                     }
-                                },
-                                modifier = Modifier
-                                    .weight(1.2f)
-                                    .heightIn(min = 48.dp)
-                                    .testTag("session_skip"),
-                                background = if (skipArmed) androidx.compose.ui.graphics.Color(0xFFFF9A5C).copy(alpha = 0.30f)
-                                else androidx.compose.ui.graphics.Color.Transparent
+                                }
                             )
                         }
                         // Item 5: the anchor's audio as the focal visual — the
@@ -552,7 +540,7 @@ fun SessionPlayerScreen(
                                 Crossfade(
                                     targetState = activeBeat,
                                     animationSpec = tween(
-                                        durationMillis = Motion.LAYOUT_MS,
+                                        durationMillis = Motion.ENTER_MS,
                                         easing = Motion.easeEnter
                                     ),
                                     label = "beatTransition"
@@ -563,7 +551,7 @@ fun SessionPlayerScreen(
                                     LaunchedEffect(beatForRender) {
                                         slide.animateTo(
                                             0f,
-                                            tween(durationMillis = Motion.LAYOUT_MS, easing = Motion.easeEnter)
+                                            tween(durationMillis = Motion.ENTER_MS, easing = Motion.easeEnter)
                                         )
                                     }
                                     Box(
@@ -576,7 +564,7 @@ fun SessionPlayerScreen(
                                     ) {
                                         DaylightNightScope {
                                         androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {
-                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
+                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.PaletteB.BgBase)) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),

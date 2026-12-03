@@ -298,14 +298,16 @@ internal fun DaylightPrimaryButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
+    // Lane J (3 Dec 2026 Berlin, Instinct): inside the flat session the primary button is ember on charcoal.
+    val flat = com.example.ui.ds.LocalFlatCards.current
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(28.dp))
-            .background(DaylightColors.Cream.copy(alpha = if (enabled) 1f else 0.4f))
-            .border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
+            .background((if (flat) DaylightColors.Ember else DaylightColors.Cream).copy(alpha = if (enabled) 1f else 0.4f))
+            .then(if (flat) Modifier else Modifier.border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp)))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -315,7 +317,7 @@ internal fun DaylightPrimaryButton(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 fontSize = 16.sp
             ),
-            color = DaylightColors.Ink
+            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink
         )
     }
 }

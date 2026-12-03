@@ -223,23 +223,12 @@ fun SpeakHomeScreen(
         ) {
             LiveRoleplayPersona.entries.forEach { persona ->
                 val on = persona == voiceController.activePersona
-                Surface(
-                    modifier = Modifier
-                        .clip(DsShape.pill)
-                        .clickable { voiceController.selectPersona(persona) }
-                        .testTag("live_persona_${persona.id}"),
-                    shape = DsShape.pill,
-                    color = if (on) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.18f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (on) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke)
-                ) {
-                    Text(
-                        text = persona.badgeDe,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (on) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textPrimary,
-                        maxLines = 1
-                    )
-                }
+                com.example.ui.ds.DsChip(
+                    text = persona.badgeDe,
+                    selected = on,
+                    onClick = { voiceController.selectPersona(persona) },
+                    tag = "live_persona_${persona.id}"
+                )
             }
         }
         // Lane P (3 Dec 2026, Instinct): the coach's current speaking objective was fed to the

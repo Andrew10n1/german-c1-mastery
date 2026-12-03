@@ -97,10 +97,7 @@ fun UnitVisualLearningExperience(
             0 -> {
                 if (steps.isEmpty()) {
                     Text("Für diese Einheit sind keine Konzeptschritte verfügbar.", color = palette.textPrimary)
-                    OutlinedButton(
-                        onClick = { stage = if (context == null) 2 else 1; onPageChanged() },
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) { Text("Zum Beispiel", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    com.example.ui.ds.DsButton(text = "Zum Beispiel", onClick = { stage = if (context == null) 2 else 1; onPageChanged() })
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
@@ -113,15 +110,11 @@ fun UnitVisualLearningExperience(
                         total = steps.size,
                         ivory = ivory
                     )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = { stepIndex = safeIndex - 1; onPageChanged() },
-                            enabled = safeIndex > 0,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                        ) {
-                            Text("Zurück", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        Button(
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        if (safeIndex > 0) com.example.ui.ds.DsButton(text = "Zurück", onClick = { stepIndex = safeIndex - 1; onPageChanged() }, tone = com.example.ui.ds.DsButtonTone.Text) else androidx.compose.foundation.layout.Spacer(Modifier)
+                        com.example.ui.ds.DsButton(
+                            text = if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich",
+                            tag = "visual_next_idea",
                             onClick = {
                                 if (safeIndex < steps.lastIndex) {
                                     stepIndex = safeIndex + 1
@@ -133,12 +126,8 @@ fun UnitVisualLearningExperience(
                                     stage = if (context == null) 2 else 1
                                 }
                                 onPageChanged()
-                            },
-                            colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
-                            modifier = Modifier.weight(1.6f).heightIn(min = 48.dp).testTag("visual_next_idea")
-                        ) {
-                            Text(if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
+                            }
+                        )
                     }
                 }
             }
@@ -163,36 +152,16 @@ fun UnitVisualLearningExperience(
                     onSpeakLine = onSpeakLine
                 )
                 if (branchChoice != -1) {
-                    OutlinedButton(
-                        onClick = { showSurgery = !showSurgery },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    ) {
-                        Text(
-                            if (showSurgery) "Satzumbau ausblenden" else "Satzumbau genauer ansehen",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    com.example.ui.ds.DsButton(text = if (showSurgery) "Satzumbau ausblenden" else "Satzumbau genauer ansehen", onClick = { showSurgery = !showSurgery }, tone = com.example.ui.ds.DsButtonTone.Text)
                     if (showSurgery) SentenceTransformation(surgery = deck.surgery)
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = { stage = 0; onPageChanged() },
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    ) { Text("Zu den Ideen", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    Button(
-                        onClick = { stage = 2; onPageChanged() },
-                        enabled = branchChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
-                        modifier = Modifier.weight(1.3f).heightIn(min = 48.dp).testTag("visual_to_recall")
-                    ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    com.example.ui.ds.DsButton(text = "Zu den Ideen", onClick = { stage = 0; onPageChanged() }, tone = com.example.ui.ds.DsButtonTone.Text)
+                    if (branchChoice != -1) com.example.ui.ds.DsButton(text = "Zum Abruf", tag = "visual_to_recall", onClick = { stage = 2; onPageChanged() })
                 }
             } else {
                 // A missing context must not prevent the learner accessing the check.
-                OutlinedButton(
-                    onClick = { stage = 2; onPageChanged() },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) { Text("Zum Abruf", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                com.example.ui.ds.DsButton(text = "Zum Abruf", onClick = { stage = 2; onPageChanged() })
             }
             else -> {
                 val check = deck.microCheck
@@ -247,19 +216,7 @@ fun UnitVisualLearningExperience(
                     )
                 }
                 if (deck.clausePuzzle.tiles.isNotEmpty()) {
-                    OutlinedButton(
-                        onClick = { showInlinePuzzle = !showInlinePuzzle },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("visual_toggle_inline_puzzle")
-                    ) {
-                        Text(
-                            text = if (showInlinePuzzle) "Satzklammer-Übung ausblenden" else "Satzklammer direkt üben",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    com.example.ui.ds.DsButton(text = if (showInlinePuzzle) "Satzklammer-Übung ausblenden" else "Satzklammer direkt üben", tag = "visual_toggle_inline_puzzle", tone = com.example.ui.ds.DsButtonTone.Chip, onClick = { showInlinePuzzle = !showInlinePuzzle })
                     if (showInlinePuzzle) {
                         SentenceBuilder(
                             puzzle = deck.clausePuzzle,
@@ -267,19 +224,9 @@ fun UnitVisualLearningExperience(
                         )
                     }
                 }
-                OutlinedButton(
-                    onClick = { stage = if (context == null) 0 else 1; onPageChanged() },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text("Beispiel noch einmal ansehen", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                com.example.ui.ds.DsButton(text = "Beispiel noch einmal ansehen", tone = com.example.ui.ds.DsButtonTone.Text, onClick = { stage = if (context == null) 0 else 1; onPageChanged() })
                 if (onProceedToPractice != null) {
-                    Button(
-                        onClick = { onProceedToPractice(); onPageChanged() },
-                        enabled = recallChoice != -1,
-                        colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.ds.DaylightColors.Ember, contentColor = com.example.ui.ds.DaylightColors.Ink),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("visual_to_puzzle")
-                    ) { Text("Weiter zum Satzpuzzle", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    if (recallChoice != -1) com.example.ui.ds.DsButton(text = "Weiter zum Satzpuzzle", tag = "visual_to_puzzle", onClick = { onProceedToPractice(); onPageChanged() })
                 }
             }
         }

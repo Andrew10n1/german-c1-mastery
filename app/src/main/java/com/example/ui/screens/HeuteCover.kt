@@ -100,27 +100,64 @@ internal fun HeuteCover(
         modifier = modifier
             .bleedWidth(18.dp)
             .height(coverHeight)
-            .background(DaylightColors.Night)
+            .background(com.example.ui.ds.PaletteB.BgBase)
     ) {
-        DaylightPhoto(
-            imageRes = DaylightPlaces.hamburg,
-            focusY = 0.55f,
-            wash = listOf(
-                0f to Color(0xFF2B1D14),
-                0.28f to Color(0xFFC2506A),
-                0.42f to Color(0xFFFFA064),
-                0.58f to Color.Transparent,
-                1f to Color.Transparent
-            ),
-            scrim = listOf(
-                0f to Color(0xFF3A2214).copy(alpha = 0.55f),
-                0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
-                0.50f to Color.Transparent,
-                0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
-                1f to Color(0xFF08040A).copy(alpha = 0.97f)
-            ),
-            modifier = Modifier.matchParentSize().haze(hazeState)
-        )
+        // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
+        // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
+        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize().haze(hazeState)) {
+            val w = size.width
+            val h = size.height
+            val ground = h * 0.62f
+            drawRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to com.example.ui.ds.PaletteB.BgBase,
+                    0.45f to com.example.ui.ds.PaletteB.BgBase,
+                    0.62f to com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.22f),
+                    1f to com.example.ui.ds.PaletteB.BgBase
+                )
+            )
+            val roof = com.example.ui.ds.PaletteB.ElevatedSurface
+            val sil = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, ground)
+                // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
+                val blocks = listOf(
+                    Triple(0.00f, 0.14f, 0.10f), Triple(0.14f, 0.27f, 0.15f),
+                    Triple(0.27f, 0.36f, 0.08f), Triple(0.36f, 0.44f, 0.26f),
+                    Triple(0.44f, 0.58f, 0.12f), Triple(0.58f, 0.72f, 0.17f),
+                    Triple(0.72f, 0.84f, 0.09f), Triple(0.84f, 1.00f, 0.14f)
+                )
+                for ((x0, x1, bh) in blocks) {
+                    val top = ground - h * bh
+                    lineTo(w * x0, top + 14.dp.toPx())
+                    lineTo(w * (x0 + x1) / 2f, top)
+                    lineTo(w * x1, top + 14.dp.toPx())
+                    lineTo(w * x1, ground)
+                }
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
+            drawPath(sil, roof)
+            // tower spire on the tallest block
+            drawLine(
+                color = roof,
+                start = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.26f),
+                end = androidx.compose.ui.geometry.Offset(w * 0.40f, ground - h * 0.33f),
+                strokeWidth = 3.dp.toPx()
+            )
+            // a few lit windows, ember only
+            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
+            for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
+                drawCircle(ember.copy(alpha = 0.75f), radius = 2.5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * fx, ground - h * fy + 18.dp.toPx()))
+            }
+            // flat lower fade into the text area
+            drawRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0.62f to Color.Transparent,
+                    0.85f to com.example.ui.ds.PaletteB.BgBase
+                )
+            )
+        }
         Text(
             text = dateline.uppercase(),
             style = DaylightLabel,
@@ -176,11 +213,7 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
-            DaylightGlass(
-                hazeState = hazeState,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -196,29 +229,13 @@ internal fun HeuteCover(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp) // 320dp: label may wrap (Audit B2, 3 Dec 2026, Instinct)
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(DaylightColors.Cream)
-                        .clickable(role = Role.Button, onClick = onAction)
-                        .testTag("start_session_btn")
-                        .padding(horizontal = 20.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = actionLabel,
-                        style = DaylightButtonText,
-                        color = DaylightColors.Ink,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                Spacer(Modifier.height(18.dp))
+                com.example.ui.ds.DsButton(
+                    text = actionLabel,
+                    onClick = onAction,
+                    tag = "start_session_btn"
+                )
             }
-        }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())
     }
