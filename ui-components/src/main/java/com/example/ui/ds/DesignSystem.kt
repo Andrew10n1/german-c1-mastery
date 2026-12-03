@@ -164,9 +164,10 @@ object DsShape {
 enum class DsMood { PRIMARY, SECONDARY, GOLD, SUCCESS, DANGER, NEUTRAL }
 
 fun VibePalette.accentFor(mood: DsMood): Color = when (mood) {
-    DsMood.PRIMARY -> primaryAccent
+    // Lane J (3 Dec 2026 Berlin, Instinct, Main 14:56): global gold ban, PRIMARY and GOLD moods read PaletteB violet.
+    DsMood.PRIMARY -> PaletteB.AccentVioletLight
     DsMood.SECONDARY -> secondaryAccent
-    DsMood.GOLD -> goldAccent
+    DsMood.GOLD -> PaletteB.AccentVioletLight
     DsMood.SUCCESS -> tertiaryAccent
     DsMood.DANGER -> warningRed
     DsMood.NEUTRAL -> textSecondary
