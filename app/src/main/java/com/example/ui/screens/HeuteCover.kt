@@ -77,7 +77,11 @@ internal fun HeuteCover(
     val ivory = DaylightColors.Ivory
     val hazeState = remember { HazeState() }
     val density = LocalDensity.current
-    val heroSize = with(density) { 148.dp.toSp() }
+    // 3 Dec 2026 (lane I): the masthead scales with the viewport; at 320dp a fixed
+    // 148sp "Heute" clipped its final letter off the right edge.
+    val heroSize = with(density) {
+        minOf(148.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.375f).dp).toSp()
+    }
     // 3 Dec 2026 (lane I): viewport-capped height; 775dp on phones from ~840dp up.
     val coverHeight = with(androidx.compose.ui.platform.LocalConfiguration.current) {
         minOf(775.dp, (screenHeightDp.dp * 0.96f))
