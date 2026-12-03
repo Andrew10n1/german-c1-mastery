@@ -94,6 +94,8 @@ class PersonalVocabularyRepository(
     ),
     // Per-install cohort key for the FSRS rollout gate; blank keeps the legacy scheduler.
     private val cohortKey: String = "",
+    /** Lazy source for the cohort key (reads SharedPreferences); wins over [cohortKey] when set. */
+    private val cohortKeyProvider: (() -> String)? = null,
 ) {
     constructor(context: Context) : this(AppDatabase.getInstance(context.applicationContext))
     private val dao = db.savedVocabularyDao()
@@ -206,7 +208,7 @@ class PersonalVocabularyRepository(
         requireNotNull(dao.get(id))
         val now = System.currentTimeMillis()
         val prev = db.diagnosticDao().getSrsState(id)
-        val next = if (com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKey)) {
+        val next = if (com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKeyProvider?.invoke() ?: cohortKey)) {
             com.example.domain.engine.VocabularySrsRollout.nextState(
                 prev, quality, now, PsychometricMathEngine.targetRetention
             )

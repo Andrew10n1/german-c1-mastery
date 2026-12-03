@@ -433,11 +433,9 @@ private fun VisualBeatBottomAction(
             .fillMaxWidth()
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        DaylightPrimaryButton(
-            text = "Weiter zum nächsten Schritt",
-            onClick = onContinue,
-            mood = pillarMood(beat.targetPillar)
-        )
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            com.example.ui.ds.DsButton(text = "Weiter zum nächsten Schritt", onClick = onContinue)
+        }
     }
 }
 
@@ -582,8 +580,8 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                DaylightPrimaryButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }, mood = pillarMood(beat.targetPillar))
-                DsGhostAction(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, background = androidx.compose.ui.graphics.Color.Transparent)
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }) }
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, tone = com.example.ui.ds.DsButtonTone.Text) }
             }
         }
         }
@@ -601,7 +599,7 @@ internal fun renderVisualLessonBeat(
             }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
-            DaylightPrimaryButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }, mood = pillarMood(beat.targetPillar))
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }) }
         }
         }
         pilotStageVocab()
@@ -654,7 +652,7 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
                     val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct().take(4) }
-                    val ember = com.example.ui.ds.DaylightColors.Ember
+                    val ember = com.example.ui.ds.PaletteB.AccentVioletLight
                     val ivoryC = com.example.ui.ds.DaylightColors.Ivory
                     @Composable
                     fun Avatar(name: String, size: androidx.compose.ui.unit.Dp, ring: Boolean) {
@@ -852,7 +850,7 @@ internal fun renderVisualLessonBeat(
             }
             if (episode != null && playableEpisode != null && audioController != null) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides com.example.ui.ds.daylightIvoryCardPalette(LocalVibePalette.current)) {
-                androidx.compose.material3.MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = com.example.ui.ds.DaylightColors.Ember)) {
+                androidx.compose.material3.MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = com.example.ui.ds.PaletteB.AccentVioletLight)) {
                 PodcastPlayerCard(
                     mission = MediaImmersionMission(
                         id = "lesson_${episode.unitId}",
@@ -896,7 +894,7 @@ internal fun renderVisualLessonBeat(
                 }
                 }
             }
-            DaylightPrimaryButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Video", onClick = { advanceTo(3) }) }
         }
         }
         pilotStageListening()

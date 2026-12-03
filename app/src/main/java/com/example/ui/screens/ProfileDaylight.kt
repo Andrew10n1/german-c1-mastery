@@ -64,9 +64,9 @@ import com.example.ui.theme.LocalVibePalette
 internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
     isDark = true,
     canvasBg = DaylightColors.Night,
-    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
-    elevatedSurface = Color.White.copy(alpha = 0.08f),
-    borderStroke = Color.White.copy(alpha = 0.28f),
+    cardSurface = com.example.ui.ds.PaletteB.CardSurface, // audit 2 (3 Dec 2026, lane I): charcoal, no white-alpha glass
+    elevatedSurface = com.example.ui.ds.PaletteB.ElevatedSurface,
+    borderStroke = com.example.ui.ds.PaletteB.BorderStroke,
     textPrimary = DaylightColors.Ivory,
     textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
     primaryAccent = DaylightColors.Cream,
@@ -83,9 +83,7 @@ internal fun Modifier.daylightGlassSurface(
     return this
         .shadow(shadowElevation, shape, ambientColor = Color.Black, spotColor = Color.Black)
         .clip(shape)
-        .background(DaylightColors.Night.copy(alpha = 0.38f))
-        .background(Brush.linearGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.05f))))
-        .border(1.dp, Color.White.copy(alpha = 0.28f), shape)
+        .background(com.example.ui.ds.PaletteB.CardSurface)
 }
 
 /** Re-provides the palette, content colour and Inter / Instrument Serif Material typography. */
@@ -165,9 +163,9 @@ internal fun DaylightProfileHeader(
     height: androidx.compose.ui.unit.Dp = 140.dp,
     subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp,
     // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
-    // can sit on Lane J's flat charcoal; defaults are lane N dark charcoal (merged 3 Dec 2026, Instinct).
-    gradientColors: List<Color> = listOf(Color(0xFF121214), Color(0xFF161412), Color(0xFF0B0B0D)),
-    glowColor: Color = Color(0xFFFF9A5C),
+    // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
+    gradientColors: List<Color> = listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgMid, com.example.ui.ds.PaletteB.BgBase),
+    glowColor: Color = com.example.ui.ds.PaletteB.BgTop,
     contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
 ) {
     val ivory = DaylightColors.Ivory
@@ -180,10 +178,10 @@ internal fun DaylightProfileHeader(
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to gradientColors[0], 0.6f to gradientColors[1], 1f to gradientColors[2]
+                    0f to com.example.ui.ds.PaletteB.BgTop, 0.6f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgBase
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(glowColor.copy(alpha = 0.28f), Color.Transparent),
+                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.28f), Color.Transparent),
                     center = Offset(size.width, 0f),
                     radius = 900f
                 )
@@ -300,14 +298,16 @@ internal fun DaylightPrimaryButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
+    // Lane J (3 Dec 2026 Berlin, Instinct): inside the flat session the primary button is ember on charcoal.
+    val flat = com.example.ui.ds.LocalFlatCards.current
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(28.dp))
-            .background(DaylightColors.Cream.copy(alpha = if (enabled) 1f else 0.4f))
-            .border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp))
+            .background((if (flat) DaylightColors.Ember else DaylightColors.Cream).copy(alpha = if (enabled) 1f else 0.4f))
+            .then(if (flat) Modifier else Modifier.border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp)))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -317,7 +317,7 @@ internal fun DaylightPrimaryButton(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 fontSize = 16.sp
             ),
-            color = DaylightColors.Ink
+            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink
         )
     }
 }

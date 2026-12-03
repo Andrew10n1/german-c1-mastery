@@ -120,7 +120,7 @@ internal fun HeuteNextStepBlock(
             Text(
                 it.joinToString(" · "),
                 style = MaterialTheme.typography.labelMedium,
-                color = palette.goldAccent,
+                color = com.example.ui.ds.DaylightColors.Ember, // audit 2 #3: ember, no amber
                 modifier = Modifier.testTag("heute_streak_line")
             )
         }

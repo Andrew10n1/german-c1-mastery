@@ -682,15 +682,23 @@ fun PodcastPlayerCard(
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(DsSpace.sm))
-                DsPill(
-                    text = statusText,
-                    mood = if (isPlaying) DsMood.PRIMARY else DsMood.NEUTRAL,
-                    // §7 a11y (30 Nov 2026, Instinct): status changes
-                    // (Puffert/Läuft/Pausiert) are announced by TalkBack.
+                // Filled status chip, no outline (3 Dec 2026, Instinct): ember when playing,
+                // charcoal otherwise. UNCOMPILED.
+                Box(
                     modifier = Modifier
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(if (isPlaying) com.example.ui.ds.PaletteB.AccentViolet else com.example.ui.ds.PaletteB.ElevatedSurface)
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("podcast_player_status")
                         .semantics { liveRegion = LiveRegionMode.Polite }
-                )
+                ) {
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = if (isPlaying) com.example.ui.ds.PaletteB.CardSurface else com.example.ui.ds.PaletteB.TextPrimary,
+                        maxLines = 1
+                    )
+                }
             }
 
             // Dominant square artwork (reference: the artwork IS the player):
@@ -814,7 +822,7 @@ fun PodcastPlayerCard(
                             modifier = Modifier
                                 .size(76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(palette.goldAccent)
+                                .background(com.example.ui.ds.PaletteB.AccentViolet)
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
@@ -887,6 +895,22 @@ fun PodcastPlayerCard(
                         } else null
                     )
                     } else {
+                    // Calm placeholder (Lane O 58, 3 Dec 2026, Instinct): soft bars, no dot, no empty track.
+                    val phBar = palette.borderStroke
+                    Canvas(modifier = Modifier.fillMaxWidth().height(36.dp)) {
+                        val n = 36
+                        val step = size.width / n
+                        for (i in 0 until n) {
+                            val frac = 0.25f + 0.55f * kotlin.math.abs(kotlin.math.sin(i * 0.55f))
+                            val bh = size.height * frac
+                            drawRoundRect(
+                                color = phBar,
+                                topLeft = androidx.compose.ui.geometry.Offset(i * step + step * 0.25f, (size.height - bh) / 2f),
+                                size = androidx.compose.ui.geometry.Size(step * 0.5f, bh),
+                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(step * 0.25f)
+                            )
+                        }
+                    }
                     Text(
                         text = "Wellenform folgt beim Abspielen",
                         style = MaterialTheme.typography.labelSmall,
@@ -939,6 +963,11 @@ fun PodcastPlayerCard(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        // One tint family for the whole control row (Lane O 55, 3 Dec 2026, Instinct).
+                        val rowTint = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                            contentColor = palette.textPrimary,
+                            disabledContentColor = palette.textPrimary.copy(alpha = 0.4f)
+                        )
                         TextButton(
                             onClick = {
                                 segmentLoopEndMs = -1
@@ -946,6 +975,7 @@ fun PodcastPlayerCard(
                                 onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
                             },
                             enabled = isActive && durationMs > 0,
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_back")
                         ) { Text("−10 s") }
                         TextButton(
@@ -955,6 +985,7 @@ fun PodcastPlayerCard(
                                 onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
                             },
                             enabled = isActive && durationMs > 0,
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_forward")
                         ) { Text("+10 s") }
                         val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
@@ -965,12 +996,14 @@ fun PodcastPlayerCard(
                                 }.coerceAtLeast(0)
                                 audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
                             },
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_speed")
                         ) {
                             Text("Tempo ${formatSpeedLabel(audioController.playbackSpeed)}")
                         }
                         TextButton(
                             onClick = { showSleepPicker = true },
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_button")
                         ) {
                             Text(if (sleepTimer == null) "Einschläfer" else "Einschläfer · an")
@@ -2103,7 +2136,7 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = MaterialTheme.colorScheme.primary
+    val accent = com.example.ui.ds.PaletteB.AccentVioletLight // Lane J: ember, not theme gold
     val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
@@ -2112,16 +2145,16 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
-                        Color(0xFF0B0B0D),
-                        Color(0xFF0B0B0D)
+                        com.example.ui.ds.PaletteB.BgBase,
+                        com.example.ui.ds.PaletteB.BgBase,
+                        com.example.ui.ds.PaletteB.BgBase
                     )
                 )
             )
             .auroraWash(
-                base = Color(0xFF0B0B0D),
-                accent = MaterialTheme.colorScheme.primary,
-                accentAlpha = 0.08f,
+                base = com.example.ui.ds.PaletteB.BgBase,
+                accent = com.example.ui.ds.PaletteB.BgBase,
+                accentAlpha = 0f,
                 fillBase = false
             )
             .testTag("podcast_cover")
@@ -2158,9 +2191,8 @@ fun EditorialCoverPanel(
             }
         }
         if (artworkUrl == null) {
-            // The reference cover is warm light rather than a flat field: a gold
-            // wash from the upper right, one hot glow and a cool counter-light in
-            // the lower left — all app-made, no publisher artwork involved.
+            // Lane J (3 Dec 2026 Berlin, Instinct): flat charcoal with one drawn ember
+            // form (sound rings and a level line), no gradient wash, no brown.
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
@@ -2168,41 +2200,28 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.26f),
-                            ember.copy(alpha = 0.05f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        start = Offset(w * 0.98f, 0f),
-                        end = Offset(w * 0.05f, h)
+                val c = Offset(w * 0.78f, h * 0.30f)
+                for (i in 1..4) {
+                    drawCircle(
+                        color = ember.copy(alpha = 0.9f - i * 0.18f),
+                        radius = w * 0.07f * i,
+                        center = c,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 2.dp.toPx())
                     )
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.22f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.82f, h * 0.18f),
-                        radius = w * 0.70f
-                    ),
-                    radius = w * 0.70f,
-                    center = Offset(w * 0.82f, h * 0.18f)
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            ember.copy(alpha = 0.08f),
-                            androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        center = Offset(w * 0.10f, h * 0.94f),
-                        radius = w * 0.60f
-                    ),
-                    radius = w * 0.60f,
-                    center = Offset(w * 0.10f, h * 0.94f)
-                )
+                }
+                drawCircle(color = ember, radius = 6.dp.toPx(), center = c)
+                val bars = 14
+                val bw = w * 0.5f / bars
+                for (i in 0 until bars) {
+                    val amp = 0.04f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
+                    drawLine(
+                        color = ember.copy(alpha = 0.8f),
+                        start = Offset(w * 0.08f + i * bw, h * 0.62f - h * amp),
+                        end = Offset(w * 0.08f + i * bw, h * 0.62f + h * amp),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    )
+                }
             }
         }
         Column(

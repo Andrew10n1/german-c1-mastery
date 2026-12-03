@@ -106,8 +106,8 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         val photoBitmap = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
         android.graphics.Canvas(photoBitmap).apply {
             drawRect(0f, 0f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFC2506A.toInt() })
-            drawRect(0f, 48f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFFFA064.toInt() })
-            drawCircle(48f, 40f, 14f, android.graphics.Paint().apply { color = 0xFFFFF3E0.toInt() })
+            drawRect(0f, 48f, 96f, 96f, android.graphics.Paint().apply { color = 0xFF9D8CFF.toInt() })
+            drawCircle(48f, 40f, 14f, android.graphics.Paint().apply { color = 0xFFF2F3FF.toInt() })
         }
         java.io.FileOutputStream(photoFile).use { out ->
             photoBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
@@ -199,10 +199,9 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         settle()
         compose.onNodeWithTag("explore_card_broken-photo").assertExists()
-        val expectedHero = com.example.ui.components.variedDomainHero(
-            "SCIENCE_TECHNOLOGY", "https://example.org/broken-photo"
-        )
-        compose.onNodeWithText(expectedHero!!.credit).assertExists()
+        // 3 Dec 2026 (Instinct, lane I): the stock domain hero is replaced by the drawn glow
+        // cover as fallback (real publisher photo still wins when it loads), so no hero credit
+        // renders; the failed photo's credit must still appear nowhere.
         compose.onAllNodesWithText("Bild: Foto: nicht geladen").assertCountEquals(0)
         compose.onAllNodesWithText("Foto: nicht geladen").assertCountEquals(0)
     }

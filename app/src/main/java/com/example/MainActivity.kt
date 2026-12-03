@@ -1352,7 +1352,10 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_EXAM) {
                         val billing = rememberPremiumBilling(viewModel)
-                        val premiumUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
+                        val billingUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
+                        val premiumUnlocked = com.example.billing.OwnerEntitlement.effectivePremium(
+                            billingUnlocked, com.example.BuildConfig.OWNER_UNLOCKED
+                        )
                         if (premiumUnlocked) {
                             val examRepo = remember {
                                 com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
@@ -1389,6 +1392,11 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_PAYWALL) {
+                        // Owner build: the paywall never shows.
+                        if (com.example.BuildConfig.OWNER_UNLOCKED) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
                         val billing = rememberPremiumBilling(viewModel)
                         val activity = LocalActivity.current
                         PaywallScreen(

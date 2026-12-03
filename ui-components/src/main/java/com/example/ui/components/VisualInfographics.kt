@@ -80,15 +80,15 @@ fun dimensionLabelDe(id: String): String = when (id) {
  * one identity colour for the collocation area.
  */
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> Color(0xFFE8A33D)
-    C1Pillar.KONJUNKTIV -> Color(0xFFF5D9A8)
-    C1Pillar.SATZGEFUEGE -> Color(0xFF7FB069)
+    C1Pillar.NOMINALISIERUNG -> com.example.ui.ds.PaletteB.AccentViolet
+    C1Pillar.KONJUNKTIV -> com.example.ui.ds.PaletteB.TextPrimary
+    C1Pillar.SATZGEFUEGE -> com.example.ui.ds.PaletteB.AccentVioletLight
     C1Pillar.NOMEN_VERB,
     // D7 (29 Nov 2026): the collocation patterns share NOMEN_VERB's gold.
     C1Pillar.ADJEKTIV_NOMEN,
-    C1Pillar.VERB_ADVERB -> Color(0xFFE8C872)
+    C1Pillar.VERB_ADVERB -> com.example.ui.ds.PaletteB.AccentVioletLight
     C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)
-    C1Pillar.RHETORIK -> Color(0xFFC8D6B9)
+    C1Pillar.RHETORIK -> com.example.ui.ds.PaletteB.TextSecondary
 }
 
 @Composable
@@ -186,7 +186,7 @@ fun C1RadarChart(
                     drawPath(
                         path = dataPath,
                         brush = Brush.radialGradient(
-                            colors = listOf(primaryColor.copy(alpha = 0.36f), secondaryColor.copy(alpha = 0.14f)),
+                            colors = listOf(primaryColor.copy(alpha = 0.34f), primaryColor.copy(alpha = 0.10f)), // ember fill (audit 2 #35)
                             center = center,
                             radius = radius
                         )

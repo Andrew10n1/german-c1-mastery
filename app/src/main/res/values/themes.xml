@@ -9,5 +9,5 @@
         <item name="android:navigationBarColor">@color/stage_night</item>
     </style>
 
-    <color name="stage_night">#0E1116</color>
+    <color name="stage_night">#07091C</color>
 </resources>

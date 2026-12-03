@@ -223,21 +223,37 @@ fun SpeakHomeScreen(
         ) {
             LiveRoleplayPersona.entries.forEach { persona ->
                 val on = persona == voiceController.activePersona
-                Surface(
-                    modifier = Modifier
-                        .clip(DsShape.pill)
-                        .clickable { voiceController.selectPersona(persona) }
-                        .testTag("live_persona_${persona.id}"),
-                    shape = DsShape.pill,
-                    color = if (on) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.18f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (on) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke)
+                com.example.ui.ds.DsChip(
+                    text = persona.badgeDe,
+                    selected = on,
+                    onClick = { voiceController.selectPersona(persona) },
+                    tag = "live_persona_${persona.id}"
+                )
+            }
+        }
+        // Lane P (3 Dec 2026, Instinct): the coach's current speaking objective was fed to the
+        // exercises as a hint but never shown (hidden since the 30 Nov voice-stage rebuild).
+        // Show it as one quiet line, only while a SPEAKING/TRANSFER remediation task is active.
+        task?.takeIf { it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER" }?.let { active ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("speak_coach_focus"),
+                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
+                color = palette.cardSurface,
+                border = BorderStroke(1.dp, palette.borderStroke)
+            ) {
+                Column(
+                    modifier = Modifier.padding(DsSpace.lg),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = persona.badgeDe,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        text = "COACH-FOKUS",
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (on) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textPrimary,
-                        maxLines = 1
+                        color = palette.primaryAccent
+                    )
+                    Text(
+                        text = active.objectiveDe,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = palette.textPrimary
                     )
                 }
             }

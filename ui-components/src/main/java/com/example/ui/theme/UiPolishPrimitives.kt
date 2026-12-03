@@ -273,9 +273,9 @@ fun SegmentedPillMenu(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = DsShape.pill,
-        color = palette.cardSurface,
-        border = BorderStroke(1.dp, palette.borderStroke),
-        shadowElevation = if (palette.isDark) 0.dp else 2.dp
+        // Audit 2 #32 (3 Dec 2026, lane I): filled charcoal container, no outline; selected = ivory pill.
+        color = com.example.ui.ds.PaletteB.ElevatedSurface,
+        shadowElevation = 0.dp
     ) {
         BoxWithConstraints(
             modifier = Modifier
@@ -299,7 +299,7 @@ fun SegmentedPillMenu(
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .clip(DsShape.pill)
-                    .background(palette.primaryAccent)
+                    .background(com.example.ui.ds.PaletteB.TextPrimary)
             )
 
             Row(
@@ -338,7 +338,7 @@ private fun RowScope.SegmentedPillOption(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val textColor by animateColorAsState(
-        targetValue = if (selected) contentColorOnAccent(palette.primaryAccent) else palette.textSecondary,
+        targetValue = if (selected) com.example.ui.ds.PaletteB.BgBase else com.example.ui.ds.PaletteB.TextPrimary.copy(alpha = 0.78f),
         animationSpec = tween(220, easing = FastOutSlowInEasing),
         label = "segLabel"
     )
@@ -404,8 +404,8 @@ fun FloatingDockNavigationBar(
             .fillMaxWidth()
             .background(
                 Brush.verticalGradient(
-                    0f to Color(0xFF15101C),
-                    1f to Color(0xFF08050C)
+                    0f to com.example.ui.ds.PaletteB.BgMid, // audit 2 #36 (3 Dec 2026, lane I): charcoal dock, no plum
+                    1f to com.example.ui.ds.PaletteB.BgBase
                 )
             )
     ) {
@@ -417,7 +417,7 @@ fun FloatingDockNavigationBar(
                     Brush.horizontalGradient(
                         listOf(
                             Color.Transparent,
-                            Color(0xFFE9B96E).copy(alpha = 0.55f),
+                            com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
                             Color.Transparent
                         )
                     )
@@ -468,12 +468,12 @@ private fun RowScope.DockItem(
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
-        targetValue = if (selected) Color(0xFFF1C987) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
+        targetValue = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary.copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockTint"
     )
     val labelTint by animateColorAsState(
-        targetValue = if (selected) Color(0xFFF4EBDD) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
+        targetValue = if (selected) com.example.ui.ds.PaletteB.TextPrimary else com.example.ui.ds.PaletteB.TextPrimary.copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockLabel"
     )
@@ -509,12 +509,7 @@ private fun RowScope.DockItem(
                     .size(46.dp, 30.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(
-                        Brush.horizontalGradient(
-                            listOf(
-                                Color(0xFFE9B96E).copy(alpha = 0.30f * pillAlpha),
-                                Color(0xFFC2506A).copy(alpha = 0.22f * pillAlpha)
-                            )
-                        )
+                        com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.24f * pillAlpha) // ember highlight, no bronze gradient
                     )
             )
             Icon(
@@ -553,7 +548,7 @@ private fun RowScope.DockItem(
                 .padding(top = 4.dp)
                 .size(4.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFF1C987).copy(alpha = pillAlpha))
+                .background(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = pillAlpha))
         )
     }
 }

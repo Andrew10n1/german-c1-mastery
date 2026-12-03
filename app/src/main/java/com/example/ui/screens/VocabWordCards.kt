@@ -91,14 +91,15 @@ fun VocabWordCards(
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
-                onClick = { index = i - 1 }, enabled = i > 0,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("vocab_prev")
-            ) { Text("Zurück") }
-            OutlinedButton(
-                onClick = { index = i + 1 }, enabled = i < words.lastIndex,
-                modifier = Modifier.weight(1.4f).heightIn(min = 48.dp).testTag("vocab_next")
-            ) { Text("Nächstes Wort") }
+            com.example.ui.ds.DsButton(
+                text = "Zurück", onClick = { if (i > 0) index = i - 1 },
+                tone = com.example.ui.ds.DsButtonTone.Chip, tag = "vocab_prev",
+                modifier = Modifier.weight(1f)
+            )
+            com.example.ui.ds.DsButton(
+                text = "Nächstes Wort", onClick = { if (i < words.lastIndex) index = i + 1 },
+                tag = "vocab_next", modifier = Modifier.weight(1.4f)
+            )
         }
     }
 }

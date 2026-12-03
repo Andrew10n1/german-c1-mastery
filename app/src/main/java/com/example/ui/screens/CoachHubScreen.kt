@@ -163,7 +163,7 @@ fun CoachHubScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
-                            DsGhostAction(text = "Debrief öffnen", onClick = onOpenDebrief)
+                            DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Debrief öffnen", onClick = onOpenDebrief)
                         }
                     }
                 }
@@ -276,7 +276,7 @@ fun CoachHubScreen(
                             }
                         }
                     }
-                    DsGhostAction(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
+                    DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
                 }
                 // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
                 // seven questions, each with the evidence behind the claim.

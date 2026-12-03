@@ -343,7 +343,7 @@ fun ExploreScreen(
                         onPickDuration = { selectedDuration = it }
                     )
                     LazyRow(
-                        modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
+                        modifier = Modifier.fillMaxWidth().fadeEndEdge().testTag("explore_section_index"),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -352,10 +352,10 @@ fun ExploreScreen(
                             key = { index -> "tab:${ExploreTab.entries[index].name}" }
                         ) { index ->
                             val tab = ExploreTab.entries[index]
-                            ExploreSectionIndexItem(
+                            // One chip system for both Entdecken rows, no outline ghosts (3 Dec 2026, Instinct).
+                            ExploreFilterChip(
                                 label = tab.label,
                                 selected = selectedTab == tab,
-                                palette = palette,
                                 onClick = { selectedTab = tab }
                             )
                         }
@@ -372,10 +372,15 @@ fun ExploreScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
-                        DsPill(
+                        // Audit 2 #7 (3 Dec 2026, lane I): charcoal chip, ivory text; no gold outline.
+                        Text(
                             text = if (resources.size == 1) "1 Ressource" else "${resources.size} Ressourcen",
-                            mood = DsMood.PRIMARY,
-                            icon = AppIcon.SEARCH
+                            style = MaterialTheme.typography.labelLarge,
+                            color = com.example.ui.ds.DaylightColors.Ivory,
+                            modifier = Modifier
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                                .background(com.example.ui.ds.PaletteB.ElevatedSurface)
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                         // 2 Dec 2026: feed failures are never shown on the main screen. Curated
                         // content simply stays; the global offline banner covers true offline.

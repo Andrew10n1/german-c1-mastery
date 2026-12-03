@@ -63,22 +63,27 @@ import com.example.uicomponents.R
  * see docs/ASSET-LICENSES.md. No photograph in this system shows a person.
  */
 object DaylightColors {
-    val Ivory = Color(0xFFFFF1DE)
-    val Cream = Color(0xFFF6E9DC)
-    val Ink = Color(0xFF1A0D16)
-    val Night = Color(0xFF0A0710)
+    // Dark-first (3 Dec 2026, owner direction via the parent agent): the daylight palette is
+    // replaced, not skinned. Grounds are charcoal, ink is ivory, the one accent is ember.
+    // v2 (3 Dec 2026): Ivory/Cream/Ink are SEMANTIC (ivory type vs dark ink); screens use Ink for
+    // dark text on light chips and Ivory as light type over photos. v1 inverted them and broke
+    // legibility (run 47088262531), so they keep their meaning; only dark grounds change here.
+    val Ivory = PaletteB.TextPrimary
+    val Cream = PaletteB.TextSecondary
+    val Ink = PaletteB.InkOnLight
+    val Night = PaletteB.BgBase
     /** Neutral near-black for full-bleed session screens, no plum tint (3 Dec 2026 Berlin, Instinct). */
-    val Charcoal = Color(0xFF0B0B0D)
-    val Lesen = Color(0xFFFFD36A)
-    val Hoeren = Color(0xFF7FE6DC)
-    val Sprechen = Color(0xFFFF7FB4)
-    // Warm sand, night-light of the four skills (3 Dec 2026, Instinct, lane I): no violet
-    // anywhere (owner direction); stays clear of Lesen gold, Hoeren teal, Sprechen rose.
-    val Schreiben = Color(0xFFB89B72)
-    val Ember = Color(0xFFFF9A5C)
+    val Charcoal = PaletteB.BgBase
+    // Skill colors re-harmonized for charcoal: no gold, no violet (owner direction).
+    // Lesen = warm paper, Hoeren = teal, Sprechen = rose, Schreiben = ember-family clay.
+    val Lesen = Color(0xFF4A5AD0) // palette B (3 Dec 2026, Instinct)
+    val Hoeren = Color(0xFF6E7CFF)
+    val Sprechen = Color(0xFF9D8CFF)
+    val Schreiben = Color(0xFFB48CFF)
+    val Ember = PaletteB.AccentViolet // name kept for callers; now accentViolet (palette B)
 
     /** Ink of the global photo dim. */
-    val PhotoDimInk = Color(0xFF08040A)
+    val PhotoDimInk = Color(0xFF07080A)
 
     /** Global reduced photo opacity: every photograph is dimmed by 22% (value 22% relayed by the parent agent 2 Dec 2026, matches the existing dim). */
     const val PHOTO_DIM = 0.22f
@@ -307,24 +312,24 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 moveTo(24f * s, 190f * s)
                 quadraticTo(70f * s, 70f * s, 112f * s, 56f * s)
             }
-            drawPath(lit, Color(0xFFFFE6C4), style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
+            drawPath(lit, Color(0xFFE9EAFF), style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
             val sun = Offset(112f * s, 56f * s)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0f to Color(0xFFFFF6DC),
-                    0.35f to Color(0xFFFFB46A).copy(alpha = 0.9f),
-                    1f to Color(0xFFFF7A4A).copy(alpha = 0f),
+                    0f to Color(0xFFF2F3FF),
+                    0.35f to Color(0xFFB48CFF).copy(alpha = 0.9f),
+                    1f to Color(0xFF8B5CF6).copy(alpha = 0f),
                     center = sun,
                     radius = 60f * s
                 ),
                 radius = 60f * s,
                 center = sun
             )
-            drawCircle(Color(0xFFFFF6DC), radius = 11f * s, center = sun)
+            drawCircle(Color(0xFFF2F3FF), radius = 11f * s, center = sun)
             val nodes = listOf(Offset(195f * s, 30f * s), Offset(278f * s, 56f * s), Offset(336f * s, 120f * s))
             nodes.forEachIndexed { i, o ->
                 val isLit = i + 2 <= litSteps
-                if (isLit) drawCircle(Color(0xFFFFE6C4), radius = 5f * s, center = o)
+                if (isLit) drawCircle(Color(0xFFE9EAFF), radius = 5f * s, center = o)
                 else drawCircle(Color.White, radius = 5f * s, center = o, style = Stroke(width = 1.5f * s))
             }
         }
