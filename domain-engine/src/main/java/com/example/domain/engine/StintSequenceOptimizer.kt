@@ -1195,7 +1195,8 @@ object StintSequenceOptimizer {
             skillGapBonuses = skillGapBonuses,
             readingPassages = readingPassages,
             authenticListeningMissions = authenticListeningMissions,
-            stintOffset = stintOffset
+            stintOffset = stintOffset,
+            todayEpochDay = todayEpochDay
         )
 
         // §7.19: the debrief request is explicit learner intent and must actually
@@ -1280,7 +1281,8 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
         stintOffset: Int,
-        effectiveGoalMinutes: Int
+        effectiveGoalMinutes: Int,
+        todayEpochDay: Long = 0L
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 

@@ -1,6 +1,5 @@
 package com.example.domain.engine
 
-import kotlin.math.floorMod
 
 /**
  * Session variety guard, 3 Dec 2026, Instinct (owner direction: same-shape sessions
@@ -99,5 +98,7 @@ object SessionVarietyLog {
      * surface agrees on today's pick and the four formats cycle evenly.
      */
     fun wildcardForDay(epochDay: Long): SessionWildcard =
-        SessionWildcard.entries[floorMod(epochDay, SessionWildcard.entries.size.toLong()).toInt()]
+        SessionWildcard.entries[
+        (((epochDay % SessionWildcard.entries.size) + SessionWildcard.entries.size) % SessionWildcard.entries.size).toInt()
+    ]
 }
