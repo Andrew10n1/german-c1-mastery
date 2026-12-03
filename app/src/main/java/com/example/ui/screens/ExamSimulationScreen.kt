@@ -239,7 +239,13 @@ internal fun ExamIntro(
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
     DaylightProfilePage(modifier = Modifier) {
-        DaylightProfileHeader(kicker = "Sonare · Prüfung", title = "Prüfung", subtitle = null)
+        DaylightProfileHeader(
+            kicker = "Sonare · Prüfung",
+            title = "Prüfung",
+            subtitle = null,
+            photo = com.example.ui.ds.DaylightPlaces.rothenburg,
+            photoFocusY = 0.6f
+        )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             com.example.ui.ds.DaylightSplitBar(
                 weights = paper.sections.map { it.kind.budgetMinutes.toFloat() },
