@@ -1,5 +1,7 @@
 # Open items (2 Dec 2026, Instinct)
 
+> **Superseded 3 Dec 2026 (Berlin, Instinct)** by [OPEN-ITEMS-2026-12-03.md](OPEN-ITEMS-2026-12-03.md). The `feat/editorial-local` merge decision and the inner-step-card item are closed.
+
 - Merge decision for `feat/editorial-local` into `main` belongs to the owner; not merged.
 - Inner session step cards (`VisualSessionBeat`) still use the older dark glass.
 - Heute: Coach card, bottom padding from dock height, 360x640 and 1.3x font check.
