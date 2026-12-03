@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -51,6 +52,19 @@ private val topicImages = mapOf(
     "Kultur" to R.drawable.img_reader_hero_culture,
     "Umwelt" to R.drawable.img_reader_hero_environment,
     "Sport" to R.drawable.topic_sport
+)
+
+/**
+ * Visible photo credits (3 Dec 2026, Instinct, lane I). Technologie, Sport and Umwelt are
+ * CC BY-SA (credits.md 1b), so the credit is a licence requirement. Gesellschaft is CC0.
+ */
+private val topicCredits = mapOf(
+    "Technologie" to "Foto: Ingo Dierking · CC BY-SA 4.0",
+    "Wissenschaft" to "Foto: luvqs · Pixabay",
+    "Wirtschaft" to "Foto: Pexels",
+    "Kultur" to "Foto: onkelglocke · Pixabay",
+    "Umwelt" to "Foto: Dietmar Rabich · CC BY-SA 4.0",
+    "Sport" to "Foto: MrEnglish · CC BY-SA 3.0"
 )
 
 /**
@@ -141,17 +155,25 @@ fun DsTopicInterestCard(
                     .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
             )
         }
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = DsSpace.sm, vertical = DsSpace.sm),
-            horizontalArrangement = Arrangement.Start
+                .padding(horizontal = DsSpace.sm, vertical = DsSpace.sm)
         ) {
             Text(
                 text = if (selected) "Aktiv" else "Antippen",
                 style = MaterialTheme.typography.labelSmall,
                 color = if (selected) palette.primaryAccent else palette.textSecondary
             )
+            topicCredits[topic]?.let { credit ->
+                Text(
+                    text = credit,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = androidx.compose.ui.unit.TextUnit(9f, androidx.compose.ui.unit.TextUnitType.Sp)),
+                    color = palette.textSecondary,
+                    maxLines = 2,
+                    modifier = Modifier.padding(top = 2.dp).testTag("topic_credit_$topic")
+                )
+            }
         }
     }
 }

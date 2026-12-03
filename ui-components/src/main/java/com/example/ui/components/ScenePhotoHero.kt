@@ -102,6 +102,16 @@ val LICENSED_SCENE_PHOTOS: Map<String, ScenePhoto> = mapOf(
     ),
     "rp_science_06" to ScenePhoto(
         R.drawable.img_reader_hero_science, "Foto: luvqs · Pixabay"
+    ),
+    // 3 Dec 2026 (lane I): Commons photos from Lane N's chunk 36 (credits.md 1b); CC BY-SA, so the credit renders.
+    "rp_legal_02" to ScenePhoto(
+        R.drawable.img_reader_hero_legal, "Foto: Florian Koppe · CC BY-SA 3.0"
+    ),
+    "rp_policy_04" to ScenePhoto(
+        R.drawable.img_reader_hero_politics, "Foto: De-okin · CC BY-SA 3.0"
+    ),
+    "rp_environment_08" to ScenePhoto(
+        R.drawable.img_reader_hero_environment, "Foto: Dietmar Rabich · CC BY-SA 4.0"
     )
 )
 
