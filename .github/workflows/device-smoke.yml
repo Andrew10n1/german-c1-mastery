@@ -61,10 +61,10 @@ jobs:
             # A restored AVD snapshot can keep the PREVIOUS build's process alive;
             # monkey would then bring the stale process forward and early frames
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            adb shell am force-stop com.sonare.app.debug
             mkdir -p emulator-shots
             nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p com.sonare.app.debug -c android.intent.category.LAUNCHER 1
             sleep 30
             mkdir -p emulator-shots
             adb exec-out screencap -p > emulator-shots/emulator_00_home.png
