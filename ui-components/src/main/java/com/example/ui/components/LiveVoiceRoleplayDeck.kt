@@ -127,73 +127,25 @@ private fun LiveVoiceTranscriptSurface(
     liveController: GeminiLiveVoiceController,
     scenarioContextHint: String?
 ) {
-    // Lane J (3 Dec 2026 Berlin, Instinct): flat stage. One glowing orb, the speaker,
-    // one big line of text. No card, no persona slab, no bubbles.
-    val P = com.example.ui.ds.PaletteB
     val persona = liveController.activePersona
-    val level = (if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel)
-        .coerceIn(0f, 1f)
     val lastTurn = liveController.conversationTurns.lastOrNull()
-    val bigLine = when {
-        liveController.livePartnerTranscript.isNotBlank() -> liveController.livePartnerTranscript
-        liveController.liveUserTranscript.isNotBlank() -> liveController.liveUserTranscript
-        lastTurn != null -> lastTurn.textDe
-        else -> scenarioContextHint ?: persona.scenarioHookDe
-    }
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Text(
-            text = "${persona.speakerName} \u00B7 ${persona.roleDe}".uppercase(),
-            style = com.example.ui.ds.DaylightLabel,
-            color = P.TextSecondary.copy(alpha = 0.7f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Box(
-            modifier = Modifier.size(200.dp).testTag("live_orb"),
-            contentAlignment = Alignment.Center
-        ) {
-            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                val k = 1f + 0.18f * level + if (isLive) 0.04f else 0f
-                val r = size.minDimension / 2f * k.coerceAtMost(1.2f)
-                drawCircle(
-                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                        0f to P.GlowLavender.copy(alpha = 0.95f),
-                        0.38f to P.AccentViolet.copy(alpha = 0.42f),
-                        0.70f to P.AccentBlue.copy(alpha = 0.14f),
-                        1f to androidx.compose.ui.graphics.Color.Transparent,
-                        center = center,
-                        radius = r
-                    ),
-                    radius = r,
-                    center = center
-                )
-            }
-        }
-        Text(
-            text = when {
-                liveController.isPartnerSpeaking -> "Partner spricht"
-                liveController.isUserSpeaking -> "Du sprichst"
-                isLive -> "Bereit"
-                else -> "Tippe Start"
-            },
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = com.example.ui.ds.DaylightLabel,
-            color = P.AccentVioletLight
-        )
-        Text(
-            text = bigLine,
-            style = com.example.ui.ds.daylightSerif(24.sp),
-            color = P.TextPrimary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            maxLines = 4,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
-        )
-    }
+    LiveOrbStage(
+        caption = "${persona.speakerName} \u00B7 ${persona.roleDe}",
+        status = when {
+            liveController.isPartnerSpeaking -> "Partner spricht"
+            liveController.isUserSpeaking -> "Du sprichst"
+            isLive -> "Bereit"
+            else -> "Tippe Start"
+        },
+        bigLine = when {
+            liveController.livePartnerTranscript.isNotBlank() -> liveController.livePartnerTranscript
+            liveController.liveUserTranscript.isNotBlank() -> liveController.liveUserTranscript
+            lastTurn != null -> lastTurn.textDe
+            else -> scenarioContextHint ?: persona.scenarioHookDe
+        },
+        level = (if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel),
+        isLive = isLive
+    )
 }
 
 @Composable
@@ -573,5 +525,68 @@ fun LiveVoiceRoleplayDeck(
                 )
             }
         }
+    }
+}
+
+/** Lane J (3 Dec 2026 Berlin, Instinct): flat Sprechen stage. Orb, caption, status, one big line. */
+@Composable
+fun LiveOrbStage(
+    caption: String,
+    status: String,
+    bigLine: String,
+    level: Float,
+    isLive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val P = com.example.ui.ds.PaletteB
+    val lv = level.coerceIn(0f, 1f)
+    Column(
+        modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(
+            text = caption.uppercase(),
+            style = com.example.ui.ds.DaylightLabel,
+            color = P.TextSecondary.copy(alpha = 0.7f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Box(
+            modifier = Modifier.size(200.dp).testTag("live_orb"),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                val k = 1f + 0.18f * lv + if (isLive) 0.04f else 0f
+                val r = size.minDimension / 2f * k.coerceAtMost(1.2f)
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        0f to P.GlowLavender.copy(alpha = 0.95f),
+                        0.38f to P.AccentViolet.copy(alpha = 0.42f),
+                        0.70f to P.AccentBlue.copy(alpha = 0.14f),
+                        1f to androidx.compose.ui.graphics.Color.Transparent,
+                        center = center,
+                        radius = r
+                    ),
+                    radius = r,
+                    center = center
+                )
+            }
+        }
+        Text(
+            text = status,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = com.example.ui.ds.DaylightLabel,
+            color = P.AccentVioletLight
+        )
+        Text(
+            text = bigLine,
+            style = com.example.ui.ds.daylightSerif(24.sp),
+            color = P.TextPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+        )
     }
 }
