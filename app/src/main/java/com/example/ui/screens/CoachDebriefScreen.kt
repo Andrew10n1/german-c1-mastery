@@ -159,7 +159,8 @@ fun CoachDebriefScreen(
             val stats = buildList {
                 if (elapsed != null) add(if (planned != null && planned > 0) "$elapsed/$planned Min" else "$elapsed Min")
                 if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal Schritte" else "$stepsDone Schritte")
-                if (best != null) add("Bestwert ${best.value} %")
+                // The ember bar right below names the best skill, so "86 %" needs no label.
+                if (best != null) add("${best.value} %")
             }.joinToString(" · ")
             Row(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
@@ -174,7 +175,7 @@ fun CoachDebriefScreen(
                 ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ink) }
                 Text(
                     "Session geschafft",
-                    style = com.example.ui.ds.daylightSerif(18.sp, italic = true),
+                    style = com.example.ui.ds.daylightSerif(16.sp, italic = true),
                     color = ivory,
                     maxLines = 1,
                     modifier = Modifier.testTag("debrief_title")
@@ -185,7 +186,8 @@ fun CoachDebriefScreen(
                     style = MaterialTheme.typography.labelMedium,
                     color = ivory.copy(alpha = 0.75f),
                     maxLines = 1,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.End
                 )
             }
         }
