@@ -208,6 +208,50 @@ is recorded in the code comment at that line, not as a licence claim.
 | `photo_disc_quedlinburg.jpg` | https://commons.wikimedia.org/wiki/File:19720423191NR_Quedlinburg_Altstadth%C3%A4user.jpg | Jörg Blobelt | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Jörg Blobelt · CC BY-SA 4.0` |
 | `photo_disc_berlin.jpg` | https://commons.wikimedia.org/wiki/File:Berlin-Kreuzberg,_de_K%C3%B6thener_Br%C3%BCcke_IMG_5846_2024-09-08_11.16.jpg | Michielverbeek | CC BY 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Michielverbeek · CC BY 4.0` |
 
+### 1b. City-pool and hero photographs from Wikimedia Commons (3 Dec 2026, lane N)
+
+Andrew's steering (3 Dec 2026, relayed via main agent): Stuttgart and Esslingen
+lead the city pool, Munich/Dortmund/Cologne extend it; every new photo is
+Pexels or Wikimedia Commons with its licence recorded here. Stuttgart
+(`photo_heute_stuttgart.jpg`) and Munich (`photo_speak_munich.jpg`) already
+ship (§1a). Ten new picks, each visually checked against its 800px preview
+(no photograph shows a person), licence field read live from the Commons API
+on 3 Dec 2026. Source page: `https://commons.wikimedia.org/wiki/File:<name>`,
+pageid given for each.
+
+| File | Replaces / role | Source (Commons file) | pageid | Photographer | Licence | In-app credit |
+|---|---|---|---|---|---|---|
+| `daylight_esslingen.webp` (ui-components, 1600w rendition) | New city-pool entry `DaylightPlaces.esslingen` | Esslingen a.N. - Altstadt - Altes Rathaus - nördlicher Giebel mit Abendsonne.jpg | 94617501 | Roman Eisele | CC BY-SA 4.0 | `Foto: Roman Eisele · CC BY-SA 4.0` |
+| `daylight_dortmund.webp` (ui-components, band crop of the 3840px rendition) | New city-pool entry `DaylightPlaces.dortmund` | Dortmund City Panorama.jpg | 78135075 | DerMische | CC BY-SA 4.0 | `Foto: DerMische · CC BY-SA 4.0` |
+| `daylight_koeln.webp` (ui-components, 1600w rendition) | New city-pool entry `DaylightPlaces.koeln` | Kölner Dom, Hohenzollernbrücke, Rhein in Köln - Luftaufnahme-0255.jpg | 97769841 | Raimond Spekking | CC BY-SA 4.0 | `Foto: Raimond Spekking · CC BY-SA 4.0` |
+| `img_reader_hero_legal.jpg` (ui-components, 1280w rendition) | Replaces the UNVERIFIED §1 legal hero binary, same resource name | Bundesverwaltungsgericht 3, Leipzig.jpg | 25767598 | Florian Koppe | CC BY-SA 3.0 | `Foto: Florian Koppe · CC BY-SA 3.0` |
+| `img_reader_hero_politics.jpg` (ui-components, 1280w rendition) | Replaces the UNVERIFIED §1 politics hero binary, same resource name | Reichstagsgebäude.berlin.nacht.JPG | 5807647 | De-okin | CC BY-SA 3.0 | `Foto: De-okin · CC BY-SA 3.0` |
+| `img_reader_hero_environment.jpg` (ui-components, 1280w rendition) | Replaces the UNVERIFIED §1 environment hero binary, same resource name | Hamburg, HafenCity, Elbphilharmonie -- 2016 -- 3062.jpg | 49626606 | Dietmar Rabich | CC BY-SA 4.0 | `Foto: Dietmar Rabich · CC BY-SA 4.0` |
+| `topic_technologie.jpg` (ui-components, 960w rendition) | Replaces the UNVERIFIED §2 topic binary, same resource name | Macro circuit board.JPG | 44973060 | Ingo Dierking | CC BY-SA 4.0 | `Foto: Ingo Dierking · CC BY-SA 4.0` |
+| `topic_gesellschaft.jpg` (ui-components, 960w rendition) | Replaces the UNVERIFIED §2 topic binary, same resource name | Innen Stadtbibliothek Stuttgart 02.jpg | 179368640 | Pablodbds | CC0 1.0 | no credit required (CC0) |
+| `topic_sport.jpg` (ui-components, 960w rendition) | Replaces the UNVERIFIED §2 topic binary, same resource name | Olympiastadion Innenraum.jpg | 15393531 | MrEnglish | CC BY-SA 3.0 | `Foto: MrEnglish · CC BY-SA 3.0` |
+| `ctx_hero_studio.jpg` (core-model, 1376x768 crop) | Replaces the ctx_hero_studio binary, same resource name | Neumann U87 Condenser Microphone - Studio A, In Your Ear Studios.jpg | 38089492 | Will Fisher | CC BY-SA 2.0 | `Foto: Will Fisher · CC BY-SA 2.0` |
+
+Optional pick skipped: `rp_psychology_07` (PSYCHOLOGY_SOCIETY) — no clean
+people-free photograph fit the attention-economy piece; the honest no-photo
+fallback stays. `img_reader_hero_psychology.jpg` and
+`img_reader_hero_business.jpg` keep their old UNVERIFIED binaries.
+
+Wiring note (3 Dec 2026): the resource names did not change, so code
+references stay valid. What lane I still wires: `LICENSED_SCENE_PHOTOS`
+entries for `rp_legal_02`, `rp_policy_04`, `rp_environment_08` with the
+credit strings above, credit lines on the topic interest cards (the §2 gap:
+`DsTopicInterestCard.kt` renders no credit, and the new Technologie/Sport
+photos are CC BY-SA, so the credit is a licence requirement, not polish),
+and a credit line wherever `ctx_hero_studio` renders. The CC BY-SA 2.0/3.0
+licences also require a licence link; the §1a entries set the precedent of
+naming the licence in the credit line, and this file carries the source URLs.
+
+Wired (3 Dec 2026, lane I): `LICENSED_SCENE_PHOTOS` has rp_legal_02, rp_policy_04 and
+rp_environment_08 with the credit strings above; `DsTopicInterestCard` shows a credit line per
+topic (Technologie, Sport and Umwelt carry CC BY-SA); the Sprechen scenario cards show the
+`ctx_hero_studio` credit.
+
 ## 2. Other bundled photographs described as Pixabay-sourced — UNVERIFIED, no photographer recorded
 
 `app/src/main/res/drawable-nodpi/topic_*.jpg`, used by the interest cards

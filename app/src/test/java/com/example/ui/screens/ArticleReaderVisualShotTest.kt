@@ -69,7 +69,7 @@ class ArticleReaderVisualShotTest : BeatShotTestBase() {
         )
         compose.onNodeWithTag("article_masthead").assertExists()
         // 2 Dec 2026 (reader redesign): the credit renders as "· Foto: ...".
-        compose.onNodeWithText("Foto: Pexels · Pixabay", substring = true).assertExists()
+        compose.onNodeWithText("Foto: Dietmar Rabich · CC BY-SA 4.0", substring = true).assertExists()
         shot("article_reader_editorial_390")
     }
 

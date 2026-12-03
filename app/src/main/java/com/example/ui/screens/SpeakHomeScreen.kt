@@ -182,20 +182,15 @@ fun SpeakHomeScreen(
                 .height(168.dp)
                 .clip(RoundedCornerShape(20.dp))
         ) {
-            // Lane N: no stock photo. A navy field with one violet glow; the headline is the image.
+            // City photo with the shared palette B scrim (same as Bibliothek and Profil).
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.35f, Modifier.fillMaxSize())
+            // Left scrim: keeps the white serif title readable on the bright photo.
             Box(
-                modifier = Modifier.fillMaxSize().background(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                        listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgBase)
-                    )
-                )
-            )
-            Box(
-                modifier = Modifier.fillMaxSize().background(
-                    androidx.compose.ui.graphics.Brush.radialGradient(
-                        colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f), androidx.compose.ui.graphics.Color.Transparent),
-                        center = androidx.compose.ui.geometry.Offset(900f, 60f),
-                        radius = 700f
+                modifier = Modifier.matchParentSize().background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f),
+                        0.6f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
+                        1f to androidx.compose.ui.graphics.Color.Transparent
                     )
                 )
             )
@@ -392,6 +387,15 @@ fun SpeakHomeScreen(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().height(96.dp)
                     )
+                    // 3 Dec 2026 (lane I): ctx_hero_studio is CC BY-SA 2.0 (credits.md 1b), credit must show.
+                    if (scenario.contextTrack.artworkRes == com.example.domain.model.R.drawable.ctx_hero_studio) {
+                        Text(
+                            "Foto: Will Fisher · CC BY-SA 2.0",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.padding(start = 14.dp, top = 6.dp).testTag("speak_credit_studio")
+                        )
+                    }
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
@@ -438,9 +442,10 @@ fun SpeakHomeScreen(
                         )
                         Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
-                    DsGhostAction(
+                    com.example.ui.ds.DsButton(
                         text = if (expandedScenarioId == scenario.id) "Weniger" else "Musterantwort",
-                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
+                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id },
+                        tone = com.example.ui.ds.DsButtonTone.Secondary
                     )
                     }
                 }
@@ -506,13 +511,14 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_mediation_spoken_${med.id}")
                             )
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = "Bewerten",
                                 onClick = {
                                     mediationFeedbacks = mediationFeedbacks + (med.id to
                                         com.example.domain.engine.MediationPracticeEngine.evaluate(med, draft))
                                     mediationEvaluated = mediationEvaluated + (med.id to draft)
-                                }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary
                             )
                         }
                         mediationFeedback?.let { fb ->
@@ -570,13 +576,14 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_quickreply_spoken_${drill.id}")
                             )
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = "Antwort prüfen",
                                 onClick = {
                                     drillCoverages = drillCoverages + (drill.id to
                                         com.example.domain.engine.SimulationEngine.checkQuickReply(drill, draft))
                                     drillEvaluated = drillEvaluated + (drill.id to draft)
-                                }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary
                             )
                         }
                         drillCoverage?.let { cov ->

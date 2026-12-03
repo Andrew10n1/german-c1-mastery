@@ -1617,49 +1617,49 @@ private fun DrawerLesenSection(
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
-                        DsGhostAction(
+                        com.example.ui.ds.DsChip(
                             text = if (bookmarked) "★ Gespeichert" else "☆ Merken",
+                            selected = bookmarked,
                             onClick = onBookmarkToggle,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_bookmark_btn"
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            tag = "article_bookmark_btn"
                         )
-                        DsGhostAction(
+                        com.example.ui.ds.DsChip(
                             text = if (showNotes) "Notizen aus" else "Notizen",
+                            selected = showNotes,
                             onClick = onToggleNotes,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp),
-                            testTag = "article_notes_btn"
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            tag = "article_notes_btn"
                         )
                     }
-                    DsGhostAction(
-                        text = if (immersive) "Immersiv aus" else "Immersiv",
-                        onClick = {
-                            // Immersion hides the header, so the drawer closes
-                            // with it — one tap, one mode, no stranded panel.
-                            onClose()
-                            onToggleImmersive()
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        testTag = "article_immersive_btn"
-                    )
-                    // Paper mode: light reading for the article only. Unlike
-                    // immersion it hides nothing, so the drawer stays open —
-                    // the page turns paper in front of the reader.
-                    DsGhostAction(
-                        text = if (paperMode) "Papier aus" else "Papier",
-                        onClick = onTogglePaperMode,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp),
-                        testTag = "article_paper_mode_btn"
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        com.example.ui.ds.DsChip(
+                            text = if (immersive) "Immersiv aus" else "Immersiv",
+                            selected = immersive,
+                            onClick = {
+                                // Immersion hides the header, so the drawer closes
+                                // with it: one tap, one mode, no stranded panel.
+                                onClose()
+                                onToggleImmersive()
+                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            tag = "article_immersive_btn"
+                        )
+                        // Paper mode: light reading for the article only. It hides
+                        // nothing, so the drawer stays open.
+                        com.example.ui.ds.DsChip(
+                            text = if (paperMode) "Papier aus" else "Papier",
+                            selected = paperMode,
+                            onClick = onTogglePaperMode,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                            tag = "article_paper_mode_btn"
+                        )
+                    }
 }
 
 @Composable
@@ -1723,6 +1723,11 @@ internal fun ArticleContextDrawer(
                     .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.94f))
                     .testTag("article_context_drawer")
             ) {
+                MastheadPhoto(
+                    com.example.R.drawable.photo_heute_stuttgart,
+                    0.5f,
+                    Modifier.fillMaxWidth().height(180.dp)
+                )
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

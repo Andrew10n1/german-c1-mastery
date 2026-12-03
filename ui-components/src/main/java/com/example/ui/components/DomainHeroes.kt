@@ -51,13 +51,13 @@ data class DomainHero(val resId: Int, val credit: String)
 
 val DOMAIN_HEROES: Map<String, DomainHero> = mapOf(
     "ACADEMIC_RESEARCH" to DomainHero(R.drawable.img_reader_hero_academic, "Foto: Falkenpost · Pixabay"),
-    "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Tama66 · Pixabay"),
+    "LEGAL_ADMINISTRATIVE" to DomainHero(R.drawable.img_reader_hero_legal, "Foto: Florian Koppe · CC BY-SA 3.0"),
     "BUSINESS_CORPORATE" to DomainHero(R.drawable.daylight_berlin, "Foto: Pexels"),
-    "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: Kookay · Pixabay"),
+    "POLITICS_SOCIETY" to DomainHero(R.drawable.img_reader_hero_politics, "Foto: De-okin · CC BY-SA 3.0"),
     "CULTURE_ARTS" to DomainHero(R.drawable.img_reader_hero_culture, "Foto: onkelglocke · Pixabay"),
     "SCIENCE_TECHNOLOGY" to DomainHero(R.drawable.daylight_rothenburg_gasse, "Foto: Pexels"),
     "PSYCHOLOGY_SOCIETY" to DomainHero(R.drawable.daylight_heidelberg, "Foto: Pexels"),
-    "ENVIRONMENT_URBAN" to DomainHero(R.drawable.img_reader_hero_environment, "Foto: Pexels · Pixabay")
+    "ENVIRONMENT_URBAN" to DomainHero(R.drawable.img_reader_hero_environment, "Foto: Dietmar Rabich · CC BY-SA 4.0")
 )
 
 fun domainHero(domain: String?): DomainHero? = domain?.let { DOMAIN_HEROES[it] }
