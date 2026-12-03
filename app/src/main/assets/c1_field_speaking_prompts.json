@@ -50,6 +50,298 @@
         "Technologie",
         "Wirtschaft"
       ]
+    },
+    {
+      "id": "fsp_auto_03",
+      "title": "Zusammenhang vorsichtig vermuten",
+      "targetSentence": "Es spricht einiges dafür, dass der erhöhte Verschleiß mit der geänderten Beschichtung zusammenhängt; gesichert ist das aber erst, wenn die Gegenprobe aus dem Labor vorliegt.",
+      "targetSentenceInformell": "Es sieht stark danach aus, dass der hohe Verschleiß an der neuen Beschichtung liegt; sicher wissen wir es aber erst, wenn die Gegenprobe aus dem Labor da ist.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Eine Vermutung äußern, ohne sie als Tatsache zu verkaufen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Beschichtung",
+          "ipa": "bəˈʃɪçtʊŋ",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Nach i klingt das ch hell wie in ‚ich‘, nicht dunkel wie in ‚Buch‘."
+        }
+      ],
+      "practiceInstructionDe": "Langsam sprechen, dann flüssiger; danach Verschleiß und Beschichtung durch eigene Wörter ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_04",
+      "title": "Verantwortung klar zuweisen",
+      "targetSentence": "Die Entscheidung für den Termin liegt beim Projektleiter; ich kann die technischen Konsequenzen darlegen, die Terminfreigabe selbst kann ich nicht erteilen.",
+      "targetSentenceInformell": "Über den Termin entscheidet der Projektleiter; ich kann dir sagen, was das technisch bedeutet, aber freigeben kann ich ihn nicht.",
+      "category": "PRAGMATIK_ABGRENZUNG",
+      "contextBrief": "Die eigenen Zuständigkeit von der anderer abgrenzen, ohne auszuweichen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Konsequenzen",
+          "ipa": "kɔnzəˈkvɛntsən",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚quen‘; das erste e ist kurz und unbetont."
+        }
+      ],
+      "practiceInstructionDe": "Zuerst in Ruhe, dann zügiger; am Ende Projektleiter und Terminfreigabe durch passende eigene Rollen ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_05",
+      "title": "Bedingung im Konjunktiv formulieren",
+      "targetSentence": "Hätten wir den Fehler früher erkannt, wäre die Nacharbeit in der laufenden Serie geblieben; so müssen wir mit einem Rückruf im Feld rechnen.",
+      "targetSentenceInformell": "Hätten wir den Fehler früher gemerkt, hätten wir das noch in der Serie nacharbeiten können; so wird es wohl auf einen Rückruf hinauslaufen.",
+      "category": "KONJUNKTIV_IRREALIS",
+      "contextBrief": "Über eine verpasste Möglichkeit sprechen, ohne Vorwurf.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Rückruf",
+          "ipa": "ˈʁʏkˌʁuːf",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r wird hinten im Rachen gerollt oder gerieben, nicht mit der Zungenspitze."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Gesprächstempo; danach Fehler und Rückruf austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_06",
+      "title": "Ergebnis passivisch darstellen",
+      "targetSentence": "Nach der Prüfung wurden die betroffenen Chargen gesperrt; bis zur Freigabe wird der Versand gestoppt.",
+      "targetSentenceInformell": "Nach der Prüfung sind die betroffenen Chargen gesperrt worden; bis zur Freigabe geht nichts mehr raus.",
+      "category": "PASSIV_VARIANTEN",
+      "contextBrief": "Vorgänge beschreiben, ohne einen Handelnden zu benennen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Chargen",
+          "ipa": "ˈʃaʁɡn̩",
+          "focusArea": "Fremdwort-Aussprache",
+          "tipDe": "Ch am Wortanfang klingt hier wie sch, nicht wie das deutsche ch."
+        }
+      ],
+      "practiceInstructionDe": "Erst langsam, dann flüssiger; danach Chargen und Versand durch andere Fachwörter ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_07",
+      "title": "Empfehlung mit Begründung",
+      "targetSentence": "Ich empfehle, die Freigabe zu verschieben, weil die Messwerte noch zu stark streuen; eine Entscheidung auf dieser Datenlage wäre fahrlässig.",
+      "targetSentenceInformell": "Ich würde die Freigabe verschieben, weil die Messwerte noch zu sehr auseinandergehen; auf der Basis zu entscheiden wäre fahrlässig.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Eine Empfehlung aussprechen und sie sachlich begründen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "streuen",
+          "ipa": "ˈʃtʁɔɪ̯ən",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "str wird wie schtr gesprochen: ein Laut, nicht zwei."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann schneller; danach Freigabe und Messwerte austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_08",
+      "title": "Zugeständnis und Gegenargument",
+      "targetSentence": "Zwar ist die Umbauzeit spürbar, doch ohne die Nachrüstung riskieren wir Stillstände, die uns weit teurer zu stehen kämen.",
+      "targetSentenceInformell": "Klar, der Umbau kostet Zeit, aber ohne die Nachrüstung riskieren wir Stillstände, die uns viel teurer kommen würden.",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
+      "contextBrief": "Ein Zugeständnis machen und trotzdem am Standpunkt bleiben.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Stillstände",
+          "ipa": "ˈʃtɪlˌʃtɛndə",
+          "focusArea": "Doppeltes sch",
+          "tipDe": "Beide st werden zu scht; das Wort enthält die Verbindung zweimal."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann flüssiger; danach Umbau und Nachrüstung austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_09",
+      "title": "Folgerung aus Daten ziehen",
+      "targetSentence": "Aus den Werten der letzten drei Messreihen lässt sich schließen, dass das Problem temperaturabhängig ist; unter zwanzig Grad tritt es praktisch nicht auf.",
+      "targetSentenceInformell": "Aus den Werten der letzten drei Messreihen kann man schließen, dass das Problem von der Temperatur abhängt; unter zwanzig Grad tritt es praktisch nie auf.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Eine Schlussfolgerung aus Messdaten formulieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "temperaturabhängig",
+          "ipa": "tɛmpəʁaˈtuːɐ̯ʔapˌhɛŋɪç",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor ab setzt man einen kleinen Stoß; die Wortteile laufen nicht ineinander."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Präsentationstempo; danach Temperatur und Grenzwert austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_10",
+      "title": "Nominalstil in der Dokumentation",
+      "targetSentence": "Die Einführung der neuen Prüfroutine führte zu einer deutlichen Verringerung der Durchlaufzeiten und einer spürbaren Entlastung der Endkontrolle.",
+      "targetSentenceInformell": "Mit der neuen Prüfroutine wurden die Durchlaufzeiten deutlich kürzer, und die Endkontrolle wurde spürbar entlastet.",
+      "category": "GRAMMATIK_NOMINALSTIL",
+      "contextBrief": "Einen Satz im nominalen Stil formulieren, wie in Berichten üblich.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Durchlaufzeiten",
+          "ipa": "ˈdʊɐ̯çˌlaʊfˌtsaɪ̯tn̩",
+          "focusArea": "Ich-Laut im Kompositum",
+          "tipDe": "In durch steckt der helle Ich-Laut; das Wort sonst ruhig in Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Den langen Satz in Sinnabschnitten sprechen, dann am Stück; danach Prüfroutine und Endkontrolle austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_11",
+      "title": "Kritik höflich vorbringen",
+      "targetSentence": "Ich möchte anmerken, dass die Protokolle der letzten Woche an einigen Stellen unvollständig waren; für die Freigabe brauchen wir die lückenlose Dokumentation.",
+      "targetSentenceInformell": "Ich muss mal anmerken, dass die Protokolle letzte Woche stellenweise unvollständig waren; für die Freigabe brauchen wir alles lückenlos.",
+      "category": "PRAGMATIK_KRITIK",
+      "contextBrief": "Kritik an der Arbeit anderer sachlich und höflich formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "unvollständig",
+          "ipa": "ˈʊnfɔlˌʃtɛndɪç",
+          "focusArea": "Vorsilbe un-",
+          "tipDe": "un wird betont und klar gesprochen; danach folgt das st als scht."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann freundlich bestimmt; danach Protokolle und Freigabe austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_12",
+      "title": "Prioritäten begründen",
+      "targetSentence": "An oberster Stelle steht für mich die Sicherheit der Anlage; erst wenn die Schutzfunktionen nachweislich greifen, kommen die Optimierungen an die Reihe.",
+      "targetSentenceInformell": "An erster Stelle steht für mich die Sicherheit der Anlage; erst wenn die Schutzfunktionen nachweislich funktionieren, sind die Optimierungen dran.",
+      "category": "REDEMITTEL_PRIORISIERUNG",
+      "contextBrief": "Eine Reihenfolge von Aufgaben festlegen und begründen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Schutzfunktionen",
+          "ipa": "ˈʃʊtsfʊŋkˌtsjoːnən",
+          "focusArea": "Kompositum",
+          "tipDe": "In Teilen sprechen: Schutz-funk-tionen; das ts sauber verbinden."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Anlage und Optimierungen austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_auto_13",
+      "title": "Erklärung für Laien",
+      "targetSentence": "Vereinfacht gesagt funktioniert die Steuerung wie ein aufmerksamer Beifahrer: Sie erkennt Abweichungen früh, warnt und greift ein, bevor ein Schaden entsteht.",
+      "targetSentenceInformell": "Einfach gesagt ist die Steuerung wie ein aufmerksamer Beifahrer: Sie merkt früh, wenn was nicht stimmt, warnt und greift ein, bevor was kaputtgeht.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Einen technischen Vorgang ohne Fachsprache erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Steuerung",
+          "ipa": "ˈʃtɔɪ̯əʁʊŋ",
+          "focusArea": "Diphthong",
+          "tipDe": "eu wird als geschlossenes oi gesprochen, nicht als zwei getrennte Laute."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und anschaulich, dann natürlicher; danach Steuerung und Motor austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_14",
+      "title": "Rückfrage präzisieren",
+      "targetSentence": "Wenn ich Sie richtig verstehe, geht es Ihnen vor allem um die Auswirkungen auf die Garantie; lassen Sie mich genau dazu Stellung nehmen.",
+      "targetSentenceInformell": "Wenn ich dich richtig verstehe, geht es dir vor allem um die Garantie; lass mich genau dazu was sagen.",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine Rückfrage nachfassen, um sie gezielt zu beantworten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Auswirkungen",
+          "ipa": "ˈaʊsˌvɪɐ̯kʊŋən",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r in wir wird im Rachen gebildet; das Wort ruhig in Teilen üben."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann im Gesprächston; danach Garantie durch ein anderes Thema ersetzen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_auto_15",
+      "title": "Standpunkt zusammenfassen",
+      "targetSentence": "Zusammenfassend lässt sich sagen: Die Datenlage reicht für eine Teilantwort, für die endgültige Ursache brauchen wir die Auswertung der nächsten Messreihe.",
+      "targetSentenceInformell": "Um es kurz zu machen: Für eine Teilantwort reichen die Daten, aber für die endgültige Ursache brauchen wir die nächste Messreihe.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Eine Diskussion mit einer klaren Zusammenfassung schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Messreihe",
+          "ipa": "ˈmɛsˌʁaɪ̯ə",
+          "focusArea": "Wortfolge",
+          "tipDe": "Nach Mess folgt Reihe mit uvularem r; das Wort in zwei Teilen sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann als Abschluss einer Präsentation; danach Messreihe und Ursache austauschen.",
+      "tags": [
+        "ENGINEERING_AUTOMOTIVE",
+        "Wissenschaft",
+        "Technologie"
+      ]
     }
   ]
 }
