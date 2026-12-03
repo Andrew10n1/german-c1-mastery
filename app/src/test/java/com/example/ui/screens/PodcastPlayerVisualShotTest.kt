@@ -69,7 +69,7 @@ class PodcastPlayerVisualShotTest {
         }
     }
 
-    private fun render(width: Int, name: String) {
+    private fun render(width: Int, name: String, withTranscript: Boolean = false) {
         if (System.getenv("BEAT_SCREENSHOTS") == null) return
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -99,8 +99,17 @@ class PodcastPlayerVisualShotTest {
                         audioController = controller,
                         onWordTapped = { _, _, _, _ -> },
                         episodeOverride = episode,
-                        showTranscript = false,
-                        showWorkflowControls = false
+                        showTranscript = withTranscript,
+                        showWorkflowControls = false,
+                        transcriptOverride = if (withTranscript) com.example.audio.PublishedTranscript(
+                            sourceUrl = "https://example.org/podcast-shot",
+                            cues = listOf(
+                                com.example.audio.PublishedTranscriptCue("Heute sprechen wir darüber, wie Forschung den Körper versteht.", 0L, 4_000L),
+                                com.example.audio.PublishedTranscriptCue("Zunächst geht es um die Frage, was Gesundheit eigentlich bedeutet.", 4_000L, 9_000L),
+                                com.example.audio.PublishedTranscriptCue("Viele Studien zeigen, dass Schlaf und Bewegung zusammenhängen.", 9_000L, 14_000L),
+                                com.example.audio.PublishedTranscriptCue("Daraus ergibt sich eine neue Sicht auf Vorsorge.", 14_000L, 19_000L)
+                            )
+                        ) else null
                     )
                 }
             }
@@ -126,5 +135,8 @@ class PodcastPlayerVisualShotTest {
     @Test
     @Config(sdk = [35], qualifiers = "w840dp-h1000dp-xxhdpi")
     fun podcastPlayerAt840() = render(840, "podcast_player_editorial")
-}
 
+    @Test
+    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    fun podcastPlayerWithTranscriptAt390() = render(390, "podcast_player_transcript", withTranscript = true)
+}
