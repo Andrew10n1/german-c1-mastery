@@ -71,8 +71,9 @@ class ExamStageShotTest : BeatShotTestBase() {
     @Test
     fun phoneStageEmpty() {
         home(emptyList())
-        // Merge of PR #8 (2 Dec 2026): renamed to "Geschichte entdecken".
-        compose.onNodeWithText("Geschichte entdecken").assertExists()
+        // 3 Dec 2026 empty-queue redesign (owner decision): the action is
+        // now "Jetzt entdecken" on the new empty hero.
+        compose.onNodeWithText("Jetzt entdecken").assertExists()
         shot("exam_stage_phone_empty")
     }
 

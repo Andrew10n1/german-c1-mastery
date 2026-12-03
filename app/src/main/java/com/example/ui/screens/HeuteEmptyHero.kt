@@ -71,10 +71,13 @@ internal fun HeuteEmptyHero(
     val heroSize = with(density) {
         minOf(148.dp, (config.screenWidthDp * 0.375f).dp).toSp()
     }
-    // Viewport-capped height (cover rule); variant B yields room to the steps.
+    // Viewport-capped height (cover rule). Variant B shortens the hero only
+    // slightly: at 560dp the bottom cluster collided with the sun arc
+    // (first render), so B keeps enough height for arc + cluster and lets
+    // the steps strip live below the fold.
     val heroHeight = with(config) {
-        val cap = if (variant == HeuteEmptyVariant.A) 775.dp else 560.dp
-        minOf(cap, screenHeightDp.dp * if (variant == HeuteEmptyVariant.A) 0.96f else 0.72f)
+        val cap = if (variant == HeuteEmptyVariant.A) 775.dp else 680.dp
+        minOf(cap, screenHeightDp.dp * if (variant == HeuteEmptyVariant.A) 0.96f else 0.84f)
     }
 
     Column(modifier = modifier.fillMaxWidth()) {

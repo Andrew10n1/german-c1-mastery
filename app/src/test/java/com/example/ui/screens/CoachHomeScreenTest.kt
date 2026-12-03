@@ -71,10 +71,10 @@ class CoachHomeScreenTest {
         // to Studio (the dock navigates), so Heute no longer opens "speak" itself.
         compose.onNodeWithText("Sprechen").assertDoesNotExist()
         compose.onAllNodes(
-            // Merge of PR #8 (2 Dec 2026): "Jetzt eintauchen · N Min" with a
-            // lead beat, "Geschichte entdecken" without.
+            // 3 Dec 2026 empty-queue redesign (owner decision): "Jetzt
+            // eintauchen · N Min" with a lead beat, "Jetzt entdecken" without.
             androidx.compose.ui.test.hasText("Jetzt eintauchen", substring = true) or
-                androidx.compose.ui.test.hasText("Geschichte entdecken")
+                androidx.compose.ui.test.hasText("Jetzt entdecken")
         ).assertCountEquals(1)
         compose.runOnIdle { assertEquals(emptyList<String>(), openedRoutes) }
     }
