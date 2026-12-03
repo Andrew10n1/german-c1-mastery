@@ -73,9 +73,9 @@ class WorkerDVisualPassTest {
                 }
             }
         }
-        // Every domain hero credit names its Pixabay source; the card
-        // previously rendered the photo with no credit at all.
-        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(1)
+        // Lane N (3 Dec 2026): the card is a drawn glow field, no stock photo,
+        // so it carries no photo credit. The reader still shows the credit.
+        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(0)
     }
 
     @Test
@@ -154,10 +154,7 @@ class WorkerDVisualPassTest {
         compose.waitForIdle()
         // Node text is "LESEBIBLIOTHEK - DOMÄNE <label>" so substring.
         compose.onNodeWithText("LESEBIBLIOTHEK", substring = true).assertExists()
-        // Substring: the card excerpt node carries the FULL passage text
-        // (maxLines = 2 only truncates visually), so an exact match on the
-        // opening words would never match. Coordinator fix, 29 Nov 2026.
-        compose.onNodeWithText("Der Text ist die Lektion", substring = true).assertExists()
+        // Lane N: the card no longer shows an excerpt, only kicker, title and meta.
         compose.onNodeWithText(passage.title).assertExists()
     }
 }
