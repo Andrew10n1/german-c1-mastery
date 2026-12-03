@@ -150,7 +150,17 @@ class MainActivity : ComponentActivity() {
                     window.statusBarColor = canvasColor.toArgb()
                     window.navigationBarColor = canvasColor.toArgb()
                 }
-                CompositionLocalProvider(LocalVibePalette provides styledPalette) {
+                // App-wide text size (3 Dec 2026, Instinct): scales sp text on top of the system
+                // font scale; 1.0 = unchanged. Set in Profil, stored in the content datastore.
+                val appTextScale by rootViewModel.appTextScale.collectAsStateWithLifecycle()
+                val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+                val scaledDensity = remember(baseDensity, appTextScale) {
+                    androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale * appTextScale)
+                }
+                CompositionLocalProvider(
+                    LocalVibePalette provides styledPalette,
+                    androidx.compose.ui.platform.LocalDensity provides scaledDensity
+                ) {
                     GermanC1AppRoot(
                         viewModel = rootViewModel,
                         openDestination = openDestinationExtra,
