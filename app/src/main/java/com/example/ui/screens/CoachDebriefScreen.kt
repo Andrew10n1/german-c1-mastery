@@ -517,7 +517,10 @@ private fun PlanSteps(plan: List<CoachPlanItem>) {
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        "${index + 1}. ${item.headlineDe}",
+                        // 3 Dec 2026, Instinct (lane A): bank plan names may carry their
+                        // own enumeration ("2 Ausdrücke ..."); strip it so the row number
+                        // reads once (owner decision via Main, 3 Dec 2026).
+                        "${index + 1}. " + item.headlineDe.replace(Regex("^\\d+[.)]?\\s+"), ""),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                         color = palette.textPrimary
                     )
