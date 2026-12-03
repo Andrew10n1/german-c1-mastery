@@ -43,6 +43,8 @@ if not tap_first(xml, ['Jetzt eintauchen']):
     log.write('FAIL: start button not found\n'); sys.exit(0)
 time.sleep(14)
 last = ''
+covers = []   # Lane P: per-session cover signature (the "„Quelle/Thema“" line shown before Beginnen)
+tags = []     # Lane P: every "Tag N' / M'" value seen, in order
 CAND = ['Beginnen', 'Antwort prüfen', 'Prüfen', 'Überprüfen', 'Starten', 'Los geht', 'Weiter', 'Fertig', 'Abschließen',
         'Verstanden', 'Überspringen', 'Nächste', 'Zum Abschluss', 'Beenden']
 for i in range(1, 19):
@@ -58,6 +60,14 @@ for i in range(1, 19):
         shot('sess_%s_scrolled' % n)
         xml = dump('sess_%s_ui2' % n)
     last = texts
+    labs = [l for l, _, _ in nodes(xml)]
+    if 'Beginnen' in labs:
+        sig = next((l for l in labs if '\u201e' in l), ' | '.join(labs)[:120])
+        covers.append(sig[:160]); log.write('COVER %s: %s\n' % (n, sig[:160])); log.flush()
+    for l in labs:
+        m = re.match(r"Tag (\d+)' / (\d+)'", l)
+        if m:
+            tags.append(int(m.group(1))); log.write('TAGMIN step %s: %s\n' % (n, l)); break
     # Debrief/conclusion probe: on the completion screen wait for "Zeit wird berechnet" to go away.
     if 'Session geschafft' in ' '.join(l for l, _, _ in nodes(xml)) or 'Zeit wird berechnet' in texts:
         d0 = time.time(); done = False
@@ -83,3 +93,9 @@ for i in range(1, 19):
         if t2 and t2 != texts:
             changed = True; break
     log.write('step %s tap result: %s after %.0fs\n' % (n, 'UI changed' if changed else 'UI UNCHANGED (dead tap or frozen UI)', time.time() - t0)); log.flush()
+# Lane P second-session check (evidence only): did the lead beat and the day minutes change between sessions?
+log.write('SECOND SESSION CHECK: covers=%d distinct=%d | tag minutes seen=%s | lead %s | minutes %s\n' % (
+    len(covers), len(set(covers)), sorted(set(tags)),
+    'CHANGED' if len(set(covers)) > 1 else 'SAME (or only one session seen)',
+    'ADVANCED' if tags and max(tags) > min(tags) else 'STUCK'))
+log.flush()
