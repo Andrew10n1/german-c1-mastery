@@ -160,7 +160,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 26.dp, vertical = 14.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
-            DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "flashcards_back")
+            DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
         }
         Spacer(Modifier.height(8.dp))
         Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.testTag("flashcards_count"))
