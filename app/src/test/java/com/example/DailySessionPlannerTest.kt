@@ -72,7 +72,7 @@ class DailySessionPlannerTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun targetAboveSixtyMinutesIsRejected() {
-        DailySessionPlanner.phaseBudgets(SessionProfile.DEEP_45, SessionDuration.IMMERSION_60, 61)
+        DailySessionPlanner.phaseBudgets(SessionProfile.IMMERSION, SessionDuration.IMMERSION_60, 61)
     }
 
     @Test
