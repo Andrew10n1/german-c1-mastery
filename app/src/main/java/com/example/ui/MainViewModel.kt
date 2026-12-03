@@ -2331,6 +2331,16 @@ class MainViewModel internal constructor(
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
         C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios(personalisationProfile.value)
 
+    /** Heute "Szene des Tages" line for the field mix (3 Dec 2026, Instinct); empty without a field profile or bank. */
+    fun heuteScene(): String {
+        val profile = personalisationProfile.value
+        val bank = com.example.data.curriculum.FieldBankLoader.load(getApplication(), com.example.data.curriculum.FieldBankKind.SCENARIOS)
+        val item = com.example.data.curriculum.FieldBankLoader.dailyPick(bank, profile, todayEpochDay()) ?: return ""
+        val title = item.json.optString("title")
+        val field = item.fieldId?.let { com.example.data.resource.Fachgebiet.byId(it)?.shortDe }.orEmpty()
+        return if (title.isBlank()) "" else if (field.isBlank()) title else "$field  ·  $title"
+    }
+
     /** Sprechen personas for the learner's field mix (3 Dec 2026, Instinct); empty without a field profile. */
     fun fieldPersonas(): List<com.example.audio.FieldPersona> {
         val profile = personalisationProfile.value

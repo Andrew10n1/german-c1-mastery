@@ -514,6 +514,7 @@ fun GermanC1AppRoot(
                         val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
                             personalisationMix = personalisation.mixLabel(),
+                            personalisationScene = remember(personalisation) { viewModel.heuteScene() },
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,

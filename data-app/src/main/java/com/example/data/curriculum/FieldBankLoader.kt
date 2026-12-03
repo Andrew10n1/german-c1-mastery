@@ -95,4 +95,8 @@ object FieldBankLoader {
         }
         return out.values.toList()
     }
+
+    /** The scene for one day: the day's epoch number is the slot, so days rotate through the selected fields. */
+    fun dailyPick(items: List<FieldBankItem>, profile: PersonalisationProfile, epochDay: Long): FieldBankItem? =
+        pickForSlot(items, profile, Math.floorMod(epochDay, 100000L).toInt())
 }

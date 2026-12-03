@@ -62,6 +62,14 @@ class FieldBankLoaderTest {
         assertEquals(setOf("a", "c"), ids.toSet())
     }
 
+    @Test fun dailyPickRotatesAcrossDaysAndDiffersByProfile() {
+        val items = FieldBankLoader.parse(sample, FieldBankKind.SCENARIOS)
+        val days = (20000L until 20004L).map { FieldBankLoader.dailyPick(items, autoCoach, it)!!.id }.toSet()
+        assertEquals(setOf("a", "c"), days)
+        assertEquals("b", FieldBankLoader.dailyPick(items, lawIt, 20000L)!!.id)
+        assertNull(FieldBankLoader.dailyPick(items, PersonalisationProfile(), 20000L))
+    }
+
     @Test fun slotsRotateAcrossSelectedFields() {
         val items = FieldBankLoader.parse(sample, FieldBankKind.SCENARIOS)
         // 50/50 gives two slots per field: [A, A, C, C]
