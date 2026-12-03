@@ -66,8 +66,7 @@ internal fun VisualBeatTopBar(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(bottomStart = palette.visualStyle.stageRadiusDp.dp, bottomEnd = palette.visualStyle.stageRadiusDp.dp),
-        color = com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.97f),
-        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.14f))
+        color = androidx.compose.ui.graphics.Color.Transparent
     ) {
         Column(
             modifier = Modifier
@@ -112,8 +111,7 @@ internal fun VisualBeatTopBar(
 
                 Surface(
                     shape = DsShape.pill,
-                    color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f),
-                    border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f))
+                    color = androidx.compose.ui.graphics.Color.Transparent
                 ) {
                     Text(
                         text = "Tag ${controlState.minutesToday}' / ${controlState.dailyGoalMinutes}'",

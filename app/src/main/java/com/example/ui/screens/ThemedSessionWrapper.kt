@@ -358,7 +358,7 @@ private fun SessionHeader(
                     Text(
                         text = whyLabel,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.DaylightColors.Lesen
+                        color = com.example.ui.ds.DaylightColors.Ember
                     )
                 }
                 if (showWhyStep) {
