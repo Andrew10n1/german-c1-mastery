@@ -117,3 +117,27 @@ migration, minimal edits to other lanes' files.
 - Compiled/tested: chunk 7 GREEN (46981008554). Chunks 8–11 verified by the
   runs listed above; results recorded as they land.
 - Unverified: on-device behaviour (no emulator in this lane, per assignment).
+
+### Phase-2 CI ledger (3 Dec 2026, Instinct)
+
+All six features are wired (Fortschritt > Werkzeuge) and compile in CI. A fully
+green full-suite run on the branch tip has NOT been obtained yet.
+
+- Chunk 7 (e7c3cbd0): run 46981008554 GREEN.
+- Chunk 8 (fe75c17e): run 46982332648 (Maven 429 infra), 46989803143 and
+  46993100852 (shard 3: StudioAndBibliothekTest, WortSichtungenScreenTest
+  AppNotIdle). Shards 1+2 green in the last one.
+- Chunk 9: run 46982343844 (test bugs, fixed), 46986409382 (shard 1 429),
+  46995879678 (shards 2+3 green, shard 1 Gradle test timeout in
+  ArticleReaderInteractionTest).
+- Chunk 10: run 47002593729 (shards 1+2 green, shard 3 AppNotIdle on
+  ReviewForecastScreenTest).
+- Chunk 11 compile error (misplaced @Composable) fixed in d6dd79ff.
+- Tip runs: 46986418942 (shards 1+2 green, shard 3 AppNotIdle on
+  RegisterLeiterScreenTest), 47004755427 (shard 3 hung, cancelled),
+  47013653244 at 6ecac8cf (shard 2 green, shard 3 AppNotIdle on
+  RegisterLeiterScreenTest, shard 1 pending at time of writing).
+- 6ecac8cf: Lane H UI tests moved to createAndroidComposeRule<ComponentActivity>().
+- Open issue: Robolectric AppNotIdle (60 s) on Lane H screen tests in shard 3;
+  each such class passed in another run. Not resolved.
+- Temp CI refs lane-h-ci-chunk8/9/10 deleted.
