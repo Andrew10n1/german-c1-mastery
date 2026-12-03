@@ -386,8 +386,8 @@ private fun Dial(
                 Box(
                     Modifier.fillMaxSize().background(
                         Brush.radialGradient(
-                            0f to b.BgBase.copy(alpha = 0.72f),
-                            0.55f to b.BgBase.copy(alpha = 0.5f),
+                            0f to b.BgBase.copy(alpha = 0.88f),
+                            0.6f to b.BgBase.copy(alpha = 0.66f),
                             1f to Color.Transparent
                         )
                     )
@@ -412,7 +412,10 @@ private fun Dial(
                         ),
                         // Pale lavender on the dark pool (the violet on a bright photo was too weak).
                         color = if (on) b.GlowLavender else b.TextPrimary,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .background(b.BgBase.copy(alpha = 0.7f), RoundedCornerShape(50))
+                            .padding(horizontal = 12.dp, vertical = 5.dp)
                     )
                 }
             }
