@@ -172,7 +172,9 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         val optionMatcher = SemanticsMatcher("register-option prefix") {
             (it.config.getOrNull(SemanticsProperties.TestTag) ?: "").startsWith("register-option-")
         }
-        compose.onAllNodes(optionMatcher)[0].performClick()
+        // Semantics click, not performClick: the option row can sit outside the viewport,
+        // and touch injection fails on nodes without visible bounds under the frozen clock.
+        compose.onAllNodes(optionMatcher)[0].performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(700)
         compose.waitForIdle()
         compose.onNodeWithTag("register-next").assertExists()
