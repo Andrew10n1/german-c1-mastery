@@ -1,6 +1,8 @@
 # Navigation map and routes (2 Dec 2026, Instinct)
 
-Source: `app/src/main/java/com/example/NavigationRoutes.kt` and `MainActivity.kt` on branch `feat/editorial-local` (not merged to `main`; state of 2 Dec 2026, Berlin).
+Source: `app/src/main/java/com/example/NavigationRoutes.kt` and `MainActivity.kt` as of 2 Dec 2026 (Berlin) on branch `feat/editorial-local`.
+
+> **Correction (3 Dec 2026, Berlin, Instinct):** that branch is merged into `main` (`ffca04ec`); this map describes `main`. Routes added since: `flashcards` (Studio, Vokabelkarten), and six tool routes opened from Fortschritt: `fehler_journal`, `wort_sichtungen`, `diktat`, `register_leiter`, `srs_prognose`, `wochen_brief`. The `werkstatt` alias has no composable and no navigate caller; its removal is on `feat/lane-p-flow` (`f26a5163`), not yet on `main`. Wortschatz is planned to lead to `flashcards`. Current state: [CURRENT-STATE-2026-12-03](../CURRENT-STATE-2026-12-03.md).
 
 ## Dock
 Heute (`hub`), Entdecken (`explore`), Studio (`studio`), Bibliothek (`bibliothek`). Exactly four items.

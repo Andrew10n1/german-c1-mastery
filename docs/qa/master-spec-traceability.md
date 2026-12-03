@@ -2,6 +2,8 @@
 
 > **Update 2 Dec 2026 (Berlin), Instinct:** the reduced-motion feature (setting, `LocalReducedMotion`, all code paths and tests) was removed app-wide on the owner's directive. Mentions below are historical. See `docs/changes/2026-12-02-reduced-motion-removal.md`.
 
+> **Dated note (3 Dec 2026, Berlin, Instinct):** no row status was re-audited in this pass. Context changes since the 2 Dec recount: `feat/editorial-local` is on `main`; the six Werkzeuge (Fehler-Journal, Wort-Sichtungen, Diktat, Register-Leiter, SRS-Prognose, Wochen-Brief) and Vokabelkarten are on `main` and map to §14 (vocabulary), §24 (progress) and §41 (personalisation) as additional implemented features, with CI evidence in `docs/changes/2026-12-03-session-log.md`. Mascot removal (lanes E, F) affects §26 and §27 rows. The §05 and §47.1 text still says five hubs; the body rewrite belongs to the audit-fix lane. Current state: `docs/CURRENT-STATE-2026-12-03.md`.
+
 Requirement-level mapping of `docs/MASTER-SPEC.md` against the current code and its
 verification state. This is a bounded reconciliation, not a fresh end-to-end audit.
 Rows retain their evidence dates; unmentioned rows are not newly verified.

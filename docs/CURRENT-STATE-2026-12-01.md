@@ -5,6 +5,8 @@ type: status
 
 # Current product and implementation truth — 1 Dec 2026
 
+> **Superseded 3 Dec 2026 (Berlin, Instinct)** by [CURRENT-STATE-2026-12-03.md](CURRENT-STATE-2026-12-03.md). Note that CI is no longer red: it runs on 16 GB hosted runners and recent `main` heads are green. Everything below is the 1 Dec record.
+
 Supersedes [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md), which
 stays as the 30 Nov historical record. HEAD at writing: `addedf83`.
 

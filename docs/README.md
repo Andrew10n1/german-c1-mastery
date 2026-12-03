@@ -2,7 +2,14 @@
 
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
-## Current authoritative status (1 Dec 2026)
+## Current authoritative status (3 Dec 2026)
+
+- **[Current state, 3 Dec 2026](CURRENT-STATE-2026-12-03.md)**: what is on `main`, what is only on lane branches, how it was verified. Supersedes the 1 Dec snapshot below (3 Dec 2026, Instinct).
+- **[Open items, 3 Dec 2026](OPEN-ITEMS-2026-12-03.md)** and **[session log, 3 Dec 2026](changes/2026-12-03-session-log.md)**; [integration log](changes/2026-12-03-integration-log.md), [Lane L bug scan](changes/2026-12-03-lane-l-bug-scan.md), [foreign-key deferral](changes/2026-12-03-foreign-keys-deferred.md).
+- **[Design system (Tageslicht)](design/DAYLIGHT-DESIGN-SYSTEM.md)** and **[navigation map](ui/NAVIGATION-MAP.md)** describe `main` (headers corrected 3 Dec 2026).
+- The 30 Nov statement below that the app is "dark editorial with a warm paper reading surface" is historical; the redesign of 2 Dec replaced it with Tageslicht.
+
+## Authoritative status as of 1 Dec 2026 (historical)
 
 - **[Current product and implementation truth](CURRENT-STATE-2026-12-01.md)** is the current snapshot: the 1 Dec work order (overhaul directive, reference comparison, 46/46 authentic primary readings) is implemented and pushed, and none of it is build-verified. Read it before relying on older snapshots. [CURRENT-STATE-2026-11-30.md](CURRENT-STATE-2026-11-30.md) stays as the 30 Nov historical record.
 - **[Gradle build cache in CI](changes/2026-12-01-gradle-build-cache-ci.md)**: `--build-cache` is now explicit on every ci.yml gate invocation and `android-quality.yml` gained `setup-gradle` so its builds persist the cache too (1 Dec 2026, Instinct).
