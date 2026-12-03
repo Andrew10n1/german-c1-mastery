@@ -19,8 +19,12 @@ import org.robolectric.Shadows.shadowOf
  * reshuffle changed fork-mates. Same pattern as ExampleRobolectricTest's
  * viewModelJobs/awaitViewModelJobs: cancel the scope, pump the main looper
  * until the job completes, THEN close the database.
+ *
+ * 3 Dec 2026 (Instinct): timeout raised from 10 s to 60 s. On main CI run 47038119560 the
+ * 10 s check failed 4 tests in two shards on a loaded runner (same commit passed on
+ * another run), so the wait is a load flake, not a leak.
  */
-fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 10_000L) {
+fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 60_000L) {
     val job = checkNotNull(viewModel.viewModelScope.coroutineContext[Job])
     job.cancel()
     val mainLooper = shadowOf(Looper.getMainLooper())
