@@ -254,16 +254,17 @@ fun SessionPlayerScreen(
     // Only conclude a stint this composition has actually seen incomplete
     // first: a restored session starts completed and must not re-fire
     // onConcludeStint, while a stint completed live still concludes once.
-    var stintWasIncomplete by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
-        mutableStateOf(false)
-    }
-    var stintConclusionSent by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
-        mutableStateOf(false)
-    }
+    // Lane P (3 Dec 2026): these guards must be keyed on the day's queue ONLY.
+    // restoredCompletedBeatIds is recomputed from persisted progress on every
+    // NavHost recomposition, so keying on it rebuilt SessionController (already
+    // complete after the last beat) and reset a "was incomplete" flag to false:
+    // onConcludeStint never fired, minutes stayed 0 and the debrief stayed on
+    // "Zeit wird berechnet" forever. A stint that STARTS complete (restored after
+    // process death) is still never concluded again.
+    val stintStartedComplete = remember(queue) { session.isStintCompleted }
+    var stintConclusionSent by remember(queue) { mutableStateOf(false) }
     LaunchedEffect(session.isStintCompleted) {
-        if (!session.isStintCompleted) {
-            stintWasIncomplete = true
-        } else if (stintWasIncomplete && !stintConclusionSent) {
+        if (session.isStintCompleted && !stintStartedComplete && !stintConclusionSent) {
             stintConclusionSent = true
             onConcludeStint(
                 session.completedCount,
