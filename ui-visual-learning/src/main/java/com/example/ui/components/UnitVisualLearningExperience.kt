@@ -200,8 +200,7 @@ fun UnitVisualLearningExperience(
                     diagramType = deck.diagramType,
                     nodeCount = (deck.steps.lastOrNull()?.nodes?.size ?: 3).coerceAtLeast(2),
                     highlightIndex = 0,
-                    // 3 Dec 2026, Instinct (lane A): SCALE pan marks use PaletteB tokens, not ember gold.
-                    accent = if (deck.diagramType == com.example.domain.model.MentalDiagramArchetype.SCALE) com.example.ui.ds.PaletteB.PrimaryFill else com.example.ui.ds.DaylightColors.Ember,
+                    accent = com.example.ui.ds.DaylightColors.Ember,  // ConceptDrawing maps to PaletteB internally (3 Dec 2026, lane A)
                     ink = com.example.ui.ds.DaylightColors.Ivory,
                     height = 150.dp
                 )

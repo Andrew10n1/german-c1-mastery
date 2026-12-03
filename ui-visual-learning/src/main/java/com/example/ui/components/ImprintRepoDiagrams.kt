@@ -98,7 +98,7 @@ fun ImprintMentalModelCanvas(
                     diagramType = diagramType,
                     nodeCount = nodes.size,
                     highlightIndex = highlightIndex,
-                    accent = if (diagramType == MentalDiagramArchetype.SCALE) com.example.ui.ds.PaletteB.PrimaryFill else accent,
+                    accent = accent,  // ConceptDrawing maps to PaletteB internally (3 Dec 2026, lane A)
                     ink = palette.imprintStageText
                 )
             }
