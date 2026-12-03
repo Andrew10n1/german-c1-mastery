@@ -234,10 +234,10 @@ fun ProfileScreen(
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
         // link to the progress report — as a plain ghost line it read as stray text in
         // the renders. It is now the screen's single daylight primary action.
-        DaylightPrimaryButton(
+        com.example.ui.ds.DsButton(
             text = "Fortschritt ansehen",
             onClick = onOpenProgress,
-            testTag = "profile_open_progress_btn"
+            tag = "profile_open_progress_btn"
         )
 
         // Mein Wortschatz: personal saved senses. A separate list — these
@@ -1202,6 +1202,9 @@ private fun SavedWordsCard(
         )
         if (savedWords.isEmpty()) {
             // 2 Dec 2026, Instinct (lane E): no mascot on this screen.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
+            }
             Text(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,

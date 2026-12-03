@@ -17,6 +17,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -278,6 +279,45 @@ private fun LiveVoiceControlsRow(
     liveController: GeminiLiveVoiceController,
     onPrimaryClick: () -> Unit
 ) {
+    if (!isLive && !isConnecting) {
+        // Lane N: one dominant ember orb, no label slab. The mic icon says it.
+        val ember = com.example.ui.ds.DaylightColors.Ember
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier
+                    .size(168.dp)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.radialGradient(
+                            listOf(ember.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent)
+                        ),
+                        CircleShape
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(96.dp)
+                        .clip(CircleShape)
+                        .background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                listOf(androidx.compose.ui.graphics.Color(0xFFFFA76A), androidx.compose.ui.graphics.Color(0xFFF78C4E))
+                            )
+                        )
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onPrimaryClick)
+                        .testTag("live_voice_toggle_btn"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.Mic,
+                        contentDescription = "Live-Gespräch starten",
+                        tint = com.example.ui.ds.DaylightColors.Ink,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
+            }
+        }
+        return
+    }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -463,16 +503,16 @@ fun LiveVoiceRoleplayDeck(
     ) {
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.imprintStageBg,
-            border = BorderStroke(
-                width = if (isLive) 1.8.dp else 1.2.dp,
-                color = if (isLive) palette.secondaryAccent else palette.primaryAccent.copy(alpha = 0.55f)
-            )
+            // Lane N: no box in a box. Idle is just the orb on the canvas; the stage
+            // surface only appears while a session is running.
+            color = if (isLive || isConnecting) palette.imprintStageBg else androidx.compose.ui.graphics.Color.Transparent,
+            border = if (isLive || isConnecting) BorderStroke(1.dp, palette.secondaryAccent.copy(alpha = 0.6f)) else null
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                if (isLive || isConnecting || liveController.connectionState == LiveConnectionState.ERROR || liveController.interruptionCount > 0) {
                 // Header: Live Status + Interruption counter
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -531,11 +571,6 @@ fun LiveVoiceRoleplayDeck(
                             style = MaterialTheme.typography.labelMedium,
                             color = palette.imprintStageText
                         )
-                        Text(
-                            "Optional · nur auf diesem Gerät",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.imprintStageSubtext
-                        )
                     }
                     Switch(
                         checked = liveController.keepSpeakingRecordings,
@@ -550,13 +585,17 @@ fun LiveVoiceRoleplayDeck(
                     )
                 }
 
+                }
+
                 // Active Persona Hook + Live Dual-Waveform Visualizer
-                LiveVoiceTranscriptSurface(
-                    palette = palette,
-                    isLive = isLive,
-                    liveController = liveController,
-                    scenarioContextHint = scenarioContextHint
-                )
+                if (isLive || isConnecting || liveController.conversationTurns.isNotEmpty()) {
+                    LiveVoiceTranscriptSurface(
+                        palette = palette,
+                        isLive = isLive,
+                        liveController = liveController,
+                        scenarioContextHint = scenarioContextHint
+                    )
+                }
 
                 // Surface direct Gemini API errors to the learner.
                 liveController.errorMessage?.let { msg ->
