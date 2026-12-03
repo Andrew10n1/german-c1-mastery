@@ -254,18 +254,15 @@ fun SessionPlayerScreen(
     // Only conclude a stint this composition has actually seen incomplete
     // first: a restored session starts completed and must not re-fire
     // onConcludeStint, while a stint completed live still concludes once.
-    // Lane P (3 Dec 2026): these guards must be keyed on the day's queue ONLY.
-    // restoredCompletedBeatIds is recomputed from persisted progress on every
-    // NavHost recomposition, so keying on it rebuilt SessionController (already
-    // complete after the last beat) and reset a "was incomplete" flag to false:
-    // onConcludeStint never fired, minutes stayed 0 and the debrief stayed on
-    // "Zeit wird berechnet" forever. A stint that STARTS complete (restored after
-    // process death) is still never concluded again.
-    val stintStartedComplete = remember(queue) { session.isStintCompleted }
-    var stintConclusionSent by remember(queue) { mutableStateOf(false) }
-    LaunchedEffect(session.isStintCompleted) {
-        if (session.isStintCompleted && !stintStartedComplete && !stintConclusionSent) {
-            stintConclusionSent = true
+    // Lane P (3 Dec 2026): conclude from the tap handlers, not from a
+    // composition effect. The effect's guards were reset whenever the screen's
+    // remember keys changed (restored ids / queue are recomputed from persisted
+    // progress), so a stint completed live looked "restored" and was never
+    // concluded: minutes stayed 0 and the debrief sat on "Zeit wird berechnet".
+    // A handler only runs for a live session that was incomplete before the
+    // tap, so a restored (already complete) stint still never concludes twice.
+    fun concludeIfJustCompleted(wasCompleted: Boolean) {
+        if (!wasCompleted && session.isStintCompleted) {
             onConcludeStint(
                 session.completedCount,
                 sessionStartedAtMs,
@@ -277,6 +274,7 @@ fun SessionPlayerScreen(
     // Advance to the next beat (idempotent completion via SessionController).
     fun advanceToNextSector() {
         stopAudio()
+        val wasCompleted = session.isStintCompleted
         session.activeBeat?.let { finished ->
             session.completeBeat(finished)?.let { completed ->
                 onSessionBeatNavigated(completed.id)
@@ -284,6 +282,7 @@ fun SessionPlayerScreen(
                 // invalidation the next beat only renders once some other state
                 // changes (observed on device as dead "Weiter" taps).
                 sessionUiRevision += 1
+                concludeIfJustCompleted(wasCompleted)
             }
         }
     }
@@ -293,9 +292,11 @@ fun SessionPlayerScreen(
     fun skipBeat() {
         stopAudio()
         session.setHint(false)
+        val wasCompleted = session.isStintCompleted
         session.skipBeat()?.let { skipped ->
             onSessionBeatSkipped(skipped.id)
             sessionUiRevision += 1
+            concludeIfJustCompleted(wasCompleted)
         }
     }
 
