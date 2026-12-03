@@ -112,11 +112,11 @@ internal fun HeuteCover(
                 brush = androidx.compose.ui.graphics.Brush.verticalGradient(
                     0f to Color(0xFF0B0B0D),
                     0.45f to Color(0xFF0B0B0D),
-                    0.62f to Color(0xFF2A1810),
+                    0.62f to Color(0xFF4A2A18),
                     1f to Color(0xFF0B0B0D)
                 )
             )
-            val roof = Color(0xFF131316)
+            val roof = Color(0xFF26272C)
             val sil = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, ground)
                 // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
