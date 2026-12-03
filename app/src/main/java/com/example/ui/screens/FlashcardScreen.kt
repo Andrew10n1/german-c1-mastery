@@ -84,11 +84,11 @@ import kotlinx.coroutines.withContext
  * icon actions only, and results land as full-screen wash moments. Overview is drawn
  * on the open canvas, not boxed. Real repo vocabulary only.
  */
-private val StageBg = Color(0xFF0B0C0E)
-private val OnDark = DaylightColors.Ivory
-private val Ember = DaylightColors.Ember
-private val OnEmber = DaylightColors.Ink
-private val Soft = DaylightColors.Ivory.copy(alpha = 0.6f)
+private val StageBg = Color(0xFF07091C)
+private val OnDark = Color(0xFFF2F3FF)
+private val Ember = Color(0xFF9D8CFF) // accentVioletLight (palette B, 3 Dec 2026)
+private val OnEmber = Color(0xFFF2F3FF)
+private val Soft = Color(0xFFE9EAFF).copy(alpha = 0.65f)
 
 private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
@@ -126,7 +126,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
-    Box(modifier.fillMaxSize().background(StageBg).statusBarsPadding()) {
+    Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF171238), Color(0xFF0A0D24), StageBg))).statusBarsPadding()) {
         val d = data
         when {
             d == null -> Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center))
@@ -165,7 +165,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(96.dp)) {
             // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
-            Box(Modifier.size(300.dp).align(Alignment.CenterStart).background(Brush.radialGradient(listOf(Ember.copy(alpha = 0.09f), Color.Transparent))))
+            Box(Modifier.size(300.dp).align(Alignment.CenterStart).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
             Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
@@ -333,7 +333,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
-                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(Ember.copy(alpha = 0.10f), Color.Transparent))))
+                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
                 Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
                 val shown = if (result != null && hasCloze) card.exampleDe else prompt
