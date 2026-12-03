@@ -214,14 +214,20 @@ fun PaywallScreen(
                     }
                 }
 
-                TextButton(onClick = onRestore, enabled = !pending) {
-                    Text("Käufe wiederherstellen", color = palette.textSecondary)
-                }
+                com.example.ui.ds.DsButton(
+                    text = "Käufe wiederherstellen",
+                    onClick = onRestore,
+                    tone = com.example.ui.ds.DsButtonTone.Text,
+                    enabled = !pending
+                )
             }
 
-            TextButton(onClick = onDismiss, enabled = !pending) {
-                Text(if (unlocked) "Schließen" else "Vielleicht später", color = palette.textSecondary)
-            }
+            com.example.ui.ds.DsButton(
+                text = if (unlocked) "Schließen" else "Vielleicht später",
+                onClick = onDismiss,
+                tone = com.example.ui.ds.DsButtonTone.Text,
+                enabled = !pending
+            )
             Text(
                 "Zahlung und Aboverwaltung über Google Play. Datenschutz und Impressum findest du im Profil.",
                 style = MaterialTheme.typography.bodySmall,
