@@ -74,7 +74,7 @@ class WorkerDVisualPassTest {
             }
         }
         // Content images win (Andrew, 3 Dec 2026): the card shows the real photo with its credit.
-        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(1)
+        compose.onAllNodesWithText("Foto: Florian Koppe", substring = true).assertCountEquals(1)
     }
 
     @Test
@@ -94,7 +94,7 @@ class WorkerDVisualPassTest {
         }
         compose.onNodeWithTag("passage_card_test-passage-1").performClick()
         compose.onNodeWithText("MARGINALE · VERSTÄNDNIS").assertExists()
-        compose.onAllNodesWithText("Pixabay", substring = true).assertCountEquals(1)
+        compose.onAllNodesWithText("Foto: Florian Koppe", substring = true).assertCountEquals(1)
     }
 
     @Test

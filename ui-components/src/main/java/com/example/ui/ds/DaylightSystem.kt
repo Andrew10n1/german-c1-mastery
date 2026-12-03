@@ -285,6 +285,14 @@ object DaylightPlaces {
     val heidelberg = R.drawable.daylight_heidelberg
     val berlin = R.drawable.daylight_berlin
     val rothenburgGasse = R.drawable.daylight_rothenburg_gasse
+    // 3 Dec 2026, lane N: Stuttgart and Esslingen lead the pool (Andrew's
+    // home cities), Munich/Dortmund/Cologne extend it. Stuttgart and Munich
+    // already ship as photo_heute_stuttgart / photo_speak_munich in the app
+    // module. These three are Wikimedia Commons CC BY-SA (credits.md §1b),
+    // so a surface that shows them renders its credit line.
+    val esslingen = R.drawable.daylight_esslingen
+    val dortmund = R.drawable.daylight_dortmund
+    val koeln = R.drawable.daylight_koeln
 }
 
 /**
