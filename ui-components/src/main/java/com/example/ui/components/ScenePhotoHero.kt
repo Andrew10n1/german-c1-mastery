@@ -131,7 +131,7 @@ fun ScenePhotoHero(
         Column(modifier = modifier) {
             Image(
                 painter = painterResource(photo.resId),
-                contentDescription = null,
+                contentDescription = "Szenenfoto zum Lesetext (${photo.credit})",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
