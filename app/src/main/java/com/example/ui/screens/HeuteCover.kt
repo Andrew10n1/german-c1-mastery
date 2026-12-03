@@ -248,8 +248,12 @@ internal fun HeuteCover(
                         text = actionLabel,
                         style = DaylightButtonText,
                         color = com.example.ui.ds.PaletteB.InkOnLight,
+                        textAlign = TextAlign.Center,
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        // CI diagnostic (14:48): a one-line label 586px wide inside a 714px box still
+                        // reported visual overflow; filling the width makes layout width == box width.
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
