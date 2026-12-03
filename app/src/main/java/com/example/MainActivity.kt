@@ -150,7 +150,17 @@ class MainActivity : ComponentActivity() {
                     window.statusBarColor = canvasColor.toArgb()
                     window.navigationBarColor = canvasColor.toArgb()
                 }
-                CompositionLocalProvider(LocalVibePalette provides styledPalette) {
+                // App-wide text size (3 Dec 2026, Instinct): scales sp text on top of the system
+                // font scale; 1.0 = unchanged. Set in Profil, stored in the content datastore.
+                val appTextScale by rootViewModel.appTextScale.collectAsStateWithLifecycle()
+                val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+                val scaledDensity = remember(baseDensity, appTextScale) {
+                    androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale * appTextScale)
+                }
+                CompositionLocalProvider(
+                    LocalVibePalette provides styledPalette,
+                    androidx.compose.ui.platform.LocalDensity provides scaledDensity
+                ) {
                     GermanC1AppRoot(
                         viewModel = rootViewModel,
                         openDestination = openDestinationExtra,
@@ -479,7 +489,9 @@ fun GermanC1AppRoot(
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
+                        val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
+                            personalisationMix = personalisation.mixLabel(),
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
@@ -503,8 +515,15 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                        val fieldTrack = com.example.domain.model.ContextTrack.fromId(
+                            fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
+                        )
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack
+                        ) {
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -525,6 +544,7 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord
                         )
+                        }
                     }
 
                     composable(ROUTE_LESESAAL) {
@@ -1255,7 +1275,7 @@ fun GermanC1AppRoot(
                         arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
                     ) { backStack ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
-                        val storyInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val storyInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         com.example.ui.screens.PublisherSourceStoryRoute(
                             interestTopics = storyInterests,
                             resourceId = backStack.arguments?.getString("resourceId").orEmpty(),
