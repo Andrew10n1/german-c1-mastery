@@ -661,7 +661,7 @@ internal fun renderVisualLessonBeat(
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = if (right) Arrangement.End else Arrangement.Start) {
                                 Column(
                                     Modifier.fillMaxWidth(0.84f)
-                                        .background(if (right) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.DaylightColors.Cream, androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .background(if (right) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.18f) else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
                                     Text(speaker.take(14), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)

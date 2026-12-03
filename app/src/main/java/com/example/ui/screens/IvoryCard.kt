@@ -27,13 +27,13 @@ import com.example.ui.theme.LocalVibePalette
 fun IvoryCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val ivory = daylightIvoryCardPalette(LocalVibePalette.current)
     val shape = RoundedCornerShape(22.dp)
-    CompositionLocalProvider(LocalVibePalette provides ivory) {
+    CompositionLocalProvider(LocalVibePalette provides LocalVibePalette.current) {
         Column(
             modifier = modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(DaylightColors.Ivory)
-                .border(1.dp, DaylightColors.Ink.copy(alpha = 0.12f), shape)
+                .background(DaylightColors.Night.copy(alpha = 0.38f))
+                .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             content = content
@@ -44,7 +44,7 @@ fun IvoryCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
 /** Drawn listening visual: headphone arc plus waveform bars (Lane J, 3 Dec 2026 Berlin, Instinct). */
 @androidx.compose.runtime.Composable
 fun ListeningDrawing(modifier: Modifier = Modifier) {
-    val ink = DaylightColors.Ink
+    val ink = DaylightColors.Ivory
     val accent = DaylightColors.Ember
     androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(120.dp).testTag("listening_drawing")) {
         val w = size.width; val h = size.height

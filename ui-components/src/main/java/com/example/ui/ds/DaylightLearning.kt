@@ -105,8 +105,8 @@ fun DaylightExerciseCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(DaylightColors.Ivory)
-            .border(1.dp, DaylightColors.Ink.copy(alpha = 0.12f), shape)
+            .background(DaylightColors.Night.copy(alpha = 0.38f))
+            .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
             .padding(20.dp)
             .testTag("daylight_exercise_card"),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -116,7 +116,7 @@ fun DaylightExerciseCard(
             Text(
                 text = kicker.uppercase(),
                 style = DaylightLabel,
-                color = DaylightColors.Ink.copy(alpha = 0.72f)
+                color = DaylightColors.Ivory.copy(alpha = 0.72f)
             )
         }
         Text(
@@ -125,7 +125,7 @@ fun DaylightExerciseCard(
                 fontFamily = InstrumentSerifFamily,
                 fontSize = 26.sp,
                 lineHeight = 32.sp,
-                color = DaylightColors.Ink
+                color = DaylightColors.Ivory
             )
         )
         options.forEachIndexed { index, option ->
@@ -151,12 +151,12 @@ private fun DaylightAnswerRow(
 ) {
     val shape = RoundedCornerShape(14.dp)
     val edge = when (state) {
-        ExerciseRowState.IDLE -> DaylightColors.Ink.copy(alpha = 0.16f)
+        ExerciseRowState.IDLE -> DaylightColors.Ivory.copy(alpha = 0.2f)
         ExerciseRowState.CHOSEN, ExerciseRowState.FITS -> skill.color
-        ExerciseRowState.RETRY -> DaylightColors.Ink.copy(alpha = 0.5f)
+        ExerciseRowState.RETRY -> DaylightColors.Ivory.copy(alpha = 0.55f)
     }
     val edgeWidth = if (state == ExerciseRowState.IDLE) 1.dp else 2.dp
-    val fill = if (state == ExerciseRowState.IDLE) DaylightColors.Cream.copy(alpha = 0.6f) else DaylightColors.Cream
+    val fill = if (state == ExerciseRowState.IDLE) DaylightColors.Ivory.copy(alpha = 0.05f) else DaylightColors.Ivory.copy(alpha = 0.11f)
     val marker = state.markerDe
     Row(
         modifier = modifier
@@ -178,7 +178,7 @@ private fun DaylightAnswerRow(
                 fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = DaylightColors.Ink
+                color = DaylightColors.Ivory
             ),
             modifier = Modifier.weight(1f)
         )
@@ -186,7 +186,7 @@ private fun DaylightAnswerRow(
             Text(
                 text = marker,
                 style = DaylightLabel,
-                color = DaylightColors.Ink.copy(alpha = 0.72f),
+                color = DaylightColors.Ivory.copy(alpha = 0.72f),
                 modifier = Modifier.padding(start = 12.dp)
             )
         }
@@ -238,20 +238,22 @@ fun DaylightProgressRing(
  * cream tiles, ink as the action colour. No red: the "wrong" colour is ink, state is shown by text.
  */
 fun daylightIvoryCardPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
-    isDark = false,
-    cardSurface = DaylightColors.Ivory,
-    elevatedSurface = DaylightColors.Cream,
-    imprintStageBg = DaylightColors.Ivory,
-    imprintStageSurface = DaylightColors.Cream,
-    imprintStageText = DaylightColors.Ink,
-    imprintStageSubtext = DaylightColors.Ink.copy(alpha = 0.72f),
-    borderStroke = DaylightColors.Ink.copy(alpha = 0.16f),
-    primaryAccent = DaylightColors.Ink,
-    onPrimaryAccent = DaylightColors.Ivory,
-    secondaryAccent = DaylightColors.Ink.copy(alpha = 0.8f),
+    // 3 Dec 2026 Berlin, Instinct: despite the name this is now the DARK card palette (Night glass, ivory text,
+    // ember action) so session cards match the rest of the app. No light slabs.
+    isDark = true,
+    cardSurface = DaylightColors.Night.copy(alpha = 0.38f),
+    elevatedSurface = DaylightColors.Ivory.copy(alpha = 0.08f),
+    imprintStageBg = DaylightColors.Night.copy(alpha = 0.38f),
+    imprintStageSurface = DaylightColors.Ivory.copy(alpha = 0.08f),
+    imprintStageText = DaylightColors.Ivory,
+    imprintStageSubtext = DaylightColors.Ivory.copy(alpha = 0.72f),
+    borderStroke = DaylightColors.Ivory.copy(alpha = 0.22f),
+    primaryAccent = DaylightColors.Ember,
+    onPrimaryAccent = DaylightColors.Ink,
+    secondaryAccent = DaylightColors.Ivory.copy(alpha = 0.8f),
     tertiaryAccent = DaylightColors.Ember,
     goldAccent = DaylightColors.Ember,
-    warningRed = DaylightColors.Ink,
-    textPrimary = DaylightColors.Ink,
-    textSecondary = DaylightColors.Ink.copy(alpha = 0.72f)
+    warningRed = DaylightColors.Ivory,
+    textPrimary = DaylightColors.Ivory,
+    textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f)
 )

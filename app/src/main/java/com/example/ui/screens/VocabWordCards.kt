@@ -64,8 +64,8 @@ fun VocabWordCards(
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
-                .background(DaylightColors.Ivory)
-                .border(1.dp, DaylightColors.Ink.copy(alpha = 0.12f), shape)
+                .background(DaylightColors.Night.copy(alpha = 0.38f))
+                .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.22f), shape)
                 .clickable { onSpeak(word.phrase) }
                 .padding(24.dp)
                 .heightIn(min = 220.dp)
@@ -74,25 +74,25 @@ fun VocabWordCards(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.size(10.dp).clip(CircleShape).background(DaylightSkill.LESEN.color))
-                Text("${word.source.uppercase()} · ${i + 1} VON ${words.size}", style = DaylightLabel, color = DaylightColors.Ink.copy(alpha = 0.72f))
+                Text("${word.source.uppercase()} · ${i + 1} VON ${words.size}", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.72f))
             }
             Text(
                 word.phrase,
-                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 30.sp, lineHeight = 36.sp, color = DaylightColors.Ink)
+                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 30.sp, lineHeight = 36.sp, color = DaylightColors.Ivory)
             )
             if (word.gloss != null) {
                 Text(
                     word.gloss,
-                    style = TextStyle(fontFamily = InterDaylightFamily, fontSize = 16.sp, lineHeight = 22.sp, color = DaylightColors.Ink.copy(alpha = 0.78f))
+                    style = TextStyle(fontFamily = InterDaylightFamily, fontSize = 16.sp, lineHeight = 22.sp, color = DaylightColors.Ivory.copy(alpha = 0.78f))
                 )
             }
-            Text("Antippen zum Anhören", style = DaylightLabel, color = DaylightColors.Ink.copy(alpha = 0.6f))
+            Text("Antippen zum Anhören", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.6f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             words.forEachIndexed { k, _ ->
                 Box(
                     Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
-                        .background(if (k <= i) DaylightColors.Ink.copy(alpha = 0.75f) else DaylightColors.Ink.copy(alpha = 0.15f))
+                        .background(if (k <= i) DaylightColors.Ivory.copy(alpha = 0.75f) else DaylightColors.Ivory.copy(alpha = 0.15f))
                 )
             }
         }

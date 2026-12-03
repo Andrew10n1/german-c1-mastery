@@ -63,7 +63,7 @@ fun UnitVisualLearningExperience(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val ivory = com.example.ui.ds.daylightIvoryCardPalette(palette)
+    val ivory = palette
     val steps = remember(deck) {
         val validOrder = deck.motionSpec.revealOrder.filter { it in deck.steps.indices }.distinct()
         (validOrder + deck.steps.indices.filterNot { it in validOrder }).map { deck.steps[it] }
@@ -94,7 +94,7 @@ fun UnitVisualLearningExperience(
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                     color = ivory.textPrimary
                 )
-                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = ivory.textPrimary)
+                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary)
                 if (stage == 0) {
                     if (steps.isNotEmpty()) {
                         Text("Idee ${stepIndex.coerceIn(0, steps.lastIndex) + 1} von ${steps.size}", style = MaterialTheme.typography.bodySmall, color = ivory.textSecondary)
@@ -369,11 +369,11 @@ private fun ConceptStage(
                 nodeCount = step.nodes.size.coerceAtLeast(2),
                 highlightIndex = highlightIndex,
                 accent = com.example.ui.ds.DaylightColors.Ember,
-                ink = ivory.textPrimary,
+                ink = com.example.ui.ds.DaylightColors.Ivory,
                 height = 280.dp
             )
             if (focus.isNotBlank()) {
-                Text(focus, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                Text(focus, style = MaterialTheme.typography.headlineSmall.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
             Text(step.caption, style = MaterialTheme.typography.bodyLarge, color = ivory.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
