@@ -1,15 +1,21 @@
 package com.example
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.core.DataStore
 import com.example.data.settings.ErrorJournalStore
 import com.example.domain.errorjournal.MASTERY_STREAK
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeObservation
 import com.example.domain.errorjournal.MistakeSkill
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -19,15 +25,35 @@ import java.io.File
 
 /**
  * Lane H, 2 Dec 2026 (Instinct): Fehler-Journal DataStore persistence tests.
+ *
+ * Isolation rule (3 Dec 2026, Instinct, after the shard-2 fork-mate failure in
+ * run 47050947922): DataStore keeps one active instance per canonical FILE per
+ * JVM, and releasing the file is asynchronous. Every store here gets its own
+ * SupervisorJob scope, and tearDown cancelAndJoins all of them so the actor
+ * has actually let go of the file before the next test/class in the same fork
+ * runs. Reopening a file inside one test likewise cancelAndJoins first.
  */
 class ErrorJournalStoreTest {
 
     @get:Rule
     val temporaryFolder = TemporaryFolder()
 
-    private fun newStore(name: String) = PreferenceDataStoreFactory.create(
-        produceFile = { File(temporaryFolder.root, name) }
-    )
+    private val storeJobs = mutableListOf<kotlinx.coroutines.Job>()
+
+    private fun newStore(name: String): DataStore<Preferences> {
+        val job = SupervisorJob()
+        storeJobs += job
+        return PreferenceDataStoreFactory.create(
+            scope = CoroutineScope(Dispatchers.IO + job),
+            produceFile = { File(temporaryFolder.root, name) },
+        )
+    }
+
+    @After
+    fun tearDown() = runBlocking {
+        storeJobs.forEach { it.cancelAndJoin() }
+        storeJobs.clear()
+    }
 
     private fun obs(
         wrong: String = "die Termin",
@@ -44,16 +70,18 @@ class ErrorJournalStoreTest {
     @Test
     fun `record persists across store instances`() = runBlocking {
         val file = "roundtrip.preferences_pb"
-        // DataStore enforces one active instance per file: write with one scope,
-        // cancel it, then reopen the file with a fresh store.
-        val firstScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO)
+        // DataStore enforces one active instance per file: write with one
+        // scope, cancel AND JOIN it (releasing the file is asynchronous),
+        // then reopen with a fresh store.
+        val firstJob = SupervisorJob()
+        storeJobs += firstJob
         val first = PreferenceDataStoreFactory.create(
-            scope = firstScope,
+            scope = CoroutineScope(Dispatchers.IO + firstJob),
             produceFile = { File(temporaryFolder.root, file) },
         )
         ErrorJournalStore.record(first, obs())
-        firstScope.cancel()
-        val second = PreferenceDataStoreFactory.create(produceFile = { File(temporaryFolder.root, file) })
+        firstJob.cancelAndJoin()
+        val second = newStore(file)
         val loaded = ErrorJournalStore.load(second)
         assertEquals(1, loaded.size)
         assertEquals("die Termin", loaded.single().wrongForm)
@@ -129,7 +157,7 @@ class ErrorJournalStoreTest {
         val store = newStore("concurrent.preferences_pb")
         coroutineScope {
             (1..20).map { i ->
-                async(kotlinx.coroutines.Dispatchers.IO) {
+                async(Dispatchers.IO) {
                     ErrorJournalStore.record(store, obs(wrong = "w$i", correct = "c$i", at = i.toLong()))
                 }
             }.forEach { it.await() }
