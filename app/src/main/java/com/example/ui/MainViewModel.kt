@@ -2351,7 +2351,7 @@ class MainViewModel internal constructor(
                 roleDe = it.json.optString("roleDe"),
                 systemPromptDe = it.text("systemPromptDe", reg)
             )
-        }.filter { it.systemPromptDe.isNotBlank() && it.badgeDe.isNotBlank() }
+        }.filter { it.systemPromptDe.isNotBlank() && it.badgeDe.isNotBlank() }.distinctBy { it.badgeDe }
     }
 
     fun getMediationScenarios(): List<MediationScenarioItem> =

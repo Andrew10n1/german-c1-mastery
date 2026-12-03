@@ -212,6 +212,10 @@ fun SpeakHomeScreen(
                 )
             }
         }
+        // Lane M (3 Dec 2026, Instinct): with a field profile the first field persona is the default pick.
+        LaunchedEffect(fieldPersonas) {
+            if (voiceController.activeFieldPersona == null) fieldPersonas.firstOrNull()?.let { voiceController.selectFieldPersona(it) }
+        }
         PersonaChipFlow {
             fieldPersonas.forEach { fp ->
                 com.example.ui.ds.DsChip(
