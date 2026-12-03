@@ -1,0 +1,80 @@
+package com.example.ui.screens
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Das Objektiv picker (3 Dec 2026, Instinct, lane I). Render + behaviour: tapping the lens
+ * adds and removes the focused option, the list fallback shows the same options.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+class ObjektivShotTest : BeatShotTestBase() {
+
+    private val ids = listOf("MEDICINE", "ENGINEERING_AUTOMOTIVE", "FOOTBALL_COACHING", "LAW", "IT_SOFTWARE", "EDUCATION")
+    private val labels = listOf("Medizin", "Automobil", "Fußballtraining", "Recht", "IT", "Bildung")
+    private val options = ids.indices.map {
+        LensOption(ids[it], labels[it], "", LensPhotoPool[it % LensPhotoPool.size])
+    }
+
+    private fun show(initial: Set<String>, chosen: (Set<String>) -> Unit = {}) {
+        compose.setContent {
+            GermanC1Theme {
+                var sel by remember { mutableStateOf(initial) }
+                ObjektivPicker(
+                    kicker = "Dein Feld",
+                    headline = "Drehe, bis es passt.",
+                    options = options,
+                    selected = sel,
+                    onToggle = { id ->
+                        sel = if (id in sel) sel - id else sel + id
+                        chosen(sel)
+                    },
+                    onDone = {}
+                )
+            }
+        }
+    }
+
+    @Test
+    fun objektivPhone() {
+        show(setOf("ENGINEERING_AUTOMOTIVE", "IT_SOFTWARE"))
+        compose.waitForIdle()
+        compose.onNodeWithTag("objektiv_dial").assertExists()
+        shot("objektiv_phone")
+    }
+
+    @Test
+    fun objektivListFallback() {
+        show(setOf("LAW"))
+        compose.onNodeWithTag("objektiv_list_toggle").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("objektiv_list").assertExists()
+        shot("objektiv_list")
+    }
+
+    @Test
+    fun tapLensTogglesFocusedOption() {
+        var last: Set<String> = emptySet()
+        show(emptySet()) { last = it }
+        compose.onNodeWithTag("objektiv_primary").assertTextContains("Medizin hinzufügen")
+        compose.onNodeWithTag("objektiv_lens").performClick()
+        assertEquals(setOf("MEDICINE"), last)
+        compose.onNodeWithTag("objektiv_primary").assertTextContains("Medizin entfernen")
+        compose.onNodeWithTag("objektiv_primary").performClick()
+        assertEquals(emptySet<String>(), last)
+    }
+}
