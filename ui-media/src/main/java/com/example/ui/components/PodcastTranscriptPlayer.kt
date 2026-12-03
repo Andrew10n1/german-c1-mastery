@@ -895,6 +895,22 @@ fun PodcastPlayerCard(
                         } else null
                     )
                     } else {
+                    // Calm placeholder (Lane O 58, 3 Dec 2026, Instinct): soft bars, no dot, no empty track.
+                    val phBar = palette.borderStroke
+                    Canvas(modifier = Modifier.fillMaxWidth().height(36.dp)) {
+                        val n = 36
+                        val step = size.width / n
+                        for (i in 0 until n) {
+                            val frac = 0.25f + 0.55f * kotlin.math.abs(kotlin.math.sin(i * 0.55f))
+                            val bh = size.height * frac
+                            drawRoundRect(
+                                color = phBar,
+                                topLeft = androidx.compose.ui.geometry.Offset(i * step + step * 0.25f, (size.height - bh) / 2f),
+                                size = androidx.compose.ui.geometry.Size(step * 0.5f, bh),
+                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(step * 0.25f)
+                            )
+                        }
+                    }
                     Text(
                         text = "Wellenform folgt beim Abspielen",
                         style = MaterialTheme.typography.labelSmall,
@@ -947,6 +963,11 @@ fun PodcastPlayerCard(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        // One tint family for the whole control row (Lane O 55, 3 Dec 2026, Instinct).
+                        val rowTint = androidx.compose.material3.ButtonDefaults.textButtonColors(
+                            contentColor = palette.textPrimary,
+                            disabledContentColor = palette.textPrimary.copy(alpha = 0.4f)
+                        )
                         TextButton(
                             onClick = {
                                 segmentLoopEndMs = -1
@@ -954,6 +975,7 @@ fun PodcastPlayerCard(
                                 onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
                             },
                             enabled = isActive && durationMs > 0,
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_back")
                         ) { Text("−10 s") }
                         TextButton(
@@ -963,6 +985,7 @@ fun PodcastPlayerCard(
                                 onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
                             },
                             enabled = isActive && durationMs > 0,
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_skip_forward")
                         ) { Text("+10 s") }
                         val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
@@ -973,12 +996,14 @@ fun PodcastPlayerCard(
                                 }.coerceAtLeast(0)
                                 audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
                             },
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_speed")
                         ) {
                             Text("Tempo ${formatSpeedLabel(audioController.playbackSpeed)}")
                         }
                         TextButton(
                             onClick = { showSleepPicker = true },
+                            colors = rowTint,
                             modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_button")
                         ) {
                             Text(if (sleepTimer == null) "Einschläfer" else "Einschläfer · an")
