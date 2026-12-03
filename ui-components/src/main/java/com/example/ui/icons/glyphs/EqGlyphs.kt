@@ -272,6 +272,22 @@ object EqGlyphs {
         }
     }
 
+    val openInNew: ImageVector by lazy {
+        glyph("eq_open_in_new") {
+            strokePath { moveTo(10f, 5f); lineTo(5f, 5f); curveTo(4f, 5f, 3.5f, 5.5f, 3.5f, 6.5f); lineTo(3.5f, 19f); curveTo(3.5f, 20f, 4f, 20.5f, 5f, 20.5f); lineTo(17.5f, 20.5f); curveTo(18.5f, 20.5f, 19f, 20f, 19f, 19f); lineTo(19f, 14f) }
+            strokePath { moveTo(14f, 3.5f); lineTo(20.5f, 3.5f); lineTo(20.5f, 10f) }
+            strokePath { moveTo(20.5f, 3.5f); lineTo(11f, 13f) }
+        }
+    }
+
+    val overflowVertical: ImageVector by lazy {
+        glyph("eq_overflow_vertical") {
+            fillCircle(12f, 5f, 1.5f)
+            fillCircle(12f, 12f, 1.5f)
+            fillCircle(12f, 19f, 1.5f)
+        }
+    }
+
     private fun glyph(name: String, draw: ImageVector.Builder.() -> Unit): ImageVector =
         ImageVector.Builder(
             name = name,
