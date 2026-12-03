@@ -177,6 +177,15 @@ fun CoachHomeScreen(
         val skillsDoneToday = remember(learningObservations) {
             DaylightProgress.doneToday(learningObservations, java.time.LocalDate.now())
         }
+        // 3 Dec 2026 (owner decision, relayed): the empty queue gets its own
+        // immersive first impression (HeuteEmptyHero) instead of the cover
+        // with placeholder strings. With a lead beat the cover is unchanged.
+        if (stageLead == null) {
+            HeuteEmptyHero(
+                headline = directive.headline,
+                onExplore = { openSubScreen("explore") }
+            )
+        } else {
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
             dateline = dateline,
@@ -210,6 +219,7 @@ fun CoachHomeScreen(
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
+        }
         PersonalisationStrip(mixLabel = personalisationMix)
         // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
         MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
