@@ -186,17 +186,29 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         compose.waitForIdle()
     }
 
+    // One setContent per test (AndroidComposeTestRule rule), so A and B are two tests.
     @Test
-    fun daylightButtonsAB() {
+    fun daylightButtonsA() {
         daylightPrimaryButtonABRenderer = null
-        driveToQuizButton()
-        shot("lane_l_daylight_buttons_A")
+        try {
+            driveToQuizButton()
+            shot("lane_l_daylight_buttons_A")
+        } finally {
+            daylightPrimaryButtonABRenderer = null
+        }
+    }
+
+    @Test
+    fun daylightButtonsB() {
         daylightPrimaryButtonABRenderer = { text, onClick, modifier, enabled, tag ->
             com.example.ui.ds.DsCta(text = text, onClick = onClick, modifier = modifier, enabled = enabled, tag = tag)
         }
-        driveToQuizButton()
-        shot("lane_l_daylight_buttons_B")
-        daylightPrimaryButtonABRenderer = null
+        try {
+            driveToQuizButton()
+            shot("lane_l_daylight_buttons_B")
+        } finally {
+            daylightPrimaryButtonABRenderer = null
+        }
     }
 
     @Test
