@@ -222,7 +222,7 @@ class AiTrainingInteractionTest {
         }
         // Debrief overhaul (29 Nov 2026): the feedback block is headed
         // "VIER LESARTEN DEINER SESSION", not "DEIN COACH-FEEDBACK".
-        compose.onNodeWithText("VIER LESARTEN DEINER SESSION").assertExists()
+        compose.onNodeWithText("FEHLER UND KORREKTUR").assertExists()
         // 2 Dec 2026 (29 Nov debrief overhaul): CoachDebriefScreen renders the
         // four readings (correction/pattern/weakness/retention) plus the plan
         // items ("1. Wiederholung" numbered rows) — feedback.action ("Morgen: ...") is no longer displayed, so

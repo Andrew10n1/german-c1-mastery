@@ -591,7 +591,7 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotStageVocab() {
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard {
+            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                 Text("SCHRITT 2/6 · WORTSCHATZ ZU „${unit.title.uppercase()}“", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 unit.content.expressions.forEach { expr ->
                     Surface(
@@ -641,7 +641,7 @@ internal fun renderVisualLessonBeat(
     if (unit != null && pilotStage == 2) {
         @Composable
         fun pilotListeningEpisodeCard(episode: ListeningEpisodeInfo?, playableEpisode: PodcastEpisodeItem?) {
-            DsCard {
+            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                 Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
@@ -683,7 +683,7 @@ internal fun renderVisualLessonBeat(
                 onDispose { dialogueTts.release() }
             }
             if (unit.content.listening.isNotBlank()) {
-                DsCard {
+                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                     Text(
                         "DIALOG DER EINHEIT · MITLESEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -752,7 +752,7 @@ internal fun renderVisualLessonBeat(
             }
             val speakingTask = anchorSpeakingPrompt ?: unit.content.speaking
             if (speakingTask.isNotBlank()) {
-                DsCard {
+                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                     Text(
                         "SCHRITT 4/6 · SPRECHEN · LAUT AUSSPRECHEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -781,7 +781,7 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotListeningInteractionTransferCards() {
             if (unit.content.interaction.isNotBlank()) {
-                DsCard {
+                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                     Text(
                         "SCHRITT 5/6 · INTERAKTION · ZU ZWEIT",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -801,7 +801,7 @@ internal fun renderVisualLessonBeat(
                 }
             }
             if (unit.content.transfer.isNotBlank()) {
-                DsCard {
+                DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                     Text(
                         "SCHRITT 6/6 · TRANSFER · NEUE SITUATION",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -912,7 +912,7 @@ internal fun renderVisualLessonBeat(
         fun pilotStageVideo() {
         val video = unit.video
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard {
+            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                 Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (video != null) {
                     Text(video.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
@@ -961,7 +961,7 @@ internal fun renderVisualLessonBeat(
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            DsCard {
+            DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 OutlinedTextField(
@@ -1011,7 +1011,7 @@ internal fun renderVisualLessonBeat(
         val questionBlock: @Composable () -> Unit = {
             if (retrievalMode) {
                 task?.let { currentTask ->
-                    DsCard {
+                    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                         InteractiveExercise(
                             kicker = "ABRUFFRAGE ${taskIndex + 1}/${passage.comprehensionTasks.size} · ${currentTask.type}",
                             kickerColor = pillarColor,
@@ -1639,7 +1639,7 @@ private fun PilotMediaQuizCard(
     // First tap per question is the comprehension evidence; later taps are practice.
     val firstChoice = remember(questions) { mutableStateMapOf<Int, Boolean>() }
     var firstChoiceReported by remember(questions) { mutableStateOf(false) }
-    DsCard {
+    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
         Text("VERSTÄNDNIS-CHECK · AUS DEM GEPRÜFTEN INHALT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
         Text("Antworte aus dem Gehörten beziehungsweise Gesehenen. Die Fragen prüfen den von uns per Transkript geprüften Inhalt, keine Vermutungen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
         presentedQuestions.forEachIndexed { questionIndex, question ->

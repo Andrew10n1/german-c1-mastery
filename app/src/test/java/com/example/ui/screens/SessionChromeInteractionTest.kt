@@ -190,6 +190,9 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
         render(state, onSkipped = { skipped.add(it) })
         compose.onNodeWithTag("session_skip").assertExists()
         compose.onNodeWithTag("session_skip").performClick()
+        // First tap only arms the one-tap confirm: nothing is skipped yet.
+        compose.runOnIdle { assertEquals(emptyList<String>(), skipped) }
+        compose.onNodeWithTag("session_skip").performClick()
         settle()
         compose.runOnIdle { assertEquals(listOf(queue.first().id), skipped) }
         compose.onNodeWithTag("session_header").assertExists()
