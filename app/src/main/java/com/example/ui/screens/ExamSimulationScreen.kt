@@ -721,7 +721,7 @@ private fun WritingExamTask(
                     onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) }
                 },
                 enabled = draft.split(Regex("\\s+")).count { it.isNotBlank() } >= 40,
-                testTag = "exam_writing_evaluate"
+                tag = "exam_writing_evaluate"
             )
         }
         feedback?.let { fb ->

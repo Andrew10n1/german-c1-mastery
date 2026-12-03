@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
@@ -165,19 +166,24 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
                 RegisterLeiterScreen(onBack = {})
             }
         }
-        settle()
-        compose.onNodeWithTag("register-start-quiz").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(700)
+        // Drive with the auto-advancing clock: under the frozen shot clock the
+        // quizMode state change never recomposes, so no register-option nodes
+        // ever exist (runs 47165795991 and 47171014526). RegisterLeiterScreenTest
+        // proves this screen idles with auto-advance on; the clock is frozen
+        // again before the shot for a deterministic frame.
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("register-start-quiz").performScrollTo().performClick()
         compose.waitForIdle()
         val optionMatcher = SemanticsMatcher("register-option prefix") {
             (it.config.getOrNull(SemanticsProperties.TestTag) ?: "").startsWith("register-option-")
         }
-        // Semantics click, not performClick: the option row can sit outside the viewport,
-        // and touch injection fails on nodes without visible bounds under the frozen clock.
-        compose.onAllNodes(optionMatcher)[0].performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(700)
+        compose.onAllNodes(optionMatcher)[0].performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNodeWithTag("register-next").assertExists()
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(700)
+        compose.waitForIdle()
     }
 
     @Test
