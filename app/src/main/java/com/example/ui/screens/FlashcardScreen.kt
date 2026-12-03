@@ -453,7 +453,7 @@ private fun EmberRule() {
 @Composable
 private fun ResultMark(grade: CardGrade, size: Dp = 30.dp) {
     Canvas(Modifier.size(size)) {
-        val r = size.minDimension / 2
+        val r = this.size.minDimension / 2
         val ring = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.45f) else Ember
         drawCircle(ring, r, style = Stroke(width = 2.dp.toPx()))
         if (grade == CardGrade.KNEW) {
@@ -462,7 +462,7 @@ private fun ResultMark(grade: CardGrade, size: Dp = 30.dp) {
             }
             drawPath(check, Ember, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
         } else {
-            drawCircle(Ember, size.minDimension * 0.09f, Offset(r, r))
+            drawCircle(Ember, this.size.minDimension * 0.09f, Offset(r, r))
         }
     }
 }
