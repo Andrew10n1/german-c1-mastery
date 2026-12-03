@@ -274,7 +274,7 @@ fun SegmentedPillMenu(
         modifier = modifier.fillMaxWidth(),
         shape = DsShape.pill,
         // Audit 2 #32 (3 Dec 2026, lane I): filled charcoal container, no outline; selected = ivory pill.
-        color = Color(0xFF26272C),
+        color = Color(0xFF1B1E47),
         shadowElevation = 0.dp
     ) {
         BoxWithConstraints(
@@ -299,7 +299,7 @@ fun SegmentedPillMenu(
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .clip(DsShape.pill)
-                    .background(Color(0xFFF3EDE4))
+                    .background(Color(0xFFF2F3FF))
             )
 
             Row(
@@ -338,7 +338,7 @@ private fun RowScope.SegmentedPillOption(
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
     val textColor by animateColorAsState(
-        targetValue = if (selected) Color(0xFF0B0C0E) else Color(0xFFF3EDE4).copy(alpha = 0.78f),
+        targetValue = if (selected) Color(0xFF07091C) else Color(0xFFF2F3FF).copy(alpha = 0.78f),
         animationSpec = tween(220, easing = FastOutSlowInEasing),
         label = "segLabel"
     )
@@ -404,8 +404,8 @@ fun FloatingDockNavigationBar(
             .fillMaxWidth()
             .background(
                 Brush.verticalGradient(
-                    0f to Color(0xFF16171A), // audit 2 #36 (3 Dec 2026, lane I): charcoal dock, no plum
-                    1f to Color(0xFF0B0C0E)
+                    0f to Color(0xFF0D1028), // audit 2 #36 (3 Dec 2026, lane I): charcoal dock, no plum
+                    1f to Color(0xFF07091C)
                 )
             )
     ) {
@@ -417,7 +417,7 @@ fun FloatingDockNavigationBar(
                     Brush.horizontalGradient(
                         listOf(
                             Color.Transparent,
-                            Color(0xFFFF9A5C).copy(alpha = 0.40f),
+                            Color(0xFF8B5CF6).copy(alpha = 0.40f),
                             Color.Transparent
                         )
                     )
@@ -468,12 +468,12 @@ private fun RowScope.DockItem(
         label = "dockPill"
     )
     val itemTint by animateColorAsState(
-        targetValue = if (selected) Color(0xFFF1C987) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
+        targetValue = if (selected) Color(0xFFF1C987) else Color(0xFFF2F3FF).copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockTint"
     )
     val labelTint by animateColorAsState(
-        targetValue = if (selected) Color(0xFFF4EBDD) else Color(0xFFF4EBDD).copy(alpha = 0.55f),
+        targetValue = if (selected) Color(0xFFF2F3FF) else Color(0xFFF2F3FF).copy(alpha = 0.55f),
         animationSpec = tween(220),
         label = "dockLabel"
     )
@@ -509,7 +509,7 @@ private fun RowScope.DockItem(
                     .size(46.dp, 30.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(
-                        Color(0xFFFF9A5C).copy(alpha = 0.24f * pillAlpha) // ember highlight, no bronze gradient
+                        Color(0xFF8B5CF6).copy(alpha = 0.24f * pillAlpha) // ember highlight, no bronze gradient
                     )
             )
             Icon(
@@ -548,7 +548,7 @@ private fun RowScope.DockItem(
                 .padding(top = 4.dp)
                 .size(4.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFFF9A5C).copy(alpha = pillAlpha))
+                .background(Color(0xFF8B5CF6).copy(alpha = pillAlpha))
         )
     }
 }

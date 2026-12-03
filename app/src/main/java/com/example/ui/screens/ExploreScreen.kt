@@ -379,7 +379,7 @@ fun ExploreScreen(
                             color = com.example.ui.ds.DaylightColors.Ivory,
                             modifier = Modifier
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
-                                .background(androidx.compose.ui.graphics.Color(0xFF26272C))
+                                .background(androidx.compose.ui.graphics.Color(0xFF1B1E47))
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                         )
                         // 2 Dec 2026: feed failures are never shown on the main screen. Curated

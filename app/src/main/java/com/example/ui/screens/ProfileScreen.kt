@@ -399,7 +399,7 @@ fun ProfileScreen(
                     },
                     enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20
                 )
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), 
                     text = "Verbindung testen",
                     onClick = {
                         // (Bug scan A-16, 29 Nov 2026.) The busy flag was set
@@ -424,7 +424,7 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), 
                     text = "Gespeicherten API-Key löschen",
                     onClick = {
                         // N-A-12: the clear is an async DataStore write; without
@@ -447,7 +447,7 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), 
                     text = "Eigenen Gemini-Key bei Google erstellen",
                     onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
                 )
@@ -792,7 +792,7 @@ fun ProfileScreen(
                     color = palette.textSecondary
                 )
                 if (!premiumUnlocked) {
-                    DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Premium entdecken", onClick = onOpenPaywall)
+                    DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Premium entdecken", onClick = onOpenPaywall)
                 }
             }
 
@@ -803,11 +803,11 @@ fun ProfileScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Impressum", onClick = { onOpenLegal("imprint") })
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Bildnachweise", onClick = { onOpenLegal("credits") })
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "KI-Inhalte melden", onClick = { showAiReportDialog = true })
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Impressum", onClick = { onOpenLegal("imprint") })
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Bildnachweise", onClick = { onOpenLegal("credits") })
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "KI-Inhalte melden", onClick = { showAiReportDialog = true })
             }
 
             if (showAiReportDialog) {
@@ -906,7 +906,7 @@ fun ProfileScreen(
                     color = palette.textPrimary
                 )
                 var exportMessage by remember { mutableStateOf<String?>(null) }
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Diagnose exportieren", onClick = {
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Diagnose exportieren", onClick = {
                     val target = File(
                         context.getExternalFilesDir(null) ?: context.filesDir,
                         "diagnose-export.json"
@@ -930,7 +930,7 @@ fun ProfileScreen(
                 exportMessage?.let {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
-                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), text = "Berichte löschen", onClick = {
+                DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF1B1E47), text = "Berichte löschen", onClick = {
                     CrashCapture.clear(context)
                     FunnelLog.trim(File(context.filesDir, "diagnostics"))
                 })

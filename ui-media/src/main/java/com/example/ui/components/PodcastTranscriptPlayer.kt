@@ -687,7 +687,7 @@ fun PodcastPlayerCard(
                 Box(
                     modifier = Modifier
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(if (isPlaying) Color(0xFFFF9A5C) else Color(0xFF26272C))
+                        .background(if (isPlaying) Color(0xFF8B5CF6) else Color(0xFF1B1E47))
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("podcast_player_status")
                         .semantics { liveRegion = LiveRegionMode.Polite }
@@ -695,7 +695,7 @@ fun PodcastPlayerCard(
                     Text(
                         text = statusText,
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (isPlaying) Color(0xFF1D1E22) else Color(0xFFF2E8D8),
+                        color = if (isPlaying) Color(0xFF14173A) else Color(0xFFF2F3FF),
                         maxLines = 1
                     )
                 }
@@ -822,7 +822,7 @@ fun PodcastPlayerCard(
                             modifier = Modifier
                                 .size(76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(Color(0xFFFF9A5C))
+                                .background(Color(0xFF8B5CF6))
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
@@ -2121,13 +2121,13 @@ fun EditorialCoverPanel(
                 Brush.verticalGradient(
                     listOf(
                         MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
-                        Color(0xFF0B0B0D),
-                        Color(0xFF0B0B0D)
+                        Color(0xFF07091C),
+                        Color(0xFF07091C)
                     )
                 )
             )
             .auroraWash(
-                base = Color(0xFF0B0B0D),
+                base = Color(0xFF07091C),
                 accent = MaterialTheme.colorScheme.primary,
                 accentAlpha = 0.08f,
                 fillBase = false

@@ -68,19 +68,19 @@ object DaylightColors {
     // v2 (3 Dec 2026): Ivory/Cream/Ink are SEMANTIC (ivory type vs dark ink); screens use Ink for
     // dark text on light chips and Ivory as light type over photos. v1 inverted them and broke
     // legibility (run 47088262531), so they keep their meaning; only dark grounds change here.
-    val Ivory = Color(0xFFFFF1DE)
-    val Cream = Color(0xFFF6E9DC)
-    val Ink = Color(0xFF1A0D16)
-    val Night = Color(0xFF0B0C0E)
+    val Ivory = Color(0xFFF2F3FF)
+    val Cream = Color(0xFFE9EAFF)
+    val Ink = Color(0xFF14163A)
+    val Night = Color(0xFF07091C)
     /** Neutral near-black for full-bleed session screens, no plum tint (3 Dec 2026 Berlin, Instinct). */
-    val Charcoal = Color(0xFF0B0B0D)
+    val Charcoal = Color(0xFF07091C)
     // Skill colors re-harmonized for charcoal: no gold, no violet (owner direction).
     // Lesen = warm paper, Hoeren = teal, Sprechen = rose, Schreiben = ember-family clay.
-    val Lesen = Color(0xFFF2E8D8) // ivory
-    val Hoeren = Color(0xFFFFC39E) // ember-light (audit 2 RC2: no skill rainbow)
-    val Sprechen = Color(0xFFFF9A5C) // ember
-    val Schreiben = Color(0xFFC98A5F)
-    val Ember = Color(0xFFFF9A5C)
+    val Lesen = Color(0xFF4A5AD0) // palette B (3 Dec 2026, Instinct)
+    val Hoeren = Color(0xFF6E7CFF)
+    val Sprechen = Color(0xFF9D8CFF)
+    val Schreiben = Color(0xFFB48CFF)
+    val Ember = Color(0xFF8B5CF6) // name kept for callers; now accentViolet (palette B)
 
     /** Ink of the global photo dim. */
     val PhotoDimInk = Color(0xFF07080A)

@@ -106,8 +106,8 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         val photoBitmap = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
         android.graphics.Canvas(photoBitmap).apply {
             drawRect(0f, 0f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFC2506A.toInt() })
-            drawRect(0f, 48f, 96f, 96f, android.graphics.Paint().apply { color = 0xFFFFA064.toInt() })
-            drawCircle(48f, 40f, 14f, android.graphics.Paint().apply { color = 0xFFFFF3E0.toInt() })
+            drawRect(0f, 48f, 96f, 96f, android.graphics.Paint().apply { color = 0xFF9D8CFF.toInt() })
+            drawCircle(48f, 40f, 14f, android.graphics.Paint().apply { color = 0xFFF2F3FF.toInt() })
         }
         java.io.FileOutputStream(photoFile).use { out ->
             photoBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)

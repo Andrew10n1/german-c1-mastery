@@ -842,10 +842,10 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to Color(0xFF0B0B0D), 0.6f to Color(0xFF15161A), 1f to Color(0xFF0B0B0D)
+                    0f to Color(0xFF07091C), 0.6f to Color(0xFF0D1028), 1f to Color(0xFF07091C)
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(Color(0xFF3A2418).copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(Color(0xFF171238).copy(alpha = 0.55f), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(size.width, 0f),
                     radius = 900f
                 )

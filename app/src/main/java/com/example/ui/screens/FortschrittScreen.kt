@@ -761,12 +761,12 @@ private fun FortschrittHero(
             saturation = 0.8f,
             contrast = 1.2f,
             brightness = 0.8f,
-            wash = listOf(0f to Color(0xFF1A1B1F), 1f to Color(0xFFFF9A5C)), // audit 2: no plum (3 Dec 2026, lane I)
+            wash = listOf(0f to Color(0xFF0D1028), 1f to Color(0xFF8B5CF6)), // audit 2: no plum (3 Dec 2026, lane I)
             scrim = listOf(
-                0f to Color(0xFF0B0B0D).copy(alpha = 0.5f),
-                0.25f to Color(0xFF0B0B0D).copy(alpha = 0.2f),
-                0.8f to Color(0xFF0B0B0D).copy(alpha = 0.95f),
-                1f to Color(0xFF0B0B0D)
+                0f to Color(0xFF07091C).copy(alpha = 0.5f),
+                0.25f to Color(0xFF07091C).copy(alpha = 0.2f),
+                0.8f to Color(0xFF07091C).copy(alpha = 0.95f),
+                1f to Color(0xFF07091C)
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -821,7 +821,7 @@ private fun FortschrittHero(
                             when {
                                 offset == 0 -> com.example.ui.ds.DaylightColors.Ember
                                 done -> com.example.ui.ds.DaylightColors.Ivory
-                                else -> Color(0xFF26272C)
+                                else -> Color(0xFF1B1E47)
                             }
                         ),
                     contentAlignment = Alignment.Center
@@ -829,7 +829,7 @@ private fun FortschrittHero(
                     Text(
                         text = letter,
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                        color = if (done || offset == 0) Color(0xFF0B0C0E) else ivory
+                        color = if (done || offset == 0) Color(0xFF07091C) else ivory
                     )
                 }
             }
@@ -837,7 +837,7 @@ private fun FortschrittHero(
         com.example.ui.ds.DsCard(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
             contentPadding = 0.dp,
-            surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
+            surfaceColors = listOf(Color(0xFF14173A), Color(0xFF14173A))
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
@@ -862,7 +862,7 @@ private fun FortschrittHero(
                                 .weight(1f)
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(if (skill in doneToday) skill.color else Color(0xFF3A3B40))
+                                .background(if (skill in doneToday) skill.color else Color(0xFF2E3366))
                         )
                     }
                 }
@@ -876,7 +876,7 @@ private fun FortschrittHero(
         com.example.ui.ds.DsCard(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
             contentPadding = 0.dp,
-            surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
+            surfaceColors = listOf(Color(0xFF14173A), Color(0xFF14173A))
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
@@ -909,7 +909,7 @@ private fun FortschrittHero(
                                 .fillMaxWidth()
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(Color(0xFF3A3B40))
+                                .background(Color(0xFF2E3366))
                         ) {
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier
