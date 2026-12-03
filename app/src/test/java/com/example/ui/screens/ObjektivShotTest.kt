@@ -172,5 +172,9 @@ class ObjektivShotTest : BeatShotTestBase() {
         compose.mainClock.advanceTimeBy(2500)
         shot("setup_3_start")
         compose.onNodeWithTag("setup_start_test").assertExists()
+        compose.onNodeWithTag("setup_start_test").performClick()
+        compose.mainClock.advanceTimeBy(2500)
+        compose.onNodeWithTag("setup_ton").assertExists()
+        shot("setup_4_ton")
     }
 }

@@ -133,8 +133,20 @@ fun PersonalisationFlow(
     val chosen = options.filter { it.id in selected }
     val roomPhoto = chosen.firstOrNull()?.photo ?: openingPhoto
 
+    // B1 (3 Dec 2026, lane I): one camera for the whole first start. It pushes in a little with each
+    // stage and drifts sideways, so the stages read as one continuous move, not separate screens.
+    // Reduce-motion: no move.
+    val reduceMotion = rememberReduceMotion()
+    val camera = remember { Animatable(0f) }
+    LaunchedEffect(stage) { camera.animateTo(stage.toFloat(), tween(if (reduceMotion) 0 else 1400)) }
     Box(modifier.fillMaxSize().background(b.BgBase).testTag("flow_root")) {
         AnimatedContent(
+            modifier = Modifier.graphicsLayer {
+                val c = if (reduceMotion) 0f else camera.value
+                val z = 1f + 0.022f * c
+                scaleX = z; scaleY = z
+                translationX = -14f * c
+            },
             targetState = stage,
             transitionSpec = { fadeIn(tween(700)) togetherWith fadeOut(tween(700)) },
             label = "flow_stage"
