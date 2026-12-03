@@ -209,6 +209,37 @@ class MainViewModel internal constructor(
         LearningInsightEngine.build(observations, mistakes)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsightEngine.WeeklyReport(emptyList(), true))
     private val contentDataStore = application.contentDataStore
+
+    // Lane P (3 Dec 2026, Instinct): the plan-block offset survives process death
+    // within the same calendar day (stored as "date:offset"); a stale date is ignored.
+    init {
+        viewModelScope.launch {
+            val today = stintDayKey()
+            val stored = try {
+                contentDataStore.data.first()[ContentPrefs.STINT_OFFSET_V1]
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                null
+            }
+            val parts = stored?.split(':')
+            if (parts != null && parts.size == 2 && parts[0] == today && stintOffsetFlow.value == 0) {
+                parts[1].toIntOrNull()?.takeIf { it > 0 }?.let { stintOffsetFlow.value = it }
+            }
+            stintOffsetFlow.collect { offset ->
+                try {
+                    contentDataStore.edit { it[ContentPrefs.STINT_OFFSET_V1] = "${stintDayKey()}:$offset" }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    // Persistence is best effort; the in-memory offset stays authoritative.
+                }
+            }
+        }
+    }
+
+    private fun stintDayKey(): String =
+        java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
     private val commanderDataStore = application.commanderDataStore
     private val onboardingDataStore = application.onboardingDataStore
     private val sessionProgressDataStore = application.sessionProgressDataStore
