@@ -17,7 +17,10 @@ fun buildControllerDecisionFeed(
     prunedItems: List<PrunedContentEntity>,
     minutesSaved: Int,
     isAutoRotateTrack: Boolean,
-    selectedTrack: ContextTrack
+    selectedTrack: ContextTrack,
+    // Lane A personalisation (3 Dec 2026, Instinct): the rotation detail names
+    // the user's actual field mix instead of the hardcoded brand list.
+    profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile()
 ): List<ControllerDecisionEvent> {
     return buildList {
                 add(
@@ -65,7 +68,11 @@ fun buildControllerDecisionFeed(
                     ControllerDecisionEvent(
                         titleDe = "Lebenswelt-Rotation",
                         detailDe = if (isAutoRotateTrack) {
-                            "Auto-Rotation aktiv: aktuell ${selectedTrack.shortLabel} — rotiert automatisch pro Session zwischen Alltag, AMG/911, Esslingen & BVB."
+                            if (profile.mixLabel().isNotBlank()) {
+                                "Auto-Rotation aktiv: aktuell ${selectedTrack.shortLabel} — rotiert automatisch pro Session innerhalb deines Mix (${profile.mixLabel()})."
+                            } else {
+                                "Auto-Rotation aktiv: aktuell ${selectedTrack.shortLabel} — rotiert automatisch pro Session zwischen Alltag, AMG/911, Esslingen & BVB."
+                            }
                         } else {
                             "Manuell fixiert auf ${selectedTrack.shortLabel} (jederzeit auf Auto zurückstellbar)."
                         },
@@ -86,7 +93,10 @@ fun buildDiagnosticBriefing(
     skillEvidence: List<SkillEvidenceSnapshot>,
     remediationPlan: AdaptiveRemediationPlan?,
     prunedItems: List<PrunedContentEntity>,
-    minutesSaved: Int
+    minutesSaved: Int,
+    // Lane A personalisation (3 Dec 2026, Instinct): the track tag names the
+    // user's actual field mix (promptLine) instead of the hardcoded brands.
+    profile: com.example.data.resource.PersonalisationProfile = com.example.data.resource.PersonalisationProfile()
 ): String {
     return buildString {
                 append("Functional C1: $functionalReadiness% | Goethe Exam C1: $readiness% ($cefrLevel). ")
@@ -96,7 +106,9 @@ fun buildDiagnosticBriefing(
                     append("Long response time observed (>12.5s; translation is only a possibility) -> Prioritize rapid German sentence-frame practice. ")
                 }
                 val trackModeTag = if (isAutoRotateTrack) "Auto-Rotation" else "Manual Lock"
-                append("Track [$trackModeTag]: ${selectedTrack.titleDe} (Mercedes-AMG Powertrain / Porsche 911 / BVB 09 & SV 1845 Esslingen). ")
+                val trackDetail = profile.promptLine().takeIf { it.isNotBlank() }
+                    ?: "Mercedes-AMG Powertrain / Porsche 911 / BVB 09 & SV 1845 Esslingen"
+                append("Track [$trackModeTag]: ${selectedTrack.titleDe} ($trackDetail). ")
                 if (unresolvedMistakes.isNotEmpty()) {
                     append("Active Mistakes (${unresolvedMistakes.size}): ")
                     append(unresolvedMistakes.take(3).joinToString("; ") { "'${it.wrongChoice}' -> '${it.correctForm}'" })

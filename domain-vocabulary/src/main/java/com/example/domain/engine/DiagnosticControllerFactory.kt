@@ -19,7 +19,10 @@ fun createDiagnosticController(
     context: Context,
     geminiService: GeminiCoachingPort = GeminiC1Service(),
     learnerProfileProvider: () -> String = { LearnerProfileDefaults.NEUTRAL },
-    database: AppDatabase = AppDatabase.getInstance(context.applicationContext)
+    database: AppDatabase = AppDatabase.getInstance(context.applicationContext),
+    // Lane A personalisation (3 Dec 2026, Instinct): the profile spine the
+    // narratives consume via pick(); defaults keep behavior unchanged.
+    personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() }
 ): DiagnosticController = DiagnosticController(
     dao = database.diagnosticDao(),
     curriculum = C1CurriculumRepository(context.applicationContext),
@@ -42,5 +45,30 @@ fun createDiagnosticController(
         null
     },
     contentAssetDao = database.contentAssetDao(),
-    cachedArticleDao = database.cachedArticleDao()
+    cachedArticleDao = database.cachedArticleDao(),
+    // Lane O field banks (3 Dec 2026, Instinct). The assets may not exist yet;
+    // a missing or malformed bank degrades to an empty list and the Coach /
+    // Debrief texts stay exactly the neutral defaults.
+    personalisationProfileProvider = personalisationProfileProvider,
+    fieldErrorFeedbackProvider = lazyAsset("c1_field_error_feedback.json", context) {
+        com.example.data.resource.FieldErrorFeedback.fromJsonArray(it)
+    },
+    fieldScenarioProvider = lazyAsset("c1_field_scenarios.json", context) {
+        com.example.data.resource.FieldScenario.fromJsonArray(it)
+    }
 )
+
+private fun <T> lazyAsset(
+    name: String,
+    context: Context,
+    parse: (String) -> List<T>
+): () -> List<T> {
+    val loaded = lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        try {
+            context.applicationContext.assets.open(name).bufferedReader().use { parse(it.readText()) }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+    return { loaded.value }
+}

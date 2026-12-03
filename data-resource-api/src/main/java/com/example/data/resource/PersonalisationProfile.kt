@@ -155,3 +155,94 @@ data class PersonalisationProfile(
         }
     }
 }
+
+// Lane A + Lane O (3 Dec 2026, Instinct): field-tagged text banks the consumers
+// read through PersonalisationProfile.pick(). A missing or non-matching bank
+// falls back to the existing neutral text; nothing below invents evidence.
+// Schemas follow Lane O's c1_field_*.json bank layout (tags opt into the mix).
+
+/** One field-specific typical-error item (c1_field_error_feedback.json). */
+data class FieldErrorFeedback(
+    val id: String,
+    val fieldId: String = "",
+    val pillarId: String = "",
+    val archetypeId: String = "",
+    val skillDomain: String = "",
+    val contextSnippet: String = "",
+    val situationDe: String = "",
+    val typicalErrorDe: String = "",
+    val correctedDe: String = "",
+    val explanationDe: String = "",
+    val explanationDeInformell: String = "",
+    val c1AlternativesDe: List<String> = emptyList(),
+    val tags: Set<String> = emptySet()
+) {
+    /** Explanation in the register the profile assigns to [index]. */
+    fun explanationFor(register: Register): String =
+        if (register == Register.INFORMELL && explanationDeInformell.isNotBlank()) {
+            explanationDeInformell
+        } else {
+            explanationDe
+        }
+
+    companion object {
+        fun fromJsonArray(json: String): List<FieldErrorFeedback> {
+            val arr = org.json.JSONArray(json)
+            return (0 until arr.length()).map { i ->
+                val o = arr.getJSONObject(i)
+                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
+                    ?: emptyList()
+                FieldErrorFeedback(
+                    id = o.optString("id"),
+                    fieldId = o.optString("fieldId"),
+                    pillarId = o.optString("pillarId"),
+                    archetypeId = o.optString("archetypeId"),
+                    skillDomain = o.optString("skillDomain"),
+                    contextSnippet = o.optString("contextSnippet"),
+                    situationDe = o.optString("situationDe"),
+                    typicalErrorDe = o.optString("typicalErrorDe"),
+                    correctedDe = o.optString("correctedDe"),
+                    explanationDe = o.optString("explanationDe"),
+                    explanationDeInformell = o.optString("explanationDeInformell"),
+                    c1AlternativesDe = o.optJSONArray("c1AlternativesDe")
+                        ?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
+                    tags = (tags + o.optString("fieldId")).filter { it.isNotBlank() }.toSet()
+                )
+            }.filter { it.id.isNotBlank() }
+        }
+    }
+}
+
+/** One field-specific scenario entry (c1_field_scenarios.json, year-pack shape + tags). */
+data class FieldScenario(
+    val id: String,
+    val scenarioFamilyId: String = "",
+    val title: String = "",
+    val skill: String = "",
+    val context: String = "",
+    val subRegister: String = "",
+    val difficulty: String = "",
+    val tags: Set<String> = emptySet()
+) {
+    companion object {
+        fun fromJsonArray(json: String): List<FieldScenario> {
+            val arr = org.json.JSONArray(json)
+            return (0 until arr.length()).map { i ->
+                val o = arr.getJSONObject(i)
+                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
+                    ?: emptyList()
+                FieldScenario(
+                    id = o.optString("id"),
+                    scenarioFamilyId = o.optString("scenarioFamilyId"),
+                    title = o.optString("title"),
+                    skill = o.optString("skill"),
+                    context = o.optString("context"),
+                    subRegister = o.optString("subRegister"),
+                    difficulty = o.optString("difficulty"),
+                    tags = (tags + o.optString("context") + o.optString("subRegister"))
+                        .filter { it.isNotBlank() }.toSet()
+                )
+            }.filter { it.id.isNotBlank() }
+        }
+    }
+}
