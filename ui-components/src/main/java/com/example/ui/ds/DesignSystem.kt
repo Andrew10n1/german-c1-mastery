@@ -339,8 +339,9 @@ fun DsCard(
             .fillMaxWidth()
             .clip(shape)
             .background(
+                // Lane N: neutral lifted charcoal (white overlay on the canvas), no plum.
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color(0xFF211827), Color(0xFF141018))
+                    listOf(Color.White.copy(alpha = 0.075f), Color.White.copy(alpha = 0.04f))
                 )
             )
             .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
@@ -518,12 +519,15 @@ fun DsIconChip(
                     Modifier.semantics { this.contentDescription = contentDescription }
                 } else Modifier
             )
-            .size(size)
-            .clip(MaterialTheme.shapes.medium)
-            .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+            .size(size),
         contentAlignment = Alignment.Center
     ) {
-        ThemeIcon(icon = icon, size = size * 0.52f, tint = accent)
+        // Lane N: no tinted box. A plain, larger glyph; ember for the primary mood.
+        ThemeIcon(
+            icon = icon,
+            size = size * 0.72f,
+            tint = if (mood == DsMood.PRIMARY) DaylightColors.Ember else accent
+        )
     }
 }
 

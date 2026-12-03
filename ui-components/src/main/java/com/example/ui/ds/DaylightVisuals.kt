@@ -236,6 +236,5 @@ fun DsActionTile(
             style = MaterialTheme.typography.titleSmall,
             color = DaylightColors.Ivory,
         )
-        Text(text = "→", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ember)
     }
 }

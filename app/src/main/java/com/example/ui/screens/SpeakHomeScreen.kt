@@ -338,12 +338,26 @@ fun SpeakHomeScreen(
         }
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
-        com.example.ui.ds.DsActionTile(
-            text = if (showMoreSpeak) "Weniger" else "Mehr Übungen",
-            icon = if (showMoreSpeak) com.example.ui.icons.AppIcon.CHEVRON_UP else com.example.ui.icons.AppIcon.CHEVRON_DOWN,
-            onClick = { showMoreSpeak = !showMoreSpeak },
-            testTag = "speak_more_btn"
-        )
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) { showMoreSpeak = !showMoreSpeak }
+                .testTag("speak_more_btn"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            com.example.ui.ds.DsIconChip(
+                icon = if (showMoreSpeak) com.example.ui.icons.AppIcon.CHEVRON_UP else com.example.ui.icons.AppIcon.CHEVRON_DOWN,
+                mood = com.example.ui.ds.DsMood.PRIMARY,
+                size = 32.dp
+            )
+            Text(
+                text = if (showMoreSpeak) "Weniger" else "Mehr Übungen",
+                style = MaterialTheme.typography.titleMedium,
+                color = com.example.ui.ds.DaylightColors.Ember
+            )
+        }
         if (showMoreSpeak) {
         SpeakSectionHeader("Szenarien", com.example.ui.icons.AppIcon.CONVERSATION)
 
@@ -1312,7 +1326,7 @@ private fun ListeningCard(
 @Composable
 private fun SpeakSectionHeader(title: String, icon: com.example.ui.icons.AppIcon) {
     Row(
-        Modifier.fillMaxWidth().padding(top = DsSpace.sm),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
