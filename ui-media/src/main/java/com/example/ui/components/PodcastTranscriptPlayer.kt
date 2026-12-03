@@ -1504,7 +1504,7 @@ fun PodcastPlayerCard(
             text = {
                 Text(
                     "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, WLAN empfohlen. " +
-                        "Nach dem Download erstellt Whisper automatisch ein lokales Transkript, wenn kein Anbieter-Transkript verfügbar ist."
+                        "Ohne Anbieter-Transkript erstellt Whisper nach dem Download eines."
                 )
             },
             confirmButton = {

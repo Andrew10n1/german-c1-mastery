@@ -187,11 +187,10 @@ fun UebenHubScreen(
                         )
                     }
                 }
-                com.example.ui.ds.DsGlowButton(
+                com.example.ui.ds.DsButton(
                     text = "Drill starten · $drillMinutes Min",
                     onClick = onStartDrill,
-                    icon = AppIcon.PLAY,
-                    testTag = "uben_drill_start"
+                    tag = "uben_drill_start"
                 )
                 DsGhostAction(
                     text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
@@ -287,7 +286,8 @@ fun UebenHubScreen(
                 com.example.ui.ds.DsStateView(
                     kind = com.example.ui.ds.DsStateKind.EMPTY,
                     title = "Keine Module verfügbar",
-                    body = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+                    body = "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
+                    visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS) }
                 )
             }
         }

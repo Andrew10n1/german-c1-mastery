@@ -364,7 +364,7 @@ fun RegisterCompareCard(changes: List<RegisterChange>, modifier: Modifier = Modi
             )
             if (changes.isEmpty()) {
                 Text(
-                    text = "Nach der Bewertung erscheinen hier Register-Vergleiche aus deinem Text — vorher wird keine Musterlösung gezeigt.",
+                    text = "Register-Vergleiche erscheinen nach der Bewertung.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

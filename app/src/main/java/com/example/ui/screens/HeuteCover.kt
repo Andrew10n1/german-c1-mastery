@@ -105,22 +105,19 @@ internal fun HeuteCover(
         DaylightPhoto(
             imageRes = DaylightPlaces.hamburg,
             focusY = 0.55f,
-            // Audit 2 (3 Dec 2026, lane I): no violet sky. Charcoal top, ember horizon, and a
-            // mid scrim so the journey labels keep contrast over the sun glare (#4).
             wash = listOf(
-                0f to Color(0xFF1A1B1F),
-                0.28f to Color(0xFF8A4A2E),
+                0f to Color(0xFF2B1D14),
+                0.28f to Color(0xFFC2506A),
                 0.42f to Color(0xFFFFA064),
                 0.58f to Color.Transparent,
                 1f to Color.Transparent
             ),
             scrim = listOf(
-                0f to Color(0xFF0B0B0D).copy(alpha = 0.55f),
-                0.30f to Color(0xFF0B0B0D).copy(alpha = 0.30f),
-                0.50f to Color(0xFF0B0B0D).copy(alpha = 0.32f),
-                0.70f to Color(0xFF0B0B0D).copy(alpha = 0.50f),
-                0.88f to Color(0xFF0B0B0D).copy(alpha = 0.97f),
-                1f to Color(0xFF0B0B0D).copy(alpha = 0.97f)
+                0f to Color(0xFF3A2214).copy(alpha = 0.55f),
+                0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
+                0.50f to Color.Transparent,
+                0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
+                1f to Color(0xFF08040A).copy(alpha = 0.97f)
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -179,13 +176,11 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
-            // Audit 2 #1: charcoal DsCard instead of plum-grey glass.
-            com.example.ui.ds.DsCard(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = 22.dp,
-                surfaceColors = listOf(Color(0xFF1D1E22), Color(0xFF1D1E22))
+            DaylightGlass(
+                hazeState = hazeState,
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Column {
+                Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -203,17 +198,14 @@ internal fun HeuteCover(
                 )
                 Spacer(Modifier.height(14.dp))
                 Row(
-                    // Audit B2 (3 Dec 2026, Instinct, lane I): the label ellipsized at
-                    // 320dp ("Jetzt eintauchen · 15 …"). The pill now grows to a second
-                    // line instead of truncating the app's main action.
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 56.dp)
+                        .height(56.dp)
                         .clip(RoundedCornerShape(28.dp))
                         .background(DaylightColors.Cream)
                         .clickable(role = Role.Button, onClick = onAction)
                         .testTag("start_session_btn")
-                        .padding(horizontal = 20.dp, vertical = 6.dp),
+                        .padding(horizontal = 20.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
@@ -221,9 +213,11 @@ internal fun HeuteCover(
                         text = actionLabel,
                         style = DaylightButtonText,
                         color = DaylightColors.Ink,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    Spacer(Modifier.width(8.dp))
+                    Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ink)
                 }
             }
         }

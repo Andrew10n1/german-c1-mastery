@@ -256,7 +256,7 @@ fun VerbToEndDiagram(
             if (revealed >= 2) {
                 Text(
                     text = model.ruleDe
-                        ?: "Die unterordnende Konjunktion „${model.conjunction}“ schickt das finite Verb ans Satzende — das ist das Zeichen eines Nebensatzes.",
+                        ?: "„${model.conjunction}“ schickt das Verb ans Satzende: Nebensatz.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textPrimary
                 )

@@ -783,9 +783,9 @@ private fun ResourceStudyCard(
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(
                 if (resource.format == GermanResourceFormat.VIDEO)
-                    "Die folgende kuratierte Beschreibung ist kein Video-Transkript – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz."
+                    "Kein Transkript, nur eine Beschreibung. Tippe ein Wort an zum Übersetzen und Speichern."
                 else
-                    "Die folgende kuratierte Beschreibung ist kein Volltext der Quelle – tippe ein Wort an für Übersetzung und speichere es bei Bedarf in deinem Wortschatz.",
+                    "Kein Volltext, nur eine Beschreibung. Tippe ein Wort an zum Übersetzen und Speichern.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
