@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -48,19 +47,15 @@ import com.example.ui.ds.daylightSerif
  * short copy, no mascot, no cards-in-cards, no gold/amber/orange, no outline
  * ghost buttons.
  *
- * Variant A: hero + one CTA. Variant B: a shorter hero plus a plain
- * three-step "So startest du" strip (numbered rows, no cards). The owner
- * picks from renders; [variant] flips the choice.
+ * Variant A won the owner's pick (3 Dec 2026): hero + one CTA. The
+ * three-step-strip variant B is dropped.
  *
  * UNCOMPILED (Instinct): no local build on this machine; CI is the gate.
  */
-internal enum class HeuteEmptyVariant { A, B }
-
 @Composable
 internal fun HeuteEmptyHero(
     headline: String,
     onExplore: () -> Unit,
-    variant: HeuteEmptyVariant = HeuteEmptyVariant.A,
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -71,14 +66,8 @@ internal fun HeuteEmptyHero(
     val heroSize = with(density) {
         minOf(148.dp, (config.screenWidthDp * 0.375f).dp).toSp()
     }
-    // Viewport-capped height (cover rule). Variant B shortens the hero only
-    // slightly: at 560dp the bottom cluster collided with the sun arc
-    // (first render), so B keeps enough height for arc + cluster and lets
-    // the steps strip live below the fold.
-    val heroHeight = with(config) {
-        val cap = if (variant == HeuteEmptyVariant.A) 775.dp else 680.dp
-        minOf(cap, screenHeightDp.dp * if (variant == HeuteEmptyVariant.A) 0.96f else 0.84f)
-    }
+    // Viewport-capped height (same rule as the normal cover).
+    val heroHeight = with(config) { minOf(775.dp, screenHeightDp.dp * 0.96f) }
 
     Column(modifier = modifier.fillMaxWidth()) {
         Box(
@@ -173,48 +162,6 @@ internal fun HeuteEmptyHero(
                 }
             }
             DaylightGrain(modifier = Modifier.matchParentSize())
-        }
-
-        if (variant == HeuteEmptyVariant.B) {
-            // Short "so startest du" strip: three numbered rows, no cards.
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = "SO STARTEST DU",
-                    style = DaylightLabel,
-                    color = PaletteB.TextSecondary,
-                    maxLines = 1
-                )
-                val steps = listOf(
-                    "1" to "Entdecken — wähle einen Text, der dich interessiert.",
-                    "2" to "Lesen und hören — nimm Wörter und Strukturen mit.",
-                    "3" to "Anwenden — sprich und schreibe mit deinem Coach."
-                )
-                for ((num, line) in steps) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Text(
-                            text = num,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = PaletteB.AccentVioletLight,
-                            maxLines = 1
-                        )
-                        Text(
-                            text = line,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = DaylightColors.Ivory,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
         }
     }
 }
