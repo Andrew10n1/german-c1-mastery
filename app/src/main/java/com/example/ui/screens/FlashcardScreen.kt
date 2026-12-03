@@ -163,7 +163,11 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
         }
         Spacer(Modifier.height(8.dp))
-        Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.testTag("flashcards_count"))
+        Box(Modifier.fillMaxWidth().height(96.dp)) {
+            // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
+            Box(Modifier.size(300.dp).align(Alignment.CenterStart).background(Brush.radialGradient(listOf(Ember.copy(alpha = 0.09f), Color.Transparent))))
+            Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
+        }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
         Text("Dein Wortschatz an einem Ort: was du speicherst, wird hier trainiert.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_home"))
         val mineCount = d.deck.count { it.mine }
@@ -327,7 +331,10 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 Box(Modifier.padding(start = 8.dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
-            Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
+                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(Ember.copy(alpha = 0.10f), Color.Transparent))))
+                Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
                 val shown = if (result != null && hasCloze) card.exampleDe else prompt
                 Text(
@@ -342,6 +349,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 AnimatedVisibility(visible = hint && result == null, enter = fadeIn(), exit = fadeOut()) {
                     Text("Beginnt mit „${answer.take(1)}“", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp))
+                }
                 }
             }
             Spacer(Modifier.weight(1f))
