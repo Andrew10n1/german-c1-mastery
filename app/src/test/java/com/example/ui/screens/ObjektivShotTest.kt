@@ -108,7 +108,6 @@ class ObjektivShotTest : BeatShotTestBase() {
         compose.mainClock.advanceTimeBy(1500)
         compose.onNodeWithTag("objektiv_dial").assertExists()
         shot("flow_2_dial")
-        compose.onNodeWithTag("objektiv_primary").performClick()
         compose.onNodeWithTag("objektiv_done").performClick()
         compose.mainClock.advanceTimeBy(1500)
         compose.onNodeWithTag("flow_mix").assertExists()
