@@ -199,10 +199,9 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         settle()
         compose.onNodeWithTag("explore_card_broken-photo").assertExists()
-        val expectedHero = com.example.ui.components.variedDomainHero(
-            "SCIENCE_TECHNOLOGY", "https://example.org/broken-photo"
-        )
-        compose.onNodeWithText(expectedHero!!.credit).assertExists()
+        // 3 Dec 2026 (Instinct, lane I): the stock domain hero is replaced by the drawn glow
+        // cover as fallback (real publisher photo still wins when it loads), so no hero credit
+        // renders; the failed photo's credit must still appear nowhere.
         compose.onAllNodesWithText("Bild: Foto: nicht geladen").assertCountEquals(0)
         compose.onAllNodesWithText("Foto: nicht geladen").assertCountEquals(0)
     }
