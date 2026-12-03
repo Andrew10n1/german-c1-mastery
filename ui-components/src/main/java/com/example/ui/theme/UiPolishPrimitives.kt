@@ -404,8 +404,8 @@ fun FloatingDockNavigationBar(
             .fillMaxWidth()
             .background(
                 Brush.verticalGradient(
-                    0f to Color(0xFF15101C),
-                    1f to Color(0xFF08050C)
+                    0f to Color(0xFF16171A), // audit 2 #36 (3 Dec 2026, lane I): charcoal dock, no plum
+                    1f to Color(0xFF0B0C0E)
                 )
             )
     ) {
@@ -417,7 +417,7 @@ fun FloatingDockNavigationBar(
                     Brush.horizontalGradient(
                         listOf(
                             Color.Transparent,
-                            Color(0xFFE9B96E).copy(alpha = 0.55f),
+                            Color(0xFFFF9A5C).copy(alpha = 0.40f),
                             Color.Transparent
                         )
                     )
@@ -509,12 +509,7 @@ private fun RowScope.DockItem(
                     .size(46.dp, 30.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(
-                        Brush.horizontalGradient(
-                            listOf(
-                                Color(0xFFE9B96E).copy(alpha = 0.30f * pillAlpha),
-                                Color(0xFFC2506A).copy(alpha = 0.22f * pillAlpha)
-                            )
-                        )
+                        Color(0xFFFF9A5C).copy(alpha = 0.24f * pillAlpha) // ember highlight, no bronze gradient
                     )
             )
             Icon(
@@ -553,7 +548,7 @@ private fun RowScope.DockItem(
                 .padding(top = 4.dp)
                 .size(4.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFF1C987).copy(alpha = pillAlpha))
+                .background(Color(0xFFFF9A5C).copy(alpha = pillAlpha))
         )
     }
 }
