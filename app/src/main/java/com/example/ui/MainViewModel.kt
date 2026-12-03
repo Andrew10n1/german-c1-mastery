@@ -1096,9 +1096,6 @@ class MainViewModel internal constructor(
             diagnosticController.ensureInitialized()
         }
         viewModelScope.launch { observeRemediationPlansForAdaptiveTasks() }
-        // 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to
-        // run only after a manual refresh, so a fresh open never got original images.
-        enrichExploreImages()
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
@@ -1469,6 +1466,13 @@ class MainViewModel internal constructor(
     internal fun currentLearnerProfile(): String = _learnerProfile.value
 
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
+    /**
+     * 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to run
+     * only after a manual refresh, so a fresh open never got original images. Screens call this on
+     * entry; it is a no-op once every eligible item has an image or a cached verdict.
+     */
+    fun ensureExploreImages() = enrichExploreImages()
+
     private fun enrichExploreImages() {
         // 3 Dec 2026 (Instinct): every eligible imageless item (no 16 cap), in chunks of 12 so
         // images appear progressively; the enricher runs at most 4 lookups at once and caches.
