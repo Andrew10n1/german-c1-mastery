@@ -259,8 +259,8 @@ private fun PlacementQuestionContent(
             }
 
             Text(
-                "Diese kurze Einstufung erfasst sechs Grammatikbereiche. Sie bewertet keine produktiven Sprachfertigkeiten.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
+                "Sechs Grammatikbereiche, keine produktiven Fertigkeiten.",
+                style = MaterialTheme.typography.labelMedium,
                 color = palette.textSecondary
             )
         }
