@@ -2419,11 +2419,11 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                val c = Offset(w * 0.78f, h * 0.30f)
+                val c = Offset(w * 0.84f, h * 0.15f) // 3 Dec 2026 Berlin (Instinct): rings stay in the top-right corner, clear of the headline
                 for (i in 1..4) {
                     drawCircle(
                         color = ember.copy(alpha = 0.9f - i * 0.18f),
-                        radius = w * 0.07f * i,
+                        radius = w * 0.045f * i,
                         center = c,
                         style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 2.dp.toPx())
                     )
