@@ -758,13 +758,13 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .height(790.dp)
-            .background(com.example.ui.ds.DaylightColors.Night)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
             modifier = Modifier.matchParentSize().haze(hazeState),
             glowX = 0.78f,
-            glowY = 0.22f
+            glowY = 0.22f,
+            transparentTop = true
         )
         Text(
             text = "FORTSCHRITT",

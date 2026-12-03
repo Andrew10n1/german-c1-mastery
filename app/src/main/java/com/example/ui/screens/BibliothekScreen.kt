@@ -317,19 +317,19 @@ private fun WordsWall(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FilterChip(
+            com.example.ui.ds.DsChip(
+                text = "Alle · ${words.size}",
                 selected = activeCollection == null,
                 onClick = { onActiveCollectionChange(null) },
-                label = { Text("Alle · ${words.size}") },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_all")
             )
             collections.forEach { collection ->
-                FilterChip(
+                com.example.ui.ds.DsChip(
+                    text = "${collection.name} · ${collection.wordIds.count { it in liveIds }}",
                     selected = collection.id == activeCollection?.id,
                     onClick = {
                         onActiveCollectionChange(if (collection.id == activeCollection?.id) null else collection.id)
                     },
-                    label = { Text("${collection.name} · ${collection.wordIds.count { it in liveIds }}") },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_${collection.id}")
                 )
             }
@@ -359,10 +359,10 @@ private fun WordsWall(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LibraryWordSort.entries.forEach { option ->
-                FilterChip(
+                com.example.ui.ds.DsChip(
+                    text = option.label,
                     selected = option == sort,
                     onClick = { sortName = option.name },
-                    label = { Text(option.label) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_sort_${option.name.lowercase()}")
                 )
             }
@@ -374,10 +374,10 @@ private fun WordsWall(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 sources.take(12).forEach { (title, count) ->
-                    FilterChip(
+                    com.example.ui.ds.DsChip(
+                        text = "${title.take(28)} · $count",
                         selected = title == activeSource,
                         onClick = { activeSource = if (title == activeSource) null else title },
-                        label = { Text("${title.take(28)} · $count") },
                         modifier = Modifier.heightIn(min = 48.dp)
                     )
                 }
@@ -506,21 +506,20 @@ private fun WordEntry(
             .padding(vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Row(verticalAlignment = Alignment.Bottom) {
+        // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
+        Column {
             Text(
                 text = word.lemma.ifBlank { word.word },
                 style = daylightSerif(30.sp, italic = true),
                 color = DaylightColors.Ivory,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false)
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
-            Spacer(Modifier.width(DsSpace.sm))
             Text(
                 text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
                 style = daylightSerif(16.sp),
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -782,11 +781,12 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Alle", "Wörter", "Texte")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
+            val on = index == selected
             com.example.ui.ds.DsChip(
                 text = label,
-                selected = index == selected,
+                selected = on,
                 onClick = { onSelect(index) },
-                tag = "library_filter_$index"
+                modifier = Modifier.semantics { this.selected = on }.testTag("library_filter_$index")
             )
         }
     }
@@ -829,7 +829,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = "Lesen",
+            text = "LESEN",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,

@@ -966,7 +966,7 @@ fun PodcastPlayerCard(
                         // One tint family for the whole control row (Lane O 55, 3 Dec 2026, Instinct).
                         val rowTint = androidx.compose.material3.ButtonDefaults.textButtonColors(
                             contentColor = palette.textPrimary,
-                            disabledContentColor = palette.textPrimary.copy(alpha = 0.4f)
+                            disabledContentColor = palette.textPrimary.copy(alpha = 0.7f)
                         )
                         TextButton(
                             onClick = {
