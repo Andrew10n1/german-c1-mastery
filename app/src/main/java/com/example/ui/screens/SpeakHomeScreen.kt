@@ -179,7 +179,7 @@ fun SpeakHomeScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(168.dp)
+                .heightIn(min = 168.dp)
                 .clip(RoundedCornerShape(20.dp))
         ) {
             // City photo with the shared palette B scrim (same as Bibliothek and Profil).

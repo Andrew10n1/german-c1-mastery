@@ -848,10 +848,13 @@ private fun FortschrittHero(
                     Text(
                         text = "HEUTIGE SESSION",
                         style = com.example.ui.ds.DaylightLabel,
-                        color = ivory.copy(alpha = 0.75f)
+                        color = ivory.copy(alpha = 0.75f),
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Text(
                         text = "${doneToday.size} von 4",
+                        softWrap = false,
+                        modifier = Modifier.padding(start = 8.dp),
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 18.sp),
                         color = ivory
                     )

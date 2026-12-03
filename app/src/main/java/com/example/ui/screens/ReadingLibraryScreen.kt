@@ -433,14 +433,14 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY),
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = passage.title,
                     style = DsArticleTitle,
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -775,14 +775,14 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                     text = "AUTHENTISCH · ${anchor.primary.publisher.uppercase()}",
                     style = DsKickerStyle,
                     color = palette.accentFor(DsMood.PRIMARY),
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = anchor.primary.title,
                     style = DsArticleTitle,
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
@@ -806,7 +806,7 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                         text = anchor.summaryDe,
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary,
-                        maxLines = 2,
+                        maxLines = adaptiveMaxLines(2),
                         overflow = TextOverflow.Ellipsis
                     )
                 }

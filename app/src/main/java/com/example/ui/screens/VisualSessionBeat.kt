@@ -615,7 +615,7 @@ internal fun renderVisualLessonBeat(
                 ListeningDrawing()
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary, maxLines = adaptiveMaxLines(1), overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
                         "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)} · " +
@@ -670,7 +670,7 @@ internal fun renderVisualLessonBeat(
                         speakers.forEachIndexed { i, name ->
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Avatar(name, 52.dp, ring = i == 0)
-                                Text(name.take(10), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1)
+                                Text(name.take(10), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = adaptiveMaxLines(1))
                             }
                         }
                     }
@@ -1336,7 +1336,7 @@ private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
                     label,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     softWrap = false,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = DsSpace.sm)
                 )

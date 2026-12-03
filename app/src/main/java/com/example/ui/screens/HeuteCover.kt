@@ -198,7 +198,7 @@ internal fun HeuteCover(
         )
         Text(
             text = dateline.uppercase(),
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory,
             maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis,
@@ -206,7 +206,7 @@ internal fun HeuteCover(
         )
         Text(
             text = clock,
-            style = DaylightLabel.copy(textAlign = TextAlign.End),
+            style = DaylightLabel.copy(textAlign = TextAlign.End).cappedScale(1.3f),
             color = ivory.copy(alpha = 0.85f),
             maxLines = adaptiveMaxLines(1),
             modifier = Modifier
@@ -235,7 +235,7 @@ internal fun HeuteCover(
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
-                .padding(top = if (isLargeText()) (340f + largeTextExtraDp(80f)).dp else 0.dp)
+                .padding(top = if (isLargeText()) (470f + largeTextExtraDp(80f)).dp else 0.dp)
         ) {
             Text(
                 text = "HAMBURG · SPEICHERSTADT",

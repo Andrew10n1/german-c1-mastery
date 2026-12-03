@@ -102,7 +102,7 @@ fun FehlerJournalScreen(
                         text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",
                         style = daylightSerif(20.sp),
                         color = DaylightColors.Ivory,
-                        maxLines = 3,
+                        maxLines = adaptiveMaxLines(3),
                         overflow = TextOverflow.Ellipsis,
                     )
                     val skills = entry.record.skills
@@ -112,7 +112,7 @@ fun FehlerJournalScreen(
                         text = "${entry.record.occurrences}× gesehen · $skills",
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                         color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                        maxLines = 2,
+                        maxLines = adaptiveMaxLines(2),
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (entry.crossSkill) {

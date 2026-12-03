@@ -188,7 +188,7 @@ fun VisualLessonDeck(
                 "${module.title.uppercase()} · KARTE ${step.slide + 1}/${slides.size}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textSecondary,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
@@ -196,7 +196,7 @@ fun VisualLessonDeck(
                 step.stage.label + if (slide.isAiSynthesized) " · KI-generiert" else "",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.primaryAccent,
-                maxLines = 1
+                maxLines = adaptiveMaxLines(1)
             )
         }
 
@@ -297,7 +297,7 @@ private fun SeeStage(
             slide.highlightRule,
             style = MaterialTheme.typography.bodyLarge,
             color = palette.textSecondary,
-            maxLines = 2,
+            maxLines = adaptiveMaxLines(2),
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )

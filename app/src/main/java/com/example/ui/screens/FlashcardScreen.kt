@@ -53,6 +53,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
@@ -329,7 +331,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(2.dp).background(Ember))
                 }
                 Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-                Box(Modifier.padding(start = 8.dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
+                Box(Modifier.padding(start = 8.dp).size(48.dp).clickable(role = Role.Button, onClick = onBack).semantics { contentDescription = "Schließen" }.testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -389,9 +391,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        IconAction("flashcards_hint", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
+                        IconAction("flashcards_hint", "Hinweis anzeigen", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
                         DsButton("Prüfen", { if (typed.isNotBlank()) check() }, tag = "flashcards_check", modifier = Modifier.padding(horizontal = 16.dp))
-                        IconAction("flashcards_reveal", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
+                        IconAction("flashcards_reveal", "Antwort anzeigen", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
                     }
                 } else {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -447,10 +449,10 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
 
 /** Small circular icon action - the only secondary controls in a session. */
 @Composable
-private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
+private fun IconAction(tag: String, label: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Box(
-        Modifier.size(46.dp).clip(RoundedCornerShape(23.dp)).background(Color.White.copy(alpha = 0.06f))
-            .clickable(role = Role.Button, onClick = onClick).testTag(tag),
+        Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.06f))
+            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.testTag(tag),
         contentAlignment = Alignment.Center
     ) { icon() }
 }

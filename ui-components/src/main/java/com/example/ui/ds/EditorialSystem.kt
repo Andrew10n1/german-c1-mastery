@@ -58,7 +58,7 @@ fun EditorialSectionHeader(
 ) {
     val palette = LocalVibePalette.current
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = kicker, style = DsKickerStyle, color = palette.goldAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = kicker, style = DsKickerStyle, color = palette.goldAccent, maxLines = adaptiveMaxLines(1), overflow = TextOverflow.Ellipsis)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall.copy(
@@ -66,7 +66,7 @@ fun EditorialSectionHeader(
                 fontWeight = FontWeight.Medium
             ),
             color = palette.textPrimary,
-            maxLines = 2,
+            maxLines = adaptiveMaxLines(2),
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -117,7 +117,7 @@ fun EditorialStoryCard(
                 text = kicker,
                 style = DsKickerStyle,
                 color = palette.goldAccent,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
             Text(
@@ -127,7 +127,7 @@ fun EditorialStoryCard(
                     fontWeight = FontWeight.Medium
                 ),
                 color = palette.imprintStageText,
-                maxLines = 3,
+                maxLines = adaptiveMaxLines(3),
                 overflow = TextOverflow.Ellipsis
             )
         }
