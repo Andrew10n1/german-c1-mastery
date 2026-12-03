@@ -104,7 +104,7 @@ internal fun HeuteCover(
     ) {
         // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
         // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
-        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize().haze(hazeState)) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize()) {
             val w = size.width
             val h = size.height
             val ground = h * 0.62f
@@ -176,6 +176,26 @@ internal fun HeuteCover(
                 )
             )
         }
+        // Lane J (3 Dec 2026 Berlin, Instinct): owner rule, original photo first. The drawn
+        // skyline above only shows when the photo is missing. Navy tint at the top, a long
+        // fade into the base colour at the bottom so there is no seam under the hero.
+        DaylightPhoto(
+            imageRes = DaylightPlaces.hamburg,
+            focusY = 0.55f,
+            wash = listOf(
+                0f to com.example.ui.ds.PaletteB.BgTop,
+                0.5f to androidx.compose.ui.graphics.Color.Transparent,
+                1f to androidx.compose.ui.graphics.Color.Transparent
+            ),
+            scrim = listOf(
+                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.55f),
+                0.35f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.15f),
+                0.60f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.70f),
+                0.85f to com.example.ui.ds.PaletteB.BgBase,
+                1f to com.example.ui.ds.PaletteB.BgBase
+            ),
+            modifier = Modifier.matchParentSize().haze(hazeState)
+        )
         Text(
             text = dateline.uppercase(),
             style = DaylightLabel,
