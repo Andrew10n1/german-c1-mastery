@@ -248,9 +248,10 @@ fun UebenHubScreen(
         }
 
         // Later item 3: short module check — real ability, not exam prep.
-        if (checkModule != null) {
-            val check = remember(checkModule, quizPool) {
-                com.example.domain.engine.ModuleCheckEngine.build(checkModule!!, quizPool)
+        val activeCheckModule = checkModule
+        if (activeCheckModule != null) {
+            val check = remember(activeCheckModule, quizPool) {
+                com.example.domain.engine.ModuleCheckEngine.build(activeCheckModule, quizPool)
             }
             com.example.ui.components.ModuleCheckCard(
                 check = check,

@@ -240,10 +240,11 @@ private fun highlighted(text: String, known: Set<String>) = buildAnnotatedString
 
 @Composable
 private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int) {
+    if (curve.isEmpty()) return
     Canvas(Modifier.fillMaxWidth().height(110.dp)) {
         val w = size.width
         val h = size.height
-        val maxX = curve.last().first.toFloat()
+        val maxX = curve.last().first.toFloat().coerceAtLeast(1f)
         fun px(x: Int) = w * x / maxX
         fun py(y: Double) = h - (h * y.toFloat())
         val line = Path().apply {
@@ -295,8 +296,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     var hint by remember(position) { mutableStateOf(false) }
-    val hasCloze = card.clozeAnswer != null
-    val answer = if (hasCloze) card.clozeAnswer!! else card.expression
+    val clozeAnswer = card.clozeAnswer
+    val hasCloze = clozeAnswer != null
+    val answer = clozeAnswer ?: card.expression
 
     fun finish(grade: CardGrade) {
         result = grade
@@ -336,7 +338,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
                 Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
                 Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
-                val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
+                val prompt = (if (hasCloze) card.clozeSentence else null) ?: card.meaningEn
                 val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
                 Text(
                     emberBlanks(shown, if (hasCloze && result == null && !revealed) typed else null),

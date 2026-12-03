@@ -153,7 +153,12 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
 
     val entry = quizEntries[index]
     val item = remember(entry.id, target) {
-        RegisterLadder.quizItem(entry.id, target, shuffleSeed = index)!!
+        RegisterLadder.quizItem(entry.id, target, shuffleSeed = index)
+    }
+    if (item == null) {
+        // Unknown ladder entry (data mismatch): leave the quiz instead of crashing.
+        DaylightPrimaryButton(text = "Zurück zur Leiter", onClick = onExitQuiz, testTag = "register-quiz-done")
+        return
     }
 
     DaylightCard {

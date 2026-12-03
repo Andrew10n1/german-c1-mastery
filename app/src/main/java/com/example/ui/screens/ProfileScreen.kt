@@ -132,7 +132,6 @@ fun ProfileScreen(
     themeIconEnabled: Boolean = false,
     themeIconError: Boolean = false,
     onThemeIconEnabledChange: (Boolean) -> Unit = {},
-    onSelectThemeMode: (com.example.ui.theme.ThemeMode) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
     onRemoveSavedWord: (String) -> Unit = {},
