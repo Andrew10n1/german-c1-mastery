@@ -264,8 +264,8 @@ private fun SessionHeader(
             .padding(horizontal = DsSpace.sm, vertical = DsSpace.xs)
             .testTag("session_header"),
         shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.97f),
-        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.14f))
+        // Lane J (3 Dec 2026 Berlin, Instinct): no box, no border; the header sits on the charcoal canvas.
+        color = androidx.compose.ui.graphics.Color.Transparent
     ) {
         Column(
             modifier = Modifier
