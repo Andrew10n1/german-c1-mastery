@@ -166,14 +166,14 @@ class StudioAndBibliothekTest {
         compose.onNodeWithText("die Miete").assertExists()
         compose.onNodeWithText("Die Mieten in Berlin steigen schneller als die Löhne.", substring = true)
             .assertExists()
-        compose.onNodeWithTag("library_source_res-1").assertExists()
-
         compose.onNodeWithTag("library_word_w1").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals("die Miete", openedWord)
         assertEquals("Die Mieten in Berlin steigen schneller als die Löhne.", openedSentence)
         assertEquals("Mietpreise in Berlin", openedSource)
+        openTexteTab()
+        compose.onNodeWithTag("library_source_res-1").assertExists()
     }
 
     /** The expand click lands a few frames (and some real time) later on the Daylight page. */
@@ -190,6 +190,13 @@ class StudioAndBibliothekTest {
 
     // 3 Dec 2026 (Instinct): this test failed intermittently on CI when the first click landed
     // before the toggle had its click action. Click again only while the row is still absent.
+    /** Bibliothek has two tabs now (3 Dec 2026, Instinct): Wörter (default) and Texte. */
+    private fun openTexteTab() {
+        compose.onNodeWithTag("library_filter_1").performSemanticsAction(SemanticsActions.OnClick)
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
+    }
+
     private fun expandUntilRowExists(toggleTag: String, rowTag: String) {
         var attempts = 0
         while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty() &&
@@ -246,11 +253,11 @@ class StudioAndBibliothekTest {
         compose.waitForIdle()
 
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
-        compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
         expandUntilRowExists("library_words_expand", "library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
+        openTexteTab()
         expandUntilRowExists("library_sources_expand", "library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
@@ -319,6 +326,7 @@ class StudioAndBibliothekTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
+        openTexteTab()
         compose.onNodeWithText("ZUM ENTDECKEN").assertExists()
         compose.onNodeWithText("GEMERKTE QUELLEN").assertDoesNotExist()
         // Redesigned Bibliothek hero prints the summary in capitals.

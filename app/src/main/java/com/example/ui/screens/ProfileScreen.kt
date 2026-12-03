@@ -244,14 +244,8 @@ fun ProfileScreen(
             tag = "profile_open_progress_btn"
         )
 
-        // Mein Wortschatz: personal saved senses. A separate list — these
-        // words do NOT join the automatic lesson queue, saving creates no
-        // mastery, ratings only reschedule practice.
-        SavedWordsCard(
-            savedWords = savedWords,
-            onReview = onReviewSavedWord,
-            onRemove = onRemoveSavedWord
-        )
+        // 3 Dec 2026 (Instinct, Andrew): the saved-words list lives in Bibliothek only; Profil no longer
+        // repeats it. The Wortschatz row below is a count that opens the flashcards.
 
         // §47.10: My learning library — distinct from settings below.
         // 29 Nov 2026 (lane W6b): the 2×2 photo-tile grid is deleted (§1.6 — a
