@@ -135,7 +135,11 @@ fun CoachDebriefScreen(
                 com.example.ui.ds.DaylightColors.Charcoal,
                 com.example.ui.ds.DaylightColors.Charcoal
             ),
-            glowColor = androidx.compose.ui.graphics.Color.Transparent
+            glowColor = androidx.compose.ui.graphics.Color.Transparent,
+            // 3 Dec 2026, Instinct (Andrew's call): wordmark stays, block ~40% shorter.
+            titleSize = 48.dp,
+            height = 84.dp,
+            contentTopPadding = 18.dp
         )
         // 2 Dec 2026, Instinct (lane A): hero with the three real numbers, no mascot, no
         // celebration bloom. Every number comes from the CoachDebrief; a missing one is hidden.
@@ -148,48 +152,41 @@ fun CoachDebriefScreen(
             modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            // 3 Dec 2026, Instinct (Andrew's call): verdict and numbers merged into
+            // ONE line - check, serif verdict, the facts right-aligned.
+            val elapsed = current.elapsedDurationMinutes
+            val planned = current.plannedDurationMinutes
+            val stats = buildList {
+                if (elapsed != null) add(if (planned != null && planned > 0) "$elapsed/$planned Min" else "$elapsed Min")
+                if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal Schritte" else "$stepsDone Schritte")
+                if (best != null) add("Bestwert ${best.value} %")
+            }.joinToString(" · ")
+            Row(
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
                 Box(
                     modifier = Modifier
-                        .size(28.dp)
+                        .size(22.dp)
                         .clip(androidx.compose.foundation.shape.CircleShape)
                         .background(com.example.ui.ds.DaylightColors.Ember),
                     contentAlignment = androidx.compose.ui.Alignment.Center
-                ) { Text("✓", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink) }
-                Spacer(Modifier.width(12.dp))
+                ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.DaylightColors.Ink) }
                 Text(
                     "Session geschafft",
-                    style = com.example.ui.ds.daylightSerif(28.sp, italic = true),
+                    style = com.example.ui.ds.daylightSerif(18.sp, italic = true),
                     color = ivory,
+                    maxLines = 1,
                     modifier = Modifier.testTag("debrief_title")
                 )
-            }
-            val elapsed = current.elapsedDurationMinutes
-            val planned = current.plannedDurationMinutes
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.sm),
-                horizontalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                if (elapsed != null) {
-                    DebriefNumber(
-                        if (planned != null && planned > 0) "$elapsed/$planned" else "$elapsed",
-                        "Minuten",
-                        Modifier.weight(0.9f)
-                    )
-                }
-                if (stepsDone != null) {
-                    DebriefNumber(
-                        if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal" else "$stepsDone",
-                        "Schritte",
-                        Modifier.weight(0.9f)
-                    )
-                }
-                if (best != null) {
-                    // 3 Dec 2026, Instinct (lane A): "Bestwert: <skill>" wrapped mid-word in a
-                    // third-width column, so the score names its skill on a second line and
-                    // the wider column keeps long skill names ("Leseverstehen") on one line.
-                    DebriefNumber("${best.value} %", "Bestwert", Modifier.weight(1.2f), sublabel = best.key.labelDe)
-                }
+                Spacer(Modifier.weight(1f))
+                Text(
+                    stats,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ivory.copy(alpha = 0.75f),
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
             }
         }
 
@@ -197,7 +194,14 @@ fun CoachDebriefScreen(
         // distinct card straight under the numbers - sparkle, "Dein Coach". Visual-led
         // redesign (same day): ONE line only, the strength; the action duplicates plan
         // step 1 and went. Real engine text only, no invented copy.
-        DsCard(modifier = Modifier.testTag("debrief_coach_card")) {
+        DsCard(
+            modifier = Modifier.testTag("debrief_coach_card"),
+            // 3 Dec 2026, Instinct (Andrew's call): flat ivory veil on charcoal - zero purple.
+            surfaceColors = listOf(
+                com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f),
+                com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f)
+            )
+        ) {
             Row(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -314,8 +318,8 @@ fun CoachDebriefScreen(
             }
         }
 
-        // Learner can respond (§7.19)
-        DaylightSectionHeader(title = "PASST DER PLAN?")
+        // Learner can respond (§7.19). 3 Dec 2026, Instinct (Andrew's call): no
+        // section header - the actions speak for themselves.
             if (answered && linkedResponse != null) {
                 val answerDe = when {
                     linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
@@ -339,7 +343,7 @@ fun CoachDebriefScreen(
                     // DsGhostAction fills max width internally, so both need a
                     // weight or the second is pushed off-screen.
                     DsGhostAction(text = "Anpassen", modifier = Modifier.weight(1f), onClick = { showAdjust = true })
-                    DsGhostAction(text = "Feedback zum Feedback geben", modifier = Modifier.weight(1f), onClick = { showDisagree = true })
+                    DsGhostAction(text = "Feedback", modifier = Modifier.weight(1f), onClick = { showDisagree = true })
                 }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
@@ -468,13 +472,4 @@ private fun PlanRow(index: Int, item: CoachPlanItem, modifier: Modifier = Modifi
     }
 }
 
-@Composable
-private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier, sublabel: String? = null) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(value, style = com.example.ui.ds.daylightSerif(40.sp), color = com.example.ui.ds.DaylightColors.Ivory)
-        Text(label, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f))
-        if (sublabel != null) {
-            Text(sublabel, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.55f))
-        }
-    }
-}
+

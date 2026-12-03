@@ -329,6 +329,8 @@ fun DsCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     contentPadding: Dp = DsSpace.lg,
+    /** 3 Dec 2026, Instinct (lane A): flat-surface override for zero-purple screens; null keeps plum. */
+    surfaceColors: List<Color>? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
@@ -340,7 +342,7 @@ fun DsCard(
             .clip(shape)
             .background(
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(Color(0xFF211827), Color(0xFF141018))
+                    surfaceColors ?: listOf(Color(0xFF211827), Color(0xFF141018))
                 )
             )
             .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)

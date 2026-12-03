@@ -167,7 +167,8 @@ internal fun DaylightProfileHeader(
     // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
     // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
     gradientColors: List<Color> = listOf(Color(0xFF14123A), Color(0xFF2A1840), Color(0xFF0A0814)),
-    glowColor: Color = Color(0xFF8A3E7A)
+    glowColor: Color = Color(0xFF8A3E7A),
+    contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -212,7 +213,7 @@ internal fun DaylightProfileHeader(
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .padding(start = 22.dp, end = 22.dp, top = 54.dp, bottom = 18.dp),
+                .padding(start = 22.dp, end = 22.dp, top = contentTopPadding, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
