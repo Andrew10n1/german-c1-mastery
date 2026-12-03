@@ -145,7 +145,11 @@ class HybridC1AudioController(
     }
 
     private fun abandonAudioFocus() {
-        focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
+        // abandonAudioFocusRequest is API 26+; focusRequest is only set on 26+,
+        // so this never runs below O (lint cannot see that - gate it explicitly).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
+        }
         focusRequest = null
         if (legacyFocusHeld) {
             @Suppress("DEPRECATION")

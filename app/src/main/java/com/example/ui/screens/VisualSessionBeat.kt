@@ -639,7 +639,7 @@ internal fun renderVisualLessonBeat(
             }
             if (unit.content.listening.isNotBlank()) {
                 IvoryCard {
-                val palette = LocalVibePalette.current
+                    val palette = LocalVibePalette.current
                     Text(
                         "DIALOG DER EINHEIT · MITLESEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
