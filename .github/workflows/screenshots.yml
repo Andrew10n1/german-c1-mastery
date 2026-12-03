@@ -38,6 +38,8 @@ jobs:
             tests: "com.example.ui.screens.PodcastPlayerVisualShotTest com.example.ui.screens.RealContentShotTest com.example.ui.screens.RealContentNarrowShotTest com.example.ui.screens.RealContentWideShotTest com.example.ui.screens.HomeToSessionNavigationTest com.example.ui.screens.SessionPlayerIndexLabelTest com.example.ui.screens.ScreenCoverageShotTest com.example.ui.screens.ScreenCoverageNarrowShotTest com.example.ui.screens.ScreenCoverageVoiceExploreTest"
           - shard: lane-a
             tests: "com.example.ui.screens.LaneAShotTest"
+          - shard: lane-m
+            tests: "com.example.ui.screens.FlashcardShotTest"
           - shard: legacy
             tests: "com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors com.example.ui.screens.BeatCardScreenshotTest.pilotResumeStartsAtReachedStage com.example.ui.screens.BeatCardScreenshotTest.pilotFinishedFlowReopensAtRecall com.example.ui.screens.BeatCardScreenshotTest.pilotStageAdvanceCheckpoints com.example.ui.screens.BeatCardScreenshotTest.pilotMediaQuizReportsFirstChoiceOnce com.example.ui.theme.LauncherIconRenderTest"
     steps:
