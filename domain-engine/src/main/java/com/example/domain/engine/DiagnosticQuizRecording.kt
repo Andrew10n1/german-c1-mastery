@@ -1,6 +1,18 @@
 package com.example.domain.engine
 
 import com.example.data.local.LearningObservationEntity
+
+/**
+ * Lane K (3 Dec 2026, Instinct; owner decision, option a): how much a repeated
+ * correct answer on an already-seen template counts toward mastery. Before this,
+ * the full Bayesian posterior was discarded for known templates, so a strong
+ * learner who had seen every template stopped moving (Lane G's measured bug: a
+ * true ~90 read as ~86). A repeated correct answer now closes this fraction of
+ * the gap to the freshly computed posterior; the full update stays reserved for
+ * new templates. Repeated WRONG answers keep the old behavior (no mastery move):
+ * their signal already flows through the mistake ledger and repair queue.
+ */
+private const val REPEATED_TEMPLATE_MASTERY_CREDIT = 0.25f
 import com.example.data.local.DiagnosticSessionLogEntity
 import com.example.data.local.ErrorPatternEntity
 import com.example.data.local.PillarMasteryEntity
@@ -107,6 +119,23 @@ suspend fun DiagnosticController.recordQuizAnswerImpl(
         )
         answersSinceCalibration++
         if (answersSinceCalibration >= IRT_RECALIBRATE_EVERY) recalibrateIrt()
+        // Lane K (3 Dec 2026, Instinct, option a): on a known template the full
+        // posterior is still withheld, but a correct answer now moves mastery a
+        // little (REPEATED_TEMPLATE_MASTERY_CREDIT of the gap to the posterior),
+        // so consistently correct learners keep converging upward. Tier and
+        // counters keep the conservative prior values; only mastery/sigma move.
+        val dampenedRepeatedUpdate = if (
+            !isNewTemplate && isCorrect && posterior.updatedMastery > existing.masteryScore
+        ) {
+            updatedPillar.copy(
+                masteryScore = existing.masteryScore +
+                    (posterior.updatedMastery - existing.masteryScore) * REPEATED_TEMPLATE_MASTERY_CREDIT,
+                confidenceSigma = existing.confidenceSigma +
+                    (posterior.updatedSigma - existing.confidenceSigma) * REPEATED_TEMPLATE_MASTERY_CREDIT,
+                targetDifficultyTier = existing.targetDifficultyTier
+            )
+        } else null
+        val effectiveMasteryUpdate = if (isNewTemplate) updatedPillar else dampenedRepeatedUpdate
         persistLearningObservation(
             LearningObservationEntity(
                 observationId = "quiz_${item.id}_$now",
@@ -130,8 +159,8 @@ suspend fun DiagnosticController.recordQuizAnswerImpl(
                 createdAt = now,
                 skillId = skill?.id
             ),
-            pillar = item.pillar.takeIf { isNewTemplate },
-            masteryUpdate = updatedPillar.takeIf { isNewTemplate }
+            pillar = item.pillar.takeIf { effectiveMasteryUpdate != null },
+            masteryUpdate = effectiveMasteryUpdate
         )
         recordQuizTransferEvidence(item, isCorrect, responseTimeMs, isLastInBurst, assessmentVersion, posterior, now)
 
