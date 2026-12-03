@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import com.example.domain.model.ContextTrack
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -21,3 +23,6 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("heute_personalisation_strip")
     )
 }
+
+/** Context track of the user's leading Fachgebiet; Entdecken missions read it instead of GENERAL. */
+val LocalFieldContextTrack = compositionLocalOf { ContextTrack.GENERAL }

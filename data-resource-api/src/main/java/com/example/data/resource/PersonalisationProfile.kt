@@ -112,4 +112,18 @@ data class PersonalisationProfile(
             "$name ${(fieldShare(f.id) * 100).toInt()}"
         }
     }
+
+    /** One line for AI prompts: field mix, interests, register. Empty when nothing is chosen. */
+    fun promptLine(): String {
+        val parts = mutableListOf<String>()
+        if (activeFields.isNotEmpty()) parts += "Fachgebiet " + activeFields.joinToString(", ") { "${it.labelDe} ${(fieldShare(it.id) * 100).toInt()}%" }
+        if (interests.isNotEmpty()) parts += "Interessen " + interests.sorted().joinToString(", ")
+        val shares = styleShares()
+        if (shares.containsKey(Sprachstil.UMGANGSSPRACHE)) {
+            parts += "Sprachstil " + shares.entries.joinToString(", ") { (id, v) ->
+                "${if (id == Sprachstil.UMGANGSSPRACHE) "Umgangssprache (als informell kennzeichnen)" else "Standard C1"} ${(v * 100).toInt()}%"
+            }
+        }
+        return if (parts.isEmpty()) "" else parts.joinToString("; ") + "."
+    }
 }
