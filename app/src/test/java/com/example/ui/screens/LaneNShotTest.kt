@@ -94,4 +94,33 @@ class LaneNShotTest : ScreenCoverageBase() {
         settle()
         shot("lane_n_bibliothek_empty_390")
     }
+
+    @Test fun studioInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                StudioScreen(
+                    dueReviews = 7, savedWords = 24,
+                    readingPassageTitle = "Mietpreise in Berlin", readingPassageWordCount = 320,
+                    onStartSpeaking = {}, onStartListening = {}, onStartReading = {}, onStartWriting = {},
+                    onReviewDue = {}, onOpenExam = {}, onOpenCurriculum = {}
+                )
+            }
+        }
+        settle()
+        shot("lane_n_studio_390")
+    }
+
+    @Test fun lesesaalInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                ReadingLibraryScreen(
+                    wordLookupState = com.example.ui.components.WordLookupUiState.Idle,
+                    onSaveTappedWord = {}, onDismissWordSheet = {},
+                    onWordTapped = { _, _, _, _ -> }
+                )
+            }
+        }
+        settle()
+        shot("lane_n_lesesaal_390")
+    }
 }

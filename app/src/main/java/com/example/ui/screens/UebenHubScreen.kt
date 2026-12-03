@@ -142,7 +142,7 @@ fun UebenHubScreen(
                 Text(
                     "KOLLOKATIONEN · HEUTE IM REVIEW",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent
+                    color = com.example.ui.ds.DaylightColors.Ember
                 )
                 Text(
                     "${reviewSet.size} Wendungen",
@@ -192,10 +192,11 @@ fun UebenHubScreen(
                     onClick = onStartDrill,
                     tag = "uben_drill_start"
                 )
-                DsGhostAction(
-                    text = if (reviewOpen) "Weniger anzeigen" else "Alle Wendungen & Transferaufgabe",
+                com.example.ui.ds.DsButton(
+                    text = if (reviewOpen) "Weniger" else "Alle Wendungen",
                     onClick = { reviewOpen = !reviewOpen },
-                    testTag = "uben_collocation_toggle"
+                    tone = com.example.ui.ds.DsButtonTone.Secondary,
+                    tag = "uben_collocation_toggle"
                 )
             }
             // Quiet rule, not a box edge: closes the focal block before
@@ -227,7 +228,7 @@ fun UebenHubScreen(
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    DsIconChip(icon = category.icon, mood = DsMood.SECONDARY, size = 36.dp)
+                    DsIconChip(icon = category.icon, mood = DsMood.PRIMARY, size = 36.dp)
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             text = category.title,
@@ -263,8 +264,6 @@ fun UebenHubScreen(
             var showAllModules by remember { mutableStateOf(false) }
             Column(modifier = Modifier.testTag("uben_module_check_list")) {
                 DsSectionHeader(title = "Modul-Check")
-                Text("Kurze Aufgaben aus deinem Modul – echtes Können, kein Prüfungsergebnis.",
-                    style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 val visibleModules = if (showAllModules) modules else modules.take(4)
                 visibleModules.forEach { module ->
                     DsGhostAction(
@@ -286,13 +285,13 @@ fun UebenHubScreen(
                 com.example.ui.ds.DsStateView(
                     kind = com.example.ui.ds.DsStateKind.EMPTY,
                     title = "Keine Module verfügbar",
-                    body = "Die Übungsmodule konnten nicht geladen werden.",
+                    body = "",
                     visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS) }
                 )
             }
         }
 
-        DsGhostAction(text = "Zurück zu Heute", onClick = onBack)
+        com.example.ui.ds.DsButton(text = "Zurück zu Heute", onClick = onBack, tone = com.example.ui.ds.DsButtonTone.Secondary)
     }
 }
 

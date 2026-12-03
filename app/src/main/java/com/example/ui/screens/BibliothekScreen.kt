@@ -154,7 +154,7 @@ fun BibliothekScreen(
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
                 Text(
-                    text = "Neu laden →",
+                    text = "Neu laden",
                     style = DaylightLabel,
                     color = DaylightColors.Ivory.copy(alpha = 0.85f),
                     modifier = Modifier
@@ -701,11 +701,6 @@ private fun SourcesIndex(
                         }
                     }
                 }
-                Text(
-                    text = "→",
-                    style = daylightSerif(22.sp),
-                    color = DaylightColors.Ivory.copy(alpha = 0.85f)
-                )
             }
                 }
         if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
@@ -713,7 +708,7 @@ private fun SourcesIndex(
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
-                text = if (expanded) "Weniger Quellen anzeigen ↑" else "${resources.size - 10} weitere Quellen anzeigen ↓",
+                text = if (expanded) "Weniger" else "+${resources.size - 10}",
                 style = DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.85f),
                 modifier = Modifier.heightIn(min = 48.dp)
@@ -724,7 +719,7 @@ private fun SourcesIndex(
             )
         }
         Text(
-            text = "Mehr entdecken →",
+            text = "Mehr entdecken",
             style = DaylightLabel,
             color = DaylightColors.Ivory.copy(alpha = 0.85f),
             modifier = Modifier
@@ -751,20 +746,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
             style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
-        Text(
-            text = "Tippe in einem Text ein Wort an und speichere es. Es landet hier, mit seinem Satz.",
-            style = daylightSerif(16.sp),
-            color = DaylightColors.Ivory.copy(alpha = 0.7f)
-        )
-        Text(
-            text = "Entdecken öffnen →",
-            style = DaylightLabel,
-            color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onExploreMore)
-                .padding(top = DsSpace.sm)
-        )
+        com.example.ui.ds.DsButton(text = "Entdecken öffnen", onClick = onExploreMore)
     }
 }
 
@@ -801,27 +783,12 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Alle", "Wörter", "Texte")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
-            val on = index == selected
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Tab) { onSelect(index) }
-                    .semantics { this.selected = on }
-                    .testTag("library_filter_$index"),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = label,
-                    style = DaylightLabel.copy(fontFamily = com.example.ui.ds.InterDaylightFamily, fontSize = 14.sp, letterSpacing = 0.sp),
-                    color = if (on) DaylightColors.Ink else DaylightColors.Ivory,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(17.dp))
-                        .background(if (on) DaylightColors.Ivory else DaylightColors.Night.copy(alpha = 0.45f))
-                        .border(1.dp, Color.White.copy(alpha = if (on) 0f else 0.25f), RoundedCornerShape(17.dp))
-                        .heightIn(min = 30.dp)
-                        .padding(horizontal = 17.dp, vertical = 6.dp)
-                )
-            }
+            com.example.ui.ds.DsChip(
+                text = label,
+                selected = index == selected,
+                onClick = { onSelect(index) },
+                tag = "library_filter_$index"
+            )
         }
     }
 }
@@ -863,7 +830,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
-            text = "LESEN →",
+            text = "Lesen",
             style = DaylightLabel,
             color = ivory.copy(alpha = 0.85f),
             maxLines = 1,

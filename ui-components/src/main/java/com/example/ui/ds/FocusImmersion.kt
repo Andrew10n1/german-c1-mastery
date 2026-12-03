@@ -420,7 +420,7 @@ fun DsStateView(
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() }
         )
-        Text(
+        if (body.isNotBlank()) Text(
             text = body,
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
