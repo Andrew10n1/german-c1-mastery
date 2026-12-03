@@ -187,9 +187,9 @@ fun CoachHomeScreen(
                 ?: "Deutsch. Mit Haltung.",
             standfirst = if (stageLead != null) {
                 // Lane N (3 Dec 2026): the focus line lives in HeuteFocusPanel
-                // below; the stage keeps the lead's own reason, first clause
-                // only, so the serif standfirst never truncates mid-sentence.
-                routeWhyToday(stageLead).substringBefore(';').trim()
+                // below; the stage standfirst stays a few words, never a
+                // truncated sentence.
+                "Fokus: ${stageLead.targetPillar.titleDe}"
             } else {
                 "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
             },

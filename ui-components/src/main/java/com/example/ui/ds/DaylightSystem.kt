@@ -365,7 +365,7 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),
-                    color = if (i == 0) Color(0xFFFFD9A8) else Color.White.copy(alpha = 0.85f)
+                    color = if (i == 0) PaletteB.GlowLavender else Color.White.copy(alpha = 0.85f) // lane N (3 Dec 2026): lavender, no amber
                 )
             }
         }
