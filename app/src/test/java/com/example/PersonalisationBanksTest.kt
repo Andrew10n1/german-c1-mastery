@@ -2,6 +2,9 @@ package com.example
 
 import com.example.data.resource.Fachgebiet
 import com.example.data.resource.InterestTopics
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1SkillDomain
+import com.example.domain.model.ErrorArchetype
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -115,6 +118,24 @@ class PersonalisationBanksTest {
             assertTrue(
                 "error_feedback/${item.getString("id")}: correctedDe must differ from typicalErrorDe",
                 item.getString("correctedDe") != item.getString("typicalErrorDe")
+            )
+            // Lane A mistake-ledger fields (3 Dec 2026): id doubles as the SRS itemVersion,
+            // situationDe/typicalErrorDe/correctedDe map to context/wrongChoice/correctForm.
+            assertTrue(
+                "error_feedback/${item.getString("id")}: unknown pillarId",
+                C1Pillar.entries.any { it.id == item.getString("pillarId") }
+            )
+            assertTrue(
+                "error_feedback/${item.getString("id")}: unknown archetypeId",
+                ErrorArchetype.entries.any { it.id == item.getString("archetypeId") }
+            )
+            assertTrue(
+                "error_feedback/${item.getString("id")}: unknown skillDomain",
+                C1SkillDomain.entries.any { it.id == item.getString("skillDomain") }
+            )
+            assertTrue(
+                "error_feedback/${item.getString("id")}: contextSnippet blank",
+                item.getString("contextSnippet").isNotBlank()
             )
         }
         assertArrayCoversFields(arr, "error_feedback", MIN_PER_TYPE)

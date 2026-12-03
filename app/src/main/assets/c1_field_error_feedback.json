@@ -3,7 +3,7 @@
   "provenance": {
     "created": "3 Dec 2026 (Lane O, Instinct)",
     "purpose": "Field-tagged C1 text banks for the personalisation spine (PersonalisationProfile.pick). Tags: Fachgebiet id + InterestTopics names. Registers as inline variants (Standard + Informell); consumers choose via profile.registerFor(index). No real company or person names.",
-    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes"
+    "batch": "1-sample: ENGINEERING_AUTOMOTIVE (2 items per type) pending format sign-off; full batch 1 adds FOOTBALL_COACHING + completes volumes. Lane A schema (3 Dec): pillarId/archetypeId/skillDomain/contextSnippet map items into the mistake-ledger SRS path (id = itemVersion; situationDe/typicalErrorDe/correctedDe = context/wrongChoice/correctForm)."
   },
   "errorFeedback": [
     {
@@ -21,7 +21,11 @@
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
         "Technologie"
-      ]
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Messreihen-Mail ans Projektteam"
     },
     {
       "id": "fe_auto_02",
@@ -38,7 +42,11 @@
       "tags": [
         "ENGINEERING_AUTOMOTIVE",
         "Technologie"
-      ]
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Rückfrage in der Fertigungsplanung"
     }
   ]
 }
