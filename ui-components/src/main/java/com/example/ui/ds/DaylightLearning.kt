@@ -97,7 +97,8 @@ fun DaylightExerciseCard(
     rowStates: List<ExerciseRowState>,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 22.dp
+    cornerRadius: Dp = 22.dp,
+    answerTagPrefix: String = "daylight_answer_"
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     Column(
@@ -134,7 +135,7 @@ fun DaylightExerciseCard(
                 state = state,
                 skill = skill,
                 onClick = { onSelect(index) },
-                modifier = Modifier.testTag("daylight_answer_$index")
+                modifier = Modifier.testTag("$answerTagPrefix$index")
             )
         }
     }
@@ -230,3 +231,27 @@ fun DaylightProgressRing(
         }
     }
 }
+
+
+/**
+ * Palette for an ivory paper card on a Night page (Lane J, 3 Dec 2026 Berlin, Instinct): ink text,
+ * cream tiles, ink as the action colour. No red: the "wrong" colour is ink, state is shown by text.
+ */
+fun daylightIvoryCardPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
+    isDark = false,
+    cardSurface = DaylightColors.Ivory,
+    elevatedSurface = DaylightColors.Cream,
+    imprintStageBg = DaylightColors.Ivory,
+    imprintStageSurface = DaylightColors.Cream,
+    imprintStageText = DaylightColors.Ink,
+    imprintStageSubtext = DaylightColors.Ink.copy(alpha = 0.72f),
+    borderStroke = DaylightColors.Ink.copy(alpha = 0.16f),
+    primaryAccent = DaylightColors.Ink,
+    onPrimaryAccent = DaylightColors.Ivory,
+    secondaryAccent = DaylightColors.Ink.copy(alpha = 0.8f),
+    tertiaryAccent = DaylightColors.Ember,
+    goldAccent = DaylightColors.Ember,
+    warningRed = DaylightColors.Ink,
+    textPrimary = DaylightColors.Ink,
+    textSecondary = DaylightColors.Ink.copy(alpha = 0.72f)
+)

@@ -270,6 +270,8 @@ private fun ClauseSnapActionRow(
                 OutlinedButton(
                     onClick = onReset,
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary),
+                    border = BorderStroke(1.dp, palette.textPrimary.copy(alpha = 0.4f)),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -281,7 +283,9 @@ private fun ClauseSnapActionRow(
                     enabled = checkEnabled,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent)
+                        contentColor = contentColorOnAccent(palette.primaryAccent),
+                        disabledContainerColor = palette.textPrimary.copy(alpha = 0.14f),
+                        disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
                     ),
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
@@ -312,7 +316,7 @@ private fun ClauseSnapResultCard(
                         ) {
                             Icon(
                                 imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
-                                contentDescription = if (isSolved) "Richtige Lösung" else "Falsche Reihenfolge",
+                                contentDescription = if (isSolved) "Richtige Lösung" else "Noch einmal",
                                 tint = feedbackAccent,
                                 modifier = Modifier
                                     .size(18.dp)
@@ -347,7 +351,7 @@ fun InteractiveClauseSnapCard(
     modifier: Modifier = Modifier,
     onFirstWrongCheck: ((submittedOrder: List<String>) -> Unit)? = null
 ) {
-    val palette = LocalVibePalette.current
+    val palette = com.example.ui.ds.daylightIvoryCardPalette(LocalVibePalette.current)
     val selectedIndices = remember(puzzle) { mutableStateListOf<Int>() }
     var checked by remember(puzzle) { mutableStateOf(false) }
     // First failed check is the only mistake evidence; later retries after seeing

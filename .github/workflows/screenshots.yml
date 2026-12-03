@@ -40,6 +40,8 @@ jobs:
             tests: "com.example.ui.screens.LaneAShotTest"
           - shard: lane-m
             tests: "com.example.ui.screens.FlashcardShotTest"
+          - shard: lane-j
+            tests: "com.example.ui.screens.LaneJShotTest"
           - shard: legacy
             tests: "com.example.ui.screens.BeatCardScreenshotTest.visualLessonDeck com.example.ui.screens.BeatCardScreenshotTest.readingUnitFallbackWithoutPassage com.example.ui.screens.BeatCardScreenshotTest.listeningCardOnlineAndOffline com.example.ui.screens.BeatCardScreenshotTest.sentenceSurgeryRoleColors com.example.ui.screens.BeatCardScreenshotTest.pilotResumeStartsAtReachedStage com.example.ui.screens.BeatCardScreenshotTest.pilotFinishedFlowReopensAtRecall com.example.ui.screens.BeatCardScreenshotTest.pilotStageAdvanceCheckpoints com.example.ui.screens.BeatCardScreenshotTest.pilotMediaQuizReportsFirstChoiceOnce com.example.ui.theme.LauncherIconRenderTest"
     steps:
