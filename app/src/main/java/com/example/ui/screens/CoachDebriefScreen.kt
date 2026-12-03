@@ -46,6 +46,7 @@ import com.example.domain.engine.LearnerResponse
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsButton
+import com.example.ui.ds.PaletteB
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
@@ -148,9 +149,9 @@ fun CoachDebriefScreen(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .background(DaylightColors.Ember),
+                        .background(PaletteB.PrimaryFill),
                     contentAlignment = Alignment.Center
-                ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = DaylightColors.Ink) }
+                ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = PaletteB.TextPrimary) }
                 Text(
                     "Session geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
@@ -186,7 +187,7 @@ fun CoachDebriefScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text("✦", style = MaterialTheme.typography.titleSmall, color = DaylightColors.Ember)
+                Text("✦", style = MaterialTheme.typography.titleSmall, color = PaletteB.PrimaryFill)
                 Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
             }
             Text(
@@ -338,12 +339,12 @@ fun CoachDebriefScreen(
     }
 }
 
-/** The reward ring: ember sweep on a quiet ivory track, the score in serif inside.
+/** The reward ring: violet sweep on a quiet ivory track, the score in serif inside.
  *  [fraction] is a plain float so a motion pass can animate the sweep in place. */
 @Composable
 private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
-    val ember = DaylightColors.Ember
+    val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     Box(contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.size(184.dp)) {
             val stroke = 13.dp.toPx()
@@ -352,7 +353,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
             val arcSize = Size(diameter, diameter)
             val style = Stroke(width = stroke, cap = StrokeCap.Round)
             drawArc(track, -90f, 360f, false, topLeft, arcSize, style = style)
-            drawArc(ember, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
+            drawArc(sweep, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(centerText, style = com.example.ui.ds.daylightSerif(38.sp), color = DaylightColors.Ivory)
@@ -376,7 +377,7 @@ private fun SkillArc(
     modifier: Modifier = Modifier
 ) {
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
-    val fill = if (highlight) DaylightColors.Ember else DaylightColors.Ivory.copy(alpha = 0.55f)
+    val fill = if (highlight) PaletteB.PrimaryFill else DaylightColors.Ivory.copy(alpha = 0.55f)
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(contentAlignment = Alignment.Center) {
             Canvas(modifier = Modifier.size(72.dp)) {
@@ -444,30 +445,30 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
 /** A distinct drawn glyph per concept: circle, diamond, triangle, square. */
 @Composable
 private fun ChipGlyph(number: Int) {
-    val ember = DaylightColors.Ember
+    val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     Canvas(modifier = Modifier.size(10.dp)) {
         when (number) {
-            1 -> drawCircle(ember)
+            1 -> drawCircle(sweep)
             2 -> {
                 val path = Path().apply {
                     moveTo(size.width / 2f, 0f); lineTo(size.width, size.height / 2f)
                     lineTo(size.width / 2f, size.height); lineTo(0f, size.height / 2f); close()
                 }
-                drawPath(path, ember)
+                drawPath(path, sweep)
             }
             3 -> {
                 val path = Path().apply {
                     moveTo(size.width / 2f, 0f); lineTo(size.width, size.height)
                     lineTo(0f, size.height); close()
                 }
-                drawPath(path, ember)
+                drawPath(path, sweep)
             }
-            else -> drawRect(ember)
+            else -> drawRect(sweep)
         }
     }
 }
 
-/** The next steps as a drawn timeline: ember nodes on one hairline, each with its
+/** The next steps as a drawn timeline: violet nodes on one hairline, each with its
  *  numbered label (the "1. <headline>" node keeps AiTrainingInteractionTest green). */
 @Composable
 private fun PlanTimeline(plan: List<CoachPlanItem>) {
@@ -495,7 +496,7 @@ private fun PlanTimeline(plan: List<CoachPlanItem>) {
                         modifier = Modifier
                             .size(13.dp)
                             .clip(CircleShape)
-                            .background(DaylightColors.Ember)
+                            .background(PaletteB.PrimaryFill)
                     )
                     Spacer(Modifier.height(DsSpace.xs))
                     Text(
