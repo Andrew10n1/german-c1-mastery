@@ -105,8 +105,8 @@ fun SessionCover(
             val w = size.width; val h = size.height
             val ember = com.example.ui.ds.DaylightColors.Ember
             val path = androidx.compose.ui.graphics.Path().apply {
-                moveTo(-w * 0.05f, h * 0.36f)
-                cubicTo(w * 0.25f, h * 0.36f, w * 0.30f, h * 0.12f, w * 0.55f, h * 0.14f)
+                moveTo(-w * 0.05f, h * 0.22f)
+                cubicTo(w * 0.25f, h * 0.22f, w * 0.30f, h * 0.10f, w * 0.55f, h * 0.14f)
                 cubicTo(w * 0.80f, h * 0.16f, w * 0.85f, h * 0.30f, w * 1.05f, h * 0.10f)
             }
             drawPath(path, ember.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
