@@ -112,13 +112,13 @@ class MainViewModel internal constructor(
         this(application, database, initializeBackgroundTasks = true)
 
     internal val geminiService = GeminiC1Service(
-        learnerProfileProvider = { currentLearnerProfile() },
+        learnerProfileProvider = { promptLearnerContext() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
     val diagnosticController = createDiagnosticController(
         context = application,
         geminiService = geminiService,
-        learnerProfileProvider = { currentLearnerProfile() },
+        learnerProfileProvider = { promptLearnerContext() },
         database = database
     )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
@@ -349,6 +349,12 @@ class MainViewModel internal constructor(
                 _accentStyle.value = accent
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
+                _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
+                _styleWeights.value = parseWeights(prefs[ContentPrefs.SPRACHSTIL_WEIGHTS].orEmpty())
+                _fieldWeights.value = prefs[ContentPrefs.FACHGEBIET_WEIGHTS].orEmpty().mapNotNull { e ->
+                    val i = e.lastIndexOf(':')
+                    if (i <= 0) null else e.substring(0, i) to (e.substring(i + 1).toIntOrNull()?.coerceIn(0, 100) ?: return@mapNotNull null)
+                }.toMap()
                 _learnerProfile.value = LearnerProfileDefaults.normalize(
                     prefs[ContentPrefs.LEARNER_PROFILE] ?: LearnerProfileDefaults.NEUTRAL
                 )
@@ -442,6 +448,49 @@ class MainViewModel internal constructor(
     private val sessionQueueOrder = MutableStateFlow<List<DailyBeatType>?>(null)
     private val _contentInterests = MutableStateFlow(emptySet<String>())
     val contentInterests: StateFlow<Set<String>> = _contentInterests.asStateFlow()
+
+    // Fachgebiete (3 Dec 2026, Instinct): multi-select, stored like interests. Their topics are
+    // merged into [effectiveInterests], which every content ranking reads.
+    private val _contentFields = MutableStateFlow(emptySet<String>())
+    val contentFields: StateFlow<Set<String>> = _contentFields.asStateFlow()
+
+    // Weight per selected field, 0-100 (default 50). Read by the Profil mixer and the picker
+    // dial: toggleContentField adds or removes a field, setContentFieldWeight moves its fader.
+    private val _fieldWeights = MutableStateFlow(emptyMap<String, Int>())
+    val contentFieldWeights: StateFlow<Map<String, Int>> = _fieldWeights.asStateFlow()
+
+    // Sprachstil (Standard / Umgangssprache), multi-select with weights; none chosen = Standard.
+    private val _styleWeights = MutableStateFlow(emptyMap<String, Int>())
+    val styleWeights: StateFlow<Map<String, Int>> = _styleWeights.asStateFlow()
+
+    private fun parseWeights(raw: Set<String>): Map<String, Int> = raw.mapNotNull { e ->
+        val i = e.lastIndexOf(':')
+        val w = if (i > 0) e.substring(i + 1).toIntOrNull() else null
+        if (w == null) null else e.substring(0, i) to w.coerceIn(0, 100)
+    }.toMap()
+
+    fun setStyleWeight(styleId: String, percent: Int) {
+        val weights = _styleWeights.value + (styleId to percent.coerceIn(0, 100))
+        _styleWeights.value = weights
+        viewModelScope.launch {
+            contentDataStore.edit { it[ContentPrefs.SPRACHSTIL_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet() }
+        }
+    }
+
+    /** The personalisation spine: every consumer reads this one value. */
+    val personalisationProfile: StateFlow<com.example.data.resource.PersonalisationProfile> =
+        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, fw, sw ->
+            com.example.data.resource.PersonalisationProfile(
+                fields = f.associateWith { fw[it] ?: 50 },
+                interests = i,
+                styles = sw
+            )
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, com.example.data.resource.PersonalisationProfile())
+    val effectiveInterests: StateFlow<Set<String>> = combine(_contentInterests, _contentFields) { i, f ->
+        com.example.data.resource.Fachgebiet.effectiveInterests(i, f)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
+    private fun effectiveNow(): Set<String> =
+        com.example.data.resource.Fachgebiet.effectiveInterests(_contentInterests.value, _contentFields.value)
     private val _learnerProfile = MutableStateFlow(LearnerProfileDefaults.NEUTRAL)
     val learnerProfile: StateFlow<String> = _learnerProfile.asStateFlow()
     private val _learnerDataDeletionError = MutableStateFlow<String?>(null)
@@ -649,8 +698,19 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         practicePreferencesRevision,
-        _contentInterests
-    ) { sources, durationOverride, manualOrder, _, interests ->
+        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
+            com.example.data.resource.PersonalisationProfile(
+                fields = f.associateWith { w[it] ?: 50 },
+                interests = i,
+                styles = sw
+            )
+        }
+    ) { sources, durationOverride, manualOrder, _, profile ->
+        val interests = profile.effectiveInterests()
+        // Track rotation repeats each field's tracks by weight (one slot per 25 points), so a
+        // 75/25 mix spends three of four stints on the heavier field.
+        val fieldTrackIds = com.example.data.resource.Fachgebiet.selected(profile.fieldIds)
+            .flatMap { f -> List(((profile.fields[f.id] ?: 50)).div(25).coerceAtLeast(1)) { f.contextTrackIds }.flatten() }
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -680,7 +740,9 @@ class MainViewModel internal constructor(
             practicePreferences = practicePreferences(),
             evpmPredictions = sources.evpmPredictions,
             declaredInterestTopics = interests,
-            coachFeedbackRequests = sources.coachFeedbackRequests
+            coachFeedbackRequests = sources.coachFeedbackRequests,
+            fieldTrackIds = fieldTrackIds,
+            personalisationProfile = profile
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -1122,13 +1184,13 @@ class MainViewModel internal constructor(
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
-            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, _contentInterests.value, false)
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
                 .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
             ?: return
         try {
-            val interests = _contentInterests.value
+            val interests = effectiveNow()
             val epochDay = System.currentTimeMillis().let { now ->
                 Math.floorDiv(now + java.util.TimeZone.getDefault().getOffset(now), 86_400_000L)
             }
@@ -1233,7 +1295,7 @@ class MainViewModel internal constructor(
         val report = GermanLearningResourceDiscovery.discover(
             getApplication(),
             plan,
-            _contentInterests.value
+            effectiveNow()
         ).getOrNull()
         if (task != null) {
             val url = task.sourceResourceUrl ?: return null
@@ -1413,6 +1475,28 @@ class MainViewModel internal constructor(
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.INTEREST_TOPICS] = updated } }
     }
 
+    fun toggleContentField(fieldId: String) {
+        val updated = _contentFields.value.toMutableSet().apply {
+            if (!add(fieldId)) remove(fieldId)
+        }.toSet()
+        _contentFields.value = updated
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FACHGEBIETE] = updated } }
+    }
+
+    fun setContentFieldWeight(fieldId: String, percent: Int) {
+        val p = percent.coerceIn(0, 100)
+        val weights = _fieldWeights.value + (fieldId to p)
+        val fields = _contentFields.value.let { if (p > 0) it + fieldId else it - fieldId }
+        _fieldWeights.value = weights
+        _contentFields.value = fields
+        viewModelScope.launch {
+            contentDataStore.edit {
+                it[ContentPrefs.FACHGEBIETE] = fields
+                it[ContentPrefs.FACHGEBIET_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet()
+            }
+        }
+    }
+
     fun saveLearnerProfile(value: String) {
         val normalized = LearnerProfileDefaults.normalize(value)
         _learnerProfile.value = normalized
@@ -1487,6 +1571,18 @@ class MainViewModel internal constructor(
 
     internal fun currentLearnerProfile(): String = _learnerProfile.value
 
+    /**
+     * Learner context for AI prompts: the user's own text plus the personalisation line
+     * (field mix, interests, register). The 500-character limit applies to the total, so a
+     * long user text is shortened to leave room for the line.
+     */
+    internal fun promptLearnerContext(): String {
+        val line = personalisationProfile.value.promptLine()
+        if (line.isBlank()) return _learnerProfile.value
+        val room = com.example.domain.model.LearnerProfileDefaults.MAX_LENGTH - line.length - 1
+        return (_learnerProfile.value.take(room.coerceAtLeast(0)) + " " + line).trim()
+    }
+
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
     /**
      * 3 Dec 2026 (Instinct): the first Entdecken list is the curated one and enrichment used to run
@@ -1536,7 +1632,7 @@ class MainViewModel internal constructor(
         viewModelScope.launch {
             try {
                 GermanLearningResourceDiscovery.discoverForExplore(
-                    getApplication(), focusSkill, _contentInterests.value, forceRefresh = true
+                    getApplication(), focusSkill, effectiveNow(), forceRefresh = true
                 ).fold(
                     onSuccess = { report ->
                         _exploreState.value = ExploreUiState(
@@ -2171,10 +2267,10 @@ class MainViewModel internal constructor(
     }
 
     fun getGoetheSpeakingScenarios(): List<GoetheSpeakingScenario> =
-        C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios()
+        C1CurriculumRepository.getInstance(getApplication()).getGoetheSpeakingScenarios(personalisationProfile.value)
 
     fun getMediationScenarios(): List<MediationScenarioItem> =
-        C1CurriculumRepository.getInstance(getApplication()).getMediations()
+        C1CurriculumRepository.getInstance(getApplication()).getMediations(personalisationProfile.value)
 
     /** AI writing feedback state (item 5). */
     private val _writingFeedbackState = kotlinx.coroutines.flow.MutableStateFlow<

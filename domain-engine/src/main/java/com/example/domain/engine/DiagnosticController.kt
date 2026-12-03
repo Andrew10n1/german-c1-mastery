@@ -46,6 +46,7 @@ import com.example.domain.model.WritingFeedbackCategory
 import com.example.domain.model.WritingOriginalValidity
 import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -824,7 +825,9 @@ class DiagnosticController(
         evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
         declaredInterestTopics: Set<String> = emptySet(),
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
-        lastSessionPillars: Set<C1Pillar> = emptySet()
+        lastSessionPillars: Set<C1Pillar> = emptySet(),
+        fieldTrackIds: List<String> = emptyList(),
+        personalisationProfile: PersonalisationProfile = PersonalisationProfile()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -836,7 +839,10 @@ class DiagnosticController(
         val isAutoRotateTrack = config.selectedContextTrackId.equals(CONTEXT_TRACK_AUTO, ignoreCase = true) ||
             config.selectedContextTrackId.isBlank()
         val selectedTrack = if (isAutoRotateTrack) {
-            AUTO_ROTATION_ORDER[stintOffset.coerceAtLeast(0) % AUTO_ROTATION_ORDER.size]
+            // Fachgebiete (3 Dec 2026, Instinct): with fields selected, auto rotation cycles
+            // only through their tracks, so several fields alternate per stint.
+            val order = fieldTrackIds.map { ContextTrack.fromId(it) }.ifEmpty { AUTO_ROTATION_ORDER }
+            order[stintOffset.coerceAtLeast(0) % order.size]
         } else {
             ContextTrack.fromId(config.selectedContextTrackId)
         }
@@ -971,7 +977,8 @@ class DiagnosticController(
             pillarSnapMap = pillarSnapMap,
             translationRiskDetected = rawPrecisionTelemetry.translationRiskDetected,
             selectedTrack = selectedTrack,
-            unresolvedMistakes = unresolvedMistakes
+            unresolvedMistakes = unresolvedMistakes,
+            profile = personalisationProfile
         )
 
         val directive = synthesizeDirective(

@@ -86,6 +86,11 @@ object ContentPrefs {
     val ACCENT_STYLE = stringPreferencesKey("accent_style")
     val THEME_ICON_ENABLED = booleanPreferencesKey("theme_icon_enabled")
     val INTEREST_TOPICS = stringSetPreferencesKey("interest_topics")
+    val FACHGEBIETE = stringSetPreferencesKey("fachgebiete")
+    /** "FIELD_ID:percent" entries, 0-100; absent = default weight. */
+    /** "STYLE_ID:percent" entries for Sprachstil, 0-100. */
+    val SPRACHSTIL_WEIGHTS = stringSetPreferencesKey("sprachstil_weights")
+    val FACHGEBIET_WEIGHTS = stringSetPreferencesKey("fachgebiet_weights")
     val LEARNER_PROFILE = stringPreferencesKey("learner_profile")
     val FEEDBACK_INTENSITY = stringPreferencesKey("feedback_intensity")
     val SPEAKING_INTENSITY = stringPreferencesKey("speaking_intensity")

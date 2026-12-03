@@ -479,7 +479,9 @@ fun GermanC1AppRoot(
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
+                        val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
+                            personalisationMix = personalisation.mixLabel(),
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
@@ -503,8 +505,15 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                        val fieldTrack = com.example.domain.model.ContextTrack.fromId(
+                            fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
+                        )
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack
+                        ) {
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -525,6 +534,7 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord
                         )
+                        }
                     }
 
                     composable(ROUTE_LESESAAL) {
@@ -1255,7 +1265,7 @@ fun GermanC1AppRoot(
                         arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
                     ) { backStack ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
-                        val storyInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val storyInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         com.example.ui.screens.PublisherSourceStoryRoute(
                             interestTopics = storyInterests,
                             resourceId = backStack.arguments?.getString("resourceId").orEmpty(),
@@ -1364,13 +1374,17 @@ fun GermanC1AppRoot(
                             val examRepo = remember {
                                 com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
                             }
-                            val examAssemblyInput = remember {
+                            // Fachgebiet (3 Dec 2026, Instinct): the profile orders the
+                            // task pools, so the assembled paper prefers contexts in the
+                            // user's field. Scoring and rubrics are untouched.
+                            val examProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                            val examAssemblyInput = remember(examProfile) {
                                 ExamSimulationEngine.AssemblyInput.FromSessionState(
-                                    readingPassages = examRepo.getReadingPassages(),
+                                    readingPassages = examRepo.getReadingPassages(examProfile),
                                     quizProbes = examRepo.getAllQuizItems(),
-                                    listeningMissions = examRepo.getAuthenticListeningMissions(),
-                                    writingPrompts = examRepo.getWritingPrompts(),
-                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios()
+                                    listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
+                                    writingPrompts = examRepo.getWritingPrompts(examProfile),
+                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile)
                                 )
                             }
                             ExamSimulationScreen(
