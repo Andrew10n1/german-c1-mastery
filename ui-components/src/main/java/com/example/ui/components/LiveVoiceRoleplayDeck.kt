@@ -283,44 +283,28 @@ private fun LiveVoiceControlsRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val primaryBtnColor = if (isLive) palette.warningRed else palette.primaryAccent
-                    val primaryBtnFg = contentColorOnAccent(primaryBtnColor)
-
-                    Button(
+                    val ink = com.example.ui.ds.DaylightColors.Charcoal
+                    com.example.ui.ds.DsButton(
+                        text = when {
+                            isConnecting -> "Verbinde..."
+                            isLive -> "Gespräch beenden"
+                            else -> "Live-Gespräch starten"
+                        },
                         onClick = onPrimaryClick,
-                        colors = ButtonDefaults.buttonColors(containerColor = primaryBtnColor),
-                        shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(50.dp)
-                            .testTag("live_voice_toggle_btn")
-                    ) {
-                        when {
-                            isConnecting -> {
-                                CircularProgressIndicator(color = primaryBtnFg, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Verbinde...", color = primaryBtnFg)
-                            }
-                            isLive -> {
-                                Icon(Icons.Rounded.CallEnd, contentDescription = "Beenden", tint = primaryBtnFg, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Gespräch beenden", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
-                            }
-                            else -> {
-                                Icon(
-                                    Icons.Rounded.Mic,
-                                    contentDescription = "Live-Gespräch starten",
-                                    tint = primaryBtnFg,
-                                    modifier = Modifier.size(18.dp).scale(if (isLive) orbScale else 1f)
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text("Live-Gespräch starten", color = primaryBtnFg, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+                        tone = if (isLive) com.example.ui.ds.DsButtonTone.Secondary else com.example.ui.ds.DsButtonTone.Primary,
+                        tag = "live_voice_toggle_btn",
+                        leadingIcon = {
+                            when {
+                                isConnecting -> CircularProgressIndicator(color = ink, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                                isLive -> Icon(Icons.Rounded.CallEnd, contentDescription = "Beenden", tint = com.example.ui.ds.DaylightColors.Ivory, modifier = Modifier.size(18.dp))
+                                else -> Icon(Icons.Rounded.Mic, contentDescription = "Live-Gespräch starten", tint = ink, modifier = Modifier.size(18.dp))
                             }
                         }
-                    }
+                    )
 
                     if (isLive) {
-                        OutlinedButton(
+                        com.example.ui.ds.DsButton(
+                            text = if (liveController.isPartnerSpeaking) "Einfallen!" else "Einwand",
                             onClick = {
                                 if (liveController.isPartnerSpeaking) {
                                     liveController.triggerUserBargeIn()
@@ -328,25 +312,17 @@ private fun LiveVoiceControlsRow(
                                     liveController.triggerPartnerInterruptionChallenge()
                                 }
                             },
-                            shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                            border = BorderStroke(1.2.dp, palette.goldAccent),
-                            modifier = Modifier
-                                .height(50.dp)
-                                .testTag("live_interrupt_btn")
-                        ) {
-                            Icon(
-                                imageVector = if (liveController.isPartnerSpeaking) Icons.Rounded.PanTool else Icons.Rounded.Bolt,
-                                contentDescription = "Unterbrechen üben",
-                                tint = palette.goldAccent,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = if (liveController.isPartnerSpeaking) "Einfallen!" else "Einwand ⚡",
-                                color = palette.goldAccent,
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
-                            )
-                        }
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "live_interrupt_btn",
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = if (liveController.isPartnerSpeaking) Icons.Rounded.PanTool else Icons.Rounded.Bolt,
+                                    contentDescription = "Unterbrechen üben",
+                                    tint = com.example.ui.ds.DaylightColors.Ember,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        )
                     }
                 }
 }
@@ -463,11 +439,7 @@ fun LiveVoiceRoleplayDeck(
     ) {
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.imprintStageBg,
-            border = BorderStroke(
-                width = if (isLive) 1.8.dp else 1.2.dp,
-                color = if (isLive) palette.secondaryAccent else palette.primaryAccent.copy(alpha = 0.55f)
-            )
+            color = androidx.compose.ui.graphics.Color(0xFF1D1E22)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -486,10 +458,8 @@ fun LiveVoiceRoleplayDeck(
                                 .clip(CircleShape)
                                 .background(
                                     when (liveController.connectionState) {
-                                        LiveConnectionState.LIVE -> palette.tertiaryAccent
-                                        LiveConnectionState.CONNECTING -> palette.goldAccent
-                                        LiveConnectionState.ERROR -> palette.warningRed
-                                        LiveConnectionState.IDLE -> palette.primaryAccent
+                                        LiveConnectionState.ERROR -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.4f)
+                                        else -> com.example.ui.ds.DaylightColors.Ember
                                     }
                                 )
                         )
@@ -501,19 +471,19 @@ fun LiveVoiceRoleplayDeck(
                                 LiveConnectionState.IDLE -> "GEMINI LIVE · ECHTZEIT-ROLLENSPIEL"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (isLive) palette.tertiaryAccent else palette.primaryAccent
+                            color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.8f)
                         )
                     }
 
                     if (liveController.interruptionCount > 0) {
                         Surface(
                             shape = DsShape.pill,
-                            color = palette.goldAccent.copy(alpha = 0.2f)
+                            color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
                         ) {
                             Text(
                                 text = "${liveController.interruptionCount}× Einwand",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.goldAccent,
+                                color = com.example.ui.ds.DaylightColors.Ivory,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                             )
                         }
@@ -538,6 +508,14 @@ fun LiveVoiceRoleplayDeck(
                         )
                     }
                     Switch(
+                        colors = androidx.compose.material3.SwitchDefaults.colors(
+                            checkedThumbColor = com.example.ui.ds.DaylightColors.Charcoal,
+                            checkedTrackColor = com.example.ui.ds.DaylightColors.Ember,
+                            checkedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+                            uncheckedThumbColor = com.example.ui.ds.DaylightColors.Ivory,
+                            uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFF26272C),
+                            uncheckedBorderColor = androidx.compose.ui.graphics.Color.Transparent
+                        ),
                         checked = liveController.keepSpeakingRecordings,
                         onCheckedChange = { enabled ->
                             liveController.updateSpeakingRecordingConsent(enabled)

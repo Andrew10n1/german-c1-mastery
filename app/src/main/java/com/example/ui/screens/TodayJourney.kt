@@ -293,10 +293,9 @@ internal fun DurationSegments(
             .fillMaxWidth()
             // DsShape.pill (29 Nov 2026, visual pass): segmented track is a pill;
             // same rendering as CircleShape here, one token.
-            .clip(DsShape.pill)
-            .background(palette.cardSurface)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+            // Lane J (3 Dec 2026 Berlin, Instinct): no track slab, just chips.
+            .padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         options.forEach { minutes ->
             val on = minutes == selected
@@ -307,7 +306,7 @@ internal fun DurationSegments(
                     // the 48 dp touch-target directive.
                     .heightIn(min = 48.dp)
                     .clip(DsShape.pill)
-                    .background(if (on) palette.primaryAccent else palette.cardSurface)
+                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else androidx.compose.ui.graphics.Color(0xFF26272C))
                     .clickable { onSelect(minutes) }
                     .semantics { contentDescription = "$minutes Minuten" }
                     .testTag("duration_$minutes"),
@@ -316,7 +315,7 @@ internal fun DurationSegments(
                 Text(
                     text = "$minutes′",
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = if (on) palette.onPrimaryAccent else palette.textSecondary
+                    color = if (on) androidx.compose.ui.graphics.Color(0xFF0B0C0E) else com.example.ui.ds.DaylightColors.Ivory
                 )
             }
         }

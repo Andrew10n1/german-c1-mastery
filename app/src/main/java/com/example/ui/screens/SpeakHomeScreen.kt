@@ -222,30 +222,18 @@ fun SpeakHomeScreen(
         ) {
             LiveRoleplayPersona.entries.forEach { persona ->
                 val on = persona == voiceController.activePersona
-                Surface(
-                    modifier = Modifier
-                        .clip(DsShape.pill)
-                        .clickable { voiceController.selectPersona(persona) }
-                        .testTag("live_persona_${persona.id}"),
-                    shape = DsShape.pill,
-                    color = if (on) palette.primaryAccent.copy(alpha = 0.18f) else palette.cardSurface,
-                    border = BorderStroke(1.dp, if (on) palette.primaryAccent else palette.borderStroke)
-                ) {
-                    Text(
-                        text = persona.badgeDe,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (on) palette.primaryAccent else palette.textPrimary,
-                        maxLines = 1
-                    )
-                }
+                com.example.ui.ds.DsChip(
+                    text = persona.badgeDe,
+                    selected = on,
+                    onClick = { voiceController.selectPersona(persona) },
+                    tag = "live_persona_${persona.id}"
+                )
             }
         }
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
+            color = androidx.compose.ui.graphics.Color(0xFF1D1E22)
         ) {
             androidx.compose.foundation.layout.Column {
             LiveVoiceRoleplayDeck(
