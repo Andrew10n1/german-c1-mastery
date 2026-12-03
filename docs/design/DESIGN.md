@@ -8,7 +8,7 @@ the final colours are decided at the end. Not compiled or run on a device when w
 - C1 only. No level labels in the UI.
 - Du-form everywhere. Minimum text size 11sp (photo credits included).
 - Content images: show the original photo or artwork for content. Drawn art is the fallback only.
-- No people, no mascots, no cards inside cards.
+- No people, no cards inside cards. One companion character, Fux the fox (MascotTyping), stays: owner keeps it; it appears only in a few defined moments (see mascot proposal), small and calm.
 - Calm wording instead of error wording on main screens.
 - Tokens only. No new hex literals in screens.
 - Machine-reviewed content is labelled "machine-reviewed, no human sign-off".
