@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
+// Lane N (3 Dec 2026, user 19:10 via Main): no amber/gold in Heute; the kickers
+// and step numbers take the palette B violet token directly, not the legacy goldAccent name.
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.EditorialStoryCard
@@ -133,7 +135,7 @@ internal fun TodayRoute(
                 Text(
                     text = emptyBadgeText.uppercase(),
                     style = DsKickerStyle,
-                    color = palette.goldAccent
+                    color = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
             }
             // Fux keeps the empty queue company — he adds no new copy;
@@ -168,7 +170,7 @@ internal fun TodayRoute(
                 Text(
                     text = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
                     style = DsKickerStyle,
-                    color = palette.goldAccent
+                    color = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
                 Text(
                     text = lead.title,
@@ -249,7 +251,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
             Text(
                 text = "0${index + 1}",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = palette.goldAccent
+                color = com.example.ui.ds.PaletteB.AccentVioletLight
             )
             Column(
                 modifier = Modifier.weight(1f),
