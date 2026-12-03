@@ -405,14 +405,16 @@ fun SpeakHomeScreen(
                     Text(
                         scenario.promptDe,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        "Erwartete Struktur: ${scenario.expectedStructure.joinToString(" · ")}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        color = palette.textPrimary,
+                        maxLines = if (expandedScenarioId == scenario.id) Int.MAX_VALUE else 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                     if (expandedScenarioId == scenario.id) {
+                        Text(
+                            "Erwartete Struktur: ${scenario.expectedStructure.joinToString(" · ")}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary
+                        )
                         Text(
                             "Rückfragen der Prüfer:",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
@@ -461,7 +463,13 @@ fun SpeakHomeScreen(
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary
                         )
-                        Text(med.sourceMaterial, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        Text(
+                            med.sourceMaterial,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            maxLines = 3,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
                         Text(
                             "Adressat: ${med.recipientContext}",
                             style = MaterialTheme.typography.bodySmall,
@@ -480,7 +488,9 @@ fun SpeakHomeScreen(
                         Text(
                             med.targetReformulationModel,
                             style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
+                            color = palette.textSecondary,
+                            maxLines = 3,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         // Mediation depth: free answer instead of only reading the model.
                         // Spoken, not typed: the draft is the last spoken turn.

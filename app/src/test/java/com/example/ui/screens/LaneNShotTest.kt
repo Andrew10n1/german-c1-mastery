@@ -54,6 +54,41 @@ class LaneNShotTest : ScreenCoverageBase() {
         shot("lane_n_empty_visuals_390")
     }
 
+    @Test fun readerDrawerInSitu() = runTestBlock {
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    ArticleContextDrawer(
+                        open = true,
+                        wordLookupState = com.example.ui.components.WordLookupUiState.Idle,
+                        lastWord = null,
+                        lastSentence = null,
+                        textScale = 1f,
+                        onTextScaleChange = {},
+                        bookmarked = false,
+                        onBookmarkToggle = {},
+                        showNotes = false,
+                        onToggleNotes = {},
+                        notes = "",
+                        onNotesChange = {},
+                        immersive = false,
+                        onToggleImmersive = {},
+                        paperMode = false,
+                        onTogglePaperMode = {},
+                        sentenceTranslationState = null,
+                        onTranslateSentence = null,
+                        onSpeakWord = null,
+                        onSaveTappedWord = {},
+                        onWordTapped = { _, _ -> },
+                        onClose = {}
+                    )
+                }
+            }
+        }
+        settle()
+        shot("lane_n_reader_drawer_390")
+    }
+
     @Test fun examIntroInSitu() = runTestBlock {
         val paper = ExamSimulationEngine.ExamPaper(
             id = "lane-n",
