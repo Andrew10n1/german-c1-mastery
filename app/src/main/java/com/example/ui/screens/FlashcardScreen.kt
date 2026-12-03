@@ -94,7 +94,11 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     com.example.data.local.AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
                         .mapNotNull { FlashcardEngine.fromSavedWord(it.id, it.word, it.translation, it.contextSentence, it.exampleDe) }
                 }.getOrDefault(emptyList())
-                val deck = FlashcardEngine.mergeDecks(mine, FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards))
+                val deck = FlashcardEngine.mergeDecks(
+                    mine,
+                    FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards) +
+                        com.example.domain.registerladder.RegisterLadder.entries.map { FlashcardEngine.fromRegisterEntry(it.id, it.concept, it.colloquial, it.note) }
+                )
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
@@ -104,6 +108,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
     val today = remember { System.currentTimeMillis() / 86_400_000L }
     var running by remember { mutableStateOf(false) }
+    var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
     Box(modifier.fillMaxSize().background(Paper).statusBarsPadding()) {
         val d = data
@@ -114,8 +119,8 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 Spacer(Modifier.height(16.dp))
                 PillButton("Zurück", "flashcards_back", onBack)
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(d, store, today, onFinished = { running = false; round++ }, onBack = onBack) }
-            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { running = true }, onBack = onBack) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack) }
+            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
         }
     }
 }
@@ -124,7 +129,7 @@ private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardStat
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: () -> Unit, onBack: () -> Unit) {
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit) {
     val states = remember { store.load() }
     val inTraining = deck(d, states)
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
@@ -172,7 +177,12 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             }
             Spacer(Modifier.height(14.dp))
         }
-        PillButton(if (due > 0) "Üben · $due fällig" else "Üben", "flashcards_start", onStart)
+        PillButton(if (due > 0) "Üben · $due fällig" else "Üben", "flashcards_start") { onStart(false) }
+        val colloquial = d.deck.count { it.slice != null }
+        if (colloquial > 0) {
+            Spacer(Modifier.height(4.dp))
+            Text("Nur Umgangssprache · $colloquial", style = DaylightLabel, color = Ember, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { onStart(true) }.testTag("flashcards_start_colloquial").padding(vertical = 14.dp))
+        }
         Spacer(Modifier.height(60.dp))
     }
 }

@@ -18,7 +18,9 @@ data class Flashcard(
     /** The exact text the learner has to type for the cloze (inflected form as in the sentence). */
     val clozeAnswer: String?,
     /** True for words the learner saved from a reader, video or audio (they come first). */
-    val mine: Boolean = false
+    val mine: Boolean = false,
+    /** Optional training slice, e.g. "Umgangssprache". */
+    val slice: String? = null
 )
 
 enum class CardGrade { KNEW, ALMOST, MISSED }
@@ -38,6 +40,15 @@ object FlashcardEngine {
             .map { buildCard(it) }
             .toList()
 
+    /**
+     * Umgangssprache slice from the Register-Leiter: the colloquial rung is the card, the concept
+     * (English) is the hint, the authored usage note is the German context shown afterwards.
+     */
+    fun fromRegisterEntry(id: String, concept: String, colloquial: String, note: String): Flashcard =
+        Flashcard("reg_$id", colloquial.trim(), "$concept (umgangssprachlich)", note.trim(), null, null, slice = SLICE_COLLOQUIAL)
+
+    const val SLICE_COLLOQUIAL = "Umgangssprache"
+
     /** The learner's own words first; a library card with the same expression is dropped. */
     fun mergeDecks(mine: List<Flashcard>, library: List<Flashcard>): List<Flashcard> {
         val seen = mine.map { it.expression.lowercase().trim() }.toSet()
@@ -48,6 +59,7 @@ object FlashcardEngine {
         val cloze = makeCloze(card.expression, card.exampleDe)
         return Flashcard(
             id = card.id,
+            slice = if (listOf(card.grammarTag, card.register).any { it.contains("umgangssprach", ignoreCase = true) }) SLICE_COLLOQUIAL else null,
             expression = card.expression.trim(),
             meaningEn = card.meaningEn.trim(),
             exampleDe = card.exampleDe.trim(),

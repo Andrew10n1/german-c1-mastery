@@ -71,6 +71,15 @@ class FlashcardEngineTest {
         assertEquals(listOf("m", "c1", "c3"), FlashcardEngine.mergeDecks(listOf(mine), deck).map { it.id })
     }
 
+    @Test fun colloquialSliceFromRegisterLadder() {
+        val e = com.example.domain.registerladder.RegisterLadder.entries.first()
+        val c = FlashcardEngine.fromRegisterEntry(e.id, e.concept, e.colloquial, e.note)
+        assertEquals(FlashcardEngine.SLICE_COLLOQUIAL, c.slice)
+        assertEquals(e.colloquial, c.expression)
+        assertNull(c.clozeAnswer)
+        assertTrue(c.meaningEn.contains(e.concept))
+    }
+
     @Test fun sessionPutsDueFirstThenNew() {
         val deck = (1..10).map { card("c$it") }
         val states = mapOf("c3" to CardState(1, 90), "c4" to CardState(1, 200))
