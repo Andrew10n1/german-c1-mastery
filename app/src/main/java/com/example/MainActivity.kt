@@ -637,7 +637,7 @@ fun GermanC1AppRoot(
                                     sourceUrl = sourceUrl
                                 )
                             },
-                            onReviewWords = { openSubScreen(ROUTE_UBEN) },
+                            onReviewWords = { openSubScreen(ROUTE_FLASHCARDS) }, // Karten üben (3 Dec 2026, Instinct): was the Üben hub
                             onOpenResource = { resource ->
                                 if (exploreOpenRoute(resource) == ExploreOpenRoute.READER) {
                                     viewModel.openNativeArticle(resource)

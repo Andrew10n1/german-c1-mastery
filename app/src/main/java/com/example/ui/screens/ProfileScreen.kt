@@ -182,7 +182,9 @@ fun ProfileScreen(
     // explicit progress link above opens the canonical report. The
     // collection and settings reveal in order and start closed, so
     // configuration never dominates the screen.
-    var libraryExpanded by remember { mutableStateOf(false) }
+    // Open by default (3 Dec 2026, Instinct, Andrew: Profil's lower half was empty): the two library
+    // rows are real navigation, not text. Settings stay closed (they are form fields).
+    var libraryExpanded by remember { mutableStateOf(true) }
     var settingsExpanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -242,14 +244,8 @@ fun ProfileScreen(
             tag = "profile_open_progress_btn"
         )
 
-        // Mein Wortschatz: personal saved senses. A separate list — these
-        // words do NOT join the automatic lesson queue, saving creates no
-        // mastery, ratings only reschedule practice.
-        SavedWordsCard(
-            savedWords = savedWords,
-            onReview = onReviewSavedWord,
-            onRemove = onRemoveSavedWord
-        )
+        // 3 Dec 2026 (Instinct, Andrew): the saved-words list lives in Bibliothek only; Profil no longer
+        // repeats it. The Wortschatz row below is a count that opens the flashcards.
 
         // §47.10: My learning library — distinct from settings below.
         // 29 Nov 2026 (lane W6b): the 2×2 photo-tile grid is deleted (§1.6 — a
