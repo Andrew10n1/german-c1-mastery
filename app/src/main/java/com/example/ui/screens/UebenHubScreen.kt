@@ -142,7 +142,7 @@ fun UebenHubScreen(
                 Text(
                     "KOLLOKATIONEN · HEUTE IM REVIEW",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.ds.DaylightColors.Ember
+                    color = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
                 Text(
                     "${reviewSet.size} Wendungen",

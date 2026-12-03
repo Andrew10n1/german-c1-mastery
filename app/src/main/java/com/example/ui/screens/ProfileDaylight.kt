@@ -175,10 +175,10 @@ internal fun DaylightProfileHeader(
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to Color(0xFF121214), 0.6f to Color(0xFF161412), 1f to Color(0xFF0B0B0D)
+                    0f to Color(0xFF171238), 0.6f to Color(0xFF0A0D24), 1f to Color(0xFF07091C)
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(Color(0xFFFF9A5C).copy(alpha = 0.28f), Color.Transparent),
+                    colors = listOf(Color(0xFF8B5CF6).copy(alpha = 0.28f), Color.Transparent),
                     center = Offset(size.width, 0f),
                     radius = 900f
                 )

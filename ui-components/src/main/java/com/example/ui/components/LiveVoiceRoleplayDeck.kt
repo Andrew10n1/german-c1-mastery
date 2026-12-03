@@ -281,39 +281,32 @@ private fun LiveVoiceControlsRow(
 ) {
     if (!isLive && !isConnecting) {
         // Lane N: one dominant ember orb, no label slab. The mic icon says it.
-        val ember = com.example.ui.ds.DaylightColors.Ember
+        // Palette B voice orb: lavender core, violet, blue falloff to transparent.
+        val pb = com.example.ui.ds.PaletteB
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier
-                    .size(168.dp)
+                    .size(220.dp)
                     .background(
                         androidx.compose.ui.graphics.Brush.radialGradient(
-                            listOf(ember.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent)
+                            0f to pb.GlowLavender.copy(alpha = 0.95f),
+                            0.38f to pb.AccentViolet.copy(alpha = 0.42f),
+                            0.70f to pb.AccentBlue.copy(alpha = 0.14f),
+                            1f to androidx.compose.ui.graphics.Color.Transparent
                         ),
                         CircleShape
-                    ),
+                    )
+                    .clip(CircleShape)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onPrimaryClick)
+                    .testTag("live_voice_toggle_btn"),
                 contentAlignment = Alignment.Center
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(96.dp)
-                        .clip(CircleShape)
-                        .background(
-                            androidx.compose.ui.graphics.Brush.verticalGradient(
-                                listOf(androidx.compose.ui.graphics.Color(0xFFFFA76A), androidx.compose.ui.graphics.Color(0xFFF78C4E))
-                            )
-                        )
-                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onPrimaryClick)
-                        .testTag("live_voice_toggle_btn"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Rounded.Mic,
-                        contentDescription = "Live-Gespräch starten",
-                        tint = com.example.ui.ds.DaylightColors.Ink,
-                        modifier = Modifier.size(40.dp)
-                    )
-                }
+                Icon(
+                    Icons.Rounded.Mic,
+                    contentDescription = "Live-Gespräch starten",
+                    tint = pb.TextPrimary,
+                    modifier = Modifier.size(40.dp)
+                )
             }
         }
         return

@@ -89,8 +89,8 @@ fun StudioScreen(
                     index = 3,
                     photo = DaylightPlaces.berlin,
                     focusY = 0.25f,
-                    washTop = Color(0xFF121214),
-                    washBottom = Color(0xFF3A2418),
+                    washTop = Color(0xFF171238),
+                    washBottom = Color(0xFF2E3366),
                     tag = "Produzieren",
                     description = "Schreiben: Brandenburger Tor bei Dämmerung",
                     onClick = onStartWriting,
@@ -101,8 +101,8 @@ fun StudioScreen(
                     index = 2,
                     photo = DaylightPlaces.heidelberg,
                     focusY = 0.55f,
-                    washTop = Color(0xFF121214),
-                    washBottom = Color(0xFF3A2418),
+                    washTop = Color(0xFF171238),
+                    washBottom = Color(0xFF2E3366),
                     tag = "Produzieren",
                     description = "Sprechen: Alte Brücke in Heidelberg am Abend",
                     onClick = onStartSpeaking,
@@ -113,8 +113,8 @@ fun StudioScreen(
                     index = 1,
                     photo = DaylightPlaces.rothenburg,
                     focusY = 0.7f,
-                    washTop = Color(0xFF121214),
-                    washBottom = Color(0xFF3A2418),
+                    washTop = Color(0xFF171238),
+                    washBottom = Color(0xFF2E3366),
                     tag = "Verstehen",
                     description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
                     onClick = onStartListening,
@@ -125,8 +125,8 @@ fun StudioScreen(
                     index = 0,
                     photo = DaylightPlaces.hamburg,
                     focusY = 0.6f,
-                    washTop = Color(0xFF121214),
-                    washBottom = Color(0xFF3A2418),
+                    washTop = Color(0xFF171238),
+                    washBottom = Color(0xFF2E3366),
                     tag = "Verstehen",
                     description = "Lesen: Speicherstadt in Hamburg am Morgen",
                     onClick = onStartReading,
@@ -266,13 +266,13 @@ private fun SkillBand(
         // ember glow whose position moves per skill (editorial, grainy-glow direction).
         Box(
             modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(listOf(Color(0xFF121214), Color(0xFF1D1E22)))
+                Brush.verticalGradient(listOf(Color(0xFF171238), Color(0xFF14173A)))
             )
         )
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.radialGradient(
-                    colors = listOf(DaylightColors.Ember.copy(alpha = 0.26f), Color.Transparent),
+                    colors = listOf(Color(0xFF8B5CF6).copy(alpha = 0.34f), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(
                         x = if (index % 2 == 0) 900f else 220f,
                         y = 120f + index * 40f
@@ -309,7 +309,7 @@ private fun SkillBand(
                 .offset(x = (-18).dp, y = titleY)
                 .heightIn(min = 32.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFF26272C))
+                .background(Color(0xFF1B1E47))
                 .padding(horizontal = 13.dp, vertical = 7.dp),
             contentAlignment = Alignment.Center
         ) {
