@@ -58,8 +58,28 @@ for i in range(1, 19):
         shot('sess_%s_scrolled' % n)
         xml = dump('sess_%s_ui2' % n)
     last = texts
+    # Debrief/conclusion probe: on the completion screen wait for "Zeit wird berechnet" to go away.
+    if 'Session geschafft' in ' '.join(l for l, _, _ in nodes(xml)) or 'Zeit wird berechnet' in texts:
+        d0 = time.time(); done = False
+        while time.time() - d0 < 150:
+            x3 = dump('sess_%s_debrief' % n)
+            t3 = ' | '.join(l for l, _, _ in nodes(x3))
+            if 'Zeit wird berechnet' not in t3 and 'Debrief wird vorbereitet' not in t3:
+                done = True; break
+            time.sleep(10)
+        log.write('step %s DEBRIEF probe: %s after %.0fs\n' % (n, 'finished' if done else 'STILL "Zeit wird berechnet" after 150s', time.time() - d0)); log.flush()
+        shot('sess_%s_debrief' % n)
     if not tap_first(xml, CAND):
         # try first selectable option, then continue
         if not tap_first(xml, ['Option', 'A)', 'B)', 'Richtig', 'Falsch']):
             log.write('no candidate at step %s, stop\n' % n); break
-    time.sleep(8)
+    # Lane P (3 Dec 2026): after the tap, poll the UI until it changes so a stale frame on the slow
+    # emulator is told apart from a dead tap. Result goes to session_log.txt (evidence only).
+    t0 = time.time(); changed = False
+    while time.time() - t0 < 30:
+        time.sleep(4)
+        x2 = dump('sess_%s_after' % n)
+        t2 = ' | '.join(l for l, _, _ in nodes(x2))[:400]
+        if t2 and t2 != texts:
+            changed = True; break
+    log.write('step %s tap result: %s after %.0fs\n' % (n, 'UI changed' if changed else 'UI UNCHANGED (dead tap or frozen UI)', time.time() - t0)); log.flush()
