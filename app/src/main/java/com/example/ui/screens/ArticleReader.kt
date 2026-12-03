@@ -1718,6 +1718,11 @@ internal fun ArticleContextDrawer(
                     .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.94f))
                     .testTag("article_context_drawer")
             ) {
+                MastheadPhoto(
+                    com.example.ui.ds.DaylightPlaces.heidelberg,
+                    0.5f,
+                    Modifier.fillMaxWidth().height(180.dp)
+                )
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
