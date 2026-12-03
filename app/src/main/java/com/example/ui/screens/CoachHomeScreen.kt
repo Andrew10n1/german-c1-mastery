@@ -101,6 +101,7 @@ fun CoachHomeScreen(
     onStartSession: (Int) -> Unit,
     onOpenProfile: () -> Unit = {},
     personalisationMix: String = "",
+    personalisationScene: HeuteScene? = null,
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
     accentStyle: com.example.ui.theme.AccentStyle = com.example.ui.theme.AccentStyle.DEFAULT,
@@ -224,6 +225,7 @@ fun CoachHomeScreen(
             skillsDoneToday = skillsDoneToday
         )
         HeuteFocusPanel(focusLine = panelFocus, mixLabel = personalisationMix)
+        HeuteScenePanel(scene = personalisationScene)
         // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
         MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
 

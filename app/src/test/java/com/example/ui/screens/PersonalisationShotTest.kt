@@ -4,6 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToKey
@@ -92,4 +95,43 @@ class PersonalisationShotTest : BeatShotTestBase() {
         assertTrue(compose.onAllNodesWithTag("heute_personalisation_strip").fetchSemanticsNodes().isNotEmpty())
         shot("lane_m_heute_mix_strip")
     }
+
+    private fun bank(kind: com.example.data.curriculum.FieldBankKind): List<com.example.data.curriculum.FieldBankItem> {
+        val f = listOf("src/main/assets/${kind.assetName}", "app/src/main/assets/${kind.assetName}")
+            .map { java.io.File(it) }.first { it.exists() }
+        return com.example.data.curriculum.FieldBankLoader.parse(f.readText(), kind)
+    }
+
+    private fun heuteWithScene(shotName: String, p: PersonalisationProfile) {
+        val scene = com.example.data.curriculum.FieldBankLoader
+            .dailyPick(bank(com.example.data.curriculum.FieldBankKind.SCENARIOS), p, 20000L)!!
+        val field = scene.fieldId?.let { com.example.data.resource.Fachgebiet.byId(it)?.shortDe }.orEmpty()
+        val personas = com.example.data.curriculum.FieldBankLoader
+            .pickDistinct(bank(com.example.data.curriculum.FieldBankKind.PERSONAS), p, 4)
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Column(
+                    Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)
+                        .padding(24.dp)
+                ) {
+                    PersonalisationStrip(mixLabel = p.mixLabel(), sceneLine = "$field  ·  ${scene.json.optString("title")}")
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+                    ) {
+                        personas.forEach { com.example.ui.ds.DsChip(text = it.json.optString("badgeDe"), selected = false, onClick = {}) }
+                    }
+                }
+            }
+        }
+        settle()
+        assertTrue(compose.onAllNodesWithTag("heute_scene_of_day").fetchSemanticsNodes().isNotEmpty())
+        shot(shotName)
+    }
+
+    @Test fun heuteSceneLawIt() = heuteWithScene("lane_m_heute_scene_law_it",
+        PersonalisationProfile(fields = mapOf("LAW" to 50, "IT_SOFTWARE" to 50)))
+
+    @Test fun heuteSceneAutoCoaching() = heuteWithScene("lane_m_heute_scene_auto_coaching",
+        PersonalisationProfile(fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)))
 }

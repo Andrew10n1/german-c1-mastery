@@ -514,6 +514,7 @@ fun GermanC1AppRoot(
                         val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
                             personalisationMix = personalisation.mixLabel(),
+                            personalisationScene = remember(personalisation) { viewModel.heuteScene() },
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
@@ -870,6 +871,7 @@ fun GermanC1AppRoot(
                                 onWordFeedback = viewModel::recordWordFeedback,
                                 pronunciationDrills = pronunciationDrills,
                                 speakingScenarios = remember { viewModel.getGoetheSpeakingScenarios() },
+                                fieldPersonas = remember { viewModel.fieldPersonas() },
                                 mediationScenarios = remember { viewModel.getMediationScenarios() },
                                 aiDiscussionTopic = aiDiscussionTopic,
                                 aiSimulationTurn = aiSimulationTurn,
