@@ -38,7 +38,8 @@ class ExamSimulationEngineTest {
         val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 1_000L)
         assertEquals(listOf("Lesen", "Hören", "Schreiben", "Sprechen"),
             paper.sections.map { it.kind.labelDe })
-        assertEquals(209, paper.totalBudgetMinutes)
+        // Official Goethe C1 module table (handbook 2024): 65 + 40 + 75 + 20 = 200.
+        assertEquals(200, paper.totalBudgetMinutes)
         assertTrue(paper.section(ExamSimulationEngine.SectionKind.LESEN)!!.tasks.isNotEmpty())
     }
 
