@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -305,7 +307,35 @@ private fun SessionHeader(
                     .fillMaxWidth()
                     .testTag("session_phase_indicator")
             ) {
-                DsPhaseRibbon(phase = phase)
+                // 2 Dec 2026, Instinct (lane A): step rail. Done steps brass, current step bright ivory
+                // and taller, next steps dim. Each segment is one real step of the queue.
+                val railSemantics = "Schritt $currentSector von $totalSectors" + (phase?.let { ", ${it.labelDe}" } ?: "")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 12.dp)
+                        .semantics { contentDescription = railSemantics },
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    for (n in 1..totalSectors.coerceAtMost(12)) {
+                        val done = n < currentSector
+                        val current = n == currentSector
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(if (current) 5.dp else 3.dp)
+                                .clip(RoundedCornerShape(3.dp))
+                                .background(
+                                    when {
+                                        done -> androidx.compose.ui.graphics.Color(0xFFF1C987)
+                                        current -> com.example.ui.ds.DaylightColors.Ivory
+                                        else -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
+                                    }
+                                )
+                        )
+                    }
+                }
             }
 
             if (reason != null || objective != null) {

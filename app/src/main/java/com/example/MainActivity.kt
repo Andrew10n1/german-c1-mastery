@@ -1023,7 +1023,8 @@ fun GermanC1AppRoot(
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
                                 onClose = { popOrGoHome() },
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
-                                savedResponse = savedResponse
+                                savedResponse = savedResponse,
+                                stepsDone = adaptation?.completedSectorsCount
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.
