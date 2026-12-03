@@ -57,6 +57,15 @@ class LearningReminderWorker(
         val dueCount = runCatching { db.diagnosticDao().getDueSrsCount(System.currentTimeMillis()) }
             .getOrDefault(0)
 
+        // Skip the nudge when the learner already studied today, and thin it out the longer
+        // they have been away (ReminderPolicy). A missing config sends as before.
+        val lastActive = runCatching { db.diagnosticDao().getControllerConfigOnce()?.lastActiveEpochDay }.getOrNull()
+        if (lastActive != null) {
+            val now = System.currentTimeMillis()
+            val today = (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+            if (!ReminderPolicy.shouldSend(today, lastActive)) return Result.success()
+        }
+
         sendLearningReminderNotification(dueCount)
         return Result.success()
     }
