@@ -612,7 +612,7 @@ internal fun renderVisualLessonBeat(
                 Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 ListeningDrawing()
                 if (episode != null) {
-                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                    Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, maxLines = 2)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
@@ -661,7 +661,7 @@ internal fun renderVisualLessonBeat(
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = if (right) Arrangement.End else Arrangement.Start) {
                                 Column(
                                     Modifier.fillMaxWidth(0.84f)
-                                        .background(if (right) androidx.compose.ui.graphics.Color(0xFFDCE9E7) else androidx.compose.ui.graphics.Color(0xFFEFE3CB), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .background(if (right) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.DaylightColors.Cream, androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
                                     Text(speaker.take(14), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
