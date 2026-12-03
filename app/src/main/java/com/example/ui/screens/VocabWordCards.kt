@@ -95,8 +95,9 @@ fun VocabWordCards(
                 onClick = { index = i - 1 }, enabled = i > 0,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("vocab_prev")
             ) { Text("Zurück") }
-            OutlinedButton(
+            androidx.compose.material3.Button(
                 onClick = { index = i + 1 }, enabled = i < words.lastIndex,
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = DaylightColors.Ember, contentColor = DaylightColors.Charcoal, disabledContainerColor = DaylightColors.Ember.copy(alpha = 0.25f), disabledContentColor = DaylightColors.Charcoal),
                 modifier = Modifier.weight(1.4f).heightIn(min = 48.dp).testTag("vocab_next")
             ) { Text("Nächstes Wort") }
         }
