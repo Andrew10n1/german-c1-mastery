@@ -265,9 +265,9 @@ private fun SkillBand(
         DaylightPhoto(
             imageRes = photo,
             focusY = focusY,
-            saturation = 0.8f,
-            contrast = 1.2f,
-            brightness = 0.9f,
+            saturation = 0f,
+            contrast = 1.15f,
+            brightness = 0.72f,
             wash = listOf(0f to washTop, 1f to washBottom),
             scrim = listOf(0f to Color.Transparent, 1f to Color.Transparent),
             modifier = Modifier.matchParentSize()

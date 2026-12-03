@@ -360,7 +360,8 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
     val hero = variedDomainHero(passage.domain, passage.id)
     val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
-    DaylightCard(
+    // Lane N: filled charcoal DsCard (no glass), photo desaturated so no warm architecture tone.
+    com.example.ui.ds.DsCard(
         onClick = onOpen,
         modifier = Modifier.testTag("passage_card_${passage.id}")
     ) {
@@ -383,6 +384,9 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                 painter = painterResource(hero.resId),
                 contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
                 contentScale = ContentScale.Crop,
+                colorFilter = androidx.compose.ui.graphics.ColorFilter.colorMatrix(
+                    androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) }
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 7f)
