@@ -187,8 +187,9 @@ fun ProficiencyTrendCard(
             }
         )
         if (evaluatedWeeks < 2) {
+            com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
             Text(
-                text = "Noch zu wenige bewertete Antworten für eine Kurve. Sobald dein Coach mehrere Wochen bewertet hat, siehst du hier deinen Verlauf.",
+                text = "Noch zu wenige Bewertungen für eine Kurve.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )

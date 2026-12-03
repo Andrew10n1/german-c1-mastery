@@ -50,10 +50,10 @@ fun SonareWelcomeScreen(
     Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
         DaylightPhoto(
             imageRes = R.drawable.photo_heute_stuttgart,
-            wash = listOf(0f to Color(0xFF6A3A8A), 1f to Color(0xFFFF9A5C)),
+            wash = listOf(0f to Color(0xFFB8642F), 1f to Color(0xFFFF9A5C)),
             scrim = listOf(
                 0f to Color.Black.copy(alpha = 0.55f),
-                0.45f to Color(0xFF14081C).copy(alpha = 0.40f),
+                0.45f to Color(0xFF0F0C0A).copy(alpha = 0.40f),
                 1f to Color(0xFF05030A).copy(alpha = 0.88f)
             ),
             modifier = Modifier.fillMaxSize()
@@ -91,7 +91,7 @@ fun SonareWelcomeScreen(
                 color = ivory
             )
             Text(
-                text = "Entdecke Geschichten, Kultur und echte Stimmen. Lerne Deutsch nicht nur zu verstehen, sondern im Leben zu verwenden.",
+                text = "Geschichten, Kultur, echte Stimmen. Deutsch, das du im Leben nutzt.",
                 style = daylightSerif(18.sp, lineHeightEm = 1.25f),
                 color = ivory.copy(alpha = 0.8f)
             )

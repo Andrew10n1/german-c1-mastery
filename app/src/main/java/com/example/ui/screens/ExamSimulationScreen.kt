@@ -232,7 +232,7 @@ fun ExamSimulationScreen(
 
 /** Lightweight UI wrapper so the screen does not import the AI layer directly. */
 @Composable
-private fun ExamIntro(
+internal fun ExamIntro(
     paper: ExamSimulationEngine.ExamPaper,
     onStart: () -> Unit,
     onBack: () -> Unit
@@ -246,10 +246,9 @@ private fun ExamIntro(
                 style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
-            Text(
-                "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                color = palette.textSecondary
+            com.example.ui.ds.DaylightSplitBar(
+                weights = paper.sections.map { it.kind.budgetMinutes.toFloat() },
+                accent = palette.primaryAccent
             )
 
             Column(
@@ -316,7 +315,7 @@ private fun ExamIntro(
             }
 
             Text(
-                "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
+                "Lernorientierung, kein offizielles Zertifikat.",
                 style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
@@ -780,7 +779,7 @@ private fun SpeakingExamTask(
                 color = palette.textPrimary
             )
             Text(
-                text = "Sprich die Aufgabe laut durch und übertrage anschließend deine Kernaussagen hier. Die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
+                text = "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )

@@ -1189,7 +1189,7 @@ fun PrepositionMap(
             Text(text = "PRÄPOSITIONEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
             Text(text = "Wo? Wann? Warum?", style = DsArticleTitle, color = palette.textPrimary)
             Text(
-                text = "Eine Präposition ist eine Position — im Raum, in der Zeit oder in einer Begründung. Tippe auf eine Achse, um sie allein zu sehen.",
+                text = "Eine Präposition ist eine Position: Raum, Zeit, Grund. Tippe eine Achse an.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )

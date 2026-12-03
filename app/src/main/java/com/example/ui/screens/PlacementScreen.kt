@@ -42,7 +42,7 @@ import com.example.ui.theme.VibePalette
  * Answers still flow through PlacementEngine and the existing diagnostic model.
  */
 @Composable
-private fun PlacementResultScreen(
+internal fun PlacementResultScreen(
     r: PlacementEngine.PlacementResult,
     palette: VibePalette,
     onFinished: () -> Unit
@@ -56,7 +56,7 @@ private fun PlacementResultScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    "Die Einstufung hilft Sonare, deine ersten Grammatik-Schwerpunkte zu setzen. Sie ist eine Orientierung, keine Note und keine vollständige GER-Einstufung.",
+                    "Orientierung, keine Note und keine GER-Einstufung.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
@@ -76,9 +76,9 @@ private fun PlacementResultScreen(
                     )
                     Text(
                         if (r.calibrated) {
-                            "Ausreichend beantwortete Aufgaben für einen ersten Grammatik-Ausgangspunkt."
+                            "Erster Grammatik-Ausgangspunkt."
                         } else {
-                            "Vorläufig. Für eine belastbarere Kalibrierung braucht jeder der sechs Grammatikbereiche mindestens zwei beantwortete Aufgaben."
+                            "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
                         },
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.textSecondary
@@ -86,6 +86,10 @@ private fun PlacementResultScreen(
                 }
 
                 DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
+                com.example.ui.ds.DaylightRadar(
+                    values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
+                    accent = palette.primaryAccent
+                )
                 r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                         Row(
@@ -93,7 +97,7 @@ private fun PlacementResultScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                pillar.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+                                pillar.pillar.titleDe,
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textPrimary
@@ -122,7 +126,7 @@ private fun PlacementResultScreen(
                 }
 
                 Text(
-                    "Hören, Lesen, Schreiben und Sprechen werden durch diese Kurzeinstufung nicht bewertet.",
+                    "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
@@ -164,7 +168,7 @@ private fun PlacementStaleScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    "Deine bisherigen Antworten wurden nicht in eine neue Aufgabenfolge übertragen. Starte die kurze Einstufung erneut.",
+                    "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )

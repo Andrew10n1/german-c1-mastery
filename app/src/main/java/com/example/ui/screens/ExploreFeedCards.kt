@@ -121,7 +121,7 @@ internal fun ExploreFeedCard(
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
                 else -> Box(
                     Modifier.fillMaxSize().background(
-                        Brush.verticalGradient(listOf(Color(0xFF2B2135), Color(0xFF120D1E)))
+                        Brush.verticalGradient(listOf(Color(0xFF24211F), Color(0xFF0F0F11)))
                     )
                 )
             }

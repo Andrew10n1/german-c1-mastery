@@ -745,13 +745,14 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
             .padding(DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
+        com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
         Text(
             text = "Was bleibt, wenn du weiterliest.",
             style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
         Text(
-            text = "Öffne einen Text, tippe ein Wort an und speichere es — es erscheint hier mit dem Satz, in dem du ihm begegnet bist.",
+            text = "Tippe in einem Text ein Wort an und speichere es. Es landet hier, mit seinem Satz.",
             style = daylightSerif(16.sp),
             color = DaylightColors.Ivory.copy(alpha = 0.7f)
         )
@@ -841,10 +842,10 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to Color(0xFF14123A), 0.6f to Color(0xFF2A1840), 1f to Color(0xFF0A0814)
+                    0f to Color(0xFF121214), 0.6f to Color(0xFF161412), 1f to Color(0xFF0B0B0D)
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(Color(0xFF8A3E7A).copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(Color(0xFFFF9A5C).copy(alpha = 0.28f), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(size.width, 0f),
                     radius = 900f
                 )

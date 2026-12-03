@@ -232,7 +232,7 @@ fun FortschrittScreen(
                 Spacer(modifier = Modifier.height(DsSpace.sm))
                 Text(
                     text = "${coverage.grammarCoverage.size} Grammatikthemen und ${coverage.functionCoverage.size} " +
-                        "Sprachhandlungen sind mit den 46 Einheiten verknüpft. Jede Verknüpfung nennt, was du konkret können kannst.",
+                        "Jede Sprachhandlung zeigt, was du konkret kannst.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -756,10 +756,10 @@ private fun FortschrittHero(
             saturation = 0.8f,
             contrast = 1.2f,
             brightness = 0.8f,
-            wash = listOf(0f to Color(0xFF5A2A6A), 1f to Color(0xFFFF9A5C)),
+            wash = listOf(0f to Color(0xFF6A3A1E), 1f to Color(0xFFFF9A5C)),
             scrim = listOf(
-                0f to Color(0xFF1E0A32).copy(alpha = 0.5f),
-                0.25f to Color(0xFF0A050C).copy(alpha = 0.2f),
+                0f to Color(0xFF1A110B).copy(alpha = 0.5f),
+                0.25f to Color(0xFF0A0A0B).copy(alpha = 0.2f),
                 0.8f to Color(0xFF08040A).copy(alpha = 0.95f),
                 1f to Color(0xFF08040A)
             ),
