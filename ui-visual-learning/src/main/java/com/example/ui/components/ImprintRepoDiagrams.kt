@@ -283,12 +283,12 @@ private fun ClauseSnapActionRow(
 ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
                 com.example.ui.ds.DsButton(
                     text = "Reset", onClick = onReset,
-                    tone = com.example.ui.ds.DsButtonTone.Chip,
-                    modifier = Modifier.weight(1f)
+                    tone = com.example.ui.ds.DsButtonTone.Chip
                 )
                 Button(
                     onClick = onCheck,
@@ -300,7 +300,8 @@ private fun ClauseSnapActionRow(
                         disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
                     ),
                     shape = RoundedCornerShape(24.dp),
-                    modifier = Modifier.weight(1.4f).heightIn(min = 48.dp)
+                    modifier = Modifier.heightIn(min = 46.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 28.dp, vertical = 12.dp)
                 ) {
                     Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
