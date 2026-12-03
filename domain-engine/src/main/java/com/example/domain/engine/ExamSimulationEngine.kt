@@ -27,8 +27,11 @@ object ExamSimulationEngine {
     enum class SectionKind(val labelDe: String, val goethePart: String, val budgetMinutes: Int) {
         LESEN("Lesen", "Lesen", 65),
         HOEREN("Hören", "Hören", 40),
-        SCHREIBEN("Schreiben", "Schreiben", 80),
-        SPRECHEN("Sprechen", "Sprechen", 24)
+        // Official Goethe-Zertifikat C1 durations (Handbuch 2024, Modultable): Schreiben
+        // 75 min (two texts, >=350 words total), Sprechen 20 min (pair exam). Lane K aligned
+        // these from 80/24 on 3 Dec 2026 (Instinct); Lesen 65 and Hören 40 already matched.
+        SCHREIBEN("Schreiben", "Schreiben", 75),
+        SPRECHEN("Sprechen", "Sprechen", 20)
     }
 
     /** Weighting: every Goethe-C1 skill counts one quarter of the result. */
