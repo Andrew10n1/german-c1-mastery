@@ -317,19 +317,19 @@ private fun WordsWall(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FilterChip(
+            com.example.ui.ds.DsChip(
+                text = "Alle · ${words.size}",
                 selected = activeCollection == null,
                 onClick = { onActiveCollectionChange(null) },
-                label = { Text("Alle · ${words.size}") },
                 modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_all")
             )
             collections.forEach { collection ->
-                FilterChip(
+                com.example.ui.ds.DsChip(
+                    text = "${collection.name} · ${collection.wordIds.count { it in liveIds }}",
                     selected = collection.id == activeCollection?.id,
                     onClick = {
                         onActiveCollectionChange(if (collection.id == activeCollection?.id) null else collection.id)
                     },
-                    label = { Text("${collection.name} · ${collection.wordIds.count { it in liveIds }}") },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_collection_${collection.id}")
                 )
             }
@@ -359,10 +359,10 @@ private fun WordsWall(
             verticalAlignment = Alignment.CenterVertically
         ) {
             LibraryWordSort.entries.forEach { option ->
-                FilterChip(
+                com.example.ui.ds.DsChip(
+                    text = option.label,
                     selected = option == sort,
                     onClick = { sortName = option.name },
-                    label = { Text(option.label) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("library_sort_${option.name.lowercase()}")
                 )
             }
@@ -374,10 +374,10 @@ private fun WordsWall(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 sources.take(12).forEach { (title, count) ->
-                    FilterChip(
+                    com.example.ui.ds.DsChip(
+                        text = "${title.take(28)} · $count",
                         selected = title == activeSource,
                         onClick = { activeSource = if (title == activeSource) null else title },
-                        label = { Text("${title.take(28)} · $count") },
                         modifier = Modifier.heightIn(min = 48.dp)
                     )
                 }
@@ -701,11 +701,6 @@ private fun SourcesIndex(
                         }
                     }
                 }
-                Text(
-                    text = "→",
-                    style = daylightSerif(22.sp),
-                    color = DaylightColors.Ivory.copy(alpha = 0.85f)
-                )
             }
                 }
         if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
@@ -802,26 +797,12 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
             val on = index == selected
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Tab) { onSelect(index) }
-                    .semantics { this.selected = on }
-                    .testTag("library_filter_$index"),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = label,
-                    style = DaylightLabel.copy(fontFamily = com.example.ui.ds.InterDaylightFamily, fontSize = 14.sp, letterSpacing = 0.sp),
-                    color = if (on) DaylightColors.Ink else DaylightColors.Ivory,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(17.dp))
-                        .background(if (on) DaylightColors.Ivory else DaylightColors.Night.copy(alpha = 0.45f))
-                        .border(1.dp, Color.White.copy(alpha = if (on) 0f else 0.25f), RoundedCornerShape(17.dp))
-                        .heightIn(min = 30.dp)
-                        .padding(horizontal = 17.dp, vertical = 6.dp)
-                )
-            }
+            com.example.ui.ds.DsChip(
+                text = label,
+                selected = on,
+                onClick = { onSelect(index) },
+                modifier = Modifier.semantics { this.selected = on }.testTag("library_filter_$index")
+            )
         }
     }
 }
