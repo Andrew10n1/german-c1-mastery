@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.lifecycle.viewModelScope
 import com.example.data.settings.SessionVarietyLogStore
 import com.example.data.settings.sessionVarietyLogDataStore
 import com.example.domain.engine.DailySessionBeat
