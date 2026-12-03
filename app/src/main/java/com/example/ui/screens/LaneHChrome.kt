@@ -30,11 +30,13 @@ internal fun LaneHDaylightScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    hero: LaneHHero? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     DaylightProfilePage(modifier = modifier, topPadding = 56.dp) {
         DsBackAction(text = "Zurück", onClick = onBack, testTag = "laneh-back")
         Spacer(Modifier.height(DsSpace.xs))
+        if (hero != null) LaneHHeroArt(hero)
         Text(
             text = kicker.uppercase(),
             style = DaylightLabel,
@@ -42,9 +44,9 @@ internal fun LaneHDaylightScreen(
         )
         Text(
             text = title,
-            style = daylightSerif(34.sp),
+            style = daylightSerif(46.sp),
             color = DaylightColors.Ivory,
-            maxLines = 3,
+            maxLines = 4,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { heading() },
         )

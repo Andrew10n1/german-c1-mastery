@@ -55,6 +55,7 @@ fun FehlerJournalScreen(
 ) {
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
+        hero = LaneHHero.JOURNAL,
         title = "Deine wiederkehrenden Muster.",
         subtitle = "Aus Schreiben, Sprechen und Quiz. 3× richtig = gemeistert.",
         onBack = onBack,

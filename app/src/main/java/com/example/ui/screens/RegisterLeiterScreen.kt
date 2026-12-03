@@ -51,6 +51,7 @@ fun RegisterLeiterScreen(
 
     LaneHDaylightScreen(
         kicker = "Register-Leiter",
+        hero = LaneHHero.LADDER,
         title = if (quizMode) "Welches Wort passt?" else "Drei Leitern, ein Wissen.",
         subtitle = if (quizMode) "Wähle den Ausdruck, der zum Register passt."
         else "Dieselbe Sache, dreimal gesagt: locker, neutral, formell.",

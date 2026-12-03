@@ -9,7 +9,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,6 +58,7 @@ fun DiktatScreen(
 
     LaneHDaylightScreen(
         kicker = "Diktat",
+        hero = LaneHHero.DIKTAT,
         title = "Schreib, was du hörst.",
         subtitle = "Satzzeichen zählen nicht; Groß- und Kleinschreibung zählt.",
         onBack = onBack,
@@ -92,7 +94,7 @@ fun DiktatScreen(
                 style = MaterialTheme.typography.labelSmall,
                 color = DaylightColors.Cream.copy(alpha = 0.85f),
             )
-            OutlinedTextField(
+            TextField(
                 value = answer,
                 onValueChange = {
                     answer = it
@@ -103,6 +105,13 @@ fun DiktatScreen(
                     .heightIn(min = 96.dp)
                     .testTag("diktat-input"),
                 textStyle = daylightSerif(19.sp).copy(color = DaylightColors.Ivory),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    focusedIndicatorColor = com.example.ui.ds.PaletteB.AccentVioletLight,
+                    unfocusedIndicatorColor = com.example.ui.ds.PaletteB.AccentBlue.copy(alpha = 0.6f),
+                    cursorColor = com.example.ui.ds.PaletteB.GlowLavender,
+                ),
                 placeholder = {
                     Text(
                         "Hier tippen …",
