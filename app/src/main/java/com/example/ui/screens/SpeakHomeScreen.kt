@@ -438,9 +438,10 @@ fun SpeakHomeScreen(
                         )
                         Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
-                    DsGhostAction(
+                    com.example.ui.ds.DsButton(
                         text = if (expandedScenarioId == scenario.id) "Weniger" else "Musterantwort",
-                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
+                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id },
+                        tone = com.example.ui.ds.DsButtonTone.Secondary
                     )
                     }
                 }
@@ -506,13 +507,14 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_mediation_spoken_${med.id}")
                             )
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = "Bewerten",
                                 onClick = {
                                     mediationFeedbacks = mediationFeedbacks + (med.id to
                                         com.example.domain.engine.MediationPracticeEngine.evaluate(med, draft))
                                     mediationEvaluated = mediationEvaluated + (med.id to draft)
-                                }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary
                             )
                         }
                         mediationFeedback?.let { fb ->
@@ -570,13 +572,14 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_quickreply_spoken_${drill.id}")
                             )
-                            DsGhostAction(
+                            com.example.ui.ds.DsButton(
                                 text = "Antwort prüfen",
                                 onClick = {
                                     drillCoverages = drillCoverages + (drill.id to
                                         com.example.domain.engine.SimulationEngine.checkQuickReply(drill, draft))
                                     drillEvaluated = drillEvaluated + (drill.id to draft)
-                                }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary
                             )
                         }
                         drillCoverage?.let { cov ->
