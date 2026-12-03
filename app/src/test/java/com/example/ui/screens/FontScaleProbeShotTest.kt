@@ -17,6 +17,8 @@ import com.example.ui.ExploreUiState
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -91,6 +93,19 @@ abstract class FontScaleProbeBase(private val scale: Float, private val tag: Str
             )
         }
         shot("fontscale_sprechen_$tag")
+    }
+
+    @Test fun sprechenMehr() = runTestBlock {
+        val state = realState(returning = true)
+        show {
+            SpeakHomeScreen(
+                controlState = state, naturalnessState = NaturalnessCoachUiState.Idle,
+                onCoachNaturalness = { _, _ -> }, onSaveCorrection = { _, _ -> }, onResetCoach = {}
+            )
+        }
+        compose.onNodeWithTag("speak_more_btn").performClick()
+        settle()
+        shot("fontscale_sprechenmehr_$tag")
     }
 
     @Test fun entdecken() = runTestBlock {
