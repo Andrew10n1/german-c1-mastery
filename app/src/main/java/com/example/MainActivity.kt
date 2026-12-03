@@ -479,7 +479,9 @@ fun GermanC1AppRoot(
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
+                        val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
+                            personalisationMix = personalisation.mixLabel(),
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,

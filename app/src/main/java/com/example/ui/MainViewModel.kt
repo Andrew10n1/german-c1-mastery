@@ -350,6 +350,7 @@ class MainViewModel internal constructor(
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
+                _styleWeights.value = parseWeights(prefs[ContentPrefs.SPRACHSTIL_WEIGHTS].orEmpty())
                 _fieldWeights.value = prefs[ContentPrefs.FACHGEBIET_WEIGHTS].orEmpty().mapNotNull { e ->
                     val i = e.lastIndexOf(':')
                     if (i <= 0) null else e.substring(0, i) to (e.substring(i + 1).toIntOrNull()?.coerceIn(0, 100) ?: return@mapNotNull null)
@@ -457,6 +458,34 @@ class MainViewModel internal constructor(
     // dial: toggleContentField adds or removes a field, setContentFieldWeight moves its fader.
     private val _fieldWeights = MutableStateFlow(emptyMap<String, Int>())
     val contentFieldWeights: StateFlow<Map<String, Int>> = _fieldWeights.asStateFlow()
+
+    // Sprachstil (Standard / Umgangssprache), multi-select with weights; none chosen = Standard.
+    private val _styleWeights = MutableStateFlow(emptyMap<String, Int>())
+    val styleWeights: StateFlow<Map<String, Int>> = _styleWeights.asStateFlow()
+
+    private fun parseWeights(raw: Set<String>): Map<String, Int> = raw.mapNotNull { e ->
+        val i = e.lastIndexOf(':')
+        val w = if (i > 0) e.substring(i + 1).toIntOrNull() else null
+        if (w == null) null else e.substring(0, i) to w.coerceIn(0, 100)
+    }.toMap()
+
+    fun setStyleWeight(styleId: String, percent: Int) {
+        val weights = _styleWeights.value + (styleId to percent.coerceIn(0, 100))
+        _styleWeights.value = weights
+        viewModelScope.launch {
+            contentDataStore.edit { it[ContentPrefs.SPRACHSTIL_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet() }
+        }
+    }
+
+    /** The personalisation spine: every consumer reads this one value. */
+    val personalisationProfile: StateFlow<com.example.data.resource.PersonalisationProfile> =
+        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, fw, sw ->
+            com.example.data.resource.PersonalisationProfile(
+                fields = f.associateWith { fw[it] ?: 50 },
+                interests = i,
+                styles = sw
+            )
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, com.example.data.resource.PersonalisationProfile())
     val effectiveInterests: StateFlow<Set<String>> = combine(_contentInterests, _contentFields) { i, f ->
         com.example.data.resource.Fachgebiet.effectiveInterests(i, f)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
