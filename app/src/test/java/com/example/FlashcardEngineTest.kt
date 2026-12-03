@@ -1,0 +1,63 @@
+package com.example
+
+import com.example.domain.vocabulary.CardGrade
+import com.example.domain.vocabulary.CardState
+import com.example.domain.vocabulary.Flashcard
+import com.example.domain.vocabulary.FlashcardEngine
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FlashcardEngineTest {
+    private fun card(id: String) = Flashcard(id, id, "m", "s", null, null)
+
+    @Test fun clozeDropsLeadingEtwasAndBlanksPhrase() {
+        val c = FlashcardEngine.makeCloze("etwas in Betracht ziehen", "Wir sollten das ernsthaft in Betracht ziehen.")
+        assertNotNull(c)
+        assertEquals("in Betracht ziehen", c!!.second)
+        assertTrue(!c.first.contains("Betracht"))
+    }
+
+    @Test fun clozeMatchesInflectedSingleWord() {
+        val c = FlashcardEngine.makeCloze("erwägen", "Sie erwägt einen Wechsel.")
+        assertEquals("erwägt", c?.second)
+    }
+
+    @Test fun clozeFallsBackToKeyWordForSeparableVerbs() {
+        val c = FlashcardEngine.makeCloze("eine Untersuchung durchführen", "Das Institut führte eine Untersuchung zur Lesekompetenz durch.")
+        assertEquals("Untersuchung", c?.second)
+    }
+
+    @Test fun clozeNullWhenAbsent() {
+        assertNull(FlashcardEngine.makeCloze("außer Zweifel stehen", "Das ist klar."))
+    }
+
+    @Test fun answerChecking() {
+        assertEquals(CardGrade.KNEW, FlashcardEngine.checkAnswer("  In betracht ziehen ", "in Betracht ziehen"))
+        assertEquals(CardGrade.KNEW, FlashcardEngine.checkAnswer("erwaegt", "erwägt"))
+        assertEquals(CardGrade.ALMOST, FlashcardEngine.checkAnswer("erwagt", "erwägt"))
+        assertEquals(CardGrade.MISSED, FlashcardEngine.checkAnswer("", "erwägt"))
+        assertEquals(CardGrade.MISSED, FlashcardEngine.checkAnswer("xyz", "erwägt"))
+    }
+
+    @Test fun scheduling() {
+        val a = FlashcardEngine.nextState(null, CardGrade.KNEW, 100)
+        assertEquals(CardState(1, 101), a)
+        val b = FlashcardEngine.nextState(a, CardGrade.KNEW, 101)
+        assertEquals(CardState(2, 103), b)
+        assertEquals(CardState(0, 105), FlashcardEngine.nextState(b, CardGrade.MISSED, 105))
+        assertEquals(CardState(2, 106), FlashcardEngine.nextState(b, CardGrade.ALMOST, 105))
+    }
+
+    @Test fun sessionPutsDueFirstThenNew() {
+        val deck = (1..10).map { card("c$it") }
+        val states = mapOf("c3" to CardState(1, 90), "c4" to CardState(1, 200))
+        val s = FlashcardEngine.buildSession(deck, states, today = 100, size = 5, maxNew = 3)
+        assertEquals("c3", s.first().id)
+        assertTrue("c4" !in s.map { it.id })
+        assertEquals(4, s.size)
+        assertEquals(1, FlashcardEngine.dueCount(deck, states, 100))
+    }
+}

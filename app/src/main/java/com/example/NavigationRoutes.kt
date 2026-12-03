@@ -28,6 +28,8 @@ const val ROUTE_STUDIO = "studio"
 // Korrektur" and now open their own route instead of the generic session.
 const val ROUTE_LISTENING = "listening"
 const val ROUTE_WRITING = "writing"
+/** Lane M (3 Dec 2026, Instinct): Lingvist-style vocabulary cards, opened from Studio. */
+const val ROUTE_FLASHCARDS = "flashcards"
 // §47.1: definitive destinations Üben and Coach; old screens remain as sub-screens.
 const val ROUTE_UBEN = "uben"
 const val ROUTE_COACH = "coach"
@@ -89,7 +91,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
     ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
-    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
 }
 

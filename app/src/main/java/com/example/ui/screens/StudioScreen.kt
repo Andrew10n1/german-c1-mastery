@@ -70,6 +70,7 @@ fun StudioScreen(
     onStartListening: () -> Unit,
     onStartReading: () -> Unit,
     onStartWriting: () -> Unit,
+    onStartFlashcards: () -> Unit = {},
     onReviewDue: () -> Unit,
     onOpenExam: () -> Unit,
     onOpenCurriculum: () -> Unit,
@@ -171,6 +172,13 @@ fun StudioScreen(
                     color = ivory.copy(alpha = 0.75f),
                     modifier = Modifier.padding(start = 6.dp, bottom = 12.dp)
                 )
+                ToolRow(
+                    title = "Vokabelkarten",
+                    detail = "Ausdrücke im Satz, tippen und wiederholen",
+                    onClick = onStartFlashcards,
+                    testTag = "studio_start_flashcards"
+                )
+                Spacer(Modifier.height(10.dp))
                 ToolRow(
                     title = "Wiederholung",
                     detail = if (dueReviews > 0) {
