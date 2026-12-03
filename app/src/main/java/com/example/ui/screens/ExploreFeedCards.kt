@@ -220,8 +220,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
         modifier = Modifier
             .height(26.dp)
             .clip(RoundedCornerShape(13.dp))
-            .background(DaylightColors.Night.copy(alpha = 0.45f))
-            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(13.dp))
+            .background(com.example.ui.ds.PaletteB.ElevatedSurface.copy(alpha = 0.85f))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)

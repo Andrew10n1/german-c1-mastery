@@ -752,7 +752,6 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .height(790.dp)
-            .background(com.example.ui.ds.DaylightColors.Night)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
