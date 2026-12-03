@@ -42,7 +42,7 @@ import com.example.ui.theme.VibePalette
  * Answers still flow through PlacementEngine and the existing diagnostic model.
  */
 @Composable
-private fun PlacementResultScreen(
+internal fun PlacementResultScreen(
     r: PlacementEngine.PlacementResult,
     palette: VibePalette,
     onFinished: () -> Unit

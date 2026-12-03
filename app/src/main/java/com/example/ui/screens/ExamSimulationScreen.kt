@@ -232,7 +232,7 @@ fun ExamSimulationScreen(
 
 /** Lightweight UI wrapper so the screen does not import the AI layer directly. */
 @Composable
-private fun ExamIntro(
+internal fun ExamIntro(
     paper: ExamSimulationEngine.ExamPaper,
     onStart: () -> Unit,
     onBack: () -> Unit

@@ -15,6 +15,9 @@ import com.example.ui.ds.DaylightSplitBar
 import com.example.ui.ds.EmptyVisualKind
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
+import com.example.domain.engine.ExamSimulationEngine
+import com.example.domain.engine.PlacementEngine
+import com.example.domain.model.C1Pillar
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -49,5 +52,32 @@ class LaneNShotTest : ScreenCoverageBase() {
         }
         settle()
         shot("lane_n_empty_visuals_390")
+    }
+
+    @Test fun examIntroInSitu() = runTestBlock {
+        val paper = ExamSimulationEngine.ExamPaper(
+            id = "lane-n",
+            sections = ExamSimulationEngine.SectionKind.values().map { ExamSimulationEngine.ExamSectionPlan(it, emptyList()) },
+            assembledAtMs = 0L
+        )
+        compose.setContent { GermanC1Theme { ExamIntro(paper = paper, onStart = {}, onBack = {}) } }
+        settle()
+        shot("lane_n_exam_intro_390")
+    }
+
+    @Test fun placementResultInSitu() = runTestBlock {
+        val scores = listOf(78f, 42f, 61f, 30f, 70f, 55f)
+        val r = PlacementEngine.PlacementResult(
+            placedPillars = C1Pillar.values().take(6).mapIndexed { i, p ->
+                PlacementEngine.PlacedPillar(pillar = p, masteryScore = scores[i], confidenceSigma = 0.5f, targetDifficultyTier = 2)
+            },
+            overallGrammarMastery = scores.average().toFloat(),
+            calibrated = true
+        )
+        compose.setContent {
+            GermanC1Theme { PlacementResultScreen(r = r, palette = LocalVibePalette.current, onFinished = {}) }
+        }
+        settle()
+        shot("lane_n_placement_result_390")
     }
 }
