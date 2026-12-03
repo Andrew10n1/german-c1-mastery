@@ -228,12 +228,20 @@ fun GermanC1AppRoot(
             viewModel = viewModel,
             onFinish = finishPersonalisation,
             onSkip = finishPersonalisation,
-            withSetup = true
+            withSetup = true,
+            // The placement route lives behind the NavHost: remember the wish, open it once after the flow.
+            onOpenPlacement = { welcomePreferences.edit().putBoolean("open_placement_once", true).apply() }
         )
         return
     }
 
     val navController = rememberNavController()
+    LaunchedEffect(Unit) {
+        if (welcomePreferences.getBoolean("open_placement_once", false)) {
+            welcomePreferences.edit().remove("open_placement_once").apply()
+            navController.navigate(ROUTE_PLACEMENT) { launchSingleTop = true }
+        }
+    }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     // Bug-scan fix E-P1-3 (29 Nov 2026): a reminder tap while the app is

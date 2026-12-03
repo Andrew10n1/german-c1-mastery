@@ -282,7 +282,7 @@ private fun StepZiel(
                 Text(
                     m.month.getDisplayName(TextStyle.FULL, Locale.GERMAN) + if (m.monthValue == 1 || m.year != today.year) " ${m.year}" else "",
                     style = daylightSerif(if (on) 56.sp else 32.sp),
-                    color = if (on) b.TextPrimary else b.TextPrimary.copy(alpha = 0.4f),
+                    color = if (on) b.TextPrimary else b.TextPrimary.copy(alpha = 0.72f),
                     modifier = Modifier.heightIn(min = 48.dp)
                         .clickable(role = Role.RadioButton) { haptic(HapticFeedbackType.TextHandleMove); onExam(end) }
                         .drawBehind {
@@ -348,8 +348,8 @@ private fun StepStart(fieldWord: String?, onOpenPlacement: () -> Unit, onLater: 
         Column(Modifier.align(Alignment.BottomStart).padding(start = 24.dp, end = 24.dp, bottom = 170.dp)) {
             Text("STARTPUNKT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.75f))
             Spacer(Modifier.size(12.dp))
-            Text("Zehn Minuten.", style = daylightSerif(58.sp, lineHeightEm = 0.95f), color = b.TextPrimary)
-            Text(if (fieldWord.isNullOrBlank()) "Dein Niveau." else "Dein Niveau in $fieldWord.", style = daylightSerif(58.sp, italic = true, lineHeightEm = 0.95f), color = b.AccentVioletLight)
+            Text("Wo stehst du?", style = daylightSerif(58.sp, lineHeightEm = 0.95f), color = b.TextPrimary)
+            Text(if (fieldWord.isNullOrBlank()) "Kurz testen." else "Kurz testen, $fieldWord.", style = daylightSerif(58.sp, italic = true, lineHeightEm = 0.95f), color = b.AccentVioletLight)
             Spacer(Modifier.size(14.dp))
             Text("Wir hören, wo du stehst. Du kannst das auch später machen.", fontFamily = InterDaylightFamily, fontSize = 15.sp, color = b.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.width(290.dp))
         }
