@@ -824,7 +824,8 @@ class DiagnosticController(
         evpmPredictions: List<ControllerDecisionRecordEntity> = emptyList(),
         declaredInterestTopics: Set<String> = emptySet(),
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
-        lastSessionPillars: Set<C1Pillar> = emptySet()
+        lastSessionPillars: Set<C1Pillar> = emptySet(),
+        fieldTrackIds: List<String> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -836,7 +837,10 @@ class DiagnosticController(
         val isAutoRotateTrack = config.selectedContextTrackId.equals(CONTEXT_TRACK_AUTO, ignoreCase = true) ||
             config.selectedContextTrackId.isBlank()
         val selectedTrack = if (isAutoRotateTrack) {
-            AUTO_ROTATION_ORDER[stintOffset.coerceAtLeast(0) % AUTO_ROTATION_ORDER.size]
+            // Fachgebiete (3 Dec 2026, Instinct): with fields selected, auto rotation cycles
+            // only through their tracks, so several fields alternate per stint.
+            val order = fieldTrackIds.map { ContextTrack.fromId(it) }.ifEmpty { AUTO_ROTATION_ORDER }
+            order[stintOffset.coerceAtLeast(0) % order.size]
         } else {
             ContextTrack.fromId(config.selectedContextTrackId)
         }
