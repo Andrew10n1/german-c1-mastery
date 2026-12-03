@@ -203,7 +203,8 @@ fun VisualSessionBeat(
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
     // One signal accent: amber. Pillar identity lives in label + icon, not hue.
-    val pillarColor = palette.primaryAccent
+    // Lane J (3 Dec 2026 Berlin, Instinct): amber/ember is banned; the signal accent is PaletteB violet.
+    val pillarColor = com.example.ui.ds.PaletteB.AccentVioletLight
 
     // Visual beat type mapping
     val visualBeatType = resolveVisualBeatType(beat)
