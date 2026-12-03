@@ -752,7 +752,12 @@ private fun ResourceStudyCard(
                     posterHero = variedDomainHero(resource.heroDomain, resource.id),
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, resource.title, resource.url) },
                     onOpenOriginal = onOpenOriginal,
-                    modifier = Modifier.fillMaxWidth()
+                    // 3 Dec 2026 (Instinct, Lane J): the player is pinned at the top of this screen,
+                    // the transcript scrolls in its own list below it.
+                    fillHeight = videoOutcome is VideoTranscriptIngestion.StudyOutcome.Served,
+                    modifier = if (videoOutcome is VideoTranscriptIngestion.StudyOutcome.Served)
+                        Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 190).dp)
+                    else Modifier.fillMaxWidth()
                 )
                 }
                 Spacer(Modifier.height(DsSpace.lg))
@@ -765,6 +770,8 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.sm))
                 PodcastPlayerCard(
                     scrollableContent = false,
+                    pinnedLayout = true,
+                    immersive = true,
                     mission = com.example.domain.model.MediaImmersionMission(
                         id = "study_${resource.id}",
                         title = resource.title,
@@ -792,7 +799,7 @@ private fun ResourceStudyCard(
                     // The card scrolls its own content; inside this scrolling
                     // page it needs a bounded height or the nested
                     // verticalScroll crashes the measure pass.
-                    modifier = Modifier.fillMaxWidth().height(560.dp)
+                    modifier = Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp - 190).dp)
                 )
                 Spacer(Modifier.height(DsSpace.lg))
             }

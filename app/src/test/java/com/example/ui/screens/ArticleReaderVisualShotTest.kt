@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onNodeWithText
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
@@ -34,7 +35,10 @@ class ArticleReaderVisualShotTest : BeatShotTestBase() {
         publishedAt = "12.03.2026",
         relatedSkills = emptySet<C1SkillDomain>(),
         accessNoteDe = "Öffentlich verfügbar",
-        heroDomain = "ENVIRONMENT_URBAN"
+        heroDomain = "ENVIRONMENT_URBAN",
+        // Render fixture (3 Dec 2026 Berlin, Instinct): a topic-matching bank photo (green forest) standing in for the publisher's og:image.
+        imageUrl = "android.resource://${androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>().packageName}/${com.example.R.drawable.photo_disc_blackforest}",
+        imageCreditDe = "Foto: Smilla Heckel · CC BY-SA 4.0"
     )
 
     private fun render(state: ArticleReaderUiState) {
@@ -68,9 +72,15 @@ class ArticleReaderVisualShotTest : BeatShotTestBase() {
             )
         )
         compose.onNodeWithTag("article_masthead").assertExists()
-        // 2 Dec 2026 (reader redesign): the credit renders as "· Foto: ...".
-        compose.onNodeWithText("Foto: Dietmar Rabich · CC BY-SA 4.0", substring = true).assertExists()
+        // 3 Dec 2026 Berlin (Instinct): credit and notices moved behind the info disc (Quelle & Bild sheet).
+        compose.onNodeWithText("Foto: Smilla Heckel", substring = true).assertDoesNotExist()
+        // Coil loads on a background dispatcher: give it real time before drawing.
+        repeat(15) { Thread.sleep(150); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
         shot("article_reader_editorial_390")
+        compose.onNodeWithTag("article_source_info").performClick()
+        settle()
+        compose.onNodeWithText("Foto: Smilla Heckel", substring = true).assertExists()
+        shot("article_reader_source_sheet_390")
     }
 
     @Test

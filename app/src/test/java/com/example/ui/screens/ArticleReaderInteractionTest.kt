@@ -200,8 +200,11 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithTag("article_masthead").assertExists()
         compose.onNodeWithText("Sprachen lernen im Erwachsenenalter").assertExists()
         compose.onNodeWithText("ORIGINALTEXT · DEUTSCHLANDFUNK").assertExists()
-        compose.onNodeWithText("Deutschlandfunk · 12.03.2026 · ~1 Min Lesezeit").assertExists()
-        compose.onNodeWithTag("article_notice").assertExists()
+        compose.onNodeWithText("Deutschlandfunk · 12.03.2026 · 1 Min").assertExists()
+        // 3 Dec 2026 Berlin (Instinct): notice, credit and original link live in the Quelle & Bild sheet.
+        compose.onNodeWithTag("article_notice").assertDoesNotExist()
+        compose.onNodeWithTag("article_source_info").performClick()
+        compose.onNodeWithTag("source_sheet").assertExists()
         compose.onNodeWithTag("article_hero").assertExists()
         compose.onNodeWithTag("article_drop_cap").assertExists()
         compose.onNodeWithTag("article_progress_track").assertExists()
@@ -212,7 +215,9 @@ class ArticleReaderInteractionTest {
         render(ready())
         compose.onNodeWithTag("article_hero").assertDoesNotExist()
         compose.onNodeWithTag("article_atmospheric_hero").assertExists()
-        compose.onNodeWithText("APP-GRAFIK · NICHT VOM ANBIETER").assertExists()
+        compose.onNodeWithText("APP-GRAFIK · NICHT VOM ANBIETER").assertDoesNotExist()
+        compose.onNodeWithTag("article_source_info").performClick()
+        compose.onNodeWithTag("source_sheet").assertExists()
         compose.onNodeWithTag("article_masthead").assertExists()
         compose.onNodeWithText("Sprachen lernen im Erwachsenenalter").assertExists()
     }
@@ -311,6 +316,7 @@ class ArticleReaderInteractionTest {
     fun headerActions_callCloseAndOpenOriginal() {
         render(ready())
         compose.onNodeWithTag("article_close_btn").performClick()
+        compose.onNodeWithTag("article_source_info").performClick()
         compose.onNodeWithTag("article_open_original_btn").performClick()
         compose.runOnIdle {
             assertEquals(1, closeCalls)

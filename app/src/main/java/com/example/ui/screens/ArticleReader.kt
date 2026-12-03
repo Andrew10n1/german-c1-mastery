@@ -71,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -148,7 +149,7 @@ private fun ArticleOpeningStage(
 ) {
     val palette = LocalVibePalette.current
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    val stageHeight = (screenWidthDp * 0.92f).coerceIn(300f, 440f).dp
+    val stageHeight = (screenWidthDp * 1.1f).coerceIn(320f, 520f).dp
     var publisherImageFailed by remember(visual) { mutableStateOf(false) }
     val appHero = when (visual) {
         is ArticleStageVisual.AppPhoto -> visual.hero
@@ -156,7 +157,6 @@ private fun ArticleOpeningStage(
     }
     val publisher = visual as? ArticleStageVisual.Publisher
     val label = if (appHero != null) "APP-GRAFIK · NICHT VOM ANBIETER" else "TITELBILD DER ORIGINALSEITE"
-    val credit = appHero?.credit ?: publisher?.creditDe
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -190,10 +190,10 @@ private fun ArticleOpeningStage(
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to palette.imprintStageBg.copy(alpha = 0.55f),
-                        0.30f to palette.imprintStageBg.copy(alpha = 0.55f),
-                        0.55f to palette.imprintStageBg.copy(alpha = 0.70f),
-                        1f to palette.imprintStageBg
+                        0f to palette.imprintStageBg.copy(alpha = 0.25f),
+                        0.38f to palette.imprintStageBg.copy(alpha = 0.10f),
+                        0.78f to palette.imprintStageBg.copy(alpha = 0.78f),
+                        1f to palette.canvasBg
                     )
                 )
         )
@@ -210,53 +210,19 @@ private fun ArticleOpeningStage(
             // the DomainHeroBand badge) is photo-independent at 8.77:1.
             Text(
                 text = kicker,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.onPrimaryAccent,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .background(
-                        color = palette.primaryAccent,
-                        shape = DsShape.pill
-                    )
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.PaletteB.AccentVioletLight,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = title,
-                style = titleStyle,
-                color = palette.imprintStageText,
-                maxLines = 3,
+                style = com.example.ui.ds.daylightSerif((titleStyle.fontSize.value * 1.25f).coerceAtMost(50f).sp),
+                color = com.example.ui.ds.PaletteB.TextPrimary,
+                maxLines = 8,
                 overflow = TextOverflow.Ellipsis
             )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.imprintStageText.copy(alpha = 0.78f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (!credit.isNullOrBlank()) {
-                    Text(
-                        text = "· $credit",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.imprintStageText.copy(alpha = 0.62f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(2.dp)
-                .background(palette.primaryAccent)
-        )
     }
 }
 
@@ -287,6 +253,55 @@ private fun articleStageVisualFor(
  * away. No invented content — failure shows the honest reason and the
  * external fallback.
  */
+/** 3 Dec 2026 Berlin (Instinct, Lane J): flat violet text action, replaces outline ghost buttons in the reader header. */
+@Composable
+private fun ArticleTextAction(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String = ""
+) {
+    Box(
+        modifier = modifier
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(testTag),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = com.example.ui.ds.DaylightLabel,
+            color = com.example.ui.ds.PaletteB.AccentVioletLight,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** Signature of the article: a tick line that fills with the paragraphs read. */
+@Composable
+private fun ReadingTicks(fraction: Float, modifier: Modifier = Modifier) {
+    val b = com.example.ui.ds.PaletteB
+    androidx.compose.foundation.Canvas(
+        modifier.fillMaxWidth().height(22.dp).testTag("article_reading_ticks")
+    ) {
+        val n = 60
+        val step = size.width / n
+        for (i in 0 until n) {
+            val lit = i.toFloat() / n < fraction
+            val tall = i % 5 == 0
+            val x = step * i + step / 2f
+            val hh = if (tall) 18.dp.toPx() else 9.dp.toPx()
+            drawLine(
+                color = if (lit) b.AccentVioletLight else b.AccentVioletLight.copy(alpha = 0.25f),
+                start = androidx.compose.ui.geometry.Offset(x, size.height / 2f - hh / 2f),
+                end = androidx.compose.ui.geometry.Offset(x, size.height / 2f + hh / 2f),
+                strokeWidth = 2.dp.toPx(),
+                cap = androidx.compose.ui.graphics.StrokeCap.Round
+            )
+        }
+    }
+}
+
 @Composable
 private fun ArticleReaderHeader(
     state: ArticleReaderUiState,
@@ -296,7 +311,7 @@ private fun ArticleReaderHeader(
     totalParagraphs: Int,
     onClose: () -> Unit,
     onOpenContextDrawer: () -> Unit,
-    onOpenOriginal: (String) -> Unit,
+    onOpenSourceSheet: () -> Unit,
     onOpenSourceStory: ((String) -> Unit)?
 ) {
     // Chrome is always Daylight Night glass, also in paper mode; only the text surface changes.
@@ -306,8 +321,7 @@ private fun ArticleReaderHeader(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = DsSpace.screenX)
-                        .daylightGlassSurface(28.dp)
+                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)))
                         .padding(vertical = DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
@@ -317,7 +331,7 @@ private fun ArticleReaderHeader(
                             .padding(horizontal = DsSpace.screenX),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        DsGhostAction(
+                        ArticleTextAction(
                             text = "Zurück",
                             onClick = onClose,
                             modifier = Modifier
@@ -329,7 +343,7 @@ private fun ArticleReaderHeader(
                         // drawer. Text size, bookmark, notes and immersion
                         // live in the drawer now — no persistent toolbar
                         // competes with the text (§3.4).
-                        DsGhostAction(
+                        ArticleTextAction(
                             text = "Kontext",
                             onClick = onOpenContextDrawer,
                             modifier = Modifier
@@ -337,36 +351,25 @@ private fun ArticleReaderHeader(
                                 .heightIn(min = 48.dp),
                             testTag = "article_context_btn"
                         )
-                        val openOriginal = when (state) {
-                            is ArticleReaderUiState.Ready -> state.article.sourceUrl
-                            is ArticleReaderUiState.Failed -> state.resource.url
-                            else -> null
-                        }
-                        if (openOriginal != null) {
-                            DsGhostAction(
-                                text = "Original öffnen",
-                                onClick = { onOpenOriginal(openOriginal) },
-                                modifier = Modifier
-                                    .weight(1.4f)
-                                    .heightIn(min = 48.dp),
-                                testTag = "article_open_original_btn"
+                        val hasSource = state is ArticleReaderUiState.Ready || state is ArticleReaderUiState.Failed
+                        if (hasSource) {
+                            com.example.ui.components.SourceInfoButton(
+                                onClick = onOpenSourceSheet,
+                                tag = "article_source_info"
                             )
                         }
                     }
                     if (readyState != null && onOpenSourceStory != null) {
-                        DsGhostAction(
+                        ArticleTextAction(
                             text = "Story aus diesem Artikel erleben",
                             onClick = { onOpenSourceStory(readyState.resource.id) },
                             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX).heightIn(min = 48.dp),
                             testTag = "article_source_story_btn"
                         )
                     }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = DsSpace.screenX)
-                            .height(1.dp)
-                            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f))
+                    ReadingTicks(
+                        fraction = if (totalParagraphs > 0) paragraphsRead.toFloat() / totalParagraphs else 0f,
+                        modifier = Modifier.padding(horizontal = DsSpace.screenX)
                     )
                     // Honest reading progress (§03, move 9): paragraphs read
                     // / total paragraphs, from the real article. The doc
@@ -494,7 +497,7 @@ private fun ArticleReaderBody(
                                 sourceLine = listOfNotNull(
                                     state.resource.sourceName.takeIf { it.isNotBlank() },
                                     state.resource.publishedAt,
-                                    "~$readingMinutes Min Lesezeit"
+                                    "$readingMinutes Min"
                                 ).joinToString(" · ").ifBlank { null },
                                 onWordTapped = tap,
                                 bodyParagraphs = emptyList(),
@@ -520,12 +523,6 @@ private fun ArticleReaderBody(
                                             )
                                         }
                                     }
-                                    Text(
-                                        text = article.noticeDe,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textSecondary,
-                                        modifier = Modifier.testTag("article_notice")
-                                    )
                                     // The opening photograph (publisher artwork or the
                                     // app's own, with its credit) is the full-bleed
                                     // stage above; the body never repeats it.
@@ -806,6 +803,7 @@ fun ArticleReaderOverlay(
     // The last tapped word/sentence survive the word sheet being dismissed,
     // so the analysis stays available after the sheet is gone.
     var contextDrawerOpen by remember { mutableStateOf(false) }
+    var sourceSheetOpen by remember { mutableStateOf(false) }
     var lastTappedWord by remember { mutableStateOf<String?>(null) }
     var lastTappedSentence by remember { mutableStateOf<String?>(null) }
     // One tap handler for the article body and the drawer sentence: records
@@ -1093,7 +1091,7 @@ fun ArticleReaderOverlay(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.dp)
-                    .background(palette.elevatedSurface)
+                    .background(if (immersive) palette.elevatedSurface else androidx.compose.ui.graphics.Color.Transparent)
                     .testTag("article_progress_track")
                     .semantics {
                         // Honest range: paragraphs read out of total
@@ -1110,7 +1108,7 @@ fun ArticleReaderOverlay(
                     modifier = Modifier
                         .fillMaxWidth(shownProgress)
                         .height(2.dp)
-                        .background(accent)
+                        .background(if (immersive) accent else androidx.compose.ui.graphics.Color.Transparent)
                         .testTag("article_progress_fill")
                 )
             }
@@ -1123,7 +1121,7 @@ fun ArticleReaderOverlay(
                     totalParagraphs = totalParagraphs,
                     onClose = onClose,
                     onOpenContextDrawer = { contextDrawerOpen = true },
-                    onOpenOriginal = onOpenOriginal,
+                    onOpenSourceSheet = { sourceSheetOpen = true },
                     onOpenSourceStory = onOpenSourceStory
                 )
             }
@@ -1236,6 +1234,37 @@ fun ArticleReaderOverlay(
                 onWordTapped = onReaderWordTapped,
                 onClose = { contextDrawerOpen = false }
             )
+            if (sourceSheetOpen) {
+                val imageLabel = when (stageVisual) {
+                    is ArticleStageVisual.AppPhoto -> "App-Grafik, nicht vom Anbieter"
+                    is ArticleStageVisual.Publisher -> "Titelbild der Originalseite"
+                    null -> ""
+                }
+                val imageCredit = when (stageVisual) {
+                    is ArticleStageVisual.AppPhoto -> stageVisual.hero.credit.orEmpty()
+                    is ArticleStageVisual.Publisher -> stageVisual.creditDe
+                    null -> ""
+                }
+                val srcUrl = when (state) {
+                    is ArticleReaderUiState.Ready -> state.article.sourceUrl
+                    is ArticleReaderUiState.Failed -> state.resource.url
+                    else -> null
+                }
+                com.example.ui.components.SourceSheet(
+                    lines = listOf(
+                        "Bild" to listOf(imageLabel, imageCredit).filter { it.isNotBlank() }.joinToString("\n"),
+                        "Text" to (readyState?.article?.noticeDe ?: ""),
+                        "Quelle" to listOfNotNull(
+                            (state as? ArticleReaderUiState.Ready)?.resource?.sourceName,
+                            (state as? ArticleReaderUiState.Ready)?.resource?.publishedAt
+                        ).filter { it.isNotBlank() }.joinToString(" · ")
+                    ),
+                    onDismiss = { sourceSheetOpen = false },
+                    actionLabel = if (srcUrl != null) "Original öffnen" else null,
+                    actionTag = "article_open_original_btn",
+                    onAction = { srcUrl?.let { onOpenOriginal(it) } }
+                )
+            }
         }
         WordMeaningSheet(
             state = wordLookupState,
@@ -1310,7 +1339,7 @@ private fun DrawerSectionLabel(text: String) {
                 .background(palette.accentFor(DsMood.PRIMARY))
         )
         Text(
-            text = text.uppercase(),
+            text = text,
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = palette.textSecondary
         )

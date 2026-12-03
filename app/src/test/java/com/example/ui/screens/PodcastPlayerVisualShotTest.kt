@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onNodeWithText
 import com.example.R
 import com.example.audio.HybridC1AudioController
@@ -69,7 +70,7 @@ class PodcastPlayerVisualShotTest {
         }
     }
 
-    private fun render(width: Int, name: String, withTranscript: Boolean = false) {
+    private fun render(width: Int, name: String, withTranscript: Boolean = false, pinned: Boolean = false, noTranscript: Boolean = false, immersive: Boolean = false, openSheet: Boolean = false) {
         if (System.getenv("BEAT_SCREENSHOTS") == null) return
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -89,7 +90,7 @@ class PodcastPlayerVisualShotTest {
             audioUrl = "https://example.org/podcast-shot.mp3",
             pubDate = "Mi, 25 Nov 2026", durationLabel = "6:00",
             summaryDe = "Echte Metadaten aus dem Feed.", sourceUrl = "https://example.org/podcast-shot",
-            artworkUrl = "android.resource://${context.packageName}/${com.example.uicomponents.R.drawable.img_reader_hero_science}"
+            artworkUrl = "android.resource://${context.packageName}/${com.example.R.drawable.photo_disc_blackforest}"
         )
         compose.setContent {
             GermanC1Theme {
@@ -99,8 +100,13 @@ class PodcastPlayerVisualShotTest {
                         audioController = controller,
                         onWordTapped = { _, _, _, _ -> },
                         episodeOverride = episode,
-                        showTranscript = withTranscript,
+                        showTranscript = withTranscript || noTranscript,
                         showWorkflowControls = false,
+                        scrollableContent = !pinned,
+                        pinnedLayout = pinned,
+                        immersive = immersive,
+                        unavailableMessageOverride = if (noTranscript) "Der Anbieter hat für diese Folge kein Transkript veröffentlicht." else null,
+                        modifier = if (pinned) Modifier.fillMaxSize() else Modifier,
                         transcriptOverride = if (withTranscript) com.example.audio.PublishedTranscript(
                             sourceUrl = "https://example.org/podcast-shot",
                             cues = listOf(
@@ -114,11 +120,21 @@ class PodcastPlayerVisualShotTest {
                 }
             }
         }
-        compose.waitUntil(5_000) {
-            compose.onAllNodesWithTag("podcast_publisher_artwork_loaded").fetchSemanticsNodes().isNotEmpty()
+        if (immersive) {
+            compose.waitUntil(5_000) { compose.onAllNodesWithTag("media_lens").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("podcast_play_pause_circle").assertExists()
+        } else {
+            compose.waitUntil(5_000) {
+                compose.onAllNodesWithTag("podcast_publisher_artwork_loaded").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("podcast_publisher_artwork_loaded").assertExists()
+            compose.onNodeWithText("Cover: SWR Kultur · Das Wissen").assertExists()
         }
-        compose.onNodeWithTag("podcast_publisher_artwork_loaded").assertExists()
-        compose.onNodeWithText("Cover: SWR Kultur · Das Wissen").assertExists()
+        if (openSheet) {
+            compose.onNodeWithTag("podcast_source_info").performClick()
+            compose.waitForIdle()
+            compose.onNodeWithTag("source_sheet").assertExists()
+        }
         capture(name + "_" + width)
         controller.release()
         scope.cancel()
@@ -139,4 +155,20 @@ class PodcastPlayerVisualShotTest {
     @Test
     @Config(sdk = [35], qualifiers = "w390dp-h1700dp-xxhdpi")
     fun podcastPlayerWithTranscriptAt390() = render(390, "podcast_player_transcript", withTranscript = true)
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    fun podcastPlayerPinnedAt390() = render(390, "podcast_player_pinned", withTranscript = true, pinned = true)
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    fun podcastPlayerNoTranscriptAt390() = render(390, "podcast_player_notranscript", noTranscript = true, pinned = true)
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    fun podcastImmersiveAt390() = render(390, "podcast_immersive", withTranscript = true, pinned = true, immersive = true)
+
+    @Test
+    @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+    fun podcastImmersiveSheetAt390() = render(390, "podcast_immersive_sheet", withTranscript = true, pinned = true, immersive = true, openSheet = true)
 }

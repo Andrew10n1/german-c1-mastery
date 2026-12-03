@@ -152,7 +152,9 @@ fun VideoLearningPlayer(
     onWordTapped: (String, String) -> Unit = { _, _ -> },
     onOpenOriginal: () -> Unit = {},
     showSourcePill: Boolean = true,
-    showOpenLink: Boolean = true
+    showOpenLink: Boolean = true,
+    // 3 Dec 2026 (Instinct, Lane J): true = the caller gives a bounded height; stage stays pinned, transcript fills the rest as its own scroller.
+    fillHeight: Boolean = false
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
@@ -317,8 +319,36 @@ fun VideoLearningPlayer(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        FlowRow(
+    var showSourceSheet by remember { mutableStateOf(false) }
+    Box(modifier = if (fillHeight) modifier else Modifier) {
+    Column(
+        modifier = modifier.fillMaxWidth().then(
+            if (fillHeight) Modifier.background(
+                Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid, com.example.ui.ds.PaletteB.BgBase))
+            ) else Modifier
+        ),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        if (fillHeight && showSourcePill) {
+            // 3 Dec 2026 Berlin (Instinct): immersive header, one quiet kicker and an info disc, no outline pills.
+            Row(
+                modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(start = 22.dp, end = 8.dp, top = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = when (decision.mode) {
+                        VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
+                        VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
+                        VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
+                    },
+                    style = DaylightLabel,
+                    color = com.example.ui.ds.PaletteB.TextSecondary.copy(alpha = 0.85f),
+                    modifier = Modifier.weight(1f)
+                )
+                SourceInfoButton(onClick = { showSourceSheet = true }, tag = "video_source_info")
+            }
+        }
+        if (!fillHeight) FlowRow(
             modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -407,7 +437,8 @@ fun VideoLearningPlayer(
                             }
                             playerState = VideoPlayerState.onRecovered(playerState)
                         },
-                        onFullscreen = { showFullscreen = true }
+                        onFullscreen = { showFullscreen = true },
+                        immersive = fillHeight
                     )
                     playerState.errorMessage?.let {
                         Text(
@@ -417,7 +448,7 @@ fun VideoLearningPlayer(
                             modifier = Modifier.padding(horizontal = DsSpace.md)
                         )
                     }
-                    ActiveCaption(
+                    if (!fillHeight) ActiveCaption(
                         outcome = transcriptOutcome,
                         positionMs = playerState.positionMs,
                         playheadMs = playheadMs,
@@ -441,6 +472,8 @@ fun VideoLearningPlayer(
         val served = transcriptOutcome as? VideoTranscriptIngestion.StudyOutcome.Served
         if (served != null) {
             TranscriptStrip(
+                fill = fillHeight,
+                cardModifier = if (fillHeight) Modifier.weight(1f) else Modifier,
                 cues = served.study.transcript.cues,
                 positionMs = playerState.positionMs,
                 playheadMs = playheadMs,
@@ -453,13 +486,33 @@ fun VideoLearningPlayer(
                 onWordTapped = onWordTapped
             )
         } else if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.NotServed) {
-            Text(
-                transcriptOutcome.reasonDe,
-                style = daylightSerif(16.sp),
-                color = palette.textSecondary,
-                modifier = Modifier.padding(horizontal = DsSpace.md)
-            )
+            Column(
+                modifier = Modifier.padding(horizontal = DsSpace.md).testTag("video_no_transcript"),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text("Kein Transkript", style = daylightSerif(18.sp), color = palette.textPrimary)
+                Text(
+                    transcriptOutcome.reasonDe,
+                    style = DaylightLabel,
+                    color = palette.textSecondary,
+                    maxLines = 2
+                )
+            }
         }
+    }
+    if (fillHeight && showSourceSheet) {
+        SourceSheet(
+            lines = listOf(
+                "Bild" to listOfNotNull("Themenbild", posterImageCredit ?: posterHero?.credit).filter { it.isNotBlank() }.joinToString("\n"),
+                "Wiedergabe" to decision.reasonDe,
+                "Transkript" to (if (transcriptOutcome is VideoTranscriptIngestion.StudyOutcome.Served) "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz" else (captionLabel ?: ""))
+            ),
+            onDismiss = { showSourceSheet = false },
+            actionLabel = "Original öffnen",
+            actionTag = "video_open_original",
+            onAction = { onOpenOriginal() }
+        )
+    }
     }
 
     if (showFullscreen) {
@@ -657,7 +710,8 @@ private fun VideoStage(
     onCycleSpeed: () -> Unit,
     onRetry: () -> Unit,
     onFullscreen: () -> Unit,
-    fullscreenExit: Boolean = false
+    fullscreenExit: Boolean = false,
+    immersive: Boolean = false
 ) {
     val viewRef = remember { mutableStateOf<PlayerView?>(null) }
     DisposableEffect(player) {
@@ -694,8 +748,8 @@ private fun VideoStage(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (state.isFullscreen) Modifier.height(520.dp) else Modifier.aspectRatio(16f / 9f))
-            .clip(MaterialTheme.shapes.medium)
+            .then(if (state.isFullscreen) Modifier.height(520.dp) else Modifier.aspectRatio(if (immersive) 4f / 3f else 16f / 9f))
+            .clip(if (immersive) androidx.compose.ui.graphics.RectangleShape else MaterialTheme.shapes.medium)
             .background(DaylightColors.Night)
             .testTag("video_stage")
             .pointerInput(Unit) {
@@ -721,13 +775,15 @@ private fun VideoStage(
             imageUrl = posterImageUrl,
             credit = posterCredit,
             alpha = posterAlpha,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            showCaption = !immersive
         )
         AndroidView(
             modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = 1f - posterAlpha },
             factory = { ctx ->
                 val view = PlayerView(ctx)
                 view.useController = false
+                if (immersive) view.resizeMode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM
                 view.layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
@@ -738,6 +794,10 @@ private fun VideoStage(
             },
             update = { view -> if (view.player != player) view.player = player }
         )
+        if (immersive) Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(56.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, com.example.ui.ds.PaletteB.BgTop)))
+        )
         // G2b (29 Nov 2026, lane C): while the overlay is visible the
         // buffering ring lives on the play/pause button itself
         // (VideoOverlayControls), so the standalone spinner only covers
@@ -745,7 +805,7 @@ private fun VideoStage(
         if (state.isBuffering && !controlsVisible) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = LocalVibePalette.current.primaryAccent
+                color = com.example.ui.ds.PaletteB.AccentVioletLight
             )
         }
         AnimatedVisibility(
@@ -763,7 +823,7 @@ private fun VideoStage(
                 playheadMs = playheadMs,
                 playing = playing,
                 title = title,
-                sourceLine = posterCredit ?: posterHero?.credit,
+                sourceLine = null, // 3 Dec 2026 (Instinct): the poster already carries the credit, no duplicate
                 onSeek = onSeek,
                 onTogglePlay = onTogglePlay,
                 onCycleSpeed = onCycleSpeed,
@@ -783,7 +843,8 @@ private fun VideoPosterFrame(
     imageUrl: String?,
     credit: String?,
     alpha: Float,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showCaption: Boolean = true
 ) {
     val palette = LocalVibePalette.current
     Box(
@@ -822,7 +883,7 @@ private fun VideoPosterFrame(
                     )
                 )
         )
-        Column(
+        if (showCaption) Column(
             modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
@@ -915,23 +976,33 @@ fun VideoOverlayControls(
         // stream is ready; while buffering the button carries a progress
         // ring instead of being replaced by a spinner.
         Box(
-            modifier = Modifier.align(Alignment.Center),
+            modifier = Modifier.align(Alignment.Center).padding(bottom = if (playing) 64.dp else 0.dp),
             contentAlignment = Alignment.Center
         ) {
             if (state.isBuffering) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(76.dp),
-                    color = LocalVibePalette.current.primaryAccent
+                    modifier = Modifier.size(84.dp),
+                    color = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
             }
-            VideoOverlayButton(
-                icon = if (state.isPlaying) AppIcon.PAUSE else AppIcon.PLAY,
-                contentDescription = if (state.isPlaying) "Pause" else "Abspielen",
-                onClick = { onControlsInteracted(); onTogglePlay() },
-                onFocusGained = onControlsInteracted,
-                size = 64.dp,
-                modifier = Modifier.testTag("video_play_pause")
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                SkipDisc(10, false, {
+                    onControlsInteracted()
+                    onSeek((positionMs - 10_000).coerceIn(0, state.durationMs.coerceAtLeast(0)))
+                }, "video_skip_back")
+                PlayDisc(
+                    playing = state.isPlaying,
+                    size = 72,
+                    modifier = Modifier
+                        .clickable(role = Role.Button) { onControlsInteracted(); onTogglePlay() }
+                        .semantics { contentDescription = if (state.isPlaying) "Pause" else "Abspielen" }
+                        .testTag("video_play_pause")
+                )
+                SkipDisc(10, true, {
+                    onControlsInteracted()
+                    onSeek((positionMs + 10_000).coerceIn(0, state.durationMs.coerceAtLeast(0)))
+                }, "video_skip_forward")
+            }
         }
         // Bottom zone only once the poster has handed over (playing): before
         // the first play it would sit on top of the poster's THEMENBILD /
@@ -952,18 +1023,16 @@ fun VideoOverlayControls(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Slider(
-                    value = positionMs.toFloat().coerceIn(0f, state.durationMs.coerceAtLeast(1).toFloat()),
-                    onValueChange = { target ->
-                        onControlsInteracted()
-                        onSeek(target.toInt().coerceIn(0, state.durationMs))
+                TickScrubber(
+                    progress = if (state.durationMs > 0) positionMs.toFloat() / state.durationMs else 0f,
+                    cueFractions = emptyList(),
+                    onScrub = { f ->
+                        if (state.durationMs > 0 && state.errorMessage == null) {
+                            onControlsInteracted()
+                            onSeek((f * state.durationMs).toInt().coerceIn(0, state.durationMs))
+                        }
                     },
-                    valueRange = 0f..state.durationMs.coerceAtLeast(1).toFloat(),
-                    enabled = state.durationMs > 0 && state.errorMessage == null,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .onFocusChanged { if (it.hasFocus) onControlsInteracted() }
-                        .testTag("video_seek")
+                    onScrubDone = {}
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -988,12 +1057,10 @@ fun VideoOverlayControls(
                             modifier = Modifier.testTag("video_retry")
                         )
                     }
-                    VideoOverlayTextButton(
+                    MediaChip(
                         text = speedLabel,
-                        contentDescription = "Tempo $speedLabel, tippen für nächstes Tempo",
                         onClick = { onControlsInteracted(); onCycleSpeed() },
-                        onFocusGained = onControlsInteracted,
-                        modifier = Modifier.testTag("video_speed")
+                        tag = "video_speed"
                     )
                     VideoOverlayButton(
                         icon = if (fullscreenExit) AppIcon.FULLSCREEN_EXIT else AppIcon.FULLSCREEN,
@@ -1099,6 +1166,8 @@ private fun ActiveCaption(
 
 @Composable
 private fun TranscriptStrip(
+    fill: Boolean = false,
+    cardModifier: Modifier = Modifier,
     cues: List<PublishedTranscriptCue>,
     positionMs: Int,
     playheadMs: State<Int>? = null,
@@ -1125,11 +1194,25 @@ private fun TranscriptStrip(
             follow = true
         }
     }
-    DsCard {
-        Text(
+    val pb = com.example.ui.ds.PaletteB
+    Column(
+        modifier = cardModifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+            .background(Brush.verticalGradient(listOf(pb.CardSurface, pb.BgBase)))
+            .padding(horizontal = 22.dp)
+            .testTag("transcript_sheet")
+    ) {
+        Box(
+            Modifier.fillMaxWidth().heightIn(min = 36.dp).clickable(role = Role.Button) { userExpanded = !expanded },
+            contentAlignment = Alignment.Center
+        ) {
+            Box(Modifier.size(width = 40.dp, height = 4.dp).clip(androidx.compose.foundation.shape.CircleShape).background(pb.TextSecondary.copy(alpha = 0.45f)))
+        }
+        if (!fill) Text(
             "Geprüftes Transkript · Tippe ein Wort für Übersetzung und Wortschatz",
             style = DaylightLabel,
-            color = DaylightColors.Cream
+            color = pb.TextSecondary.copy(alpha = 0.85f)
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1142,28 +1225,29 @@ private fun TranscriptStrip(
                         .heightIn(min = 48.dp)
                         .clickable(role = Role.Button) { follow = true }
                         .testTag("video_jump_current")
-                ) { DsPill(text = "Zur aktuellen Zeile", mood = DsMood.PRIMARY) }
+                ) { Text("Zur aktuellen Zeile", style = DaylightLabel, color = pb.InkOnLight, modifier = Modifier.padding(vertical = 6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(pb.TextPrimary).padding(horizontal = 16.dp, vertical = 12.dp)) }
             }
             Box(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { userExpanded = !expanded }
                     .testTag("video_transcript_expand")
-            ) { DsPill(text = if (expanded) "Kompakt" else "Alle Zeilen", mood = DsMood.NEUTRAL) }
+            ) { Text(if (expanded) "Kompakt" else "Alle Zeilen", fontFamily = com.example.ui.ds.InterDaylightFamily, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, fontSize = 15.sp, color = pb.TextPrimary, modifier = Modifier.padding(vertical = 4.dp).clip(androidx.compose.foundation.shape.CircleShape).background(pb.ElevatedSurface).padding(horizontal = 20.dp, vertical = 13.dp)) }
         }
         if (!expanded) {
             cues.getOrNull(activeIndex)?.let { c ->
                 TappableGermanText(
                     text = c.text,
                     onWordTapped = onWordTapped,
-                    color = palette.textPrimary,
+                    color = pb.TextPrimary,
+                    style = daylightSerif(30.sp),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
         }
         if (expanded) LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp)
+            modifier = if (fill) Modifier.fillMaxSize() else Modifier.fillMaxWidth().heightIn(max = 360.dp)
         ) { itemsIndexed(cues) { _, cue ->
             // B-P1-2 (29 Nov 2026): the cue Row used to be clickable for seek
             // while the word text inside it also fired onWordTapped — one tap
@@ -1177,8 +1261,7 @@ private fun TranscriptStrip(
                     .fillMaxWidth()
                     // No token exists for the active-cue tint (28 Nov 2026,
                     // worker A — reviewed, deliberately unchanged).
-                    .background(if (active) DaylightColors.Ivory.copy(alpha = 0.08f) else Color.Transparent)
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 cue.startMs?.let { ms ->
@@ -1193,14 +1276,15 @@ private fun TranscriptStrip(
                         Text(
                             formatPlaybackTimeMs(ms.toInt()),
                             style = DaylightLabel,
-                            color = if (active) DaylightColors.Cream else palette.textSecondary
+                            color = if (active) pb.AccentVioletLight else pb.TextSecondary.copy(alpha = 0.6f)
                         )
                     }
                 }
                 TappableGermanText(
                     text = cue.text,
                     onWordTapped = onWordTapped,
-                    color = if (active) palette.textPrimary else palette.textSecondary,
+                    color = if (active) pb.TextPrimary else pb.TextSecondary.copy(alpha = 0.6f),
+                    style = daylightSerif(if (active) 30.sp else 24.sp),
                     modifier = Modifier.weight(1f)
                 )
             }

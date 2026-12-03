@@ -43,7 +43,7 @@ jobs:
           - shard: lane-m
             tests: "com.example.ui.screens.FlashcardShotTest com.example.ui.screens.PersonalisationShotTest"
           - shard: lane-j
-            tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest"
+            tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest com.example.ui.screens.VideoServedTranscriptPhoneTest com.example.ui.screens.VideoImmersiveShotTest com.example.ui.screens.ImmersiveStatesShotTest"
           - shard: lane-n
             tests: "com.example.ui.screens.LaneNShotTest"
           - shard: lane-h

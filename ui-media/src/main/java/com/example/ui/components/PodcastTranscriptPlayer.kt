@@ -77,6 +77,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
@@ -283,6 +284,10 @@ fun PodcastPlayerCard(
      * scroller (2 Dec 2026, Instinct).
      */
     scrollableContent: Boolean = true,
+    // 3 Dec 2026 (Instinct, Lane J): player card stays pinned, the rest scrolls below it. Needs a bounded height.
+    pinnedLayout: Boolean = false,
+    /** 3 Dec 2026 Berlin (Instinct, Lane J): immersive family layout (lens, tick progress, transcript sheet). */
+    immersive: Boolean = false,
     /** Optional host hook for persisting/restoring the last listening position. */
     onSeekRequested: ((Int) -> Unit)? = null,
     /** Host hook for "Weiter entdecken": null hides the button — never a no-op. */
@@ -296,7 +301,9 @@ fun PodcastPlayerCard(
      */
     onFreeResponse: ((missionId: String, mode: String, text: String) -> Unit)? = null,
     /** Render-test seam (3 Dec 2026, Instinct): shows this transcript instead of loading one. Null in production. */
-    transcriptOverride: PublishedTranscript? = null
+    transcriptOverride: PublishedTranscript? = null,
+    /** Render-test seam: forces the no-transcript state with this reason. */
+    unavailableMessageOverride: String? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -570,6 +577,10 @@ fun PodcastPlayerCard(
             transcriptState = TranscriptUi.Ready(transcriptOverride)
             return@LaunchedEffect
         }
+        if (unavailableMessageOverride != null) {
+            transcriptState = TranscriptUi.Unavailable(unavailableMessageOverride)
+            return@LaunchedEffect
+        }
         transcriptState = TranscriptUi.Loading
         transcriptState = asr.loadAvailable(ep).fold(
             onSuccess = { TranscriptUi.Ready(it) },
@@ -647,8 +658,145 @@ fun PodcastPlayerCard(
     // nested transcript LazyColumn has a bounded max height, so it remains
     // safe inside this scroll container. Scrolling hosts set
     // scrollableContent=false and the content flows into their scroller.
+    if (immersive) {
+        val b = com.example.ui.ds.PaletteB
+        val tlMs = durationMs.takeIf { it > 0 } ?: parseDurationLabelMs(episodeDurationLabel.orEmpty())
+        val shown = if (isSeeking) seekPositionMs.toInt() else positionMs
+        val frac = if (tlMs > 0) (shown.toFloat() / tlMs).coerceIn(0f, 1f) else 0f
+        val cues = readyTranscript?.transcript?.cues ?: emptyList()
+        var sheetExpanded by remember { mutableStateOf(true) }
+        var showSourceSheet by remember { mutableStateOf(false) }
+        Box(modifier = modifier.testTag("podcast_immersive_root")) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(b.BgTop, b.BgMid, b.BgBase)))
+                .testTag("podcast_immersive"),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    "PODCAST · ${(episodeSourceName ?: mission.sourceName).uppercase()}",
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = b.TextSecondary.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 56.dp)
+                )
+                SourceInfoButton(
+                    onClick = { showSourceSheet = true },
+                    tag = "podcast_source_info",
+                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 8.dp)
+                )
+            }
+            Text(
+                episodeTitle ?: mission.title,
+                style = com.example.ui.ds.daylightSerif(30.sp),
+                color = b.TextPrimary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 24.dp).padding(top = 6.dp).testTag("podcast_title")
+            )
+            MediaLens(
+                photoModel = episodeArtworkUrl?.takeIf { it.isNotBlank() },
+                progress = frac,
+                playing = isPlaying,
+                onToggle = {
+                    val ep = episode
+                    if (ep != null) {
+                        if (!isActive && restoredPositionMs > 0) {
+                            audioController.playPodcastFrom(ep, restoredPositionMs)
+                            onSeekRequested?.invoke(restoredPositionMs)
+                        } else {
+                            audioController.togglePodcastStream(ep)
+                        }
+                    }
+                },
+                onScrub = { f ->
+                    if (tlMs > 0) {
+                        isSeeking = true
+                        seekPositionMs = f * tlMs
+                    }
+                },
+                onScrubDone = { if (isSeeking) commitSeek(seekPositionMs.toInt()) },
+                fallbackTitle = episodeTitle ?: "",
+                modifier = Modifier.fillMaxWidth(0.60f).padding(top = 12.dp)
+            )
+            Text(
+                "${formatPlaybackTimeMs(shown)} / ${if (tlMs > 0) formatPlaybackTimeMs(tlMs) else "--:--"}",
+                style = com.example.ui.ds.DaylightLabel,
+                color = b.AccentVioletLight,
+                modifier = Modifier.padding(top = 6.dp).testTag("podcast_time")
+            )
+            Row(
+                Modifier.padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SkipDisc(10, false, {
+                    segmentLoopEndMs = -1
+                    audioController.seekByMs(-10_000)
+                    onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
+                }, "podcast_skip_back")
+                MediaChip(formatSpeedLabel(audioController.playbackSpeed), {
+                    val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
+                    val ci = speeds.indexOfFirst { kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f }
+                    audioController.updateSpeed(speeds[(ci + 1) % speeds.size])
+                }, "podcast_speed")
+                SkipDisc(10, true, {
+                    segmentLoopEndMs = -1
+                    audioController.seekByMs(10_000)
+                    onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
+                }, "podcast_skip_forward")
+                IconDisc(
+                    com.example.ui.icons.AppIcon.TIMER,
+                    if (sleepTimer == null) "Einschläfer" else "Einschläfer an",
+                    { showSleepPicker = true },
+                    "podcast_sleep_button",
+                    armed = sleepTimer != null
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            val unavailable = transcriptState as? TranscriptUi.Unavailable
+            TranscriptSheet(
+                cues = cues,
+                activeIndex = activeCueIndex,
+                listState = transcriptListState,
+                follow = autoFollow,
+                onFollowChange = { autoFollow = it },
+                expanded = sheetExpanded,
+                onExpandedChange = { sheetExpanded = it },
+                onSeek = { commitSeek(it) },
+                onWordTapped = { w, s -> onWordTapped(w, s, episodeTitle ?: mission.title, episodeSourceUrl ?: episodeAudioUrl) },
+                modifier = Modifier.weight(1f),
+                emptyTitle = if (readyTranscript == null) "Kein Transkript" else null,
+                emptyReason = unavailable?.messageDe ?: "Das Transkript wird geladen."
+            )
+        }
+        if (showSourceSheet) {
+            SourceSheet(
+                lines = listOf(
+                    "Quelle" to (episodeSourceName ?: mission.sourceName),
+                    "Folge" to listOfNotNull(episode?.pubDate, episodeDurationLabel).filter { it.isNotBlank() }.joinToString(" · "),
+                    "Bild" to "Cover des Anbieters: ${(episodeSourceName ?: mission.sourceName)}",
+                    "Transkript" to when (transcriptState) {
+                        is TranscriptUi.Ready -> "Vom Anbieter veröffentlicht oder lokal erstellt."
+                        is TranscriptUi.Unavailable -> (transcriptState as TranscriptUi.Unavailable).messageDe
+                        else -> ""
+                    }
+                ),
+                onDismiss = { showSourceSheet = false },
+                actionLabel = (episodeSourceUrl ?: episodeAudioUrl)?.takeIf { it.isNotBlank() }?.let { "Original öffnen" },
+                actionTag = "podcast_open_original",
+                onAction = { (episodeSourceUrl ?: episodeAudioUrl)?.let { uriHandler.openUri(it) } }
+            )
+
+        }
+        }
+    } else
     Column(
-        modifier = if (scrollableContent) modifier.verticalScroll(rememberScrollState()) else modifier,
+        modifier = if (scrollableContent && !pinnedLayout) modifier.verticalScroll(rememberScrollState()) else modifier,
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         // Immersive listening stage: real metadata is the artwork, real cue
@@ -722,9 +870,9 @@ fun PodcastPlayerCard(
                     durationLabel = episodeDurationLabel.orEmpty(),
                     artworkUrl = episodeArtworkUrl,
                     artworkPublisher = episodeSourceName ?: mission.sourceName,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+                    modifier = Modifier.fillMaxWidth().aspectRatio(if (pinnedLayout) 16f / 9f else 1f) // pinned: compact 16:9 cover
                 )
-                EpisodeMetaLine(
+                if (!pinnedLayout) EpisodeMetaLine(
                     episode = episode,
                     isPlaying = isPlaying,
                     restoredPositionMs = restoredPositionMs
@@ -827,7 +975,7 @@ fun PodcastPlayerCard(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(76.dp)
+                                .size(if (pinnedLayout) 52.dp else 76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
                                 .background(com.example.ui.ds.PaletteB.AccentVioletLight)
                                 .clickable(role = Role.Button) {
@@ -863,7 +1011,7 @@ fun PodcastPlayerCard(
                                 }
                             }
                         }
-                        Text(
+                        if (!pinnedLayout) Text(
                             text = playPauseLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary
@@ -974,7 +1122,7 @@ fun PodcastPlayerCard(
                     ) {
                         val seekEnabled = isActive && durationMs > 0
                         com.example.ui.ds.DsButton(
-                            text = "−10 s",
+                            text = if (pinnedLayout) "−10" else "−10 s",
                             onClick = {
                                 if (seekEnabled) {
                                     segmentLoopEndMs = -1
@@ -984,10 +1132,10 @@ fun PodcastPlayerCard(
                             },
                             tone = com.example.ui.ds.DsButtonTone.Secondary,
                             tag = "podcast_skip_back",
-                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
+                            leadingIcon = if (pinnedLayout) null else ({ ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) })
                         )
                         com.example.ui.ds.DsButton(
-                            text = "+10 s",
+                            text = if (pinnedLayout) "+10" else "+10 s",
                             onClick = {
                                 if (seekEnabled) {
                                     segmentLoopEndMs = -1
@@ -997,18 +1145,18 @@ fun PodcastPlayerCard(
                             },
                             tone = com.example.ui.ds.DsButtonTone.Secondary,
                             tag = "podcast_skip_forward",
-                            leadingIcon = {
+                            leadingIcon = if (pinnedLayout) null else ({
                                 ThemeIcon(
                                     icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT,
                                     modifier = Modifier.graphicsLayer { rotationZ = 180f },
                                     size = 18.dp,
                                     tint = com.example.ui.ds.DaylightColors.Ivory
                                 )
-                            }
+                            })
                         )
                         val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
                         com.example.ui.ds.DsButton(
-                            text = "Tempo ${formatSpeedLabel(audioController.playbackSpeed)}",
+                            text = if (pinnedLayout) formatSpeedLabel(audioController.playbackSpeed) else "Tempo ${formatSpeedLabel(audioController.playbackSpeed)}",
                             onClick = {
                                 val currentIndex = speeds.indexOfFirst {
                                     kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f
@@ -1020,7 +1168,7 @@ fun PodcastPlayerCard(
                             leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.PROGRESS, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
                         )
                         com.example.ui.ds.DsButton(
-                            text = if (sleepTimer == null) "Einschläfer" else "Einschläfer · an",
+                            text = if (pinnedLayout) "" else if (sleepTimer == null) "Einschläfer" else "Einschläfer · an",
                             onClick = { showSleepPicker = true },
                             tone = if (sleepTimer == null) com.example.ui.ds.DsButtonTone.Secondary else com.example.ui.ds.DsButtonTone.Primary,
                             tag = "podcast_sleep_button",
@@ -1065,7 +1213,8 @@ fun PodcastPlayerCard(
                     // opens more from this source (host hook; hidden when the
                     // host cannot offer it) and "Moment speichern" persists
                     // this episode + position + spoken cue in DataStore.
-                    Row(
+                    // Pinned layout (3 Dec 2026, Instinct): the save-moment row is left out to give the transcript the room.
+                    if (!pinnedLayout) Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
@@ -1174,6 +1323,10 @@ fun PodcastPlayerCard(
         }
 
         // Lane J (3 Dec 2026 Berlin, Instinct, spec Lane O): the transcript sits directly under the player card.
+        Column(
+            modifier = if (pinnedLayout) Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()) else Modifier,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
         if (showTranscript && (!showWorkflowControls || workflowMode == 2)) {
             DsCard {
                 val ready = transcriptState as? TranscriptUi.Ready
@@ -1289,11 +1442,24 @@ fun PodcastPlayerCard(
                                 "MODEL_DOWNLOAD", "PUBLISHER_CHECK", "AUDIO_DOWNLOAD", "DECODING", "TRANSCRIBING"
                             )
                         if (!transcriptionBusy) {
-                            Text(
-                                text = state.messageDe,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
+                            // 3 Dec 2026 (Instinct, Lane J): two lines, headline then reason.
+                            Column(
+                                modifier = Modifier.testTag("podcast_no_transcript"),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                            ) {
+                                Text(
+                                    text = "Kein Transkript",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = palette.textPrimary
+                                )
+                                Text(
+                                    text = state.messageDe,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = palette.textSecondary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
 
                         // ASR progress / failure for THIS episode
@@ -1512,6 +1678,7 @@ fun PodcastPlayerCard(
         }
 
         PodcastImmersionSelfCheck(mission)
+        }
 
     }
 
@@ -2262,18 +2429,6 @@ fun EditorialCoverPanel(
                     )
                 }
                 drawCircle(color = ember, radius = 6.dp.toPx(), center = c)
-                val bars = 14
-                val bw = w * 0.5f / bars
-                for (i in 0 until bars) {
-                    val amp = 0.04f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
-                    drawLine(
-                        color = ember.copy(alpha = 0.8f),
-                        start = Offset(w * 0.08f + i * bw, h * 0.62f - h * amp),
-                        end = Offset(w * 0.08f + i * bw, h * 0.62f + h * amp),
-                        strokeWidth = 3.dp.toPx(),
-                        cap = androidx.compose.ui.graphics.StrokeCap.Round
-                    )
-                }
             }
         }
         Column(
@@ -2295,6 +2450,25 @@ fun EditorialCoverPanel(
                 maxLines = 5,
                 overflow = TextOverflow.Ellipsis
             )
+            if (artworkUrl == null) {
+                // 3 Dec 2026 Berlin (Instinct): the level bars are a layout row between headline and
+                // date, so a long headline can never run over them (they used to sit at a fixed 80% height).
+                val barColor = ember.copy(alpha = 0.8f)
+                Canvas(Modifier.fillMaxWidth(0.5f).height(24.dp).testTag("podcast_cover_bars")) {
+                    val bars = 14
+                    val bw = size.width / bars
+                    for (i in 0 until bars) {
+                        val amp = 0.12f + 0.3f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
+                        drawLine(
+                            color = barColor,
+                            start = Offset(i * bw + bw / 2f, size.height * (0.5f - amp)),
+                            end = Offset(i * bw + bw / 2f, size.height * (0.5f + amp)),
+                            strokeWidth = 3.dp.toPx(),
+                            cap = androidx.compose.ui.graphics.StrokeCap.Round
+                        )
+                    }
+                }
+            }
             val stamp = listOfNotNull(
                 pubDate.takeIf { it.isNotBlank() }?.take(16),
                 durationLabel.takeIf { it.isNotBlank() }

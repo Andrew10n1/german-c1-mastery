@@ -39,7 +39,7 @@ import java.io.FileOutputStream
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w390dp-h1150dp-xxhdpi")
 class LaneJPlayerShotTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
