@@ -55,10 +55,11 @@ class LaneNShotTest : ScreenCoverageBase() {
     }
 
     @Test fun examIntroInSitu() = runTestBlock {
-        val paper = ExamSimulationEngine.ExamPaper(
-            id = "lane-n",
-            sections = ExamSimulationEngine.SectionKind.values().map { ExamSimulationEngine.ExamSectionPlan(it, emptyList()) },
-            assembledAtMs = 0L
+        // 3 Dec 2026 (Instinct): the real app assembles the paper from the curriculum and never
+        // emits an empty section, so the old fixture (four sections with no tasks) showed
+        // "0 Aufgaben" that no real learner sees. Assemble from realistic input instead.
+        val paper = ExamSimulationEngine.assemble(
+            com.example.ExamSimulationEngineTest().fullInput(), nowMs = 0L
         )
         compose.setContent { GermanC1Theme { ExamIntro(paper = paper, onStart = {}, onBack = {}) } }
         settle()
