@@ -208,3 +208,28 @@ green full-suite run on the branch tip has NOT been obtained yet.
   (perfect test now keeps reference capitalization) +3 (lowercase noun loses
   points, play button invokes callback, misses reported for the journal).
 - UNCOMPILED locally; CI proof pending.
+
+### Audit fix chunk 14: Wochen-Brief real inputs (3 Dec 2026, Instinct)
+
+- Audit item 3. The letter context in MainActivity now uses real data:
+  - sessionsCompleted: distinct session ids among this week's learning
+    observations (scored evidence), not summed daily-activity events.
+  - minutesLearned: summed estimatedMinutes of authentic lesson stages with
+    status COMPLETED and completedAt inside this week (was hardcoded 0). The
+    MainViewModel exposes authenticLessonStages read-only for this.
+  - wordsSaved: saved words with createdAt inside this week (was all-time
+    total).
+  - mistakesNew: journal records with firstSeenEpochSec inside this week (was
+    all open records ever).
+  - mistakesMastered: unchanged (current mastered count; the record model has
+    no masteredAt timestamp).
+  - nextWeekFocus: new WeeklyLetterFocus.choose picks from real signals (top
+    mistake theme, no-session re-entry, due saved-word reviews) instead of a
+    hardcoded line.
+  - learnerName: the app stores no learner name anywhere (checked settings,
+    profile, onboarding), so the greeting stays the name-free "Hallo," rather
+    than inventing one.
+- Other-lane file edits: MainViewModel.kt (+authenticLessonStages StateFlow),
+  MainActivity.kt (Wochen-Brief wiring block).
+- Tests: WeeklyLetterFocusTest (4 cases).
+- UNCOMPILED locally; CI proof pending.

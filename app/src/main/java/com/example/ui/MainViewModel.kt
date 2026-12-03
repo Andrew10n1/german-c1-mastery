@@ -701,6 +701,11 @@ class MainViewModel internal constructor(
         personalVocabularyRepository.words
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** Authentic lesson stages, read-only; the Wochen-Brief sums real completed-stage minutes (Lane H, 3 Dec 2026, Instinct). */
+    val authenticLessonStages: StateFlow<List<com.example.data.local.AuthenticLessonStageEntity>> =
+        (diagnosticController.authenticLessonStages ?: kotlinx.coroutines.flow.flowOf(emptyList()))
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     // Save failures used to vanish in empty catch blocks. They are logged and surfaced once as a
     // short German line that MainActivity shows in a snackbar.
     private val _userMessages = MutableSharedFlow<String>(

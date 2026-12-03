@@ -959,8 +959,9 @@ fun GermanC1AppRoot(
 
                     composable(ROUTE_WOCHEN_BRIEF) {
                         val context = LocalContext.current
-                        val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val lessonStages by viewModel.authenticLessonStages.collectAsStateWithLifecycle()
                         val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
                             value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
                         }
@@ -968,20 +969,46 @@ fun GermanC1AppRoot(
                             val stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records)
                             val now = java.time.LocalDate.now()
                             val weekStart = now.minusDays(6)
+                            val weekStartMillis = weekStart
+                                .atStartOfDay(java.time.ZoneId.systemDefault())
+                                .toInstant()
+                                .toEpochMilli()
+                            val weekStartEpochSec = weekStartMillis / 1000
+                            val nowEpochSec = System.currentTimeMillis() / 1000
+                            // Real inputs only (3 Dec 2026, Instinct): sessions = distinct
+                            // session ids with scored evidence this week; minutes = estimated
+                            // minutes of authentic lesson stages completed this week; words =
+                            // saved this week by createdAt; mistakesNew = journal records first
+                            // seen this week.
+                            val weekObservations = learningObservations.filter { it.createdAt >= weekStartMillis }
+                            val sessionsThisWeek = weekObservations.mapNotNull { it.sessionId }.distinct().size
+                            val minutesThisWeek = lessonStages
+                                .filter { it.status == "COMPLETED" && (it.completedAt ?: 0L) >= weekStartMillis }
+                                .sumOf { it.estimatedMinutes }
+                            val wordsSavedThisWeek = savedWords.count { it.word.createdAt >= weekStartMillis }
+                            val digest = com.example.domain.errorjournal.ErrorJournalEngine
+                                .digest(records, nowEpochSec, limit = 3)
+                            val topThemes = digest.map { entry ->
+                                com.example.ui.screens.journalCategoryLabel(entry.record.category)
+                            }
+                            val dueReviews = savedWords.count {
+                                ((it.nextReviewAt ?: Long.MAX_VALUE) / 1000) <= nowEpochSec
+                            }
+                            val focus = com.example.domain.weeklyletter.WeeklyLetterFocus.choose(
+                                topMistakeThemes = topThemes,
+                                sessionsThisWeek = sessionsThisWeek,
+                                dueReviews = dueReviews,
+                            )
                             val letterContext = com.example.domain.weeklyletter.WeeklyLetterContext(
                                 learnerName = "",
                                 weekLabel = "KW " + now.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR),
-                                sessionsCompleted = dailyActivity
-                                    .filter { java.time.LocalDate.ofEpochDay(it.epochDay) >= weekStart }
-                                    .sumOf { it.activityCount },
-                                minutesLearned = 0,
-                                wordsSaved = savedWords.size,
-                                mistakesNew = records.count { !it.mastered },
+                                sessionsCompleted = sessionsThisWeek,
+                                minutesLearned = minutesThisWeek,
+                                wordsSaved = wordsSavedThisWeek,
+                                mistakesNew = records.count { it.firstSeenEpochSec >= weekStartEpochSec },
                                 mistakesMastered = stats.mastered,
-                                topMistakeThemes = com.example.domain.errorjournal.ErrorJournalEngine
-                                    .digest(records, System.currentTimeMillis() / 1000, limit = 3)
-                                    .map { entry -> com.example.ui.screens.journalCategoryLabel(entry.record.category) },
-                                nextWeekFocus = "Weiter an deinen aktiven Mustern arbeiten.",
+                                topMistakeThemes = topThemes,
+                                nextWeekFocus = focus,
                             )
                             com.example.ui.screens.WochenBriefScreen(
                                 letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
