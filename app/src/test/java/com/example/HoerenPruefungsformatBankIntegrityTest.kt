@@ -36,7 +36,9 @@ class HoerenPruefungsformatBankIntegrityTest {
             val terms = e.optJSONArray("keyTerms")
             if (terms != null) {
                 for (j in 0 until terms.length()) {
-                    val t = terms.getJSONArray(j)
+                    // keyTerms mixes 3-element [term, pos, gloss] arrays with plain
+                    // string entries; only array entries carry a checkable gloss.
+                    val t = terms.optJSONArray(j) ?: continue
                     if (t.length() >= 3) pairs.add(t.getString(0) to t.getString(2))
                 }
             }
