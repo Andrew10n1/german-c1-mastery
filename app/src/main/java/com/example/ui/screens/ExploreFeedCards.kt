@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -90,7 +91,7 @@ internal fun ExploreFeedCard(
     val formatName = feedCardFormatLabel(resource.format)
     Box(
         modifier = modifier
-            .height(height)
+            .heightIn(min = height) // grows with a long title (3 Dec 2026, Instinct)
             .testTag("explore_card_${resource.id}")
             .clip(shape)
             .background(DaylightColors.Night)
@@ -109,7 +110,7 @@ internal fun ExploreFeedCard(
             // Previously the hero displayed uncredited and the long-press menu still named
             // the failed publisher photo — wrong attribution both ways.
             fallbackCredit = null, // drawn glow cover instead of stock hero (3 Dec 2026, Instinct)
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.matchParentSize()
         ) {
             when {
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
@@ -118,7 +119,7 @@ internal fun ExploreFeedCard(
         }
         // Legibility scrim: clear down to ~50%, then darkening to 0.85 at the bottom.
         Box(
-            modifier = Modifier.fillMaxSize().background(
+            modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
                     0.5f to Color.Transparent,
@@ -138,14 +139,12 @@ internal fun ExploreFeedCard(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 52.dp, bottom = 12.dp)
         ) {
             Text(
                 text = resource.title,
                 style = daylightSerif(titleSize, italic = true),
                 color = ivory,
-                maxLines = 4, // ellipsis-ok: list title
-                overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(6.dp))
             Text(
