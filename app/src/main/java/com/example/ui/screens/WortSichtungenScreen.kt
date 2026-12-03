@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -60,14 +62,14 @@ fun WortSichtungenScreen(
                         text = sighting.lemma,
                         style = MaterialTheme.typography.labelLarge,
                         color = DaylightColors.Cream,
-                        maxLines = 1,
+                        maxLines = adaptiveMaxLines(1),
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = sighting.sentence,
                         style = daylightSerif(19.sp),
                         color = DaylightColors.Ivory,
-                        maxLines = 5,
+                        maxLines = adaptiveMaxLines(5),
                         overflow = TextOverflow.Ellipsis,
                     )
                     val meta = sightingMeta(sighting)
@@ -80,11 +82,12 @@ fun WortSichtungenScreen(
                         } else {
                             DaylightColors.Ivory.copy(alpha = 0.72f)
                         },
-                        maxLines = 2,
+                        maxLines = adaptiveMaxLines(2),
                         overflow = TextOverflow.Ellipsis,
                         modifier = if (url != null) {
                             Modifier
-                                .clickable { uriHandler.openUri(url) }
+                                .heightIn(min = 48.dp)
+                                .clickable(onClickLabel = "Quelle öffnen", role = androidx.compose.ui.semantics.Role.Button) { uriHandler.openUri(url) }
                                 .testTag("sighting-source-link")
                         } else {
                             Modifier

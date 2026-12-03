@@ -119,7 +119,7 @@ internal fun ExamStageHero(
             text = dateline.uppercase(),
             style = DsKickerStyle,
             color = palette.imprintStageSubtext,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
 
@@ -135,7 +135,7 @@ internal fun ExamStageHero(
                     fontWeight = FontWeight.Medium
                 ),
                 color = palette.imprintStageText.copy(alpha = 0.92f),
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
@@ -144,7 +144,7 @@ internal fun ExamStageHero(
                 text = eyebrow.uppercase(),
                 style = DsKickerStyle,
                 color = brass,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -153,7 +153,7 @@ internal fun ExamStageHero(
             text = headline,
             style = MaterialTheme.typography.displaySmall,
             color = palette.imprintStageText,
-            maxLines = 4,
+            maxLines = adaptiveMaxLines(4),
             overflow = TextOverflow.Ellipsis
         )
 
@@ -170,7 +170,7 @@ internal fun ExamStageHero(
                     text = standfirst,
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.imprintStageSubtext,
-                    maxLines = 3,
+                    maxLines = adaptiveMaxLines(3),
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
@@ -203,7 +203,7 @@ internal fun ExamStageHero(
                             fontWeight = FontWeight.Medium
                         ),
                         color = palette.goldAccent,
-                        maxLines = 3,
+                        maxLines = adaptiveMaxLines(3),
                         overflow = TextOverflow.Ellipsis
                     )
                     if (!phrase.meaning.isNullOrBlank()) {
@@ -211,7 +211,7 @@ internal fun ExamStageHero(
                             text = phrase.meaning,
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.imprintStageSubtext,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -237,7 +237,7 @@ internal fun ExamStageHero(
                     text = "$minutesToday von $goalMinutes Minuten heute",
                     style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.6.sp),
                     color = palette.imprintStageSubtext,
-                    maxLines = 1
+                    maxLines = adaptiveMaxLines(1)
                 )
                 if (minutesToday >= goalMinutes && goalMinutes > 0) {
                     Text(
@@ -247,7 +247,7 @@ internal fun ExamStageHero(
                             fontWeight = FontWeight.Bold
                         ),
                         color = brass,
-                        maxLines = 1
+                        maxLines = adaptiveMaxLines(1)
                     )
                 }
             }

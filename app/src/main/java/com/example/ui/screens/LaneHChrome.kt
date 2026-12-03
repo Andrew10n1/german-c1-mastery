@@ -46,7 +46,7 @@ internal fun LaneHDaylightScreen(
             text = title,
             style = daylightSerif(46.sp),
             color = DaylightColors.Ivory,
-            maxLines = 4,
+            maxLines = adaptiveMaxLines(4),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { heading() },
         )
@@ -55,7 +55,7 @@ internal fun LaneHDaylightScreen(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
                 color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                maxLines = 3,
+                maxLines = adaptiveMaxLines(3),
                 overflow = TextOverflow.Ellipsis,
             )
         }

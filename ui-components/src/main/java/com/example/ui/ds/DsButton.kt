@@ -162,7 +162,7 @@ fun DsButton(
         horizontalArrangement = Arrangement.Center
     ) {
         if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = DsButtonLabel, color = labelColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = DsButtonLabel, color = labelColor, maxLines = adaptiveMaxLines(1), overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -211,7 +211,7 @@ fun DsCta(
                 style = DsButtonLabel.copy(fontSize = 16.sp, lineHeight = 20.sp),
                 color = labelColor,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis,
                 // Iconless CTAs (e.g. the Heute start button) fill the width so layout
                 // width == box width (narrow-phone overflow proof); with an icon the
@@ -455,7 +455,7 @@ fun DsSegmentedControl(
                         selected -> PaletteB.TextPrimary
                         else -> PaletteB.TextSecondary
                     },
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     overflow = TextOverflow.Ellipsis
                 )
             }

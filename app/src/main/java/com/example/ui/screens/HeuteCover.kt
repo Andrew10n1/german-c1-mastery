@@ -99,7 +99,7 @@ internal fun HeuteCover(
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(coverHeight)
+            .then(if (isLargeText()) Modifier.heightIn(min = coverHeight) else Modifier.height(coverHeight))
             .background(com.example.ui.ds.PaletteB.BgBase)
     ) {
         // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
@@ -198,17 +198,17 @@ internal fun HeuteCover(
         )
         Text(
             text = dateline.uppercase(),
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.offset(x = 24.dp, y = 54.dp).width(220.dp)
         )
         Text(
             text = clock,
-            style = DaylightLabel.copy(textAlign = TextAlign.End),
+            style = DaylightLabel.copy(textAlign = TextAlign.End).cappedScale(1.3f),
             color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .offset(x = (-12).dp, y = 42.dp)
@@ -222,11 +222,11 @@ internal fun HeuteCover(
             text = "Heute",
             style = daylightHero(heroSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             softWrap = false,
-            modifier = Modifier.offset(x = 16.dp, y = 78.dp)
+            modifier = Modifier.offset(x = 16.dp, y = (78f + largeTextExtraDp(44f)).dp)
         )
-        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
+        DaylightSunArc(modifier = Modifier.offset(y = (250f + largeTextExtraDp(80f)).dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
         // the cover is viewport-capped on small phones.
@@ -235,19 +235,20 @@ internal fun HeuteCover(
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
+                .padding(top = if (isLargeText()) (470f + largeTextExtraDp(80f)).dp else 0.dp)
         ) {
             Text(
                 text = "HAMBURG · SPEICHERSTADT",
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.8f),
-                maxLines = 1
+                maxLines = adaptiveMaxLines(1)
             )
             Spacer(Modifier.height(8.dp))
             Text(
                 text = headline,
                 style = daylightSerif(21.sp, italic = true),
                 color = ivory.copy(alpha = 0.92f),
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
@@ -256,7 +257,7 @@ internal fun HeuteCover(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
                     color = ivory.copy(alpha = 0.75f),
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(8.dp))
@@ -264,7 +265,7 @@ internal fun HeuteCover(
                     text = phrase?.german ?: standfirst ?: headline,
                     style = daylightSerif(28.sp),
                     color = ivory,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(18.dp))

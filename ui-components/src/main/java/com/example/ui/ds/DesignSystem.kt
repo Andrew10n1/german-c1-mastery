@@ -259,7 +259,7 @@ fun DsScreenHeader(
                 text = title,
                 style = MaterialTheme.typography.displaySmall,
                 color = palette.textPrimary,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics { heading() }
             )
@@ -268,7 +268,7 @@ fun DsScreenHeader(
                     text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -298,7 +298,7 @@ fun DsSectionHeader(
             text = title,
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { heading() }
         )
@@ -502,7 +502,7 @@ fun DsPill(
                 text = text,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = accent,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -720,7 +720,7 @@ fun DsStatTile(
                 text = label.uppercase(),
                 style = DsKickerStyle,
                 color = palette.textSecondary,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
             if (icon != null) {
@@ -731,7 +731,7 @@ fun DsStatTile(
             text = value,
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
             color = palette.textPrimary,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
         if (sublabel != null) {
@@ -739,7 +739,7 @@ fun DsStatTile(
                 text = sublabel,
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -814,18 +814,20 @@ fun DsGhostAction(
 ) {
     val palette = LocalVibePalette.current
     val haptic = LocalHapticFeedback.current
+    // Large text: a pill clip (half the height) cuts the corners of a wrapped label.
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
     Box(
         modifier = modifier
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(CircleShape)
+            .clip(if (big) androidx.compose.foundation.shape.RoundedCornerShape(24.dp) else CircleShape)
             .then(if (background != null) Modifier.background(background) else Modifier)
             .heightIn(min = 48.dp)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
             }
-            .padding(vertical = 12.dp),
+            .padding(vertical = 12.dp, horizontal = if (big) 16.dp else 0.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -900,7 +902,7 @@ fun DsBackAction(
             text = text,
             style = MaterialTheme.typography.labelLarge,
             color = palette.textPrimary,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -918,7 +920,7 @@ fun DsMonoValue(
         style = MonoTelemetryStyle,
         color = color,
         modifier = modifier,
-        maxLines = 1,
+        maxLines = adaptiveMaxLines(1),
         overflow = TextOverflow.Ellipsis
     )
 }

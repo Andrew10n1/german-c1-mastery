@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -166,7 +167,7 @@ fun SessionCover(
                 rail.forEachIndexed { i, title ->
                     val current = i == 0
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(36.dp).testTag("session_cover_step_$i"),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).testTag("session_cover_step_$i"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
@@ -180,7 +181,7 @@ fun SessionCover(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
                             color = if (current) ivory else ivory.copy(alpha = 0.6f),
-                            maxLines = 1,
+                            maxLines = adaptiveMaxLines(1),
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }

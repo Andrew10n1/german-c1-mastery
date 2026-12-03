@@ -1723,7 +1723,7 @@ internal fun ArticleContextDrawer(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black.copy(alpha = 0.45f))
-                    .clickable { onClose() }
+                    .clickable(onClickLabel = "Schließen", role = androidx.compose.ui.semantics.Role.Button) { onClose() }
             )
             Box(
                 modifier = Modifier

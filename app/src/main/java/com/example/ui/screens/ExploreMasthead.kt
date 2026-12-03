@@ -58,11 +58,16 @@ internal fun ExploreHero(
     // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
     // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+        // Narrow or large-text screens: "Neu heute" must not run off the right edge.
+        val w = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+        val fit = if (isLargeText() || w < 340) minOf(78f, (w - 44) / 4.1f) else 78f
+        fit.dp.toSp()
+    }
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
-            .height(170.dp)
+            .then(if (isLargeText()) Modifier.heightIn(min = 170.dp) else Modifier.height(170.dp))
             .background(DaylightColors.Night)
     ) {
         com.example.ui.ds.DaylightPhoto(
@@ -96,13 +101,13 @@ internal fun ExploreHero(
         )
         Text(
             text = "ENTDECKEN",
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory,
             modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
         )
         Text(
             text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
-            style = DaylightLabel,
+            style = DaylightLabel.cappedScale(1.3f),
             color = ivory.copy(alpha = 0.85f),
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -116,7 +121,7 @@ internal fun ExploreHero(
             text = "Neu heute",
             style = daylightHero(heroSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             softWrap = false,
             modifier = Modifier.align(Alignment.TopStart).padding(start = 22.dp, top = 70.dp)
         )
@@ -201,7 +206,7 @@ internal fun ExploreTopicStrip(
                             text = label,
                             style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
                             color = DaylightColors.Ivory,
-                            maxLines = 2,
+                            maxLines = adaptiveMaxLines(2),
                             overflow = TextOverflow.Ellipsis
                         )
                         if (photo != null) {
@@ -209,7 +214,7 @@ internal fun ExploreTopicStrip(
                                 text = photo.second,
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                                maxLines = 1
+                                maxLines = adaptiveMaxLines(1)
                             )
                         }
                     }

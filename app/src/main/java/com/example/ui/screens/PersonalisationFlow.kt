@@ -428,7 +428,7 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).padding(top = 72.dp, bottom = 28.dp)) {
             Text(
                 ("Dein erster Tag" + if (fields.isNotEmpty()) " · " + fields.joinToString(", ") else "").uppercase(),
-                style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), maxLines = 2
+                style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), maxLines = adaptiveMaxLines(2)
             )
             Spacer(Modifier.size(24.dp))
             Column(Modifier.graphicsLayer { alpha = title.value; translationY = (1f - title.value) * 30f }) {

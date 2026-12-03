@@ -279,7 +279,7 @@ private fun SkillBand(
             text = skill.labelDe,
             style = daylightHero(titleSize),
             color = ivory,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             softWrap = false,
             modifier = Modifier.offset(x = 22.dp, y = titleY)
         )
@@ -339,7 +339,7 @@ private fun ToolRow(
                     text = detail,
                     style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                    maxLines = 2
+                    maxLines = adaptiveMaxLines(2)
                 )
             }
         }

@@ -343,7 +343,7 @@ fun ProfileScreen(
                     onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
-                    maxLines = 4,
+                    maxLines = adaptiveMaxLines(4),
                     label = { Text("Lernkontext") }
                 )
                 DsGlowButton(
@@ -986,26 +986,28 @@ private data class LibraryArea(
  * count/detail right, separated from its neighbours by a hairline, no card
  * chrome. Labels and subtitles are the existing strings, only re-laid-out.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LibraryRow(
     area: LibraryArea,
     onClick: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Row(
+    // Large-text fix: FlowRow lets the caption drop under the label instead
+    // of squeezing the label to one letter per line.
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = DsSpace.sm),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
         Text(
             text = area.label,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-            color = palette.textPrimary,
-            modifier = Modifier.weight(1f)
+            color = palette.textPrimary
         )
         Text(
             text = area.subtitle,
@@ -1141,7 +1143,7 @@ private fun SavedWordListItem(
                                         text = "Quelle: ${item.word.sourceTitle}",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = palette.textSecondary,
-                                        maxLines = 1,
+                                        maxLines = adaptiveMaxLines(1),
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 }
@@ -1220,7 +1222,7 @@ private fun SavedWordsCard(
                 text = "Tippe beim Lesen oder Hören ein Wort an.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis
             )
         } else {
@@ -1281,7 +1283,7 @@ private fun SelectablePill(
             modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
             color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -1323,7 +1325,7 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
                 text = line,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis
             )
         }

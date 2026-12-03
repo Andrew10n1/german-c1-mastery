@@ -282,7 +282,7 @@ fun CoachHomeScreen(
                             text = evidenceSummaryWithoutEstimate(evidenceReport.todayWhyDe),
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary,
-                            maxLines = 3,
+                            maxLines = adaptiveMaxLines(3),
                             overflow = TextOverflow.Ellipsis
                         )
                         evidenceReport.todayWhyEvidence.take(2).forEach { line ->
@@ -290,7 +290,7 @@ fun CoachHomeScreen(
                                 text = evidenceSummaryWithoutEstimate(line),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = palette.textSecondary,
-                                maxLines = 1,
+                                maxLines = adaptiveMaxLines(1),
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -300,7 +300,7 @@ fun CoachHomeScreen(
                             text = "\"${example.wrongChoice}\" → \"${example.correctForm}\"",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
-                            maxLines = 1,
+                            maxLines = adaptiveMaxLines(1),
                             overflow = TextOverflow.Ellipsis
                         )
                     }

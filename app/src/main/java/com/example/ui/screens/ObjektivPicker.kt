@@ -191,7 +191,7 @@ fun ObjektivPicker(
                     style = daylightSerif(21.sp, italic = true),
                     color = b.TextSecondary,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("objektiv_payoff")
                 )
             }
@@ -259,7 +259,7 @@ fun ObjektivPicker(
                 fontSize = 17.sp,
                 color = b.TextPrimary,
                 textAlign = TextAlign.Center,
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
             )
         }
@@ -401,7 +401,7 @@ private fun Dial(
                             ),
                             color = b.TextPrimary,
                             textAlign = TextAlign.Center,
-                            maxLines = 2
+                            maxLines = adaptiveMaxLines(2)
                         )
                     }
                     Spacer(Modifier.size(8.dp))

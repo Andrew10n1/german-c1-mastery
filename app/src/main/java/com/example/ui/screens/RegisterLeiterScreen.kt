@@ -81,7 +81,7 @@ fun RegisterLeiterScreen(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = DaylightColors.Ivory.copy(alpha = 0.6f),
                                 modifier = Modifier.weight(0.38f),
-                                maxLines = 1,
+                                maxLines = adaptiveMaxLines(1),
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
@@ -89,7 +89,7 @@ fun RegisterLeiterScreen(
                                 style = daylightSerif(18.sp),
                                 color = DaylightColors.Ivory,
                                 modifier = Modifier.weight(0.62f),
-                                maxLines = 2,
+                                maxLines = adaptiveMaxLines(2),
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -98,7 +98,7 @@ fun RegisterLeiterScreen(
                         text = entry.note,
                         style = MaterialTheme.typography.bodySmall,
                         color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                        maxLines = 4,
+                        maxLines = adaptiveMaxLines(4),
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

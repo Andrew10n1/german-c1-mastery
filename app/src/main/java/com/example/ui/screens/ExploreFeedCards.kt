@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -90,7 +91,7 @@ internal fun ExploreFeedCard(
     val formatName = feedCardFormatLabel(resource.format)
     Box(
         modifier = modifier
-            .height(height)
+            .then(if (isLargeText()) Modifier.heightIn(min = height) else Modifier.height(height))
             .testTag("explore_card_${resource.id}")
             .clip(shape)
             .background(DaylightColors.Night)
@@ -139,12 +140,13 @@ internal fun ExploreFeedCard(
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                .padding(top = if (isLargeText()) 56.dp else 0.dp)
         ) {
             Text(
                 text = resource.title,
                 style = daylightSerif(titleSize, italic = true),
                 color = ivory,
-                maxLines = 3,
+                maxLines = adaptiveMaxLines(3),
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(6.dp))
@@ -152,7 +154,7 @@ internal fun ExploreFeedCard(
                 text = feedCardMeta(resource),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f),
-                maxLines = 2,
+                maxLines = adaptiveMaxLines(2),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -218,7 +220,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
     }
     Row(
         modifier = Modifier
-            .height(26.dp)
+            .heightIn(min = 26.dp)
             .clip(RoundedCornerShape(13.dp))
             .background(com.example.ui.ds.PaletteB.ElevatedSurface.copy(alpha = 0.85f))
             .padding(horizontal = 12.dp),
@@ -234,7 +236,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
                 fontSize = 13.sp
             ),
             color = DaylightColors.Ivory,
-            maxLines = 1
+            maxLines = adaptiveMaxLines(1)
         )
     }
 }
@@ -310,7 +312,7 @@ private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(c
         text = credit,
         style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 11.sp),
         color = DaylightColors.Ivory.copy(alpha = 0.75f),
-        maxLines = 1,
+        maxLines = adaptiveMaxLines(1),
         modifier = Modifier
             .align(Alignment.BottomEnd)
             .padding(end = 12.dp, bottom = 10.dp)

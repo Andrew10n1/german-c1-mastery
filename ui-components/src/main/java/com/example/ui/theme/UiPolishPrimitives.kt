@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -270,6 +271,36 @@ fun SegmentedPillMenu(
     // Reduced motion (29 Nov 2026, lane E): the indicator and label colours
     // jump to the selected segment instead of sliding / cross-fading.
 
+    // Large text: four equal segments cannot hold their labels; stack them as full-width pills.
+    if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) {
+        androidx.compose.foundation.layout.Column(
+            modifier = modifier.fillMaxWidth(),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)
+        ) {
+            options.forEachIndexed { idx, label ->
+                val on = idx == safeIndex
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clip(DsShape.pill)
+                        .background(if (on) com.example.ui.ds.PaletteB.TextPrimary else com.example.ui.ds.PaletteB.ElevatedSurface)
+                        .selectable(selected = on, onClick = { if (!on) onSelect(idx) }, role = Role.Tab)
+                        .testTag("${testTagPrefix}_$idx"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold),
+                        color = if (on) com.example.ui.ds.PaletteB.BgBase else com.example.ui.ds.PaletteB.TextPrimary.copy(alpha = 0.78f),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                }
+            }
+        }
+        return
+    }
+
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = DsShape.pill,
@@ -360,9 +391,15 @@ private fun RowScope.SegmentedPillOption(
             .testTag(testTag),
         contentAlignment = Alignment.Center
     ) {
+        // Large text: equal-width segments in a fixed-height pill cannot wrap, so the
+        // label grows at most to 1.15x of the base size (other text still scales fully).
+        val fs = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val base = MaterialTheme.typography.labelLarge
+        val capped = if (fs > 1.15f) base.fontSize * (1.15f / fs) else base.fontSize
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge.copy(
+            style = base.copy(
+                fontSize = capped,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold
             ),
             color = textColor,

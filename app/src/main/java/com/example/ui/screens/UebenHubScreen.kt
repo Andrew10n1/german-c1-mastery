@@ -154,7 +154,12 @@ fun UebenHubScreen(
                     // large in Spectral with its example sentence.
                     Text(
                         reviewSet.first().expression,
-                        style = DsArticleTitle,
+                        // Large text: break very long German compounds with a hyphen, not mid-word.
+                        style = if (isLargeText()) DsArticleTitle.copy(
+                            hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
+                            lineBreak = androidx.compose.ui.text.style.LineBreak.Heading,
+                            localeList = androidx.compose.ui.text.intl.LocaleList("de")
+                        ) else DsArticleTitle,
                         color = palette.textPrimary
                     )
                     reviewSet.first().naturalExampleDe?.let {
@@ -234,13 +239,13 @@ fun UebenHubScreen(
                             text = category.title,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 1
+                            maxLines = adaptiveMaxLines(1)
                         )
                         Text(
                             text = category.caption,
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
-                            maxLines = 2
+                            maxLines = adaptiveMaxLines(2)
                         )
                     }
                 }

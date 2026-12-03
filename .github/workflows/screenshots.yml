@@ -44,6 +44,8 @@ jobs:
             tests: "com.example.ui.screens.FlashcardShotTest com.example.ui.screens.PersonalisationShotTest"
           - shard: lane-j
             tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest"
+          - shard: fontscale
+            tests: "com.example.ui.screens.FontScale16ProbeShotTest com.example.ui.screens.FontScale20ProbeShotTest"
           - shard: lane-n
             tests: "com.example.ui.screens.LaneNShotTest com.example.ui.screens.ArticleReaderPaperVariantShotTest com.example.ui.screens.MascotVariantShotTest"
           - shard: lane-h

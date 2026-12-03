@@ -156,7 +156,7 @@ fun CoachDebriefScreen(
                     "Session geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
                     color = ivory,
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     modifier = Modifier.testTag("debrief_title")
                 )
             }
@@ -173,7 +173,7 @@ fun CoachDebriefScreen(
                     stats,
                     style = MaterialTheme.typography.labelMedium,
                     color = ivory.copy(alpha = 0.6f),
-                    maxLines = 1,
+                    maxLines = adaptiveMaxLines(1),
                     textAlign = TextAlign.Center
                 )
             }
@@ -196,7 +196,7 @@ fun CoachDebriefScreen(
                 current.feedback.strength,
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
                 color = ivory.copy(alpha = 0.92f),
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -205,19 +205,27 @@ fun CoachDebriefScreen(
         if (current.skillScores.isNotEmpty()) {
             val entries = current.skillScores.entries.sortedByDescending { it.value }
             val top = entries.maxOf { it.value }
-            Row(
-                modifier = Modifier.fillMaxWidth().testTag("debrief_skill_bars"),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
-            ) {
+            val skillArcs: @Composable (Boolean) -> Unit = { stacked ->
                 entries.forEach { (skill, score) ->
                     SkillArc(
                         fraction = score.coerceIn(0, 100) / 100f,
                         label = "$score %",
                         skillDe = skill.labelDe,
                         highlight = score == top,
-                        modifier = Modifier.weight(1f)
+                        modifier = if (stacked) Modifier.fillMaxWidth() else Modifier.weight(1f)
                     )
                 }
+            }
+            if (isLargeText()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().testTag("debrief_skill_bars"),
+                    verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) { skillArcs(true) }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth().testTag("debrief_skill_bars"),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
+                ) { skillArcs(false) }
             }
         }
 
@@ -231,12 +239,12 @@ fun CoachDebriefScreen(
             Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
         )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            readings.chunked(2).forEach { pair ->
+            readings.chunked(if (isLargeText()) 1 else 2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     pair.forEach { (number, title, text) ->
                         ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f))
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    if (pair.size == 1 && !isLargeText()) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -275,11 +283,19 @@ fun CoachDebriefScreen(
                     answered = true
                     onAccept()
                 }, mood = DsMood.SUCCESS)
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-                    // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
-                    // now (owner decision via Main); weights keep them side by side.
-                    DsButton(text = "Anpassen", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showAdjust = true })
-                    DsButton(text = "Feedback", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showDisagree = true })
+                // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
+                // now (owner decision via Main); weights keep them side by side.
+                // Large text: stacked full-width so labels never break mid-word.
+                if (isLargeText()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        DsButton(text = "Anpassen", tone = DsButtonTone.Secondary, modifier = Modifier.fillMaxWidth(), onClick = { showAdjust = true })
+                        DsButton(text = "Feedback", tone = DsButtonTone.Secondary, modifier = Modifier.fillMaxWidth(), onClick = { showDisagree = true })
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+                        DsButton(text = "Anpassen", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showAdjust = true })
+                        DsButton(text = "Feedback", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showDisagree = true })
+                    }
                 }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
@@ -351,7 +367,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     Box(contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(184.dp)) {
+        Canvas(modifier = Modifier.size((184f + largeTextExtraDp(60f)).dp)) {
             val stroke = 13.dp.toPx()
             val diameter = size.minDimension - stroke
             val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
@@ -366,7 +382,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
                 caption.uppercase(),
                 style = com.example.ui.ds.DaylightLabel,
                 color = DaylightColors.Ivory.copy(alpha = 0.55f),
-                maxLines = 1
+                maxLines = adaptiveMaxLines(1)
             )
         }
     }
@@ -385,7 +401,7 @@ private fun SkillArc(
     val fill = if (highlight) PaletteB.PrimaryFill else DaylightColors.Ivory.copy(alpha = 0.55f)
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(contentAlignment = Alignment.Center) {
-            Canvas(modifier = Modifier.size(72.dp)) {
+            Canvas(modifier = Modifier.size((72f + largeTextExtraDp(30f)).dp)) {
                 val stroke = 6.dp.toPx()
                 val diameter = size.minDimension - stroke
                 val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
@@ -398,7 +414,7 @@ private fun SkillArc(
                 label,
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                 color = DaylightColors.Ivory,
-                maxLines = 1
+                maxLines = adaptiveMaxLines(1)
             )
         }
         Spacer(Modifier.height(DsSpace.xs))
@@ -406,7 +422,7 @@ private fun SkillArc(
             skillDe,
             style = MaterialTheme.typography.bodySmall,
             color = DaylightColors.Ivory.copy(alpha = 0.65f),
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center
         )
@@ -433,7 +449,7 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
                 title,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary,
-                maxLines = 1,
+                maxLines = adaptiveMaxLines(1),
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -441,7 +457,7 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
             text,
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary,
-            maxLines = 1,
+            maxLines = adaptiveMaxLines(1),
             overflow = TextOverflow.Ellipsis
         )
     }
@@ -478,7 +494,16 @@ private fun ChipGlyph(number: Int) {
 @Composable
 private fun PlanTimeline(plan: List<CoachPlanItem>) {
     if (plan.isEmpty()) return
-    val palette = daylightNightPalette(LocalVibePalette.current)
+    if (isLargeText()) {
+        // Large text: nodes stack, each label gets the full width.
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(top = DsSpace.xs),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            plan.forEachIndexed { index, item -> PlanNode(index, item, Modifier.fillMaxWidth()) }
+        }
+        return
+    }
     Box(modifier = Modifier.fillMaxWidth().padding(top = DsSpace.xs)) {
         Box(
             modifier = Modifier
@@ -492,36 +517,37 @@ private fun PlanTimeline(plan: List<CoachPlanItem>) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
-            plan.forEachIndexed { index, item ->
-                Column(
-                    modifier = Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(13.dp)
-                            .clip(CircleShape)
-                            .background(PaletteB.PrimaryFill)
-                    )
-                    Spacer(Modifier.height(DsSpace.xs))
-                    Text(
-                        "${index + 1}. ${item.headlineDe}",
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        item.detailDe,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
+            plan.forEachIndexed { index, item -> PlanNode(index, item, Modifier.weight(1f)) }
         }
+    }
+}
+
+@Composable
+private fun PlanNode(index: Int, item: CoachPlanItem, modifier: Modifier) {
+    val palette = daylightNightPalette(LocalVibePalette.current)
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier
+                .size(13.dp)
+                .clip(CircleShape)
+                .background(PaletteB.PrimaryFill)
+        )
+        Spacer(Modifier.height(DsSpace.xs))
+        Text(
+            "${index + 1}. ${item.headlineDe}",
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            maxLines = adaptiveMaxLines(1),
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            item.detailDe,
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary,
+            maxLines = adaptiveMaxLines(1),
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
+        )
     }
 }

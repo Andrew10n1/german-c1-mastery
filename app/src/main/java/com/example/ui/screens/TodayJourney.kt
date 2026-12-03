@@ -174,14 +174,14 @@ internal fun TodayRoute(
                     text = lead.title,
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary,
-                    maxLines = 3,
+                    maxLines = adaptiveMaxLines(3),
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = routeWhyToday(lead),
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -266,7 +266,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
                     text = beat.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = palette.textPrimary,
-                    maxLines = 2,
+                    maxLines = adaptiveMaxLines(2),
                     overflow = TextOverflow.Ellipsis
                 )
             }
