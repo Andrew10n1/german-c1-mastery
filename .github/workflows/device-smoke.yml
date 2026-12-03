@@ -52,7 +52,7 @@ jobs:
           heap-size: 512M
           cores: 4
           disk-size: 4096M
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
           script: |
             set -e
             adb wait-for-device
