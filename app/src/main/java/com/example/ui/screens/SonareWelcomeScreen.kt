@@ -91,7 +91,7 @@ fun SonareWelcomeScreen(
                 color = ivory
             )
             Text(
-                text = "Entdecke Geschichten, Kultur und echte Stimmen. Lerne Deutsch nicht nur zu verstehen, sondern im Leben zu verwenden.",
+                text = "Geschichten, Kultur, echte Stimmen. Deutsch, das du im Leben nutzt.",
                 style = daylightSerif(18.sp, lineHeightEm = 1.25f),
                 color = ivory.copy(alpha = 0.8f)
             )

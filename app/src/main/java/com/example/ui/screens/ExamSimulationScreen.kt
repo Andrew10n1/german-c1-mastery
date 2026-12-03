@@ -247,7 +247,7 @@ private fun ExamIntro(
                 color = palette.textPrimary
             )
             Text(
-                "Eine zeitlich geführte Goethe-C1-Modellprüfung. Du arbeitest dich durch alle vier Fertigkeiten und erhältst anschließend eine transparente Auswertung.",
+                "Zeitgeführte C1-Modellprüfung, alle vier Fertigkeiten, danach transparente Auswertung.",
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                 color = palette.textSecondary
             )
@@ -316,7 +316,7 @@ private fun ExamIntro(
             }
 
             Text(
-                "Die Auswertung ist eine Lernorientierung, kein offizielles Goethe-Zertifikat. Die Bewertung basiert auf den Aufgaben und Rubriken dieser App.",
+                "Lernorientierung, kein offizielles Zertifikat.",
                 style = com.example.ui.ds.daylightSerif(18.sp),
                 color = palette.textSecondary
             )
@@ -780,7 +780,7 @@ private fun SpeakingExamTask(
                 color = palette.textPrimary
             )
             Text(
-                text = "Sprich die Aufgabe laut durch und übertrage anschließend deine Kernaussagen hier. Die Bewertung misst Wortabdeckung und Wendungen, nicht die Klangfarbe.",
+                text = "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
                 color = palette.textSecondary
             )

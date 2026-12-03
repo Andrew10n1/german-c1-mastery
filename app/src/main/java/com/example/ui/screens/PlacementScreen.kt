@@ -56,7 +56,7 @@ private fun PlacementResultScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    "Die Einstufung hilft Sonare, deine ersten Grammatik-Schwerpunkte zu setzen. Sie ist eine Orientierung, keine Note und keine vollständige GER-Einstufung.",
+                    "Orientierung, keine Note und keine GER-Einstufung.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )
@@ -78,7 +78,7 @@ private fun PlacementResultScreen(
                         if (r.calibrated) {
                             "Ausreichend beantwortete Aufgaben für einen ersten Grammatik-Ausgangspunkt."
                         } else {
-                            "Vorläufig. Für eine belastbarere Kalibrierung braucht jeder der sechs Grammatikbereiche mindestens zwei beantwortete Aufgaben."
+                            "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
                         },
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                         color = palette.textSecondary
@@ -164,7 +164,7 @@ private fun PlacementStaleScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    "Deine bisherigen Antworten wurden nicht in eine neue Aufgabenfolge übertragen. Starte die kurze Einstufung erneut.",
+                    "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )

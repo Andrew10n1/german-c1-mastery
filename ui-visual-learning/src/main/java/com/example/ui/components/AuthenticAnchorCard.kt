@@ -98,7 +98,7 @@ fun AuthenticAnchorCard(
                     )
                 AuthenticAnchorAvailability.UNRESOLVED ->
                     Text(
-                        "Die authentische Quelle für diese Einheit wird noch kuratiert. Der Text unten ist ein KI-Lerntext und keine Verlagslektüre.",
+                        "Quelle wird noch kuratiert. Der Text unten ist ein KI-Lerntext.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary,
                         modifier = Modifier.testTag("authentic_anchor_unresolved")

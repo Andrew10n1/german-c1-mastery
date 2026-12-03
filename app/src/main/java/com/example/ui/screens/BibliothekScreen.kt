@@ -751,7 +751,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
             color = DaylightColors.Ivory
         )
         Text(
-            text = "Öffne einen Text, tippe ein Wort an und speichere es — es erscheint hier mit dem Satz, in dem du ihm begegnet bist.",
+            text = "Tippe in einem Text ein Wort an und speichere es. Es landet hier, mit seinem Satz.",
             style = daylightSerif(16.sp),
             color = DaylightColors.Ivory.copy(alpha = 0.7f)
         )

@@ -79,13 +79,13 @@ fun VocabularyProductionPractice(
         }
         if (recallMode) {
             Text("Bedeutung: ${card.meaningEn.ifBlank { card.visualHint }}", color = palette.textPrimary)
-            Text(if (independentRecall && !targetRevealed) "Verzögerter Abruf: Der Ausdruck wurde seit mindestens 48 Stunden nicht in dieser Übung gezeigt. Antworte ohne Vorlage." else "Die Wortkarte war zuvor sichtbar. Dieser gestützte Abruf ist noch kein unabhängiger Gedächtnisnachweis.", color = palette.textSecondary)
+            Text(if (independentRecall && !targetRevealed) "Verzögerter Abruf: seit 48+ Stunden nicht gezeigt. Antworte ohne Vorlage." else "Die Wortkarte war zuvor sichtbar. Dieser gestützte Abruf ist noch kein unabhängiger Gedächtnisnachweis.", color = palette.textSecondary)
             if (independentRecall && !targetRevealed) TextButton(onClick = { targetRevealed = true; recallMode = false }, enabled = !loading) { Text("Ausdruck zeigen · nur Übung") }
         } else {
             Text("Ausdruck: ${card.expression}", color = palette.textPrimary)
             Text(contexts[contextIndex], color = palette.textPrimary)
         }
-        Text(if (recallMode) "Schreibe den passenden deutschen Ausdruck aus dem Gedächtnis. KI-Bewertung benötigt eine eingerichtete Verbindung." else "Formuliere zwei eigene Sätze. Keine Musterlösung wird angezeigt. KI-Bewertung benötigt eine eingerichtete Verbindung; ohne sie bleibt dein Text hier erhalten.", color = palette.textSecondary)
+        Text(if (recallMode) "Schreibe den Ausdruck aus dem Gedächtnis. KI-Bewertung braucht eine Verbindung." else "Formuliere zwei eigene Sätze. Ohne Verbindung bleibt dein Text gespeichert.", color = palette.textSecondary)
         OutlinedTextField(response, {
             responseEdited = true
             response = it.take(5000)
@@ -113,7 +113,7 @@ fun VocabularyProductionPractice(
         }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null) {
             Text(if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten")
         }
-        if (saveError) Text("Eine lokale Speicherung ist fehlgeschlagen. Sichere deinen Text vor dem Schließen; ein verzögerter Abruf kann möglicherweise nicht verifiziert werden.", color = palette.warningRed)
+        if (saveError) Text("Speichern fehlgeschlagen. Sichere deinen Text vor dem Schließen.", color = palette.warningRed)
         feedback?.let { Text("KI-Bewertung\n$it", color = palette.textPrimary) }
         error?.let { Text(it, color = palette.warningRed) }
         if (!recallMode) TextButton(onClick = { contextIndex = (contextIndex + 1) % contexts.size }, enabled = !loading) { Text("Anderer Transferkontext") }

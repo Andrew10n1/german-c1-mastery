@@ -70,7 +70,7 @@ fun DiktatScreen(
                     color = DaylightColors.Ivory,
                 )
                 Text(
-                    text = "Das Diktat nutzt echte Beispielsätze aus deinem gespeicherten Wortschatz. Sobald du Wörter mit Beispielsätzen gespeichert hast, geht es hier los.",
+                    text = "Speichere Wörter mit Beispielsatz, dann startet das Diktat.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = DaylightColors.Ivory.copy(alpha = 0.72f),
                 )

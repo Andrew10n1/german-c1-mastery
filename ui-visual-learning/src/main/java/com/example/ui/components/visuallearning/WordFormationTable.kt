@@ -762,7 +762,7 @@ fun WordFormationBuilder(
                             }
                         }
                         Text(
-                            text = "Bedeutungen der einzelnen Bausteine sind im Repo nicht hinterlegt — die Zusammensetzung zeigt, woraus das Wort gebaut ist, nicht was jeder Teil bedeutet.",
+                            text = "Zeigt, woraus das Wort gebaut ist, nicht was jeder Teil bedeutet.",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary
                         )

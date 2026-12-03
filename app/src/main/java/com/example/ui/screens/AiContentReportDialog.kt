@@ -81,7 +81,7 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
             Column {
                 if (submitted == null) {
                     Text(
-                        text = "Wenn ein KI-generierter Inhalt unangemessen oder falsch ist, kannst du ihn hier melden. Die Meldung wird auf deinem Gerät gespeichert; du kannst sie danach teilen, damit sie uns erreicht."
+                        text = "Unpassender KI-Inhalt? Melde ihn hier. Die Meldung bleibt auf deinem Gerät, du kannst sie teilen."
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(

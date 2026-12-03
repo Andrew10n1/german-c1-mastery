@@ -131,7 +131,7 @@ fun SpeakHomeScreen(
     val baseHint = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
     }?.let { "${it.objectiveDe} ${it.taskConstraintDe}" }
-        ?: "Führe ein natürliches Gespräch auf C1-Niveau. Greife ein interessantes Thema auf, widersprich respektvoll und stelle Rückfragen."
+        ?: "Ein freies Gespräch auf C1-Niveau. Widersprich, frag nach."
     // Feature review #3: naturally reuse the learner's saved / failed words.
     val wordReuseHint = com.example.domain.engine.SpeakingWordReuse.buildHint(
         savedWords = controlState.savedVocabularyWords,
@@ -664,7 +664,7 @@ private fun NaturalnessCoachCard(
         // 2 Dec 2026, Instinct (lane E): no mascot beside the feedback header.
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
-            "KI-Einschätzung, kein Muttersprachler-Urteil. Der Coach beurteilt deinen Satz aus vier Blickwinkeln — Grammatik, Natürlichkeit, Präzision, C1-Alternative — getrennt, nicht als eine Note. " +
+            "KI-Einschätzung, kein Muttersprachler-Urteil. Vier Blickwinkel statt einer Note." +
                 "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation (§16).",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary
@@ -749,14 +749,14 @@ private fun NaturalnessCoachCard(
                 )
                 listOf(
                     "1 · Grammatisch richtig" to
-                        "Nicht geprüft: Dieser Coach hört, ob der Satz natürlich klingt. Ob er grammatisch richtig ist, sagt er nicht.",
+                        "Nicht geprüft: Grammatik. Der Coach hört nur, ob es natürlich klingt.",
                     "2 · Natürlichkeit" to
                         (guidance.unnaturalFormDe?.let { "„$it“ klingt verständlich, aber unnatürlich. ${guidance.whyDe}" } ?: guidance.whyDe),
                     "3 · Präzision" to
                         if (guidance.understoodIntent) "Deine Aussage war verständlich — die Absicht kam an."
                         else "Deine Aussage war nicht eindeutig verständlich — die Absicht kam nicht an.",
                     "4 · C1-Alternative" to
-                        (chosenOption?.let { "„${it.textDe}“ (${it.labelDe}) — die natürlichere Fassung. Wähle unten die Registerstufe, die zur Situation passt." }
+                        (chosenOption?.let { "„${it.textDe}“ (${it.labelDe}). Wähle unten die passende Registerstufe." }
                             ?: "Wähle unten eine Fassung — jede ist eine natürlichere Alternative zu deinem Satz.")
                 ).forEach { (label, body) ->
                     Text(
@@ -953,7 +953,7 @@ private fun DiscussionCard(
     DsCard(modifier = Modifier.testTag("speak_discussion_card")) {
         DsSectionHeader(title = "Diskussion (§19)")
         Text(
-            "Mehrere Perspektiven, keine vorgegebene Meinung. Wähle ein Thema und vertrete bewusst auch eine Gegenposition.",
+            "Mehrere Perspektiven. Vertritt auch mal die Gegenposition.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
         )
         // §3.5 (29 Nov 2026, W6a): the SITUATION leads — the topic itself,
@@ -1230,7 +1230,7 @@ private fun ListeningCard(
     DsCard(modifier = Modifier.testTag("speak_listening_card")) {
         DsSectionHeader(title = "Hören (§15)")
         Text(
-            "Schattenhören internalisiert die Melodie des Deutschen; Rekonstruktion prüft, ob du connected speech wirklich verstanden hast.",
+            "Schattenhören trainiert die Melodie, Rekonstruktion das Verstehen.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
         )
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {

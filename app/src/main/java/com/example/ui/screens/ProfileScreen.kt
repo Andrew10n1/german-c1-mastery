@@ -287,7 +287,7 @@ fun ProfileScreen(
             DaylightCard {
                 DaylightSectionHeader(title = "Ausstehende KI-Bewertungen")
                 Text(
-                    text = "$pendingOfflineAssessmentCount Antwort(en) warten auf eine sichere KI-Bewertung. Sie beeinflussen deinen Lernstand erst nach erfolgreicher Bewertung.",
+                    text = "$pendingOfflineAssessmentCount Antwort(en) warten auf KI-Bewertung.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -350,7 +350,7 @@ fun ProfileScreen(
                 // storage fact. The Firebase/billing sentences were cut here;
                 // restore them if the key-cost note is wanted back.
                 Text(
-                    text = "Dein persönlicher Gemini-Key wird verschlüsselt auf diesem Gerät gespeichert und direkt an Google gesendet.",
+                    text = "Dein Key liegt verschlüsselt auf diesem Gerät.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -799,7 +799,7 @@ fun ProfileScreen(
             DaylightCard {
                 DaylightSectionHeader(title = "Rechtliches")
                 Text(
-                    text = "Datenschutzerklärung, Impressum, Nutzungsbedingungen und Bildnachweise. Hier kannst du auch unangemessene KI-Inhalte melden.",
+                    text = "Datenschutz, Impressum, Bedingungen, Bildnachweise, Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -875,7 +875,7 @@ fun ProfileScreen(
             DaylightCard {
                 DaylightSectionHeader(title = "Daten auf diesem Gerät")
                 Text(
-                    text = "Löscht Lernverlauf, Bewertungen, generierte Inhalte, Aufnahmen, Cache und gespeicherte Interessen von diesem Gerät. Die Aktion kann nicht rückgängig gemacht werden.",
+                    text = "Löscht alle Lerndaten auf diesem Gerät. Nicht rückgängig zu machen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -895,7 +895,7 @@ fun ProfileScreen(
             DaylightCard(modifier = Modifier.testTag("settings_diagnostics")) {
                 DaylightSectionHeader(title = "Diagnose")
                 Text(
-                    text = "Absturzberichte und anonyme Nutzungs-Ereignisse (Trichter: Paywall, Sitzungen, Prüfung) liegen nur auf diesem Gerät. Export erstellt eine Datei zum Teilen.",
+                    text = "Nur auf diesem Gerät. Export erstellt eine Datei zum Teilen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

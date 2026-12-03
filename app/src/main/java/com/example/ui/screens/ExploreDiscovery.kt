@@ -116,7 +116,7 @@ internal fun exploreTrustLine(resource: GermanLearningResource): String =
 /** Offline-safe wording for the empty state: calm, no error words. */
 internal fun exploreOfflineTitle(): String = "Gerade keine Verbindung"
 internal fun exploreOfflineBody(): String =
-    "Gespeicherte und bereits geladene Inhalte bleiben verfügbar. Sobald du wieder online bist, lädt Entdecken neue Beiträge."
+    "Offline: Gespeichertes bleibt verfügbar."
 
 @Composable
 internal fun ExploreFilterChip(

@@ -76,7 +76,7 @@ fun PaywallScreen(
                 color = palette.textPrimary
             )
             Text(
-                "Premium schaltet die vollständige Goethe-C1-Modellprüfung frei. Du bearbeitest Lesen, Hören, Schreiben und Sprechen in einem zusammenhängenden Prüfungsdurchlauf.",
+                "Premium schaltet die volle C1-Modellprüfung frei: Lesen, Hören, Schreiben, Sprechen.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary
             )
