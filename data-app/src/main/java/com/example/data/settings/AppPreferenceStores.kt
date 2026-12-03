@@ -105,6 +105,8 @@ object ContentPrefs {
     val COACH_FEEDBACK_REQUESTS = stringPreferencesKey("coach_feedback_requests_v1")
     /** Encoded last AI Coach Debrief, so it survives app restarts. */
     val LAST_COACH_DEBRIEF = stringPreferencesKey("coach_last_debrief_v1")
+    /** "yyyy-MM-dd:n": plan-block (stint) offset of that day, so a process death resumes at the right block. */
+    val STINT_OFFSET_V1 = stringPreferencesKey("stint_offset_v1")
     /** Encoded history of in-app reports for AI-generated content (Play requirement), newest last. */
     val AI_CONTENT_REPORTS = stringPreferencesKey("ai_content_reports_v1")
 }

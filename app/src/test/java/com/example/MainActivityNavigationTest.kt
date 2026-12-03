@@ -106,7 +106,6 @@ class MainActivityNavigationTest {
             ROUTE_WRITING,
             ROUTE_SPEAK,
             ROUTE_UBEN,
-            ROUTE_WERKSTATT,
             "session/active",
             "story/active"
         ).forEach { route ->
