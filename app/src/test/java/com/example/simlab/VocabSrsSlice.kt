@@ -112,6 +112,11 @@ data class SliceConfig(
     val forgottenFloor: Double = 0.4,
     /** If set, every active day uses exactly this many SRS minutes (low-time study). */
     val fixedMinutes: Double? = null,
+    /** Forced absence window (backlog study): no activity on days [blackoutStart, blackoutStart+blackoutLen). */
+    val blackoutStart: Int = -1,
+    val blackoutLen: Int = 0,
+    /** Comeback policy: no new cards for this many active days after returning. */
+    val noNewAfterReturnDays: Int = 0,
     val features: Set<Feature> = emptySet(),
     /** Real app reminder settings. null = no reminders. Delivery hour comes from the real NotificationPreferences code. */
     val reminder: com.example.notification.NotificationPreferences? = null
@@ -179,7 +184,7 @@ object VocabSrsSlice {
             var lift = Reminders.attendanceLift(cfg.reminder, p, day) + 0.06 * minOf(streak, 14) / 14.0 // streak pull (all arms)
             if (Feature.DAILY_APPOINTMENT in f) lift += 0.08 * Math.exp(-0.02 * day)
             if (Feature.COMMIT_SLOT in f) lift += 0.12 * Math.exp(-0.01 * day)
-            var skip = dyn.skipsDay(skipDraw, lift)
+            var skip = dyn.skipsDay(skipDraw, lift) || (cfg.blackoutLen > 0 && day >= cfg.blackoutStart && day < cfg.blackoutStart + cfg.blackoutLen)
             val afterRnd = Random(childSeed(p.seed, "after", day))
             var micro = false
             if (skip && Feature.MIN_5_SESSION in f && Random(childSeed(p.seed, "micro", day)).nextDouble() < 0.30 * (0.5 + dyn.motivation)) { skip = false; micro = true }
@@ -196,7 +201,8 @@ object VocabSrsSlice {
             val budget = if (micro) (5.0 * 60.0 / cfg.secondsPerReview).toInt() else ((cfg.fixedMinutes ?: (p.capacityMinutes * p.srsShare * jitter)) * 60.0 / cfg.secondsPerReview).toInt().coerceAtLeast(1)
             // New-card quota is reserved first (at most 25 percent of the time budget), same for every arm.
             // Earlier draft let reviews consume the whole budget, which starved new cards after day 2 (sim bug).
-            val newQuota = minOf(cfg.newPerDay, Math.ceil(budget * 0.25).toInt(), cfg.deckSize - nextNew).coerceAtLeast(0)
+            val inComeback = cfg.blackoutLen > 0 && day >= cfg.blackoutStart + cfg.blackoutLen && day < cfg.blackoutStart + cfg.blackoutLen + cfg.noNewAfterReturnDays
+            val newQuota = if (inComeback) 0 else minOf(cfg.newPerDay, Math.ceil(budget * 0.25).toInt(), cfg.deckSize - nextNew).coerceAtLeast(0)
             val reviewBudget = budget - newQuota
             val introduced = (0 until nextNew).toList()
             val picks = ArrayList<Int>()

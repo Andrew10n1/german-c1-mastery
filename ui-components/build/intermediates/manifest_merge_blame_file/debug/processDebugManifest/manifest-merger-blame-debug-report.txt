@@ -1,0 +1,22 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.uicomponents" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.VIBRATE" />
+7-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:2:5-66
+7-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:2:22-63
+8    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+8-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:3:5-71
+8-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:3:22-68
+9    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+9-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:4:5-79
+9-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:4:22-76
+10    <uses-permission android:name="android.permission.INTERNET" />
+10-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:5:5-67
+10-->/home/sandbox/work/repo/ui-components/src/main/AndroidManifest.xml:5:22-64
+11
+12</manifest>

@@ -1,0 +1,5 @@
+int drawable ctx_hero_studio 0x0
+int drawable img_coaching_pitch 0x0
+int drawable img_powertrain_cockpit 0x0
+int drawable img_visual_kasse_alltag 0x0
+int drawable img_visual_swabia_roundtable 0x0
