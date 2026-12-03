@@ -1,12 +1,9 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -15,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.theme.LocalVibePalette
@@ -120,7 +116,8 @@ internal fun HeuteNextStepBlock(
             Text(
                 it.joinToString(" · "),
                 style = MaterialTheme.typography.labelMedium,
-                color = com.example.ui.ds.DaylightColors.Ember, // audit 2 #3: ember, no amber
+                // 3 Dec 2026 (Instinct, lane N): palette B violet, no ember/gold in Heute.
+                color = com.example.ui.ds.PaletteB.AccentVioletLight,
                 modifier = Modifier.testTag("heute_streak_line")
             )
         }
@@ -133,21 +130,26 @@ internal fun HeuteCoachCard(
     onOpenCoach: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
-    val shape = RoundedCornerShape(16.dp)
+    // 3 Dec 2026 (Instinct, lane N): filled surface instead of the outlined
+    // ghost card, violet kicker instead of gold, and the text-only action
+    // becomes a filled secondary button.
+    val b = com.example.ui.ds.PaletteB
+    val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(BorderStroke(1.dp, palette.borderStroke), shape)
-            .clickable(role = Role.Button, onClick = onOpenCoach)
-            .heightIn(min = 56.dp)
-            .padding(16.dp)
+            .background(b.CardSurface, shape)
+            .padding(18.dp)
             .testTag("heute_coach_card"),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(note.kicker, style = DsKickerStyle, color = palette.goldAccent)
-        Text(note.line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-        Text("Mit dem Coach besprechen", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+        Text(note.kicker, style = DsKickerStyle, color = b.AccentVioletLight)
+        Text(note.line, style = MaterialTheme.typography.bodyMedium, color = b.TextPrimary)
+        com.example.ui.ds.DsButton(
+            text = "Mit dem Coach besprechen",
+            tone = com.example.ui.ds.DsButtonTone.Secondary,
+            onClick = onOpenCoach
+        )
     }
 }

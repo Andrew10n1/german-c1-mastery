@@ -160,9 +160,11 @@ class LaneNShotTest : ScreenCoverageBase() {
         shot("lane_n_lesesaal_390")
     }
 
-    // Heute streak/progress/focus redesign (3 Dec 2026, Instinct, lane N): the current
-    // pieces exactly as CoachHomeScreen wires them today, as the before frame.
-    @Test fun heuteProgressBefore() = runTestBlock {
+    // Heute streak/progress/focus redesign (3 Dec 2026, Instinct, lane N): the new
+    // pieces as CoachHomeScreen wires them now, as the after frame. The matching
+    // before frames (lane_n_heute_progress_before / lane_n_heute_home_before) were
+    // shot on commit 14382a2.
+    @Test fun heuteProgressAfter() = runTestBlock {
         val mix = com.example.data.resource.PersonalisationProfile(
             fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)
         ).mixLabel()
@@ -172,15 +174,19 @@ class LaneNShotTest : ScreenCoverageBase() {
                     Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg).padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
-                    PersonalisationStrip(mixLabel = mix)
+                    HeuteStreakRing(
+                        streakDays = 12, minutesToday = 12, dailyGoalMinutes = 30,
+                        skillsDoneToday = setOf(com.example.ui.ds.DaylightSkill.LESEN, com.example.ui.ds.DaylightSkill.HOEREN)
+                    )
+                    HeuteFocusPanel(focusLine = "Kasus & Rektion", mixLabel = mix)
                     MeinMixChip(label = "Mein Mix", onClick = {})
                     HeuteNextStepBlock(
                         step = heuteNextStep(
                             resumeAvailable = false, dueReviewCount = 5,
                             openMistakeCount = 0, leadMinutes = 15
                         ),
-                        streakLine = heuteStreakLine(12),
-                        minutesLine = heuteMinutesLine(12, 30)
+                        streakLine = null,
+                        minutesLine = null
                     )
                     heuteCoachNote("Kasus & Rektion", "3 offene Fehler")?.let { note ->
                         HeuteCoachCard(note = note, onOpenCoach = {})
@@ -189,10 +195,10 @@ class LaneNShotTest : ScreenCoverageBase() {
             }
         }
         settle()
-        shot("lane_n_heute_progress_before")
+        shot("lane_n_heute_progress_after")
     }
 
-    @Test fun heuteHomeBefore() = runTestBlock {
+    @Test fun heuteHomeAfter() = runTestBlock {
         val mix = com.example.data.resource.PersonalisationProfile(
             fields = mapOf("ENGINEERING_AUTOMOTIVE" to 50, "FOOTBALL_COACHING" to 50)
         ).mixLabel()
@@ -210,6 +216,6 @@ class LaneNShotTest : ScreenCoverageBase() {
             }
         }
         settle()
-        shot("lane_n_heute_home_before")
+        shot("lane_n_heute_home_after")
     }
 }
