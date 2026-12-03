@@ -615,7 +615,7 @@ internal fun renderVisualLessonBeat(
                 ListeningDrawing()
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, maxLines = 2)
+                    Text(episode.task, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
                         "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)} · " +
