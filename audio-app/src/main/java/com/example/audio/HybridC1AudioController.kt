@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.media.PlaybackParams
@@ -113,24 +114,44 @@ class HybridC1AudioController(
         }
     }
 
+    // 4 Dec 2026, Instinct (lint NewApi, minSdk 24): AudioFocusRequest is API 26+;
+    // older devices use the deprecated listener API for the same behavior.
+    private var legacyFocusHeld = false
+
     private fun ensureAudioFocus(): Boolean {
         abandonAudioFocus()
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
             .build()
-        val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-            .setAudioAttributes(attrs)
-            .setOnAudioFocusChangeListener(focusListener, Handler(Looper.getMainLooper()))
-            .build()
-        val granted = audioManager.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-        if (granted) focusRequest = request
-        return granted
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(attrs)
+                .setOnAudioFocusChangeListener(focusListener, Handler(Looper.getMainLooper()))
+                .build()
+            val granted = audioManager.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            if (granted) focusRequest = request
+            granted
+        } else {
+            @Suppress("DEPRECATION")
+            val granted = audioManager.requestAudioFocus(
+                focusListener,
+                AudioManager.STREAM_MUSIC,
+                AudioManager.AUDIOFOCUS_GAIN
+            ) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            if (granted) legacyFocusHeld = true
+            granted
+        }
     }
 
     private fun abandonAudioFocus() {
         focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
         focusRequest = null
+        if (legacyFocusHeld) {
+            @Suppress("DEPRECATION")
+            runCatching { audioManager.abandonAudioFocus(focusListener) }
+            legacyFocusHeld = false
+        }
         resumeAfterFocusGain = false
     }
 
