@@ -198,14 +198,17 @@ internal fun HeuteCover(
                 )
                 Spacer(Modifier.height(14.dp))
                 Row(
+                    // Audit B2 (3 Dec 2026, Instinct, lane I): the label ellipsized at
+                    // 320dp ("Jetzt eintauchen · 15 …"). The pill now grows to a second
+                    // line instead of truncating the app's main action.
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp)
+                        .heightIn(min = 56.dp)
                         .clip(RoundedCornerShape(28.dp))
                         .background(DaylightColors.Cream)
                         .clickable(role = Role.Button, onClick = onAction)
                         .testTag("start_session_btn")
-                        .padding(horizontal = 20.dp),
+                        .padding(horizontal = 20.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
@@ -213,7 +216,7 @@ internal fun HeuteCover(
                         text = actionLabel,
                         style = DaylightButtonText,
                         color = DaylightColors.Ink,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Spacer(Modifier.width(8.dp))

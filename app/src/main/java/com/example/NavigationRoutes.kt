@@ -95,8 +95,14 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
     ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_HUB
-    // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
-    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
+    // Audit M4 (3 Dec 2026, Instinct, lane I): Heute is the single parent for Coach and
+    // Profil (30 Nov 2026 owner note: both open from Heute's masthead); the 2 Dec
+    // Studio mapping lit the wrong dock item on the Heute entry path.
+    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_HUB
+    // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
+    // dock item; their parent Fortschritt belongs to Heute.
+    ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route

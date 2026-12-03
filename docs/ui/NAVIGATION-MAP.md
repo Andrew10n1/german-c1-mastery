@@ -16,7 +16,7 @@ Heute (`hub`), Entdecken (`explore`), Studio (`studio`), Bibliothek (`bibliothek
 | `bibliothek` | Bibliothek | Bibliothek |
 | `lesesaal` | Reading room | Bibliothek |
 | `fortschritt`, `roadmap`, `ai_training` | Progress, roadmap, AI drills | Heute |
-| `coach`, `profile` | Coach, Profil | Studio |
+| `coach`, `profile` | Coach, Profil | Heute |
 | `speak`, `listening`, `writing`, `werkstatt`, `uben`, `exam` | Practice surfaces | Studio |
 | `placement` | Placement quiz | none |
 | `story/{scenarioId}`, `story/source/{resourceId}` | Story player | none |
@@ -29,4 +29,5 @@ Heute (`hub`), Entdecken (`explore`), Studio (`studio`), Bibliothek (`bibliothek
 - Path arguments are percent-encoded through `storyRoute(...)` and `legalRoute(...)` (`Uri.encode`), so ids with "/", "?", "#" or spaces cannot break a route.
 - `routeRestoresState(route)` is false for any route with an argument or query, so a stale argument screen is never restored. `openSubScreen` uses it.
 - Coach, Profil and Roadmap map to a dock parent so the dock always lights one item. Fortschritt lights Heute by design.
+- (3 Dec 2026, Instinct, lane I, audit M4) Coach and Profil light Heute, their single parent: both open from Heute's masthead (30 Nov 2026 traceability note); the earlier Studio mapping lit the wrong dock item on the Heute entry path. The six Fortschritt > Werkzeuge tools (fehler_journal, wort_sichtungen, diktat, register_leiter, srs_prognose, wochen_brief) also light Heute (audit M5) — they previously matched no dock destination.
 - Test: `NavigationRouteArgsTest` (unit). Open: `NavigationBackStackTest`.
