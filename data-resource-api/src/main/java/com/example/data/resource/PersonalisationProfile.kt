@@ -187,14 +187,18 @@ data class FieldErrorFeedback(
 
     companion object {
         fun fromJsonArray(json: String): List<FieldErrorFeedback> {
-            val arr = org.json.JSONArray(json)
+            // Lane O bank envelope: {"version":..., "provenance":..., "errorFeedback":[...]};
+            // a bare array is accepted too.
+            val arr = runCatching { org.json.JSONObject(json).optJSONArray("errorFeedback") }.getOrNull()
+                ?: org.json.JSONArray(json)
             return (0 until arr.length()).map { i ->
                 val o = arr.getJSONObject(i)
                 val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
                     ?: emptyList()
+                val field = o.optString("field").ifBlank { o.optString("fieldId") }
                 FieldErrorFeedback(
                     id = o.optString("id"),
-                    fieldId = o.optString("fieldId"),
+                    fieldId = field,
                     pillarId = o.optString("pillarId"),
                     archetypeId = o.optString("archetypeId"),
                     skillDomain = o.optString("skillDomain"),
@@ -206,7 +210,7 @@ data class FieldErrorFeedback(
                     explanationDeInformell = o.optString("explanationDeInformell"),
                     c1AlternativesDe = o.optJSONArray("c1AlternativesDe")
                         ?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
-                    tags = (tags + o.optString("fieldId")).filter { it.isNotBlank() }.toSet()
+                    tags = (tags + field).filter { it.isNotBlank() }.toSet()
                 )
             }.filter { it.id.isNotBlank() }
         }
@@ -226,7 +230,10 @@ data class FieldScenario(
 ) {
     companion object {
         fun fromJsonArray(json: String): List<FieldScenario> {
-            val arr = org.json.JSONArray(json)
+            // Lane O bank envelope: {"version":..., "provenance":..., "scenarios":[...]};
+            // a bare array is accepted too.
+            val arr = runCatching { org.json.JSONObject(json).optJSONArray("scenarios") }.getOrNull()
+                ?: org.json.JSONArray(json)
             return (0 until arr.length()).map { i ->
                 val o = arr.getJSONObject(i)
                 val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
