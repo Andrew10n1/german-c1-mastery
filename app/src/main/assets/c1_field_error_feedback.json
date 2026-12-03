@@ -899,6 +899,134 @@
       "archetypeId": "WORD_ORDER_KLAMMER",
       "skillDomain": "SPEAKING",
       "contextSnippet": "Altsystem-Übergabe"
+    },
+    {
+      "id": "fe_edu_01",
+      "field": "EDUCATION",
+      "situationDe": "Elterngespräch über Leistungsabfall",
+      "typicalErrorDe": "Ihr Sohn hat total nachgelassen, und wenn das so weitergeht, wird er das Jahr nicht schaffen.",
+      "correctedDe": "Seit den Herbstferien beobachte ich drei Veränderungen: Er meldet sich kaum noch, zwei Arbeiten sind deutlich unter seinem Niveau, und er wirkt oft müde; bevor wir über Konsequenzen reden, möchte ich verstehen, wie Sie ihn zu Hause erleben.",
+      "c1AlternativesDe": [
+        "Ich habe Ihren Sohn als aufmerksamen und klugen Schüler kennengelernt, und genau deshalb fallen mir seit den Herbstferien drei Veränderungen auf; mich interessiert, wie Sie ihn zu Hause erleben, bevor wir gemeinsam überlegen, was hilft.",
+        "Drei Dinge haben sich seit den Herbstferien verändert: die mündliche Beteiligung, die Arbeitsergebnisse, seine Konzentration; ich will keine Diagnose stellen, sondern mit Ihnen zusammen verstehen, was dahintersteht."
+      ],
+      "explanationDe": "Auf C1-Niveau schildern Sie konkrete, datierte Beobachtungen statt eines Gesamturteils (‚total nachgelassen‘) und öffnen mit einer echten Frage die Zusammenarbeit, statt mit einer Drohung (‚wird das Jahr nicht schaffen‘) die Eltern gegen sich aufzubringen.",
+      "explanationDeInformell": "Auf C1 nennst du konkrete Beobachtungen mit Zeitraum statt ‚total nachgelassen‘ und fragst ehrlich nach der Sicht der Eltern, statt mit dem Sitzenbleiben zu drohen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Elterngespräch Leistungsabfall"
+    },
+    {
+      "id": "fe_edu_02",
+      "field": "EDUCATION",
+      "situationDe": "Gespräch mit einem Schüler über Störverhalten",
+      "typicalErrorDe": "Du störst ständig und bist respektlos, so geht es nicht weiter, merk dir das.",
+      "correctedDe": "Drei Dinge müssen sich ändern: die Zwischenrufe ohne Melden, die lauten Nebengespräche und die Bemerkung über deine Mitschülerin am Dienstag; das eine ist Arbeitsweise, das andere ist Respekt, und bei beidem ist meine Grenze erreicht.",
+      "c1AlternativesDe": [
+        "Ich benenne, was ich sehe: Zwischenrufe, Nebengespräche und am Dienstag eine abfällige Bemerkung, die eine Mitschülerin verletzt hat. Ab hier gilt: Melden, zuhören, respektvoll reden, und ich achte ab morgen darauf.",
+        "Dein Verhalten hat ein Muster, und das Muster hat am Dienstag eine Grenze überschritten, als du eine Mitschülerin lächerlich gemacht hast; ich lade dich ein, das zu ändern, und ich meine es ernst."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie konkrete Vorfälle mit Datum und Wirkung und unterscheiden Arbeitsstörung von Respektverletzung; Pauschalurteile (‚ständig‘, ‚respektlos‘) plus Drohung (‚merk dir das‘) erzeugen Trotz statt Veränderung.",
+      "explanationDeInformell": "Auf C1 nennst du konkrete Vorfälle und ihre Wirkung und unterscheidest Störung von Respektverletzung; ‚ständig‘ und Drohungen erzeugen nur Trotz.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Störverhalten ansprechen"
+    },
+    {
+      "id": "fe_edu_03",
+      "field": "EDUCATION",
+      "situationDe": "Konferenz: Projektwoche begründen",
+      "typicalErrorDe": "Die Projektwoche ist einfach gut für die Schüler, und die Bedenken sind eigentlich nur Bequemlichkeit.",
+      "correctedDe": "Die Projektwoche verfolgt drei didaktische Ziele: Quellenkritik, Gruppenarbeit über Fächergrenzen und Präsentation vor echtem Publikum; die organisatorischen Bedenken sind berechtigt, und ich habe für Vertretung und Ablauf konkrete Vorschläge vorbereitet.",
+      "c1AlternativesDe": [
+        "Didaktisch geht es um Quellenkritik, fächerübergreifende Arbeit und echte Präsentationssituationen; zur Organisation lege ich einen Vertretungsplan und eine Aufgabenverteilung vor, damit die Woche nicht an drei Personen hängen bleibt.",
+        "Ich bitte um Zustimmung zu drei Zielen: Quellenkritik, Kollaboration, Präsentation; und weil die Bedenken zu Aufwand und Vertretungen real sind, habe ich beides durchgeplant und lege die Pläne hier aus."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie mit konkreten didaktischen Zielen und nehmen die Bedenken als berechtigt an, indem Sie sie mit Plänen beantworten; die Abqualifizierung (‚nur Bequemlichkeit‘) erzeugt Opposition, die das Vorhaben zu Fall bringt.",
+      "explanationDeInformell": "Auf C1 begründest du mit konkreten Zielen und beantwortest die Bedenken mit fertigen Plänen; ‚nur Bequemlichkeit‘ macht aus Skeptikern Gegner.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Projektwoche in der Konferenz"
+    },
+    {
+      "id": "fe_edu_04",
+      "field": "EDUCATION",
+      "situationDe": "Nachbesprechung einer hospitierten Stunde",
+      "typicalErrorDe": "Die Stunde war insgesamt okay, aber die Gesprächsführung müssen Sie noch üben.",
+      "correctedDe": "Fachlich war die Stunde stark: Ihre Einführung hat den roten Faden gesetzt, und die Arbeitsblätter waren präzise. Einen Punkt würde ich zum Entwicklungsziel machen: In der Diskussion kamen nur die Lauten zu Wort; für die nächste Stunde vereinbaren wir eine Technik, mit der Sie gezielt die Leisen einbeziehen.",
+      "c1AlternativesDe": [
+        "Zwei Stärken nehme ich mit: die klare Einführung und die präzisen Materialien. Ihr Entwicklungsziel aus dieser Stunde: die Gesprächsführung, konkret das Einbeziehen der stillen Schüler; dafür probieren wir nächste Woche eine konkrete Technik aus.",
+        "Die Stunde hatte ein starkes fachliches Gerüst; wo sie kippte, war die Diskussion, weil die Lauten dominierten. Lassen Sie uns genau daran arbeiten, mit einer Technik, die Sie in der nächsten Stunde ausprobieren."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie Stärken konkret, benennen genau einen Entwicklungspunkt mit Beleg aus der Stunde und vereinbaren einen Übungsschritt; ‚insgesamt okay‘ würdigt nichts, und ‚müssen Sie noch üben‘ zeigt keinen Weg.",
+      "explanationDeInformell": "Auf C1 würdigst du die Stärken konkret, nennst einen Entwicklungspunkt mit Beleg und vereinbarst einen Übungsschritt; ‚war okay‘ und ‚musst du üben‘ helfen niemandem weiter.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Hospitation nachbesprechen"
+    },
+    {
+      "id": "fe_edu_05",
+      "field": "EDUCATION",
+      "situationDe": "Förderplan bei Lese-Rechtschreib-Schwäche vorstellen",
+      "typicalErrorDe": "Er hat eine Rechtschreibschwäche, deshalb braucht er Förderung, und Sie müssen zu Hause mit ihm üben.",
+      "correctedDe": "Die Diagnose heißt Lese-Rechtschreib-Schwäche, und sie sagt etwas über einen Lernbereich aus, nichts über seine Klugheit; der Plan sieht zwei Förderstunden pro Woche und eine Technik für Diktate vor, und wir prüfen in acht Wochen gemeinsam, was getragen hat.",
+      "c1AlternativesDe": [
+        "Rechtschreibung ist für ihn derzeit ein Engpass, kein Urteil über ihn; wir fördern zweimal pro Woche gezielt, ich nutze in der Klasse eine fehlerfreundliche Korrekturtechnik, und in acht Wochen schauen wir uns die Wirkung an.",
+        "Der Plan hat drei Teile: zwei Förderstunden, eine Technik für den Unterricht und einen Termin in acht Wochen, an dem wir sehen, was trägt; die Diagnose beschreibt einen Lernbereich, sie definiert nicht Ihren Sohn."
+      ],
+      "explanationDe": "Auf C1-Niveau entstigmatisieren Sie die Diagnose (‚sagt etwas über einen Lernbereich aus, nichts über seine Klugheit‘), machen Maßnahmen und Prüftermin konkret und beteiligen die Familie statt ihr Pflichten zuzuweisen (‚Sie müssen üben‘).",
+      "explanationDeInformell": "Auf C1 nimmst du der Diagnose das Stigma, machst Maßnahmen und Prüftermin konkret und beteiligst die Familie, statt ihr Pflichten aufzuerlegen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Förderplan vorstellen"
+    },
+    {
+      "id": "fe_edu_06",
+      "field": "EDUCATION",
+      "situationDe": "Streit zwischen zwei Schülerinnen moderieren",
+      "typicalErrorDe": "Egal wer angefangen hat, ihr habt beide Mist gebaut, und jetzt vertragt euch wieder.",
+      "correctedDe": "Bevor wir darüber reden, was passiert ist, zwei Dinge: Hier wird niemand beschimpft, und beide bekommen die gleiche Zeit, ihre Sicht zu erzählen; dass Gewalt und Beschimpfungen nicht gehen, ist keine Frage von Schuld, sondern eine Regel, die für beide gilt.",
+      "c1AlternativesDe": [
+        "Ich moderiere das Gespräch, ich urteile nicht: Ihr erzählt nacheinander, ohne Unterbrechung, was euch verletzt hat; klar ist aber auch: Beschimpfungen und Handgreiflichkeiten enden heute, egal, wie der Streit begann.",
+        "Eure Sichtweisen höre ich beide vollständig an; zuerst lege ich den Rahmen: keine Unterbrechungen, keine Beschimpfungen, und am Ende steht eine Vereinbarung, an die ihr euch beide haltet."
+      ],
+      "explanationDe": "Auf C1-Niveau setzen Sie zuerst Rahmen und Regeln, sichern beidseitiges Gehörtwerden zu und trennen die unverhandelbare Grenze von der Schuldfrage; der lapidare Vergleich (‚beide Mist gebaut, vertragt euch‘) überspringt genau das, was die Moderation leisten muss.",
+      "explanationDeInformell": "Auf C1 setzt du zuerst den Rahmen, sicherst, dass beide gehört werden, und trennst die klare Grenze von der Schuldfrage; ‚vertragt euch wieder‘ moderiert nichts.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Konfliktmoderation"
     }
   ]
 }

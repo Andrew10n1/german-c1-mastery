@@ -958,6 +958,140 @@
         "IT_SOFTWARE",
         "Technologie"
       ]
+    },
+    {
+      "id": "fs_edu_01",
+      "scenarioFamilyId": "fam_edu_eltern",
+      "title": "Elterngespräch: Leistungsabfall eines Schülers besprechen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Beobachtungen wertschätzend teilen und gemeinsame Schritte vereinbaren",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Mit Eltern den Leistungsabfall ihres Kindes so besprechen, dass Beobachtungen konkret werden, Gründe erkundet und gemeinsame Schritte vereinbart werden.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hat ein Schüler der neunten Klasse innerhalb eines Halbjahres spürbar nachgelassen: mündliche Beteiligung eingebrochen, zwei Arbeiten vermasselt, häufige Unkonzentriertheit. Die Eltern kommen auf Ihre Bitte zum Gespräch; Sie vermuten, dass zu Hause mehr los ist, wollen aber nicht spekulieren. Schildern Sie Ihre Beobachtungen konkret und ohne Diagnose, erkundigen Sie sich nach der Perspektive der Eltern und vereinbaren Sie gemeinsame nächste Schritte.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hat ein Neuntklässler innerhalb eines Halbjahres spürbar nachgelassen: mündlich kaum noch dabei, zwei Arbeiten vermasselt, oft unkonzentriert. Die Eltern kommen auf deine Bitte zum Gespräch; du vermutest, dass zu Hause mehr los ist, willst aber nicht spekulieren. Schildere deine Beobachtungen konkret und ohne Diagnose, frag nach der Perspektive der Eltern und vereinbare gemeinsame nächste Schritte.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: Wertschätzung des Schülers, konkrete Beobachtungen, offene Frage nach der Perspektive der Eltern.",
+      "interactionTask": "Die Mutter sagt: ‚Zu Hause ist er ganz normal, vielleicht liegt es am Unterricht.‘ Nehmen Sie die Äußerung ernst, ohne defensiv zu werden oder die Beobachtungen zurückzunehmen.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: Wertschätzung des Schülers, konkrete Beobachtungen, offene Frage nach der Sicht der Eltern.",
+      "interactionTaskInformell": "Die Mutter sagt: ‚Zu Hause ist er ganz normal, vielleicht liegt es am Unterricht.‘ Nimm das ernst, ohne defensiv zu werden oder deine Beobachtungen zurückzunehmen.",
+      "transferTask": "Übertragen Sie die Gesprächsstruktur auf ein Telefonat mit getrennt lebenden Elternteilen, die unterschiedliche Erklärungen haben.",
+      "transferTaskInformell": "Übertrag die Gesprächsstruktur auf ein Telefonat mit getrennt lebenden Eltern, die unterschiedliche Erklärungen haben.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_02",
+      "scenarioFamilyId": "fam_edu_schueler",
+      "title": "Schülergespräch: Störverhalten ohne Demütigung ansprechen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Grenzen setzen und Beziehung erhalten",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einem Schüler wiederholtes Störverhalten so spiegeln, dass die Grenze klar wird und die Beziehung und sein Gesicht in der Klasse erhalten bleiben.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss stört ein Schüler der zehnten Klasse seit Wochen den Unterricht: Zwischenrufe, laute Nebengespräche, zuletzt eine abfällige Bemerkung über eine Mitschülerin. Sie haben ihn zu einem Gespräch unter vier Augen gebeten. Benennen Sie das Verhalten konkret und ohne Generalverurteilung, machen Sie die Grenze und ihre Wirkung auf andere klar und vereinbaren Sie eine konkrete Verhaltensvereinbarung, ohne ihn bloßzustellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss stört ein Zehntklässler seit Wochen den Unterricht: Zwischenrufe, laute Nebengespräche, zuletzt eine abfällige Bemerkung über eine Mitschülerin. Du hast ihn zu einem Gespräch unter vier Augen gebeten. Benenne das Verhalten konkret und ohne Generalabrechnung, mach die Grenze und ihre Wirkung auf andere klar und vereinbare eine konkrete Abmachung, ohne ihn bloßzustellen.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: konkretes Verhalten mit Beispiel, Wirkung auf die Klasse, Ihre Grenze, Ihre Einladung zur Veränderung.",
+      "interactionTask": "Der Schüler sagt: ‚Die anderen lachen doch, ich bin nur der, der erwischt wird.‘ Gehen Sie auf den Einwand ein, ohne die Verantwortung zu verwässern.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: konkretes Verhalten mit Beispiel, Wirkung auf die Klasse, deine Grenze, deine Einladung zur Veränderung.",
+      "interactionTaskInformell": "Der Schüler sagt: ‚Die anderen lachen doch, ich bin nur der, der erwischt wird.‘ Geh darauf ein, ohne die Verantwortung zu verwässern.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf ein Gespräch über einen einzelnen schweren Vorfall statt wiederholter Störungen.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf ein Gespräch über einen einzelnen schweren Vorfall statt wiederholter Störungen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_03",
+      "scenarioFamilyId": "fam_edu_kollegium",
+      "title": "Konferenz: Projektwoche gegen Skepsis durchsetzen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Vorhaben im Kollegium begründen und Bedenken aufgreifen",
+      "context": "EDUCATION",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein Projektwochen-Konzept im Kollegium vorstellen, die didaktischen Ziele begründen, organisatorische Bedenken ernst nehmen und eine Entscheidung herbeiführen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss schlagen Sie in der Gesamtkonferenz eine Projektwoche zum Thema ‚Medien und Demokratie‘ für die Jahrgänge neun und zehn vor. Zwei erfahrene Kolleginnen sind skeptisch: Organisation, Vertretungsregelung, vermeintlicher Unterrichtsausfall. Stellen Sie das Konzept mit seinen didaktischen Zielen vor, greifen Sie die Bedenken konkret auf und bringen Sie die Konferenz zu einer Entscheidung, ohne die Skeptiker zu übergehen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss schlägst du in der Gesamtkonferenz eine Projektwoche zum Thema Medien und Demokratie für die Jahrgänge neun und zehn vor. Zwei erfahrene Kolleginnen sind skeptisch: Organisation, Vertretungen, vermeintlicher Unterrichtsausfall. Stell das Konzept mit seinen didaktischen Zielen vor, greif die Bedenken konkret auf und führ die Konferenz zu einer Entscheidung, ohne die Skeptiker zu übergehen.",
+      "speakingTask": "Stellen Sie das Konzept in vier Sätzen vor: didaktisches Ziel, Ablauf in Kürze, Antwort auf das stärkste Bedenken, Entscheidungsvorschlag.",
+      "interactionTask": "Eine Kollegin sagt: ‚Das kostet uns zwei Wochen Unterricht, und am Ende bleibt es an drei Leuten hängen.‘ Nehmen Sie beide Punkte ernst und beantworten Sie sie konkret.",
+      "speakingTaskInformell": "Stell das Konzept in vier Sätzen vor: didaktisches Ziel, Ablauf kurz, Antwort auf das stärkste Bedenken, dein Entscheidungsvorschlag.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Das kostet uns zwei Wochen Unterricht, und am Ende bleibt es an drei Leuten hängen.‘ Nimm beide Punkte ernst und beantworte sie konkret.",
+      "transferTask": "Übertragen Sie die Argumentation auf ein Elternforum, dem Sie dieselbe Projektwoche vorstellen.",
+      "transferTaskInformell": "Übertrag die Argumentation auf ein Elternforum, dem du dieselbe Projektwoche vorstellst.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "fs_edu_04",
+      "scenarioFamilyId": "fam_edu_hospitation",
+      "title": "Nachbesprechung: Unterrichtsbesuch mit einer Referendarin auswerten",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Feedback strukturieren und Entwicklungsschritte vereinbaren",
+      "context": "EDUCATION",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine hospitierte Stunde mit einer Referendarin so nachzubesprechen, dass Stärken gewürdigt, ein Kernentwicklungspunkt klar und der nächste Schritt vereinbart wird.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss haben Sie eine Geschichtsstunde einer Referendarin hospitiert: fachlich stark und gut vorbereitet, aber die Gesprächsführung überließ die lauten Schüler dem Zufall, und die leisen kamen nicht zu Wort. In der Nachbesprechung wollen Sie die Stärken konkret würdigen, den einen Kernentwicklungspunkt (Gesprächsführung) klar benennen und mit ihr einen Übungsschritt für die nächste Stunde vereinbaren.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hast du eine Geschichtsstunde einer Referendarin hospitiert: fachlich stark und gut vorbereitet, aber die Gesprächsführung überließ die lauten Schüler dem Zufall, und die leisen kamen nicht dran. In der Nachbesprechung willst du die Stärken konkret würdigen, den einen Kernpunkt (Gesprächsführung) klar benennen und mit ihr einen Übungsschritt für die nächste Stunde vereinbaren.",
+      "speakingTask": "Strukturieren Sie die Nachbesprechung in vier Sätzen: konkrete Stärken, der eine Kernentwicklungspunkt mit Beispiel aus der Stunde, der Übungsschritt.",
+      "interactionTask": "Die Referendarin sagt: ‚Wenn ich jeden rannehme, komme ich nie durch den Stoff.‘ Nehmen Sie den Konflikt ernst und zeigen Sie einen gangbaren Mittelweg.",
+      "speakingTaskInformell": "Strukturier die Nachbesprechung in vier Sätzen: konkrete Stärken, der eine Kernpunkt mit Beispiel aus der Stunde, der Übungsschritt.",
+      "interactionTaskInformell": "Die Referendarin sagt: ‚Wenn ich jeden rannehme, komme ich nie durch den Stoff.‘ Nimm den Konflikt ernst und zeig einen gangbaren Mittelweg.",
+      "transferTask": "Übertragen Sie die Feedbackstruktur auf die Nachbesprechung einer durchgehend schwierigen Stunde, in der wenig gelungen ist.",
+      "transferTaskInformell": "Übertrag die Feedbackstruktur auf die Nachbesprechung einer durchgehend schwierigen Stunde, in der wenig gelungen ist.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_05",
+      "scenarioFamilyId": "fam_edu_foerderung",
+      "title": "Förderplan: Individuelle Förderung mit Schüler und Eltern vereinbaren",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Ziele realistisch setzen und Verantwortlichkeiten verteilen",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Förderplan für einen Schüler mit Lese-Rechtschreib-Schwäche mit Eltern und Schüler vereinbaren: Ziele, Maßnahmen, Verantwortlichkeiten, Überprüfung.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss besprechen Sie mit einem Siebtklässler und seinen Eltern einen Förderplan für eine diagnostizierte Lese-Rechtschreib-Schwäche. Der Schüler fühlt sich stigmatisiert, die Eltern schwanken zwischen Sorge und Druck. Stellen Sie den Plan so vor, dass Ziele und Maßnahmen konkret werden, der Schüler als Mitverantwortlicher ernst genommen wird und der Überprüfungstermin festgelegt wird.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss besprichst du mit einem Siebtklässler und seinen Eltern einen Förderplan für eine diagnostizierte Lese-Rechtschreib-Schwäche. Der Schüler fühlt sich stigmatisiert, die Eltern schwanken zwischen Sorge und Druck. Stell den Plan so vor, dass Ziele und Maßnahmen konkret werden, der Schüler als Mitverantwortlicher ernst genommen wird und der Überprüfungstermin festgelegt wird.",
+      "speakingTask": "Stellen Sie den Plan in vier Sätzen vor: Ausgangslage ohne Stigmatisierung, zwei konkrete Maßnahmen, die Rolle des Schülers, der Überprüfungstermin.",
+      "interactionTask": "Der Schüler sagt: ‚Das bringt doch eh nichts, ich bleibe schlecht in Rechtschreibung.‘ Nehmen Sie die Resignation ernst, ohne sie zu bestätigen.",
+      "speakingTaskInformell": "Stell den Plan in vier Sätzen vor: Ausgangslage ohne Stigmatisierung, zwei konkrete Maßnahmen, die Rolle des Schülers, der Überprüfungstermin.",
+      "interactionTaskInformell": "Der Schüler sagt: ‚Das bringt doch eh nichts, ich bleib schlecht in Rechtschreibung.‘ Nimm die Resignation ernst, ohne sie zu bestätigen.",
+      "transferTask": "Übertragen Sie die Planstruktur auf ein Fördergespräch für ein hochbegabtes Kind, das sich langweilt.",
+      "transferTaskInformell": "Übertrag die Planstruktur auf ein Fördergespräch für ein hochbegabtes Kind, das sich langweilt.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_06",
+      "scenarioFamilyId": "fam_edu_konflikt",
+      "title": "Konfliktmoderation: Streit zwischen zwei Schülerinnen schlichten",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Vermitteln statt urteilen und Vereinbarung erreichen",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen eskalierten Streit zwischen zwei Schülerinnen so moderieren, dass beide Sichtweisen gehört werden und eine verbindliche Vereinbarung entsteht.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss ist ein Streit zwischen zwei Schülerinnen der achten Klasse eskaliert: Aus einer ausgeschlossenen Einladung wurden Beschimpfungen in einer Chatgruppe und heute eine handgreifliche Auseinandersetzung auf dem Schulhof. Beide fühlen sich als Opfer. Moderieren Sie das Gespräch so, dass beide gehört werden, die Grenze (keine Gewalt, keine Beschimpfungen) klar ist und eine konkrete Vereinbarung für den Umgang entsteht.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss ist ein Streit zwischen zwei Achtklässlerinnen eskaliert: Aus einer ausgeschlossenen Einladung wurden Beschimpfungen in einer Chatgruppe und heute eine Rangelei auf dem Schulhof. Beide fühlen sich als Opfer. Moderiere das Gespräch so, dass beide gehört werden, die Grenze (keine Gewalt, keine Beschimpfungen) klar ist und eine konkrete Vereinbarung für den Umgang entsteht.",
+      "speakingTask": "Eröffnen Sie die Moderation in vier Sätzen: Rahmen und Regeln, beide Sichtweisen anerkennen, die unverhandelbare Grenze, das Ziel des Gesprächs.",
+      "interactionTask": "Eine Schülerin sagt: ‚Sie hat angefangen, warum muss ich hier sitzen?‘ Halten Sie die Moderation auf Kurs, ohne die Vorwurfsschleife zu füttern.",
+      "speakingTaskInformell": "Eröffne die Moderation in vier Sätzen: Rahmen und Regeln, beide Sichtweisen anerkennen, die unverhandelbare Grenze, das Ziel des Gesprächs.",
+      "interactionTaskInformell": "Eine Schülerin sagt: ‚Sie hat angefangen, warum muss ich hier sitzen?‘ Halt die Moderation auf Kurs, ohne die Vorwurfsschleife zu füttern.",
+      "transferTask": "Übertragen Sie die Moderation auf ein Gespräch mit den Eltern beider Schülerinnen, die jeweils die eigene Tochter schützen wollen.",
+      "transferTaskInformell": "Übertrag die Moderation auf ein Gespräch mit den Eltern beider Schülerinnen, die jeweils die eigene Tochter schützen wollen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
     }
   ],
   "exercises": [
@@ -1912,6 +2046,140 @@
       "tags": [
         "IT_SOFTWARE",
         "Technologie"
+      ]
+    },
+    {
+      "id": "fs_edu_01",
+      "scenarioFamilyId": "fam_edu_eltern",
+      "title": "Elterngespräch: Leistungsabfall eines Schülers besprechen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Beobachtungen wertschätzend teilen und gemeinsame Schritte vereinbaren",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Mit Eltern den Leistungsabfall ihres Kindes so besprechen, dass Beobachtungen konkret werden, Gründe erkundet und gemeinsame Schritte vereinbart werden.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hat ein Schüler der neunten Klasse innerhalb eines Halbjahres spürbar nachgelassen: mündliche Beteiligung eingebrochen, zwei Arbeiten vermasselt, häufige Unkonzentriertheit. Die Eltern kommen auf Ihre Bitte zum Gespräch; Sie vermuten, dass zu Hause mehr los ist, wollen aber nicht spekulieren. Schildern Sie Ihre Beobachtungen konkret und ohne Diagnose, erkundigen Sie sich nach der Perspektive der Eltern und vereinbaren Sie gemeinsame nächste Schritte.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hat ein Neuntklässler innerhalb eines Halbjahres spürbar nachgelassen: mündlich kaum noch dabei, zwei Arbeiten vermasselt, oft unkonzentriert. Die Eltern kommen auf deine Bitte zum Gespräch; du vermutest, dass zu Hause mehr los ist, willst aber nicht spekulieren. Schildere deine Beobachtungen konkret und ohne Diagnose, frag nach der Perspektive der Eltern und vereinbare gemeinsame nächste Schritte.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: Wertschätzung des Schülers, konkrete Beobachtungen, offene Frage nach der Perspektive der Eltern.",
+      "interactionTask": "Die Mutter sagt: ‚Zu Hause ist er ganz normal, vielleicht liegt es am Unterricht.‘ Nehmen Sie die Äußerung ernst, ohne defensiv zu werden oder die Beobachtungen zurückzunehmen.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: Wertschätzung des Schülers, konkrete Beobachtungen, offene Frage nach der Sicht der Eltern.",
+      "interactionTaskInformell": "Die Mutter sagt: ‚Zu Hause ist er ganz normal, vielleicht liegt es am Unterricht.‘ Nimm das ernst, ohne defensiv zu werden oder deine Beobachtungen zurückzunehmen.",
+      "transferTask": "Übertragen Sie die Gesprächsstruktur auf ein Telefonat mit getrennt lebenden Elternteilen, die unterschiedliche Erklärungen haben.",
+      "transferTaskInformell": "Übertrag die Gesprächsstruktur auf ein Telefonat mit getrennt lebenden Eltern, die unterschiedliche Erklärungen haben.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_02",
+      "scenarioFamilyId": "fam_edu_schueler",
+      "title": "Schülergespräch: Störverhalten ohne Demütigung ansprechen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Grenzen setzen und Beziehung erhalten",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einem Schüler wiederholtes Störverhalten so spiegeln, dass die Grenze klar wird und die Beziehung und sein Gesicht in der Klasse erhalten bleiben.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss stört ein Schüler der zehnten Klasse seit Wochen den Unterricht: Zwischenrufe, laute Nebengespräche, zuletzt eine abfällige Bemerkung über eine Mitschülerin. Sie haben ihn zu einem Gespräch unter vier Augen gebeten. Benennen Sie das Verhalten konkret und ohne Generalverurteilung, machen Sie die Grenze und ihre Wirkung auf andere klar und vereinbaren Sie eine konkrete Verhaltensvereinbarung, ohne ihn bloßzustellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss stört ein Zehntklässler seit Wochen den Unterricht: Zwischenrufe, laute Nebengespräche, zuletzt eine abfällige Bemerkung über eine Mitschülerin. Du hast ihn zu einem Gespräch unter vier Augen gebeten. Benenne das Verhalten konkret und ohne Generalabrechnung, mach die Grenze und ihre Wirkung auf andere klar und vereinbare eine konkrete Abmachung, ohne ihn bloßzustellen.",
+      "speakingTask": "Eröffnen Sie das Gespräch in vier Sätzen: konkretes Verhalten mit Beispiel, Wirkung auf die Klasse, Ihre Grenze, Ihre Einladung zur Veränderung.",
+      "interactionTask": "Der Schüler sagt: ‚Die anderen lachen doch, ich bin nur der, der erwischt wird.‘ Gehen Sie auf den Einwand ein, ohne die Verantwortung zu verwässern.",
+      "speakingTaskInformell": "Eröffne das Gespräch in vier Sätzen: konkretes Verhalten mit Beispiel, Wirkung auf die Klasse, deine Grenze, deine Einladung zur Veränderung.",
+      "interactionTaskInformell": "Der Schüler sagt: ‚Die anderen lachen doch, ich bin nur der, der erwischt wird.‘ Geh darauf ein, ohne die Verantwortung zu verwässern.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf ein Gespräch über einen einzelnen schweren Vorfall statt wiederholter Störungen.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf ein Gespräch über einen einzelnen schweren Vorfall statt wiederholter Störungen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_03",
+      "scenarioFamilyId": "fam_edu_kollegium",
+      "title": "Konferenz: Projektwoche gegen Skepsis durchsetzen",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Vorhaben im Kollegium begründen und Bedenken aufgreifen",
+      "context": "EDUCATION",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein Projektwochen-Konzept im Kollegium vorstellen, die didaktischen Ziele begründen, organisatorische Bedenken ernst nehmen und eine Entscheidung herbeiführen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss schlagen Sie in der Gesamtkonferenz eine Projektwoche zum Thema ‚Medien und Demokratie‘ für die Jahrgänge neun und zehn vor. Zwei erfahrene Kolleginnen sind skeptisch: Organisation, Vertretungsregelung, vermeintlicher Unterrichtsausfall. Stellen Sie das Konzept mit seinen didaktischen Zielen vor, greifen Sie die Bedenken konkret auf und bringen Sie die Konferenz zu einer Entscheidung, ohne die Skeptiker zu übergehen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss schlägst du in der Gesamtkonferenz eine Projektwoche zum Thema Medien und Demokratie für die Jahrgänge neun und zehn vor. Zwei erfahrene Kolleginnen sind skeptisch: Organisation, Vertretungen, vermeintlicher Unterrichtsausfall. Stell das Konzept mit seinen didaktischen Zielen vor, greif die Bedenken konkret auf und führ die Konferenz zu einer Entscheidung, ohne die Skeptiker zu übergehen.",
+      "speakingTask": "Stellen Sie das Konzept in vier Sätzen vor: didaktisches Ziel, Ablauf in Kürze, Antwort auf das stärkste Bedenken, Entscheidungsvorschlag.",
+      "interactionTask": "Eine Kollegin sagt: ‚Das kostet uns zwei Wochen Unterricht, und am Ende bleibt es an drei Leuten hängen.‘ Nehmen Sie beide Punkte ernst und beantworten Sie sie konkret.",
+      "speakingTaskInformell": "Stell das Konzept in vier Sätzen vor: didaktisches Ziel, Ablauf kurz, Antwort auf das stärkste Bedenken, dein Entscheidungsvorschlag.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Das kostet uns zwei Wochen Unterricht, und am Ende bleibt es an drei Leuten hängen.‘ Nimm beide Punkte ernst und beantworte sie konkret.",
+      "transferTask": "Übertragen Sie die Argumentation auf ein Elternforum, dem Sie dieselbe Projektwoche vorstellen.",
+      "transferTaskInformell": "Übertrag die Argumentation auf ein Elternforum, dem du dieselbe Projektwoche vorstellst.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "fs_edu_04",
+      "scenarioFamilyId": "fam_edu_hospitation",
+      "title": "Nachbesprechung: Unterrichtsbesuch mit einer Referendarin auswerten",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Feedback strukturieren und Entwicklungsschritte vereinbaren",
+      "context": "EDUCATION",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine hospitierte Stunde mit einer Referendarin so nachzubesprechen, dass Stärken gewürdigt, ein Kernentwicklungspunkt klar und der nächste Schritt vereinbart wird.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss haben Sie eine Geschichtsstunde einer Referendarin hospitiert: fachlich stark und gut vorbereitet, aber die Gesprächsführung überließ die lauten Schüler dem Zufall, und die leisen kamen nicht zu Wort. In der Nachbesprechung wollen Sie die Stärken konkret würdigen, den einen Kernentwicklungspunkt (Gesprächsführung) klar benennen und mit ihr einen Übungsschritt für die nächste Stunde vereinbaren.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss hast du eine Geschichtsstunde einer Referendarin hospitiert: fachlich stark und gut vorbereitet, aber die Gesprächsführung überließ die lauten Schüler dem Zufall, und die leisen kamen nicht dran. In der Nachbesprechung willst du die Stärken konkret würdigen, den einen Kernpunkt (Gesprächsführung) klar benennen und mit ihr einen Übungsschritt für die nächste Stunde vereinbaren.",
+      "speakingTask": "Strukturieren Sie die Nachbesprechung in vier Sätzen: konkrete Stärken, der eine Kernentwicklungspunkt mit Beispiel aus der Stunde, der Übungsschritt.",
+      "interactionTask": "Die Referendarin sagt: ‚Wenn ich jeden rannehme, komme ich nie durch den Stoff.‘ Nehmen Sie den Konflikt ernst und zeigen Sie einen gangbaren Mittelweg.",
+      "speakingTaskInformell": "Strukturier die Nachbesprechung in vier Sätzen: konkrete Stärken, der eine Kernpunkt mit Beispiel aus der Stunde, der Übungsschritt.",
+      "interactionTaskInformell": "Die Referendarin sagt: ‚Wenn ich jeden rannehme, komme ich nie durch den Stoff.‘ Nimm den Konflikt ernst und zeig einen gangbaren Mittelweg.",
+      "transferTask": "Übertragen Sie die Feedbackstruktur auf die Nachbesprechung einer durchgehend schwierigen Stunde, in der wenig gelungen ist.",
+      "transferTaskInformell": "Übertrag die Feedbackstruktur auf die Nachbesprechung einer durchgehend schwierigen Stunde, in der wenig gelungen ist.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_05",
+      "scenarioFamilyId": "fam_edu_foerderung",
+      "title": "Förderplan: Individuelle Förderung mit Schüler und Eltern vereinbaren",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Ziele realistisch setzen und Verantwortlichkeiten verteilen",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Förderplan für einen Schüler mit Lese-Rechtschreib-Schwäche mit Eltern und Schüler vereinbaren: Ziele, Maßnahmen, Verantwortlichkeiten, Überprüfung.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss besprechen Sie mit einem Siebtklässler und seinen Eltern einen Förderplan für eine diagnostizierte Lese-Rechtschreib-Schwäche. Der Schüler fühlt sich stigmatisiert, die Eltern schwanken zwischen Sorge und Druck. Stellen Sie den Plan so vor, dass Ziele und Maßnahmen konkret werden, der Schüler als Mitverantwortlicher ernst genommen wird und der Überprüfungstermin festgelegt wird.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss besprichst du mit einem Siebtklässler und seinen Eltern einen Förderplan für eine diagnostizierte Lese-Rechtschreib-Schwäche. Der Schüler fühlt sich stigmatisiert, die Eltern schwanken zwischen Sorge und Druck. Stell den Plan so vor, dass Ziele und Maßnahmen konkret werden, der Schüler als Mitverantwortlicher ernst genommen wird und der Überprüfungstermin festgelegt wird.",
+      "speakingTask": "Stellen Sie den Plan in vier Sätzen vor: Ausgangslage ohne Stigmatisierung, zwei konkrete Maßnahmen, die Rolle des Schülers, der Überprüfungstermin.",
+      "interactionTask": "Der Schüler sagt: ‚Das bringt doch eh nichts, ich bleibe schlecht in Rechtschreibung.‘ Nehmen Sie die Resignation ernst, ohne sie zu bestätigen.",
+      "speakingTaskInformell": "Stell den Plan in vier Sätzen vor: Ausgangslage ohne Stigmatisierung, zwei konkrete Maßnahmen, die Rolle des Schülers, der Überprüfungstermin.",
+      "interactionTaskInformell": "Der Schüler sagt: ‚Das bringt doch eh nichts, ich bleib schlecht in Rechtschreibung.‘ Nimm die Resignation ernst, ohne sie zu bestätigen.",
+      "transferTask": "Übertragen Sie die Planstruktur auf ein Fördergespräch für ein hochbegabtes Kind, das sich langweilt.",
+      "transferTaskInformell": "Übertrag die Planstruktur auf ein Fördergespräch für ein hochbegabtes Kind, das sich langweilt.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fs_edu_06",
+      "scenarioFamilyId": "fam_edu_konflikt",
+      "title": "Konfliktmoderation: Streit zwischen zwei Schülerinnen schlichten",
+      "skill": "EDUCATION_COMMUNICATION",
+      "subskill": "Vermitteln statt urteilen und Vereinbarung erreichen",
+      "context": "EDUCATION",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen eskalierten Streit zwischen zwei Schülerinnen so moderieren, dass beide Sichtweisen gehört werden und eine verbindliche Vereinbarung entsteht.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss ist ein Streit zwischen zwei Schülerinnen der achten Klasse eskaliert: Aus einer ausgeschlossenen Einladung wurden Beschimpfungen in einer Chatgruppe und heute eine handgreifliche Auseinandersetzung auf dem Schulhof. Beide fühlen sich als Opfer. Moderieren Sie das Gespräch so, dass beide gehört werden, die Grenze (keine Gewalt, keine Beschimpfungen) klar ist und eine konkrete Vereinbarung für den Umgang entsteht.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nAm fiktiven Gymnasium am Fluss ist ein Streit zwischen zwei Achtklässlerinnen eskaliert: Aus einer ausgeschlossenen Einladung wurden Beschimpfungen in einer Chatgruppe und heute eine Rangelei auf dem Schulhof. Beide fühlen sich als Opfer. Moderiere das Gespräch so, dass beide gehört werden, die Grenze (keine Gewalt, keine Beschimpfungen) klar ist und eine konkrete Vereinbarung für den Umgang entsteht.",
+      "speakingTask": "Eröffnen Sie die Moderation in vier Sätzen: Rahmen und Regeln, beide Sichtweisen anerkennen, die unverhandelbare Grenze, das Ziel des Gesprächs.",
+      "interactionTask": "Eine Schülerin sagt: ‚Sie hat angefangen, warum muss ich hier sitzen?‘ Halten Sie die Moderation auf Kurs, ohne die Vorwurfsschleife zu füttern.",
+      "speakingTaskInformell": "Eröffne die Moderation in vier Sätzen: Rahmen und Regeln, beide Sichtweisen anerkennen, die unverhandelbare Grenze, das Ziel des Gesprächs.",
+      "interactionTaskInformell": "Eine Schülerin sagt: ‚Sie hat angefangen, warum muss ich hier sitzen?‘ Halt die Moderation auf Kurs, ohne die Vorwurfsschleife zu füttern.",
+      "transferTask": "Übertragen Sie die Moderation auf ein Gespräch mit den Eltern beider Schülerinnen, die jeweils die eigene Tochter schützen wollen.",
+      "transferTaskInformell": "Übertrag die Moderation auf ein Gespräch mit den Eltern beider Schülerinnen, die jeweils die eigene Tochter schützen wollen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
       ]
     }
   ]

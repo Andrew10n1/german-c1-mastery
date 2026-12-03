@@ -1211,6 +1211,184 @@
         "IT_SOFTWARE",
         "Technologie"
       ]
+    },
+    {
+      "id": "fsp_edu_01",
+      "title": "Beobachtung ohne Diagnose teilen",
+      "targetSentence": "Ich beobachte seit den Herbstferien drei Veränderungen, und ich will sie Ihnen schildern, ohne eine Erklärung vorwegzunehmen; Ihre Sicht von zu Hause fehlt mir dazu.",
+      "targetSentenceInformell": "Ich beobachte seit den Herbstferien drei Veränderungen, und ich will sie euch schildern, ohne eine Erklärung vorwegzunehmen; eure Sicht von zu Hause fehlt mir dazu.",
+      "category": "REDEMITTEL_BEOBACHTUNG",
+      "contextBrief": "Beobachtungen offen teilen, ohne zu diagnostizieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "vorwegzunehmen",
+          "ipa": "foːɐ̯ˈveːkˌneːmən",
+          "focusArea": "Vorsilben",
+          "tipDe": "Das Wort in Teilen sprechen: vor-weg-zu-nehmen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und offen sprechen; danach Beobachtungen und Zeitraum austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_02",
+      "title": "Grenze mit Wirkung benennen",
+      "targetSentence": "Die Bemerkung am Dienstag hat eine Mitschülerin verletzt, und genau dort liegt meine Grenze; über Arbeitsweise können wir verhandeln, über Respekt nicht.",
+      "targetSentenceInformell": "Die Bemerkung am Dienstag hat eine Mitschülerin verletzt, und genau da liegt meine Grenze; über Arbeitsweise können wir reden, über Respekt nicht.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine Grenze klar setzen, ohne die Beziehung zu beschädigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "verhandeln",
+          "ipa": "fɛɐ̯ˈhandln̩",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚han‘."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Vorfall und Grenze austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_03",
+      "title": "Bedenken als berechtigt anerkennen",
+      "targetSentence": "Die Sorge um Aufwand und Vertretungen ist berechtigt, und genau deshalb habe ich beides durchgeplant, bevor ich hier um Zustimmung bitte.",
+      "targetSentenceInformell": "Die Sorge um Aufwand und Vertretungen ist berechtigt, und genau deshalb habe ich beides durchgeplant, bevor ich euch um Zustimmung bitte.",
+      "category": "PRAGMATIK_ZUGESTAENDNIS",
+      "contextBrief": "Skepsis aufgreifen, statt sie abzuwehren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Vertretungen",
+          "ipa": "fɛɐ̯ˈtʁeːtʊŋən",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r in tre wird im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und einladend sprechen; danach Bedenken und Vorbereitung austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "fsp_edu_04",
+      "title": "Entwicklungspunkt mit Beleg benennen",
+      "targetSentence": "In der Diskussion kamen nur die Lauten zu Wort; das war Ihr Entwicklungsmoment heute, und dafür vereinbaren wir eine Technik, die Sie nächste Woche ausprobieren.",
+      "targetSentenceInformell": "In der Diskussion kamen nur die Lauten dran; das war dein Entwicklungsmoment heute, und dafür vereinbaren wir eine Technik, die du nächste Woche ausprobierst.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Einen Entwicklungspunkt konkret und lösungsorientiert formulieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Technik",
+          "ipa": "ˈtɛçnɪk",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Wertschätzend und konkret sprechen; danach Szene und Technik austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_05",
+      "title": "Diagnose entstigmatisieren",
+      "targetSentence": "Die Diagnose beschreibt, wie er liest und schreibt, nicht wer er ist; und sie verändert sich, wenn wir gezielt üben.",
+      "targetSentenceInformell": "Die Diagnose beschreibt, wie er liest und schreibt, nicht wer er ist; und sie ändert sich, wenn wir gezielt üben.",
+      "category": "PRAGMATIK_ENTSTIGMATISIERUNG",
+      "contextBrief": "Eine Diagnose einordnen, ohne sie zu bagatellisieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Diagnose",
+          "ipa": "di̯aˈɡnoːzə",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚gno‘, das g wird wie in ‚Gnade‘ gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Warm und klar sprechen; danach Bereich und Person austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_06",
+      "title": "Rahmen vor Inhalt setzen",
+      "targetSentence": "Bevor jemand erzählt, gilt der Rahmen: keine Unterbrechungen, keine Beschimpfungen, und beide bekommen dieselbe Zeit.",
+      "targetSentenceInformell": "Bevor jemand erzählt, gilt der Rahmen: keine Unterbrechungen, keine Beschimpfungen, und beide kriegen dieselbe Zeit.",
+      "category": "REDEMITTEL_MODERATION",
+      "contextBrief": "Eine Moderation mit klaren Regeln eröffnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Unterbrechungen",
+          "ipa": "ʊntɐˈbʁɛçʊŋən",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch nach e ist der helle Ich-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und strukturiert sprechen; danach Regeln austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_07",
+      "title": "Resignation ernst nehmen",
+      "targetSentence": "Dass es sich so anfühlt, als brächte es nichts, nehme ich ernst; und genau deshalb messen wir in acht Wochen nach, statt heute schon das Ergebnis zu kennen.",
+      "targetSentenceInformell": "Dass es sich so anfühlt, als würde es nichts bringen, nehme ich ernst; und genau deshalb messen wir in acht Wochen nach, statt heute schon das Ergebnis zu kennen.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Resignation anerkennen und Hoffnung an einen Prüfpunkt binden.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Resignation",
+          "ipa": "ʁeziɡnaˈtsjoːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ehrlich sprechen; danach Zeitraum und Prüfpunkt austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_edu_08",
+      "title": "Entscheidung in der Konferenz herbeiführen",
+      "targetSentence": "Ich schlage vor, wir stimmen heute über den Versuch ab: einmalige Projektwoche im Frühjahr, Auswertung im Herbst, Fortsetzung nur bei überzeugender Bilanz.",
+      "targetSentenceInformell": "Ich schlage vor, wir stimmen heute über den Versuch ab: einmalige Projektwoche im Frühjahr, Auswertung im Herbst, weiter nur bei überzeugender Bilanz.",
+      "category": "REDEMITTEL_ENTSCHEIDUNG",
+      "contextBrief": "Eine Debatte in eine entscheidbare Form bringen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Auswertung",
+          "ipa": "ˈʔaʊsˌveːɐ̯tʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Zeitraum und Bedingung austauschen.",
+      "tags": [
+        "EDUCATION",
+        "Gesellschaft"
+      ]
     }
   ]
 }
