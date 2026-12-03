@@ -1,6 +1,12 @@
 package com.example.domain.engine
 
 import com.example.data.local.LearningObservationEntity
+import com.example.data.local.DiagnosticSessionLogEntity
+import com.example.data.local.ErrorPatternEntity
+import com.example.data.local.PillarMasteryEntity
+import com.example.domain.model.C1QuizItem
+import com.example.domain.model.C1SkillDomain
+import org.json.JSONObject
 
 /**
  * Lane K (3 Dec 2026, Instinct; owner decision, option a): how much a repeated
@@ -13,12 +19,6 @@ import com.example.data.local.LearningObservationEntity
  * their signal already flows through the mistake ledger and repair queue.
  */
 private const val REPEATED_TEMPLATE_MASTERY_CREDIT = 0.25f
-import com.example.data.local.DiagnosticSessionLogEntity
-import com.example.data.local.ErrorPatternEntity
-import com.example.data.local.PillarMasteryEntity
-import com.example.domain.model.C1QuizItem
-import com.example.domain.model.C1SkillDomain
-import org.json.JSONObject
 
 suspend fun DiagnosticController.recordQuizAnswerImpl(
         item: C1QuizItem,
