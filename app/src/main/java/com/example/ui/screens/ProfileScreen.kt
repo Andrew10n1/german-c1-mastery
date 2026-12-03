@@ -348,6 +348,7 @@ fun ProfileScreen(
                 )
                 DsGlowButton(
                     text = "Lernkontext speichern",
+                    mood = DsMood.SECONDARY,
                     onClick = { onSaveLearnerProfile(learnerProfileDraft) },
                     enabled = learnerProfileDraft != learnerProfile
                 )
@@ -388,6 +389,7 @@ fun ProfileScreen(
                 }
                 DsGlowButton(
                     text = if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern",
+                    mood = DsMood.SECONDARY,
                     onClick = {
                         coroutineScope.launch {
                             geminiKeyBusy = true
@@ -951,19 +953,21 @@ fun ProfileScreen(
                 title = { Text("Alle Lerndaten löschen?") },
                 text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
                 confirmButton = {
-                    TextButton(
+                    com.example.ui.ds.DsButton(
+                        text = "Löschen",
                         onClick = {
                             confirmDeleteData = false
                             onDeleteAllLearnerData()
-                        }
-                    ) {
-                        Text("Löschen")
-                    }
+                        },
+                        tone = com.example.ui.ds.DsButtonTone.Secondary
+                    )
                 },
                 dismissButton = {
-                    TextButton(onClick = { confirmDeleteData = false }) {
-                        Text("Abbrechen")
-                    }
+                    com.example.ui.ds.DsButton(
+                        text = "Abbrechen",
+                        onClick = { confirmDeleteData = false },
+                        tone = com.example.ui.ds.DsButtonTone.Text
+                    )
                 }
             )
         }

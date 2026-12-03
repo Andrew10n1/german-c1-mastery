@@ -344,7 +344,9 @@ fun NativeShadowingCard(
                 )
             },
             confirmButton = {
-                TextButton(
+                com.example.ui.ds.DsButton(
+                    text = "Herunterladen",
+                    tone = com.example.ui.ds.DsButtonTone.Primary,
                     onClick = {
                         showModelDownloadConfirmation = false
                         scope.launch {
@@ -356,10 +358,10 @@ fun NativeShadowingCard(
                             modelDownloading = false
                         }
                     }
-                ) { Text("Herunterladen") }
+                )
             },
             dismissButton = {
-                TextButton(onClick = { showModelDownloadConfirmation = false }) { Text("Abbrechen") }
+                com.example.ui.ds.DsButton(text = "Abbrechen", onClick = { showModelDownloadConfirmation = false }, tone = com.example.ui.ds.DsButtonTone.Text)
             }
         )
     }

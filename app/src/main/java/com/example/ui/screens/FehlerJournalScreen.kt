@@ -96,7 +96,7 @@ fun FehlerJournalScreen(
                     Text(
                         text = journalCategoryLabel(entry.record.category).uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                        color = com.example.ui.ds.PaletteB.AccentVioletLight,
                     )
                     Text(
                         text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",

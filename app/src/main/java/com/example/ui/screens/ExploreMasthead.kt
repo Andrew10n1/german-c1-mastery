@@ -188,7 +188,7 @@ internal fun ExploreTopicStrip(
                     if (on) {
                         Box(
                             modifier = Modifier.fillMaxSize()
-                                .border(2.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
+                                .border(2.dp, com.example.ui.ds.PaletteB.AccentVioletLight, RoundedCornerShape(24.dp))
                         )
                     }
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {

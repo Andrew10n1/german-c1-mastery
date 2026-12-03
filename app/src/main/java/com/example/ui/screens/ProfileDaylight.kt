@@ -69,9 +69,12 @@ internal fun daylightNightPalette(base: com.example.ui.theme.VibePalette): com.e
     borderStroke = com.example.ui.ds.PaletteB.BorderStroke,
     textPrimary = DaylightColors.Ivory,
     textSecondary = DaylightColors.Ivory.copy(alpha = 0.72f),
-    primaryAccent = DaylightColors.Cream,
-    onPrimaryAccent = DaylightColors.Ink,
-    goldAccent = DaylightColors.Cream
+    // 3 Dec 2026 (Instinct, lane L; owner decision 20:30 CET via Main): "Both violet" -
+    // daylight accents are PaletteB violet, not cream. AccentVioletLight keeps AA
+    // contrast on the Night canvas; TextPrimary sits on violet fills.
+    primaryAccent = com.example.ui.ds.PaletteB.AccentVioletLight,
+    onPrimaryAccent = com.example.ui.ds.PaletteB.TextPrimary,
+    goldAccent = com.example.ui.ds.PaletteB.AccentVioletLight
 )
 
 /** Glass surface: soft shadow, Night 38% tint, white diagonal gradient 20% to 5%, 1dp white 28% border. */
@@ -105,10 +108,10 @@ internal fun DaylightNightScope(content: @Composable () -> Unit) {
     )
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme.copy(
-            primary = DaylightColors.Cream, onPrimary = DaylightColors.Ink,
+            primary = com.example.ui.ds.PaletteB.AccentVioletLight, onPrimary = DaylightColors.Ink,
             surface = DaylightColors.Night, onSurface = DaylightColors.Ivory,
             background = DaylightColors.Night, onBackground = DaylightColors.Ivory,
-            secondary = DaylightColors.Cream, onSecondary = DaylightColors.Ink,
+            secondary = com.example.ui.ds.PaletteB.AccentVioletLight, onSecondary = DaylightColors.Ink,
             surfaceVariant = DaylightColors.Night, onSurfaceVariant = DaylightColors.Ivory.copy(alpha = 0.72f),
             outline = Color.White.copy(alpha = 0.28f)
         ),
@@ -310,9 +313,12 @@ internal fun DaylightSectionHeader(
 }
 
 /**
- * Tageslicht primary button: Cream pill, Ink Inter Bold 16sp, 56dp.
- * Drop-in for DsGlowButton in Night screens; [mood] and [icon] are accepted
- * for call-site compatibility and ignored (one accent: Cream).
+ * Tageslicht primary button (owner decision, 3 Dec 2026 20:28 CET, relayed via Main):
+ * variant B won the day-mode A/B - the cream/ink button is retired and the violet/blue
+ * DsCta is the one primary button app-wide, day mode included. [mood] and [icon] are
+ * accepted for call-site compatibility; SECONDARY/NEUTRAL/DANGER render the soft
+ * filled Secondary, everything else the gradient DsCta (same mapping as DsGlowButton).
+ * Exception kept: inside the flat session (Lane J) the primary stays ember on charcoal.
  */
 @Composable
 internal fun DaylightPrimaryButton(
@@ -324,26 +330,16 @@ internal fun DaylightPrimaryButton(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
-    // Lane J (3 Dec 2026 Berlin, Instinct): inside the flat session the primary button is ember on charcoal.
-    val flat = com.example.ui.ds.LocalFlatCards.current
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(RoundedCornerShape(28.dp))
-            .background((if (flat) DaylightColors.Ember else DaylightColors.Cream).copy(alpha = if (enabled) 1f else 0.4f))
-            .then(if (flat) Modifier else Modifier.border(1.dp, DaylightColors.Ink.copy(alpha = 0.25f), RoundedCornerShape(28.dp)))
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            style = androidx.compose.ui.text.TextStyle(
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                fontSize = 16.sp
-            ),
-            color = if (flat) DaylightColors.Charcoal else DaylightColors.Ink
-        )
-    }
+    // 3 Dec 2026 (Instinct, lane L; owner decision 20:30 CET via Main, OVERRIDES the
+    // earlier Lane J flat-session ember primary): the flat session uses the same violet
+    // gradient DsCta as everywhere else - one primary button app-wide, no exceptions.
+    com.example.ui.ds.DsGlowButton(
+        text = text,
+        onClick = onClick,
+        modifier = modifier,
+        mood = mood,
+        icon = icon,
+        enabled = enabled,
+        testTag = testTag
+    )
 }

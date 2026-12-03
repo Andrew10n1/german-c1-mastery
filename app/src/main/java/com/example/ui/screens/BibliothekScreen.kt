@@ -342,12 +342,12 @@ private fun WordEntry(
         ) {
             val wordSourceUrl = word.sourceUrl
             if (!wordSourceUrl.isNullOrBlank()) {
-                TextButton(
+                com.example.ui.ds.DsButton(
+                    text = "Im Text öffnen",
                     onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
-                ) {
-                    Text("Im Text öffnen", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
-                }
+                    tone = com.example.ui.ds.DsButtonTone.Text,
+                    tag = "library_word_${word.id}_source"
+                )
             }
         }
     }

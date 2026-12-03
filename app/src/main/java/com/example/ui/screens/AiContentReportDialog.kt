@@ -144,10 +144,12 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             if (submitted == null) {
-                TextButton(
+                com.example.ui.ds.DsButton(
+                    text = if (saving) "Speichert…" else "Melden",
+                    tone = com.example.ui.ds.DsButtonTone.Primary,
                     enabled = !saving,
                     onClick = {
-                        if (saving) return@TextButton
+                        if (saving) return@DsButton
                         saving = true
                         val report = AiContentReport.create(kind, reason, note.trim())
                         scope.launch {
@@ -165,10 +167,12 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
                             }
                         }
                     }
-                ) { Text(if (saving) "Speichert…" else "Melden") }
+                )
             } else {
                 val report = submitted
-                TextButton(
+                com.example.ui.ds.DsButton(
+                    text = "Teilen",
+                    tone = com.example.ui.ds.DsButtonTone.Secondary,
                     enabled = report != null,
                     onClick = {
                         report?.let {
@@ -180,11 +184,11 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
                             context.startActivity(Intent.createChooser(share, "Meldung teilen"))
                         }
                     }
-                ) { Text("Teilen") }
+                )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(if (submitted == null) "Abbrechen" else "Fertig") }
+            com.example.ui.ds.DsButton(text = if (submitted == null) "Abbrechen" else "Fertig", onClick = onDismiss, tone = com.example.ui.ds.DsButtonTone.Text)
         }
     )
 }

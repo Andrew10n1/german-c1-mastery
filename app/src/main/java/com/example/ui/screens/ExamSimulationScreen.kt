@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.accentFor
@@ -403,7 +405,7 @@ private fun ExamSectionRunner(
                         .height(5.dp)
                         .clip(RoundedCornerShape(3.dp))
                         .background(
-                            if (i <= sectionIndex) com.example.ui.ds.DaylightColors.Cream
+                            if (i <= sectionIndex) com.example.ui.ds.PaletteB.AccentVioletLight
                             else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)
                         )
                 )
@@ -547,10 +549,10 @@ private fun ReadingProbesTask(
                             .fillMaxWidth()
                             .clip(optShape)
                             .background(
-                                if (selected) com.example.ui.ds.DaylightColors.Cream
+                                if (selected) com.example.ui.ds.PaletteB.AccentVioletLight
                                 else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
                             )
-                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
+                            .border(1.dp, if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
                             .clickable { onChoice(item.id, optionIndex) }
                             .padding(horizontal = 14.dp, vertical = DsSpace.md),
                         verticalAlignment = Alignment.CenterVertically
@@ -602,23 +604,29 @@ private fun ListeningGapsTask(
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
+                // 3 Dec 2026 (Instinct, lane L): one bright primary per screen - on the exam
+                // screen that is "Weiter" (exam_next); these card actions stay filled Secondary.
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                     modifier = Modifier.padding(top = DsSpace.sm)
                 ) {
-                    DsGlowButton(
+                    DsButton(
                         text = when {
                             audio.isLoading -> "Beitrag wird vorbereitet …"
                             audio.isPlaying -> "Stopp"
                             else -> "Beitrag abspielen"
                         },
+                        tone = DsButtonTone.Secondary,
                         onClick = { audio.speakMissionTranscript(transcript, task.id) },
-                        enabled = !audio.isLoading || audio.isPlaying
+                        enabled = !audio.isLoading || audio.isPlaying,
+                        modifier = Modifier.weight(1f)
                     )
-                    DsGlowButton(
+                    DsButton(
                         text = if (showTranscript) "Schriftbild ausblenden" else "Schriftbild zeigen",
+                        tone = DsButtonTone.Secondary,
                         onClick = { showTranscript = !showTranscript },
-                        enabled = true
+                        enabled = true,
+                        modifier = Modifier.weight(1f)
                     )
                 }
                 audio.errorMessage?.let { msg ->
@@ -706,14 +714,14 @@ private fun WritingExamTask(
             }
         )
         if (onRequestFeedback != null) {
-            DsGlowButton(
+            DsButton(
                 text = if (feedback == null) "Bewerten lassen" else "Neu bewerten",
+                tone = DsButtonTone.Secondary,
                 onClick = {
                     onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) }
                 },
-                mood = DsMood.SECONDARY,
                 enabled = draft.split(Regex("\\s+")).count { it.isNotBlank() } >= 40,
-                testTag = "exam_writing_evaluate"
+                tag = "exam_writing_evaluate"
             )
         }
         feedback?.let { fb ->

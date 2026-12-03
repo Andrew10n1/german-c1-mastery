@@ -328,11 +328,14 @@ fun CoachDebriefScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 10.dp, bottom = 16.dp),
                 contentAlignment = Alignment.Center
             ) {
-                DsGlowButton(
+                // 3 Dec 2026 (Instinct, lane L): one bright primary per screen; when a branch
+                // CTA ("Ja, klingt gut" / "Plan anpassen" / "Feedback senden") is visible it
+                // owns the primary slot, so the docked nav action stays filled Secondary.
+                DsButton(
                     text = "Weiter",
+                    tone = DsButtonTone.Secondary,
                     onClick = onClose,
-                    mood = DsMood.PRIMARY,
-                    testTag = "debrief_continue",
+                    tag = "debrief_continue",
                     modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
                 )
             }

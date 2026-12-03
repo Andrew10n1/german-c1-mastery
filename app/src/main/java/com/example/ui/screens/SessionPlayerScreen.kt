@@ -450,7 +450,7 @@ fun SessionPlayerScreen(
                             )
                             com.example.ui.ds.DsButton(
                                 text = if (session.showHint) "Tipp aus" else "Tipp",
-                                tone = if (session.showHint) com.example.ui.ds.DsButtonTone.Primary else com.example.ui.ds.DsButtonTone.Text,
+                                tone = if (session.showHint) com.example.ui.ds.DsButtonTone.Secondary else com.example.ui.ds.DsButtonTone.Text,
                                 tag = "session_hint",
                                 // S-01: bump the revision so the hint card recomposes.
                                 onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
