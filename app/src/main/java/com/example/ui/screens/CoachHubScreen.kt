@@ -163,13 +163,12 @@ fun CoachHubScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
-                            DsGhostAction(background = androidx.compose.ui.graphics.com.example.ui.ds.PaletteB.ElevatedSurface, text = "Debrief öffnen", onClick = onOpenDebrief)
+                            DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Debrief öffnen", onClick = onOpenDebrief)
                         }
                     }
                 }
-                DsGhostAction(background = androidx.compose.ui.graphics.com.example.ui.ds.PaletteB.ElevatedSurface, 
+                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
                     text = "KI-Training öffnen",
-                    icon = com.example.ui.icons.AppIcon.ADAPTATION,
                     testTag = "coach_ai_training_btn",
                     onClick = onOpenAiTraining
                 )
@@ -276,7 +275,7 @@ fun CoachHubScreen(
                             }
                         }
                     }
-                    DsGhostAction(background = androidx.compose.ui.graphics.com.example.ui.ds.PaletteB.ElevatedSurface, text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
+                    DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
                 }
                 // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
                 // seven questions, each with the evidence behind the claim.
@@ -433,9 +432,8 @@ fun CoachHubScreen(
 
         // Bug-scan fix E-P1-2 (29 Nov 2026): the placement quiz was registered
         // but reachable from nowhere in the app — this row opens it.
-        DsGhostAction(background = androidx.compose.ui.graphics.com.example.ui.ds.PaletteB.ElevatedSurface, 
+        DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
             text = "Einstufungstest starten",
-            icon = com.example.ui.icons.AppIcon.QUIZ,
             onClick = onOpenPlacement,
             testTag = "coach_placement_btn"
         )
