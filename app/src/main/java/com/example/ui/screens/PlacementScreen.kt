@@ -97,7 +97,7 @@ internal fun PlacementResultScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                pillar.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+                                pillar.pillar.titleDe,
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                                 color = palette.textPrimary
