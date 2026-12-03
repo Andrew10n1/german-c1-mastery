@@ -61,6 +61,7 @@ fun UnitVisualLearningExperience(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
+    val ivory = com.example.ui.ds.daylightIvoryCardPalette(palette)
     val steps = remember(deck) {
         val validOrder = deck.motionSpec.revealOrder.filter { it in deck.steps.indices }.distinct()
         (validOrder + deck.steps.indices.filterNot { it in validOrder }).map { deck.steps[it] }
@@ -81,21 +82,20 @@ fun UnitVisualLearningExperience(
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-            color = palette.cardSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
+            shape = RoundedCornerShape(ivory.visualStyle.cardRadiusDp.dp),
+            color = ivory.cardSurface,
+            border = BorderStroke(1.dp, ivory.borderStroke)
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = when (stage) { 0 -> "Idee"; 1 -> "Vergleich"; else -> "Abruf" },
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
+                    color = ivory.textPrimary
                 )
-                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                Text(deck.modelTitle, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = ivory.textPrimary)
                 if (stage == 0) {
-                    Text(deck.visualHook, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
                     if (steps.isNotEmpty()) {
-                        Text("Idee ${stepIndex.coerceIn(0, steps.lastIndex) + 1} von ${steps.size}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        Text("Idee ${stepIndex.coerceIn(0, steps.lastIndex) + 1} von ${steps.size}", style = MaterialTheme.typography.bodySmall, color = ivory.textSecondary)
                     }
                 }
             }
@@ -112,15 +112,17 @@ fun UnitVisualLearningExperience(
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
-                    ConceptVisual(
-                        diagramType = deck.diagramType,
-                        modelTitle = step.title,
-                        visualHook = step.caption,
-                        nodes = step.nodes,
-                        highlightIndex = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex },
-                        motionSpec = deck.motionSpec,
-                        accent = accent
-                    )
+                    androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides ivory) {
+                        ConceptVisual(
+                            diagramType = deck.diagramType,
+                            modelTitle = step.title,
+                            visualHook = step.caption,
+                            nodes = step.nodes,
+                            highlightIndex = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex },
+                            motionSpec = deck.motionSpec,
+                            accent = com.example.ui.ds.DaylightColors.Ember
+                        )
+                    }
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { stepIndex = safeIndex - 1; onPageChanged() },

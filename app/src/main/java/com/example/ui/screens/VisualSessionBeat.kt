@@ -608,31 +608,15 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotListeningEpisodeCard(episode: ListeningEpisodeInfo?, playableEpisode: PodcastEpisodeItem?) {
             DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
-                Text("SCHRITT 3/6 · HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                Text("HÖREN · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                 if (episode != null) {
                     Text(episode.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                    // Difficulty + speech-type provenance: authentic broadcast speech vs
-                    // learner-adapted material, and optional warm-ups outside the C1 path.
-                    Text(
-                        buildString {
-                            append("Schwierigkeit: ${episode.difficulty}")
-                            if (episode.optionalWarmup) append(" · optionaler Warm-up (zählt nicht zur C1-Pflicht)")
-                            append(" · Sprechweise: ${episode.speechType}")
-                            append(" · Quelle: ${episode.sourceLabel ?: hostOf(episode.url)}")
-                        },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (episode.optionalWarmup) palette.textSecondary else pillarColor
-                    )
                     Text("Aufgabe: ${episode.task}", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    // One short source line. Whether the audio plays in the app is visible from the player itself.
                     Text(
-                        if (playableEpisode != null) {
-                            "In-App-Wiedergabe; verfügbare Transkripte sind antippbar und fehlende lassen sich gegebenenfalls lokal erstellen. "
-                        } else if (episode.audioUrl != null) {
-                            "Direktes Episoden-Audio ist vorhanden, aber der In-App-Player ist hier nicht verfügbar. "
-                        } else {
-                            "Kein verifiziertes direktes Episoden-Audio; Quellseite (${hostOf(episode.url)}). "
-                        } + if (episode.review == "metadata_only") "Von uns bisher nur die Seite geprüft, nicht den Inhalt." else "Inhalt von uns per Transkript geprüft.",
-                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
+                        "Quelle: ${episode.sourceLabel ?: hostOf(episode.url)}" + if (episode.optionalWarmup) " · Warm-up, optional" else "",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
                     )
                     DsGhostAction(text = "Quellseite öffnen", onClick = { uriHandler.openUri(episode.url) })
                 } else {

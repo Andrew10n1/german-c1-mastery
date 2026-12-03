@@ -231,3 +231,26 @@ fun DaylightProgressRing(
         }
     }
 }
+
+
+/**
+ * Palette for an ivory paper card on a Night page (Lane J, 3 Dec 2026 Berlin, Instinct): ink text,
+ * cream tiles, ink as the action colour. No red: the "wrong" colour is ink, state is shown by text.
+ */
+fun daylightIvoryCardPalette(base: com.example.ui.theme.VibePalette): com.example.ui.theme.VibePalette = base.copy(
+    isDark = false,
+    cardSurface = DaylightColors.Ivory,
+    elevatedSurface = DaylightColors.Cream,
+    imprintStageSurface = DaylightColors.Cream,
+    imprintStageText = DaylightColors.Ink,
+    imprintStageSubtext = DaylightColors.Ink.copy(alpha = 0.72f),
+    borderStroke = DaylightColors.Ink.copy(alpha = 0.16f),
+    primaryAccent = DaylightColors.Ink,
+    onPrimaryAccent = DaylightColors.Ivory,
+    secondaryAccent = DaylightColors.Ink.copy(alpha = 0.8f),
+    tertiaryAccent = DaylightColors.Ember,
+    goldAccent = DaylightColors.Ember,
+    warningRed = DaylightColors.Ink,
+    textPrimary = DaylightColors.Ink,
+    textSecondary = DaylightColors.Ink.copy(alpha = 0.72f)
+)
