@@ -296,3 +296,20 @@ green full-suite run on the branch tip has NOT been obtained yet.
   (replacement triples, weak ids gone, marker text),
   RegisterLeiterScreenTest +1 (note visible in both modes).
 - UNCOMPILED locally; CI proof pending.
+
+### Test isolation fix: ErrorJournalStoreTest DataStore lifecycle (3 Dec 2026, Instinct)
+
+- Root cause of the Lane K merge run 47050947922 shard-2 failures (7 tests:
+  ErrorJournalStoreTest "record persists across store instances" +
+  DiktatScreenTest x6 Compose-never-idle as fork-mate starvation): the test
+  leaked DataStore instances. Releasing a DataStore file is asynchronous;
+  the roundtrip test cancelled the first scope but did not join it, and the
+  shared newStore helper never cancelled anything. Order-dependent, so it
+  passed on main/shard 1 and broke when K's tests re-sorted the shards.
+  This also explains the earlier one-off flakes in WortSichtungenScreenTest,
+  ReviewForecastScreenTest and RegisterLeiterScreenTest (same fork
+  collateral; those screens and DiktatScreen use no DataStore at all -
+  verified by grep, they take plain parameters).
+- Fix: every test store gets its own SupervisorJob scope, tearDown
+  cancelAndJoins all of them, and the roundtrip test cancelAndJoins the
+  first scope before reopening the file.
