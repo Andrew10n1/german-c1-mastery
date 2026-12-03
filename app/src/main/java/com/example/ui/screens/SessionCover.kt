@@ -99,19 +99,20 @@ fun SessionCover(
     val photo = photos[kotlin.math.abs(beat.targetPillar.name.hashCode()) % photos.size]
     val parts = totalBeats.coerceAtLeast(1)
 
-    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.DaylightColors.Night)) {
-        com.example.ui.ds.DaylightPhoto(
-            imageRes = photo,
-            focusY = 0.5f,
-            wash = listOf(0f to Color(0xFF3A2660), 0.5f to Color(0xFFC2506A), 1f to Color(0xFFFFA064)),
-            scrim = listOf(
-                0f to Color(0xFF14081E).copy(alpha = 0.55f),
-                0.35f to Color(0xFF14081E).copy(alpha = 0.35f),
-                0.7f to Color(0xFF08040A).copy(alpha = 0.88f),
-                1f to Color(0xFF08040A).copy(alpha = 0.97f)
-            ),
-            modifier = Modifier.fillMaxSize()
-        )
+    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.DaylightColors.Charcoal)) {
+        // Lane J (3 Dec 2026 Berlin, Instinct): no photo, no wash. A drawn rising-path line on charcoal, ember only.
+        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width; val h = size.height
+            val ember = com.example.ui.ds.DaylightColors.Ember
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(-w * 0.05f, h * 0.36f)
+                cubicTo(w * 0.25f, h * 0.36f, w * 0.30f, h * 0.12f, w * 0.55f, h * 0.14f)
+                cubicTo(w * 0.80f, h * 0.16f, w * 0.85f, h * 0.30f, w * 1.05f, h * 0.10f)
+            }
+            drawPath(path, ember.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            drawCircle(ember, radius = 9.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * 0.55f, h * 0.14f))
+            drawCircle(ember.copy(alpha = 0.18f), radius = 26.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * 0.55f, h * 0.14f))
+        }
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
@@ -172,7 +173,7 @@ fun SessionCover(
                             modifier = Modifier
                                 .size(if (current) 12.dp else 8.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(if (current) Color(0xFFF1C987) else ivory.copy(alpha = 0.35f))
+                                .background(if (current) com.example.ui.ds.DaylightColors.Ember else ivory.copy(alpha = 0.35f))
                         )
                         Spacer(Modifier.width(if (current) 14.dp else 16.dp))
                         Text(
@@ -201,15 +202,15 @@ fun SessionCover(
                     .fillMaxWidth()
                     .height(56.dp)
                     .clip(RoundedCornerShape(28.dp))
-                    .background(com.example.ui.ds.DaylightColors.Cream)
+                    .background(com.example.ui.ds.DaylightColors.Ember)
                     .clickable(role = Role.Button, onClick = onBegin)
                     .testTag("session_cover_begin"),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = "Beginnen", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink)
+                Text(text = "Beginnen", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Charcoal)
                 Spacer(Modifier.width(8.dp))
-                Text(text = "→", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink)
+                Text(text = "→", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Charcoal)
             }
         }
     }

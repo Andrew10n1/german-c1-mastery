@@ -850,6 +850,8 @@ internal fun renderVisualLessonBeat(
                 )
             }
             if (episode != null && playableEpisode != null && audioController != null) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides com.example.ui.ds.daylightIvoryCardPalette(LocalVibePalette.current)) {
+                androidx.compose.material3.MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = com.example.ui.ds.DaylightColors.Ember)) {
                 PodcastPlayerCard(
                     mission = MediaImmersionMission(
                         id = "lesson_${episode.unitId}",
@@ -890,6 +892,8 @@ internal fun renderVisualLessonBeat(
                     },
                     onFreeResponse = onListeningFreeResponse
                 )
+                }
+                }
             }
             DaylightPrimaryButton(text = "Weiter zum Video", onClick = { advanceTo(3) }, mood = pillarMood(beat.targetPillar))
         }

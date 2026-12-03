@@ -443,7 +443,7 @@ fun SessionPlayerScreen(
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
                                     .testTag("session_pause"),
-                                background = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
+                                background = androidx.compose.ui.graphics.Color.Transparent
                             )
                             DsGhostAction(
                                 text = if (session.showHint) "Tipp aus" else "Tipp",
@@ -454,8 +454,8 @@ fun SessionPlayerScreen(
                                     .heightIn(min = 48.dp)
                                     .testTag("session_hint"),
                                 // 2 Dec 2026, Instinct (lane A): visible state change, brass wash while the hint is open.
-                                background = if (session.showHint) androidx.compose.ui.graphics.Color(0xFFF1C987).copy(alpha = 0.30f)
-                                else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
+                                background = if (session.showHint) com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.30f)
+                                else androidx.compose.ui.graphics.Color.Transparent
                             )
                             // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
                             // or when the step changes. Skip never records evidence (unchanged).
@@ -481,7 +481,7 @@ fun SessionPlayerScreen(
                                     .heightIn(min = 48.dp)
                                     .testTag("session_skip"),
                                 background = if (skipArmed) androidx.compose.ui.graphics.Color(0xFFFF9A5C).copy(alpha = 0.30f)
-                                else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
+                                else androidx.compose.ui.graphics.Color.Transparent
                             )
                         }
                         // Item 5: the anchor's audio as the focal visual — the
@@ -569,6 +569,7 @@ fun SessionPlayerScreen(
                                             }
                                     ) {
                                         DaylightNightScope {
+                                        androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {
                                         Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(
@@ -622,6 +623,7 @@ fun SessionPlayerScreen(
                                             onExitToHome = onExitToHome,
                                             onOpenLessonArticle = onOpenLessonArticle
                                         )
+                                        }
                                         }
                                         }
                                         }

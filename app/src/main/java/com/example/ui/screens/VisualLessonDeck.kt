@@ -273,14 +273,36 @@ private fun SeeStage(
         )
         grammarVisual()
     } else {
-        ConceptVisual(
-            diagramType = slide.diagramType,
-            formulaBefore = slide.formulaBefore,
-            formulaAfter = slide.formulaAfter,
-            highlightRule = slide.highlightRule
+        // Lane J (3 Dec 2026 Berlin, Instinct): the drawing IS the step. Big drawn diagram, one caption line.
+        val archetype = when (slide.diagramType) {
+            com.example.domain.model.VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+            com.example.domain.model.VisualDiagramType.TEKAMOLO_PIPELINE -> com.example.domain.model.MentalDiagramArchetype.PIPELINE
+            com.example.domain.model.VisualDiagramType.KONJUNKTIV_SPECTRUM -> com.example.domain.model.MentalDiagramArchetype.SPECTRUM
+            com.example.domain.model.VisualDiagramType.SENTENCE_BRACKET_ARCH -> com.example.domain.model.MentalDiagramArchetype.BRACKET
+            com.example.domain.model.VisualDiagramType.MODAL_PARTICLE_MATRIX -> com.example.domain.model.MentalDiagramArchetype.MATRIX_2X2
+            com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK -> com.example.domain.model.MentalDiagramArchetype.BRIDGE
+            com.example.domain.model.VisualDiagramType.PARTICIPLE_UNPACK_TREE,
+            com.example.domain.model.VisualDiagramType.ARGUMENT_PYRAMID -> com.example.domain.model.MentalDiagramArchetype.FUNNEL
+            com.example.domain.model.VisualDiagramType.CONCESSION_CONTRAST -> com.example.domain.model.MentalDiagramArchetype.SCALE
+        }
+        com.example.ui.components.ConceptDrawing(
+            diagramType = archetype,
+            nodeCount = 3,
+            highlightIndex = 1,
+            accent = com.example.ui.ds.DaylightColors.Ember,
+            ink = com.example.ui.ds.DaylightColors.Ivory,
+            height = 300.dp
+        )
+        Text(
+            slide.highlightRule,
+            style = MaterialTheme.typography.bodyLarge,
+            color = palette.textSecondary,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
     }
-    Text(slide.subheadline, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
