@@ -171,7 +171,7 @@ fun VisualSessionBeat(
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
     onAssessVocabulary: (C1VocabCard, String, String, (Result<com.example.domain.model.AdaptiveProductionAssessment>) -> Unit) -> Unit = { _, _, _, done ->
-        done(Result.failure(IllegalStateException("Bewertung ist hier nicht verfügbar.")))
+        done(Result.failure(IllegalStateException("Hier ist gerade keine Bewertung möglich. Mach mit dem nächsten Schritt weiter.")))
     },
     onRecordRepoStep: (String, String) -> Unit,
     pilotInitialStage: Int? = null,

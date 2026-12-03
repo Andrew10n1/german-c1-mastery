@@ -18,6 +18,10 @@ import com.example.domain.engine.CoachPlanItem
 import com.example.domain.engine.CoachPlanKind
 import com.example.domain.model.C1SkillDomain
 import com.example.ui.AdaptiveProductionEvalUiState
+import com.example.ui.AuthenticAssessmentUiState
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
+import com.example.domain.model.C1Pillar
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.theme.GermanC1Theme
@@ -144,6 +148,35 @@ class LaneADebriefTallShotTest : RealContentBase() {
         }
         settle()
         shot("lane_a_debrief_tall")
+    }
+
+    // Calm error wording proof (3 Dec 2026, Instinct): the session response card in its
+    // Error state with the reworded copy (says what to do, no "fehlgeschlagen").
+    // Lives in this class so no new test class reshuffles the CI shards.
+    @Test
+    fun calmErrorWordingSessionCard() {
+        val beat = DailySessionBeat(
+            "b1", 0, DailyBeatType.SPONTANEOUS_SPEAKING, "b1", "Test", 5, C1Pillar.RHETORIK,
+            authenticLessonId = "lesson", authenticLessonStageId = "stage_1", authenticLessonStageOrdinal = 1
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    AuthenticStageResponseCard(
+                        beat = beat,
+                        assessmentState = AuthenticAssessmentUiState.Error(
+                            "stage_1",
+                            "Hier ist gerade keine Bewertung möglich. Mach mit dem nächsten Schritt weiter."
+                        ),
+                        pillarColor = LocalVibePalette.current.canvasBg,
+                        onSubmit = {},
+                        onAdvance = {}
+                    )
+                }
+            }
+        }
+        settle()
+        shot("lane_a_error_wording_card")
     }
 
     // Lane A personalisation proof (3 Dec 2026, Instinct): the debrief built by

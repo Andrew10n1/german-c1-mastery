@@ -59,8 +59,8 @@ class PodcastLocalAsrRepository(context: Context) {
                 val sha = MessageDigest.getInstance("SHA-256")
                 temp.inputStream().use { input -> val buffer = ByteArray(8192); while (true) { val n = input.read(buffer); if (n < 0) break; sha.update(buffer, 0, n) } }
                 val actual = sha.digest().joinToString("") { "%02x".format(it) }
-                require(actual == MODEL_SHA256) { "Modellprüfung fehlgeschlagen; Download verworfen" }
-                require(temp.renameTo(model)) { "Modell konnte nicht installiert werden" }
+                require(actual == MODEL_SHA256) { "Das Modell ist nicht vollständig angekommen. Lade es bitte noch einmal herunter." }
+                require(temp.renameTo(model)) { "Das Modell wurde nicht gespeichert. Prüf den Speicherplatz und lade es erneut herunter." }
                 File(root, "model.sha256").writeText(MODEL_SHA256)
             } finally { temp.delete() }
         }
@@ -111,7 +111,7 @@ class PodcastLocalAsrRepository(context: Context) {
                     .toFloat()
                     .coerceIn(0f, 1f)
                 val result = recognizer.transcribe(chunk.samples, timeoutMs = 300_000)
-                require(result.isSuccess) { result.error ?: "Whisper-Transkription fehlgeschlagen" }
+                require(result.isSuccess) { result.error ?: "Das Transkript ist gerade nicht fertig geworden. Starte es gleich noch einmal." }
                 recognizedText = recognizedText || result.text.isNotBlank()
                 segments += offsetTranscriptionSegments(result.segments, chunk.startSample)
                 current.value = LocalAsrStatus("TRANSCRIBING", episode.audioUrl, progress = progress)

@@ -1330,7 +1330,7 @@ fun PodcastPlayerCard(
                                     }
                                 }
                                 "FAILED" -> Text(
-                                    text = asrStatus.errorDe ?: "Transkript konnte nicht erstellt werden.",
+                                    text = asrStatus.errorDe ?: "Das Transkript ist gerade nicht fertig geworden. Starte es gleich noch einmal.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = palette.accentFor(DsMood.DANGER)
                                 )
@@ -1374,7 +1374,7 @@ fun PodcastPlayerCard(
                                 Text(
                                     text = when {
                                         asrStatus.phase == "FAILED" && forThisEpisode ->
-                                            "Whisper-Transkription fehlgeschlagen."
+                                            "Das Transkript ist gerade nicht fertig geworden. Starte es gleich noch einmal."
                                         asrStatus.phase == "CANCELLED" && forThisEpisode ->
                                             "Transkription abgebrochen; du kannst sie erneut starten."
                                         else ->

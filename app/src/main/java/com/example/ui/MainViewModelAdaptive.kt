@@ -33,7 +33,7 @@ internal fun MainViewModel.evaluateAdaptiveProductionResponseImpl(
                 adaptiveProductionEvalRequestId++
                 _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Error(
                     prompt.promptId,
-                    "Die adaptive Aufgabe ist nicht mehr verfügbar."
+                    "Diese Aufgabe ist nicht mehr aktuell. Mach mit dem nächsten Schritt weiter."
                 )
                 return
             }
