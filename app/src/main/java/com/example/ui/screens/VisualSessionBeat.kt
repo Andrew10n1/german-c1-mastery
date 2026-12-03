@@ -398,7 +398,12 @@ fun VisualSessionBeat(
             val authenticStagePassed =
                 (authenticAssessmentState as? AuthenticAssessmentUiState.Success)
                     ?.takeIf { it.stageId == beat.authenticLessonStageId } != null
-            if (beat.authenticLessonStageId == null || authenticStagePassed) {
+            // 3 Dec 2026, Instinct (lane A): a curriculum-module lesson beat is rendered by
+            // VisualLessonDeck, which owns its primary "Weiter" / "Lektion abschließen" and
+            // completes the beat via onFinished. The generic bottom pill duplicated it.
+            val deckOwnsContinue = beat.beatType == VisualBeatType.VISUAL_LESSON &&
+                beat.offersCurriculumModule && beat.repoUnit?.unit == null
+            if (!deckOwnsContinue && (beat.authenticLessonStageId == null || authenticStagePassed)) {
                 VisualBeatBottomAction(
                     beat = beat,
                     pillarColor = pillarColor,

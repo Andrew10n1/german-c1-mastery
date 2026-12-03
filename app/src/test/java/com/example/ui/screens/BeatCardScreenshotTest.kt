@@ -1231,7 +1231,11 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 }
                 assertTrue("$label body content composed but never placed (zero bounds, ${candidates.size} candidates, last matches=$probed)", placed)
                 // Pinned control: Weiter must stay displayed under the bounded host.
-                if (beat.authenticLessonStageId == null) {
+                // 3 Dec 2026, Instinct (lane A): deck lesson beats own their continue button
+                // (VisualLessonDeck); the generic pinned pill is intentionally absent there.
+                val deckBeat = beat.beatType == VisualBeatType.VISUAL_LESSON &&
+                    beat.offersCurriculumModule && beat.repoUnit?.unit == null
+                if (beat.authenticLessonStageId == null && !deckBeat) {
                     val weiter = compose.onAllNodesWithText("Weiter zum nächsten Schritt", substring = true)
                     weiter.fetchSemanticsNodes().isNotEmpty().also { found ->
                         assertTrue("$label missing pinned continue action", found)
