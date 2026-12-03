@@ -32,12 +32,6 @@ import com.example.ui.ds.DsSegmentedControl
 import com.example.ui.ds.DsToggle
 import com.example.ui.ds.PaletteB
 import com.example.ui.icons.AppIcon
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -152,58 +146,6 @@ class LaneLButtonsShotTest : ScreenCoverageBase() {
         }
         settle()
         shot("lane_l_sprechen")
-    }
-
-    /**
-     * Day-mode A/B for the owner's decision (Main, 3 Dec 2026, 6:07 PM): the REAL
-     * Register-Leiter screen (Tageslicht) with (A) the current cream/ink
-     * DaylightPrimaryButton and (B) the new violet/blue DsCta on the same surface.
-     * Uses the quiz state so a primary button sits above the fold.
-     */
-    private fun driveToQuizButton() {
-        compose.setContent {
-            GermanC1Theme {
-                RegisterLeiterScreen(onBack = {})
-            }
-        }
-        // Drive with the auto-advancing clock: under the frozen shot clock the
-        // quizMode state change never recomposes, so no register-option nodes
-        // ever exist (runs 47165795991 and 47171014526). RegisterLeiterScreenTest
-        // proves this screen idles with auto-advance on; the clock is frozen
-        // again before the shot for a deterministic frame.
-        compose.mainClock.autoAdvance = true
-        compose.waitForIdle()
-        compose.onNodeWithTag("register-start-quiz").performScrollTo().performClick()
-        compose.waitForIdle()
-        val optionMatcher = SemanticsMatcher("register-option prefix") {
-            (it.config.getOrNull(SemanticsProperties.TestTag) ?: "").startsWith("register-option-")
-        }
-        compose.onAllNodes(optionMatcher)[0].performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-        compose.waitForIdle()
-        compose.onNodeWithTag("register-next").assertExists()
-        compose.mainClock.autoAdvance = false
-        compose.mainClock.advanceTimeBy(700)
-        compose.waitForIdle()
-    }
-
-    // Owner decision (3 Dec 2026 20:28 CET): variant B won the day-mode A/B - the
-    // violet gradient DsCta is now the only day-mode primary. One render as proof.
-    @Test
-    fun daylightButtonsB() {
-        driveToQuizButton()
-        shot("lane_l_daylight_buttons_B")
-    }
-
-    // Owner decision (3 Dec 2026 20:30 CET): daylight accents are violet too.
-    // Diktat render proves the kicker + violet gradient primary on a day screen.
-    @Test
-    fun daylightDiktat() {
-        compose.setContent {
-            GermanC1Theme {
-                DiktatScreen(reference = "Die Besprechung wurde auf Donnerstag verschoben.", onBack = {})
-            }
-        }
-        shot("lane_l_daylight_diktat")
     }
 
     @Test

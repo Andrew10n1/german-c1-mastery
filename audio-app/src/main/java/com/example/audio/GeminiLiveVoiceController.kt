@@ -56,6 +56,12 @@ private const val INPUT_SAMPLE_RATE = 16_000
 private const val OUTPUT_SAMPLE_RATE = 24_000
 private const val MAX_USER_PCM_BYTES = 16_000 * 2 * 14 // max 14s buffer per utterance
 
+/**
+ * A field persona from Lane O's bank (3 Dec 2026, Instinct, Lane M): replaces the built-in persona's
+ * prompt, speaker label and prompt id for one conversation; voice stays the base persona's.
+ */
+data class FieldPersona(val id: String, val badgeDe: String, val roleDe: String, val systemPromptDe: String)
+
 enum class LiveRoleplayPersona(
     val id: String,
     val badgeDe: String,
@@ -150,6 +156,20 @@ class GeminiLiveVoiceController(
     var activePersona by mutableStateOf(LiveRoleplayPersona.MERCEDES_RD)
         private set
 
+    /** When set, this field persona drives the conversation instead of [activePersona]'s text. */
+    var activeFieldPersona by mutableStateOf<FieldPersona?>(null)
+        private set
+
+    fun selectFieldPersona(persona: FieldPersona) {
+        if (connectionState == LiveConnectionState.LIVE || connectionState == LiveConnectionState.CONNECTING) {
+            stopSession()
+        }
+        activeFieldPersona = persona
+        errorMessage = null
+    }
+
+    private val effectivePersonaId: String get() = activeFieldPersona?.id ?: activePersona.id
+
     var isUserSpeaking by mutableStateOf(false)
         private set
 
@@ -232,6 +252,7 @@ class GeminiLiveVoiceController(
             stopSession()
         }
         activePersona = persona
+        activeFieldPersona = null
         errorMessage = null
     }
 
@@ -343,7 +364,7 @@ class GeminiLiveVoiceController(
                 }
 
                 val scenarioContext = buildString {
-                    appendLine(persona.systemPromptDe)
+                    appendLine(activeFieldPersona?.systemPromptDe ?: persona.systemPromptDe)
                     if (!customContextPrompt.isNullOrBlank()) {
                         appendLine("Aktuelle Übungssituation: $customContextPrompt")
                     }
@@ -364,7 +385,7 @@ class GeminiLiveVoiceController(
                 launch(Dispatchers.IO) {
                     runCatching {
                         session.send(
-                            "Starte jetzt die Situation auf Deutsch: ${customContextPrompt ?: persona.scenarioHookDe}",
+                            "Starte jetzt die Situation auf Deutsch: ${customContextPrompt ?: activeFieldPersona?.let { "Eröffne das Gespräch in deiner Rolle: ${it.roleDe}." } ?: persona.scenarioHookDe}",
                             turnComplete = true
                         )
                     }.onFailure { err ->
@@ -557,7 +578,7 @@ class GeminiLiveVoiceController(
                                 conversationTurns.add(
                                     LiveTranscriptTurn(
                                         isUser = false,
-                                        speakerLabel = persona.speakerName,
+                                        speakerLabel = activeFieldPersona?.badgeDe ?: persona.speakerName,
                                         textDe = finalPartner
                                     )
                                 )
@@ -632,7 +653,7 @@ class GeminiLiveVoiceController(
             try {
                 diagnosticController.recordSpeakingRecording(
                     recordingId = recordingId,
-                    promptId = activePersona.id,
+                    promptId = effectivePersonaId,
                     taskType = "LIVE_ROLEPLAY",
                     audioUri = savedRecordingUri,
                     transcript = transcript,
@@ -683,7 +704,7 @@ class GeminiLiveVoiceController(
                                 diagnosticController.recordLearningObservation(
                                     observationId = observationId,
                                     taskType = "PHONEME_PRONUNCIATION",
-                                    itemVersion = "phoneme-alignment-v1-${activePersona.id}",
+                                    itemVersion = "phoneme-alignment-v1-${effectivePersonaId}",
                                     pillar = null,
                                     scorePercent = cloudRes.overallPronunciationPercent,
                                     dimensionsJson = org.json.JSONObject(cloudRes.categoryScores).toString(),
@@ -721,13 +742,13 @@ class GeminiLiveVoiceController(
                                         cloudRes.alignmentEvents.isNotEmpty()
                                     ) null
                                         else "No model-estimated phoneme segments.",
-                                    promptId = activePersona.id,
+                                    promptId = effectivePersonaId,
                                     recordingUri = savedRecordingUri,
                                     skillDomain = C1SkillDomain.SPEAKING
                                 )
                                 diagnosticController.recordSpeakingRecording(
                                     recordingId = recordingId,
-                                    promptId = activePersona.id,
+                                    promptId = effectivePersonaId,
                                     taskType = "LIVE_ROLEPLAY",
                                     audioUri = savedRecordingUri,
                                     transcript = transcript,
@@ -742,7 +763,7 @@ class GeminiLiveVoiceController(
                         diagnosticController.recordLearningObservation(
                             observationId = observationId,
                             taskType = "PHONEME_PRONUNCIATION",
-                            itemVersion = "phoneme-alignment-v1-${activePersona.id}",
+                            itemVersion = "phoneme-alignment-v1-${effectivePersonaId}",
                             pillar = null,
                             scorePercent = null,
                             dimensionsJson = "{}",
@@ -758,13 +779,13 @@ class GeminiLiveVoiceController(
                             confidence = 0f,
                             isValid = false,
                             validityReason = failure.localizedMessage ?: "Audio evaluation failed.",
-                            promptId = activePersona.id,
+                            promptId = effectivePersonaId,
                             recordingUri = savedRecordingUri,
                             skillDomain = C1SkillDomain.SPEAKING
                         )
                         diagnosticController.recordSpeakingRecording(
                             recordingId = recordingId,
-                            promptId = activePersona.id,
+                            promptId = effectivePersonaId,
                             taskType = "LIVE_ROLEPLAY",
                             audioUri = savedRecordingUri,
                             transcript = transcript,
