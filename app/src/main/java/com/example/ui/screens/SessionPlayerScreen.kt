@@ -369,6 +369,17 @@ fun SessionPlayerScreen(
                     // non-observable controller after the check.
                     val activeBeat = session.activeBeat
                     if (session.isStintCompleted) {
+                        // 3 Dec 2026, Instinct (lane A): the stint end opens the combined debrief screen
+                        // once, as soon as the coach debrief exists. Back returns to this card, which keeps
+                        // its buttons; it does not re-open (saved flag).
+                        var debriefAutoOpened by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                        val debriefReady = postSessionAdaptation?.coachDebrief != null
+                        LaunchedEffect(debriefReady) {
+                            if (debriefReady && !debriefAutoOpened) {
+                                debriefAutoOpened = true
+                                onOpenCoachDebrief()
+                            }
+                        }
                         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
                             StintCompletedCard(
                                 completedCount = session.completedCount,
