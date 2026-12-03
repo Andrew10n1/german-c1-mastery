@@ -115,6 +115,14 @@ fun RegisterLeiterScreen(
                 testTag = "register-start-quiz",
             )
         }
+        // Audit fix (3 Dec 2026, Instinct): the ladder content is marked as
+        // machine-reviewed so nobody reads it as an editor-curated source.
+        Text(
+            text = RegisterLadder.CONTENT_REVIEW_NOTE,
+            style = MaterialTheme.typography.bodySmall,
+            color = DaylightColors.Ivory.copy(alpha = 0.55f),
+            modifier = Modifier.testTag("register-review-note"),
+        )
     }
 }
 

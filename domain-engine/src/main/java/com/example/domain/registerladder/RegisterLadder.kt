@@ -40,6 +40,13 @@ data class RegisterQuizItem(
 
 object RegisterLadder {
 
+    /**
+     * Visible provenance marker (audit fix, 3 Dec 2026, Instinct): this set is
+     * machine-authored and machine-reviewed, not editor-reviewed. The screen
+     * shows this line so nobody mistakes the ladders for a curated source.
+     */
+    const val CONTENT_REVIEW_NOTE = "Inhalt maschinell erstellt und geprüft (Instinct), 3. Dez 2026."
+
     /** Authored starter set: everyday C1 concepts with real register spread. */
     val entries: List<RegisterLadderEntry> = listOf(
         RegisterLadderEntry(
@@ -51,12 +58,12 @@ object RegisterLadder {
             note = "\"Hinschmeißen\" klingt impulsiv; im Gespräch mit dem Chef \"kündigen\", im Brief die formale Variante.",
         ),
         RegisterLadderEntry(
-            id = "sagen",
-            concept = "to say / state",
-            colloquial = "meinen",
-            neutral = "sagen",
-            formal = "äußern",
-            note = "\"Meinen\" trägt oft Meinung, \"äußern\" gehört in offizielle Kontexte.",
+            id = "bekommen",
+            concept = "to get / receive",
+            colloquial = "kriegen",
+            neutral = "bekommen",
+            formal = "erhalten",
+            note = "\"Kriegen\" ist Alltagston; \"erhalten\" steht in Bescheiden und Geschäftsbriefen.",
         ),
         RegisterLadderEntry(
             id = "anfangen",
@@ -99,12 +106,12 @@ object RegisterLadder {
             note = "\"Kohle\" nur unter Freunden; in Anträgen heißt es \"finanzielle Mittel\".",
         ),
         RegisterLadderEntry(
-            id = "problem",
-            concept = "problem",
-            colloquial = "Ärger",
-            neutral = "Problem",
-            formal = "Problematik",
-            note = "\"Ärger\" meint meist Konflikt mit jemandem; \"Problematik\" klingt analytisch.",
+            id = "essen",
+            concept = "to eat",
+            colloquial = "futtern",
+            neutral = "essen",
+            formal = "speisen",
+            note = "\"Futtern\" ist derb-herzhaft; \"speisen\" klingt gehoben, etwa in Einladungen.",
         ),
         RegisterLadderEntry(
             id = "verstehen",
@@ -115,12 +122,12 @@ object RegisterLadder {
             note = "\"Kapieren\" ist salopp; \"nachvollziehen\" betont begründetes Verstehen.",
         ),
         RegisterLadderEntry(
-            id = "treffen",
-            concept = "to meet",
-            colloquial = "sich treffen",
-            neutral = "sich treffen mit",
-            formal = "zusammenkommen",
-            note = "Umgangssprachlich und neutral nah beieinander; \"zusammenkommen\" steht in Einladungen und Protokollen.",
+            id = "sterben",
+            concept = "to die",
+            colloquial = "abkratzen",
+            neutral = "sterben",
+            formal = "versterben",
+            note = "\"Abkratzen\" ist zynisch-salopp; \"versterben\" wählen Behörden und Traueranzeigen.",
         ),
         RegisterLadderEntry(
             id = "gut",

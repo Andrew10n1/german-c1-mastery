@@ -64,12 +64,43 @@ class RegisterLadderTest {
     }
 
     @Test
-    fun `most starter entries span the full register spread`() {
+    fun `every starter entry spans the full register spread`() {
+        // Audit fix (3 Dec 2026, Instinct): the weak ladders (aerger/problem,
+        // meinen/sagen, sich treffen) were replaced by full-spread ones.
         val full = RegisterLadder.fullSpreadEntries()
-        assertTrue(full.size >= RegisterLadder.entries.size - 1)
-        // The one known near-overlap: "treffen" shares its colloquial and neutral rungs.
-        val overlapping = RegisterLadder.entries - full.toSet()
-        overlapping.forEach { assertNotEquals(it.colloquial, it.formal) }
+        assertEquals(RegisterLadder.entries.size, full.size)
+        RegisterLadder.entries.forEach {
+            assertNotEquals(it.colloquial, it.neutral)
+            assertNotEquals(it.colloquial, it.formal)
+            assertNotEquals(it.neutral, it.formal)
+        }
+    }
+
+    @Test
+    fun `replaced ladders are strong register triples`() {
+        val bekommen = RegisterLadder.byId("bekommen")!!
+        assertEquals("kriegen", bekommen.colloquial)
+        assertEquals("bekommen", bekommen.neutral)
+        assertEquals("erhalten", bekommen.formal)
+        val essen = RegisterLadder.byId("essen")!!
+        assertEquals("futtern", essen.colloquial)
+        assertEquals("speisen", essen.formal)
+        val sterben = RegisterLadder.byId("sterben")!!
+        assertEquals("abkratzen", sterben.colloquial)
+        assertEquals("versterben", sterben.formal)
+    }
+
+    @Test
+    fun `weak ladders are gone`() {
+        assertNull(RegisterLadder.byId("sagen"))
+        assertNull(RegisterLadder.byId("problem"))
+        assertNull(RegisterLadder.byId("treffen"))
+    }
+
+    @Test
+    fun `content carries a machine-reviewed marker`() {
+        assertTrue(RegisterLadder.CONTENT_REVIEW_NOTE.contains("maschinell"))
+        assertTrue(RegisterLadder.CONTENT_REVIEW_NOTE.contains("2026"))
     }
 
     @Test

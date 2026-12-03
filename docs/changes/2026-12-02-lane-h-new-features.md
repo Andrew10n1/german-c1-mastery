@@ -279,3 +279,20 @@ green full-suite run on the branch tip has NOT been obtained yet.
   capacity carried), ReviewForecastScreenTest +2/-updated (start button shows
   and invokes callback, hidden on quiet week, overload text names capacity).
 - UNCOMPILED locally; CI proof pending.
+
+### Audit fix chunk 17: Register-Leiter weak ladders + machine-reviewed marker (3 Dec 2026, Instinct)
+
+- Audit item 6:
+  - Weak ladders replaced with strong full-spread triples: meinen/sagen ->
+    kriegen/bekommen/erhalten; Ärger/Problem -> futtern/essen/speisen;
+    sich treffen (colloquial = neutral) -> abkratzen/sterben/versterben.
+    Entry count stays 12, so quiz flow and paged browsing are unchanged.
+  - Machine-reviewed marker: RegisterLadder.CONTENT_REVIEW_NOTE ("Inhalt
+    maschinell erstellt und geprüft (Instinct), 3. Dez 2026.") is rendered at
+    the bottom of the screen in both browse and quiz mode
+    (testTag register-review-note).
+- No other-lane file edits.
+- Tests: RegisterLadderTest updated (all entries now full spread) +3
+  (replacement triples, weak ids gone, marker text),
+  RegisterLeiterScreenTest +1 (note visible in both modes).
+- UNCOMPILED locally; CI proof pending.

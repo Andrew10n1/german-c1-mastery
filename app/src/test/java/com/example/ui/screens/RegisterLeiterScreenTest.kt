@@ -70,4 +70,17 @@ class RegisterLeiterScreenTest {
         compose.onNodeWithTag("register-option-hinschmeißen").performClick()
         compose.onNodeWithText("Passend wäre: das Arbeitsverhältnis beenden").assertExists()
     }
+
+    @Test
+    fun machineReviewNoteIsVisibleInBrowseAndQuiz() {
+        compose.setContent {
+            GermanC1Theme {
+                RegisterLeiterScreen(onBack = {})
+            }
+        }
+        compose.onNodeWithTag("register-review-note").performScrollTo().assertExists()
+        compose.onNodeWithText("maschinell", substring = true).assertExists()
+        compose.onNodeWithTag("register-start-quiz").performScrollTo().performClick()
+        compose.onNodeWithTag("register-review-note").performScrollTo().assertExists()
+    }
 }
