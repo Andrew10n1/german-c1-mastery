@@ -152,9 +152,9 @@ class ExamStageHeroTest {
             }
         }
 
-        // Merge of PR #8 (2 Dec 2026): the no-lead action is now
-        // "Geschichte entdecken".
-        compose.onNodeWithText("Geschichte entdecken").assertExists()
+        // 3 Dec 2026 empty-queue redesign (owner decision): the no-lead
+        // action is now "Jetzt entdecken" on the new empty hero.
+        compose.onNodeWithText("Jetzt entdecken").assertExists()
         compose.onNodeWithText("DANACH").assertDoesNotExist()
         compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle {

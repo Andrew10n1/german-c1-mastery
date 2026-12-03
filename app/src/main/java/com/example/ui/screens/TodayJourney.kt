@@ -24,7 +24,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
@@ -61,9 +60,7 @@ import com.example.ui.theme.LocalVibePalette
  * Experience direction §01 (29 Nov 2026): TODAY assembles one experience,
  * not a list — the cover story in type plus exactly one next step (the
  * session start; rows 02/03 are that one session's own beats, not
- * separate tasks). Fux greets beside the focus line (mascot lane, merged
- * here — he only appears when there is real focus data) and keeps the
- * empty queue company; he adds no copy. The focus line itself arrives as
+ * separate tasks). The focus line itself arrives as
  * a parameter from CoachHomeScreen, which strips any synthesised estimate
  * ("Schätzung N %") before passing it in — this file renders it verbatim
  * and contains no percentage of its own.
@@ -136,14 +133,21 @@ internal fun TodayRoute(
                     color = palette.goldAccent
                 )
             }
-            // Fux keeps the empty queue company — he adds no new copy;
-            // the headline + Entdecken are the one honest next step.
-            // (Mascot lane, merged 29 Nov 2026, experience direction §01.)
-            MascotTyping(showTerminal = false, compact = true)
+            // 3 Dec 2026 (owner decision): no mascot anywhere — the empty
+            // queue stands on its own: headline + Entdecken are the one
+            // honest next step.
             Text(
                 text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary
+            )
+            // 3 Dec 2026 (owner decision): one calm line under the headline,
+            // du-form, no character, no card — it replaces nothing and adds
+            // no second action.
+            Text(
+                text = "Such dir aus, womit du heute beginnst.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
             )
             DsGhostAction(
                 text = "Entdecken",

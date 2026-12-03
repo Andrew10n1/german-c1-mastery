@@ -99,7 +99,6 @@ import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.GrammarVisualChoice
 import com.example.ui.components.visuallearning.KonnektorenArgumentMap
 import com.example.ui.components.visuallearning.ListeningSupportCard
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
 import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WritingAnnotatedDraft
@@ -336,12 +335,6 @@ internal fun renderVisualProductionBeat(
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textSecondary
                         )
-                        // Session companion (29 Nov 2026): Fux types while
-                        // the evaluation runs — the wait has a face, not just
-                        // lines. Under reduced motion he sits still and the
-                        // code shows in full at once; the label and the
-                        // skeletons below are unchanged.
-                        MascotTyping()
                         DsSkeletonLine(widthFraction = 0.85f)
                         DsSkeletonLine(widthFraction = 0.6f)
                         DsSkeletonLine(widthFraction = 0.4f)

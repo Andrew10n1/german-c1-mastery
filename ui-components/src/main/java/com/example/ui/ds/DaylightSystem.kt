@@ -370,8 +370,9 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),
-                    softWrap = false,
-                    color = if (i == 0) Color(0xFFFFD9A8) else Color.White.copy(alpha = 0.85f)
+                    // 3 Dec 2026 (owner decision): the next-step label is violet everywhere,
+                    // no gold left on the arc (was FFD9A8).
+                    color = if (i == 0) PaletteB.AccentVioletLight else Color.White.copy(alpha = 0.85f)
                 )
             }
         }
