@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.accentFor
@@ -602,23 +604,29 @@ private fun ListeningGapsTask(
                 color = palette.textSecondary
             )
             if (transcript.isNotEmpty()) {
+                // 3 Dec 2026 (Instinct, lane L): one bright primary per screen - on the exam
+                // screen that is "Weiter" (exam_next); these card actions stay filled Secondary.
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                     modifier = Modifier.padding(top = DsSpace.sm)
                 ) {
-                    DsGlowButton(
+                    DsButton(
                         text = when {
                             audio.isLoading -> "Beitrag wird vorbereitet …"
                             audio.isPlaying -> "Stopp"
                             else -> "Beitrag abspielen"
                         },
+                        tone = DsButtonTone.Secondary,
                         onClick = { audio.speakMissionTranscript(transcript, task.id) },
-                        enabled = !audio.isLoading || audio.isPlaying
+                        enabled = !audio.isLoading || audio.isPlaying,
+                        modifier = Modifier.weight(1f)
                     )
-                    DsGlowButton(
+                    DsButton(
                         text = if (showTranscript) "Schriftbild ausblenden" else "Schriftbild zeigen",
+                        tone = DsButtonTone.Secondary,
                         onClick = { showTranscript = !showTranscript },
-                        enabled = true
+                        enabled = true,
+                        modifier = Modifier.weight(1f)
                     )
                 }
                 audio.errorMessage?.let { msg ->
@@ -706,12 +714,12 @@ private fun WritingExamTask(
             }
         )
         if (onRequestFeedback != null) {
-            DsGlowButton(
+            DsButton(
                 text = if (feedback == null) "Bewerten lassen" else "Neu bewerten",
+                tone = DsButtonTone.Secondary,
                 onClick = {
                     onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) }
                 },
-                mood = DsMood.SECONDARY,
                 enabled = draft.split(Regex("\\s+")).count { it.isNotBlank() } >= 40,
                 testTag = "exam_writing_evaluate"
             )

@@ -62,11 +62,15 @@ fun DsChip(
         modifier
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .tactilePressScale(interactionSource = interaction)
-            .then(if (selected && enabled) Modifier.dsPrimaryGlow(shape, elevation = 8.dp) else Modifier)
-            .clip(shape)
+                        .clip(shape)
             .background(
                 when {
-                    selected && enabled -> dsPrimaryBrush(pressed)
+                    selected && enabled -> androidx.compose.ui.graphics.Brush.linearGradient(
+                        listOf(
+                            lerp(PaletteB.ElevatedSurface, PaletteB.AccentViolet, if (pressed) 0.38f else 0.30f),
+                            lerp(PaletteB.ElevatedSurface, PaletteB.AccentBlue, if (pressed) 0.38f else 0.30f)
+                        )
+                    )
                     !enabled -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(PaletteB.CardSurface, PaletteB.CardSurface))
                     pressed -> androidx.compose.ui.graphics.Brush.linearGradient(
                         listOf(
@@ -77,7 +81,7 @@ fun DsChip(
                     else -> androidx.compose.ui.graphics.Brush.linearGradient(listOf(PaletteB.ElevatedSurface, PaletteB.ElevatedSurface))
                 }
             )
-            .then(if (!selected) Modifier.border(1.dp, PaletteB.BorderStroke, shape) else Modifier)
+            .border(1.dp, if (selected && enabled) PaletteB.AccentVioletLight else PaletteB.BorderStroke, shape)
             .clickable(enabled = enabled, role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .heightIn(min = DsButtonDefaults.ChipHeight)
             .padding(horizontal = 18.dp, vertical = 10.dp),

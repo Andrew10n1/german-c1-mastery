@@ -348,6 +348,7 @@ fun ProfileScreen(
                 )
                 DsGlowButton(
                     text = "Lernkontext speichern",
+                    mood = DsMood.SECONDARY,
                     onClick = { onSaveLearnerProfile(learnerProfileDraft) },
                     enabled = learnerProfileDraft != learnerProfile
                 )
@@ -388,6 +389,7 @@ fun ProfileScreen(
                 }
                 DsGlowButton(
                     text = if (geminiKeyBusy) "Bitte warten ..." else "API-Key speichern",
+                    mood = DsMood.SECONDARY,
                     onClick = {
                         coroutineScope.launch {
                             geminiKeyBusy = true

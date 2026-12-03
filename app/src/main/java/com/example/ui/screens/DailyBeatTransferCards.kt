@@ -462,6 +462,8 @@ internal fun StintCompletedCard(
             DsGlowButton(
                 text = "Zurück zur Übersicht",
                 onClick = onBackToHome,
+                // One primary per screen: the debrief card owns it while it offers a debrief.
+                mood = if (adaptationSummary?.coachDebrief != null) DsMood.SECONDARY else DsMood.PRIMARY,
                 icon = AppIcon.CHEVRON_LEFT,
                 testTag = "finish_session_to_home_btn"
             )

@@ -775,7 +775,21 @@ fun DsGlowButton(
     // violet/blue gradient, soft lavender glow, press dim + scale, real disabled state -
     // shared with the whole DsButton family. [mood] stays accepted for existing callers;
     // every mood now renders the one primary treatment (one loudest element per screen).
-    DsCta(text = text, onClick = onClick, modifier = modifier, tag = testTag, leadingIcon = icon, enabled = enabled)
+    // Hierarchy audit (3 Dec 2026, Instinct, user decision 19:25): one bright primary per screen.
+    // SECONDARY / NEUTRAL / DANGER moods render the soft filled Secondary, never a second gradient.
+    if (mood == DsMood.SECONDARY || mood == DsMood.NEUTRAL || mood == DsMood.DANGER) {
+        DsButton(
+            text = text,
+            onClick = onClick,
+            modifier = modifier.fillMaxWidth(),
+            tone = DsButtonTone.Secondary,
+            tag = testTag,
+            leadingIcon = icon?.let { ic -> { ThemeIcon(icon = ic, size = 18.dp, tint = PaletteB.TextPrimary) } },
+            enabled = enabled
+        )
+    } else {
+        DsCta(text = text, onClick = onClick, modifier = modifier, tag = testTag, leadingIcon = icon, enabled = enabled)
+    }
 }
 
 /**
