@@ -503,7 +503,7 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
                         ExploreScreen(
                             state = exploreUiState,
@@ -1255,7 +1255,7 @@ fun GermanC1AppRoot(
                         arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
                     ) { backStack ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
-                        val storyInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val storyInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         com.example.ui.screens.PublisherSourceStoryRoute(
                             interestTopics = storyInterests,
                             resourceId = backStack.arguments?.getString("resourceId").orEmpty(),

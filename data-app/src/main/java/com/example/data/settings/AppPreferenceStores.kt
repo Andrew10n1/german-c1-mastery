@@ -86,6 +86,7 @@ object ContentPrefs {
     val ACCENT_STYLE = stringPreferencesKey("accent_style")
     val THEME_ICON_ENABLED = booleanPreferencesKey("theme_icon_enabled")
     val INTEREST_TOPICS = stringSetPreferencesKey("interest_topics")
+    val FACHGEBIETE = stringSetPreferencesKey("fachgebiete")
     val LEARNER_PROFILE = stringPreferencesKey("learner_profile")
     val FEEDBACK_INTENSITY = stringPreferencesKey("feedback_intensity")
     val SPEAKING_INTENSITY = stringPreferencesKey("speaking_intensity")
