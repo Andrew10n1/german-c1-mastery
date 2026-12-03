@@ -310,6 +310,16 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
         val k = maxWidth.value / 390f
         Canvas(modifier = Modifier.matchParentSize()) {
             val s = size.width / 390f
+            // Lane N (3 Dec 2026): the arc was sinking into the cover photo.
+            // A soft Palette B scrim sits behind it; the course, nodes and
+            // labels all read brighter.
+            drawRect(
+                brush = Brush.radialGradient(
+                    listOf(PaletteB.BgBase.copy(alpha = 0.62f), Color.Transparent),
+                    center = Offset(195f * s, 96f * s),
+                    radius = 300f * s
+                )
+            )
             val dash = PathEffect.dashPathEffect(floatArrayOf(2f * s, 6f * s))
             val course = Path().apply {
                 moveTo(24f * s, 190f * s)
@@ -317,14 +327,14 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             }
             drawPath(
                 course,
-                Color.White.copy(alpha = 0.45f),
+                Color.White.copy(alpha = 0.7f),
                 style = Stroke(width = 1.5f * s, cap = StrokeCap.Round, pathEffect = dash)
             )
             val lit = Path().apply {
                 moveTo(24f * s, 190f * s)
                 quadraticTo(70f * s, 70f * s, 112f * s, 56f * s)
             }
-            drawPath(lit, Color(0xFFE9EAFF), style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
+            drawPath(lit, PaletteB.TextSecondary, style = Stroke(width = 2.5f * s, cap = StrokeCap.Round))
             val sun = Offset(112f * s, 56f * s)
             drawCircle(
                 brush = Brush.radialGradient(
@@ -341,8 +351,19 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             val nodes = listOf(Offset(195f * s, 30f * s), Offset(278f * s, 56f * s), Offset(336f * s, 120f * s))
             nodes.forEachIndexed { i, o ->
                 val isLit = i + 2 <= litSteps
-                if (isLit) drawCircle(Color(0xFFE9EAFF), radius = 5f * s, center = o)
-                else drawCircle(Color.White, radius = 5f * s, center = o, style = Stroke(width = 1.5f * s))
+                if (isLit) {
+                    // Lane N: a lit node carries the lavender halo, clearly lit.
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            listOf(PaletteB.GlowLavender.copy(alpha = 0.55f), Color.Transparent),
+                            center = o, radius = 18f * s
+                        ),
+                        radius = 18f * s, center = o
+                    )
+                    drawCircle(PaletteB.GlowLavender, radius = 7f * s, center = o)
+                } else {
+                    drawCircle(Color.White, radius = 7f * s, center = o, style = Stroke(width = 2f * s))
+                }
             }
         }
         val points = listOf(
@@ -361,11 +382,11 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 Text(
                     text = label,
                     style = DaylightLabel.copy(
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),
-                    color = if (i == 0) PaletteB.GlowLavender else Color.White.copy(alpha = 0.85f) // lane N (3 Dec 2026): lavender, no amber
+                    color = if (i == 0) PaletteB.GlowLavender else PaletteB.TextPrimary // lane N (3 Dec 2026): lavender, no amber
                 )
             }
         }
