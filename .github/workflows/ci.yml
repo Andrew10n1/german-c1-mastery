@@ -429,9 +429,6 @@ jobs:
       - name: "Single-fork suspect run (no retry wrapper: one attempt)"
         run: |
           ./gradlew -PskipWhisperClone -PmaxTestForks=1 "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache :app:testDebugUnitTest \
-            --tests com.example.ErrorJournalStoreTest \
-            --tests com.example.ExampleRobolectricTest \
-            --tests com.example.MainActivityNavigationTest \
             --tests com.example.audio.SpeechPipelineE2eTest \
             --tests com.example.data.local.AppDatabaseMigration25To26Test \
             --tests com.example.ui.screens.ArticleSectionHeadingTest \
