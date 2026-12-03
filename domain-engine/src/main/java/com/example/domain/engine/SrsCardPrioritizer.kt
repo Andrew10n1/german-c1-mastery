@@ -7,6 +7,9 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
 import kotlin.math.roundToInt
 
+/** Sessions shorter than this (minutes) use short-session ordering when a floor is set. */
+const val SHORT_SESSION_MINUTES = 15
+
 data class SrsCardProjection(
     val orderedSrs: List<PrioritizedSrsCard>,
     val dueCount: Int,
@@ -24,7 +27,14 @@ fun prioritizeSrsCards(
     unresolvedMistakes: List<MistakeLedgerEntity>,
     // 3 Dec 2026, Instinct: the due-cliff follows the learner's target retention
     // (was hardcoded 0.90 — a learner targeting 0.85 saw no change in due cards).
-    targetRetention: Float = 0.90f
+    targetRetention: Float = 0.90f,
+    // Short-session mode (SHSVL candidate spec, 3 Dec 2026, Instinct; model-only,
+    // weak-to-medium evidence, OFF unless shortSessionRecallFloor is set): when the
+    // planned session is under [SHORT_SESSION_MINUTES], scheduled cards rank by
+    // recall probability (easiest wins first) and cards below the floor defer to
+    // the end. New-card introductions keep their middle tier.
+    plannedSessionMinutes: Int? = null,
+    shortSessionRecallFloor: Float? = null
 ): SrsCardProjection {
         val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
         val srsMap = srsStates.associateBy { it.cardId }
@@ -61,7 +71,12 @@ fun prioritizeSrsCards(
             // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
             // exact-48 tie would have kept a new card ahead by list order.
             val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= retentionCliff)
+            val shortSession = shortSessionRecallFloor != null &&
+                plannedSessionMinutes != null && plannedSessionMinutes < SHORT_SESSION_MINUTES
             val priority = when {
+                shortSession && st != null && retrievability < shortSessionRecallFloor!! ->
+                    -1000f + retrievabilityPct
+                shortSession && st != null -> 2000f + retrievabilityPct
                 scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
                 st == null -> 38f + freqBoost + collocationBoost
                 else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost

@@ -18,7 +18,15 @@ import java.util.UUID
 /** How the install schedules reviews: which engine, and the learner's target retention. */
 data class SrsSchedulingConfig(
     val useFsrs: Boolean = false,
-    val targetRetention: Float = 0.90f
+    val targetRetention: Float = 0.90f,
+    /**
+     * Short-session recall floor (3 Dec 2026, Instinct; SHSVL candidate spec,
+     * model-only, weak-to-medium evidence): for sessions under 15 minutes, rank
+     * scheduled cards by recall probability and defer cards below this recall
+     * floor to the end. NULL = OFF (default). The SHSVL lane is sweeping floors
+     * above 0.6 next — do not hard-code a value until that sweep lands.
+     */
+    val shortSessionRecallFloor: Float? = null
 )
 
 object VocabularySrsRollout {

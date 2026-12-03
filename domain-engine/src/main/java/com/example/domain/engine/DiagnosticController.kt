@@ -935,7 +935,9 @@ class DiagnosticController(
             vocabularyRanker = vocabularyRanker,
             learningObservations = learningObservations,
             unresolvedMistakes = unresolvedMistakes,
-            targetRetention = srsSchedulingConfigProvider().targetRetention
+            targetRetention = srsSchedulingConfigProvider().targetRetention,
+            plannedSessionMinutes = config.dailyGoalMinutes,
+            shortSessionRecallFloor = srsSchedulingConfigProvider().shortSessionRecallFloor
         )
         val orderedSrs = srsProjection.orderedSrs
         val dueCount = srsProjection.dueCount

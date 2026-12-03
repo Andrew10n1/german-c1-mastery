@@ -1,0 +1,132 @@
+package com.example
+
+import com.example.data.local.SrsCardStateEntity
+import com.example.domain.engine.PillarDiagnosticSnapshot
+import com.example.domain.engine.PillarStatusTag
+import com.example.domain.engine.SHORT_SESSION_MINUTES
+import com.example.domain.engine.prioritizeSrsCards
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1VocabCard
+import com.example.domain.model.VisualDiagramType
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Short-session recall floor (3 Dec 2026, Instinct; SHSVL candidate spec,
+ * model-only, weak-to-medium evidence): sessions under 15 minutes rank scheduled
+ * cards by recall probability and defer cards below the floor to the end.
+ * The floor is a parameter and defaults OFF until the SHSVL sweep lands.
+ */
+class ShortSessionRecallFloorTest {
+
+    private val now = 1_800_000_000_000L
+    private val day = 86_400_000L
+
+    private fun card(id: String) = C1VocabCard(
+        id = id,
+        pillar = C1Pillar.NOMEN_VERB,
+        expression = "Ausdruck $id",
+        grammarTag = "Nomen-Verb",
+        register = "formell",
+        meaningEn = "expression $id",
+        exampleDe = "Beispielsatz für $id.",
+        trapWarning = "",
+        visualHint = "",
+        diagramType = VisualDiagramType.ARGUMENT_PYRAMID
+    )
+
+    private fun snapshot() = PillarDiagnosticSnapshot(
+        pillar = C1Pillar.NOMEN_VERB,
+        mastery = 55f,
+        confidenceSigma = 12f,
+        targetDifficultyTier = 2,
+        roiScore = 30f,
+        roiSharePercent = 10,
+        isParetoVital20 = false,
+        urgencyScore = 10f,
+        statusTag = PillarStatusTag.DEVELOPING,
+        attemptsCount = 12,
+        accuracyPercent = 70,
+        visualSlidesCompleted = 3,
+        unresolvedMistakesCount = 0,
+        aiSlidesAddedCount = 0
+    )
+
+    /** Due card with high stability, reviewed yesterday: high recall. */
+    private fun highRecallState(cardId: String) = SrsCardStateEntity(
+        cardId = cardId,
+        stabilityDays = 60f,
+        difficulty = 4f,
+        repetitions = 6,
+        lapses = 0,
+        nextReviewAt = now - 60_000L,
+        lastQuality = 4,
+        lastReviewedAt = now - day
+    )
+
+    /** Due card with tiny stability, unreviewed for a month: recall far below 0.6. */
+    private fun lowRecallState(cardId: String) = SrsCardStateEntity(
+        cardId = cardId,
+        stabilityDays = 1f,
+        difficulty = 8f,
+        repetitions = 1,
+        lapses = 2,
+        nextReviewAt = now - 60_000L,
+        lastQuality = 1,
+        lastReviewedAt = now - 30 * day
+    )
+
+    private fun order(
+        minutes: Int?,
+        floor: Float?
+    ): List<String> {
+        val cards = listOf(card("low"), card("new"), card("high"))
+        val states = listOf(lowRecallState("low"), highRecallState("high"))
+        return prioritizeSrsCards(
+            mergedVocab = cards,
+            srsStates = states,
+            snapshots = listOf(snapshot()),
+            now = now,
+            vocabularyRanker = null,
+            learningObservations = emptyList(),
+            unresolvedMistakes = emptyList(),
+            plannedSessionMinutes = minutes,
+            shortSessionRecallFloor = floor
+        ).orderedSrs.map { it.card.id }
+    }
+
+    @Test
+    fun floorDefaultsOffInConfig() {
+        assertNull(com.example.domain.engine.SrsSchedulingConfig().shortSessionRecallFloor)
+    }
+
+    @Test
+    fun noFloorKeepsLegacyOrder() {
+        // Legacy: both due cards outrank the new introduction.
+        val ids = order(minutes = 10, floor = null)
+        assertEquals("new", ids.last())
+    }
+
+    @Test
+    fun longSessionKeepsLegacyOrder() {
+        val ids = order(minutes = SHORT_SESSION_MINUTES, floor = 0.6f)
+        assertEquals("new", ids.last())
+    }
+
+    @Test
+    fun shortSessionDefersBelowFloorCardsToTheEnd() {
+        val ids = order(minutes = 10, floor = 0.6f)
+        assertEquals("high", ids.first())
+        assertEquals("low", ids.last())
+        assertTrue(ids.indexOf("new") < ids.indexOf("low"))
+    }
+
+    @Test
+    fun shortSessionRanksScheduledCardsByRecall() {
+        // Both scheduled cards above the floor: higher recall comes first.
+        val ids = order(minutes = 5, floor = 0.5f)
+        assertEquals("high", ids.first())
+    }
+}
