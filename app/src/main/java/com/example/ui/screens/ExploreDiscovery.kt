@@ -49,9 +49,9 @@ internal fun exploreMinutes(resource: GermanLearningResource): Int? {
 }
 
 internal enum class ExploreDuration(val label: String) {
-    KURZ("Bis 10 Min"),
-    MITTEL("10 bis 20 Min"),
-    LANG("Über 20 Min");
+    KURZ("≤ 10 Min"),
+    MITTEL("10–20 Min"),
+    LANG("> 20 Min");
 
     fun accepts(minutes: Int): Boolean = when (this) {
         KURZ -> minutes <= 10
@@ -176,7 +176,6 @@ internal fun ExploreFilterBlock(
             }
         }
         if (sources.size > 1) {
-            Text("QUELLE", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.7f))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -192,7 +191,6 @@ internal fun ExploreFilterBlock(
                 }
             }
         }
-        Text("SCHWIERIGKEIT UND DAUER", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.7f))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(ExploreDifficulty.entries.toList()) { d ->
                 ExploreFilterChip(
