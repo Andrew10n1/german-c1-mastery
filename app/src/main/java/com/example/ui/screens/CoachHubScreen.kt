@@ -167,8 +167,9 @@ fun CoachHubScreen(
                         }
                     }
                 }
-                DsGhostAction(
+                com.example.ui.ds.DsActionTile(
                     text = "KI-Training öffnen",
+                    icon = com.example.ui.icons.AppIcon.ADAPTATION,
                     testTag = "coach_ai_training_btn",
                     onClick = onOpenAiTraining
                 )
@@ -432,8 +433,9 @@ fun CoachHubScreen(
 
         // Bug-scan fix E-P1-2 (29 Nov 2026): the placement quiz was registered
         // but reachable from nowhere in the app — this row opens it.
-        DsGhostAction(
+        com.example.ui.ds.DsActionTile(
             text = "Einstufungstest starten",
+            icon = com.example.ui.icons.AppIcon.QUIZ,
             onClick = onOpenPlacement,
             testTag = "coach_placement_btn"
         )

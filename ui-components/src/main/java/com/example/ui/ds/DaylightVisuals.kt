@@ -1,6 +1,15 @@
 package com.example.ui.ds
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -191,5 +200,42 @@ fun DaylightRadar(
         drawPath(shape, accent.copy(alpha = 0.22f))
         drawPath(shape, accent, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
         for (i in 0 until n) drawCircle(accent, radius = 3.5.dp.toPx(), center = point(i, values[i].coerceIn(0.04f, 1f)))
+    }
+}
+
+/**
+ * Lane N: a full-width action tile (icon chip, one label, arrow) for navigation rows
+ * that used to be bare text links. Hairline outline, transparent fill, so it sits
+ * directly on the dark canvas.
+ */
+@Composable
+fun DsActionTile(
+    text: String,
+    icon: com.example.ui.icons.AppIcon,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String? = null,
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(shape)
+            .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.16f), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        DsIconChip(icon = icon, mood = DsMood.PRIMARY, size = 36.dp)
+        Text(
+            text = text,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleSmall,
+            color = DaylightColors.Ivory,
+        )
+        Text(text = "→", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ember)
     }
 }
