@@ -69,7 +69,7 @@ import kotlinx.coroutines.withContext
  * curve with slider, real sentences with known words marked; then a fast cloze session
  * (correct answers advance by themselves). Real repo vocabulary only.
  */
-private val Stage = DaylightColors.Night
+private val StageBg = DaylightColors.Night
 private val OnDark = DaylightColors.Ivory
 private val Ember = DaylightColors.Ember
 private val OnEmber = DaylightColors.Ink
@@ -111,7 +111,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
-    Box(modifier.fillMaxSize().background(Stage).statusBarsPadding()) {
+    Box(modifier.fillMaxSize().background(StageBg).statusBarsPadding()) {
         val d = data
         when {
             d == null -> Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center))
