@@ -97,7 +97,8 @@ fun DaylightExerciseCard(
     rowStates: List<ExerciseRowState>,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    cornerRadius: Dp = 22.dp
+    cornerRadius: Dp = 22.dp,
+    answerTagPrefix: String = "daylight_answer_"
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     Column(
@@ -134,7 +135,7 @@ fun DaylightExerciseCard(
                 state = state,
                 skill = skill,
                 onClick = { onSelect(index) },
-                modifier = Modifier.testTag("daylight_answer_$index")
+                modifier = Modifier.testTag("$answerTagPrefix$index")
             )
         }
     }

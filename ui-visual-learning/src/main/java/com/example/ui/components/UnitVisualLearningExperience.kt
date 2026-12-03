@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.model.ContextTrack
 import com.example.domain.model.ContextTransformPair
 import com.example.domain.model.UnitVisualDeck
+import com.example.ui.ds.DaylightExerciseCard
+import com.example.ui.ds.DaylightSkill
+import com.example.ui.ds.ExerciseRowState
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.contentColorOnAccent
 
@@ -84,7 +87,7 @@ fun UnitVisualLearningExperience(
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = when (stage) { 0 -> "1 · IDEE VERSTEHEN"; 1 -> "2 · FORMULIERUNGEN VERGLEICHEN"; else -> "3 · AKTIV ERINNERN" },
+                    text = when (stage) { 0 -> "Idee"; 1 -> "Vergleich"; else -> "Abruf" },
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
                 )
@@ -201,39 +204,40 @@ fun UnitVisualLearningExperience(
             }
             else -> {
                 val check = deck.microCheck
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-                    color = palette.cardSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke)
-                ) {
-                    Column(Modifier.padding(16.dp)) {
-                        InteractiveExercise(
-                            kicker = "OHNE VORLAGE",
-                            prompt = check.prompt,
-                            subtitle = "Ein Übungsabruf, kein benoteter Test.",
-                            options = check.options,
-                            correctIndex = check.correctIndex,
-                            selectedIndex = recallChoice.takeIf { it != -1 },
-                            explanation = check.explanation,
-                            lockAfterSelection = true,
-                            showLetterPrefixes = true,
-                            correctMessagePrefix = "Richtig. ",
-                            wrongMessagePrefix = "Noch nicht ganz. ",
-                            optionTestTagPrefix = "visual_recall_",
-                            onSelect = { index ->
-                                if (recallChoice == -1) {
-                                    recallChoice = index
-                                    onRecallFirstChoice?.invoke(index, index == check.correctIndex)
-                                    if (index == check.correctIndex && !recallRecorded) {
-                                        recallRecorded = true
-                                        onRecallCompleted()
-                                    }
-                                }
-                            },
-                            onRetry = { recallChoice = -1 }
-                        )
-                    }
+                DaylightExerciseCard(
+                    skill = DaylightSkill.LESEN,
+                    kicker = "Abruf",
+                    prompt = check.prompt,
+                    options = check.options,
+                    rowStates = check.options.indices.map { i ->
+                        when {
+                            recallChoice == -1 -> ExerciseRowState.IDLE
+                            i != recallChoice -> ExerciseRowState.IDLE
+                            i == check.correctIndex -> ExerciseRowState.FITS
+                            else -> ExerciseRowState.RETRY
+                        }
+                    },
+                    onSelect = { index ->
+                        if (recallChoice == -1) {
+                            recallChoice = index
+                            onRecallFirstChoice?.invoke(index, index == check.correctIndex)
+                            if (index == check.correctIndex && !recallRecorded) {
+                                recallRecorded = true
+                                onRecallCompleted()
+                            }
+                        } else if (recallChoice != check.correctIndex) {
+                            // A second tap after "Noch einmal" starts the question again.
+                            recallChoice = -1
+                        }
+                    },
+                    answerTagPrefix = "visual_recall_"
+                )
+                if (recallChoice != -1) {
+                    Text(
+                        text = if (recallChoice == check.correctIndex) check.explanation else "Tippe eine Antwort noch einmal an.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary
+                    )
                 }
                 if (recallChoice == check.correctIndex) {
                     LessonSummaryVisual(
@@ -292,37 +296,29 @@ private fun ContextComparison(
     onSpeakLine: (String) -> Unit
 ) {
     val palette = LocalVibePalette.current
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.dp, palette.borderStroke)
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(context.sceneLabel, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-            Text("Welche Formulierung passt besser zur Situation?", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            val phrases = if (targetIndex == 0) listOf(context.c1Phrase, context.avoidPhrase) else listOf(context.avoidPhrase, context.c1Phrase)
-            phrases.forEachIndexed { index, phrase ->
-                val selected = choice == index
-                Surface(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { onChoose(index) }.testTag("visual_comparison_$index"),
-                    shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                    color = palette.elevatedSurface,
-                    border = BorderStroke(if (selected) 2.dp else 1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
-                ) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("VARIANTE ${if (index == 0) "A" else "B"}${if (selected) " · GEWÄHLT" else ""}", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        Text(phrase, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
-                    }
+    val phrases = if (targetIndex == 0) listOf(context.c1Phrase, context.avoidPhrase) else listOf(context.avoidPhrase, context.c1Phrase)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        DaylightExerciseCard(
+            skill = DaylightSkill.SPRECHEN,
+            kicker = context.sceneLabel,
+            prompt = "Welche Formulierung passt besser?",
+            options = phrases,
+            rowStates = phrases.indices.map { i ->
+                when {
+                    choice == -1 || i != choice -> ExerciseRowState.IDLE
+                    i == targetIndex -> ExerciseRowState.FITS
+                    else -> ExerciseRowState.RETRY
                 }
-            }
+            },
+            onSelect = onChoose,
+            answerTagPrefix = "visual_comparison_"
+        )
+        run {
             if (choice != -1) {
                 Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        val targetLabel = if (targetIndex == 0) "A" else "B"
-                        val avoidLabel = if (targetIndex == 0) "B" else "A"
-                        Text(if (choice == targetIndex) "Passend: Variante $targetLabel" else "Vergleiche noch einmal: Variante $targetLabel passt besser", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                        Text("Variante $avoidLabel: ${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
+                        Text(if (choice == targetIndex) "Passt zur Situation" else "Noch einmal: die andere Zeile passt besser", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                        Text("${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
                     }
                 }
                 OutlinedButton(
