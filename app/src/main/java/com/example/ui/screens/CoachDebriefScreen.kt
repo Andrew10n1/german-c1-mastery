@@ -161,7 +161,9 @@ fun CoachDebriefScreen(
             val elapsed = current.elapsedDurationMinutes
             val planned = current.plannedDurationMinutes
             val stats = buildList {
-                if (elapsed != null) add(if (planned != null && planned > 0) "$elapsed/$planned Min" else "$elapsed Min")
+                // Lane O S3 (3 Dec 2026): "17/20 Min" reads as a score; "17 von 20 Min" is
+                // unambiguous - 17 elapsed of 20 planned minutes (binding verified correct).
+                if (elapsed != null) add(if (planned != null && planned > 0) "$elapsed von $planned Min" else "$elapsed Min")
                 if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal Schritte" else "$stepsDone Schritte")
             }.joinToString(" · ")
             if (stats.isNotEmpty()) {
