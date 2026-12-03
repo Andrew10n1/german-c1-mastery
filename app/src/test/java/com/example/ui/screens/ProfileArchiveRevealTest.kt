@@ -72,12 +72,14 @@ class ProfileArchiveRevealTest {
 
         // The archive opens with saved vocabulary. Progress reporting has
         // its own destination; no mascot on this screen (2 Dec 2026, Instinct, lane E).
-        compose.onNodeWithText("Mein Wortschatz").assertExists()
+        // 3 Dec 2026 (Instinct, Andrew): the word list lives in Bibliothek only, not in Profil.
+        compose.onNodeWithText("Mein Wortschatz").assertDoesNotExist()
         compose.onNodeWithTag("mascot_typing").assertDoesNotExist()
         // The collection and the settings start closed: their rows and
         // controls are not composed at all — only the headers show.
         compose.onNodeWithText("Meine Bibliothek").assertExists()
-        compose.onNodeWithText("Geplante Wiederholungen").assertDoesNotExist()
+        // Library rows are open by default now; settings stay closed.
+        compose.onNodeWithText("Geplante Wiederholungen").assertExists()
         compose.onNodeWithText("Einstellungen").assertExists()
         compose.onNodeWithText("Gemini API").assertDoesNotExist()
         compose.onNodeWithText("Dein Stil").assertDoesNotExist()
@@ -98,8 +100,7 @@ class ProfileArchiveRevealTest {
     fun archive_libraryToggleRevealsCollection() {
         setProfile()
 
-        compose.onNodeWithTag("archive_library_toggle")
-            .performScrollTo().performClick()
+        // 3 Dec 2026 (Instinct): the library is open by default now, so the first tap closes it.
         compose.onNodeWithText("Verlauf").assertDoesNotExist()
         compose.onNodeWithText("Meine Notizen").assertDoesNotExist()
         compose.onNodeWithText("Wiederholung").assertExists()
@@ -107,6 +108,10 @@ class ProfileArchiveRevealTest {
         compose.onNodeWithTag("archive_library_toggle")
             .performScrollTo().performClick()
         compose.onNodeWithText("Geplante Wiederholungen").assertDoesNotExist()
+
+        compose.onNodeWithTag("archive_library_toggle")
+            .performScrollTo().performClick()
+        compose.onNodeWithText("Wiederholung").assertExists()
     }
 
     @Test
