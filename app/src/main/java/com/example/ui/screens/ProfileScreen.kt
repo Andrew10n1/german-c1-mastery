@@ -182,7 +182,9 @@ fun ProfileScreen(
     // explicit progress link above opens the canonical report. The
     // collection and settings reveal in order and start closed, so
     // configuration never dominates the screen.
-    var libraryExpanded by remember { mutableStateOf(false) }
+    // Open by default (3 Dec 2026, Instinct, Andrew: Profil's lower half was empty): the two library
+    // rows are real navigation, not text. Settings stay closed (they are form fields).
+    var libraryExpanded by remember { mutableStateOf(true) }
     var settingsExpanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current

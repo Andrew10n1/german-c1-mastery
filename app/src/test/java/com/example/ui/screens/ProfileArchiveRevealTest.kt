@@ -97,8 +97,7 @@ class ProfileArchiveRevealTest {
     fun archive_libraryToggleRevealsCollection() {
         setProfile()
 
-        compose.onNodeWithTag("archive_library_toggle")
-            .performScrollTo().performClick()
+        // 3 Dec 2026 (Instinct): the library is open by default now, so the first tap closes it.
         compose.onNodeWithText("Verlauf").assertDoesNotExist()
         compose.onNodeWithText("Meine Notizen").assertDoesNotExist()
         compose.onNodeWithText("Wiederholung").assertExists()
@@ -106,6 +105,10 @@ class ProfileArchiveRevealTest {
         compose.onNodeWithTag("archive_library_toggle")
             .performScrollTo().performClick()
         compose.onNodeWithText("Geplante Wiederholungen").assertDoesNotExist()
+
+        compose.onNodeWithTag("archive_library_toggle")
+            .performScrollTo().performClick()
+        compose.onNodeWithText("Wiederholung").assertExists()
     }
 
     @Test
