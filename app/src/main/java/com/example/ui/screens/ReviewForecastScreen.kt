@@ -42,6 +42,7 @@ fun ReviewForecastScreen(
 ) {
     LaneHDaylightScreen(
         kicker = "Wiederhol-Prognose",
+        hero = LaneHHero.FORECAST,
         title = "Die nächsten 7 Tage.",
         subtitle = "Fällige Wiederholungen deiner gespeicherten Wörter, bevor die Welle dich trifft.",
         onBack = onBack,

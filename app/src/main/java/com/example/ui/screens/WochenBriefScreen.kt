@@ -23,6 +23,7 @@ fun WochenBriefScreen(
 ) {
     LaneHDaylightScreen(
         kicker = "Wochen-Brief",
+        hero = LaneHHero.BRIEF,
         title = letter.subject,
         subtitle = if (letter.offlineFallback) "Lokal erstellt, ohne KI." else "Von deinem KI-Coach geschrieben.",
         onBack = onBack,
