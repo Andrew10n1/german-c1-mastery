@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onRoot
@@ -32,7 +33,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35], qualifiers = "w390dp-h5000dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun word(
         id: String,
