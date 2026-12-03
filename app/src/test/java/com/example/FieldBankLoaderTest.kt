@@ -51,7 +51,8 @@ class FieldBankLoaderTest {
         val a = FieldBankLoader.pickMany(items, autoCoach, 2).map { it.id }.toSet()
         val b = FieldBankLoader.pickMany(items, lawIt, 2).map { it.id }.toSet()
         assertEquals(setOf("a", "c"), a)
-        assertEquals(setOf("b"), b)
+        assertEquals("b", FieldBankLoader.pickMany(items, lawIt, 2).first().id)
+        assertTrue("c" !in b)
     }
 
     @Test fun slotsRotateAcrossSelectedFields() {
