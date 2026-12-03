@@ -549,7 +549,7 @@ private fun VideoFallbackCover(
             .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
             // No token exists for this warm no-photo gradient (28 Nov 2026,
             // worker A — reviewed, deliberately unchanged).
-            .background(Brush.linearGradient(listOf(Color(0xFF07091C), Color(0xFF0D1028))))
+            .background(Brush.linearGradient(listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgMid)))
     ) {
         when {
             hasCreditedSourceImage -> AsyncImage(
@@ -792,7 +792,7 @@ private fun VideoPosterFrame(
             else -> Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Brush.verticalGradient(listOf(Color(0xFF0D1028), DaylightColors.Night)))
+                    .background(Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgMid, DaylightColors.Night)))
             )
         }
         Box(

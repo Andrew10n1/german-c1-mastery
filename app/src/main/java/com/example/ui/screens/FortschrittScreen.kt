@@ -761,12 +761,12 @@ private fun FortschrittHero(
             saturation = 0.8f,
             contrast = 1.2f,
             brightness = 0.8f,
-            wash = listOf(0f to Color(0xFF0D1028), 1f to Color(0xFF8B5CF6)), // audit 2: no plum (3 Dec 2026, lane I)
+            wash = listOf(0f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.AccentViolet), // audit 2: no plum (3 Dec 2026, lane I)
             scrim = listOf(
-                0f to Color(0xFF07091C).copy(alpha = 0.5f),
-                0.25f to Color(0xFF07091C).copy(alpha = 0.2f),
-                0.8f to Color(0xFF07091C).copy(alpha = 0.95f),
-                1f to Color(0xFF07091C)
+                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.5f),
+                0.25f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.2f),
+                0.8f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.95f),
+                1f to com.example.ui.ds.PaletteB.BgBase
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -821,7 +821,7 @@ private fun FortschrittHero(
                             when {
                                 offset == 0 -> com.example.ui.ds.DaylightColors.Ember
                                 done -> com.example.ui.ds.DaylightColors.Ivory
-                                else -> Color(0xFF1B1E47)
+                                else -> com.example.ui.ds.PaletteB.ElevatedSurface
                             }
                         ),
                     contentAlignment = Alignment.Center
@@ -829,7 +829,7 @@ private fun FortschrittHero(
                     Text(
                         text = letter,
                         style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                        color = if (done || offset == 0) Color(0xFF07091C) else ivory
+                        color = if (done || offset == 0) com.example.ui.ds.PaletteB.BgBase else ivory
                     )
                 }
             }
@@ -837,7 +837,7 @@ private fun FortschrittHero(
         com.example.ui.ds.DsCard(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
             contentPadding = 0.dp,
-            surfaceColors = listOf(Color(0xFF14173A), Color(0xFF14173A))
+            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
@@ -862,7 +862,7 @@ private fun FortschrittHero(
                                 .weight(1f)
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(if (skill in doneToday) skill.color else Color(0xFF2E3366))
+                                .background(if (skill in doneToday) skill.color else com.example.ui.ds.PaletteB.BorderStroke)
                         )
                     }
                 }
@@ -876,7 +876,7 @@ private fun FortschrittHero(
         com.example.ui.ds.DsCard(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
             contentPadding = 0.dp,
-            surfaceColors = listOf(Color(0xFF14173A), Color(0xFF14173A))
+            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
             Column(
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
@@ -909,7 +909,7 @@ private fun FortschrittHero(
                                 .fillMaxWidth()
                                 .height(5.dp)
                                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(Color(0xFF2E3366))
+                                .background(com.example.ui.ds.PaletteB.BorderStroke)
                         ) {
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier

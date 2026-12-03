@@ -80,15 +80,15 @@ fun dimensionLabelDe(id: String): String = when (id) {
  * one identity colour for the collocation area.
  */
 fun pillarAccentColor(pillar: C1Pillar): Color = when (pillar) {
-    C1Pillar.NOMINALISIERUNG -> Color(0xFF8B5CF6)
-    C1Pillar.KONJUNKTIV -> Color(0xFFF2F3FF)
-    C1Pillar.SATZGEFUEGE -> Color(0xFF9D8CFF)
+    C1Pillar.NOMINALISIERUNG -> com.example.ui.ds.PaletteB.AccentViolet
+    C1Pillar.KONJUNKTIV -> com.example.ui.ds.PaletteB.TextPrimary
+    C1Pillar.SATZGEFUEGE -> com.example.ui.ds.PaletteB.AccentVioletLight
     C1Pillar.NOMEN_VERB,
     // D7 (29 Nov 2026): the collocation patterns share NOMEN_VERB's gold.
     C1Pillar.ADJEKTIV_NOMEN,
-    C1Pillar.VERB_ADVERB -> Color(0xFF9D8CFF)
+    C1Pillar.VERB_ADVERB -> com.example.ui.ds.PaletteB.AccentVioletLight
     C1Pillar.MODALPARTIKELN -> Color(0xFF9BA1A5)
-    C1Pillar.RHETORIK -> Color(0xFFE9EAFF)
+    C1Pillar.RHETORIK -> com.example.ui.ds.PaletteB.TextSecondary
 }
 
 @Composable
