@@ -60,7 +60,7 @@ fun DiktatScreen(
         kicker = "Diktat",
         hero = LaneHHero.DIKTAT,
         title = "Schreib, was du hörst.",
-        subtitle = "Satzzeichen zählen nicht; Groß- und Kleinschreibung zählt.",
+        subtitle = "Satzzeichen egal, Schreibweise zählt.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -119,25 +119,13 @@ fun DiktatScreen(
                     )
                 },
             )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Checkbox) { umlautTolerant = !umlautTolerant }
-                    .testTag("diktat-umlaut-toggle"),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (umlautTolerant) "☑" else "☐",
-                    color = DaylightColors.Cream,
-                    modifier = Modifier.padding(end = DsSpace.sm),
-                )
-                Text(
-                    text = "Umlaut-tolerant (ä = a, ß = ss)",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.85f),
-                )
-            }
+            com.example.ui.ds.DsChip(
+                text = "ä = a, ß = ss",
+                selected = umlautTolerant,
+                onClick = { umlautTolerant = !umlautTolerant },
+                modifier = Modifier.heightIn(min = 48.dp),
+                tag = "diktat-umlaut-toggle"
+            )
         }
 
         DaylightPrimaryButton(
