@@ -564,6 +564,7 @@ fun GermanC1AppRoot(
                             onStartListening = { openSubScreen(ROUTE_LISTENING) },
                             onStartReading = { openSubScreen(ROUTE_LESESAAL) },
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
+                            onStartFlashcards = { openSubScreen(ROUTE_FLASHCARDS) },
                             onReviewDue = { openSubScreen(ROUTE_UBEN) },
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
@@ -710,6 +711,10 @@ fun GermanC1AppRoot(
                             },
                             savedVocabularyWords = controlState?.savedVocabularyWords.orEmpty()
                         )
+                    }
+
+                    composable(ROUTE_FLASHCARDS) {
+                        com.example.ui.screens.FlashcardScreen(onBack = { popOrGoHome() })
                     }
 
                     // GAP-2 option C (29 Nov 2026): dedicated writing route —
@@ -1329,6 +1334,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_LESESAAL ||
         route == ROUTE_LISTENING ||
         route == ROUTE_WRITING ||
+        route == ROUTE_FLASHCARDS ||
         route == ROUTE_SPEAK ||
         route == ROUTE_UBEN ||
         route == ROUTE_WERKSTATT

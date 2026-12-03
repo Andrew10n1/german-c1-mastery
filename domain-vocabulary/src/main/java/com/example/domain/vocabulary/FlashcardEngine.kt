@@ -1,0 +1,134 @@
+package com.example.domain.vocabulary
+
+import com.example.domain.model.C1VocabCard
+
+/**
+ * Lingvist-style vocabulary and expression cards (Lane M, 3 Dec 2026, Instinct).
+ * Pure Kotlin: card building (cloze from the real example sentence), answer
+ * checking and Leitner scheduling. No invented German: every sentence is the
+ * card's own exampleDe.
+ */
+data class Flashcard(
+    val id: String,
+    val expression: String,
+    val meaningEn: String,
+    val exampleDe: String,
+    /** Sentence with the target replaced by blanks, or null when the target does not occur in it. */
+    val clozeSentence: String?,
+    /** The exact text the learner has to type for the cloze (inflected form as in the sentence). */
+    val clozeAnswer: String?
+)
+
+enum class CardGrade { KNEW, ALMOST, MISSED }
+
+data class CardState(val box: Int, val dueDay: Long)
+
+object FlashcardEngine {
+    /** Review gaps in days per Leitner box. */
+    val intervals: List<Int> = listOf(0, 1, 2, 4, 8, 16, 32)
+
+    private val fillers = setOf("etwas", "jdn.", "jdm.", "jmdn.", "jmdm.", "jemanden", "jemandem", "jemand", "sich", "jmd.", "(akk)", "(dat)")
+
+    fun buildDeck(cards: List<C1VocabCard>): List<Flashcard> =
+        cards.asSequence()
+            .filter { it.expression.isNotBlank() && it.exampleDe.isNotBlank() }
+            .distinctBy { it.expression.trim().lowercase() }
+            .map { buildCard(it) }
+            .toList()
+
+    fun buildCard(card: C1VocabCard): Flashcard {
+        val cloze = makeCloze(card.expression, card.exampleDe)
+        return Flashcard(
+            id = card.id,
+            expression = card.expression.trim(),
+            meaningEn = card.meaningEn.trim(),
+            exampleDe = card.exampleDe.trim(),
+            clozeSentence = cloze?.first,
+            clozeAnswer = cloze?.second
+        )
+    }
+
+    /** Returns (sentence with blank, answer) or null. */
+    fun makeCloze(expression: String, sentence: String): Pair<String, String>? {
+        val words = expression.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        val core = words.dropWhile { it.lowercase() in fillers }.filter { it.lowercase() !in fillers }
+        if (core.isEmpty()) return null
+        val phrase = core.joinToString(" ")
+        val idx = sentence.indexOf(phrase, ignoreCase = true)
+        if (idx >= 0) {
+            val answer = sentence.substring(idx, idx + phrase.length)
+            return sentence.replaceRange(idx, idx + phrase.length, blankFor(answer)) to answer
+        }
+        if (core.size == 1 && core[0].length >= 5) {
+            val stem = core[0].dropLast(2).lowercase()
+            val m = Regex("[\\p{L}]+").findAll(sentence).firstOrNull { it.value.lowercase().startsWith(stem) }
+            if (m != null) {
+                return sentence.replaceRange(m.range, blankFor(m.value)) to m.value
+            }
+        }
+        return null
+    }
+
+    private fun blankFor(answer: String): String = "_".repeat(answer.length.coerceIn(4, 18))
+
+    private fun fold(s: String): String = s.trim().lowercase()
+        .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+        .replace(Regex("[^\\p{L}\\p{N} ]"), "")
+        .replace(Regex("\\s+"), " ")
+
+    /** KNEW on exact or umlaut-folded match, ALMOST within one typo (length 6+), else MISSED. */
+    fun checkAnswer(typed: String, answer: String): CardGrade {
+        val a = fold(typed)
+        val b = fold(answer)
+        if (a.isEmpty()) return CardGrade.MISSED
+        if (a == b) return CardGrade.KNEW
+        if (b.length >= 6 && editDistance(a, b) <= 1) return CardGrade.ALMOST
+        return CardGrade.MISSED
+    }
+
+    private fun editDistance(a: String, b: String): Int {
+        val dp = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            var prev = dp[0]
+            dp[0] = i
+            for (j in 1..b.length) {
+                val tmp = dp[j]
+                dp[j] = minOf(dp[j] + 1, dp[j - 1] + 1, prev + if (a[i - 1] == b[j - 1]) 0 else 1)
+                prev = tmp
+            }
+        }
+        return dp[b.length]
+    }
+
+    fun nextState(old: CardState?, grade: CardGrade, today: Long): CardState {
+        val box = old?.box ?: 0
+        return when (grade) {
+            CardGrade.KNEW -> {
+                val nb = (box + 1).coerceAtMost(intervals.lastIndex)
+                CardState(nb, today + intervals[nb])
+            }
+            CardGrade.ALMOST -> CardState(box, today + 1)
+            CardGrade.MISSED -> CardState(0, today)
+        }
+    }
+
+    /**
+     * Session queue: due cards first (most overdue first), then new cards in a
+     * day-rotated order so each day starts at a different place of the deck.
+     */
+    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6): List<Flashcard> {
+        val due = deck.filter { states[it.id]?.let { s -> s.dueDay <= today } == true }
+            .sortedBy { states.getValue(it.id).dueDay }
+        val picked = due.take(size)
+        val room = (size - picked.size).coerceAtLeast(0)
+        val fresh = deck.filter { it.id !in states }
+        val newCards = if (fresh.isEmpty()) emptyList() else {
+            val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
+            (fresh.drop(start) + fresh.take(start)).take(minOf(maxNew, room))
+        }
+        return picked + newCards
+    }
+
+    fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
+        deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
+}

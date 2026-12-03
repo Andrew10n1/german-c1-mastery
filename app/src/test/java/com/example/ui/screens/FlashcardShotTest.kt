@@ -1,0 +1,43 @@
+package com.example.ui.screens
+
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Render and flow proof for the Vokabelkarten screen (Lane M, 3 Dec 2026, Instinct). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
+class FlashcardShotTest : BeatShotTestBase() {
+    @Test
+    fun cardFlowRendersAndAdvances() {
+        compose.setContent { GermanC1Theme { FlashcardScreen(onBack = {}) } }
+        var tries = 0
+        while (compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isEmpty() && tries < 100) {
+            Thread.sleep(100); settle(); tries++
+        }
+        assertTrue("deck loaded", compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isNotEmpty())
+        shot("lane_m_flashcard_front")
+        compose.onNodeWithTag("flashcards_reveal").performClick()
+        settle()
+        shot("lane_m_flashcard_revealed")
+        compose.onNodeWithTag("flashcards_knew").performClick()
+        settle()
+        shot("lane_m_flashcard_result")
+        compose.onNodeWithTag("flashcards_next").performClick()
+        settle()
+        assertTrue(compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithTag("flashcards_input").performTextInput("xyz")
+        compose.onNodeWithTag("flashcards_check").performClick()
+        settle()
+        shot("lane_m_flashcard_missed")
+    }
+}
