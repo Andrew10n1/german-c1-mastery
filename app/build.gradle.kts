@@ -219,6 +219,59 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
       if (outputEvent.message.contains("HANGDUMP")) logger.lifecycle(outputEvent.message.trimEnd())
     }
   })
+  // 3 Dec 2026 (Instinct): class-independent hang watchdog. Tracks every running test
+  // (two forks run concurrently, so "last STARTED line" cannot name the stuck one). If a
+  // test runs over 150 s, log its name, run jstack on every Gradle Test Executor JVM
+  // (lines prefixed HANGDUMP) and kill the workers so the shard fails with evidence.
+  val activeTests = java.util.concurrent.ConcurrentHashMap<String, Long>()
+  addTestListener(object : org.gradle.api.tasks.testing.TestListener {
+    override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) {}
+    override fun afterSuite(suite: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {}
+    override fun beforeTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor) {
+      activeTests["${testDescriptor.className}.${testDescriptor.name}"] = System.currentTimeMillis()
+    }
+    override fun afterTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {
+      activeTests.remove("${testDescriptor.className}.${testDescriptor.name}")
+    }
+  })
+  val watchdogLog = logger
+  doFirst {
+    val watcher = Thread {
+      try {
+        while (true) {
+          Thread.sleep(10_000)
+          val now = System.currentTimeMillis()
+          val stuck = activeTests.filter { now - it.value > 150_000 }
+          if (stuck.isNotEmpty()) {
+            watchdogLog.lifecycle("HANGDUMP gradle-watchdog stuck tests: ${stuck.keys.joinToString()}")
+            val jstack = java.io.File(System.getProperty("java.home"), "bin/jstack").absolutePath
+            ProcessHandle.current().descendants().toList().forEach { ph ->
+              val cmd = ph.info().commandLine().orElse("")
+              if (cmd.contains("Gradle Test Executor")) {
+                try {
+                  val proc = ProcessBuilder(jstack, ph.pid().toString()).redirectErrorStream(true).start()
+                  val out = proc.inputStream.bufferedReader().readText()
+                  proc.waitFor()
+                  watchdogLog.lifecycle("HANGDUMP worker pid=${ph.pid()}")
+                  out.lineSequence().forEach { watchdogLog.lifecycle("HANGDUMP $it") }
+                } catch (e: Exception) {
+                  watchdogLog.lifecycle("HANGDUMP jstack failed for pid=${ph.pid()}: $e")
+                }
+              }
+            }
+            ProcessHandle.current().descendants().toList().forEach { ph ->
+              if (ph.info().commandLine().orElse("").contains("Gradle Test Executor")) ph.destroyForcibly()
+            }
+            return@Thread
+          }
+        }
+      } catch (e: InterruptedException) {
+      }
+    }
+    watcher.isDaemon = true
+    watcher.name = "gradle-test-hang-watchdog"
+    watcher.start()
+  }
 }
 
 // The commented-out dependencies below are PARKED, not dead: Retrofit + Moshi
