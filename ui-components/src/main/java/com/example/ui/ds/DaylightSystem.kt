@@ -367,11 +367,18 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 }
             }
         }
+        // 3 Dec 2026 (render review via Main): the node circles (r=7, halo r=18)
+        // still touched the label glyphs - HÖREN 12+15px text ended at the node
+        // top (195,30), same for SPRECHEN/SCHREIBEN. Labels now anchor to their
+        // node with a FIXED dp gap (node top - 26dp: 15dp text + 11dp clear of
+        // the solid circle), so the separation holds at every width and font
+        // scale. LESEN anchors to the sun (112,56, r=11) and keeps its fixed y.
+        data class ArcLabel(val text: String, val x: Float, val nodeY: Float?, val fixedY: Float)
         val points = listOf(
-            Triple("LESEN", 112f, 104f),
-            Triple("HÖREN", 195f, 12f),
-            Triple("SPRECHEN", 278f, 38f),
-            Triple("SCHREIBEN", 336f, 104f)
+            ArcLabel("LESEN", 112f, null, 104f),
+            ArcLabel("HÖREN", 195f, 30f, 0f),
+            ArcLabel("SPRECHEN", 278f, 56f, 0f),
+            ArcLabel("SCHREIBEN", 336f, 120f, 0f)
         )
         // Large text: these four labels sit on a fixed drawing, so they render at a FIXED
         // visual size (cap 1.0x; the rest of the screen still scales fully). 3 Dec 2026:
@@ -380,13 +387,16 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
         val fs = androidx.compose.ui.platform.LocalDensity.current.fontScale
         val labelSp = (11f * minOf(fs, 1.0f) / fs).sp
         val labelSpacing = (1.6f * minOf(fs, 1.0f) / fs).sp
-        points.forEachIndexed { i, (label, x, y) ->
+        points.forEachIndexed { i, p ->
+            val label = p.text
+            val x = p.x
+            val yDp = if (p.nodeY != null) ((p.nodeY * k).dp - 26.dp).coerceAtLeast(0.dp) else (p.fixedY * k).dp
             Box(
                 modifier = Modifier
                     .width(110.dp)
                     // Clamp so the last label never runs past the right edge on narrow screens.
                     // 8dp right inset: the clamp kept SCHREIBEN flush with the screen edge.
-                    .offset(x = minOf((x * k).dp - 55.dp, maxWidth - 110.dp - 8.dp), y = (y * k).dp),
+                    .offset(x = minOf((x * k).dp - 55.dp, maxWidth - 110.dp - 8.dp), y = yDp),
                 contentAlignment = Alignment.TopCenter
             ) {
                 Text(
