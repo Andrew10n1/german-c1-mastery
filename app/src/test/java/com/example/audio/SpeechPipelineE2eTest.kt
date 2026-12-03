@@ -5,6 +5,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import androidx.compose.runtime.snapshots.Snapshot
+import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,6 +28,15 @@ import kotlin.math.sin
 class SpeechPipelineE2eTest {
 
     private val sampleRate = 16_000
+
+    // 3 Dec 2026 (Instinct): the controller writes Compose mutableStateOf values
+    // outside any composition. Those writes sit as pending changes in the global
+    // snapshot; a later compose test in the same fork then sees them as
+    // never-idle work (AppNotIdleException at setContent). Flush them here.
+    @After
+    fun flushGlobalSnapshotWrites() {
+        Snapshot.sendApplyNotifications()
+    }
 
     private fun sinePcm16Mono(
         frames: Int,
