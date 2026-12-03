@@ -71,6 +71,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -126,109 +127,73 @@ private fun LiveVoiceTranscriptSurface(
     liveController: GeminiLiveVoiceController,
     scenarioContextHint: String?
 ) {
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                    color = palette.imprintStageSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke.copy(alpha = 0.45f))
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = liveController.activePersona.speakerName,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.imprintStageText
-                                )
-                                Text(
-                                    text = liveController.activePersona.roleDe,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = palette.imprintStageSubtext
-                                )
-                            }
-                            Text(
-                                text = when {
-                                    liveController.isPartnerSpeaking -> "Partner spricht"
-                                    liveController.isUserSpeaking -> "Du sprichst"
-                                    isLive -> "Bereit · Sprich einfach"
-                                    else -> "Tippe Start"
-                                },
-                                // §7 a11y (30 Nov 2026, Instinct): turn
-                                // changes are announced by TalkBack.
-                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = when {
-                                    liveController.isPartnerSpeaking -> palette.secondaryAccent
-                                    liveController.isUserSpeaking -> palette.primaryAccent
-                                    else -> palette.imprintStageSubtext
-                                }
-                            )
-                        }
-
-                        LiveMicrophoneWaveformCanvas(
-                            isListening = isLive && (liveController.isUserSpeaking || liveController.isPartnerSpeaking),
-                            rmsLevel = if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel,
-                            accentColor = if (liveController.isPartnerSpeaking) palette.secondaryAccent else palette.primaryAccent
-                        )
-
-                        // Live Conversation Bubbles (Last 3 turns + current live partial)
-                        val recentTurns = liveController.conversationTurns.takeLast(3)
-                        if (recentTurns.isEmpty() && liveController.livePartnerTranscript.isBlank() && liveController.liveUserTranscript.isBlank()) {
-                            Text(
-                                text = scenarioContextHint ?: liveController.activePersona.scenarioHookDe,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.imprintStageSubtext
-                            )
-                        } else {
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                recentTurns.forEach { turn ->
-                                    Surface(
-                                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                                        color = if (turn.isUser) palette.primaryAccent.copy(alpha = 0.16f) else palette.elevatedSurface,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
-                                            Text(
-                                                text = turn.speakerLabel,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = if (turn.isUser) palette.primaryAccent else palette.secondaryAccent
-                                            )
-                                            Text(
-                                                text = turn.textDe,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = palette.imprintStageText
-                                            )
-                                        }
-                                    }
-                                }
-                                if (liveController.livePartnerTranscript.isNotBlank()) {
-                                    Text(
-                                        text = "${liveController.activePersona.speakerName}: ${liveController.livePartnerTranscript}...",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.secondaryAccent,
-                                        maxLines = 3,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                if (liveController.liveUserTranscript.isNotBlank()) {
-                                    Text(
-                                        text = "Du: ${liveController.liveUserTranscript}...",
-                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                                        color = palette.primaryAccent,
-                                        maxLines = 3,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+    // Lane J (3 Dec 2026 Berlin, Instinct): flat stage. One glowing orb, the speaker,
+    // one big line of text. No card, no persona slab, no bubbles.
+    val P = com.example.ui.ds.PaletteB
+    val persona = liveController.activePersona
+    val level = (if (liveController.isPartnerSpeaking) liveController.partnerRmsLevel else liveController.userRmsLevel)
+        .coerceIn(0f, 1f)
+    val lastTurn = liveController.conversationTurns.lastOrNull()
+    val bigLine = when {
+        liveController.livePartnerTranscript.isNotBlank() -> liveController.livePartnerTranscript
+        liveController.liveUserTranscript.isNotBlank() -> liveController.liveUserTranscript
+        lastTurn != null -> lastTurn.textDe
+        else -> scenarioContextHint ?: persona.scenarioHookDe
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(
+            text = "${persona.speakerName} \u00B7 ${persona.roleDe}".uppercase(),
+            style = com.example.ui.ds.DaylightLabel,
+            color = P.TextSecondary.copy(alpha = 0.7f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Box(
+            modifier = Modifier.size(200.dp).testTag("live_orb"),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                val k = 1f + 0.18f * level + if (isLive) 0.04f else 0f
+                val r = size.minDimension / 2f * k.coerceAtMost(1.2f)
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        0f to P.GlowLavender.copy(alpha = 0.95f),
+                        0.38f to P.AccentViolet.copy(alpha = 0.42f),
+                        0.70f to P.AccentBlue.copy(alpha = 0.14f),
+                        1f to androidx.compose.ui.graphics.Color.Transparent,
+                        center = center,
+                        radius = r
+                    ),
+                    radius = r,
+                    center = center
+                )
+            }
+        }
+        Text(
+            text = when {
+                liveController.isPartnerSpeaking -> "Partner spricht"
+                liveController.isUserSpeaking -> "Du sprichst"
+                isLive -> "Bereit"
+                else -> "Tippe Start"
+            },
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = com.example.ui.ds.DaylightLabel,
+            color = P.AccentVioletLight
+        )
+        Text(
+            text = bigLine,
+            style = com.example.ui.ds.daylightSerif(24.sp),
+            color = P.TextPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+        )
+    }
 }
 
 @Composable
