@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -71,10 +73,10 @@ fun HeuteStreakRing(
     } else {
         0f
     }
-    Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    // Large text (3 Dec 2026, render review via Main): at 2.0x the fixed 172dp
+    // ring left ~80dp for the text column and words broke mid-word
+    // ("Naechst es"). Ring and facts stack vertically instead.
+    val ring: @Composable () -> Unit = {
         Box(Modifier.size(172.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.size(172.dp)) {
                 val c = center
@@ -139,8 +141,10 @@ fun HeuteStreakRing(
                 )
             }
         }
+    }
+    val facts: @Composable () -> Unit = {
         Column(
-            Modifier.padding(start = 20.dp).weight(1f),
+            Modifier.padding(top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             streakLine?.let {
@@ -176,6 +180,24 @@ fun HeuteStreakRing(
                 style = MaterialTheme.typography.bodySmall,
                 color = b.TextSecondary.copy(alpha = 0.9f)
             )
+        }
+    }
+    if (isLargeText()) {
+        Column(
+            modifier = modifier.fillMaxWidth().padding(vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            ring()
+            facts()
+        }
+    } else {
+        Row(
+            modifier = modifier.fillMaxWidth().padding(vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ring()
+            Spacer(Modifier.width(20.dp))
+            Box(Modifier.weight(1f)) { facts() }
         }
     }
 }
