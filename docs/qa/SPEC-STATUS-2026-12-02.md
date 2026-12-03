@@ -145,3 +145,6 @@ The owner has no German teacher. Rows that name a teacher or human reviewer (L67
 - Key terms against the free DWDS API: `docs/qa/dwds-check-2026-12-02.md`. 139 terms, 109 known, 30 not found as lemma. Five ae/ue transliteration typos were found and fixed on the branch (Arbeitsgedächtnis, Fachkräftemangel, Rückendeckung, Selbstüberwachung, befördern).
 - Not done: Duden lookups (not scripted), sentence-level grammar and naturalness review, factual checks of source claims. These remain open and honest.
 - Status words in this table: "machine-reviewed" means heuristics ran and findings were resolved or listed; it does not mean a human found the content fit for C1.
+
+## Update 3 Dec 2026 (Instinct)
+Lanes A to G and editorial-local are on main (see `docs/changes/2026-12-03-integration-log.md`). The row counts above were computed before these merges and are not recomputed here. Rows moved since by merged work: word panel with synonyms and traps, grammar topic modules, learning-loop tests (lane B), session cover, coach debrief and session controls (lane A), Heute / Entdecken / Bibliothek screens (lane C), mascot removal and calm wording (lanes E and F), psychometric unit tests (lane G). Evidence for each is CI on the commit listed in the log, not a device run. Foreign keys on old tables stay deferred: `docs/changes/2026-12-03-foreign-keys-deferred.md`.
