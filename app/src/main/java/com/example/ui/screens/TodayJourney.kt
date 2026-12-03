@@ -141,6 +141,14 @@ internal fun TodayRoute(
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary
             )
+            // 3 Dec 2026 (owner decision): one calm line under the headline,
+            // du-form, no character, no card — it replaces nothing and adds
+            // no second action.
+            Text(
+                text = "Such dir aus, womit du heute beginnst.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary
+            )
             DsGhostAction(
                 text = "Entdecken",
                 onClick = onExplore,
