@@ -100,24 +100,24 @@ internal fun HeuteCover(
         modifier = modifier
             .bleedWidth(18.dp)
             .height(coverHeight)
-            .background(DaylightColors.Night)
+            .background(DaylightColors.Charcoal)
     ) {
         DaylightPhoto(
             imageRes = DaylightPlaces.hamburg,
             focusY = 0.55f,
+            // Lane J (3 Dec 2026 Berlin, Instinct): charcoal and ember only, no plum or rose wash.
             wash = listOf(
-                0f to Color(0xFF3A2660),
-                0.28f to Color(0xFFC2506A),
-                0.42f to Color(0xFFFFA064),
-                0.58f to Color.Transparent,
+                0f to Color(0xFF0B0B0D),
+                0.35f to Color(0xFF3A2216),
+                0.5f to Color.Transparent,
                 1f to Color.Transparent
             ),
             scrim = listOf(
-                0f to Color(0xFF3C1E64).copy(alpha = 0.55f),
-                0.30f to Color(0xFFFF785A).copy(alpha = 0.25f),
+                0f to Color(0xFF0B0B0D).copy(alpha = 0.70f),
+                0.30f to Color(0xFF0B0B0D).copy(alpha = 0.35f),
                 0.50f to Color.Transparent,
-                0.88f to Color(0xFF08040A).copy(alpha = 0.97f),
-                1f to Color(0xFF08040A).copy(alpha = 0.97f)
+                0.80f to Color(0xFF0B0B0D).copy(alpha = 0.92f),
+                1f to Color(0xFF0B0B0D)
             ),
             modifier = Modifier.matchParentSize().haze(hazeState)
         )
@@ -176,11 +176,7 @@ internal fun HeuteCover(
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
-            DaylightGlass(
-                hazeState = hazeState,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp)) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -196,31 +192,13 @@ internal fun HeuteCover(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp)
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(DaylightColors.Cream)
-                        .clickable(role = Role.Button, onClick = onAction)
-                        .testTag("start_session_btn")
-                        .padding(horizontal = 20.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = actionLabel,
-                        style = DaylightButtonText,
-                        color = DaylightColors.Ink,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ink)
-                }
+                Spacer(Modifier.height(18.dp))
+                com.example.ui.ds.DsButton(
+                    text = actionLabel,
+                    onClick = onAction,
+                    tag = "start_session_btn"
+                )
             }
-        }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())
     }
