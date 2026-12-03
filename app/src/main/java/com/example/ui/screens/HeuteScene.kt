@@ -37,59 +37,6 @@ data class HeuteScene(val fieldLabel: String, val title: String, val topics: Lis
     }
 }
 
-/**
- * Heute "Szene des Tages": same filled elevated panel language as [HeuteFocusPanel]
- * (no border, no card in card): violet kicker, serif headline with the whole scene title
- * (wraps, never cut), field and topic chips in a wrapping row. PaletteB tokens only.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun HeuteScenePanel(scene: HeuteScene?, modifier: Modifier = Modifier) {
-    if (scene == null || scene.title.isBlank()) return
-    val b = PaletteB
-    val chips = (listOf(scene.fieldLabel) + scene.topics).filter { it.isNotBlank() }.distinct().take(3)
-    Column(
-        modifier = modifier
-            .padding(top = 12.dp)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(b.ElevatedSurface)
-            .drawBehind {
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        listOf(b.GlowLavender.copy(alpha = 0.14f), Color.Transparent),
-                        center = Offset(size.width, 0f), radius = size.minDimension
-                    ),
-                    center = Offset(size.width, 0f), radius = size.minDimension
-                )
-            }
-            .padding(20.dp)
-            .testTag("heute_scene_of_day"),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text("SZENE DES TAGES", style = DaylightLabel, color = b.AccentVioletLight)
-        Text(scene.title, style = daylightSerif(24.sp), color = b.TextPrimary)
-        if (chips.isNotEmpty()) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                chips.forEach { chip ->
-                    Text(
-                        chip,
-                        fontFamily = InterDaylightFamily,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp,
-                        color = b.AccentVioletLight,
-                        modifier = Modifier.clip(CircleShape).background(b.CardSurface)
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
 /** Persona chips for Sprechen: a wrapping row so no chip is cut off (3 Dec 2026, Instinct, lane M). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

@@ -186,16 +186,19 @@ fun HeuteStreakRing(
  * repeated here because the cover already carries it. Chips come from the
  * profile's mix label ("Automotive 50 · Coaching 50").
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun HeuteFocusPanel(
     focusLine: String?,
     mixLabel: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Lane M (3 Dec 2026, Instinct): today's scene lives in this one panel, no second panel.
+    scene: HeuteScene? = null
 ) {
     // The engine's focus text can carry its own "Fokus heute:" prefix; the
     // kicker says that, so the headline drops it.
     val focus = focusLine?.trim()?.removePrefix("Fokus heute:")?.trim().orEmpty()
-    if (focus.isEmpty() && mixLabel.isBlank()) return
+    if (focus.isEmpty() && mixLabel.isBlank() && scene == null) return
     val b = PaletteB
     val fields = mixLabel.split("·").map { it.trim() }.filter { it.isNotEmpty() }
     Column(
@@ -232,6 +235,29 @@ fun HeuteFocusPanel(
                         modifier = Modifier
                             .clip(CircleShape)
                             .background(b.CardSurface)
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+            }
+        }
+        if (scene != null && scene.title.isNotBlank()) {
+            Text(
+                "SZENE DES TAGES", style = DaylightLabel, color = b.AccentVioletLight,
+                modifier = Modifier.padding(top = 10.dp).testTag("heute_scene_of_day")
+            )
+            Text(scene.title, style = daylightSerif(22.sp), color = b.TextPrimary)
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                (listOf(scene.fieldLabel) + scene.topics).filter { it.isNotBlank() }.distinct().take(3).forEach { chip ->
+                    Text(
+                        chip,
+                        fontFamily = InterDaylightFamily,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        color = b.AccentVioletLight,
+                        modifier = Modifier.clip(CircleShape).background(b.CardSurface)
                             .padding(horizontal = 14.dp, vertical = 8.dp)
                     )
                 }

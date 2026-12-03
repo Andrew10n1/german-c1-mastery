@@ -224,8 +224,7 @@ fun CoachHomeScreen(
             dailyGoalMinutes = controlState.dailyGoalMinutes,
             skillsDoneToday = skillsDoneToday
         )
-        HeuteFocusPanel(focusLine = panelFocus, mixLabel = personalisationMix)
-        HeuteScenePanel(scene = personalisationScene)
+        HeuteFocusPanel(focusLine = panelFocus, mixLabel = personalisationMix, scene = personalisationScene)
         // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
         MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
 
