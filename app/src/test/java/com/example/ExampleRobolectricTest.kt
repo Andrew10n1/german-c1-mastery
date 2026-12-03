@@ -815,8 +815,8 @@ class ExampleRobolectricTest {
         assertTrue(palette.isDark)
         assertEquals(Color(0xFF07091C), palette.canvasBg)
         // Ember replaced Antique Gold as the single accent (3 Dec 2026, owner direction).
-        assertEquals(Color(0xFF8B5CF6), palette.primaryAccent)
-        assertEquals(Color.White, contentColorOnAccent(palette.primaryAccent))
+        assertEquals(Color(0xFF9D8CFF), palette.primaryAccent)
+        assertEquals(Color(0xFF090B0F), contentColorOnAccent(palette.primaryAccent))
         assertEquals(Color(0xFFF2F3FF), palette.textPrimary)
         assertEquals(Color(0xFFF2F3FF), palette.imprintStageText)
         assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
