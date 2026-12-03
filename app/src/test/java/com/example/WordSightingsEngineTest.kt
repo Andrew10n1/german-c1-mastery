@@ -109,4 +109,65 @@ class WordSightingsEngineTest {
         assertEquals(2, latest.size)
         assertTrue(latest[0].publishedEpochSec >= latest[1].publishedEpochSec)
     }
+
+    @Test
+    fun `conjugated separable verb matches its bare stem form`() {
+        val word = SavedWord("aufhören")
+        val hit = WordSightingsEngine.sentencesContaining(
+            word,
+            item("1", text = "Er hört jetzt mit dem Rauchen auf."),
+        )
+        assertEquals(1, hit.size)
+        assertEquals("hört", hit.single().second)
+    }
+
+    @Test
+    fun `separable participle matches as one word`() {
+        val word = SavedWord("aufhören")
+        val hit = WordSightingsEngine.sentencesContaining(
+            word,
+            item("1", text = "Sie hat endgültig aufgehört."),
+        )
+        assertEquals(1, hit.size)
+        assertEquals("aufgehört", hit.single().second)
+    }
+
+    @Test
+    fun `umlaut plural of a saved noun matches`() {
+        val word = SavedWord("Haus")
+        val hit = WordSightingsEngine.sentencesContaining(
+            word,
+            item("1", text = "Die Häuser sind teurer geworden."),
+        )
+        assertEquals(1, hit.size)
+        assertEquals("Häuser", hit.single().second)
+    }
+
+    @Test
+    fun `declined adjective matches`() {
+        val word = SavedWord("nachhaltig")
+        val hit = WordSightingsEngine.sentencesContaining(
+            word,
+            item("1", text = "Wir brauchen nachhaltige Lösungen."),
+        )
+        assertEquals(1, hit.size)
+    }
+
+    @Test
+    fun `stem matching stays on word boundaries`() {
+        val word = SavedWord("Miete")
+        val hit = WordSightingsEngine.sentencesContaining(
+            word,
+            item("1", text = "Der Vermieter kündigt."),
+        )
+        assertEquals(0, hit.size)
+    }
+
+    @Test
+    fun `source url propagates to the sighting`() {
+        val word = SavedWord("Reform")
+        val feedItem = item("1", text = "Die Reform kommt.").copy(url = "https://example.com/a1")
+        val list = WordSightingsEngine.findSightings(listOf(word), listOf(feedItem)).getValue("Reform")
+        assertEquals("https://example.com/a1", list.single().sourceUrl)
+    }
 }

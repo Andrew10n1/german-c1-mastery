@@ -1,9 +1,12 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.example.domain.wordsightings.WordSighting
@@ -14,11 +17,14 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Wort-Sichtungen screen — Lane H, 2 Dec 2026 (Instinct). UNCOMPILED locally.
+ * Wort-Sichtungen screen — Lane H, 2 Dec 2026 (Instinct). Source link + no
+ * 1970 date 3 Dec 2026 (Instinct). UNCOMPILED locally.
  *
  * Shows real sentences from the authentic feeds that contain the learner's
  * saved words. Every sentence shown comes from a feed item supplied by the
- * caller; the screen never invents sightings.
+ * caller; the screen never invents sightings. Items without a parseable
+ * publication date show no date at all (never 1970); items with a URL link
+ * out to the original source.
  */
 @Composable
 fun WortSichtungenScreen(
@@ -26,6 +32,7 @@ fun WortSichtungenScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val uriHandler = LocalUriHandler.current
     LaneHDaylightScreen(
         kicker = "Wort-Sichtungen",
         title = "Deine Wörter in der Presse.",
@@ -63,17 +70,37 @@ fun WortSichtungenScreen(
                         maxLines = 5,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    val meta = sightingMeta(sighting)
+                    val url = sighting.sourceUrl
                     Text(
-                        text = "${sighting.source} · ${sighting.title} · ${sightingDate(sighting.publishedEpochSec)}",
+                        text = if (url != null) "$meta · Quelle öffnen" else meta,
                         style = MaterialTheme.typography.bodySmall,
-                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        color = if (url != null) {
+                            DaylightColors.Cream
+                        } else {
+                            DaylightColors.Ivory.copy(alpha = 0.72f)
+                        },
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = if (url != null) {
+                            Modifier
+                                .clickable { uriHandler.openUri(url) }
+                                .testTag("sighting-source-link")
+                        } else {
+                            Modifier
+                        },
                     )
                 }
             }
         }
     }
+}
+
+/** "Quelle · Titel · Datum", with the date only when it is real (never 1970). */
+private fun sightingMeta(sighting: WordSighting): String {
+    val base = "${sighting.source} · ${sighting.title}"
+    if (sighting.publishedEpochSec <= 0L) return base
+    return base + " · " + sightingDate(sighting.publishedEpochSec)
 }
 
 private fun sightingDate(epochSec: Long): String =

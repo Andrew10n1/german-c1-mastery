@@ -233,3 +233,28 @@ green full-suite run on the branch tip has NOT been obtained yet.
   MainActivity.kt (Wochen-Brief wiring block).
 - Tests: WeeklyLetterFocusTest (4 cases).
 - UNCOMPILED locally; CI proof pending.
+
+### Audit fix chunk 15: Wort-Sichtungen inflection, full text, dates, links (3 Dec 2026, Instinct)
+
+- Audit item 4:
+  - Inflected forms: new GermanInflection (wordsightings package) generates
+    regular surface forms: conjugated verbs (incl. separable prefixes both
+    attached and split, regular past, participles), noun plurals (incl.
+    umlaut plurals Haus->Häuser with diphthong handling), declined
+    adjectives. Irregular stems (ging, kam) are documented as not generated;
+    they still come from the saved word's form list. The engine expands every
+    saved word through it and matches with one combined alternation regex per
+    word (word boundaries unchanged; matchedForm is now the surface form as
+    it appears in the text).
+  - Full text: MainActivity now loads the cached article body per feed item
+    (CachedArticleDao, keyed by URL) and falls back to
+    title/summary/context when no body was fetched yet.
+  - 1970 date: items whose publishedAt fails to parse keep publishedEpochSec
+    0 and the screen renders no date at all.
+  - Source link: FeedItem/WordSighting carry sourceUrl; the screen renders
+    "Quelle öffnen" and opens the original item via LocalUriHandler.
+- Other-lane file edits: MainActivity.kt (Wort-Sichtungen wiring block).
+- Tests: GermanInflectionTest (7), WordSightingsEngineTest +7 (separable
+  verb, participle, umlaut plural, declined adjective, boundary guard, url
+  propagation), WortSichtungenScreenTest +2 (no 1970 date, source link).
+- UNCOMPILED locally; CI proof pending.

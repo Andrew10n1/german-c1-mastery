@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.example.domain.wordsightings.WordSighting
@@ -50,5 +51,49 @@ class WortSichtungenScreenTest {
         compose.onNodeWithText("Reform").assertExists()
         compose.onNodeWithText("Die Reform kommt erst nächstes Jahr.").assertExists()
         compose.onNodeWithText("ZEIT · Politik heute", substring = true).assertExists()
+    }
+
+    @Test
+    fun unparseableDateShowsNoDateInsteadOf1970() {
+        val sightings = listOf(
+            WordSighting(
+                lemma = "Reform",
+                matchedForm = "Reform",
+                sentence = "Die Reform kommt.",
+                source = "ZEIT",
+                title = "Politik heute",
+                feedItemId = "a1",
+                publishedEpochSec = 0L,
+            ),
+        )
+        compose.setContent {
+            GermanC1Theme {
+                WortSichtungenScreen(sightings = sightings, onBack = {})
+            }
+        }
+        compose.onNodeWithText("ZEIT · Politik heute").assertExists()
+        compose.onNodeWithText("1. Jan", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun sightingWithUrlRendersSourceLink() {
+        val sightings = listOf(
+            WordSighting(
+                lemma = "Reform",
+                matchedForm = "Reform",
+                sentence = "Die Reform kommt.",
+                source = "ZEIT",
+                title = "Politik heute",
+                feedItemId = "a1",
+                publishedEpochSec = 1_764_000_000L,
+                sourceUrl = "https://example.com/a1",
+            ),
+        )
+        compose.setContent {
+            GermanC1Theme {
+                WortSichtungenScreen(sightings = sightings, onBack = {})
+            }
+        }
+        compose.onNodeWithText("Quelle öffnen", substring = true).assertExists()
     }
 }

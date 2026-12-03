@@ -22,17 +22,22 @@ data class FeedItem(
     val title: String,
     val text: String,
     val publishedEpochSec: Long,
+    /** Link back to the original item; null when the source has no URL. */
+    val url: String? = null,
 )
 
 /** A single sighting: one saved word found inside one real sentence. */
 data class WordSighting(
     val lemma: String,
+    /** The surface form actually matched in the sentence. */
     val matchedForm: String,
     val sentence: String,
     val source: String,
     val title: String,
     val feedItemId: String,
     val publishedEpochSec: Long,
+    /** Link back to the original item; null when the source has no URL. */
+    val sourceUrl: String? = null,
 )
 
 object WordSightingsEngine {
@@ -41,12 +46,13 @@ object WordSightingsEngine {
      * Whole-word matcher, case-insensitive on the first letter only is NOT used:
      * German capitalization carries meaning (nominalization), so matching is
      * fully case-insensitive but always on word boundaries — "Wert" must not
-     * match inside "Wertpapier".
+     * match inside "Wertpapier". All forms of one word are combined into a
+     * single alternation regex so each sentence is scanned once per word.
      */
-    private fun formRegex(form: String): Regex {
-        val escaped = Regex.escape(form.trim())
+    private fun formsRegex(forms: List<String>): Regex {
+        val alternation = forms.joinToString("|") { Regex.escape(it) }
         // Unicode-aware boundaries: not preceded/followed by a letter.
-        return Regex("(?<![\\p{L}])$escaped(?![\\p{L}])", RegexOption.IGNORE_CASE)
+        return Regex("(?<![\\p{L}])(?:$alternation)(?![\\p{L}])", RegexOption.IGNORE_CASE)
     }
 
     /**
@@ -60,15 +66,25 @@ object WordSightingsEngine {
         return parts.map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { listOf(text.trim()) }
     }
 
-    /** All sentences of [item] that contain at least one form of [word]. */
+    /**
+     * All sentences of [item] that contain at least one form of [word].
+     * The saved forms are expanded with [GermanInflection] so conjugated verbs
+     * (including separated prefixes), noun plurals and declined adjectives
+     * match too. The returned pair is sentence to the surface form as it
+     * actually appears in the text.
+     */
     fun sentencesContaining(word: SavedWord, item: FeedItem): List<Pair<String, String>> {
-        val forms = (word.forms + word.lemma).map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        val forms = (word.forms + word.lemma)
+            .flatMap { GermanInflection.formsFor(it) }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
         if (forms.isEmpty()) return emptyList()
-        val regexes = forms.map { it to formRegex(it) }
+        val regex = formsRegex(forms)
         val out = mutableListOf<Pair<String, String>>()
         for (sentence in splitSentences(item.text)) {
-            val hit = regexes.firstOrNull { it.second.containsMatchIn(sentence) } ?: continue
-            out += sentence to hit.first
+            val hit = regex.find(sentence) ?: continue
+            out += sentence to hit.value
         }
         return out
     }
@@ -100,6 +116,7 @@ object WordSightingsEngine {
                         title = item.title,
                         feedItemId = item.id,
                         publishedEpochSec = item.publishedEpochSec,
+                        sourceUrl = item.url,
                     )
                 }
             }
