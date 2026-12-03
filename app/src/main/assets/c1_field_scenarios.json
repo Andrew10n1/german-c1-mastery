@@ -822,6 +822,142 @@
         "LAW",
         "Gesellschaft"
       ]
+    },
+    {
+      "id": "fs_it_01",
+      "scenarioFamilyId": "fam_it_postmortem",
+      "title": "Postmortem: Produktionsausfall ohne Schuldzuweisung aufarbeiten",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Incident-Analyse sachlich führen und Ableitungen formulieren",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.2",
+      "learningObjective": "Einen Produktionsausfall im Team aufarbeiten: Zeitachse rekonstruieren, Ursachen von Auslösern trennen, Maßnahmen ableiten, ohne Einzelne zu belasten.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal war die Bestellplattform am Dienstag für zwei Stunden nicht erreichbar; Ursache war eine Datenbankmigration, die ein Entwickler ohne vorherige Probeläufe ausgerollt hatte. Im Postmortem mit dem Team wollen Sie die Zeitachse rekonstruieren, den systemischen Beitrag (fehlende Probelauf-Pflicht) vom individuellen Fehlverhalten trennen und drei Maßnahmen ableiten, ohne den Kollegen vor der Runde an den Pranger zu stellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal war die Bestellplattform am Dienstag zwei Stunden down; Ursache war eine Datenbankmigration, die ein Entwickler ohne Probelauf ausgerollt hatte. Im Postmortem willst du die Zeitachse rekonstruieren, den systemischen Beitrag (fehlende Probelauf-Pflicht) vom persönlichen Fehler trennen und drei Maßnahmen ableiten, ohne den Kollegen vor der Runde bloßzustellen.",
+      "speakingTask": "Eröffnen Sie das Postmortem in vier Sätzen: Ziel der Runde, Zeitachse in Kürze, Trennung von Auslöser und Rahmenbedingungen, Regeln der Analyse.",
+      "interactionTask": "Der Entwickler sagt: ‚Dann sagt doch gleich, dass ich schuld bin.‘ Halten Sie die systemische Analyse aufrecht, ohne seine Verantwortung zu leugnen.",
+      "speakingTaskInformell": "Eröffne das Postmortem in vier Sätzen: Ziel der Runde, die Zeitachse kurz, die Trennung von Auslöser und Rahmenbedingungen, die Regeln der Analyse.",
+      "interactionTaskInformell": "Der Entwickler sagt: ‚Sag doch gleich, dass ich schuld bin.‘ Halt die systemische Analyse hoch, ohne seine Verantwortung zu leugnen.",
+      "transferTask": "Übertragen Sie die Analysestruktur auf ein Kundengespräch, in dem Sie denselben Ausfall nach außen erklären müssen.",
+      "transferTaskInformell": "Übertrag die Analysestruktur auf ein Kundengespräch, wo du denselben Ausfall nach außen erklärst.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fs_it_02",
+      "scenarioFamilyId": "fam_it_review",
+      "title": "Sprint-Review: Verzug gegenüber Stakeholdern erklären",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Verzug transparent erklären und Prioritäten neu verhandeln",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Lieferverzug im Sprint-Review gegenüber fachfremden Stakeholdern transparent erklären und die Prioritäten für den nächsten Sprint neu verhandeln.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDas Team des fiktiven Softwarehauses am Kanal hat im Sprint nur zwei von vier zugesagten Funktionen fertiggestellt; eine unterschätzte Integration in ein Altsystem hat die halbe Kapazität gebunden. Im Review sitzen Stakeholder aus Vertrieb und Marketing, die mit den Funktionen Kampagnen geplant haben. Erklären Sie den Verzug ohne Ausflüchte und ohne Fachjargon, übernehmen Sie die Verantwortung für die Fehleinschätzung und verhandeln Sie die Prioritäten für den nächsten Sprint neu.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDas Team des fiktiven Softwarehauses am Kanal hat im Sprint nur zwei von vier zugesagten Funktionen fertig; eine unterschätzte Integration in ein Altsystem hat die halbe Kapazität gefressen. Im Review sitzen Stakeholder aus Vertrieb und Marketing, die mit den Funktionen Kampagnen geplant haben. Erklär den Verzug ohne Ausflüchte und ohne Fachjargon, übernimm die Verantwortung für die Fehleinschätzung und verhandel die Prioritäten für den nächsten Sprint neu.",
+      "speakingTask": "Erklären Sie den Verzug in vier Sätzen: was fertig ist, warum der Rest fehlt, Ihr Anteil an der Fehleinschätzung, Vorschlag für die neuen Prioritäten.",
+      "interactionTask": "Ein Stakeholder sagt: ‚Die Kampagne steht, ich brauche die Funktion nächste Woche.‘ Bleiben Sie verbindlich, ohne eine Zusage zu machen, die das Team nicht halten kann.",
+      "speakingTaskInformell": "Erklär den Verzug in vier Sätzen: was fertig ist, warum der Rest fehlt, dein Anteil an der Fehleinschätzung, dein Vorschlag für die neuen Prioritäten.",
+      "interactionTaskInformell": "Ein Stakeholder sagt: ‚Die Kampagne steht, ich brauche die Funktion nächste Woche.‘ Bleib verbindlich, ohne etwas zu versprechen, das das Team nicht halten kann.",
+      "transferTask": "Übertragen Sie die Erklärung auf eine schriftliche Statusmail an dieselbe Runde.",
+      "transferTaskInformell": "Übertrag die Erklärung auf eine schriftliche Statusmail an dieselbe Runde.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_03",
+      "scenarioFamilyId": "fam_it_architektur",
+      "title": "Architekturrunde: Rewrite versus schrittweise Modernisierung abwägen",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Technische Optionen mit Risiko und Aufwand abwägen",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.2",
+      "learningObjective": "In der Architekturrunde einen Neuschreiben-Vorschlag gegen die schrittweise Modernisierung abwägen: Risiken, Kosten, Lieferfähigkeit während der Umstellung.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal schlägt ein Senior-Entwickler vor, das veraltete Kernmodul komplett neu zu schreiben. Sie vertreten die schrittweise Modernisierung. In der Architekturrunde wägen Sie beide Optionen ab: Entwicklungsgeschwindigkeit danach, Risiko eines Big-Bang-Rewrites, Lieferfähigkeit während der Umstellung und die Erfahrung aus früheren Projekten. Ziel ist eine Entscheidung, die das Team mitträgt.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal schlägt ein Senior-Entwickler vor, das veraltete Kernmodul komplett neu zu schreiben. Du vertrittst die schrittweise Modernisierung. In der Architekturrunde wägst du beide Optionen ab: Entwicklungsgeschwindigkeit danach, Risiko eines Big-Bang-Rewrites, Lieferfähigkeit während der Umstellung und die Erfahrungen aus früheren Projekten. Ziel ist eine Entscheidung, die das Team mitträgt.",
+      "speakingTask": "Tragen Sie die Abwägung in vier Sätzen vor: beide Optionen, das Rewrite-Risiko, die schrittweise Alternative, Ihre Empfehlung mit Bedingung.",
+      "interactionTask": "Der Senior sagt: ‚Schrittweise heißt doch nur, dass wir den Schmerz auf Jahre strecken.‘ Begegnen Sie dem Einwand mit Erfahrungswerten, nicht mit Theorie.",
+      "speakingTaskInformell": "Trag die Abwägung in vier Sätzen vor: beide Optionen, das Rewrite-Risiko, die schrittweise Alternative, deine Empfehlung mit Bedingung.",
+      "interactionTaskInformell": "Der Senior sagt: ‚Schrittweise heißt doch nur, dass wir den Schmerz auf Jahre strecken.‘ Kontere mit Erfahrungswerten, nicht mit Theorie.",
+      "transferTask": "Übertragen Sie die Abwägung auf eine Entscheidungsvorlage für das Management in nichttechnischer Sprache.",
+      "transferTaskInformell": "Übertrag die Abwägung auf eine Entscheidungsvorlage fürs Management in nichttechnischer Sprache.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_04",
+      "scenarioFamilyId": "fam_it_anforderungen",
+      "title": "Anforderungsgespräch: Vage Kundenwünsche präzisieren",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Anforderungen durch gezielte Rückfragen schärfen",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen vagen Kundenwunsch (‚schneller und einfacher‘) durch gezielte Rückfragen in prüfbare Anforderungen übersetzen, ohne den Kunden vorzuführen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin Bestandskunde des fiktiven Softwarehauses am Kanal wünscht sich, die Auswertung solle ‚schneller und einfacher‘ werden. Im Anforderungsgespräch wollen Sie herausfinden, welche Schritte konkret zu langsam sind, wer die Nutzer sind und welches Ergebnis zählt. Führen Sie das Gespräch mit gezielten Rückfragen, spiegeln Sie Ihr Verständnis und fixieren Sie drei prüfbare Anforderungen, ohne den Kunden mit Fachbegriffen zu überfordern.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin Bestandskunde des fiktiven Softwarehauses am Kanal wünscht sich, die Auswertung solle schneller und einfacher werden. Im Anforderungsgespräch willst du herausfinden, welche Schritte konkret zu langsam sind, wer die Nutzer sind und welches Ergebnis zählt. Führ das Gespräch mit gezielten Rückfragen, spiegel dein Verständnis und fixiere drei prüfbare Anforderungen, ohne den Kunden mit Fachbegriffen zu überfordern.",
+      "speakingTask": "Fassen Sie das Gesprächszwischenergebnis in vier Sätzen zusammen: verstandenes Problem, Nutzerkreis, drei prüfbare Anforderungen, offener Punkt.",
+      "interactionTask": "Der Kunde sagt: ‚Sie sind doch die Experten, bauen Sie einfach was Gutes.‘ Holen Sie ihn behutsam zurück in die Mitverantwortung.",
+      "speakingTaskInformell": "Fass das Zwischenergebnis in vier Sätzen zusammen: verstandenes Problem, Nutzerkreis, drei prüfbare Anforderungen, offener Punkt.",
+      "interactionTaskInformell": "Der Kunde sagt: ‚Ihr seid doch die Experten, baut einfach was Gutes.‘ Hol ihn behutsam zurück in die Mitverantwortung.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf einen Change-Request, bei dem der Kunde mitten im Projekt den Umfang ausweiten will.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf einen Change-Request, wo der Kunde mitten im Projekt mehr will.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_05",
+      "scenarioFamilyId": "fam_it_retro",
+      "title": "Retrospektive: Wiederkehrenden Konflikt im Team moderieren",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Konflikt moderieren und Vereinbarungen fixieren",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "In der Retrospektive den wiederkehrenden Konflikt zwischen Entwicklung und Qualitätssicherung moderieren und eine verbindliche Vereinbarung erreichen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal reibt sich das Team an einem Dauerkonflikt: Die Entwickler fühlen sich von späten Testrückmeldungen blockiert, die Qualitätssicherung fühlt sich überrannt, weil kurz vor Sprintende getestet wird. In der Retrospektive wollen Sie beide Perspektiven anhören, das Muster dahinter sichtbar machen und eine verbindliche Vereinbarung für den nächsten Sprint fixieren, ohne Partei zu ergreifen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal reibt sich das Team an einem Dauerkonflikt: Die Entwickler fühlen sich von späten Testrückmeldungen blockiert, die QS fühlt sich überrannt, weil kurz vor Sprintende getestet wird. In der Retro willst du beide Perspektiven anhören, das Muster dahinter sichtbar machen und eine verbindliche Vereinbarung für den nächsten Sprint fixieren, ohne Partei zu ergreifen.",
+      "speakingTask": "Moderieren Sie in vier Sätzen: beide Perspektiven würdigen, das gemeinsame Muster benennen, die konkrete Vereinbarung, der Prüfpunkt im nächsten Sprint.",
+      "interactionTask": "Ein Entwickler sagt: ‚Die QS bremst uns jedes Mal aus.‘ Halten Sie die Moderation sachlich, ohne die Kritik abzuwürgen.",
+      "speakingTaskInformell": "Moderiere in vier Sätzen: beide Perspektiven würdigen, das gemeinsame Muster benennen, die konkrete Vereinbarung, der Prüfpunkt im nächsten Sprint.",
+      "interactionTaskInformell": "Ein Entwickler sagt: ‚Die QS bremst uns jedes Mal aus.‘ Halt die Moderation sachlich, ohne die Kritik abzuwürgen.",
+      "transferTask": "Übertragen Sie die Moderation auf einen Konflikt zwischen zwei Entwicklern über Code-Review-Tiefe.",
+      "transferTaskInformell": "Übertrag die Moderation auf einen Konflikt zwischen zwei Entwicklern über die Tiefe der Code-Reviews.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_it_06",
+      "scenarioFamilyId": "fam_it_onboarding",
+      "title": "Übergabe: Verantwortung für ein Altsystem übergeben",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Implizites Wissen strukturiert weitergeben",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Die Verantwortung für ein schlecht dokumentiertes Altsystem so übergeben, dass der Nachfolger die Risiken, Fallstricke und Kontakte kennt.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEine Kollegin verlässt das fiktive Softwarehaus am Kanal und übergibt Ihnen die Verantwortung für ein Altsystem, das nur sie wirklich kennt: Deployment-Pfade, bekannte Fehler, heikle Stellen im Code, wichtige Kontakte beim Kunden. Strukturieren Sie das Übergabegespräch so, dass die Risiken, die Fallstricke und die informellen Regeln sichtbar werden, und fixieren Sie, was dokumentiert werden muss.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEine Kollegin verlässt das fiktive Softwarehaus am Kanal und übergibt dir die Verantwortung für ein Altsystem, das nur sie wirklich kennt: Deployment-Pfade, bekannte Fehler, heikle Stellen im Code, wichtige Kontakte beim Kunden. Strukturier das Übergabegespräch so, dass Risiken, Fallstricke und informelle Regeln sichtbar werden, und fixiere, was dokumentiert werden muss.",
+      "speakingTask": "Strukturieren Sie die Übergabe in vier Sätzen: Systemzweck, größte Risiken, heikle Stellen, was bis zum Ausscheiden dokumentiert wird.",
+      "interactionTask": "Die Kollegin sagt: ‚Das meiste steht doch im Code, da müssen Sie einfach nur reinlesen.‘ Formulieren Sie freundlich, aber klar, welches Wissen im Code eben nicht steht.",
+      "speakingTaskInformell": "Strukturier die Übergabe in vier Sätzen: Systemzweck, größte Risiken, heikle Stellen, was bis zu ihrem Ausscheiden dokumentiert wird.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Das meiste steht doch im Code, da musst du einfach nur reinlesen.‘ Sag freundlich, aber klar, welches Wissen im Code eben nicht steht.",
+      "transferTask": "Übertragen Sie die Übergabestruktur auf eine Notfall-Übergabe, bei der nur zwei Tage Zeit bleiben.",
+      "transferTaskInformell": "Übertrag die Übergabestruktur auf eine Notfall-Übergabe, wo nur zwei Tage Zeit bleiben.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
     }
   ],
   "exercises": [
@@ -1640,6 +1776,142 @@
       "tags": [
         "LAW",
         "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_it_01",
+      "scenarioFamilyId": "fam_it_postmortem",
+      "title": "Postmortem: Produktionsausfall ohne Schuldzuweisung aufarbeiten",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Incident-Analyse sachlich führen und Ableitungen formulieren",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.2",
+      "learningObjective": "Einen Produktionsausfall im Team aufarbeiten: Zeitachse rekonstruieren, Ursachen von Auslösern trennen, Maßnahmen ableiten, ohne Einzelne zu belasten.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal war die Bestellplattform am Dienstag für zwei Stunden nicht erreichbar; Ursache war eine Datenbankmigration, die ein Entwickler ohne vorherige Probeläufe ausgerollt hatte. Im Postmortem mit dem Team wollen Sie die Zeitachse rekonstruieren, den systemischen Beitrag (fehlende Probelauf-Pflicht) vom individuellen Fehlverhalten trennen und drei Maßnahmen ableiten, ohne den Kollegen vor der Runde an den Pranger zu stellen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal war die Bestellplattform am Dienstag zwei Stunden down; Ursache war eine Datenbankmigration, die ein Entwickler ohne Probelauf ausgerollt hatte. Im Postmortem willst du die Zeitachse rekonstruieren, den systemischen Beitrag (fehlende Probelauf-Pflicht) vom persönlichen Fehler trennen und drei Maßnahmen ableiten, ohne den Kollegen vor der Runde bloßzustellen.",
+      "speakingTask": "Eröffnen Sie das Postmortem in vier Sätzen: Ziel der Runde, Zeitachse in Kürze, Trennung von Auslöser und Rahmenbedingungen, Regeln der Analyse.",
+      "interactionTask": "Der Entwickler sagt: ‚Dann sagt doch gleich, dass ich schuld bin.‘ Halten Sie die systemische Analyse aufrecht, ohne seine Verantwortung zu leugnen.",
+      "speakingTaskInformell": "Eröffne das Postmortem in vier Sätzen: Ziel der Runde, die Zeitachse kurz, die Trennung von Auslöser und Rahmenbedingungen, die Regeln der Analyse.",
+      "interactionTaskInformell": "Der Entwickler sagt: ‚Sag doch gleich, dass ich schuld bin.‘ Halt die systemische Analyse hoch, ohne seine Verantwortung zu leugnen.",
+      "transferTask": "Übertragen Sie die Analysestruktur auf ein Kundengespräch, in dem Sie denselben Ausfall nach außen erklären müssen.",
+      "transferTaskInformell": "Übertrag die Analysestruktur auf ein Kundengespräch, wo du denselben Ausfall nach außen erklärst.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fs_it_02",
+      "scenarioFamilyId": "fam_it_review",
+      "title": "Sprint-Review: Verzug gegenüber Stakeholdern erklären",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Verzug transparent erklären und Prioritäten neu verhandeln",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen Lieferverzug im Sprint-Review gegenüber fachfremden Stakeholdern transparent erklären und die Prioritäten für den nächsten Sprint neu verhandeln.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDas Team des fiktiven Softwarehauses am Kanal hat im Sprint nur zwei von vier zugesagten Funktionen fertiggestellt; eine unterschätzte Integration in ein Altsystem hat die halbe Kapazität gebunden. Im Review sitzen Stakeholder aus Vertrieb und Marketing, die mit den Funktionen Kampagnen geplant haben. Erklären Sie den Verzug ohne Ausflüchte und ohne Fachjargon, übernehmen Sie die Verantwortung für die Fehleinschätzung und verhandeln Sie die Prioritäten für den nächsten Sprint neu.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDas Team des fiktiven Softwarehauses am Kanal hat im Sprint nur zwei von vier zugesagten Funktionen fertig; eine unterschätzte Integration in ein Altsystem hat die halbe Kapazität gefressen. Im Review sitzen Stakeholder aus Vertrieb und Marketing, die mit den Funktionen Kampagnen geplant haben. Erklär den Verzug ohne Ausflüchte und ohne Fachjargon, übernimm die Verantwortung für die Fehleinschätzung und verhandel die Prioritäten für den nächsten Sprint neu.",
+      "speakingTask": "Erklären Sie den Verzug in vier Sätzen: was fertig ist, warum der Rest fehlt, Ihr Anteil an der Fehleinschätzung, Vorschlag für die neuen Prioritäten.",
+      "interactionTask": "Ein Stakeholder sagt: ‚Die Kampagne steht, ich brauche die Funktion nächste Woche.‘ Bleiben Sie verbindlich, ohne eine Zusage zu machen, die das Team nicht halten kann.",
+      "speakingTaskInformell": "Erklär den Verzug in vier Sätzen: was fertig ist, warum der Rest fehlt, dein Anteil an der Fehleinschätzung, dein Vorschlag für die neuen Prioritäten.",
+      "interactionTaskInformell": "Ein Stakeholder sagt: ‚Die Kampagne steht, ich brauche die Funktion nächste Woche.‘ Bleib verbindlich, ohne etwas zu versprechen, das das Team nicht halten kann.",
+      "transferTask": "Übertragen Sie die Erklärung auf eine schriftliche Statusmail an dieselbe Runde.",
+      "transferTaskInformell": "Übertrag die Erklärung auf eine schriftliche Statusmail an dieselbe Runde.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_03",
+      "scenarioFamilyId": "fam_it_architektur",
+      "title": "Architekturrunde: Rewrite versus schrittweise Modernisierung abwägen",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Technische Optionen mit Risiko und Aufwand abwägen",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.2",
+      "learningObjective": "In der Architekturrunde einen Neuschreiben-Vorschlag gegen die schrittweise Modernisierung abwägen: Risiken, Kosten, Lieferfähigkeit während der Umstellung.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal schlägt ein Senior-Entwickler vor, das veraltete Kernmodul komplett neu zu schreiben. Sie vertreten die schrittweise Modernisierung. In der Architekturrunde wägen Sie beide Optionen ab: Entwicklungsgeschwindigkeit danach, Risiko eines Big-Bang-Rewrites, Lieferfähigkeit während der Umstellung und die Erfahrung aus früheren Projekten. Ziel ist eine Entscheidung, die das Team mitträgt.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal schlägt ein Senior-Entwickler vor, das veraltete Kernmodul komplett neu zu schreiben. Du vertrittst die schrittweise Modernisierung. In der Architekturrunde wägst du beide Optionen ab: Entwicklungsgeschwindigkeit danach, Risiko eines Big-Bang-Rewrites, Lieferfähigkeit während der Umstellung und die Erfahrungen aus früheren Projekten. Ziel ist eine Entscheidung, die das Team mitträgt.",
+      "speakingTask": "Tragen Sie die Abwägung in vier Sätzen vor: beide Optionen, das Rewrite-Risiko, die schrittweise Alternative, Ihre Empfehlung mit Bedingung.",
+      "interactionTask": "Der Senior sagt: ‚Schrittweise heißt doch nur, dass wir den Schmerz auf Jahre strecken.‘ Begegnen Sie dem Einwand mit Erfahrungswerten, nicht mit Theorie.",
+      "speakingTaskInformell": "Trag die Abwägung in vier Sätzen vor: beide Optionen, das Rewrite-Risiko, die schrittweise Alternative, deine Empfehlung mit Bedingung.",
+      "interactionTaskInformell": "Der Senior sagt: ‚Schrittweise heißt doch nur, dass wir den Schmerz auf Jahre strecken.‘ Kontere mit Erfahrungswerten, nicht mit Theorie.",
+      "transferTask": "Übertragen Sie die Abwägung auf eine Entscheidungsvorlage für das Management in nichttechnischer Sprache.",
+      "transferTaskInformell": "Übertrag die Abwägung auf eine Entscheidungsvorlage fürs Management in nichttechnischer Sprache.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_04",
+      "scenarioFamilyId": "fam_it_anforderungen",
+      "title": "Anforderungsgespräch: Vage Kundenwünsche präzisieren",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Anforderungen durch gezielte Rückfragen schärfen",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Einen vagen Kundenwunsch (‚schneller und einfacher‘) durch gezielte Rückfragen in prüfbare Anforderungen übersetzen, ohne den Kunden vorzuführen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin Bestandskunde des fiktiven Softwarehauses am Kanal wünscht sich, die Auswertung solle ‚schneller und einfacher‘ werden. Im Anforderungsgespräch wollen Sie herausfinden, welche Schritte konkret zu langsam sind, wer die Nutzer sind und welches Ergebnis zählt. Führen Sie das Gespräch mit gezielten Rückfragen, spiegeln Sie Ihr Verständnis und fixieren Sie drei prüfbare Anforderungen, ohne den Kunden mit Fachbegriffen zu überfordern.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin Bestandskunde des fiktiven Softwarehauses am Kanal wünscht sich, die Auswertung solle schneller und einfacher werden. Im Anforderungsgespräch willst du herausfinden, welche Schritte konkret zu langsam sind, wer die Nutzer sind und welches Ergebnis zählt. Führ das Gespräch mit gezielten Rückfragen, spiegel dein Verständnis und fixiere drei prüfbare Anforderungen, ohne den Kunden mit Fachbegriffen zu überfordern.",
+      "speakingTask": "Fassen Sie das Gesprächszwischenergebnis in vier Sätzen zusammen: verstandenes Problem, Nutzerkreis, drei prüfbare Anforderungen, offener Punkt.",
+      "interactionTask": "Der Kunde sagt: ‚Sie sind doch die Experten, bauen Sie einfach was Gutes.‘ Holen Sie ihn behutsam zurück in die Mitverantwortung.",
+      "speakingTaskInformell": "Fass das Zwischenergebnis in vier Sätzen zusammen: verstandenes Problem, Nutzerkreis, drei prüfbare Anforderungen, offener Punkt.",
+      "interactionTaskInformell": "Der Kunde sagt: ‚Ihr seid doch die Experten, baut einfach was Gutes.‘ Hol ihn behutsam zurück in die Mitverantwortung.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf einen Change-Request, bei dem der Kunde mitten im Projekt den Umfang ausweiten will.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf einen Change-Request, wo der Kunde mitten im Projekt mehr will.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_it_05",
+      "scenarioFamilyId": "fam_it_retro",
+      "title": "Retrospektive: Wiederkehrenden Konflikt im Team moderieren",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Konflikt moderieren und Vereinbarungen fixieren",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "In der Retrospektive den wiederkehrenden Konflikt zwischen Entwicklung und Qualitätssicherung moderieren und eine verbindliche Vereinbarung erreichen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal reibt sich das Team an einem Dauerkonflikt: Die Entwickler fühlen sich von späten Testrückmeldungen blockiert, die Qualitätssicherung fühlt sich überrannt, weil kurz vor Sprintende getestet wird. In der Retrospektive wollen Sie beide Perspektiven anhören, das Muster dahinter sichtbar machen und eine verbindliche Vereinbarung für den nächsten Sprint fixieren, ohne Partei zu ergreifen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIm fiktiven Softwarehaus am Kanal reibt sich das Team an einem Dauerkonflikt: Die Entwickler fühlen sich von späten Testrückmeldungen blockiert, die QS fühlt sich überrannt, weil kurz vor Sprintende getestet wird. In der Retro willst du beide Perspektiven anhören, das Muster dahinter sichtbar machen und eine verbindliche Vereinbarung für den nächsten Sprint fixieren, ohne Partei zu ergreifen.",
+      "speakingTask": "Moderieren Sie in vier Sätzen: beide Perspektiven würdigen, das gemeinsame Muster benennen, die konkrete Vereinbarung, der Prüfpunkt im nächsten Sprint.",
+      "interactionTask": "Ein Entwickler sagt: ‚Die QS bremst uns jedes Mal aus.‘ Halten Sie die Moderation sachlich, ohne die Kritik abzuwürgen.",
+      "speakingTaskInformell": "Moderiere in vier Sätzen: beide Perspektiven würdigen, das gemeinsame Muster benennen, die konkrete Vereinbarung, der Prüfpunkt im nächsten Sprint.",
+      "interactionTaskInformell": "Ein Entwickler sagt: ‚Die QS bremst uns jedes Mal aus.‘ Halt die Moderation sachlich, ohne die Kritik abzuwürgen.",
+      "transferTask": "Übertragen Sie die Moderation auf einen Konflikt zwischen zwei Entwicklern über Code-Review-Tiefe.",
+      "transferTaskInformell": "Übertrag die Moderation auf einen Konflikt zwischen zwei Entwicklern über die Tiefe der Code-Reviews.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_it_06",
+      "scenarioFamilyId": "fam_it_onboarding",
+      "title": "Übergabe: Verantwortung für ein Altsystem übergeben",
+      "skill": "SOFTWARE_COMMUNICATION",
+      "subskill": "Implizites Wissen strukturiert weitergeben",
+      "context": "IT_SOFTWARE",
+      "difficulty": "C1.1",
+      "learningObjective": "Die Verantwortung für ein schlecht dokumentiertes Altsystem so übergeben, dass der Nachfolger die Risiken, Fallstricke und Kontakte kennt.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEine Kollegin verlässt das fiktive Softwarehaus am Kanal und übergibt Ihnen die Verantwortung für ein Altsystem, das nur sie wirklich kennt: Deployment-Pfade, bekannte Fehler, heikle Stellen im Code, wichtige Kontakte beim Kunden. Strukturieren Sie das Übergabegespräch so, dass die Risiken, die Fallstricke und die informellen Regeln sichtbar werden, und fixieren Sie, was dokumentiert werden muss.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEine Kollegin verlässt das fiktive Softwarehaus am Kanal und übergibt dir die Verantwortung für ein Altsystem, das nur sie wirklich kennt: Deployment-Pfade, bekannte Fehler, heikle Stellen im Code, wichtige Kontakte beim Kunden. Strukturier das Übergabegespräch so, dass Risiken, Fallstricke und informelle Regeln sichtbar werden, und fixiere, was dokumentiert werden muss.",
+      "speakingTask": "Strukturieren Sie die Übergabe in vier Sätzen: Systemzweck, größte Risiken, heikle Stellen, was bis zum Ausscheiden dokumentiert wird.",
+      "interactionTask": "Die Kollegin sagt: ‚Das meiste steht doch im Code, da müssen Sie einfach nur reinlesen.‘ Formulieren Sie freundlich, aber klar, welches Wissen im Code eben nicht steht.",
+      "speakingTaskInformell": "Strukturier die Übergabe in vier Sätzen: Systemzweck, größte Risiken, heikle Stellen, was bis zu ihrem Ausscheiden dokumentiert wird.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Das meiste steht doch im Code, da musst du einfach nur reinlesen.‘ Sag freundlich, aber klar, welches Wissen im Code eben nicht steht.",
+      "transferTask": "Übertragen Sie die Übergabestruktur auf eine Notfall-Übergabe, bei der nur zwei Tage Zeit bleiben.",
+      "transferTaskInformell": "Übertrag die Übergabestruktur auf eine Notfall-Übergabe, wo nur zwei Tage Zeit bleiben.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
       ]
     }
   ]

@@ -1032,6 +1032,185 @@
         "LAW",
         "Gesellschaft"
       ]
+    },
+    {
+      "id": "fsp_it_01",
+      "title": "Ausfall ohne Schuldzuweisung einordnen",
+      "targetSentence": "Ein Mensch hat einen Fehler gemacht, und ein System hat ihn durchgelassen; beides gehört auf den Tisch, und die Maßnahmen richten sich an das System.",
+      "targetSentenceInformell": "Ein Mensch hat einen Fehler gemacht, und ein System hat ihn durchgelassen; beides gehört auf den Tisch, und die Maßnahmen zielen aufs System.",
+      "category": "REDEMITTEL_EINORDNUNG",
+      "contextBrief": "Einen Vorfall sachlich und ohne Anklage einordnen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Maßnahmen",
+          "ipa": "ˈmaːsˌnaːmən",
+          "focusArea": "Eszett",
+          "tipDe": "Das ß steht nach langem a und wird wie ein scharfes s gesprochen."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und sachlich sprechen; danach Vorfall und Maßnahmen austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_02",
+      "title": "Fehleinschätzung eingestehen",
+      "targetSentence": "Wir haben den Aufwand der Integration unterschätzt, und das ist meine Verantwortung; was jetzt zählt, ist, die offenen Funktionen gegen Ihre Termine richtig zu priorisieren.",
+      "targetSentenceInformell": "Wir haben den Aufwand der Integration unterschätzt, und das geht auf mich; was jetzt zählt, ist, die offenen Funktionen gegen eure Termine richtig zu priorisieren.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Verantwortung übernehmen und zur Lösung überleiten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Integration",
+          "ipa": "ɪntəɡʁaˈtsjoːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und ohne Hast sprechen; danach Aufgabe und Termin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_03",
+      "title": "Empfehlung mit Erfahrungswerten",
+      "targetSentence": "Zwei frühere Rewrite-Versuche sind am Parallelbetrieb gescheitert; ich empfehle daher die schrittweise Modernisierung, beginnend mit der Schnittstelle, die uns heute am meisten kostet.",
+      "targetSentenceInformell": "Zwei frühere Rewrite-Versuche sind am Parallelbetrieb gescheitert; ich empfehle deshalb die schrittweise Modernisierung, angefangen bei der Schnittstelle, die uns heute am meisten kostet.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Eine Empfehlung mit Erfahrung statt mit Meinung begründen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Schnittstelle",
+          "ipa": "ˈʃnɪtˌʃtɛlə",
+          "focusArea": "Doppeltes scht",
+          "tipDe": "Beide st-Verbindungen werden zu scht."
+        }
+      ],
+      "practiceInstructionDe": "Langsam, dann zügig; danach Erfahrung und ersten Schritt austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_04",
+      "title": "Rückfrage alltagsnah stellen",
+      "targetSentence": "Zeigen Sie mir einen typischen Tag: Welcher Klickweg nervt am meisten, und wie sollte er sich anfühlen, wenn wir fertig sind?",
+      "targetSentenceInformell": "Zeig mir einen typischen Tag: Welcher Klickweg nervt am meisten, und wie soll er sich anfühlen, wenn wir fertig sind?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Eine Rückfrage so stellen, dass der Kunde sie beantworten kann.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Klickweg",
+          "ipa": "ˈklɪkˌveːk",
+          "focusArea": "Kompositum",
+          "tipDe": "Das ck kurz und knackig sprechen."
+        }
+      ],
+      "practiceInstructionDe": "Neugierig und offen sprechen; danach Vorgang und Zielbild austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_05",
+      "title": "Muster hinter dem Konflikt benennen",
+      "targetSentence": "Beide Beschwerden beschreiben dasselbe Muster: Das Testen beginnt zu spät im Sprint; genau das ändern wir, nicht die Menschen.",
+      "targetSentenceInformell": "Beide Beschwerden beschreiben dasselbe Muster: Das Testen fängt zu spät im Sprint an; genau das ändern wir, nicht die Leute.",
+      "category": "REDEMITTEL_MUSTER",
+      "contextBrief": "Von Positionen zum gemeinsamen Muster überleiten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Muster",
+          "ipa": "ˈmʊstɐ",
+          "focusArea": "Kurzer Vokal",
+          "tipDe": "Das u ist kurz, das r am Ende vokalisch."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und moderierend sprechen; danach Muster und Vereinbarung austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_06",
+      "title": "Wissen jenseits des Codes benennen",
+      "targetSentence": "Im Code steht, was das System tut; nicht darin steht, warum es so wurde, welche Absprachen mit dem Kunden gelten und welche Stelle beim Anfassen bricht.",
+      "targetSentenceInformell": "Im Code steht, was das System tut; nicht drin steht, warum es so wurde, welche Absprachen mit dem Kunden gelten und welche Stelle beim Anfassen bricht.",
+      "category": "REDEMITTEL_ABGRENZUNG",
+      "contextBrief": "Implizites Wissen sichtbar machen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Absprachen",
+          "ipa": "ˈʔapˌʃpʁaxn̩",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und deutlich sprechen; danach Wissensarten austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "fsp_it_07",
+      "title": "Verbindlichkeit ohne falsche Zusage",
+      "targetSentence": "Ich höre, dass Ihre Kampagne auf diese Funktion angewiesen ist; versprechen kann ich erst nach der Planung am Montag, prüfen werde ich es bis dahin mit oberster Priorität.",
+      "targetSentenceInformell": "Ich höre, dass eure Kampagne auf diese Funktion angewiesen ist; versprechen kann ich erst nach der Planung am Montag, aber ich prüfe es bis dahin mit oberster Priorität.",
+      "category": "PRAGMATIK_VERBINDLICHKEIT",
+      "contextBrief": "Druck annehmen, ohne eine unhaltbare Zusage zu machen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "angewiesen",
+          "ipa": "ˈʔanɡəˌviːzn̩",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Verbindlich und ruhig sprechen; danach Anlass und Prüftermin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_it_08",
+      "title": "Status knapp zusammenfassen",
+      "targetSentence": "Zusammenfassend: Zwei Funktionen sind live, zwei hängen an der Integration, und am Montag entscheiden wir gemeinsam, in welcher Reihenfolge sie folgen.",
+      "targetSentenceInformell": "Kurz gesagt: Zwei Funktionen sind live, zwei hängen an der Integration, und am Montag entscheiden wir gemeinsam, in welcher Reihenfolge sie kommen.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Einen komplexen Stand in einem Satz schließen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Reihenfolge",
+          "ipa": "ˈʁaɪ̯ənˌfɔlɡə",
+          "focusArea": "Uvulares R",
+          "tipDe": "Das r wird im Rachen gebildet."
+        }
+      ],
+      "practiceInstructionDe": "Als Abschluss eines Reviews sprechen; danach Zahlen und Termin austauschen.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ]
     }
   ]
 }

@@ -770,6 +770,135 @@
       "archetypeId": "REGISTER_COLLOCATION",
       "skillDomain": "WRITING",
       "contextSnippet": "Schriftsatz-Review"
+    },
+    {
+      "id": "fe_it_01",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Postmortem nach einem Produktionsausfall",
+      "typicalErrorDe": "Der Kollege hat die Migration falsch gemacht, deshalb war die Plattform down, und das muss Konsequenzen haben.",
+      "correctedDe": "Ausgelöst wurde der Ausfall durch eine Migration ohne Probelauf; dass ein einzelner Schritt ohne Sicherung produktiv gehen konnte, ist aber ein Versäumnis unserer Prozesse, und genau dort setzen die Maßnahmen an.",
+      "c1AlternativesDe": [
+        "Der Auslöser war eine Migration ohne Probelauf, die Ursache liegt tiefer: Unsere Prozesse ließen einen Produktivschritt ohne Sicherung zu. Die drei Maßnahmen schließen genau diese Lücke.",
+        "Ein Mensch hat einen Fehler gemacht, ein System hat ihn durchgelassen; das Postmortem richtet sich an das System: Probelauf-Pflicht, Vier-Augen-Freigabe, abgesicherter Rückbau."
+      ],
+      "explanationDe": "Auf C1-Niveau trennen Sie Auslöser und Rahmenbedingungen und leiten Maßnahmen aus dem systemischen Beitrag ab; eine Analyse, die beim ‚schuldigen Kollegen‘ stehen bleibt, verhindert den nächsten Ausfall nicht.",
+      "explanationDeInformell": "Auf C1 trennst du Auslöser und Systembeitrag und hängst die Maßnahmen ans System; wer nur den Kollegen benennt, verhindert den nächsten Ausfall nicht.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Postmortem eröffnen"
+    },
+    {
+      "id": "fe_it_02",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Sprint-Review: Verzug erklären",
+      "typicalErrorDe": "Die Integration war komplizierter als gedacht, das konnte niemand ahnen, nächstes Mal wird es besser.",
+      "correctedDe": "Wir haben die Integration in das Altsystem in der Schätzung unterschätzt, und dafür trage ich die Verantwortung; fertig sind zwei Funktionen, und für die beiden offenen schlage ich vor, sie mit Ihnen gegen die neuen Kampagnentermine zu priorisieren.",
+      "c1AlternativesDe": [
+        "Die halbe Kapazität ging in eine Integration, deren Aufwand wir falsch eingeschätzt haben, meine Verantwortung; schauen wir gemeinsam, welche der offenen Funktionen Ihre Kampagne wirklich braucht.",
+        "Zwei von vier Funktionen sind fertig; die anderen scheitern an einer unterschätzten Integration, und die Fehleinschätzung geht auf mich. Ich schlage vor, wir priorisieren die offenen Punkte gegen Ihre Termine."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die Fehleinschätzung als eigene Verantwortung und enden mit einem handhabbaren Vorschlag; ‚das konnte niemand ahnen‘ schiebt die Verantwortung weg, und ‚wird besser‘ ist keine Steuerung.",
+      "explanationDeInformell": "Auf C1 übernimmst du die Fehleinschätzung und endest mit einem konkreten Vorschlag; ‚konnte niemand ahnen‘ schiebt die Verantwortung weg.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Verzug im Review"
+    },
+    {
+      "id": "fe_it_03",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Architekturabwägung Rewrite versus Modernisierung",
+      "typicalErrorDe": "Ein Rewrite ist viel zu riskant, das macht man einfach nicht, das ist bekannt.",
+      "correctedDe": "Ein vollständiger Rewrite bindet ein Jahr Kapazität, in der das Altsystem trotzdem gepflegt werden muss, und frühere Projekte zeigen, dass solche Vorhaben selten im Rahmen bleiben; ich empfehle die schrittweise Modernisierung, beginnend mit der Schnittstelle, die heute am meisten kostet.",
+      "c1AlternativesDe": [
+        "Die Erfahrung aus zwei früheren Rewrite-Versuchen spricht dagegen: Kapazitätsbindung, Parallelbetrieb, Terminrisiko. Die schrittweise Modernisierung liefert denselben Endzustand in Etappen, die jederzeit lieferfähig bleiben.",
+        "Ich rate von einem Big-Bang-Rewrite ab: Ein Jahr Parallelbetrieb, unsichere Termine, doppelte Pflege. Stattdessen modernisieren wir in Etappen, beginnend mit der teuersten Schnittstelle."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie mit Risiken, Kosten und Erfahrungswerten und enden mit einer Empfehlung samt erstem Schritt; Berufsmythen (‚das macht man nicht‘) ersetzen keine Abwägung.",
+      "explanationDeInformell": "Auf C1 begründest du mit Risiken, Kosten und Erfahrung und endest mit einer Empfehlung plus erstem Schritt; ‚das macht man nicht‘ ist kein Argument.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Rewrite-Abwägung"
+    },
+    {
+      "id": "fe_it_04",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Anforderungsgespräch mit vagem Kundenwunsch",
+      "typicalErrorDe": "Schneller und einfacher ist zu vage, das müssen Sie schon genauer sagen, sonst können wir nichts machen.",
+      "correctedDe": "Damit wir richtig bauen, brauche ich ein Bild vom Alltag: Welche Schritte dauern heute am längsten, wer arbeitet damit, und woran würden Sie festmachen, dass es besser geworden ist?",
+      "c1AlternativesDe": [
+        "Helfen Sie mir, den Wunsch konkret zu machen: Welcher Ablauf bremst Sie am meisten aus, wer nutzt die Auswertung, und welches Ergebnis muss am Ende auf einen Blick sichtbar sein?",
+        "Ich übersetze ‚schneller und einfacher‘ gern in Anforderungen; dafür brauche ich drei Dinge: den langsamsten Schritt, den typischen Nutzer und das Ergebnis, das zählt."
+      ],
+      "explanationDe": "Auf C1-Niveau übersetzen Sie Vagheit durch gezielte, alltagsnahe Rückfragen in prüfbare Anforderungen; die Zurückweisung (‚zu vage, sonst können wir nichts machen‘) verlagert die Analysearbeit auf den Kunden.",
+      "explanationDeInformell": "Auf C1 holst du mit gezielten Rückfragen aus dem Alltag heraus, was konkret gemeint ist; ‚zu vage‘ schiebt die Analysearbeit auf den Kunden ab.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Wirtschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Anforderungen schärfen"
+    },
+    {
+      "id": "fe_it_05",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Retrospektive: Konflikt zwischen Entwicklung und QS moderieren",
+      "typicalErrorDe": "Ihr müsst euch einfach besser abstimmen, beide Seiten haben ja irgendwie recht.",
+      "correctedDe": "Die Entwicklung fühlt sich durch späte Rückmeldungen blockiert, die QS durch den Endspurt überrannt; das Muster dahinter ist, dass Testen erst am Sprintende beginnt, und genau dafür vereinbaren wir heute eine frühere Übergabe mit festem Termin.",
+      "c1AlternativesDe": [
+        "Beide Seiten haben einen berechtigten Punkt, und beide beschreiben dasselbe Muster: Das Testen beginnt zu spät. Die Vereinbarung für den nächsten Sprint lautet daher: Übergabe der ersten Stories ab Mitte des Sprints, fester Termin, fester Ansprechpartner.",
+        "Blockierte Entwickler und eine überrannte QS sind zwei Seiten eines Musters: Wir testen zu spät. Statt Schuld zu verteilen, vereinbaren wir eine gestaffelte Übergabe und prüfen sie im nächsten Sprint."
+      ],
+      "explanationDe": "Auf C1-Niveau würdigen Sie beide Perspektiven, machen das dahinterliegende Muster sichtbar und fixieren eine verbindliche Vereinbarung mit Prüfpunkt; die ausgewogene Phrase (‚beide haben recht‘) moderiert nichts.",
+      "explanationDeInformell": "Auf C1 würdigst du beide Seiten, zeigst das Muster dahinter und fixierst eine Vereinbarung mit Prüfpunkt; ‚beide haben recht‘ moderiert nichts.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Konflikt in der Retro"
+    },
+    {
+      "id": "fe_it_06",
+      "field": "IT_SOFTWARE",
+      "situationDe": "Übergabe eines Altsystems",
+      "typicalErrorDe": "Schreiben Sie mir bitte alles Wichtige auf, dann kriege ich das schon hin.",
+      "correctedDe": "Lassen Sie uns die Übergabe nach Risiken strukturieren: Was darf unter keinen Umständen angefasst werden, welche Fehler treten regelmäßig auf, wen rufe ich beim Kunden an, und was davon dokumentieren wir bis zu Ihrem Ausscheiden schriftlich?",
+      "c1AlternativesDe": [
+        "Ich schlage vor, wir gehen das System nach Fallstricken durch: heikle Stellen im Code, wiederkehrende Fehler, informelle Absprachen mit dem Kunden, und wir legen fest, was davon bis zum Abschied schriftlich festgehalten wird.",
+        "Damit die Übergabe trägt, strukturieren wir sie nach Risiken und Kontakten statt nach Codemodulen: Was ist gefährlich, was ist Routine, wer ist wichtig, und was wird noch dokumentiert?"
+      ],
+      "explanationDe": "Auf C1-Niveau strukturieren Sie die Übergabe aktiv nach Risiken, Mustern und Kontakten und fixieren den Dokumentationsumfang; die passive Bitte (‚schreiben Sie alles auf‘) verlässt sich darauf, dass der Gehende weiß, was Sie nicht wissen.",
+      "explanationDeInformell": "Auf C1 strukturierst du die Übergabe aktiv nach Risiken und Kontakten und fixierst, was dokumentiert wird; ‚schreib mir alles auf‘ setzt voraus, dass der Gehende weiß, was du nicht weißt.",
+      "tags": [
+        "IT_SOFTWARE",
+        "Technologie"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Altsystem-Übergabe"
     }
   ]
 }
