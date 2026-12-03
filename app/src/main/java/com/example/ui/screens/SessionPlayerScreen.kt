@@ -350,7 +350,7 @@ fun SessionPlayerScreen(
                     .testTag("session_activity_host")
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.DaylightColors.Night, androidx.compose.ui.graphics.Color(0xFF1B0E1D))
+                            listOf(com.example.ui.ds.DaylightColors.Charcoal, com.example.ui.ds.DaylightColors.Charcoal)
                         )
                     )
                     .padding(horizontal = 18.dp)
@@ -569,7 +569,7 @@ fun SessionPlayerScreen(
                                             }
                                     ) {
                                         DaylightNightScope {
-                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
+                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),

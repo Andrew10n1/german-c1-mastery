@@ -50,6 +50,9 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           heap-size: 512M
+          cores: 4
+          disk-size: 4096M
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
           script: |
             set -e
             adb wait-for-device
@@ -59,6 +62,8 @@ jobs:
             # monkey would then bring the stale process forward and early frames
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
             adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            mkdir -p emulator-shots
+            nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
             adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
             sleep 30
             mkdir -p emulator-shots
@@ -115,12 +120,14 @@ jobs:
             sleep 8
             timeout 30 adb exec-out screencap -p > emulator-shots/walk_12_heute_again.png || true
             # Daily session walk (2 Dec 2026): evidence only, never fails the job.
-            timeout 900 python3 tools/emulator/session_walk.py || true
+            timeout 1500 python3 tools/emulator/session_walk.py || true
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
             # decoder/player progress, not audible sound, and not generated TTS.
             # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
+            adb devices -l > emulator-shots/adb_devices_after_walk.txt 2>&1 || true
+            sudo dmesg 2>/dev/null | grep -iE 'oom|killed process|out of memory|qemu' | tail -40 > emulator-shots/host_dmesg_oom.txt || true
             set +e
             TEST_EXIT=0
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace
