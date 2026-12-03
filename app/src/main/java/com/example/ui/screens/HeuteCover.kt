@@ -230,11 +230,28 @@ internal fun HeuteCover(
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(18.dp))
-                com.example.ui.ds.DsButton(
-                    text = actionLabel,
-                    onClick = onAction,
-                    tag = "start_session_btn"
-                )
+                // 320dp (3 Dec 2026, Instinct, lane I): the label may wrap to two lines instead of
+                // overflowing (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); PaletteB tokens only.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                        .clickable(role = Role.Button, onClick = onAction)
+                        .testTag("start_session_btn")
+                        .padding(horizontal = 20.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = actionLabel,
+                        style = DaylightButtonText,
+                        color = com.example.ui.ds.PaletteB.InkOnLight,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())
