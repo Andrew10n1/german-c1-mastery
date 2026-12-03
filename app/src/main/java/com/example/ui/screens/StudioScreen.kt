@@ -87,48 +87,48 @@ fun StudioScreen(
                 SkillBand(
                     skill = DaylightSkill.SCHREIBEN,
                     index = 3,
-                    photo = DaylightPlaces.berlin,
-                    focusY = 0.25f,
+                    photo = DaylightPlaces.stuttgartSchillerplatz,
+                    focusY = 0.5f,
                     washTop = com.example.ui.ds.PaletteB.BgTop,
                     washBottom = com.example.ui.ds.PaletteB.AccentBlue,
                     tag = "Produzieren",
-                    description = "Schreiben: Brandenburger Tor bei Dämmerung",
+                    description = "Schreiben: Stiftskirche am Schillerplatz in Stuttgart",
                     onClick = onStartWriting,
                     testTag = "studio_start_writing"
                 )
                 SkillBand(
                     skill = DaylightSkill.SPRECHEN,
                     index = 2,
-                    photo = DaylightPlaces.heidelberg,
+                    photo = com.example.R.drawable.photo_speak_munich,
                     focusY = 0.55f,
                     washTop = com.example.ui.ds.PaletteB.CardSurface,
                     washBottom = com.example.ui.ds.PaletteB.AccentViolet,
                     tag = "Produzieren",
-                    description = "Sprechen: Alte Brücke in Heidelberg am Abend",
+                    description = "Sprechen: Maximilianstraße in München",
                     onClick = onStartSpeaking,
                     testTag = "studio_start_speaking"
                 )
                 SkillBand(
                     skill = DaylightSkill.HOEREN,
                     index = 1,
-                    photo = DaylightPlaces.rothenburg,
-                    focusY = 0.7f,
+                    photo = DaylightPlaces.esslingenNeckar,
+                    focusY = 0.5f,
                     washTop = com.example.ui.ds.PaletteB.ElevatedSurface,
                     washBottom = com.example.ui.ds.PaletteB.AccentVioletLight,
                     tag = "Verstehen",
-                    description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
+                    description = "Hören: Blick über Esslingen am Neckar",
                     onClick = onStartListening,
                     testTag = "studio_start_listening"
                 )
                 SkillBand(
                     skill = DaylightSkill.LESEN,
                     index = 0,
-                    photo = DaylightPlaces.hamburg,
+                    photo = com.example.R.drawable.photo_heute_stuttgart,
                     focusY = 0.6f,
                     washTop = com.example.ui.ds.PaletteB.BgTop,
                     washBottom = com.example.ui.ds.PaletteB.GlowLavender,
                     tag = "Verstehen",
-                    description = "Lesen: Speicherstadt in Hamburg am Morgen",
+                    description = "Lesen: Stuttgart am Morgen",
                     onClick = onStartReading,
                     testTag = "studio_start_reading"
                 )
@@ -262,24 +262,18 @@ private fun SkillBand(
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
-        // Lane N (3 Dec 2026): no stock photo. Each band is a charcoal field with one
-        // ember glow whose position moves per skill (editorial, grainy-glow direction).
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.CardSurface))
-            )
-        )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(
-                        x = if (index % 2 == 0) 900f else 220f,
-                        y = 120f + index * 40f
-                    ),
-                    radius = 760f
-                )
-            )
+        // City photo per skill (Andrew, 3 Dec 2026), graded to palette B with a navy scrim so the
+        // serif title stays legible. Same DaylightPhoto treatment as Bibliothek and Profil.
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = photo,
+            focusY = focusY,
+            wash = listOf(0f to washTop, 1f to washBottom),
+            scrim = listOf(
+                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
+                0.6f to com.example.ui.ds.PaletteB.BgMid.copy(alpha = 0.55f),
+                1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f)
+            ),
+            modifier = Modifier.matchParentSize()
         )
         Text(
             text = skill.labelDe,

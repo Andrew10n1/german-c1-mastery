@@ -186,6 +186,15 @@ fun GermanC1AppRoot(
                 welcomePreferences.getBoolean("welcome_completed", false)
         )
     }
+    // 3 Dec 2026 (lane I): Dein Deutsch runs once, right after the welcome, for new installs only.
+    // Anyone who already completed the welcome (existing installs) or arrived by a deep link skips it.
+    var personalisationDone by remember(appContext, openDestination) {
+        mutableStateOf(
+            openDestination != null ||
+                welcomePreferences.getBoolean("personalisation_done", false) ||
+                welcomePreferences.getBoolean("welcome_completed", false)
+        )
+    }
     LaunchedEffect(openDestination) {
         if (openDestination != null && !welcomePreferences.getBoolean("welcome_completed", false)) {
             welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
@@ -206,6 +215,19 @@ fun GermanC1AppRoot(
                 welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
                 hasCompletedWelcome = true
             }
+        )
+        return
+    }
+
+    if (!personalisationDone) {
+        val finishPersonalisation = {
+            welcomePreferences.edit().putBoolean("personalisation_done", true).apply()
+            personalisationDone = true
+        }
+        com.example.ui.screens.PersonalisationRoute(
+            viewModel = viewModel,
+            onFinish = finishPersonalisation,
+            onSkip = finishPersonalisation
         )
         return
     }
@@ -479,7 +501,9 @@ fun GermanC1AppRoot(
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
+                        val personalisation by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         CoachHomeScreen(
+                            personalisationMix = personalisation.mixLabel(),
                             controlState = state,
                             openSubScreen = { route -> openSubScreen(route) },
                             learningObservations = learningObservations,
@@ -503,8 +527,15 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
-                        val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
+                        val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                        val fieldTrack = com.example.domain.model.ContextTrack.fromId(
+                            fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
+                        )
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack
+                        ) {
                         ExploreScreen(
                             state = exploreUiState,
                             interestTopics = contentInterests,
@@ -525,6 +556,7 @@ fun GermanC1AppRoot(
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord
                         )
+                        }
                     }
 
                     composable(ROUTE_LESESAAL) {
@@ -1255,7 +1287,9 @@ fun GermanC1AppRoot(
                         arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
                     ) { backStack ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val storyInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         com.example.ui.screens.PublisherSourceStoryRoute(
+                            interestTopics = storyInterests,
                             resourceId = backStack.arguments?.getString("resourceId").orEmpty(),
                             wordLookupState = wordLookupState,
                             onWordTapped = { word, sentence, sourceTitle, sourceUrl ->
@@ -1421,6 +1455,14 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_PERSONALISATION) {
+                        com.example.ui.screens.PersonalisationRoute(
+                            viewModel = viewModel,
+                            onFinish = { popOrGoHome() },
+                            onSkip = { popOrGoHome() }
+                        )
+                    }
+
                     composable(ROUTE_PLACEMENT) {
                         com.example.ui.screens.PlacementScreen(
                             viewModel = viewModel,
@@ -1536,6 +1578,7 @@ fun GermanC1AppRoot(
                                 quietHoursEnd = quietHoursEnd,
                                 onSetQuietHours = viewModel::setQuietHours,
                                 onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
+                                onOpenMix = { openSubScreen(ROUTE_PERSONALISATION) },
                                 premiumUnlocked = premiumUnlocked,
                                 onOpenPaywall = { openSubScreen(ROUTE_PAYWALL) },
                                 modifier = Modifier.weight(1f)
@@ -1554,6 +1597,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
     articleReaderActive || route?.startsWith("session") == true ||
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
+        route == ROUTE_PERSONALISATION ||
         route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||
         route?.startsWith("story/") == true ||

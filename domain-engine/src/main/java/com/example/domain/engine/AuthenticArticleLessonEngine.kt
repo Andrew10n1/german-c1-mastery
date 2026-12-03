@@ -78,6 +78,7 @@ object AuthenticArticleLessonEngine {
         if (C1SkillDomain.VOCABULARY in focusSkills) s += 1
         s += 2 * article.relatedSkills.count { it in focusSkills }
         s += SourceLinkage.interestScore(article.title, article.sourceName, declaredInterestTopics) * 2
+        s += com.example.data.resource.InterestTopics.matchCount(article, declaredInterestTopics) * 8
         return s
     }
 
