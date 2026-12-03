@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.ds.DsButton
-import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsChip
 import com.example.ui.ds.DsFab
