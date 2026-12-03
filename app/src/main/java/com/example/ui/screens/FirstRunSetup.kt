@@ -374,7 +374,8 @@ private fun StepTonSchrift(
                 value = scale, onValueChange = onScale, valueRange = 0.85f..1.4f,
                 colors = SliderDefaults.colors(
                     thumbColor = b.TextPrimary, activeTrackColor = b.AccentVioletLight,
-                    inactiveTrackColor = b.TextPrimary.copy(alpha = 0.2f)
+                    inactiveTrackColor = b.AccentVioletLight.copy(alpha = 0.35f),
+                    activeTickColor = b.AccentVioletLight, inactiveTickColor = b.AccentVioletLight.copy(alpha = 0.6f)
                 ),
                 modifier = Modifier.padding(top = 18.dp).testTag("setup_text_scale")
             )
