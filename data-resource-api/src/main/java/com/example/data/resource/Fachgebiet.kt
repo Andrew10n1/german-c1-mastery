@@ -10,6 +10,8 @@ package com.example.data.resource
 data class Fachgebiet(
     val id: String,
     val labelDe: String,
+    /** One word for strips and lines (Heute mix, payoff). */
+    val shortDe: String,
     val descriptionDe: String,
     val topics: Set<String>,
     /** ContextTrack ids (core-model) this field maps to; empty = none dedicated yet. */
@@ -17,12 +19,12 @@ data class Fachgebiet(
 ) {
     companion object {
         val ALL: List<Fachgebiet> = listOf(
-            Fachgebiet("ENGINEERING_AUTOMOTIVE", "Ingenieurwesen & Automotive", "Technik, Fertigung, Elektromobilität", setOf("Technologie", "Wirtschaft"), listOf("ENGINEERING")),
-            Fachgebiet("FOOTBALL_COACHING", "Fußball-Coaching", "Training, Taktik, Teamführung", setOf("Sport", "Gesellschaft"), listOf("COACHING")),
-            Fachgebiet("MEDICINE", "Medizin", "Klinik, Forschung, Gesundheitswesen", setOf("Wissenschaft", "Gesellschaft")),
-            Fachgebiet("LAW", "Recht", "Verträge, Gesetze, Verwaltung", setOf("Gesellschaft", "Wirtschaft"), listOf("WORKPLACE")),
-            Fachgebiet("IT_SOFTWARE", "IT & Software", "Entwicklung, Daten, digitale Produkte", setOf("Technologie", "Wissenschaft")),
-            Fachgebiet("EDUCATION", "Bildung", "Schule, Hochschule, Lehre", setOf("Gesellschaft", "Kultur"), listOf("UNIVERSITY"))
+            Fachgebiet("ENGINEERING_AUTOMOTIVE", "Ingenieurwesen & Automotive", "Automotive", "Technik, Fertigung, Elektromobilität", setOf("Technologie", "Wirtschaft"), listOf("ENGINEERING")),
+            Fachgebiet("FOOTBALL_COACHING", "Fußball-Coaching", "Coaching", "Training, Taktik, Teamführung", setOf("Sport", "Gesellschaft"), listOf("COACHING")),
+            Fachgebiet("MEDICINE", "Medizin", "Medizin", "Klinik, Forschung, Gesundheitswesen", setOf("Wissenschaft", "Gesellschaft")),
+            Fachgebiet("LAW", "Recht", "Recht", "Verträge, Gesetze, Verwaltung", setOf("Gesellschaft", "Wirtschaft"), listOf("WORKPLACE")),
+            Fachgebiet("IT_SOFTWARE", "IT & Software", "IT", "Entwicklung, Daten, digitale Produkte", setOf("Technologie", "Wissenschaft")),
+            Fachgebiet("EDUCATION", "Bildung", "Bildung", "Schule, Hochschule, Lehre", setOf("Gesellschaft", "Kultur"), listOf("UNIVERSITY"))
         )
 
         fun byId(id: String): Fachgebiet? = ALL.firstOrNull { it.id == id }
