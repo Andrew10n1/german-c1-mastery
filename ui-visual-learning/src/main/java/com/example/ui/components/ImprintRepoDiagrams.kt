@@ -244,19 +244,15 @@ private fun ClauseSnapTiles(
                     Surface(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                            .clip(RoundedCornerShape(20.dp))
                             .clickable(enabled = !used, role = Role.Button) {
                                 onUncheck()
                                 selectedIndices.add(idx)
                             }
                             .testTag("puzzle_tile_$idx"),
-                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                        color = if (used) palette.elevatedSurface.copy(alpha = 0.45f)
-                        else palette.cardSurface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (used) palette.borderStroke.copy(alpha = 0.3f) else palette.primaryAccent.copy(alpha = 0.55f)
-                        )
+                        shape = RoundedCornerShape(20.dp),
+                        color = if (used) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.03f)
+                        else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.09f)
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,

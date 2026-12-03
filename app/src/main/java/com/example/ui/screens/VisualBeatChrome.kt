@@ -86,7 +86,7 @@ internal fun VisualBeatTopBar(
                     progress = if (controlState.dailyGoalMinutes <= 0) 0f else
                         (controlState.minutesToday.toFloat() / controlState.dailyGoalMinutes).coerceIn(0f, 1f),
                     mood = pillarMood(beat.targetPillar),
-                    modifier = Modifier.weight(1f).height(4.dp).testTag("session_progress_bar")
+                    modifier = Modifier.weight(1f).height(1.dp).testTag("session_progress_bar")
                 )
 
             }
