@@ -28,11 +28,13 @@ class FirstInstallHomeSmokeTest {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
+        var viewModel: MainViewModel? = null
         try {
-            val viewModel = MainViewModel(context as android.app.Application, db)
+            val vm = MainViewModel(context as android.app.Application, db)
+            viewModel = vm
             compose.setContent {
                 GermanC1Theme() {
-                    GermanC1AppRoot(viewModel = viewModel)
+                    GermanC1AppRoot(viewModel = vm)
                 }
             }
             // 2 Dec 2026 (redesign): a fresh install opens on the skippable
@@ -47,6 +49,9 @@ class FirstInstallHomeSmokeTest {
             }
             compose.onNodeWithTag("start_session_btn").assertExists()
         } finally {
+            // 2 Dec 2026 (Instinct, lane G): stop ViewModel work before closing
+            // the database so its crash cannot leak into the next TestScope test.
+            viewModel?.let { com.example.ui.shutdownMainViewModelForTest(it) }
             db.close()
         }
     }

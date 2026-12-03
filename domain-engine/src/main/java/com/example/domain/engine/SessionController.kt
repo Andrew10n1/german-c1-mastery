@@ -78,6 +78,9 @@ class SessionController(
     /** Total beats in the queue. */
     val totalCount: Int get() = queue.size
 
+    /** Read-only view of the ordered steps, for the cover's step rail (2 Dec 2026, Instinct, lane A). */
+    val queuedBeats: List<DailySessionBeat> get() = queue.toList()
+
     /** Estimated remaining minutes (uncompleted, unskipped beats only). */
     val etaMinutes: Int
         get() = queue

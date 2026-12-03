@@ -205,7 +205,8 @@ private fun feedCardMeta(resource: GermanLearningResource): String {
         GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
         else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
     }
-    return listOfNotNull(label, length).joinToString(" · ").uppercase()
+    return (listOf(listOfNotNull(label, length).joinToString(" · ").uppercase(), exploreTrustLine(resource).uppercase()))
+        .filter { it.isNotBlank() }.joinToString("\n")
 }
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */

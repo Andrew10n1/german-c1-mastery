@@ -330,7 +330,7 @@ internal fun renderVisualProductionBeat(
                 is WritingEvalUiState.Loading -> {
                     // Loading state (directive §5.3, 29 Nov 2026): skeleton
                     // lines with a plain-language label, not a spinner.
-                    DsCard {
+                    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                         Text(
                             "Entwurf wird bewertet …",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),

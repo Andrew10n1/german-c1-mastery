@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,7 +72,8 @@ fun SessionCover(
     etaMinutes: Int,
     onBegin: () -> Unit,
     onExit: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    stepTitles: List<String> = emptyList()
 ) {
     // 2 Dec 2026 daylight redesign: a place photograph (no people, no mascot) graded like the
     // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
@@ -150,24 +152,46 @@ fun SessionCover(
                     )
                 }
                 Spacer(Modifier.height(22.dp))
-                // The parts of the session as a lit course: first part is lit.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    for (n in 1..parts.coerceAtMost(8)) {
+                // 2 Dec 2026, Instinct (lane A): vertical step rail. First step is current (brass dot),
+                // the rest are next. One composed screen: photo, title, minutes, rail, start.
+                Text(
+                    text = "≈ $etaMinutes min  ·  $parts ${if (parts == 1) "Schritt" else "Schritte"}",
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = ivory.copy(alpha = 0.8f),
+                    modifier = Modifier.testTag("session_cover_meta")
+                )
+                Spacer(Modifier.height(16.dp))
+                val rail = stepTitles.filter { it.isNotBlank() }.take(6)
+                rail.forEachIndexed { i, title ->
+                    val current = i == 0
+                    Row(
+                        modifier = Modifier.fillMaxWidth().height(36.dp).testTag("session_cover_step_$i"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Box(
                             modifier = Modifier
-                                .weight(1f)
-                                .height(3.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(if (n == 1) Color(0xFFF1C987) else ivory.copy(alpha = 0.25f))
+                                .size(if (current) 12.dp else 8.dp)
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(if (current) Color(0xFFF1C987) else ivory.copy(alpha = 0.35f))
+                        )
+                        Spacer(Modifier.width(if (current) 14.dp else 16.dp))
+                        Text(
+                            text = title,
+                            style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
+                            color = if (current) ivory else ivory.copy(alpha = 0.6f),
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = "TEIL 1 / $parts  ·  ≈ $etaMinutes min",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = ivory.copy(alpha = 0.75f)
-                )
+                if (stepTitles.size > rail.size) {
+                    Text(
+                        text = "+ ${stepTitles.size - rail.size} weitere",
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = ivory.copy(alpha = 0.55f),
+                        modifier = Modifier.padding(start = 26.dp)
+                    )
+                }
                 Spacer(Modifier.height(24.dp))
             }
             // The one action. Never animated, never timed.

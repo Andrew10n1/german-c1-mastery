@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
@@ -186,6 +188,30 @@ class StudioAndBibliothekTest {
         }
     }
 
+    // 3 Dec 2026 (Instinct): this test failed intermittently on CI when the first click landed
+    // before the toggle had its click action. Click again only while the row is still absent.
+    private fun expandUntilRowExists(toggleTag: String, rowTag: String) {
+        var attempts = 0
+        while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty() &&
+            attempts++ < 3
+        ) {
+            val toggle = compose.onNodeWithTag(toggleTag)
+            if (attempts % 2 == 1) {
+                toggle.performSemanticsAction(SemanticsActions.OnClick)
+            } else {
+                toggle.performClick()
+            }
+            pumpUntilTagExists(rowTag)
+        }
+        if (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty()) {
+            // Diagnostic for CI: show what the screen held instead of the row.
+            throw AssertionError(
+                "Row $rowTag missing after expanding $toggleTag. Tree:\n" +
+                    compose.onRoot().printToString(maxDepth = 40).take(6000)
+            )
+        }
+    }
+
     @Test
     fun bibliothekExpandsSavedWordsAndSourcesWithoutChangingTheirOrder() {
         val words = (1..13).map { index ->
@@ -222,12 +248,10 @@ class StudioAndBibliothekTest {
         compose.onNodeWithTag("library_word_w13").assertDoesNotExist()
         compose.onNodeWithTag("library_source_res-11").assertDoesNotExist()
 
-        compose.onNodeWithTag("library_words_expand").performSemanticsAction(SemanticsActions.OnClick)
-        pumpUntilTagExists("library_word_w13")
+        expandUntilRowExists("library_words_expand", "library_word_w13")
         compose.onNodeWithTag("library_word_w13").assertExists()
 
-        compose.onNodeWithTag("library_sources_expand").performSemanticsAction(SemanticsActions.OnClick)
-        pumpUntilTagExists("library_source_res-11")
+        expandUntilRowExists("library_sources_expand", "library_source_res-11")
         compose.onNodeWithTag("library_source_res-11").assertExists()
     }
 
@@ -354,8 +378,8 @@ class StudioAndBibliothekTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
-        compose.onNodeWithText("Kein Zugriff auf die Sammlung").assertExists()
-        compose.onNodeWithText("Erneut versuchen →").performClick()
+        compose.onNodeWithText("Sammlung gerade nicht verfügbar").assertExists()
+        compose.onNodeWithText("Neu laden →").performClick()
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, retried)

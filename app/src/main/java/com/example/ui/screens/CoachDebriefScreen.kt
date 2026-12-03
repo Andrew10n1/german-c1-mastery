@@ -11,6 +11,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -109,43 +111,43 @@ fun CoachDebriefScreen(
             title = "Rückblick",
             subtitle = null
         )
-        // Quiet Focus-Stage celebration header: one amber bloom + serif verdict
-        // instead of the old ring-plus-particle-drift block. Reduced motion
-        // keeps the verdict only. No ring, no minute/area pills: the session
-        // length and the count of assessed skills do not change what the
-        // learner does next (§1.6). The strongest moment leads, in words.
-        // No card: the bloom + serif verdict lead the screen on their own.
-        Box {
-            FocusCelebration(
-                headline = "Du hast Fortschritte gemacht.",
-                modifier = Modifier.matchParentSize(),
-                onFinished = { /* bloom is one-shot; the verdict remains */ }
+        // 2 Dec 2026, Instinct (lane A): hero with the three real numbers, no mascot, no
+        // celebration bloom. Every number comes from the CoachDebrief; a missing one is hidden.
+        val best = current.skillScores.maxByOrNull { it.value }
+        val ivory = com.example.ui.ds.DaylightColors.Ivory
+        Column(
+            modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            Text("SESSION ABGESCHLOSSEN", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.75f))
+            Text(
+                current.sessionTitleDe,
+                style = com.example.ui.ds.daylightSerif(32.sp, italic = true),
+                color = ivory
             )
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    // Milestone (29 Nov 2026): the session is complete —
-                    // Fux celebrates quietly at the top of the
-                    // finished-session header. No confetti, no trophy, no
-                    // score; he is the celebration.
-                    MascotTyping(showTerminal = false, compact = true)
-                Text("SESSION ABGESCHLOSSEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.SUCCESS))
-                Text("Du hast Fortschritte gemacht.", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                Text(
-                    current.feedback.strength,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.sm),
+                horizontalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                if (current.durationMinutes > 0) DebriefNumber("${current.durationMinutes}", "Minuten", Modifier.weight(1f))
+                if (current.assessedSkills.isNotEmpty()) DebriefNumber("${current.assessedSkills.size}", "Bereiche geprüft", Modifier.weight(1f))
+                if (best != null) DebriefNumber("${best.value} %", "Bestwert: ${best.key.labelDe}", Modifier.weight(1f))
             }
+            Text(
+                current.feedback.strength,
+                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
+                color = ivory.copy(alpha = 0.92f)
+            )
         }
 
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
 
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
-        DaylightSectionHeader(title = "VIER LESARTEN DEINER SESSION")
+        DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
         // Fux presents the four readings — he frames the real
         // linguistic reasons the engine found; he replaces no
         // content and adds no copy.
-        MascotTyping(showTerminal = false, compact = true)
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",
@@ -287,5 +289,13 @@ private fun PlanRow(index: Int, item: CoachPlanItem) {
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text("$index. ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
         Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+    }
+}
+
+@Composable
+private fun DebriefNumber(value: String, label: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(value, style = com.example.ui.ds.daylightSerif(40.sp), color = com.example.ui.ds.DaylightColors.Ivory)
+        Text(label, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f))
     }
 }

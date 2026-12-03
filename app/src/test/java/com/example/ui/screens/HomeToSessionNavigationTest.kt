@@ -112,6 +112,9 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         // First-step label on the real destination.
         compose.onNodeWithText("TEIL 1 /", substring = true).assertExists()
         shot("nav_session_after_first_install_start")
+        // 2 Dec 2026 (Instinct, lane G): stop ViewModel work before closing
+        // the database so its crash cannot leak into the next TestScope test.
+        com.example.ui.shutdownMainViewModelForTest(viewModel)
         db.close()
     }
 }

@@ -181,7 +181,12 @@ object CoachDebriefCodec {
         d.plan.joinToString(LIST_SEP) { "${it.kind.name}$LIST_SEP${sanitize(it.headlineDe)}$LIST_SEP${sanitize(it.detailDe)}" },
         d.assessedSkills.joinToString(LIST_SEP) { it.id },
         d.nextSessionSummaryDe,
-        sanitize(d.sessionId)
+        sanitize(d.sessionId),
+        d.elapsedDurationMinutes?.toString().orEmpty(),
+        d.plannedDurationMinutes?.toString().orEmpty(),
+        // Lane B (2 Dec 2026, Instinct): per-skill scores used to be dropped on save,
+        // so a reloaded debrief lost its evidence.
+        d.skillScores.entries.joinToString(LIST_SEP) { "${it.key.id}:${it.value}" }
     ).joinToString(FIELD_SEP)
 
     fun decode(raw: String?): CoachDebrief? {
@@ -209,7 +214,15 @@ object CoachDebriefCodec {
             plan = plan,
             assessedSkills = skills,
             nextSessionSummaryDe = f[10],
-            sessionId = f.getOrNull(11).orEmpty()
+            sessionId = f.getOrNull(11).orEmpty(),
+            elapsedDurationMinutes = f.getOrNull(12)?.toIntOrNull(),
+            plannedDurationMinutes = f.getOrNull(13)?.toIntOrNull(),
+            skillScores = f.getOrNull(14).orEmpty().split(LIST_SEP).mapNotNull { entry ->
+                val parts = entry.split(":")
+                val skill = C1SkillDomain.fromId(parts.getOrNull(0)) ?: return@mapNotNull null
+                val score = parts.getOrNull(1)?.toIntOrNull() ?: return@mapNotNull null
+                skill to score
+            }.toMap()
         )
     }
 
