@@ -28,11 +28,13 @@ import androidx.compose.ui.unit.sp
  * (e.g. Lane J session steps) consume it at call sites only.
  *
  * Primary: a compact ember pill with a subtle vertical gradient, dark label in normal
- * weight, optional small leading icon. Chip: a soft translucent charcoal pill for
- * secondary actions. Text: a quiet label action. Every tone keeps a >=46dp touch target
- * without rendering as a full-width slab: width wraps its content.
+ * weight, optional small leading icon. Secondary: a filled elevated-charcoal pill with
+ * an ivory label (kills outline/ghost buttons app-wide). Chip: a soft translucent
+ * charcoal pill for quiet secondary actions. Text: a quiet label action. Every tone
+ * keeps a >=46dp touch target without rendering as a full-width slab: width wraps its
+ * content.
  */
-enum class DsButtonTone { Primary, Chip, Text }
+enum class DsButtonTone { Primary, Secondary, Chip, Text }
 
 private val DsButtonLabel = TextStyle(
     fontFamily = InterDaylightFamily,
@@ -42,7 +44,7 @@ private val DsButtonLabel = TextStyle(
 )
 
 /** Subtle ember gradient: lighter at the top, deeper at the bottom - not a flat fill. */
-private val DsEmberGradient = Brush.verticalGradient(listOf(Color(0xFFFFA76A), Color(0xFFF78C4E)))
+private val DsEmberGradient = Brush.verticalGradient(listOf(Color(0xFF8A6CFF), Color(0xFF7A5CFF)))
 
 @Composable
 fun DsButton(
@@ -64,7 +66,27 @@ fun DsButton(
             horizontalArrangement = Arrangement.Center
         ) {
             if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-            Text(text, style = DsButtonLabel, color = DaylightColors.Ink)
+            Text(text, style = DsButtonLabel, color = Color(0xFFF2F3FF))
+        }
+        DsButtonTone.Secondary -> Row(
+            base.clip(shape).background(Color(0xFF1B1E47))
+                .clickable(role = Role.Button, onClick = onClick)
+                .heightIn(min = 46.dp).padding(horizontal = 22.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
+            Text(text, style = DsButtonLabel, color = Color(0xFFF2F3FF))
+        }
+        DsButtonTone.Secondary -> Row(
+            base.clip(shape).background(Color(0xFF26272C))
+                .clickable(role = Role.Button, onClick = onClick)
+                .heightIn(min = 46.dp).padding(horizontal = 22.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
+            Text(text, style = DsButtonLabel, color = DaylightColors.Ivory)
         }
         DsButtonTone.Chip -> Row(
             base.clip(shape).background(Color.White.copy(alpha = 0.07f))
@@ -74,7 +96,7 @@ fun DsButton(
             horizontalArrangement = Arrangement.Center
         ) {
             if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-            Text(text, style = DsButtonLabel, color = DaylightColors.Ivory)
+            Text(text, style = DsButtonLabel, color = Color(0xFFF2F3FF))
         }
         DsButtonTone.Text -> Row(
             base.clip(shape)
@@ -84,7 +106,7 @@ fun DsButton(
             horizontalArrangement = Arrangement.Center
         ) {
             if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(6.dp)) }
-            Text(text, style = DsButtonLabel, color = DaylightColors.Ember)
+            Text(text, style = DsButtonLabel, color = Color(0xFFE9EAFF).copy(alpha = 0.7f))
         }
     }
 }

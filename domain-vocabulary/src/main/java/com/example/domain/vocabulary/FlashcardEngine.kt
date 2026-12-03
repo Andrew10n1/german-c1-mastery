@@ -16,7 +16,11 @@ data class Flashcard(
     /** Sentence with the target replaced by blanks, or null when the target does not occur in it. */
     val clozeSentence: String?,
     /** The exact text the learner has to type for the cloze (inflected form as in the sentence). */
-    val clozeAnswer: String?
+    val clozeAnswer: String?,
+    /** True for words the learner saved from a reader, video or audio (they come first). */
+    val mine: Boolean = false,
+    /** Optional training slice, e.g. "Umgangssprache". */
+    val slice: String? = null
 )
 
 enum class CardGrade { KNEW, ALMOST, MISSED }
@@ -36,16 +40,43 @@ object FlashcardEngine {
             .map { buildCard(it) }
             .toList()
 
+    /**
+     * Umgangssprache slice from the Register-Leiter: the colloquial rung is the card, the concept
+     * (English) is the hint, the authored usage note is the German context shown afterwards.
+     */
+    fun fromRegisterEntry(id: String, concept: String, colloquial: String, note: String): Flashcard =
+        Flashcard("reg_$id", colloquial.trim(), "$concept (umgangssprachlich)", note.trim(), null, null, slice = SLICE_COLLOQUIAL)
+
+    const val SLICE_COLLOQUIAL = "Umgangssprache"
+
+    /** The learner's own words first; a library card with the same expression is dropped. */
+    fun mergeDecks(mine: List<Flashcard>, library: List<Flashcard>): List<Flashcard> {
+        val seen = mine.map { it.expression.lowercase().trim() }.toSet()
+        return mine + library.filter { it.expression.lowercase().trim() !in seen }
+    }
+
     fun buildCard(card: C1VocabCard): Flashcard {
         val cloze = makeCloze(card.expression, card.exampleDe)
         return Flashcard(
             id = card.id,
+            slice = if (listOf(card.grammarTag, card.register).any { it.contains("umgangssprach", ignoreCase = true) }) SLICE_COLLOQUIAL else null,
             expression = card.expression.trim(),
             meaningEn = card.meaningEn.trim(),
             exampleDe = card.exampleDe.trim(),
             clozeSentence = cloze?.first,
             clozeAnswer = cloze?.second
         )
+    }
+
+    /**
+     * A learner-saved word becomes a card: the sentence it was tapped in is the cloze context,
+     * the saved translation is the hint. Null when there is no sentence to build on.
+     */
+    fun fromSavedWord(id: String, word: String, translation: String, contextSentence: String, exampleDe: String): Flashcard? {
+        val sentence = contextSentence.trim().ifBlank { exampleDe.trim() }
+        if (word.isBlank() || sentence.isBlank()) return null
+        val cloze = makeCloze(word, sentence)
+        return Flashcard(id, word.trim(), translation.trim(), sentence, cloze?.first, cloze?.second, mine = true)
     }
 
     /** Returns (sentence with blank, answer) or null. */
@@ -117,7 +148,7 @@ object FlashcardEngine {
      * Session queue: due cards first (most overdue first), then new cards in a
      * day-rotated order so each day starts at a different place of the deck.
      */
-    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6): List<Flashcard> {
+    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6, rankOf: ((Flashcard) -> Int)? = null): List<Flashcard> {
         val due = deck.filter { states[it.id]?.let { s -> s.dueDay <= today } == true }
             .sortedBy { states.getValue(it.id).dueDay }
         val picked = due.take(size)
@@ -125,11 +156,46 @@ object FlashcardEngine {
         val fresh = deck.filter { it.id !in states }
         val newCards = if (fresh.isEmpty()) emptyList() else {
             val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
-            (fresh.drop(start) + fresh.take(start)).take(minOf(maxNew, room))
+            // Frequency recipe: when ranks are known, the most frequent expressions come first.
+            val rotated = if (rankOf != null) fresh.sortedBy { rankOf(it) } else fresh.drop(start) + fresh.take(start)
+            // The learner's own saved words are introduced before the built-in deck.
+            (rotated.filter { it.mine } + rotated.filter { !it.mine }).take(minOf(maxNew, room))
         }
         return picked + newCards
     }
 
     fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
         deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
+
+    /**
+     * Engine SRS bridge (Lane P audit, 3 Dec 2026, Instinct): flashcard grades also feed the
+     * shared srs_card_state / mastery path, so Fortschritt, the Heute due badge and the
+     * SRS-Prognose see flashcard work. Typed exact recall maps to 4, one typo to 2, a miss to 1.
+     */
+    fun srsQuality(grade: CardGrade): Int = when (grade) {
+        CardGrade.KNEW -> 4
+        CardGrade.ALMOST -> 2
+        CardGrade.MISSED -> 1
+    }
+
+    /**
+     * The C1VocabCard a flashcard grade is recorded against. Library cards keep their original
+     * card (and pillar) so the shared SRS state per card id stays one schedule across surfaces.
+     * Saved words keep their "saved-word:" id, which the engine attributes to the neutral
+     * personal-vocabulary bucket; register-ladder and other authored cards fall back to
+     * NOMEN_VERB, the closest vocabulary pillar.
+     */
+    fun srsCardFor(f: Flashcard, libraryById: Map<String, C1VocabCard>): C1VocabCard =
+        libraryById[f.id] ?: C1VocabCard(
+            id = f.id,
+            pillar = com.example.domain.model.C1Pillar.NOMEN_VERB,
+            expression = f.expression,
+            grammarTag = if (f.mine) "Eigenes Wort" else "Vokabelkarte",
+            register = if (f.slice == SLICE_COLLOQUIAL) "umgangssprachlich" else "",
+            meaningEn = f.meaningEn,
+            exampleDe = f.exampleDe,
+            trapWarning = "",
+            visualHint = "",
+            diagramType = com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
+        )
 }

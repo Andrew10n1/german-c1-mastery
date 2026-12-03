@@ -19,12 +19,20 @@ import org.robolectric.annotation.GraphicsMode
 class FlashcardShotTest : BeatShotTestBase() {
     @Test
     fun cardFlowRendersAndAdvances() {
+        // Seed a learner who already trains some real cards, so the overview shows highlighting.
+        val store = com.example.domain.vocabulary.FlashcardStore(androidx.test.core.app.ApplicationProvider.getApplicationContext())
+        val today = System.currentTimeMillis() / 86_400_000L
+        (1..30).forEach { store.save("voc_$it", com.example.domain.vocabulary.CardState(2, today + 3)) }
+        (1..40).forEach { store.save("col_bild_%03d".format(it), com.example.domain.vocabulary.CardState(3, today + 5)) }
         compose.setContent { GermanC1Theme { FlashcardScreen(onBack = {}) } }
         var tries = 0
-        while (compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isEmpty() && tries < 100) {
+        while (compose.onAllNodesWithTag("flashcards_overview").fetchSemanticsNodes().isEmpty() && tries < 100) {
             Thread.sleep(100); settle(); tries++
         }
-        assertTrue("deck loaded", compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isNotEmpty())
+        assertTrue("overview loaded", compose.onAllNodesWithTag("flashcards_overview").fetchSemanticsNodes().isNotEmpty())
+        shot("lane_m_overview")
+        compose.onNodeWithTag("flashcards_start").performClick()
+        settle()
         shot("lane_m_flashcard_front")
         compose.onNodeWithTag("flashcards_reveal").performClick()
         settle()
@@ -32,7 +40,7 @@ class FlashcardShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("flashcards_knew").performClick()
         settle()
         shot("lane_m_flashcard_result")
-        compose.onNodeWithTag("flashcards_next").performClick()
+        compose.mainClock.advanceTimeBy(1500)
         settle()
         assertTrue(compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithTag("flashcards_input").performTextInput("xyz")

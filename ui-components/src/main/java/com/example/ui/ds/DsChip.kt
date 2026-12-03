@@ -44,8 +44,8 @@ fun DsChip(
     leadingIcon: (@Composable () -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(20.dp)
-    val fill = if (selected) DaylightColors.Ivory else Color(0xFF1B1E47)
-    val label = if (selected) Color(0xFF07091C) else DaylightColors.Ivory
+    val fill = if (selected) Color(0xFFF2F3FF) else Color(0xFF1B1E47)
+    val label = if (selected) Color(0xFF14163A) else Color(0xFFF2F3FF)
     Row(
         modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .clip(shape).background(fill)
