@@ -717,7 +717,10 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_FLASHCARDS) {
-                        com.example.ui.screens.FlashcardScreen(onBack = { popOrGoHome() })
+                        com.example.ui.screens.FlashcardScreen(
+                            onBack = { popOrGoHome() },
+                            onRateCard = { card, quality -> viewModel.rateSrsCard(card, quality) }
+                        )
                     }
 
                     // GAP-2 option C (29 Nov 2026): dedicated writing route —
@@ -863,6 +866,7 @@ fun GermanC1AppRoot(
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openSubScreen(route) },
+                            onBack = { popOrGoHome() },
                         )
                     }
 
@@ -1002,7 +1006,9 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.ReviewForecastScreen(
                                 forecast = it,
                                 onBack = { popOrGoHome() },
-                                onStartReview = { openSubScreen(ROUTE_PROFILE) },
+                                // Audit B1 (3 Dec 2026, Instinct, lane I): "Wiederholungen starten"
+                                // landed on Profil; the due-review workshop is Ueben.
+                                onStartReview = { openSubScreen(ROUTE_UBEN) },
                             )
                         }
                     }
@@ -1279,6 +1285,7 @@ fun GermanC1AppRoot(
                         fun artUri(name: String) = "android.resource://$artPkg/drawable/$name"
                         RoadmapPathScreen(
                             controlState = state,
+                            onBack = { popOrGoHome() },
                             onStartCurrentUnit = {
                                 viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
                                     openSubScreen("session?startIndex=0")
@@ -1472,9 +1479,13 @@ fun GermanC1AppRoot(
                                     // ROUTE_PROFILE from the profile screen was a
                                     // launchSingleTop no-op. Wortschatz opens the
                                     // saved-words library (Lesesaal), Wiederholung
-                                    // opens the due reviews (Üben).
+                                    // opens the due reviews (Üben). Audit M1
+                                    // (3 Dec 2026, Instinct, lane I): Wortschatz now
+                                    // opens Vokabelkarten, the single saved-words
+                                    // training home (routing confirmed with lane M);
+                                    // Lesesaal stays for reading.
                                     when (area) {
-                                        "Wortschatz" -> openSubScreen(ROUTE_LESESAAL)
+                                        "Wortschatz" -> openSubScreen(ROUTE_FLASHCARDS)
                                         "Wiederholung" -> openSubScreen(ROUTE_UBEN)
                                         "Lesezeichen" -> openSubScreen(ROUTE_EXPLORE)
                                         else -> openSubScreen(ROUTE_EXPLORE)
@@ -1541,5 +1552,4 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_WRITING ||
         route == ROUTE_FLASHCARDS ||
         route == ROUTE_SPEAK ||
-        route == ROUTE_UBEN ||
-        route == ROUTE_WERKSTATT
+        route == ROUTE_UBEN

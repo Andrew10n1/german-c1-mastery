@@ -70,7 +70,9 @@ class MainActivityNavigationTest {
                 assertEquals(ROUTE_STUDIO, dockRouteFor(route))
                 assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
             }
-        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
+        // Audit M4 (3 Dec 2026, Instinct, lane I): Profil's dock parent is Heute now.
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
+        assertEquals(false, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
     }
@@ -90,8 +92,10 @@ class MainActivityNavigationTest {
         // Profile and Coach are contextual branches of Heute, not dock roots.
         // The global dock remains available on Profile and keeps Heute selected;
         // Coach also belongs to the Heute branch when opened from its masthead.
-        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
-        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
+        // Audit M4 (3 Dec 2026, Instinct, lane I): the assertions now match that
+        // comment — the code mapped both to Studio until today.
+        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
+        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
     }
     @Test
@@ -106,7 +110,6 @@ class MainActivityNavigationTest {
             ROUTE_WRITING,
             ROUTE_SPEAK,
             ROUTE_UBEN,
-            ROUTE_WERKSTATT,
             "session/active",
             "story/active"
         ).forEach { route ->

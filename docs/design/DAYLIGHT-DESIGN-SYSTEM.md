@@ -1,7 +1,11 @@
 # Sonare "Tageslicht" design system (2 Dec 2026, Instinct)
 
 Status: written on 2 Dec 2026 (Berlin) by Instinct from the redesign branch `feat/editorial-local`.
-That branch is NOT merged into `main`. Everything below describes the branch. CI-green head at the time of writing: `56dbb839`
+> **Correction (3 Dec 2026, Berlin, Instinct):** the branch was merged into `main` as `ffca04ec`, and the inner session step cards were restyled afterwards (Lane J ivory cards, 3 Dec). The "not yet restyled" line at the end is closed. Current state: [CURRENT-STATE-2026-12-03](../CURRENT-STATE-2026-12-03.md).
+
+> **Direction note (3 Dec 2026, Berlin, Instinct):** the stated direction is now dark premium (charcoal surfaces, ivory serif, Ember accent). The night-plum surfaces described below are being phased out on lane branches. This page still describes what `main` has.
+
+At the time of writing (2 Dec 2026) the branch was not merged. Everything below describes the branch as written then. CI-green head at the time of writing: `56dbb839`
 (Android CI run 46948994944). Later heads are CI-pending and marked so. Owner's direction: "Transform the UI and UX massively", "I want to open the app and say wow".
 
 ## Rules set by the owner
@@ -36,4 +40,4 @@ Coach and Profil are reachable from the Studio header buttons "COACH" and "PROFI
 - Compiled and unit-tested on CI: everything up to `56dbb839`.
 - Seen on the emulator: Heute, Studio, Fortschritt, Entdecken, Bibliothek, dock, session cover and player (runs 46945685541, 46951150662).
 - Pending CI/device: session header restyle (`cf4d5a18`, `683c343f`), Fortschritt 13sp labels, Bibliothek chip heights, du-form copy.
-- Not yet restyled: inner step cards in `VisualSessionBeat` still use the older dark glass.
+- Not yet restyled (as of 2 Dec; closed 3 Dec by Lane J): inner step cards in `VisualSessionBeat` still used the older dark glass.

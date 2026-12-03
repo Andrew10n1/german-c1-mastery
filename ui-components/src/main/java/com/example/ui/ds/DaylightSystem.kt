@@ -67,10 +67,14 @@ object DaylightColors {
     val Cream = Color(0xFFF6E9DC)
     val Ink = Color(0xFF1A0D16)
     val Night = Color(0xFF0A0710)
+    /** Neutral near-black for full-bleed session screens, no plum tint (3 Dec 2026 Berlin, Instinct). */
+    val Charcoal = Color(0xFF0B0B0D)
     val Lesen = Color(0xFFFFD36A)
     val Hoeren = Color(0xFF7FE6DC)
     val Sprechen = Color(0xFFFF7FB4)
-    val Schreiben = Color(0xFFA99BFF)
+    // Warm sand, night-light of the four skills (3 Dec 2026, Instinct, lane I): no violet
+    // anywhere (owner direction); stays clear of Lesen gold, Hoeren teal, Sprechen rose.
+    val Schreiben = Color(0xFFB89B72)
     val Ember = Color(0xFFFF9A5C)
 
     /** Ink of the global photo dim. */

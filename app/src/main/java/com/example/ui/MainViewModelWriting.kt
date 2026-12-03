@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
 import com.example.domain.model.AdaptiveProductionPrompt
@@ -73,7 +74,7 @@ internal suspend fun MainViewModel.runWritingEvaluation(
                             rawFailure = error.localizedMessage ?: "AI revision assessment failed"
                         )
                         _writingState.value = WritingEvalUiState.Error(
-                            error.localizedMessage ?: "Die Überarbeitung konnte gerade nicht bewertet werden.",
+                            error.userFacingGerman("Die Überarbeitung konnte gerade nicht bewertet werden."),
                             canRetry = true,
                             retryTopic = topic
                         )
@@ -126,7 +127,7 @@ internal suspend fun MainViewModel.runWritingEvaluation(
                         rawFailure = error.localizedMessage ?: "AI assessment failed"
                     )
                     _writingState.value = WritingEvalUiState.Error(
-                        error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                        error.userFacingGerman("Der Text konnte gerade nicht bewertet werden."),
                         canRetry = true,
                         retryTopic = topic
                     )
@@ -137,7 +138,7 @@ internal suspend fun MainViewModel.runWritingEvaluation(
         } catch (error: Exception) {
             if (requestId == writingEvalRequestId) {
                 _writingState.value = WritingEvalUiState.Error(
-                    error.localizedMessage ?: "Der Text konnte gerade nicht bewertet werden.",
+                    error.userFacingGerman("Der Text konnte gerade nicht bewertet werden."),
                     canRetry = true,
                     retryTopic = topic
                 )

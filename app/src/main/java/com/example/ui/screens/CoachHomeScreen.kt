@@ -187,8 +187,14 @@ fun CoachHomeScreen(
             } else {
                 "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
             },
+            // Audit P3 (3 Dec 2026, Instinct, lane I): with the day's goal reached the
+            // footer said "20 von 20 Min" while the hero still pushed "Jetzt
+            // eintauchen · 15 Min". The CTA now matches the reached state.
             actionLabel = if (stageLead == null) {
                 "Geschichte entdecken"
+            } else if (controlState.dailyGoalMinutes > 0 &&
+                controlState.minutesToday >= controlState.dailyGoalMinutes) {
+                "Ziel erreicht · weiter üben?"
             } else {
                 "Jetzt eintauchen · $selectedMinutes Min"
             },
@@ -351,7 +357,7 @@ fun CoachHomeScreen(
         adaptiveTaskPreparationError?.let { error ->
             DsStateView(
                 kind = DsStateKind.ERROR,
-                title = "Vorbereitung fehlgeschlagen",
+                title = "Gleich nochmal",
                 body = error
             )
         }

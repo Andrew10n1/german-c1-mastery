@@ -382,48 +382,54 @@ Every feature must connect to this loop.
 
 05. INFORMATION ARCHITECTURE
 
-The application has five primary destinations.
+> CURRENT (3 Dec 2026, Instinct, lane I — audit reconciliation): the application has four
+> primary destinations, per the owner order of 30 Nov 2026 ("one connected app", flat
+> navigation, bottom nav visible inside menus) and the product correction at the top of
+> this document. The five-destination shells below (Nov 23 and the 24 Nov §47.1 update)
+> are historical and superseded; they are kept here as the decision trail, not as current
+> requirements. This closes the open reconciliation item in
+> docs/qa/master-spec-traceability.md.
+
+The application has four primary destinations.
 
 ```
 HEUTE
 ENTDECKEN
-SPRECHEN
-FORTSCHRITT
-PROFIL
+STUDIO
+BIBLIOTHEK
 ```
-
-> UPDATED 24 Nov 2026 (owner, §47.1): SPRECHEN and FORTSCHRITT are replaced by **ÜBEN** and
-> **COACH**. The definitive five destinations are HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL.
 
 5.1 Heute
 
-Personalized daily learning.
+Personalized daily learning. Coach, Profil, Fortschritt and Roadmap open from here as
+contextual sub-screens (Heute stays the lit dock parent under them).
 
 5.2 Entdecken
 
 Authentic content, library, independent exploration, and topic discovery.
 
-5.3 Sprechen
+5.3 Studio
 
-Dedicated speaking practice, conversation, roleplay, spontaneous response, and discussion.
+The practice surface: speaking, listening, reading and writing experiences launch from it,
+plus Üben drills and the exam stage.
 
-5.4 Fortschritt
+5.4 Bibliothek
 
-Skills, evidence, trends, weaknesses, retention, and recommendations.
-
-5.5 Profil
-
-User identity, preferences, learning profile, goals, settings, personalization, theme, and privacy.
+Saved words, saved content and the Lesesaal reading room.
 
 Navigation requirements
 
-- Five primary destinations only.
+- Four primary destinations only.
 - Navigation must remain predictable.
 - Avoid duplicate feature destinations.
 - Features may be accessed contextually.
-- Current navigation state must be obvious.
+- Current navigation state must be obvious (every sub-screen lights its dock parent).
 - Navigation must not interrupt active sessions unexpectedly.
 - The active session must survive navigation and app interruption.
+
+> Historical (Nov 23, superseded): five primary destinations HEUTE · ENTDECKEN · SPRECHEN ·
+> FORTSCHRITT · PROFIL. Historical (24 Nov 2026, owner, §47.1, superseded): SPRECHEN and
+> FORTSCHRITT replaced by ÜBEN and COACH — HEUTE · ENTDECKEN · ÜBEN · COACH · PROFIL.
 
 ---
 
@@ -3500,21 +3506,27 @@ UNDERSTAND MORE. EXPRESS BETTER.
 47. UX & VISUAL REDESIGN — THE DEFINITIVE DIRECTION (owner instruction, 24 Nov 2026; added by Instinct)
 
 This section supersedes earlier navigation and visual requirements where they conflict, including
-the five destinations in §05. The 25 Nov owner decision is a later exception for theme mode:
+the five destinations in §05. (3 Dec 2026, Instinct: §47.1's destination list is itself superseded
+by the four-destination reconciliation noted in §05 and §47.1; the visual direction stands.)
+The 25 Nov owner decision is a later exception for theme mode:
 dark-only is restored and §47.13 is descoped. The app is one connected loop: Discover → Learn →
 Apply → Get coached → Adapt → Return. The daily session is the center; everything else supports
 it. Ä must feel like one intelligent learning product with five ways of interacting, not five
 menus containing features.
 
-47.1 Product architecture and five destinations
-Heute (next session + daily priorities), Entdecken (authentic content/editorial exploration),
-Üben (speaking, writing, scenarios, targeted practice), Coach (feedback, learner model,
-weaknesses, adaptive plan), Profil (vocabulary, saved content, progress, preferences/themes).
-Sprechen and Fortschritt are replaced by Üben and Coach because they group functions more clearly
-and prevent fragmentation. Heute tells you what to do; Entdecken gives something worth learning;
-Üben lets you train deliberately; Coach explains what is improving, what isn't and what comes
-next; Profil stores your learning life. Every completed session feeds the coach; every coach
-decision influences the next session.
+47.1 Product architecture and destinations
+> CURRENT (3 Dec 2026, Instinct, lane I — audit reconciliation): four destinations, per the
+> owner order of 30 Nov 2026 — Heute · Entdecken · Studio · Bibliothek. The five-destination
+> text below (24 Nov 2026) is historical and superseded; Üben and Coach live inside Studio
+> and Heute today. Heute tells you what to do; Entdecken gives something worth learning;
+> Studio is where deliberate practice happens; Bibliothek stores your learning life. Every
+> completed session feeds the coach; every coach decision influences the next session.
+
+Historical (24 Nov 2026, superseded): Heute (next session + daily priorities), Entdecken
+(authentic content/editorial exploration), Üben (speaking, writing, scenarios, targeted
+practice), Coach (feedback, learner model, weaknesses, adaptive plan), Profil (vocabulary,
+saved content, progress, preferences/themes). Sprechen and Fortschritt were replaced by Üben
+and Coach because they grouped functions more clearly and prevented fragmentation.
 
 47.2 Visual identity: Editorial Intelligence
 Digital-magazine sophistication + engineering precision + premium-productivity clarity + personal

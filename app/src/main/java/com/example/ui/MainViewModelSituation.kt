@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.ContextTrack
@@ -54,7 +55,7 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
                         )
                         if (requestId == situationEvalRequestId) {
                             _situationEvalState.value = SituationEvalUiState.Error(
-                                error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
+                                error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                             )
                         }
                     }
@@ -64,7 +65,7 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
             } catch (error: Exception) {
                 if (requestId == situationEvalRequestId) {
                     _situationEvalState.value = SituationEvalUiState.Error(
-                        error.localizedMessage ?: "AI-Bewertung der Situation fehlgeschlagen."
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             }

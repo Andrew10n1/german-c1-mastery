@@ -163,7 +163,12 @@ internal fun DaylightProfileHeader(
     titleSize: androidx.compose.ui.unit.Dp? = null,
     titleMaxLines: Int = 1,
     height: androidx.compose.ui.unit.Dp = 140.dp,
-    subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp
+    subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp,
+    // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
+    // can sit on Lane J's flat charcoal; defaults are lane N dark charcoal (merged 3 Dec 2026, Instinct).
+    gradientColors: List<Color> = listOf(Color(0xFF121214), Color(0xFF161412), Color(0xFF0B0B0D)),
+    glowColor: Color = Color(0xFFFF9A5C),
+    contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -175,10 +180,10 @@ internal fun DaylightProfileHeader(
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgTop, 0.6f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgBase
+                    0f to gradientColors[0], 0.6f to gradientColors[1], 1f to gradientColors[2]
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.28f), Color.Transparent),
+                    colors = listOf(glowColor.copy(alpha = 0.28f), Color.Transparent),
                     center = Offset(size.width, 0f),
                     radius = 900f
                 )
@@ -208,7 +213,7 @@ internal fun DaylightProfileHeader(
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .padding(start = 22.dp, end = 22.dp, top = 54.dp, bottom = 18.dp),
+                .padding(start = 22.dp, end = 22.dp, top = contentTopPadding, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(

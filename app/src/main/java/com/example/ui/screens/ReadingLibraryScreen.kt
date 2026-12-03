@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.domain.model.userFacingGerman
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -157,7 +158,7 @@ fun ReadingLibraryScreen(
             value = if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty
             else LibraryUiState.Ready(passages, anchors)
         } catch (error: Exception) {
-            value = LibraryUiState.Error(error.localizedMessage ?: "Bibliothek konnte nicht geladen werden.")
+            value = LibraryUiState.Error(error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal."))
         }
     }
 

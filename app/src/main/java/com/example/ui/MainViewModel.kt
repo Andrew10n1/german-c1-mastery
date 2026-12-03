@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.domain.model.userFacingGerman
 import com.example.ui.components.SentenceTranslationUiState
 import com.example.ui.components.WordLookupUiState
 import android.app.Application
@@ -209,6 +210,37 @@ class MainViewModel internal constructor(
         LearningInsightEngine.build(observations, mistakes)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsightEngine.WeeklyReport(emptyList(), true))
     private val contentDataStore = application.contentDataStore
+
+    // Lane P (3 Dec 2026, Instinct): the plan-block offset survives process death
+    // within the same calendar day (stored as "date:offset"); a stale date is ignored.
+    init {
+        viewModelScope.launch {
+            val today = stintDayKey()
+            val stored = try {
+                contentDataStore.data.first()[ContentPrefs.STINT_OFFSET_V1]
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                null
+            }
+            val parts = stored?.split(':')
+            if (parts != null && parts.size == 2 && parts[0] == today && stintOffsetFlow.value == 0) {
+                parts[1].toIntOrNull()?.takeIf { it > 0 }?.let { stintOffsetFlow.value = it }
+            }
+            stintOffsetFlow.collect { offset ->
+                try {
+                    contentDataStore.edit { it[ContentPrefs.STINT_OFFSET_V1] = "${stintDayKey()}:$offset" }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    // Persistence is best effort; the in-memory offset stays authoritative.
+                }
+            }
+        }
+    }
+
+    private fun stintDayKey(): String =
+        java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
     private val commanderDataStore = application.commanderDataStore
     private val onboardingDataStore = application.onboardingDataStore
     private val sessionProgressDataStore = application.sessionProgressDataStore
@@ -726,7 +758,7 @@ class MainViewModel internal constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                reportFailure("reviewSavedWord", "Die Bewertung konnte nicht gespeichert werden.", error)
+                reportFailure("reviewSavedWord", "Das hat gerade nicht geklappt. Versuch es gleich nochmal.", error)
             }
         }
     }
@@ -738,7 +770,7 @@ class MainViewModel internal constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                reportFailure("removeSavedWord", "Das Wort konnte nicht entfernt werden.", error)
+                reportFailure("removeSavedWord", "Das hat gerade nicht geklappt. Versuch es gleich nochmal.", error)
             }
         }
     }
@@ -773,7 +805,7 @@ class MainViewModel internal constructor(
                 },
                 onFailure = {
                     ArticleReaderUiState.Failed(
-                        it.localizedMessage ?: "Der Artikeltext konnte nicht geladen werden.",
+                        it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal."),
                         resource
                     )
                 }
@@ -825,7 +857,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     WordLookupUiState.Failed(
                         word,
-                        it.localizedMessage ?: "Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an."
+                        it.userFacingGerman("Für dieses Wort fehlt Kontext. Tippe ein Wort in einem vollständigen Satz an.")
                     )
                 }
             )
@@ -853,7 +885,7 @@ class MainViewModel internal constructor(
                     if (latest?.word == current.word && latest.sentence == current.sentence) {
                         _wordLookupState.value = WordLookupUiState.Failed(
                             current.word,
-                            error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         )
                     }
                 }
@@ -919,7 +951,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     SentenceTranslationUiState.Failed(
                         sentence,
-                        it.localizedMessage ?: "Die Übersetzung ist fehlgeschlagen. Bitte erneut versuchen."
+                        it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             )
@@ -965,7 +997,7 @@ class MainViewModel internal constructor(
                 onFailure = {
                     AuthenticAssessmentUiState.Error(
                         stageId,
-                        it.localizedMessage ?: "Bewertung fehlgeschlagen. Bitte erneut versuchen."
+                        it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             )
@@ -1153,7 +1185,7 @@ class MainViewModel internal constructor(
                 onFailure = { error ->
                     _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
                         taskId = task.taskId,
-                        message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht erstellt werden."
+                        message = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             )
@@ -1162,7 +1194,7 @@ class MainViewModel internal constructor(
         } catch (error: Exception) {
             _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(
                 taskId = task.taskId,
-                message = error.localizedMessage ?: "Produktionsaufgaben konnten nicht vorbereitet werden."
+                message = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             )
         }
     }
@@ -1424,7 +1456,7 @@ class MainViewModel internal constructor(
                 _offlineAssessmentQueueError.value = null
             } catch (error: Exception) {
                 _learnerDataDeletionError.value =
-                    error.localizedMessage ?: "Die Lerndaten konnten nicht vollständig gelöscht werden."
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             }
         }
     }
@@ -1478,13 +1510,13 @@ class MainViewModel internal constructor(
                         enrichExploreImages()
                     },
                     onFailure = { error ->
-                        _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+                        _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")) }
                     }
                 )
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _exploreState.update { it.copy(isLoading = false, error = error.localizedMessage ?: "Ressourcen konnten nicht geladen werden.") }
+                _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")) }
             }
         }
     }
@@ -1772,7 +1804,7 @@ class MainViewModel internal constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _recordingActionError.value = e.localizedMessage ?: "Aufnahme konnte nicht gelöscht werden."
+                _recordingActionError.value = e.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             }
         }
     }
@@ -1792,7 +1824,7 @@ class MainViewModel internal constructor(
                 throw error
             } catch (error: Exception) {
                 _generatedContentActionError.value =
-                    error.localizedMessage ?: "Die Version konnte nicht zurückgesetzt werden."
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             }
         }
     }
@@ -1865,7 +1897,7 @@ class MainViewModel internal constructor(
                 throw error
             } catch (error: Exception) {
                 _aiOrchestrationState.value = AiOrchestrationUiState.Error(
-                    error.localizedMessage ?: "KI-Inhalte konnten nicht gespeichert werden."
+                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                 )
             }
         }
@@ -2258,7 +2290,7 @@ class MainViewModel internal constructor(
                     if (active?.utterance == current.utterance) {
                         _naturalnessCoachState.value = active.copy(
                             saving = false,
-                            saveError = error.localizedMessage ?: "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                            saveError = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                         )
                     }
                 }
@@ -2446,7 +2478,7 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 reportFailure(
                     "concludeStintAndAdapt",
-                    "Die Auswertung der Sitzung konnte nicht gespeichert werden.",
+                    "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                     error
                 )
                 return@launch
@@ -2461,7 +2493,7 @@ class MainViewModel internal constructor(
                 } catch (error: Exception) {
                     reportFailure(
                         "persistCoachDebrief",
-                        "Das Coach-Feedback konnte nicht gespeichert werden.",
+                        "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                         error
                     )
                 }

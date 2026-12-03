@@ -37,11 +37,13 @@ jobs:
           - shard: pilot-b
             tests: "com.example.ui.screens.PodcastPlayerVisualShotTest com.example.ui.screens.RealContentShotTest com.example.ui.screens.RealContentNarrowShotTest com.example.ui.screens.RealContentWideShotTest com.example.ui.screens.HomeToSessionNavigationTest com.example.ui.screens.SessionPlayerIndexLabelTest com.example.ui.screens.ScreenCoverageShotTest com.example.ui.screens.ScreenCoverageNarrowShotTest com.example.ui.screens.ScreenCoverageVoiceExploreTest"
           - shard: lane-a
-            tests: "com.example.ui.screens.LaneAShotTest com.example.ui.screens.LaneADebriefTallShotTest"
+            # Audit P5 (3 Dec 2026, Instinct, lane I): StudioBibliothekShotTest wrote
+            # studio/bibliothek PNGs no shard ever ran; lesesaal_phone joins them here.
+            tests: "com.example.ui.screens.LaneAShotTest com.example.ui.screens.LaneADebriefTallShotTest com.example.ui.screens.StudioBibliothekShotTest"
           - shard: lane-m
             tests: "com.example.ui.screens.FlashcardShotTest"
           - shard: lane-j
-            tests: "com.example.ui.screens.LaneJShotTest"
+            tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest"
           - shard: lane-n
             tests: "com.example.ui.screens.LaneNShotTest"
           - shard: legacy

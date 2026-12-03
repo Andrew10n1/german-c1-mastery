@@ -159,7 +159,7 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
                                 submitted = report
                                 errorMessage = null
                             } catch (e: Exception) {
-                                errorMessage = "Speichern fehlgeschlagen. Bitte erneut versuchen."
+                                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                             } finally {
                                 saving = false
                             }

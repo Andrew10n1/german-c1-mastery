@@ -285,7 +285,7 @@ fun UebenHubScreen(
                 com.example.ui.ds.DsStateView(
                     kind = com.example.ui.ds.DsStateKind.EMPTY,
                     title = "Keine Module verfügbar",
-                    body = "",
+                    body = "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                     visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS) }
                 )
             }

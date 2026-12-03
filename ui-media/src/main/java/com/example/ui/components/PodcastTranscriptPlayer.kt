@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -61,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -325,7 +327,7 @@ fun PodcastPlayerCard(
                     feedError = if (!onlineNow) {
                         "Keine Verbindung. Der RSS-Feed ist offline nicht erreichbar."
                     } else {
-                        it.localizedMessage ?: "RSS-Feed nicht erreichbar."
+                        it.userFacingGerman("RSS-Feed nicht erreichbar.")
                     }
                 }
             )
@@ -566,8 +568,7 @@ fun PodcastPlayerCard(
             onSuccess = { TranscriptUi.Ready(it) },
             onFailure = {
                 TranscriptUi.Unavailable(
-                    it.localizedMessage
-                        ?: "Für diese Folge ist kein Transkript verfügbar."
+                    it.userFacingGerman("Für diese Folge ist kein Transkript verfügbar.")
                 )
             }
         )
@@ -615,8 +616,7 @@ fun PodcastPlayerCard(
                 asr.createLocalTranscript(ep).fold(
                     onSuccess = { transcriptState = TranscriptUi.Ready(it) },
                     onFailure = {
-                        createErrorDe = it.localizedMessage
-                            ?: "Transkript konnte nicht erstellt werden."
+                        createErrorDe = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     }
                 )
             } finally {
@@ -861,6 +861,12 @@ fun PodcastPlayerCard(
                     // The waveform is the episode's shape (§3.4): prominent,
                     // labelled as the transcript sections it is — not a
                     // progress bar with decoration.
+                    // Audit P2 (3 Dec 2026, Instinct, lane I): with no transcript cues,
+                    // no waveform and no live samples the section drew one dot and an
+                    // empty bar at "-:--", which read as broken. Say so honestly until
+                    // metadata exists.
+                    val hasWaveformData = cueStartsMs.isNotEmpty() || cueWaveform.isNotEmpty() || liveSamples.isNotEmpty()
+                    if (hasWaveformData) {
                     Text(
                         text = "Wellenform · Transkript-Abschnitte",
                         style = MaterialTheme.typography.labelSmall,
@@ -880,6 +886,14 @@ fun PodcastPlayerCard(
                             )
                         } else null
                     )
+                    } else {
+                    Text(
+                        text = "Wellenform folgt beim Abspielen",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary,
+                        modifier = Modifier.testTag("podcast_waveform_pending")
+                    )
+                    }
                     Slider(
                         value = seekPositionMs.coerceIn(0f, durationMs.coerceAtLeast(0).toFloat()),
                         onValueChange = {
@@ -1371,7 +1385,7 @@ fun PodcastPlayerCard(
                                 }
                             }
                             "FAILED" -> Text(
-                                text = asrStatus.errorDe ?: "Transkript konnte nicht erstellt werden.",
+                                text = asrStatus.errorDe ?: "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.DANGER)
                             )
@@ -1415,7 +1429,7 @@ fun PodcastPlayerCard(
                             Text(
                                 text = when {
                                     asrStatus.phase == "FAILED" && forThisEpisode ->
-                                        "Whisper-Transkription fehlgeschlagen."
+                                        "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                                     asrStatus.phase == "CANCELLED" && forThisEpisode ->
                                         "Transkription abgebrochen; du kannst sie erneut starten."
                                     else ->
@@ -2089,7 +2103,8 @@ fun EditorialCoverPanel(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.goldAccent
+    val accent = MaterialTheme.colorScheme.primary
+    val ember = accent
     var artworkLoaded by remember(artworkUrl) { mutableStateOf(false) }
     Box(
         modifier = modifier
@@ -2097,16 +2112,16 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        palette.goldAccent.copy(alpha = if (palette.isDark) 0.30f else 0.18f),
-                        palette.heroSecondaryAccent.copy(alpha = 0.08f),
-                        palette.cardSurface
+                        MaterialTheme.colorScheme.primary.copy(alpha = if (palette.isDark) 0.22f else 0.14f),
+                        Color(0xFF0B0B0D),
+                        Color(0xFF0B0B0D)
                     )
                 )
             )
             .auroraWash(
-                base = palette.imprintStageBg,
-                accent = palette.goldAccent,
-                accentAlpha = 0.16f,
+                base = Color(0xFF0B0B0D),
+                accent = MaterialTheme.colorScheme.primary,
+                accentAlpha = 0.08f,
                 fillBase = false
             )
             .testTag("podcast_cover")
@@ -2156,8 +2171,8 @@ fun EditorialCoverPanel(
                 drawRect(
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            palette.goldAccent.copy(alpha = 0.40f),
-                            palette.goldAccent.copy(alpha = 0.10f),
+                            ember.copy(alpha = 0.26f),
+                            ember.copy(alpha = 0.05f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         start = Offset(w * 0.98f, 0f),
@@ -2167,7 +2182,7 @@ fun EditorialCoverPanel(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            palette.heroSecondaryAccent.copy(alpha = 0.52f),
+                            ember.copy(alpha = 0.22f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         center = Offset(w * 0.82f, h * 0.18f),
@@ -2179,7 +2194,7 @@ fun EditorialCoverPanel(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            palette.heroSecondaryAccent.copy(alpha = 0.22f),
+                            ember.copy(alpha = 0.08f),
                             androidx.compose.ui.graphics.Color.Transparent
                         ),
                         center = Offset(w * 0.10f, h * 0.94f),

@@ -1,5 +1,6 @@
 package com.example.audio
 
+import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -383,7 +384,7 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Gemini Live connection failed", e)
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Gemini Live nicht verfügbar (${e.localizedMessage ?: "Netzwerk prüfen"}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
+                errorMessage = "Gemini Live nicht verfügbar (${e.userFacingGerman("Netzwerk prüfen")}). Prüfe deinen Gemini API-Schlüssel in den Profileinstellungen. Du kannst jederzeit unten im Schreib-/Diktat-Modus weiterüben."
                 cleanupAudioHardware()
             }
         }
@@ -592,7 +593,7 @@ class GeminiLiveVoiceController(
             withContext(Dispatchers.Main) {
                 if (connectionState == LiveConnectionState.LIVE) {
                     connectionState = LiveConnectionState.ERROR
-                    errorMessage = "Live-Audioverbindung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                    errorMessage = "Live-Audioverbindung unterbrochen: ${e.userFacingGerman("Verbindungsfehler")}"
                 }
             }
         }
@@ -624,7 +625,7 @@ class GeminiLiveVoiceController(
                 } catch (e: Exception) {
                     Log.e(TAG, "Could not save opted-in speaking recording", e)
                     withContext(Dispatchers.Main) {
-                        errorMessage = "Aufnahme konnte nicht gespeichert werden: ${e.localizedMessage ?: "Dateifehler"}"
+                        errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                     }
                 }
             }
@@ -641,7 +642,7 @@ class GeminiLiveVoiceController(
             } catch (e: Exception) {
                 Log.e(TAG, "Could not persist speaking transcript history", e)
                 withContext(Dispatchers.Main) {
-                    errorMessage = "Sprechverlauf konnte nicht gespeichert werden: ${e.localizedMessage ?: "Datenbankfehler"}"
+                    errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 }
             }
         }
@@ -771,7 +772,7 @@ class GeminiLiveVoiceController(
                             evaluatorVersion = "evaluation-failed"
                         )
                         withContext(Dispatchers.Main) {
-                            errorMessage = "Aussprachebewertung fehlgeschlagen: ${failure.localizedMessage ?: "unbekannter Fehler"}"
+                            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                         }
                     }
                 } catch (e: CancellationException) {
@@ -779,7 +780,7 @@ class GeminiLiveVoiceController(
                 } catch (e: Exception) {
                     Log.e(TAG, "Cloud phoneme evaluation or persistence failed", e)
                     withContext(Dispatchers.Main) {
-                        errorMessage = "Aussprachebewertung konnte nicht abgeschlossen werden: ${e.localizedMessage ?: "unbekannter Fehler"}"
+                        errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                     }
                 } finally {
                     isAnalyzingCloudPhonemes = false
@@ -808,7 +809,7 @@ class GeminiLiveVoiceController(
             Log.e(TAG, "AudioRecord creation failed", e)
             withContext(Dispatchers.Main) {
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Mikrofon-Hardware konnte nicht gestartet werden."
+                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             }
             return
         }
@@ -817,7 +818,7 @@ class GeminiLiveVoiceController(
             record.release()
             withContext(Dispatchers.Main) {
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Mikrofon-Initialisierung fehlgeschlagen."
+                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             }
             return
         }
@@ -835,7 +836,7 @@ class GeminiLiveVoiceController(
             Log.e(TAG, "Failed to start recording", err)
             withContext(Dispatchers.Main) {
                 connectionState = LiveConnectionState.ERROR
-                errorMessage = "Aufnahme konnte nicht gestartet werden."
+                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
             }
             return
         }
@@ -851,7 +852,7 @@ class GeminiLiveVoiceController(
                     Log.e(TAG, "Mic read failed with code $read")
                     withContext(Dispatchers.Main) {
                         connectionState = LiveConnectionState.ERROR
-                        errorMessage = "Mikrofon konnte nicht gelesen werden. Tippe auf Neustart, um es erneut zu versuchen."
+                        errorMessage = "Das Mikrofon antwortet gerade nicht. Tippe auf Neustart und versuch es nochmal."
                     }
                     delay(500L)
                     break
@@ -895,7 +896,7 @@ class GeminiLiveVoiceController(
             withContext(Dispatchers.Main) {
                 if (connectionState == LiveConnectionState.LIVE) {
                     connectionState = LiveConnectionState.ERROR
-                    errorMessage = "Mikrofon-Übertragung unterbrochen: ${e.localizedMessage ?: "Verbindungsfehler"}"
+                    errorMessage = "Mikrofon-Übertragung unterbrochen: ${e.userFacingGerman("Verbindungsfehler")}"
                 }
             }
         }

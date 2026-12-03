@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.domain.model.userFacingGerman
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -169,8 +170,7 @@ fun VideoLearningPlayer(
                 },
                 onFailure = { error ->
                     resolution = StreamResolution.Failed(
-                        error.localizedMessage?.takeIf { it.isNotBlank() }
-                            ?: "Stream konnte nicht geladen werden."
+                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     )
                 }
             )
@@ -244,7 +244,7 @@ fun VideoLearningPlayer(
                 override fun onPlayerError(error: PlaybackException) {
                     playerState = VideoPlayerState.onError(
                         playerState,
-                        "Wiedergabe fehlgeschlagen. Erneut versuchen oder beim Anbieter öffnen."
+                        "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
                     )
                 }
             })

@@ -156,6 +156,21 @@ class RealContentShotTest : RealContentBase() {
 class RealContentNarrowShotTest : RealContentBase() {
     @Test fun homeReturningNarrow() = checkHome("returning_narrow_320", returning = true)
     @Test fun homeFreshNarrow() = checkHome("fresh_narrow_320", returning = false)
+
+    // Audit B2 (3 Dec 2026, Instinct, lane I): at 320dp the CTA label ellipsized
+    // ("Jetzt eintauchen · 15 …"). The label must lay out without visual overflow.
+    @Test fun homeFreshNarrowCtaLabelFits() = runTestBlock {
+        val state = realState(returning = false)
+        showHome(state)
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        compose.onNodeWithText("Jetzt eintauchen", substring = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> action(layouts) }
+        assertTrue("CTA label must expose a text layout", layouts.isNotEmpty())
+        assertTrue(
+            "CTA label must not visually overflow at 320dp",
+            layouts.none { it.hasVisualOverflow }
+        )
+    }
 }
 
 @RunWith(RobolectricTestRunner::class)

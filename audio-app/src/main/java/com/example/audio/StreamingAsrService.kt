@@ -176,7 +176,7 @@ class StreamingAsrService : Service() {
                 whisperRecognizer = recognizer
                 if (!recognizer.initialize(false)) {
                     val reason = if (WhisperRecognizer.isNativeAvailable) {
-                        "Whisper konnte nicht initialisiert werden. Modell prüfen oder eine andere lokale Transkription beenden."
+                        "Die lokale Transkription startet gerade nicht. Prüfe das Modell oder beende eine andere Transkription."
                     } else {
                         "Whisper ist in diesem App-Build nicht enthalten. App mit der nativen Whisper-Bibliothek neu bauen."
                     }
@@ -204,7 +204,7 @@ class StreamingAsrService : Service() {
                 )
                 if (recorder.state != AudioRecord.STATE_INITIALIZED) {
                     recorder.release()
-                    finishWithError("Das Mikrofon konnte nicht initialisiert werden.")
+                    finishWithError("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     return@launch
                 }
 
@@ -222,10 +222,10 @@ class StreamingAsrService : Service() {
             } catch (error: CancellationException) {
                 throw error
             } catch (error: IllegalStateException) {
-                finishWithError("Die Audioaufnahme konnte nicht gestartet werden: ${error.message}")
+                finishWithError("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             } catch (error: Exception) {
                 Log.e(TAG, "Failed to start recording", error)
-                finishWithError(error.message ?: "Die Audioaufnahme konnte nicht gestartet werden.")
+                finishWithError("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
             }
         }
     }
@@ -261,7 +261,7 @@ class StreamingAsrService : Service() {
                     }
                 } else if (count < 0 && isRecording) {
                     Log.e(TAG, "AudioRecord read failed: $count")
-                    reportError("Audioaufnahme fehlgeschlagen (AudioRecord $count).")
+                    reportError("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
                     isRecording = false
                 }
             }
@@ -296,7 +296,7 @@ class StreamingAsrService : Service() {
             throw error
         } catch (error: Exception) {
             Log.e(TAG, "Audio transcription failed", error)
-            reportError(error.message ?: "Transkription fehlgeschlagen.")
+            reportError("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
         } finally {
             finishService()
         }
