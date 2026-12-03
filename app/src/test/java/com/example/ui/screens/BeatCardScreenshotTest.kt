@@ -1233,7 +1233,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 // Pinned control: Weiter must stay displayed under the bounded host.
                 // 3 Dec 2026, Instinct (lane A): deck lesson beats own their continue button
                 // (VisualLessonDeck); the generic pinned pill is intentionally absent there.
-                val deckBeat = beat.beatType == VisualBeatType.VISUAL_LESSON &&
+                val deckBeat = resolveVisualBeatType(beat) == VisualBeatType.VISUAL_LESSON &&
                     beat.offersCurriculumModule && beat.repoUnit?.unit == null
                 if (beat.authenticLessonStageId == null && !deckBeat) {
                     val weiter = compose.onAllNodesWithText("Weiter zum nächsten Schritt", substring = true)
