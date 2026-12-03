@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,7 +42,6 @@ import com.example.ui.ds.FocusCelebration
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 
@@ -134,6 +132,9 @@ fun CoachDebriefScreen(
         // celebration bloom. Every number comes from the CoachDebrief; a missing one is hidden.
         val best = current.skillScores.maxByOrNull { it.value }
         val ivory = com.example.ui.ds.DaylightColors.Ivory
+        // 3 Dec 2026, Instinct (lane A, Andrew: "long, a lot of text"): quiet pass -
+        // one verdict line with the check, no kicker, no session-title line; the
+        // numbers carry the facts.
         Column(
             modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -141,22 +142,18 @@ fun CoachDebriefScreen(
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
+                        .size(28.dp)
                         .clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color(0xFFF1C987)),
                     contentAlignment = androidx.compose.ui.Alignment.Center
                 ) { Text("✓", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink) }
                 Spacer(Modifier.width(12.dp))
-                Text("SESSION ABGESCHLOSSEN", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.75f))
-            }
-            Text(
-                "Session geschafft",
-                style = com.example.ui.ds.daylightSerif(34.sp, italic = true),
-                color = ivory,
-                modifier = Modifier.testTag("debrief_title")
-            )
-            if (current.sessionTitleDe.isNotBlank()) {
-                Text(current.sessionTitleDe, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.7f))
+                Text(
+                    "Session geschafft",
+                    style = com.example.ui.ds.daylightSerif(28.sp, italic = true),
+                    color = ivory,
+                    modifier = Modifier.testTag("debrief_title")
+                )
             }
             val elapsed = current.elapsedDurationMinutes
             val planned = current.plannedDurationMinutes
@@ -203,7 +200,6 @@ fun CoachDebriefScreen(
         }
 
         if (current.skillScores.isNotEmpty()) {
-            DaylightSectionHeader(title = "DEINE BEREICHE HEUTE")
             Column(modifier = Modifier.testTag("debrief_skill_bars"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 current.skillScores.entries.sortedByDescending { it.value }.forEach { (skill, score) ->
                     val pct = score.coerceIn(0, 100)
@@ -223,8 +219,16 @@ fun CoachDebriefScreen(
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
         DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        // The four readings as one tight card group (3 Dec 2026, Instinct, lane A).
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        // 3 Dec 2026, Instinct (lane A, Andrew): one quiet surface, four tight rows -
+        // no card-per-reading dashboard.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f))
+                .padding(DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",
@@ -254,19 +258,8 @@ fun CoachDebriefScreen(
             )
         }
 
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
-
-        // The plan — the next three actions. CoachPlanItem carries no date, so
-        // the plan is dated to the next session as a whole (see
-        // nextSessionSummaryDe below), not per item.
-        DaylightSectionHeader(title = "DEINE NÄCHSTEN DREI SCHRITTE")
-        current.plan.take(3).forEachIndexed { index, item ->
-            PlanRow(index = index + 1, item = item)
-        }
-
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
-
-        // Next session plan
+        // The plan, dated to the next session as a whole: summary line, then the
+        // three actions. One block, one header (3 Dec 2026, Instinct, lane A).
         DaylightSectionHeader(title = "NÄCHSTE SESSION")
         Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             if (!adjustmentSummaryDe.isNullOrBlank()) {
@@ -277,16 +270,12 @@ fun CoachDebriefScreen(
                     modifier = Modifier.padding(top = DsSpace.xs)
                 )
             }
-            if (current.assessedSkills.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    current.assessedSkills.forEach { skill -> DsPill(text = skill.labelDe, mood = DsMood.SECONDARY) }
-                }
-            }
-
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
+        current.plan.take(3).forEachIndexed { index, item ->
+            PlanRow(index = index + 1, item = item)
+        }
 
         // Learner can respond (§7.19)
-        DaylightSectionHeader(title = "PASST DIESER PLAN FÜR DICH?")
+        DaylightSectionHeader(title = "PASST DER PLAN?")
             if (answered && linkedResponse != null) {
                 val answerDe = when {
                     linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
@@ -306,8 +295,10 @@ fun CoachDebriefScreen(
                     answered = true
                     onAccept()
                 }, mood = DsMood.SUCCESS)
-                DsGhostAction(text = "Anpassen", onClick = { showAdjust = true })
-                DsGhostAction(text = "Feedback zum Feedback geben", onClick = { showDisagree = true })
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+                    DsGhostAction(text = "Anpassen", onClick = { showAdjust = true })
+                    DsGhostAction(text = "Feedback zum Feedback geben", onClick = { showDisagree = true })
+                }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
                 options.forEach { option ->
@@ -376,28 +367,27 @@ private fun ConceptReading(
     text: String,
     palette: com.example.ui.theme.VibePalette
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f))
-            .padding(DsSpace.md),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-    ) {
+    // 3 Dec 2026, Instinct (lane A): a plain row; the group card owns the surface.
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             "$number · $title",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
             color = palette.accentFor(DsMood.PRIMARY)
         )
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        Text(text, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
     }
 }
 
 @Composable
 private fun PlanRow(index: Int, item: CoachPlanItem) {
+    // 3 Dec 2026, Instinct (lane A): one line per action, detail after the headline.
     val palette = daylightNightPalette(LocalVibePalette.current)
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-        Text("$index. ${item.headlineDe}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Text(
+            "$index. ${item.headlineDe}",
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary
+        )
         Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
     }
 }
