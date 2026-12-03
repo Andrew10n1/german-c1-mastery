@@ -120,7 +120,9 @@ fun PersonalisationFlow(
     payoff: ((LensOption) -> String)? = null,
     soundEnabled: Boolean = false,
     /** One-sentence result for the reveal, see [personalSentence]; null hides it. */
-    sentence: String? = null
+    sentence: String? = null,
+    /** Quiet "Später" top right during opening, dial and mix; null hides it. */
+    onSkip: (() -> Unit)? = null
 ) {
     val b = PaletteB
     var stage by rememberSaveable { mutableIntStateOf(0) }
@@ -149,6 +151,14 @@ fun PersonalisationFlow(
                 2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
                 else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
             }
+        }
+        if (onSkip != null && stage < 3) {
+            Text(
+                "SPÄTER", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f),
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 12.dp)
+                    .heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onSkip)
+                    .padding(horizontal = 12.dp, vertical = 14.dp).testTag("flow_skip")
+            )
         }
         // One progress line across all stages.
         Row(
@@ -273,7 +283,7 @@ private fun MixLight(
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .alpha(0.18f + 0.82f * w)
+                        .alpha(0.4f + 0.6f * w)
                         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                         .drawWithContent {
                             drawContent()
@@ -281,7 +291,7 @@ private fun MixLight(
                                 brush = Brush.radialGradient(
                                     0f to Color.Black, 1f to Color.Transparent,
                                     center = Offset(size.width * cx, size.height * cy),
-                                    radius = size.minDimension * (0.55f + 0.25f * w)
+                                    radius = size.height * (0.5f + 0.2f * w)
                                 ),
                                 blendMode = BlendMode.DstIn
                             )
@@ -289,9 +299,9 @@ private fun MixLight(
                 ) {
                     DaylightPhoto(
                         imageRes = o.photo,
-                        focusY = 0.5f,
+                        focusY = if (i % 2 == 0) 0.35f else 0.65f,
                         wash = listOf(0f to b.BgMid, 1f to b.BgTop),
-                        scrim = listOf(0f to b.BgBase.copy(alpha = 0.15f), 1f to b.BgBase.copy(alpha = 0.45f)),
+                        scrim = listOf(0f to b.BgBase.copy(alpha = 0.1f), 1f to b.BgBase.copy(alpha = 0.45f)),
                         modifier = Modifier.fillMaxSize()
                     )
                 }

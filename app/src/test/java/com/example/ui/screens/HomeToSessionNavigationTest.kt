@@ -62,6 +62,16 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
             if (compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()) return@repeat
         }
         compose.onNodeWithTag("sonare_welcome_start").performClick()
+        // 3 Dec 2026 (Instinct, lane I): new installs now see Dein Deutsch after the welcome;
+        // "Später" (flow_skip) leaves it and reaches home.
+        repeat(40) {
+            settle()
+            Thread.sleep(120)
+            if (compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty()) return@repeat
+        }
+        if (compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("flow_skip").performClick()
+        }
         // Wait for startup seeding + the control-state flow past its 120ms debounce.
         repeat(60) {
             settle()

@@ -44,6 +44,11 @@ class FirstInstallHomeSmokeTest {
                 compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("sonare_welcome_start").performClick()
+            // 3 Dec 2026 (Instinct, lane I): Dein Deutsch follows the welcome on new installs; "Später" skips.
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("flow_skip").performClick()
             compose.waitUntil(timeoutMillis = 60_000) {
                 compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()
             }

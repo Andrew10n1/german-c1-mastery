@@ -211,6 +211,8 @@ fun CoachHomeScreen(
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
         PersonalisationStrip(mixLabel = personalisationMix)
+        // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
+        MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
 
         // Next step (3 Dec 2026, Instinct, lane C): one real recommendation from the
         // learner's own numbers. Replaces the separate due-reviews line; nothing

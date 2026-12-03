@@ -88,11 +88,13 @@ data class LensOption(
 
 /** Licensed city photos in rotation order (Stuttgart/Esslingen go first once they land). */
 val LensPhotoPool: List<Int> = listOf(
+    DaylightPlaces.esslingen,
+    DaylightPlaces.koeln,
+    DaylightPlaces.dortmund,
     DaylightPlaces.hamburg,
-    DaylightPlaces.rothenburg,
     DaylightPlaces.heidelberg,
     DaylightPlaces.berlin,
-    DaylightPlaces.rothenburgGasse
+    DaylightPlaces.rothenburg
 )
 
 private const val STEP_DEG = 30f

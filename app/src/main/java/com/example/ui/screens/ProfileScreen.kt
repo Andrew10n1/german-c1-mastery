@@ -158,6 +158,8 @@ fun ProfileScreen(
     quietHoursEnd: Int = 7,
     onSetQuietHours: (Int, Int) -> Unit = { _, _ -> },
     onOpenLegal: (String) -> Unit = {},
+    /** Opens Dein Deutsch (field dial, mix), 3 Dec 2026, lane I. */
+    onOpenMix: () -> Unit = {},
     premiumUnlocked: Boolean = false,
     onOpenPaywall: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -256,6 +258,15 @@ fun ProfileScreen(
         // the whole header row is the toggle (48 dp min touch height,
         // like LibraryRow); the chevron shows the state. The rows below
         // are unchanged navigation, only gated on the toggle.
+        DaylightSectionHeader(
+            title = "Mein Mix",
+            modifier = Modifier
+                .padding(top = DsSpace.md)
+                .heightIn(min = 48.dp)
+                .clickable(onClick = onOpenMix)
+                .testTag("profile_open_mix"),
+            trailing = { Text("ÖFFNEN", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary) }
+        )
         DaylightSectionHeader(
             title = "Meine Bibliothek",
             modifier = Modifier
