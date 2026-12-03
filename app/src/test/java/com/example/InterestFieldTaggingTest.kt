@@ -32,8 +32,8 @@ class InterestFieldTaggingTest {
     }
 
     @Test fun twoMatchedTopicsOutrankOne() {
-        val both = res("Klimaforschung", "Neue Studie zu Energie", setOf("Umwelt"))
-        val one = res("Klimaforschung", "", setOf("Umwelt"))
+        val both = res("Neue Studie zur Heimat", "", setOf("Umwelt"))
+        val one = res("Nachrichten", "", setOf("Umwelt"))
         val sel = setOf("Umwelt", "Wissenschaft")
         assertTrue(InterestTopics.matchCount(both, sel) > InterestTopics.matchCount(one, sel))
     }
