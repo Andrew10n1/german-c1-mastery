@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -165,11 +166,10 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(96.dp)) {
             // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
-            Box(Modifier.size(300.dp).align(Alignment.CenterStart).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
+            Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
             Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
-        Text("Dein Wortschatz an einem Ort: was du speicherst, wird hier trainiert.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_home"))
         val mineCount = d.deck.count { it.mine }
         if (mineCount > 0) Text("$mineCount Karten aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
         else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
@@ -336,7 +336,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(Color(0xFFB48CFF).copy(alpha = 0.16f), Color(0xFF8B5CF6).copy(alpha = 0.06f), Color.Transparent))))
                 Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
-                val shown = if (result != null && hasCloze) card.exampleDe else prompt
+                val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
                 Text(
                     emberBlanks(shown, if (hasCloze && result == null && !revealed) typed else null),
                     style = daylightSerif(30.sp),
@@ -396,7 +396,6 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
                         Spacer(Modifier.height(8.dp))
-                        Text(card.exampleDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(18.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             DsButton("Nochmal", { finish(CardGrade.MISSED) }, tone = DsButtonTone.Chip, tag = "flashcards_again")
@@ -424,7 +423,7 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
     }
     Box(
         Modifier.fillMaxSize()
-            .background(StageBg.copy(alpha = 0.78f))
+            .background(StageBg.copy(alpha = 0.95f))
             .background(glow)
             .clickable(onClick = onContinue)
             .testTag("flashcards_next"),
