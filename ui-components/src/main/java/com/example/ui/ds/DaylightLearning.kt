@@ -129,6 +129,7 @@ fun DaylightExerciseCard(
         options.forEachIndexed { index, option ->
             val state = rowStates.getOrElse(index) { ExerciseRowState.IDLE }
             DaylightAnswerRow(
+                letter = ('A' + index).toString(),
                 text = option,
                 state = state,
                 skill = skill,
@@ -141,6 +142,7 @@ fun DaylightExerciseCard(
 
 @Composable
 private fun DaylightAnswerRow(
+    letter: String,
     text: String,
     state: ExerciseRowState,
     skill: DaylightSkill,
@@ -154,7 +156,7 @@ private fun DaylightAnswerRow(
         ExerciseRowState.RETRY -> DaylightColors.Ivory.copy(alpha = 0.55f)
     }
     val edgeWidth = if (state == ExerciseRowState.IDLE) 1.dp else 2.dp
-    val fill = if (state == ExerciseRowState.IDLE) DaylightColors.Ivory.copy(alpha = 0.05f) else DaylightColors.Ivory.copy(alpha = 0.11f)
+    val fill = if (state == ExerciseRowState.IDLE) Color.Transparent else DaylightColors.Ember.copy(alpha = 0.10f)
     val marker = state.markerDe
     Row(
         modifier = modifier
@@ -169,6 +171,13 @@ private fun DaylightAnswerRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        Box(
+            Modifier.padding(end = 14.dp).size(30.dp).clip(CircleShape)
+                .border(1.5.dp, if (state == ExerciseRowState.IDLE) DaylightColors.Ivory.copy(alpha = 0.4f) else DaylightColors.Ember, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(letter, style = androidx.compose.ui.text.TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 16.sp, color = DaylightColors.Ivory))
+        }
         Text(
             text = text,
             style = androidx.compose.ui.text.TextStyle(

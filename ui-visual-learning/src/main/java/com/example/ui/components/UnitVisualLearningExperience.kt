@@ -323,17 +323,19 @@ private fun ContextComparison(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
                 ) {
-                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(56.dp)) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(96.dp)) {
                         val y = size.height / 2
                         val stroke = 3.dp.toPx()
                         drawLine(ivoryC.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                         val x = if (i == 0) size.width * 0.28f else size.width * 0.72f
-                        drawCircle(if (lit) ember else ivoryC.copy(alpha = 0.85f), radius = 14.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y), style = if (lit || choice == -1) androidx.compose.ui.graphics.drawscope.Fill else androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                        drawCircle(if (lit) ember else ivoryC.copy(alpha = 0.85f), radius = 24.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y), style = if (lit || choice == -1) androidx.compose.ui.graphics.drawscope.Fill else androidx.compose.ui.graphics.drawscope.Stroke(stroke))
                     }
                     Text(
                         phrase,
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
+                        style = MaterialTheme.typography.bodyLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
                         color = palette.textPrimary,
+                        maxLines = 5,
+                        overflow = TextOverflow.Ellipsis,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                 }

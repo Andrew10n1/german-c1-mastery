@@ -72,7 +72,7 @@ fun VocabWordCards(
             WordScene(seed = word.phrase, modifier = Modifier.fillMaxWidth().height(230.dp))
             Text(
                 word.phrase,
-                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 40.sp, lineHeight = 46.sp, color = DaylightColors.Ivory, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 32.sp, lineHeight = 38.sp, color = DaylightColors.Ivory, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             )
             if (word.gloss != null) {
                 Text(

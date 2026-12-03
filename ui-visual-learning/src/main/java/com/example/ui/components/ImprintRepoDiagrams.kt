@@ -184,12 +184,21 @@ private fun ClauseSnapTiles(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 if (selectedIndices.isEmpty()) {
-                    Text(
-                        text = "Bausteine antippen …",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(14.dp)
-                    )
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(84.dp).padding(14.dp)) {
+                        val n = puzzle.targetOrder.size.coerceIn(2, 6)
+                        val gap = 8.dp.toPx()
+                        val w = (size.width - gap * (n - 1)) / n
+                        val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(10f, 8f))
+                        repeat(n) { i ->
+                            drawRoundRect(
+                                color = palette.textSecondary.copy(alpha = 0.55f),
+                                topLeft = androidx.compose.ui.geometry.Offset(i * (w + gap), 0f),
+                                size = androidx.compose.ui.geometry.Size(w, size.height),
+                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(10.dp.toPx()),
+                                style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx(), pathEffect = dash)
+                            )
+                        }
+                    }
                 } else {
                     FlowRow(
                         modifier = Modifier.padding(10.dp),
