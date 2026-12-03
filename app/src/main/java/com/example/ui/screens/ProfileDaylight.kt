@@ -166,7 +166,9 @@ internal fun DaylightProfileHeader(
     // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
     gradientColors: List<Color> = listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgMid, com.example.ui.ds.PaletteB.BgBase),
     glowColor: Color = com.example.ui.ds.PaletteB.BgTop,
-    contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp
+    contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp,
+    photo: Int? = null,
+    photoFocusY: Float = 0.5f
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -188,6 +190,7 @@ internal fun DaylightProfileHeader(
                 onDrawBehind { drawRect(linear); drawRect(glow) }
             }
     ) {
+        if (photo != null) MastheadPhoto(photo, photoFocusY, Modifier.matchParentSize())
         val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
         val sizes = listOf(78.dp, 70.dp, 64.dp, 56.dp)
         val fitted = remember(title, availablePx, titleSize) {
@@ -239,6 +242,28 @@ internal fun DaylightProfileHeader(
                 )
             }
         }
+    }
+}
+
+/**
+ * Photo layer for mastheads (3 Dec 2026, Instinct; UNCOMPILED): DaylightPlaces photo, navy
+ * (PaletteB) scrim that deepens to the canvas colour at the bottom so it fades into the content.
+ */
+@Composable
+internal fun MastheadPhoto(photo: Int, focusY: Float, modifier: Modifier = Modifier) {
+    val b = com.example.ui.ds.PaletteB
+    androidx.compose.foundation.layout.Box(modifier = modifier) {
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = photo,
+            focusY = focusY,
+            wash = listOf(0f to b.BgMid, 1f to b.BgTop),
+            scrim = listOf(
+                0f to b.BgBase.copy(alpha = 0.35f),
+                0.55f to b.BgMid.copy(alpha = 0.45f),
+                1f to b.BgBase
+            ),
+            modifier = Modifier.matchParentSize()
+        )
     }
 }
 

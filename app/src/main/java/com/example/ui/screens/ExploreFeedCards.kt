@@ -220,8 +220,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
         modifier = Modifier
             .height(26.dp)
             .clip(RoundedCornerShape(13.dp))
-            .background(DaylightColors.Night.copy(alpha = 0.45f))
-            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(13.dp))
+            .background(com.example.ui.ds.PaletteB.ElevatedSurface.copy(alpha = 0.85f))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -254,8 +253,7 @@ private fun FeedCardPhoto(
     fallback: @Composable () -> Unit
 ) {
     val imageUrl = resource.imageUrl
-    val creditDe = resource.imageCreditDe
-    if (imageUrl.isNullOrBlank() || creditDe.isNullOrBlank()) {
+    if (imageUrl.isNullOrBlank()) { // original image first even without a credit string (3 Dec 2026, Instinct)
         Box(modifier = modifier) {
             fallback()
             FeedCardFallbackCredit(fallbackCredit)

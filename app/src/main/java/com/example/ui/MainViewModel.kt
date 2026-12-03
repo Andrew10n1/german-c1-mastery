@@ -1487,25 +1487,32 @@ class MainViewModel internal constructor(
 
     /** Fills publisher lead images (their own og:image, never stock) for Entdecken cards. */
     private fun enrichExploreImages() {
-        val articles = _exploreState.value.report?.resources.orEmpty()
-            .filter { it.imageUrl == null }.take(16)
-        if (articles.isEmpty()) return
+        // 3 Dec 2026 (Instinct): every eligible imageless item (no 16 cap), in chunks of 12 so
+        // images appear progressively; the enricher runs at most 4 lookups at once and caches.
+        val imageless = _exploreState.value.report?.resources.orEmpty()
+            .filter { it.imageUrl == null && com.example.data.resource.ArticleImageEnricher.isEligible(it) }
+        if (imageless.isEmpty()) return
         viewModelScope.launch {
             try {
-                com.example.data.resource.ArticleImageEnricher.warm(articles)
-                _exploreState.update { state ->
-                    val report = state.report ?: return@update state
-                    state.copy(report = report.copy(resources = report.resources.map { r ->
-                        if (r.imageUrl != null) r
-                        else com.example.data.resource.ArticleImageEnricher.cachedImageUrl(r.id)
-                            ?.let { url -> r.copy(imageUrl = url, imageCreditDe = r.imageCreditDe ?: r.sourceName) }
-                            ?: r
-                    }))
+                imageless.chunked(12).forEach { chunk ->
+                    com.example.data.resource.ArticleImageEnricher.warmAll(chunk) { feedId ->
+                        com.example.audio.PodcastRssClient.fetchEpisodes(getApplication(), feedId)
+                            .getOrNull()?.firstNotNullOfOrNull { it.artworkUrl }
+                    }
+                    _exploreState.update { state ->
+                        val report = state.report ?: return@update state
+                        state.copy(report = report.copy(resources = report.resources.map { r ->
+                            if (r.imageUrl != null) r
+                            else com.example.data.resource.ArticleImageEnricher.cachedImageUrl(r.id)
+                                ?.let { url -> r.copy(imageUrl = url, imageCreditDe = r.imageCreditDe ?: r.sourceName) }
+                                ?: r
+                        }))
+                    }
                 }
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                // Images stay on the icon band.
+                // Images stay on the drawn fallback.
             }
         }
     }

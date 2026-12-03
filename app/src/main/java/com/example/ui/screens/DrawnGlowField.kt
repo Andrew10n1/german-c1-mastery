@@ -26,11 +26,18 @@ fun DrawnGlowField(
     glowX: Float = 0.72f,
     glowY: Float = 0.3f,
     glowRadiusFraction: Float = 0.9f,
+    /** True when the field continues a header above it: no hard top edge (3 Dec 2026, Instinct). */
+    transparentTop: Boolean = false,
     content: @Composable () -> Unit = {}
 ) {
     Box(
         modifier = modifier
-            .background(Brush.verticalGradient(listOf(PaletteB.BgBase, PaletteB.BgTop, PaletteB.BgBase)))
+            .background(
+                Brush.verticalGradient(
+                    if (transparentTop) listOf(Color.Transparent, PaletteB.BgTop.copy(alpha = 0.7f), PaletteB.BgBase)
+                    else listOf(PaletteB.BgBase, PaletteB.BgTop, PaletteB.BgBase)
+                )
+            )
             .drawBehind {
                 val c = Offset(size.width * glowX, size.height * glowY)
                 val r = size.width * glowRadiusFraction

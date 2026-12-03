@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -125,9 +127,29 @@ private fun DrawScope.drawForecast(brush: Brush, stroke: Stroke) {
 
 /** Wochenbrief: the lines of a letter, the last one short. */
 private fun DrawScope.drawLines(brush: Brush, stroke: Stroke) {
-    val widths = listOf(0.9f, 0.82f, 0.9f, 0.55f)
-    widths.forEachIndexed { i, w ->
-        val y = size.height * (0.15f + i * 0.22f)
-        drawLine(brush, Offset(size.width * 0.05f, y), Offset(size.width * (0.05f + 0.9f * w), y), stroke.width, StrokeCap.Round)
+    // Letter motif: a glowing page with a fold, text lines and a seal dot.
+    val pageW = size.width * 0.34f
+    val pageH = size.height * 0.92f
+    val left = (size.width - pageW) / 2f
+    val top = (size.height - pageH) / 2f
+    glow(Offset(size.width / 2f, size.height / 2f), size.width * 0.42f)
+    drawRoundRect(
+        color = PaletteB.CardSurface,
+        topLeft = Offset(left, top),
+        size = Size(pageW, pageH),
+        cornerRadius = CornerRadius(14.dp.toPx()),
+    )
+    drawRoundRect(
+        brush = brush,
+        topLeft = Offset(left, top),
+        size = Size(pageW, pageH),
+        cornerRadius = CornerRadius(14.dp.toPx()),
+        style = Stroke(width = 2.dp.toPx()),
+    )
+    val pad = pageW * 0.14f
+    listOf(0.0f to 0.5f, 0.2f to 0.72f, 0.4f to 0.64f, 0.6f to 0.72f).forEachIndexed { i, (dy, w) ->
+        val y = top + pageH * (0.3f + dy * 0.8f / 1.0f * 0.7f)
+        drawLine(brush, Offset(left + pad, y), Offset(left + pad + (pageW - 2 * pad) * (if (i == 0) 0.45f else w + 0.2f), y), stroke.width, StrokeCap.Round)
     }
+    drawCircle(PaletteB.AccentVioletLight, radius = 7.dp.toPx(), center = Offset(left + pageW - pad - 7.dp.toPx(), top + pageH * 0.14f))
 }

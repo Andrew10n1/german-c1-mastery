@@ -122,39 +122,7 @@ fun FortschrittScreen(
         ProgressionReportSection(progressionReport)
 
         // Lane H (2 Dec 2026, Instinct): entry points to the six new feature screens.
-        DsCard {
-            DsSectionHeader(title = "Werkzeuge")
-            FortschrittToolRow(
-                title = "Fehler-Journal",
-                subtitle = "Deine wiederkehrenden Muster, gesammelt aus allen Fertigkeiten",
-                onClick = { onOpenTool(com.example.ROUTE_FEHLER_JOURNAL) },
-            )
-            FortschrittToolRow(
-                title = "Wort-Sichtungen",
-                subtitle = "Deine gespeicherten Wörter in echten Pressesätzen",
-                onClick = { onOpenTool(com.example.ROUTE_WORT_SICHTUNGEN) },
-            )
-            FortschrittToolRow(
-                title = "Diktat",
-                subtitle = "Schreib, was du hörst, Wort für Wort geprüft",
-                onClick = { onOpenTool(com.example.ROUTE_DIKTAT) },
-            )
-            FortschrittToolRow(
-                title = "Register-Leiter",
-                subtitle = "Locker, neutral, formell: das richtige Wort wählen",
-                onClick = { onOpenTool(com.example.ROUTE_REGISTER_LEITER) },
-            )
-            FortschrittToolRow(
-                title = "Wiederhol-Prognose",
-                subtitle = "Die nächsten 7 Tage deiner Wiederholungen",
-                onClick = { onOpenTool(com.example.ROUTE_SRS_PROGNOSE) },
-            )
-            FortschrittToolRow(
-                title = "Wochen-Brief",
-                subtitle = "Dein Brief der Woche vom Coach",
-                onClick = { onOpenTool(com.example.ROUTE_WOCHEN_BRIEF) },
-            )
-        }
+        FortschrittWerkzeugeCard(onOpenTool = onOpenTool)
 
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
@@ -464,6 +432,44 @@ fun FortschrittScreen(
     }
 }
 
+/** Werkzeuge card, extracted so the list can be rendered alone (3 Dec 2026, Instinct). */
+@Composable
+internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
+    DsCard {
+        DsSectionHeader(title = "Werkzeuge")
+        FortschrittToolRow(
+            title = "Fehler-Journal",
+            subtitle = "Deine wiederkehrenden Muster, gesammelt aus allen Fertigkeiten",
+            onClick = { onOpenTool(com.example.ROUTE_FEHLER_JOURNAL) },
+        )
+        FortschrittToolRow(
+            title = "Wort-Sichtungen",
+            subtitle = "Deine gespeicherten Wörter in echten Pressesätzen",
+            onClick = { onOpenTool(com.example.ROUTE_WORT_SICHTUNGEN) },
+        )
+        FortschrittToolRow(
+            title = "Diktat",
+            subtitle = "Schreib, was du hörst, Wort für Wort geprüft",
+            onClick = { onOpenTool(com.example.ROUTE_DIKTAT) },
+        )
+        FortschrittToolRow(
+            title = "Register-Leiter",
+            subtitle = "Locker, neutral, formell: das richtige Wort wählen",
+            onClick = { onOpenTool(com.example.ROUTE_REGISTER_LEITER) },
+        )
+        FortschrittToolRow(
+            title = "Wiederhol-Prognose",
+            subtitle = "Die nächsten 7 Tage deiner Wiederholungen",
+            onClick = { onOpenTool(com.example.ROUTE_SRS_PROGNOSE) },
+        )
+        FortschrittToolRow(
+            title = "Wochen-Brief",
+            subtitle = "Dein Brief der Woche vom Coach",
+            onClick = { onOpenTool(com.example.ROUTE_WOCHEN_BRIEF) },
+        )
+    }
+}
+
 /** Lane H tool row: one feature entry point, 48dp touch target (2 Dec 2026, Instinct). */
 @Composable
 private fun FortschrittToolRow(
@@ -752,13 +758,13 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .height(790.dp)
-            .background(com.example.ui.ds.DaylightColors.Night)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
             modifier = Modifier.matchParentSize().haze(hazeState),
             glowX = 0.78f,
-            glowY = 0.22f
+            glowY = 0.22f,
+            transparentTop = true
         )
         Text(
             text = "FORTSCHRITT",

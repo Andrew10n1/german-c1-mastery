@@ -90,7 +90,7 @@ fun StudioScreen(
                     photo = DaylightPlaces.berlin,
                     focusY = 0.25f,
                     washTop = com.example.ui.ds.PaletteB.BgTop,
-                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
+                    washBottom = com.example.ui.ds.PaletteB.AccentBlue,
                     tag = "Produzieren",
                     description = "Schreiben: Brandenburger Tor bei Dämmerung",
                     onClick = onStartWriting,
@@ -101,8 +101,8 @@ fun StudioScreen(
                     index = 2,
                     photo = DaylightPlaces.heidelberg,
                     focusY = 0.55f,
-                    washTop = com.example.ui.ds.PaletteB.BgTop,
-                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
+                    washTop = com.example.ui.ds.PaletteB.CardSurface,
+                    washBottom = com.example.ui.ds.PaletteB.AccentViolet,
                     tag = "Produzieren",
                     description = "Sprechen: Alte Brücke in Heidelberg am Abend",
                     onClick = onStartSpeaking,
@@ -113,8 +113,8 @@ fun StudioScreen(
                     index = 1,
                     photo = DaylightPlaces.rothenburg,
                     focusY = 0.7f,
-                    washTop = com.example.ui.ds.PaletteB.BgTop,
-                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
+                    washTop = com.example.ui.ds.PaletteB.ElevatedSurface,
+                    washBottom = com.example.ui.ds.PaletteB.AccentVioletLight,
                     tag = "Verstehen",
                     description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
                     onClick = onStartListening,
@@ -126,7 +126,7 @@ fun StudioScreen(
                     photo = DaylightPlaces.hamburg,
                     focusY = 0.6f,
                     washTop = com.example.ui.ds.PaletteB.BgTop,
-                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
+                    washBottom = com.example.ui.ds.PaletteB.GlowLavender,
                     tag = "Verstehen",
                     description = "Lesen: Speicherstadt in Hamburg am Morgen",
                     onClick = onStartReading,
@@ -309,7 +309,7 @@ private fun SkillBand(
                 .offset(x = (-18).dp, y = titleY)
                 .heightIn(min = 32.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(com.example.ui.ds.PaletteB.ElevatedSurface)
+                .background(com.example.ui.ds.PaletteB.ElevatedSurface) // filled, no outline ghost (Lane O pass 3)
                 .padding(horizontal = 13.dp, vertical = 7.dp),
             contentAlignment = Alignment.Center
         ) {

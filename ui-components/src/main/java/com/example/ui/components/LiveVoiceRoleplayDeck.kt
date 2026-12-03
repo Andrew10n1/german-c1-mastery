@@ -586,8 +586,10 @@ fun LiveOrbStage(
             text = caption.uppercase(),
             style = com.example.ui.ds.DaylightLabel,
             color = P.TextSecondary.copy(alpha = 0.7f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
         Box(
             modifier = Modifier.size(200.dp).testTag("live_orb"),
