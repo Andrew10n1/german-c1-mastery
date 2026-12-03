@@ -158,9 +158,6 @@ internal fun ExamStageHero(
         )
 
         if (!standfirst.isNullOrBlank()) {
-            // Fux keeps his seat on the stage (mascot lane, 29 Nov 2026):
-            // he appears only beside real focus data and adds no copy of
-            // his own — the engine's sentence does the talking.
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),

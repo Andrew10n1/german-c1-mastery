@@ -20,8 +20,7 @@ import org.robolectric.annotation.Config
  * Robolectric interaction tests for the §09 progressively revealed
  * archive (29 Nov 2026, move 11). Pattern follows
  * `AiTrainingInteractionTest`: `createComposeRule`, content inside
- * `GermanC1Theme`. The content runs under reduced motion so Fux's
- * typing loop never launches (see `MascotTypingTest`) — the reveal
+ * `GermanC1Theme`. The content runs under reduced motion — the reveal
  * behaviour has no motion of its own, so this changes nothing under
  * test. Assertions are on composition (`assertExists` /
  * `assertDoesNotExist`): a collapsed section is not composed at all,

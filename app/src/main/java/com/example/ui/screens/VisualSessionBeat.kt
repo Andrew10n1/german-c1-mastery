@@ -102,7 +102,6 @@ import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.GrammarVisualChoice
 import com.example.ui.components.visuallearning.KonnektorenArgumentMap
 import com.example.ui.components.visuallearning.ListeningSupportCard
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
 import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WritingAnnotatedDraft
