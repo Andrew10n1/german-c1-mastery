@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.AdaptiveProductionEvalUiState
@@ -59,6 +61,15 @@ class SessionPlayerIndexLabelTest : RealContentBase() {
             }
         }
         repeat(3) { settle() }
+        // (3 Dec 2026, Instinct, lane I) A fresh start opens on the editorial
+        // SessionCover (29 Nov 2026, innovation run) with the header hidden;
+        // the 26 Nov regression predates it. Dismiss via "Beginnen" like a
+        // real first beat, then the header shows. Resume positions skip the
+        // cover already.
+        if (compose.onAllNodes(androidx.compose.ui.test.hasTestTag("session_cover")).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("session_cover_begin").performClick()
+            repeat(3) { settle() }
+        }
         compose.onNodeWithText("TEIL ${index + 1} / $total", substring = true).assertExists()
     }
 
