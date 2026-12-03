@@ -27,7 +27,10 @@
         "PROVIDER_ORIGINAL"
       ],
       "practiceTier": "CORE",
-      "preferOriginal": true
+      "preferOriginal": true,
+      "topics": [
+        "Wissenschaft"
+      ]
     },
     {
       "id": "zdfheute",
@@ -162,7 +165,10 @@
         "PROVIDER_ORIGINAL"
       ],
       "practiceTier": "CORE",
-      "preferOriginal": true
+      "preferOriginal": true,
+      "topics": [
+        "Gesellschaft"
+      ]
     },
     {
       "id": "fluter-feed",
@@ -180,7 +186,10 @@
       ],
       "accessNoteDe": "Kostenfrei zugängliche Gesellschaftsartikel",
       "roleDe": "Gesellschaftliche Themen lesen",
-      "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen."
+      "sessionUseDe": "Zugänglich aufbereitete Gesellschaftsthemen lesen, Positionen vergleichen und als Einstieg in Diskussionen nutzen.",
+      "topics": [
+        "Gesellschaft"
+      ]
     },
     {
       "id": "tagesschau_100s",
@@ -217,7 +226,10 @@
       ],
       "accessNoteDe": "Kostenloser offizieller RSS-Feed mit direkten Audio-Enclosures. Ein veröffentlichtes Transkript ist nicht für jede Folge zugesichert; Folge und Manuskript einzeln prüfen.",
       "roleDe": "Wissenschaftssprache erklärt",
-      "sessionUseDe": "Beitrag global verstehen, Fachbegriffe sammeln, erklärt lautsprechen."
+      "sessionUseDe": "Beitrag global verstehen, Fachbegriffe sammeln, erklärt lautsprechen.",
+      "topics": [
+        "Wissenschaft"
+      ]
     },
     {
       "id": "dlf_der_tag",
@@ -256,6 +268,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Wissenschaft"
       ]
     },
     {
@@ -278,6 +293,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Gesellschaft"
       ]
     },
     {
@@ -320,6 +338,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Wirtschaft"
       ]
     },
     {
@@ -341,6 +362,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Kultur"
       ]
     },
     {
@@ -361,6 +385,9 @@
       "sessionUseDe": "Abschnitte vorlesen lassen, Fachwortschatz sammeln und die These herausarbeiten.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft"
       ]
     },
     {
@@ -400,7 +427,10 @@
       ],
       "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
       "roleDe": "Geschichte als erzählte Reportage",
-      "sessionUseDe": "Zehn Minuten hören, Zeitangaben und Ursachen notieren, das Ereignis nacherzählen."
+      "sessionUseDe": "Zehn Minuten hören, Zeitangaben und Ursachen notieren, das Ereignis nacherzählen.",
+      "topics": [
+        "Kultur"
+      ]
     },
     {
       "id": "dlfnova_hielscher",
@@ -438,7 +468,10 @@
       ],
       "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
       "roleDe": "Wissenschaft für Erwachsene",
-      "sessionUseDe": "Eine Folge in Abschnitten hören, Fachbegriffe markieren, Kernthese zusammenfassen."
+      "sessionUseDe": "Eine Folge in Abschnitten hören, Fachbegriffe markieren, Kernthese zusammenfassen.",
+      "topics": [
+        "Wissenschaft"
+      ]
     },
     {
       "id": "correctiv",
@@ -458,6 +491,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Gesellschaft"
       ]
     },
     {
@@ -526,6 +562,9 @@
       "sourceTags": [
         "NATIVE_GERMAN",
         "NEWS"
+      ],
+      "topics": [
+        "Gesellschaft"
       ]
     },
     {
@@ -570,6 +609,9 @@
       "sessionUseDe": "Wertende Sprache erkennen und das Urteil des Textes in eigenen Worten wiedergeben.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Kultur"
       ]
     },
     {
@@ -590,6 +632,9 @@
       "sessionUseDe": "Fachwortschatz zu Technik und Recht sammeln und die Kernaussage erklären.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie"
       ]
     },
     {
@@ -653,6 +698,9 @@
       "sessionUseDe": "Haltung des Textes erkennen, rhetorische Mittel benennen und kritisch antworten.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
       ]
     },
     {
@@ -672,6 +720,9 @@
       "sessionUseDe": "Fachtexte lesen, Passiv und Nominalstil markieren und umformulieren.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft"
       ]
     },
     {
@@ -693,6 +744,9 @@
       "sessionUseDe": "Eine Szene hören, Figurenabsichten und Stimmungen beschreiben.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Kultur"
       ]
     },
     {
@@ -736,6 +790,9 @@
       "sessionUseDe": "Argumentationsketten mitschreiben und eine Gegenposition mündlich formulieren.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
       ]
     },
     {
@@ -756,6 +813,9 @@
       "sessionUseDe": "Fachbegriffe sammeln und die Debatte mit eigenen Worten wiedergeben.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie"
       ]
     },
     {
@@ -797,6 +857,153 @@
       "sessionUseDe": "Zeitangaben und Ursache-Wirkung mitschreiben und die Biografie nacherzählen.",
       "sourceTags": [
         "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Kultur"
+      ]
+    },
+    {
+      "id": "tagesschau_sport",
+      "name": "tagesschau · Sport",
+      "feedUrl": "https://www.tagesschau.de/sport/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Sport und Gesellschaft",
+      "sessionUseDe": "Spielbericht und Hintergrund lesen, Fachwörter zu Taktik und Wettbewerb sammeln.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "tagesschau_klima",
+      "name": "tagesschau · Klima",
+      "feedUrl": "https://www.tagesschau.de/wissen/klima/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Klima und Umwelt",
+      "sessionUseDe": "Ursache und Folge im Text markieren, Fachwortschatz zu Umwelt sammeln.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Umwelt"
+      ]
+    },
+    {
+      "id": "dlf_umwelt",
+      "name": "Deutschlandfunk · Umwelt und Verbraucher",
+      "feedUrl": "https://www.deutschlandfunk.de/umwelt-und-verbraucher-100.rss",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Umwelt und Verbraucher",
+      "sessionUseDe": "Argumente und Zahlen im Text finden.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Umwelt"
+      ]
+    },
+    {
+      "id": "dlf_wirtschaft",
+      "name": "Deutschlandfunk · Wirtschaft",
+      "feedUrl": "https://www.deutschlandfunk.de/wirtschaft-106.rss",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Wirtschaft",
+      "sessionUseDe": "Zahlen, Branchen und Funktionsverbgefüge notieren.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "tagesschau_unternehmen",
+      "name": "tagesschau · Unternehmen",
+      "feedUrl": "https://www.tagesschau.de/wirtschaft/unternehmen/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Unternehmen und Industrie",
+      "sessionUseDe": "Industrie- und Autothemen: Fachwortschatz und Kennzahlen sammeln.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "tagesschau_technologie",
+      "name": "tagesschau · Technologie",
+      "feedUrl": "https://www.tagesschau.de/wirtschaft/technologie/index~rss2.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf am 3.12.2026 geprüft.",
+      "roleDe": "Technologie",
+      "sessionUseDe": "Technische Zusammenhänge erklären, Fachwortschatz sammeln.",
+      "sourceTags": [
+        "NATIVE_GERMAN",
+        "NEWS"
+      ],
+      "topics": [
+        "Technologie"
       ]
     }
   ],

@@ -61,7 +61,8 @@ data class ResourceFeed(
     val sessionUseDe: String? = null,
     val sourceTags: Set<String> = emptySet(),
     val practiceTier: String? = null,
-    val preferOriginal: Boolean = false
+    val preferOriginal: Boolean = false,
+    val topics: Set<String> = emptySet()
 )
 
 /** Attribution entry for the About/Licenses surface in Einstellungen. */
@@ -266,7 +267,8 @@ object GermanLearningResourceDiscovery {
                 sessionUseDe = f.optString("sessionUseDe").ifBlank { null },
                 sourceTags = f.optJSONArray("sourceTags")?.toStringSet().orEmpty(),
                 practiceTier = f.optString("practiceTier").ifBlank { null },
-                preferOriginal = f.optBoolean("preferOriginal", false)
+                preferOriginal = f.optBoolean("preferOriginal", false),
+                topics = f.optJSONArray("topics")?.toStringSet().orEmpty()
             )
             }.onFailure { Log.w(TAG, "Skipping feed entry $i: ${it.message}") }.getOrNull()
         }
@@ -566,6 +568,7 @@ object GermanLearningResourceDiscovery {
                                 roleDe = feed.roleDe,
                                 sessionUseDe = feed.sessionUseDe,
                                 sourceTags = feed.sourceTags,
+                                topics = feed.topics,
                                 practiceTier = feed.practiceTier,
                                 preferOriginal = feed.preferOriginal,
                                 podcastFeedId = com.example.audio.PodcastRssClient.feedForConfigId(feed.id)?.id,
@@ -736,7 +739,10 @@ object GermanLearningResourceDiscovery {
             )
         }
         val content = terms("${resource.title} ${resource.summaryDe} ${resource.sourceName}")
-        return interestTopics.sumOf { topic ->
+        // Interests are strong, not a nudge (3 Dec 2026, Instinct): a tagged topic match
+        // outweighs any keyword overlap, so a toggled topic always leads the catalog.
+        val topicBoost = InterestTopics.matchCount(resource, interestTopics) * 8
+        return topicBoost + interestTopics.sumOf { topic ->
             terms(topic).count { target -> content.any { it.startsWith(target) || target.startsWith(it) } }
         }
     }
