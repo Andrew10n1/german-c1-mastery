@@ -253,8 +253,7 @@ private fun FeedCardPhoto(
     fallback: @Composable () -> Unit
 ) {
     val imageUrl = resource.imageUrl
-    val creditDe = resource.imageCreditDe
-    if (imageUrl.isNullOrBlank() || creditDe.isNullOrBlank()) {
+    if (imageUrl.isNullOrBlank()) { // original image first even without a credit string (3 Dec 2026, Instinct)
         Box(modifier = modifier) {
             fallback()
             FeedCardFallbackCredit(fallbackCredit)
