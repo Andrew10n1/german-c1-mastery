@@ -90,6 +90,7 @@ object ContentPrefs {
     /** "FIELD_ID:percent" entries, 0-100; absent = default weight. */
     /** "STYLE_ID:percent" entries for Sprachstil, 0-100. */
     val SPRACHSTIL_WEIGHTS = stringSetPreferencesKey("sprachstil_weights")
+    val FIELD_SUGGESTED_EPOCH_DAY = longPreferencesKey("fachgebiet_suggested_epoch_day")
     val FACHGEBIET_WEIGHTS = stringSetPreferencesKey("fachgebiet_weights")
     val LEARNER_PROFILE = stringPreferencesKey("learner_profile")
     val FEEDBACK_INTENSITY = stringPreferencesKey("feedback_intensity")

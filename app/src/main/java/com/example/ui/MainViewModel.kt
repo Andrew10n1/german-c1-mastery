@@ -350,6 +350,7 @@ class MainViewModel internal constructor(
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
+                _lastFieldSuggestion.value = prefs[ContentPrefs.FIELD_SUGGESTED_EPOCH_DAY] ?: -1L
                 _styleWeights.value = parseWeights(prefs[ContentPrefs.SPRACHSTIL_WEIGHTS].orEmpty())
                 _fieldWeights.value = prefs[ContentPrefs.FACHGEBIET_WEIGHTS].orEmpty().mapNotNull { e ->
                     val i = e.lastIndexOf(':')
@@ -469,6 +470,21 @@ class MainViewModel internal constructor(
         if (w == null) null else e.substring(0, i) to w.coerceIn(0, 100)
     }.toMap()
 
+    private val _lastFieldSuggestion = MutableStateFlow(-1L)
+
+    /** The field to suggest on Heute today (every 14 days), or null. Not a notification. */
+    val fieldSuggestion: StateFlow<com.example.data.resource.Fachgebiet?> =
+        combine(_contentFields, _lastFieldSuggestion) { f, last ->
+            com.example.data.resource.PersonalisationProfile.suggestField(f, last, todayEpochDay())
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** Call when the card is shown or dismissed; starts the next 14 days. */
+    fun markFieldSuggestionShown() {
+        val day = todayEpochDay()
+        _lastFieldSuggestion.value = day
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FIELD_SUGGESTED_EPOCH_DAY] = day } }
+    }
+
     fun setStyleWeight(styleId: String, percent: Int) {
         val weights = _styleWeights.value + (styleId to percent.coerceIn(0, 100))
         _styleWeights.value = weights
@@ -477,11 +493,25 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** "Heute anders": one-day field mix; held in memory with its date, never written to the profile. */
+    private data class DayOverride(val epochDay: Long, val fields: Map<String, Int>)
+    private val _dayOverride = MutableStateFlow<DayOverride?>(null)
+    val dayOverrideActive: StateFlow<Boolean> = _dayOverride.map { it != null && it.epochDay == todayEpochDay() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    private fun todayEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
+
+    /** Start today's override with these fields (weights 0-100). Pass an empty map to clear it. */
+    fun setDayOverride(fields: Map<String, Int>) {
+        _dayOverride.value = if (fields.isEmpty()) null else DayOverride(todayEpochDay(), fields)
+    }
+    fun clearDayOverride() { _dayOverride.value = null }
+
     /** The personalisation spine: every consumer reads this one value. */
     val personalisationProfile: StateFlow<com.example.data.resource.PersonalisationProfile> =
-        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, fw, sw ->
+        combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights, _dayOverride) { i, f, fw, sw, ov ->
+            val today = ov?.takeIf { it.epochDay == todayEpochDay() }
             com.example.data.resource.PersonalisationProfile(
-                fields = f.associateWith { fw[it] ?: 50 },
+                fields = today?.fields ?: f.associateWith { fw[it] ?: 50 },
                 interests = i,
                 styles = sw
             )
