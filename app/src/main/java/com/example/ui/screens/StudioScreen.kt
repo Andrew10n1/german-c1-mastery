@@ -262,24 +262,18 @@ private fun SkillBand(
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
-        // Lane N (3 Dec 2026): no stock photo. Each band is a charcoal field with one
-        // ember glow whose position moves per skill (editorial, grainy-glow direction).
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.CardSurface))
-            )
-        )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(
-                        x = if (index % 2 == 0) 900f else 220f,
-                        y = 120f + index * 40f
-                    ),
-                    radius = 760f
-                )
-            )
+        // City photo per skill (Andrew, 3 Dec 2026), graded to palette B with a navy scrim so the
+        // serif title stays legible. Same DaylightPhoto treatment as Bibliothek and Profil.
+        com.example.ui.ds.DaylightPhoto(
+            imageRes = photo,
+            focusY = focusY,
+            wash = listOf(0f to washTop, 1f to washBottom),
+            scrim = listOf(
+                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
+                0.6f to com.example.ui.ds.PaletteB.BgMid.copy(alpha = 0.55f),
+                1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f)
+            ),
+            modifier = Modifier.matchParentSize()
         )
         Text(
             text = skill.labelDe,
