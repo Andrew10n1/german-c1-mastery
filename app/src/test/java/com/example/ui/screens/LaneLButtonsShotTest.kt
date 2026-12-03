@@ -20,7 +20,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.ds.DsButton
-import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsChip
 import com.example.ui.ds.DsGhostAction
