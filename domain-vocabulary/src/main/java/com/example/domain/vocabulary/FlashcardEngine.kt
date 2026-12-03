@@ -31,7 +31,7 @@ object FlashcardEngine {
 
     fun buildDeck(cards: List<C1VocabCard>): List<Flashcard> =
         cards.asSequence()
-            .filter { it.expression.isNotBlank() && it.exampleDe.isNotBlank() }
+            .filter { it.expression.isNotBlank() && it.exampleDe.isNotBlank() && !it.expression.contains("…") && !it.expression.contains("...") && !it.id.startsWith("uvoc_") }
             .distinctBy { it.expression.trim().lowercase() }
             .map { buildCard(it) }
             .toList()
@@ -59,12 +59,13 @@ object FlashcardEngine {
             val answer = sentence.substring(idx, idx + phrase.length)
             return sentence.replaceRange(idx, idx + phrase.length, blankFor(answer)) to answer
         }
-        if (core.size == 1 && core[0].length >= 5) {
-            val stem = core[0].dropLast(2).lowercase()
+        // Key-word fallback: separable verbs and inflection break the exact phrase,
+        // so blank the longest expression word that still shows up in the sentence.
+        val candidates = core.map { it.trim('(', ')', ',', '.', ';') }.filter { it.length >= 4 }.sortedByDescending { it.length }
+        for (w in candidates) {
+            val stem = (if (w.length >= 6) w.dropLast(2) else w).lowercase()
             val m = Regex("[\\p{L}]+").findAll(sentence).firstOrNull { it.value.lowercase().startsWith(stem) }
-            if (m != null) {
-                return sentence.replaceRange(m.range, blankFor(m.value)) to m.value
-            }
+            if (m != null) return sentence.replaceRange(m.range, blankFor(m.value)) to m.value
         }
         return null
     }

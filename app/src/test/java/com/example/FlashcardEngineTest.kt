@@ -25,6 +25,11 @@ class FlashcardEngineTest {
         assertEquals("erwägt", c?.second)
     }
 
+    @Test fun clozeFallsBackToKeyWordForSeparableVerbs() {
+        val c = FlashcardEngine.makeCloze("eine Untersuchung durchführen", "Das Institut führte eine Untersuchung zur Lesekompetenz durch.")
+        assertEquals("Untersuchung", c?.second)
+    }
+
     @Test fun clozeNullWhenAbsent() {
         assertNull(FlashcardEngine.makeCloze("außer Zweifel stehen", "Das ist klar."))
     }

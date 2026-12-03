@@ -65,7 +65,8 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         deck = withContext(Dispatchers.IO) {
             runCatching {
                 val bundle = com.example.data.curriculum.RepoBundleLoader.load(context)
-                FlashcardEngine.buildDeck(bundle.repoVocabCards)
+                val expansion = com.example.data.curriculum.YearExpansionLoader.load(context)
+                FlashcardEngine.buildDeck(bundle.repoVocabCards + expansion.extraVocabCards)
             }.getOrDefault(emptyList())
         }
     }
@@ -141,7 +142,7 @@ private fun FlashcardSession(deck: List<Flashcard>, store: FlashcardStore, today
                 Text(shown, style = daylightSerif(26.sp), color = DaylightColors.Ivory, modifier = Modifier.testTag("flashcards_prompt"))
                 Spacer(Modifier.height(12.dp))
                 if (hasCloze) Text(card.meaningEn, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = DaylightColors.Ivory.copy(alpha = 0.75f))
-                else Text("Wie lautet der Ausdruck?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = DaylightColors.Ivory.copy(alpha = 0.75f))
+                else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = DaylightColors.Ivory.copy(alpha = 0.75f))
             }
         }
         Spacer(Modifier.height(18.dp))
