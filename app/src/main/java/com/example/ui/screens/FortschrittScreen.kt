@@ -734,7 +734,6 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .fillMaxWidth()
-            .background(com.example.ui.ds.DaylightColors.Night)
             .padding(horizontal = 24.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -755,20 +754,11 @@ private fun FortschrittHero(
             .height(790.dp)
             .background(com.example.ui.ds.DaylightColors.Night)
     ) {
-        com.example.ui.ds.DaylightPhoto(
-            imageRes = com.example.ui.ds.DaylightPlaces.rothenburg,
-            focusY = 0.6f,
-            saturation = 0.8f,
-            contrast = 1.2f,
-            brightness = 0.8f,
-            wash = listOf(0f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.AccentViolet), // audit 2: no plum (3 Dec 2026, lane I)
-            scrim = listOf(
-                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.5f),
-                0.25f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.2f),
-                0.8f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.95f),
-                1f to com.example.ui.ds.PaletteB.BgBase
-            ),
-            modifier = Modifier.matchParentSize().haze(hazeState)
+        // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
+        DrawnGlowField(
+            modifier = Modifier.matchParentSize().haze(hazeState),
+            glowX = 0.78f,
+            glowY = 0.22f
         )
         Text(
             text = "FORTSCHRITT",
