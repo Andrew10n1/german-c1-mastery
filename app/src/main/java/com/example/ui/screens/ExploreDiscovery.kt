@@ -154,7 +154,7 @@ internal fun ExploreFilterBlock(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (topicLabel != null) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyRow(modifier = Modifier.fadeEndEdge(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
                     ExploreFilterChip(
                         label = "Thema: $topicLabel  ✕",
@@ -181,7 +181,7 @@ internal fun ExploreFilterBlock(
                 }
             }
         }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyRow(modifier = Modifier.fadeEndEdge(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(ExploreDifficulty.entries.toList()) { d ->
                 ExploreFilterChip(
                     label = d.label,

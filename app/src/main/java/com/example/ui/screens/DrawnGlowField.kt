@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -57,3 +60,25 @@ fun DrawnGlowField(
         content()
     }
 }
+
+/**
+ * Right-edge fade for horizontally scrolling chip rows so a clipped chip reads as "scrolls on"
+ * instead of a mid-word cut (Lane O S1, 3 Dec 2026, Instinct). UNCOMPILED.
+ */
+fun Modifier.fadeEndEdge(width: androidx.compose.ui.unit.Dp = 32.dp): Modifier =
+    this
+        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val w = width.toPx().coerceAtMost(size.width)
+            drawRect(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(Color.Black, Color.Transparent),
+                    startX = size.width - w,
+                    endX = size.width
+                ),
+                topLeft = Offset(size.width - w, 0f),
+                size = androidx.compose.ui.geometry.Size(w, size.height),
+                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+            )
+        }

@@ -343,7 +343,7 @@ fun ExploreScreen(
                         onPickDuration = { selectedDuration = it }
                     )
                     LazyRow(
-                        modifier = Modifier.fillMaxWidth().testTag("explore_section_index"),
+                        modifier = Modifier.fillMaxWidth().fadeEndEdge().testTag("explore_section_index"),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
