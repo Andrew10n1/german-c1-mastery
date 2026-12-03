@@ -350,6 +350,10 @@ class MainViewModel internal constructor(
                 _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
+                _fieldWeights.value = prefs[ContentPrefs.FACHGEBIET_WEIGHTS].orEmpty().mapNotNull { e ->
+                    val i = e.lastIndexOf(':')
+                    if (i <= 0) null else e.substring(0, i) to (e.substring(i + 1).toIntOrNull()?.coerceIn(0, 100) ?: return@mapNotNull null)
+                }.toMap()
                 _learnerProfile.value = LearnerProfileDefaults.normalize(
                     prefs[ContentPrefs.LEARNER_PROFILE] ?: LearnerProfileDefaults.NEUTRAL
                 )
@@ -448,6 +452,11 @@ class MainViewModel internal constructor(
     // merged into [effectiveInterests], which every content ranking reads.
     private val _contentFields = MutableStateFlow(emptySet<String>())
     val contentFields: StateFlow<Set<String>> = _contentFields.asStateFlow()
+
+    // Weight per selected field, 0-100 (default 50). Read by the Profil mixer and the picker
+    // dial: toggleContentField adds or removes a field, setContentFieldWeight moves its fader.
+    private val _fieldWeights = MutableStateFlow(emptyMap<String, Int>())
+    val contentFieldWeights: StateFlow<Map<String, Int>> = _fieldWeights.asStateFlow()
     val effectiveInterests: StateFlow<Set<String>> = combine(_contentInterests, _contentFields) { i, f ->
         com.example.data.resource.Fachgebiet.effectiveInterests(i, f)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
@@ -660,13 +669,16 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         practicePreferencesRevision,
-        combine(_contentInterests, _contentFields) { i, f -> i to f }
+        combine(_contentInterests, _contentFields, _fieldWeights) { i, f, w -> Triple(i, f, w) }
     ) { sources, durationOverride, manualOrder, _, interestsAndFields ->
         val interests = com.example.data.resource.Fachgebiet.effectiveInterests(
             interestsAndFields.first, interestsAndFields.second
         )
+        val fieldWeights = interestsAndFields.third
+        // Track rotation repeats each field's tracks by weight (one slot per 25 points), so a
+        // 75/25 mix spends three of four stints on the heavier field.
         val fieldTrackIds = com.example.data.resource.Fachgebiet.selected(interestsAndFields.second)
-            .flatMap { it.contextTrackIds }.distinct()
+            .flatMap { f -> List((fieldWeights[f.id] ?: 50).div(25).coerceAtLeast(1)) { f.contextTrackIds }.flatten() }
         val core = sources.core
         val mut = sources.mutations
         if (core.pillars.isEmpty()) null
@@ -1436,6 +1448,20 @@ class MainViewModel internal constructor(
         }.toSet()
         _contentFields.value = updated
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FACHGEBIETE] = updated } }
+    }
+
+    fun setContentFieldWeight(fieldId: String, percent: Int) {
+        val p = percent.coerceIn(0, 100)
+        val weights = _fieldWeights.value + (fieldId to p)
+        val fields = _contentFields.value.let { if (p > 0) it + fieldId else it - fieldId }
+        _fieldWeights.value = weights
+        _contentFields.value = fields
+        viewModelScope.launch {
+            contentDataStore.edit {
+                it[ContentPrefs.FACHGEBIETE] = fields
+                it[ContentPrefs.FACHGEBIET_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet()
+            }
+        }
     }
 
     fun saveLearnerProfile(value: String) {
