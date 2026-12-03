@@ -105,6 +105,7 @@ private fun AiTrainingDrillSection(
     onSelectArenaOption: (Int) -> Unit,
     onSubmitArenaAnswer: () -> Unit,
     onAdvanceArena: () -> Unit,
+    onOpenApiKeySetup: () -> Unit,
     palette: VibePalette
 ) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -229,7 +230,11 @@ private fun AiTrainingDrillSection(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
-                    DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
+                    if (drillGenState.needsApiKey) {
+                        DsGhostAction(text = "Schlüssel einrichten", onClick = onOpenApiKeySetup)
+                    } else {
+                        DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
+                    }
                 }
                 drillGenState is DrillGenUiState.Loading -> Text(
                     "Der Coach stellt deine Übungen zusammen …",
@@ -261,6 +266,7 @@ private fun AiTrainingDrillSection(
 private fun AiTrainingTutorSection(
     tutorState: TutorStreamUiState,
     onAskCoach: (String) -> Unit,
+    onOpenApiKeySetup: () -> Unit,
     palette: VibePalette
 ) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -286,13 +292,18 @@ private fun AiTrainingTutorSection(
                     )
                     Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
                 }
-                is TutorStreamUiState.Error -> Text(
-                    t.message,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.warningRed,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
+                is TutorStreamUiState.Error -> Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    Text(
+                        t.message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.warningRed,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (t.needsApiKey) {
+                        DsGhostAction(text = "Schlüssel einrichten", onClick = onOpenApiKeySetup)
+                    }
+                }
             }
             // (Bug scan A-08, 29 Nov 2026.) The question was plain
             // remember, so rotation discarded a half-typed question.
@@ -333,6 +344,7 @@ fun AiTrainingScreen(
     onSubmitArenaAnswer: () -> Unit,
     onAdvanceArena: () -> Unit,
     onExit: () -> Unit,
+    onOpenApiKeySetup: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalVibePalette.current
@@ -376,11 +388,13 @@ fun AiTrainingScreen(
             onSelectArenaOption = onSelectArenaOption,
             onSubmitArenaAnswer = onSubmitArenaAnswer,
             onAdvanceArena = onAdvanceArena,
+            onOpenApiKeySetup = onOpenApiKeySetup,
             palette = palette
         )
         AiTrainingTutorSection(
             tutorState = tutorState,
             onAskCoach = onAskCoach,
+            onOpenApiKeySetup = onOpenApiKeySetup,
             palette = palette
         )
     }

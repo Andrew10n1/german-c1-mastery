@@ -846,6 +846,7 @@ fun GermanC1AppRoot(
                             onSelectArenaOption = { index -> viewModel.selectArenaOption(index) },
                             onSubmitArenaAnswer = { viewModel.submitArenaAnswer() },
                             onAdvanceArena = { viewModel.advanceArenaQuestion() },
+                            onOpenApiKeySetup = { openSubScreen(ROUTE_PROFILE) },
                             onExit = { popOrGoHome() }
                         )
                     }
@@ -866,6 +867,7 @@ fun GermanC1AppRoot(
                                     viewModel.saveNaturalnessCorrection(option, originalUtterance)
                                 },
                                 onResetCoach = viewModel::resetNaturalnessCoach,
+                                onOpenApiKeySetup = { openSubScreen(ROUTE_PROFILE) },
                                 onPronunciationResult = viewModel::recordPronunciationResult,
                                 onWordFeedback = viewModel::recordWordFeedback,
                                 pronunciationDrills = pronunciationDrills,

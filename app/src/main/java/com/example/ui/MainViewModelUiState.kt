@@ -65,22 +65,27 @@ sealed interface NaturalnessCoachUiState {
         val saving: Boolean = false,
         val saveError: String? = null
     ) : NaturalnessCoachUiState
-    data class Error(val message: String) : NaturalnessCoachUiState
+    data class Error(val message: String, val needsApiKey: Boolean = false) : NaturalnessCoachUiState
 }
+
+/** 3 Dec 2026 (no-key UX, user order via Main): calm du-form line shown by
+ * every AI entry point when no Gemini key is stored; points to the existing
+ * key setup under Profil. */
+const val GEMINI_NO_KEY_MESSAGE_DE = "KI-Funktionen brauchen deinen Gemini API-Schlüssel. Lege ihn unter Profil → Gemini API an."
 
 sealed interface TutorStreamUiState {
     data object Idle : TutorStreamUiState
     data object Loading : TutorStreamUiState
     data class Streaming(val text: String) : TutorStreamUiState
     data class Success(val text: String) : TutorStreamUiState
-    data class Error(val message: String) : TutorStreamUiState
+    data class Error(val message: String, val needsApiKey: Boolean = false) : TutorStreamUiState
 }
 
 sealed interface DrillGenUiState {
     data object Idle : DrillGenUiState
     data object Loading : DrillGenUiState
     data class Success(val items: List<C1QuizItem>) : DrillGenUiState
-    data class Error(val message: String) : DrillGenUiState
+    data class Error(val message: String, val needsApiKey: Boolean = false) : DrillGenUiState
 }
 
 sealed interface AdaptiveProductionPreparationState {
