@@ -682,15 +682,23 @@ fun PodcastPlayerCard(
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(DsSpace.sm))
-                DsPill(
-                    text = statusText,
-                    mood = if (isPlaying) DsMood.PRIMARY else DsMood.NEUTRAL,
-                    // §7 a11y (30 Nov 2026, Instinct): status changes
-                    // (Puffert/Läuft/Pausiert) are announced by TalkBack.
+                // Filled status chip, no outline (3 Dec 2026, Instinct): ember when playing,
+                // charcoal otherwise. UNCOMPILED.
+                Box(
                     modifier = Modifier
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(if (isPlaying) Color(0xFFFF9A5C) else Color(0xFF26272C))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("podcast_player_status")
                         .semantics { liveRegion = LiveRegionMode.Polite }
-                )
+                ) {
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = if (isPlaying) Color(0xFF1D1E22) else Color(0xFFF2E8D8),
+                        maxLines = 1
+                    )
+                }
             }
 
             // Dominant square artwork (reference: the artwork IS the player):
@@ -814,7 +822,7 @@ fun PodcastPlayerCard(
                             modifier = Modifier
                                 .size(76.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(palette.goldAccent)
+                                .background(Color(0xFFFF9A5C))
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
