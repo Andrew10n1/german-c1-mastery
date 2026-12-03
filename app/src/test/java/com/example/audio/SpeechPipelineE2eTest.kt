@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import androidx.compose.runtime.snapshots.Snapshot
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,6 +27,13 @@ import kotlin.math.sin
 class SpeechPipelineE2eTest {
 
     private val sampleRate = 16_000
+
+    // 3 Dec 2026 (Instinct): GermanSpeechRecognizerController holds Compose
+    // mutableStateOf fields. Creating and writing them in the global snapshot
+    // outside a composition left a later compose test in the same fork
+    // (DiktatScreenTest after MainActivityNavigationTest) never idle
+    // (AppNotIdleException at setContent; bisected in CI, runs 47067368863 and
+    // 47072145518). Controller use below runs inside Snapshot.withMutableSnapshot.
 
     private fun sinePcm16Mono(
         frames: Int,
@@ -85,10 +93,12 @@ class SpeechPipelineE2eTest {
 
     @Test
     fun `transcript triggers prosody feedback with filler detection and flow score`() {
-        val controller = GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        val controller = Snapshot.withMutableSnapshot {
+            GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        }
         val transcript = "ähm das Meeting wurde verschoben, also das Meeting wurde verschoben"
 
-        controller.analyzeProsody(transcript, customDurationSec = 12f)
+        Snapshot.withMutableSnapshot { controller.analyzeProsody(transcript, customDurationSec = 12f) }
 
         val metrics = controller.prosodyMetrics
         assertNotNull("analyzeProsody produced no metrics", metrics)
@@ -147,8 +157,10 @@ class SpeechPipelineE2eTest {
 
         // The Android SpeechRecognizer is unavailable under Robolectric; the controller
         // must report the German availability message rather than silently succeeding.
-        val controller = GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
-        controller.startListening()
+        val controller = Snapshot.withMutableSnapshot {
+            GermanSpeechRecognizerController(ApplicationProvider.getApplicationContext())
+        }
+        Snapshot.withMutableSnapshot { controller.startListening() }
         assertTrue(!controller.isListening)
         assertEquals(
             "Spracherkennung ist auf diesem Gerät nicht verfügbar.",
