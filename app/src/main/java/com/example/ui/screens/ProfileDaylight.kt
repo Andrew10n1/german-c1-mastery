@@ -163,7 +163,11 @@ internal fun DaylightProfileHeader(
     titleSize: androidx.compose.ui.unit.Dp? = null,
     titleMaxLines: Int = 1,
     height: androidx.compose.ui.unit.Dp = 140.dp,
-    subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp
+    subtitleSize: androidx.compose.ui.unit.TextUnit = 20.sp,
+    // 3 Dec 2026, Instinct (lane A): optional backdrop override so the coach debrief
+    // can sit on Lane J's flat charcoal; defaults keep the plum masthead everywhere else.
+    gradientColors: List<Color> = listOf(Color(0xFF14123A), Color(0xFF2A1840), Color(0xFF0A0814)),
+    glowColor: Color = Color(0xFF8A3E7A)
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -175,10 +179,10 @@ internal fun DaylightProfileHeader(
             .background(DaylightColors.Night)
             .drawWithCache {
                 val linear = Brush.verticalGradient(
-                    0f to Color(0xFF14123A), 0.6f to Color(0xFF2A1840), 1f to Color(0xFF0A0814)
+                    0f to gradientColors[0], 0.6f to gradientColors[1], 1f to gradientColors[2]
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(Color(0xFF8A3E7A).copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(glowColor.copy(alpha = 0.55f), Color.Transparent),
                     center = Offset(size.width, 0f),
                     radius = 900f
                 )

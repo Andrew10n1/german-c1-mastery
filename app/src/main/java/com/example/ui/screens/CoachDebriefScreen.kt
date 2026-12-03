@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
@@ -120,13 +121,21 @@ fun CoachDebriefScreen(
     // 3 Dec 2026, Instinct (lane A, Andrew): "Weiter" leaves the scroll flow and docks
     // under it, visible without the long scroll. Docked, not overlaid: an overlay covers
     // whatever performScrollTo (or a small screen) brings to the bottom edge.
-    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
+    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
     Box(modifier = Modifier.weight(1f)) {
     DaylightProfilePage {
+        // 3 Dec 2026, Instinct (lane A, Andrew: "still text heavy, redesign"): flat
+        // charcoal masthead in Lane J's session language - no plum gradient, no glow.
         DaylightProfileHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
-            subtitle = null
+            subtitle = null,
+            gradientColors = listOf(
+                com.example.ui.ds.DaylightColors.Charcoal,
+                com.example.ui.ds.DaylightColors.Charcoal,
+                com.example.ui.ds.DaylightColors.Charcoal
+            ),
+            glowColor = androidx.compose.ui.graphics.Color.Transparent
         )
         // 2 Dec 2026, Instinct (lane A): hero with the three real numbers, no mascot, no
         // celebration bloom. Every number comes from the CoachDebrief; a missing one is hidden.
@@ -144,7 +153,7 @@ fun CoachDebriefScreen(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(Color(0xFFF1C987)),
+                        .background(com.example.ui.ds.DaylightColors.Ember),
                     contentAlignment = androidx.compose.ui.Alignment.Center
                 ) { Text("✓", style = com.example.ui.ds.DaylightButtonText, color = com.example.ui.ds.DaylightColors.Ink) }
                 Spacer(Modifier.width(12.dp))
@@ -185,32 +194,65 @@ fun CoachDebriefScreen(
         }
 
         // 3 Dec 2026, Instinct (lane A, Andrew's reference): the coach speaks from one
-        // distinct card straight under the numbers - sparkle, "Dein Coach", the strength
-        // in serif, the action below. Real engine text only, no invented copy.
+        // distinct card straight under the numbers - sparkle, "Dein Coach". Visual-led
+        // redesign (same day): ONE line only, the strength; the action duplicates plan
+        // step 1 and went. Real engine text only, no invented copy.
         DsCard(modifier = Modifier.testTag("debrief_coach_card")) {
             Row(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text("\u2726", style = MaterialTheme.typography.titleSmall, color = Color(0xFFF1C987))
+                Text("\u2726", style = MaterialTheme.typography.titleSmall, color = com.example.ui.ds.DaylightColors.Ember)
                 Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
             }
-            Text(current.feedback.strength, style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f), color = ivory.copy(alpha = 0.92f))
-            Text(current.feedback.action, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+            Text(
+                current.feedback.strength,
+                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
+                color = ivory.copy(alpha = 0.92f),
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
         }
 
+        // 3 Dec 2026, Instinct (lane A, Andrew: visual-led): the skill coverage is the
+        // screen's drawn hero - vertical bars on one baseline, serif percentage above
+        // each bar, the strongest skill in ember. No header, the drawing speaks.
         if (current.skillScores.isNotEmpty()) {
-            Column(modifier = Modifier.testTag("debrief_skill_bars"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                current.skillScores.entries.sortedByDescending { it.value }.forEach { (skill, score) ->
+            val entries = current.skillScores.entries.sortedByDescending { it.value }
+            val top = entries.maxOf { it.value }
+            Row(
+                modifier = Modifier.fillMaxWidth().height(168.dp).testTag("debrief_skill_bars"),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
+            ) {
+                entries.forEach { (skill, score) ->
                     val pct = score.coerceIn(0, 100)
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(skill.labelDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                            Text("$pct %", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                    ) {
+                        Text("$pct %", style = com.example.ui.ds.daylightSerif(22.sp), color = com.example.ui.ds.DaylightColors.Ivory)
+                        Spacer(Modifier.height(DsSpace.xs))
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(0.6f)
+                                    .fillMaxHeight((pct / 100f).coerceAtLeast(0.05f))
+                                    .clip(RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                                    .background(
+                                        if (score == top) com.example.ui.ds.DaylightColors.Ember
+                                        else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.30f)
+                                    )
+                            )
                         }
-                        Box(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f))) {
-                            Box(modifier = Modifier.fillMaxWidth(pct / 100f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFFF1C987)))
-                        }
+                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)))
+                        Spacer(Modifier.height(DsSpace.xs))
+                        Text(
+                            skill.labelDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textSecondary,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
@@ -219,16 +261,9 @@ fun CoachDebriefScreen(
         // Four readings of the session just finished (§3.5): each concept gets
         // its own reading, in its own words — never collapsed into one score.
         DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        // 3 Dec 2026, Instinct (lane A, Andrew): one quiet surface, four tight rows -
-        // no card-per-reading dashboard.
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.05f))
-                .padding(DsSpace.md),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-        ) {
+        // 3 Dec 2026, Instinct (lane A, Andrew: visual-led): four one-line rows, an
+        // ember tick per concept, no surface at all.
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             ConceptReading(
                 number = 1,
                 title = "Grammatisch richtig",
@@ -270,8 +305,13 @@ fun CoachDebriefScreen(
                     modifier = Modifier.padding(top = DsSpace.xs)
                 )
             }
-        current.plan.take(3).forEachIndexed { index, item ->
-            PlanRow(index = index + 1, item = item)
+        // 3 Dec 2026, Instinct (lane A, Andrew: visual-led): the plan as a drawn
+        // strip - an ember dash per step, 2-3 words each, no sentences. The
+        // "1. <headline>" text stays one node (AiTrainingInteractionTest asserts it).
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+            current.plan.take(3).forEachIndexed { index, item ->
+                PlanRow(index = index + 1, item = item, modifier = Modifier.weight(1f))
+            }
         }
 
         // Learner can respond (§7.19)
@@ -338,7 +378,7 @@ fun CoachDebriefScreen(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(com.example.ui.ds.DaylightColors.Night)
+            .background(com.example.ui.ds.DaylightColors.Charcoal)
     ) {
         Column {
             Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.12f)))
@@ -360,8 +400,10 @@ fun CoachDebriefScreen(
 }
 
 /** One of the four readings (§3.5): a numbered concept, its own words, no score.
- *  3 Dec 2026, Instinct (lane A, Andrew): each reading sits on its own quiet
- *  rounded surface so the four stay readable as cards. */
+ *  3 Dec 2026, Instinct (lane A, Andrew: "still text heavy"): one line each - ember
+ *  tick, concept in bold, the reading cut to a single line. The engine's readings are
+ *  free text, not wrong/better pairs, so a true before/after chip needs engine fields
+ *  (see the file header); the one-line row is the honest compact form today. */
 @Composable
 private fun ConceptReading(
     number: Int,
@@ -369,28 +411,60 @@ private fun ConceptReading(
     text: String,
     palette: com.example.ui.theme.VibePalette
 ) {
-    // 3 Dec 2026, Instinct (lane A): a plain row; the group card owns the surface.
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(6.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(com.example.ui.ds.DaylightColors.Ember)
+        )
         Text(
             "$number · $title",
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.accentFor(DsMood.PRIMARY)
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            maxLines = 1
         )
-        Text(text, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+        Text(
+            text,
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
 @Composable
-private fun PlanRow(index: Int, item: CoachPlanItem) {
-    // 3 Dec 2026, Instinct (lane A): one line per action, detail after the headline.
+private fun PlanRow(index: Int, item: CoachPlanItem, modifier: Modifier = Modifier) {
+    // 3 Dec 2026, Instinct (lane A, visual-led): one strip cell - ember dash,
+    // numbered headline, one-line detail.
     val palette = daylightNightPalette(LocalVibePalette.current)
-    Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Box(
+            modifier = Modifier
+                .width(22.dp)
+                .height(3.dp)
+                .clip(RoundedCornerShape(1.dp))
+                .background(com.example.ui.ds.DaylightColors.Ember)
+        )
         Text(
             "$index. ${item.headlineDe}",
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
+            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
         )
-        Text(item.detailDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        Text(
+            item.detailDe,
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+        )
     }
 }
 
