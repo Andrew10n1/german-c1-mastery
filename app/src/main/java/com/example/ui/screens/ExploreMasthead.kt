@@ -71,7 +71,7 @@ internal fun ExploreHero(
             wash = listOf(0f to Color(0xFF15161A), 1f to Color(0xFF3A2418)),
             scrim = listOf(
                 0f to Color(0xFF0B0B0D).copy(alpha = 0.55f),
-                0.6f to Color(0xFF1A1030).copy(alpha = 0.55f),
+                0.6f to Color(0xFF15161A).copy(alpha = 0.55f),
                 1f to Color(0xFF0B0B0D).copy(alpha = 0.95f)
             ),
             modifier = Modifier.matchParentSize()
