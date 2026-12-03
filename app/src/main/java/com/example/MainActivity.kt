@@ -997,7 +997,7 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.ReviewForecastScreen(
                                 forecast = it,
                                 onBack = { popOrGoHome() },
-                                onStartReview = { openSubScreen(ROUTE_PROFILE) },
+                                onStartReview = { openSubScreen(ROUTE_UBEN) },
                             )
                         }
                     }

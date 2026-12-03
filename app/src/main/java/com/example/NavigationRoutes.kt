@@ -97,6 +97,9 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach and Profil open from Studio rows (2 Dec 2026), so Studio stays lit under them.
     ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
+    // Lane H tools (3 Dec 2026, Instinct, Lane O audit M5): they open from Heute's Werkzeuge, so Heute stays lit.
+    ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF -> ROUTE_HUB
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_WERKSTATT, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route
 }
