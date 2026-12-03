@@ -77,10 +77,14 @@ of interruptions.
   exam simulation's ListeningProbes are the only MC-after-audio tasks. Proposal: add a
   "Hörverstehen-Prüfungsformat" generator producing 6-item matching sets from the
   existing 46 listening episodes (transcripts exist), marked as simulation.
-- G4 Lesen Teil-1 format (Lückentext MC — careful reading of language in context)
-  is not trained as such. Closest existing: chunk probes (vocab cloze) and reading
-  passage comprehension tasks. Proposal: derive Lückentext sets from the 16 curated
-  passages (gap the tested connectors/particles, 4-option MC).
+- G4 Lesen Teil-1 format — FIXED 3 Dec 2026. New bank
+  app/src/main/assets/c1_lesen_lueckentext_bank.json: 32 authored Lückentext-MC items
+  (2 per curated passage, all 16 passages covered), gapping tested C1 features
+  (Konnektoren, Korrelate weder/sowohl, Genitiv-Idiome, Konjunktiv I, statt+zu,
+  anhand dessen, uneingeleitete Nebensätze), 4 distinct options each, explanationDe
+  per item. Loader LesenLueckentextLoader (data-app, fault-tolerant like
+  PrecisionTaskLoader) + LesenLueckentextBankIntegrityTest. Labelled as format
+  simulation, not original exam material.
 - G5 Grammar canon vs C1 inventory — FIXED 3 Dec 2026. Three new authored topics
   added: futur2-vermutung, informationsstruktur, negation-differenziert, each with
   a 3-slide checkpointed visual module (C1GrammarTopicModulesData: mod_futur2,
