@@ -37,6 +37,14 @@ fun prioritizeSrsCards(
     shortSessionRecallFloor: Float? = null
 ): SrsCardProjection {
         val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
+        // Short-session mode (SHSVL candidate spec, 3 Dec 2026, Instinct; model-only,
+        // weak-to-medium evidence, OFF unless the floor parameter is set): sessions
+        // under SHORT_SESSION_MINUTES rank scheduled cards by recall probability and
+        // defer below-floor cards to the end. This OVERRIDES the reviewPriorityTier
+        // sort on purpose - the spec's ordering replaces it for short sessions.
+        val shortSessionFloorPct = shortSessionRecallFloor
+            ?.takeIf { plannedSessionMinutes != null && plannedSessionMinutes < SHORT_SESSION_MINUTES }
+            ?.let { (it * 100f).roundToInt().coerceIn(0, 100) }
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
@@ -71,12 +79,7 @@ fun prioritizeSrsCards(
             // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
             // exact-48 tie would have kept a new card ahead by list order.
             val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= retentionCliff)
-            val shortSession = shortSessionRecallFloor != null &&
-                plannedSessionMinutes != null && plannedSessionMinutes < SHORT_SESSION_MINUTES
             val priority = when {
-                shortSession && st != null && retrievability < shortSessionRecallFloor!! ->
-                    -1000f + retrievabilityPct
-                shortSession && st != null -> 2000f + retrievabilityPct
                 scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
                 st == null -> 38f + freqBoost + collocationBoost
                 else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
@@ -108,7 +111,21 @@ fun prioritizeSrsCards(
                     masteryStage
                 )
             )
-        }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
+        }.sortedWith(
+            if (shortSessionFloorPct == null) {
+                compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore }
+            } else {
+                // Recall-ranked scheduled cards first, then new introductions,
+                // then the deferred below-floor tail (easiest first within it).
+                compareBy<PrioritizedSrsCard> {
+                    when {
+                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 2
+                        it.state != null -> 0
+                        else -> 1
+                    }
+                }.thenByDescending { it.retrievabilityPercent }
+            }
+        )
 
         val dueCount = orderedSrs.count { it.isDue }
         // Display split (26 Nov 2026): genuinely due reviews (SRS row exists) vs
