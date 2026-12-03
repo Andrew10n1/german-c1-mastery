@@ -22,7 +22,9 @@ fun createDiagnosticController(
     database: AppDatabase = AppDatabase.getInstance(context.applicationContext),
     // Lane A personalisation (3 Dec 2026, Instinct): the profile spine the
     // narratives consume via pick(); defaults keep behavior unchanged.
-    personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() }
+    personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() },
+    // 3 Dec 2026, Instinct: scheduling engine + per-learner target retention.
+    srsSchedulingConfigProvider: () -> SrsSchedulingConfig = { SrsSchedulingConfig() }
 ): DiagnosticController = DiagnosticController(
     dao = database.diagnosticDao(),
     curriculum = C1CurriculumRepository(context.applicationContext),
@@ -55,7 +57,8 @@ fun createDiagnosticController(
     },
     fieldScenarioProvider = lazyAsset("c1_field_scenarios.json", context) {
         com.example.data.resource.FieldScenario.fromJsonArray(it)
-    }
+    },
+    srsSchedulingConfigProvider = srsSchedulingConfigProvider
 )
 
 private fun <T> lazyAsset(

@@ -29,9 +29,11 @@ class VocabularySrsRolloutTest {
     )
 
     @Test
-    fun rolloutIsOffByDefault() {
-        assertEquals(0, VocabularySrsRollout.FSRS_ROLLOUT_PERCENT)
-        assertFalse(VocabularySrsRollout.usesFsrs("any-install-key"))
+    fun fsrsIsTheDefaultForEveryInstall() {
+        // 3 Dec 2026, owner decision: FSRS with per-learner target retention
+        // decides review timing; the legacy law stays as the cohort fallback.
+        assertEquals(100, VocabularySrsRollout.FSRS_ROLLOUT_PERCENT)
+        assertTrue(VocabularySrsRollout.usesFsrs("any-install-key"))
     }
 
     @Test

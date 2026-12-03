@@ -120,7 +120,13 @@ class MainViewModel internal constructor(
         geminiService = geminiService,
         learnerProfileProvider = { promptLearnerContext() },
         database = database,
-        personalisationProfileProvider = { personalisationProfile.value }
+        personalisationProfileProvider = { personalisationProfile.value },
+        srsSchedulingConfigProvider = {
+            com.example.domain.engine.SrsSchedulingConfig(
+                useFsrs = com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKeyLazy.value),
+                targetRetention = _targetRetention.value
+            )
+        }
     )
     val speakingRecordings: StateFlow<List<SpeakingRecordingEntity>> = diagnosticController.observeSpeakingRecordings()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -366,6 +372,7 @@ class MainViewModel internal constructor(
                 _feedbackIntensity.value = prefs[ContentPrefs.FEEDBACK_INTENSITY] ?: "Ausgewogen"
                 _speakingIntensity.value = prefs[ContentPrefs.SPEAKING_INTENSITY] ?: "Ausgewogen"
                 _reviewFrequencyDays.value = prefs[ContentPrefs.REVIEW_FREQUENCY_DAYS] ?: 1
+                _targetRetention.value = prefs[ContentPrefs.TARGET_RETENTION] ?: 0.90f
                 _preferredFormats.value =
                     prefs[ContentPrefs.PREFERRED_FORMATS] ?: setOf("Story", "Infografik", "Medien")
                 _themeMode.value = com.example.ui.theme.ThemeMode.fromId(prefs[ContentPrefs.THEME_MODE])
@@ -568,7 +575,8 @@ class MainViewModel internal constructor(
         feedbackIntensity = _feedbackIntensity.value,
         speakingIntensity = _speakingIntensity.value,
         reviewFrequencyDays = _reviewFrequencyDays.value,
-        preferredFormats = _preferredFormats.value
+        preferredFormats = _preferredFormats.value,
+        targetRetention = _targetRetention.value
     )
 
     private val practicePreferencesRevision = MutableStateFlow(0)
@@ -590,6 +598,19 @@ class MainViewModel internal constructor(
 
     private val _reviewFrequencyDays = MutableStateFlow(1)
     val reviewFrequencyDays: StateFlow<Int> = _reviewFrequencyDays.asStateFlow()
+
+    // 3 Dec 2026, Instinct: learner's target memory retention for FSRS review
+    // timing. Lower values space reviews wider (less daily load, same session
+    // length); higher values review sooner.
+    private val _targetRetention = MutableStateFlow(0.90f)
+    val targetRetention: StateFlow<Float> = _targetRetention.asStateFlow()
+
+    fun setTargetRetention(retention: Float) {
+        val clamped = retention.coerceIn(0.72f, 0.97f)
+        _targetRetention.value = clamped
+        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.TARGET_RETENTION] = clamped } }
+        practicePreferencesRevision.value++
+    }
 
     fun setReviewFrequencyDays(days: Int) {
         _reviewFrequencyDays.value = days

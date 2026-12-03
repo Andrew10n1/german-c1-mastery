@@ -21,8 +21,12 @@ fun prioritizeSrsCards(
     now: Long,
     vocabularyRanker: VocabularyFrequencyRanker?,
     learningObservations: List<LearningObservationEntity>,
-    unresolvedMistakes: List<MistakeLedgerEntity>
+    unresolvedMistakes: List<MistakeLedgerEntity>,
+    // 3 Dec 2026, Instinct: the due-cliff follows the learner's target retention
+    // (was hardcoded 0.90 — a learner targeting 0.85 saw no change in due cards).
+    targetRetention: Float = 0.90f
 ): SrsCardProjection {
+        val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
@@ -32,7 +36,7 @@ fun prioritizeSrsCards(
             val retrievability = PsychometricMathEngine.computeCustomSrsRetrievability(st, now)
             val retrievabilityPct = (retrievability * 100f).roundToInt().coerceIn(5, 100)
             val srsUrgency = PsychometricMathEngine.computeCustomSrsUrgency(st, retrievability)
-            val isDue = st == null || st.nextReviewAt <= now || retrievability <= 0.90f
+            val isDue = st == null || st.nextReviewAt <= now || retrievability <= retentionCliff
 
             val pillarRoi = snap?.roiScore ?: 20f
             val aiBoost = if (card.isAiGenerated) 24f else 0f
@@ -56,7 +60,7 @@ fun prioritizeSrsCards(
             // to new cards let high-ROI-pillar introductions leapfrog due reviews of
             // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
             // exact-48 tie would have kept a new card ahead by list order.
-            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
+            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= retentionCliff)
             val priority = when {
                 scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
                 st == null -> 38f + freqBoost + collocationBoost
@@ -68,7 +72,7 @@ fun prioritizeSrsCards(
                 (st?.lapses ?: 0) >= 2 || (st != null && retrievabilityPct < 75) -> "Retention Rescue ($retrievabilityPct% R)"
                 snap?.isParetoVital20 == true -> "80/20 Vital ($retrievabilityPct% R)"
                 st == null -> "High-Yield C1"
-                isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
+                isDue -> "${(retentionCliff * 100f).roundToInt()}%-Cliff Due ($retrievabilityPct% R)"
                 else -> "Stabil ($retrievabilityPct% R)"
             }
             val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)

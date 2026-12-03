@@ -5,16 +5,25 @@ import com.example.data.local.SrsCardStateEntity
 import java.util.UUID
 
 /**
- * Feature flag for FSRS-based scheduling of saved-vocabulary reviews.
+ * Scheduling model switch for vocabulary reviews.
  *
- * Off by default: [FSRS_ROLLOUT_PERCENT] = 0 keeps every install on the legacy
- * [PsychometricMathEngine.computeCustomSrsNextState] model. Each install carries a
- * stable cohort key, so a learner keeps the same scheduler across all reviews and
- * never has a card's history re-interpreted mid-stream.
+ * 3 Dec 2026, Instinct — owner decision: FSRS with per-learner target retention
+ * decides review timing for every install ([FSRS_ROLLOUT_PERCENT] = 100). The
+ * learning lane's evidence: the legacy law is materially over-optimistic when a
+ * learner forgets faster than the assumed curve, and at equal budget it does not
+ * beat random order. The cohort machinery stays so the switch can be staged or
+ * reversed deliberately, and each install keeps a stable cohort key so a card's
+ * history is never re-interpreted mid-stream.
  */
+/** How the install schedules reviews: which engine, and the learner's target retention. */
+data class SrsSchedulingConfig(
+    val useFsrs: Boolean = false,
+    val targetRetention: Float = 0.90f
+)
+
 object VocabularySrsRollout {
-    /** Percent of installs (0–100) that use FSRS for vocabulary review. Raise deliberately. */
-    const val FSRS_ROLLOUT_PERCENT = 0
+    /** Percent of installs (0–100) that use FSRS for vocabulary review. 100 since 3 Dec 2026 (owner decision). */
+    const val FSRS_ROLLOUT_PERCENT = 100
 
     private const val PREFS_NAME = "vocab_srs_rollout"
     private const val KEY_COHORT = "cohort_key"

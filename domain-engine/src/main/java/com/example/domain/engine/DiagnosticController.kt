@@ -92,7 +92,10 @@ class DiagnosticController(
     // can pass the profile to buildAdaptationRationaleDe.
     internal val personalisationProfileProvider: () -> com.example.data.resource.PersonalisationProfile = { com.example.data.resource.PersonalisationProfile() },
     internal val fieldErrorFeedbackProvider: () -> List<com.example.data.resource.FieldErrorFeedback> = { emptyList() },
-    internal val fieldScenarioProvider: () -> List<com.example.data.resource.FieldScenario> = { emptyList() }
+    internal val fieldScenarioProvider: () -> List<com.example.data.resource.FieldScenario> = { emptyList() },
+    // 3 Dec 2026, Instinct: which scheduling engine + target retention the install
+    // uses. Default keeps the legacy model so existing tests are unaffected.
+    internal val srsSchedulingConfigProvider: () -> SrsSchedulingConfig = { SrsSchedulingConfig() }
 ) {
 
     val authenticLessons = lessonDao?.observeLessons()
@@ -931,7 +934,8 @@ class DiagnosticController(
             now = now,
             vocabularyRanker = vocabularyRanker,
             learningObservations = learningObservations,
-            unresolvedMistakes = unresolvedMistakes
+            unresolvedMistakes = unresolvedMistakes,
+            targetRetention = srsSchedulingConfigProvider().targetRetention
         )
         val orderedSrs = srsProjection.orderedSrs
         val dueCount = srsProjection.dueCount
