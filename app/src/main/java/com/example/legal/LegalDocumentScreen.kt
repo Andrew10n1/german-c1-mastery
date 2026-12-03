@@ -38,8 +38,7 @@ Stand: 29. November 2026
 Diese App verarbeitet Ihre Daten ausschließlich lokal auf Ihrem Gerät, sofern unten nichts anderes steht.
 
 1. Verantwortlicher
-[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
-E-Mail: [E-Mail wird ergänzt]
+Diese App wird privat weitergegeben und nicht über einen App-Store angeboten. Es findet keine Übertragung personenbezogener Daten an den Anbieter statt; alle Lern-Daten bleiben auf Ihrem Gerät.
 
 2. Welche Daten die App verarbeitet
 • Lernfortschritt, Notizen und gespeicherte Wörter: nur lokal in einer Datenbank auf Ihrem Gerät. Sie werden nicht an uns oder Dritte übertragen.
@@ -53,7 +52,7 @@ E-Mail: [E-Mail wird ergänzt]
 Die App betreibt keinen eigenen Server und erstellt kein Benutzerkonto. Es gibt keine Analyse- oder Werbe-Tracker.
 
 4. Ihre Rechte
-Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail wird ergänzt]
+Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen.
 
 5. Rechte Dritter
 Die von der App genutzten Fotos stammen von Pixabay. Drei der 19 gebündelten Fotos sind in der App unter Profil → „Bildnachweise“ mit Quelle und Lizenz dokumentiert; die Lizenz der übrigen Fotos ist dort noch nicht dokumentiert. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
@@ -63,14 +62,7 @@ Die von der App genutzten Fotos stammen von Pixabay. Drei der 19 gebündelten Fo
 private val imprint = LegalDoc(
     title = "Impressum",
     body = """
-Angaben gemäß § 5 DDG
-
-[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
-
-E-Mail: [E-Mail wird ergänzt]
-
-Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:
-[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
+Diese App wird privat und nicht geschäftsmäßig weitergegeben. Eine Anbieterkennzeichnung nach § 5 DDG ist dafür nicht erforderlich.
 """.trim()
 )
 
