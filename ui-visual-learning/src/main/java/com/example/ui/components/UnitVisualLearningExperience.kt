@@ -2,7 +2,9 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -206,6 +208,14 @@ fun UnitVisualLearningExperience(
             }
             else -> {
                 val check = deck.microCheck
+                ConceptDrawing(
+                    diagramType = deck.diagramType,
+                    nodeCount = (deck.steps.lastOrNull()?.nodes?.size ?: 3).coerceAtLeast(2),
+                    highlightIndex = 0,
+                    accent = com.example.ui.ds.DaylightColors.Ember,
+                    ink = com.example.ui.ds.DaylightColors.Ivory,
+                    height = 150.dp
+                )
                 DaylightExerciseCard(
                     skill = DaylightSkill.LESEN,
                     kicker = "Abruf",
@@ -236,7 +246,7 @@ fun UnitVisualLearningExperience(
                 )
                 if (recallChoice != -1) {
                     Text(
-                        text = if (recallChoice == check.correctIndex) check.explanation else "Tippe eine Antwort noch einmal an.",
+                        text = if (recallChoice == check.correctIndex) check.explanation else "Tippe eine andere Antwort.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textSecondary
                     )
@@ -299,27 +309,53 @@ private fun ContextComparison(
 ) {
     val palette = LocalVibePalette.current
     val phrases = if (targetIndex == 0) listOf(context.c1Phrase, context.avoidPhrase) else listOf(context.avoidPhrase, context.c1Phrase)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        DaylightExerciseCard(
-            skill = DaylightSkill.SPRECHEN,
-            kicker = context.sceneLabel,
-            prompt = "Welche Formulierung passt besser?",
-            options = phrases,
-            rowStates = phrases.indices.map { i ->
-                when {
-                    choice == -1 || i != choice -> ExerciseRowState.IDLE
-                    i == targetIndex -> ExerciseRowState.FITS
-                    else -> ExerciseRowState.RETRY
-                }
-            },
-            onSelect = onChoose,
-            answerTagPrefix = "visual_comparison_"
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(
+            context.sceneLabel.uppercase(),
+            style = com.example.ui.ds.DaylightLabel,
+            color = palette.textSecondary
         )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            phrases.forEachIndexed { i, phrase ->
+                val lit = choice != -1 && i == choice && i == targetIndex
+                val picked = choice != -1 && i == choice
+                val ember = com.example.ui.ds.DaylightColors.Ember
+                val ivoryC = com.example.ui.ds.DaylightColors.Ivory
+                val tileShape = RoundedCornerShape(22.dp)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .heightIn(min = 190.dp)
+                        .clip(tileShape)
+                        .background(if (lit) ember.copy(alpha = 0.16f) else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.38f))
+                        .border(if (picked) 2.dp else 1.dp, if (picked) ember else ivoryC.copy(alpha = 0.22f), tileShape)
+                        .clickable { onChoose(i) }
+                        .padding(16.dp)
+                        .testTag("visual_comparison_$i"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                ) {
+                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(56.dp)) {
+                        val y = size.height / 2
+                        val stroke = 3.dp.toPx()
+                        drawLine(ivoryC.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                        val x = if (i == 0) size.width * 0.28f else size.width * 0.72f
+                        drawCircle(if (lit) ember else ivoryC.copy(alpha = 0.85f), radius = 14.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y), style = if (lit || choice == -1) androidx.compose.ui.graphics.drawscope.Fill else androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                    }
+                    Text(
+                        phrase,
+                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
+                        color = palette.textPrimary,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    )
+                }
+            }
+        }
         run {
             if (choice != -1) {
                 Surface(shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp), color = palette.imprintStageSurface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(if (choice == targetIndex) "Passt zur Situation" else "Noch einmal: die andere Zeile passt besser", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                        Text(if (choice == targetIndex) "Diese Zeile trägt die Situation" else "Die andere Zeile trägt die Situation", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
                         Text("${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
                     }
                 }
