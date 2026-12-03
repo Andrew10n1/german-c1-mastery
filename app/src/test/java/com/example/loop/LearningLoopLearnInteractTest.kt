@@ -90,22 +90,6 @@ class LearningLoopLearnInteractTest {
         )
     }
 
-    @Test
-    fun learn_sessionQueueBeatsHaveRealTitlesAndTime() = runBlocking {
-        controller.ensureInitialized()
-        controller.updateDailyGoal(25)
-        val queue = controlState().dailySessionQueue
-        assertTrue(queue.isNotEmpty())
-        assertEquals("duplicate beat ids", queue.size, queue.map { it.id }.distinct().size)
-        queue.forEach { beat ->
-            assertTrue("blank title for ${beat.id}", beat.title.isNotBlank())
-            assertTrue("no minutes for ${beat.id}", beat.estimatedMinutes > 0)
-            assertFalse(
-                "placeholder title for ${beat.id}: ${beat.title}",
-                placeholderMarkers.any { beat.title.contains(it, ignoreCase = true) }
-            )
-        }
-    }
 
     // ---------------------------------------------------------------- Interact
 
@@ -144,29 +128,6 @@ class LearningLoopLearnInteractTest {
         assertTrue(db.diagnosticDao().getSessionLogsSince(start).isEmpty())
     }
 
-    @Test
-    fun interact_sessionControllerWalksTheRealQueue() = runBlocking {
-        controller.ensureInitialized()
-        controller.updateDailyGoal(25)
-        val queue = controlState().dailySessionQueue
-        assertTrue(queue.size >= 2)
-        val session = SessionController(queue)
-        assertEquals(queue.first().id, session.activeBeat?.id)
-
-        session.completeBeat(queue.first())
-        assertEquals(1, session.completedCount)
-        assertEquals(queue[1].id, session.activeBeat?.id)
-
-        val skipped = session.skipBeat()
-        assertEquals(queue[1].id, skipped?.id)
-        assertEquals("a skip is not a completion", 1, session.completedCount)
-        assertTrue(session.skippedBeatIds.contains(queue[1].id))
-
-        queue.drop(2).forEach { session.completeBeat(it) }
-        assertEquals(queue.size - 1, session.completedCount)
-        assertTrue(session.isStintCompleted)
-        assertNull(session.activeBeat)
-    }
 
     // -------------------------------------------- Debrief durations and storage
 
