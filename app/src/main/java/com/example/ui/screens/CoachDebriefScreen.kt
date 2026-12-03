@@ -119,10 +119,11 @@ fun CoachDebriefScreen(
 
     // Daylight page (2 Dec 2026): Night scaffold with the compact masthead shared with the Coach
     // hub; the celebration verdict follows it.
-    // 3 Dec 2026, Instinct (lane A, Andrew): "Weiter" leaves the scroll flow and pins
-    // to the bottom over a fade scrim, visible without the long scroll; the page's
-    // 120dp bottom padding keeps the last section clear of the bar.
-    Box(modifier = modifier.fillMaxSize()) {
+    // 3 Dec 2026, Instinct (lane A, Andrew): "Weiter" leaves the scroll flow and docks
+    // under it, visible without the long scroll. Docked, not overlaid: an overlay covers
+    // whatever performScrollTo (or a small screen) brings to the bottom edge.
+    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Night)) {
+    Box(modifier = Modifier.weight(1f)) {
     DaylightProfilePage {
         DaylightProfileHeader(
             kicker = "Dein Coach",
@@ -339,33 +340,27 @@ fun CoachDebriefScreen(
             }
 
     }
-    // Sticky bottom bar: the one cream pill over a night fade.
-    Column(
+    }
+    // Docked bottom bar: hairline, then the one cream pill.
+    Box(
         modifier = Modifier
-            .align(androidx.compose.ui.Alignment.BottomCenter)
             .fillMaxWidth()
-            .background(
-                androidx.compose.ui.graphics.Brush.verticalGradient(
-                    listOf(
-                        Color.Transparent,
-                        com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.92f),
-                        com.example.ui.ds.DaylightColors.Night
-                    )
-                )
-            )
-            .padding(top = 32.dp)
+            .background(com.example.ui.ds.DaylightColors.Night)
     ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 16.dp),
-            contentAlignment = androidx.compose.ui.Alignment.Center
-        ) {
-            DsGlowButton(
-                text = "Weiter",
-                onClick = onClose,
-                mood = DsMood.PRIMARY,
-                testTag = "debrief_continue",
-                modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
-            )
+        Column {
+            Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.12f)))
+            Box(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 10.dp, bottom = 16.dp),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                DsGlowButton(
+                    text = "Weiter",
+                    onClick = onClose,
+                    mood = DsMood.PRIMARY,
+                    testTag = "debrief_continue",
+                    modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
+                )
+            }
         }
     }
     }
