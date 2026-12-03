@@ -141,3 +141,13 @@ green full-suite run on the branch tip has NOT been obtained yet.
 - Open issue: Robolectric AppNotIdle (60 s) on Lane H screen tests in shard 3;
   each such class passed in another run. Not resolved.
 - Temp CI refs lane-h-ci-chunk8/9/10 deleted.
+
+### Final proof (3 Dec 2026, Instinct)
+
+- Run 47017280989 at 0a4e65be (feat/lane-h-new-features = origin/main merged +
+  Register-Leiter browse paged in groups of 4): FULLY GREEN. All three unit
+  shards, script checks and androidTest compile succeeded. This is the first
+  fully green full-suite run for the phase-2 UI, persistence and wiring.
+- Fix that cleared the shard-3 AppNotIdle failures: smaller Register-Leiter
+  browse tree (pages of 4 ladders) on top of the ComponentActivity test rule.
+- Unverified: on-device behaviour (no emulator in this lane).
