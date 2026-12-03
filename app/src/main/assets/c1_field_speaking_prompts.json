@@ -856,6 +856,182 @@
         "MEDICINE",
         "Wissenschaft"
       ]
+    },
+    {
+      "id": "fsp_law_01",
+      "title": "Rechtliche Lage laienverständlich skizzieren",
+      "targetSentence": "Vereinfacht gesagt hängt Ihr Fall an zwei Fragen: ob der Anspruch besteht und ob wir ihn beweisen können; die erste Frage beantworte ich mit ja, bei der zweiten müssen wir arbeiten.",
+      "targetSentenceInformell": "Einfach gesagt hängt dein Fall an zwei Fragen: ob der Anspruch besteht und ob wir ihn beweisen können; die erste kann ich mit ja beantworten, an der zweiten müssen wir arbeiten.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Eine juristische Zwei-Fragen-Struktur verständlich machen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Anspruch",
+          "ipa": "ˈʔanˌʃpʁʊx",
+          "focusArea": "Ach-Laut",
+          "tipDe": "Das ch nach u ist der dunkle Ach-Laut."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und strukturiert sprechen; danach die beiden Fragen austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_02",
+      "title": "Erfolgsaussichten ehrlich einordnen",
+      "targetSentence": "Eine seriöse Prognose kann Ihnen heute niemand geben; was ich Ihnen geben kann, ist eine ehrliche Einschätzung der Beweislage und ein Plan, wie wir sie verbessern.",
+      "targetSentenceInformell": "Eine seriöse Prognose kann dir heute niemand geben; was ich dir geben kann, ist eine ehrliche Einschätzung der Beweislage und ein Plan, wie wir sie besser machen.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Erwartungen steuern, ohne den Mandanten zu verlieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "seriöse",
+          "ipa": "zeˈʁi̯øːzə",
+          "focusArea": "Vokallänge",
+          "tipDe": "Das ö ist lang und rund."
+        }
+      ],
+      "practiceInstructionDe": "Bestimmt und ruhig sprechen; danach Prognose und Plan austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_03",
+      "title": "Klauselwirkung benennen",
+      "targetSentence": "So wie die Klausel formuliert ist, haftet mein Mandant auch für Schäden aus Ihrem Verantwortungsbereich; das ist kein Verhandlungspunkt, sondern ein Grundsatz, den wir nicht aufgeben.",
+      "targetSentenceInformell": "So wie die Klausel formuliert ist, haftet mein Mandant auch für Schäden aus eurem Bereich; das ist kein Verhandlungspunkt, sondern ein Grundsatz, den wir nicht aufgeben.",
+      "category": "REDEMITTEL_GRENZE",
+      "contextBrief": "Eine Grenze in der Verhandlung klar und sachlich ziehen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Verantwortungsbereich",
+          "ipa": "fɛɐ̯ˈʔantvɔʁtʊŋsbəˌʁaɪ̯ç",
+          "focusArea": "Kompositum",
+          "tipDe": "In Teilen sprechen: Ver-ant-wor-tungs-be-reich."
+        }
+      ],
+      "practiceInstructionDe": "Langsam und bestimmt sprechen; danach Klausel und Grundsatz austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_04",
+      "title": "Strategie mit Szenarien begründen",
+      "targetSentence": "Die Teilklage begrenzt das Risiko und prüft unsere Argumentation; läuft sie gut, erweitern wir, läuft sie schlecht, haben wir ein volles Verfahren gespart.",
+      "targetSentenceInformell": "Die Teilklage begrenzt das Risiko und testet unsere Argumentation; läuft sie gut, erweitern wir, läuft sie schlecht, haben wir uns ein volles Verfahren gespart.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Eine Strategie über ihre Szenarien erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Argumentation",
+          "ipa": "ʔaʁɡumɛntaˈtsjoːn",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "In zwei Szenarien sprechen; danach Strategie und Risiken austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_05",
+      "title": "Gemeinsames Interesse eröffnen",
+      "targetSentence": "Beide Seiten fürchten das Urteil, und beide zahlen für jeden weiteren Monat des Streits; genau daraus wächst die Chance, die Sache an den Interessen zu lösen.",
+      "targetSentenceInformell": "Beide Seiten fürchten das Urteil, und beide zahlen für jeden weiteren Monat des Streits; genau daraus wächst die Chance, die Sache an den Interessen zu lösen.",
+      "category": "REDEMITTEL_EROEFFNUNG",
+      "contextBrief": "Ein Vergleichsgespräch über das Gemeinsame eröffnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Interessen",
+          "ipa": "ɪntəˈʁɛsn̩",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die Betonung liegt auf ‚res‘."
+        }
+      ],
+      "practiceInstructionDe": "Ruhig und einladend sprechen; danach die Interessen austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_06",
+      "title": "Kosten transparent machen",
+      "targetSentence": "Die Rechnung folgt aus dem Gegenstandswert und dem Schriftverkehr, und ich gehe gern jede Position mit Ihnen durch, damit keine Zahl unerklärt bleibt.",
+      "targetSentenceInformell": "Die Rechnung kommt aus dem Gegenstandswert und dem Schriftverkehr, und ich gehe gern jede Position mit dir durch, damit keine Zahl unerklärt bleibt.",
+      "category": "PRAGMATIK_TRANSPARENZ",
+      "contextBrief": "Eine Rechnung nachvollziehbar erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Gegenstandswert",
+          "ipa": "ˈɡeːɡn̩ʃtantsˌveːɐ̯t",
+          "focusArea": "Kompositum",
+          "tipDe": "Das Wort in Teilen sprechen: Gegen-stands-wert."
+        }
+      ],
+      "practiceInstructionDe": "Sachlich und offen sprechen; danach Positionen austauschen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_07",
+      "title": "Feedback mit Anerkennung beginnen",
+      "targetSentence": "Die Substanz Ihres Entwurfs ist stark; was ihn noch überzeugender macht, ist eine durchgezogene Subsumtion, und genau daran arbeiten wir jetzt gemeinsam.",
+      "targetSentenceInformell": "Die Substanz deines Entwurfs ist stark; was ihn noch überzeugender macht, ist eine durchgezogene Subsumtion, und genau daran arbeiten wir jetzt gemeinsam.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Feedback geben, das anerkennt und zugleich klar führt.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Subsumtion",
+          "ipa": "zʊzʊmpˈtsjoːn",
+          "focusArea": "Fremdwort",
+          "tipDe": "Die Betonung liegt auf ‚zio‘."
+        }
+      ],
+      "practiceInstructionDe": "Wertschätzend und konkret sprechen; danach Schwäche und Arbeitsauftrag austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fsp_law_08",
+      "title": "Ton der Gegenseite sachlich kontern",
+      "targetSentence": "Auf scharfe Worte antworten wir nicht mit scharfen Worten, sondern mit der Aktenlage; die spricht für sich, und das Gericht wird sie lesen.",
+      "targetSentenceInformell": "Auf scharfe Worte antworten wir nicht mit scharfen Worten, sondern mit der Aktenlage; die spricht für sich, und das Gericht wird sie lesen.",
+      "category": "REDEMITTEL_DEESKALATION",
+      "contextBrief": "Polemik mit Sachlichkeit begegnen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Aktenlage",
+          "ipa": "ˈʔaktn̩ˌlaːɡə",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Das Wort beginnt mit einem Stoßlaut vor dem A."
+        }
+      ],
+      "practiceInstructionDe": "Gelassen und bestimmt sprechen; danach Mittel und Adressat austauschen.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
     }
   ]
 }

@@ -643,6 +643,133 @@
       "archetypeId": "REGISTER_COLLOCATION",
       "skillDomain": "PRAGMATICS",
       "contextSnippet": "Wartezeit-Beschwerde deeskalieren"
+    },
+    {
+      "id": "fe_law_01",
+      "field": "LAW",
+      "situationDe": "Erstberatung mit lückenhafter Beweislage",
+      "typicalErrorDe": "Ohne Vertrag sieht es schlecht aus, da kann man wahrscheinlich nichts machen.",
+      "correctedDe": "Der fehlende schriftliche Vertrag erschwert die Beweisführung, macht Ihren Anspruch aber nicht wertlos; entscheidend ist, was sich aus E-Mails, Rechnungen und Zeugen rekonstruieren lässt, und genau das prüfen wir als Nächstes.",
+      "c1AlternativesDe": [
+        "Ein schriftlicher Vertrag fehlt, doch Ansprüche lassen sich auch aus dem Schriftverkehr, aus Rechnungen und aus Zeugenaussagen beweisen; ich schlage vor, diese Spuren zuerst zu sichern und dann die Aussichten zu bewerten.",
+        "Die Beweislage ist lückenhaft, aber nicht hoffnungslos: Was E-Mails, Rechnungen und Zeugen hergeben, entscheidet über die Chancen, und diese Prüfung ist der erste Schritt."
+      ],
+      "explanationDe": "Auf C1-Niveau benennen Sie die Schwäche der Beweislage und zugleich die verbleibenden Beweismittel mit einem konkreten nächsten Schritt; ein pauschales ‚da kann man nichts machen‘ ist rechtlich falsch und verprellt den Mandanten.",
+      "explanationDeInformell": "Auf C1 sagst du, was die Lage erschwert und was trotzdem geht, und nennst den nächsten Schritt; ‚da kann man nichts machen‘ ist falsch und verprellt den Mandanten.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "MOOD_MODALITY",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Erstberatung Beweislage"
+    },
+    {
+      "id": "fe_law_02",
+      "field": "LAW",
+      "situationDe": "Verhandlung einer einseitigen Haftungsklausel",
+      "typicalErrorDe": "Diese Klausel ist unfair und so nicht akzeptabel, das werden Sie doch einsehen.",
+      "correctedDe": "Die Klausel verlagert auch die Schäden aus Ihren eigenen Leistungen auf meinen Mandanten; das widerspricht dem Grundsatz, dass jede Seite für ihren Bereich haftet, und ich schlage eine spiegelbildliche Regelung vor, die beide Seiten gleich behandelt.",
+      "c1AlternativesDe": [
+        "So wie sie formuliert ist, haftet mein Mandant sogar für Ihre Leistungsanteile; eine ausgewogene Klausel ordnet jedem sein Risiko zu, und genau so fassen wir sie gern neu.",
+        "Die Klausel überzieht das Haftungsrisiko meines Mandanten erheblich; wir schlagen eine spiegelbildliche Fassung vor, bei der beide Seiten für ihren Verantwortungsbereich einstehen."
+      ],
+      "explanationDe": "Auf C1-Niveau ersetzen Sie das Urteil ‚unfair‘ durch die konkrete Wirkung der Klausel und ein tragfähiges Prinzip (‚jede Seite haftet für ihren Bereich‘), aus dem Ihre Alternative folgt; Appelle (‚das werden Sie doch einsehen‘) verhandeln nicht.",
+      "explanationDeInformell": "Auf C1 sagst du, was die Klausel konkret falsch macht, und begründest deine Alternative mit einem fairen Prinzip statt mit Appellen; ‚unfair‘ allein verhandelt nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Haftungsklausel verhandeln"
+    },
+    {
+      "id": "fe_law_03",
+      "field": "LAW",
+      "situationDe": "Fallbesprechung: Teilklage als Strategie",
+      "typicalErrorDe": "Wir klagen erst mal einen Teil, dann verlieren wir nicht so viel Geld, wenn es schiefgeht.",
+      "correctedDe": "Mit der Teilklage begrenzen wir das Kostenrisiko auf einen überschaubaren Streitwert und testen zugleich, wie das Gericht unsere Argumentation aufnimmt; läuft sie gut, ziehen wir den Rest nach, läuft sie schlecht, ist der Schaden begrenzt.",
+      "c1AlternativesDe": [
+        "Die Teilklage begrenzt das Kostenrisiko und gibt uns einen Prüfstein für die Argumentation; je nach Ausgang erweitern wir die Klage oder sparen uns ein teures volles Verfahren.",
+        "Statt sofort in voller Höhe zu klagen, begrenzen wir den Streitwert zunächst: geringeres Kostenrisiko, ein erster Eindruck vom Gericht und volle Flexibilität für den Rest."
+      ],
+      "explanationDe": "Auf C1-Niveau begründen Sie die Strategie mit ihren zwei Funktionen (Kostenbegrenzung, Test der Argumentation) und den beiden Szenarien, statt sie auf ‚weniger Geld verlieren‘ zu verkürzen.",
+      "explanationDeInformell": "Auf C1 begründest du die Teilklage mit Kostenbegrenzung und Probelauf-Effekt und sagst, was in beiden Szenarien folgt; ‚dann verlieren wir weniger Geld‘ reicht nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ],
+      "pillarId": "satzgefuege",
+      "archetypeId": "WORD_ORDER_KLAMMER",
+      "skillDomain": "SPEAKING",
+      "contextSnippet": "Prozessstrategie abstimmen"
+    },
+    {
+      "id": "fe_law_04",
+      "field": "LAW",
+      "situationDe": "Vergleichsgespräch eröffnen",
+      "typicalErrorDe": "Meine Mandantin ist bereit nachzugeben, wenn Ihre Seite auch endlich vernünftig wird.",
+      "correctedDe": "Beide Seiten haben viel in Gutachten investiert und beide tragen das Risiko eines Urteils, das sie belastet; genau deshalb schlagen wir vor, den Streit an den Interessen zu lösen statt an den Positionen, und ich eröffne mit einem konkreten Rahmen.",
+      "c1AlternativesDe": [
+        "Ein Urteil ist für beide Seiten ein Risiko, die Gutachterkosten laufen weiter; lassen Sie uns deshalb über eine Lösung sprechen, bei der beide Seiten ihre Kerninteressen sichern, und ich beginne mit einem konkreten Vorschlag.",
+        "Statt die Positionen weiter zu verhärten, schlagen wir einen Vergleichsrahmen vor, der beiden Seiten ihr Gesicht und ihre Kerninteressen lässt; ich skizziere ihn gern."
+      ],
+      "explanationDe": "Auf C1-Niveau eröffnen Sie mit den gemeinsamen Interessen und dem beidseitigen Urteilsrisiko statt mit einer Zugeständnis-Ankündigung plus Vorwurf (‚endlich vernünftig‘); wer das Gesicht der Gegenseite bedroht, verspielt den Vergleich.",
+      "explanationDeInformell": "Auf C1 eröffnest du mit dem gemeinsamen Interesse und dem Risiko für beide Seiten statt mit Vorwurf und Vorleistung; wer die Gegenseite bloßstellt, verspielt den Vergleich.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Vergleichsgespräch eröffnen"
+    },
+    {
+      "id": "fe_law_05",
+      "field": "LAW",
+      "situationDe": "Beschwerde über eine Anwaltsrechnung",
+      "typicalErrorDe": "Die Rechnung ist korrekt, mehr gibt es dazu eigentlich nicht zu sagen.",
+      "correctedDe": "Ihren Ärger über die Höhe nehme ich ernst; die Rechnung setzt sich aus dem Gegenstandswert und dem aufgewendeten Schriftverkehr zusammen, den ich Ihnen gern Position für Position erkläre, und für künftige Aufträge vereinbaren wir gern vorab einen Kostenrahmen.",
+      "c1AlternativesDe": [
+        "Dass die Rechnung über Ihrer Erwartung liegt, sehe ich; sie folgt aus Gegenstandswert und Aufwand, und ich gehe sie gern Position für Position mit Ihnen durch, damit jede Zahl nachvollziehbar wird.",
+        "Ich erkläre Ihnen gern jede Position: Gegenstandswert, Schriftsätze, Termine; und damit Sie künftig nicht überrascht werden, schlage ich vor, dass wir vor jedem Auftrag einen Kostenrahmen vereinbaren."
+      ],
+      "explanationDe": "Auf C1-Niveau nehmen Sie den Ärger ernst, machen die Rechnung transparent und bieten eine künftige Steuerung an; ‚die Rechnung ist korrekt‘ mag stimmen, beantwortet aber weder den Ärger noch erhält es das Mandat.",
+      "explanationDeInformell": "Auf C1 nimmst du den Ärger ernst, erklärst jede Position und bietest für die Zukunft einen Kostenrahmen an; ‚ist korrekt‘ stimmt vielleicht, reicht aber nicht.",
+      "tags": [
+        "LAW",
+        "Wirtschaft",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "PRAGMATICS",
+      "contextSnippet": "Rechnungsbeschwerde"
+    },
+    {
+      "id": "fe_law_06",
+      "field": "LAW",
+      "situationDe": "Feedback zu einem polemischen Schriftsatz",
+      "typicalErrorDe": "Der Schriftsatz ist zu emotional und schlecht strukturiert, das müssen Sie komplett neu machen.",
+      "correctedDe": "Der Vortrag ist engagiert und materialstark; für das Gericht wird er überzeugender, wenn die Subsumtion sauber durchgezogen ist und die Bewertung der Gegenseite aus den Tatsachen spricht statt aus scharfen Worten, und ich zeige Ihnen an zwei Stellen, wie das geht.",
+      "c1AlternativesDe": [
+        "Die Substanz ist stark; was den Schriftsatz schwächt, sind die Sprünge in der Subsumtion und die Polemik, die das Gericht eher gegen uns aufbringt. Lassen Sie uns an zwei Stellen gemeinsam die schärfere, sachlichere Fassung erarbeiten.",
+        "Sie haben das Material hervorragend aufgearbeitet; zwei Dinge mache ich zur Bedingung für die Einreichung: eine durchgezogene Subsumtion und ein Ton, der die Dreistigkeit der Gegenseite durch Fakten belegt statt durch Adjektive."
+      ],
+      "explanationDe": "Auf C1-Niveau geben Sie Feedback mit Anerkennung der Stärken, präziser Benennung der Schwächen und ihrer Wirkung auf den Adressaten sowie einem konkreten Arbeitsauftrag; ‚komplett neu machen‘ zerstört Motivation, ohne den Weg zu zeigen.",
+      "explanationDeInformell": "Auf C1 lobst du die Stärken, benennst die Schwächen mit ihrer Wirkung und gibst einen konkreten Arbeitsauftrag; ‚alles neu‘ demotiviert und zeigt keinen Weg.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ],
+      "pillarId": "rhetorik",
+      "archetypeId": "REGISTER_COLLOCATION",
+      "skillDomain": "WRITING",
+      "contextSnippet": "Schriftsatz-Review"
     }
   ]
 }

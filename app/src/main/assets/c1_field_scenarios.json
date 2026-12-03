@@ -687,6 +687,141 @@
         "MEDICINE",
         "Gesellschaft"
       ]
+    },
+    {
+      "id": "fs_law_01",
+      "scenarioFamilyId": "fam_law_erstberatung",
+      "title": "Erstberatung: Anliegen aufnehmen und Erfolgsaussichten ehrlich einordnen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Mandantenanliegen strukturieren und Erwartungen steuern",
+      "context": "LAW",
+      "difficulty": "C1.1",
+      "learningObjective": "In einer Erstberatung das Anliegen strukturiert aufnehmen, den rechtlichen Rahmen verständlich skizzieren und Erfolgsaussichten ehrlich, aber nicht entmutigend einordnen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz erscheint ein Mandant zur Erstberatung: Sein ehemaliger Geschäftspartner schuldet ihm nach seiner Darstellung eine fünfstellige Summe, ein schriftlicher Vertrag existiert nur bruchstückhaft. Der Mandant erwartet eine Zusage, dass man das Geld ‚problemlos eintreiben‘ könne. Nehmen Sie den Sachverhalt strukturiert auf, erklären Sie verständlich, worauf es rechtlich ankommt, und ordnen Sie die Erfolgsaussichten ehrlich ein, ohne das Mandat zu versprechen oder zu verspielen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz kommt ein Mandant zur Erstberatung: Sein früherer Geschäftspartner schuldet ihm nach seiner Darstellung eine fünfstellige Summe, ein schriftlicher Vertrag existiert nur bruchstückhaft. Der Mandant erwartet die Zusage, dass ihr das Geld problemlos eintreiben könnt. Nimm den Sachverhalt strukturiert auf, erklär verständlich, worauf es rechtlich ankommt, und ordne die Erfolgsaussichten ehrlich ein, ohne etwas zu versprechen oder das Mandat zu verspielen.",
+      "speakingTask": "Skizzieren Sie in fünf Sätzen: die entscheidenden rechtlichen Fragen, die Beweislage, eine ehrliche Einordnung der Aussichten und die nächsten Schritte.",
+      "interactionTask": "Der Mandant sagt: ‚Die anderen Anwälte haben mir zugesagt, dass ich gewinne.‘ Reagieren Sie professionell, ohne Kollegen abzuwerten oder nachzugeben.",
+      "speakingTaskInformell": "Skizzier in fünf Sätzen: die entscheidenden rechtlichen Fragen, die Beweislage, eine ehrliche Einordnung der Aussichten und die nächsten Schritte.",
+      "interactionTaskInformell": "Der Mandant sagt: ‚Die anderen Anwälte haben mir zugesagt, dass ich gewinne.‘ Reagier professionell, ohne Kollegen schlechtzumachen oder nachzugeben.",
+      "transferTask": "Übertragen Sie die Beratungsstruktur auf eine Erstberatung per Videotelefonat, in der Sie keine Unterlagen vor sich haben.",
+      "transferTaskInformell": "Übertrag die Beratungsstruktur auf eine Erstberatung per Video, wo du keine Unterlagen vor dir hast.",
+      "tags": [
+        "LAW",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_02",
+      "scenarioFamilyId": "fam_law_verhandlung",
+      "title": "Vertragsverhandlung: Haftungsklausel für den Mandanten sichern",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Klauseln verhandeln und Interessen des Mandanten durchsetzen",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine einseitige Haftungsklausel in der Verhandlung verständlich kritisieren, eine ausgewogene Alternative formulieren und gegen Widerstand verteidigen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz verhandelt für einen Mittelständler einen Liefervertrag. Die Gegenseite hat eine Haftungsklausel eingebracht, die sämtliche Risiken auf Ihren Mandanten verlagert, einschließlich Schäden aus Leistungen der Gegenseite selbst. In der Verhandlungsrunde wollen Sie die Klausel verständlich kritisieren, eine ausgewogene Alternative formulieren und sie gegen den Widerstand der gegnerischen Verhandlungsführerin verteidigen, ohne das Geschäft zu gefährden.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz verhandelt für einen Mittelständler einen Liefervertrag. Die Gegenseite hat eine Haftungsklausel eingebracht, die alle Risiken auf euren Mandanten schiebt, sogar Schäden aus Leistungen der Gegenseite selbst. In der Runde willst du die Klausel verständlich kritisieren, eine ausgewogene Alternative formulieren und sie gegen den Widerstand der gegnerischen Verhandlungsführerin verteidigen, ohne das Geschäft zu gefährden.",
+      "speakingTask": "Formulieren Sie in vier Sätzen: die Kritik an der Klausel, ihre unausgewogene Wirkung, Ihre Alternative, das gemeinsame Interesse an einem fairen Vertrag.",
+      "interactionTask": "Die Verhandlungsführerin sagt: ‚Die Klausel ist bei uns Standard, die bekommen alle.‘ Begegnen Sie dem Standardargument, ohne die Runde eskalieren zu lassen.",
+      "speakingTaskInformell": "Formulier in vier Sätzen: die Kritik an der Klausel, ihre einseitige Wirkung, deine Alternative, das gemeinsame Interesse an einem fairen Vertrag.",
+      "interactionTaskInformell": "Die Verhandlungsführerin sagt: ‚Die Klausel ist bei uns Standard, die bekommen alle.‘ Kontere das Standardargument, ohne die Runde eskalieren zu lassen.",
+      "transferTask": "Übertragen Sie die Verhandlungslogik auf eine Klausel zum geistigen Eigentum in einem anderen Vertragstyp.",
+      "transferTaskInformell": "Übertrag die Verhandlungslogik auf eine Klausel zum geistigen Eigentum in einem anderen Vertragstyp.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_03",
+      "scenarioFamilyId": "fam_law_fallbesprechung",
+      "title": "Fallbesprechung: Prozessstrategie im Team abstimmen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Rechtliche Optionen mit Risiken und Kosten abwägen",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "In der internen Fallbesprechung zwei Prozessstrategien mit Beweislage, Kostenrisiko und Vergleichsoption abwägen und eine Empfehlung begründen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz besprechen Sie mit zwei Kolleginnen einen gewerblichen Rechtsstreit: Klage in voller Höhe oder zunächst eine Teilklage, um das Kostenrisiko zu begrenzen und die Reaktion der Gegenseite zu testen. Die Beweislage ist gut, aber nicht lückenlos. Wägen Sie beide Strategien strukturiert ab, beziehen Sie die Vergleichsbereitschaft der Gegenseite ein und geben Sie eine begründete Empfehlung ab.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz besprichst du mit zwei Kolleginnen einen gewerblichen Rechtsstreit: Klage in voller Höhe oder erst eine Teilklage, um das Kostenrisiko zu begrenzen und die Reaktion der Gegenseite zu testen. Die Beweislage ist gut, aber nicht lückenlos. Wäge beide Strategien strukturiert ab, bezieh die Vergleichsbereitschaft der Gegenseite ein und gib eine begründete Empfehlung ab.",
+      "speakingTask": "Tragen Sie die Abwägung in vier Sätzen vor: beide Strategien, Beweislage und Kostenrisiko, Rolle der Vergleichsoption, Ihre Empfehlung.",
+      "interactionTask": "Eine Kollegin sagt: ‚Teilklage signalisiert doch nur Unsicherheit.‘ Nehmen Sie den Einwand auf und beantworten Sie ihn strategisch.",
+      "speakingTaskInformell": "Trag die Abwägung in vier Sätzen vor: beide Strategien, Beweislage und Kostenrisiko, die Rolle der Vergleichsoption, deine Empfehlung.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Teilklage signalisiert doch nur Unsicherheit.‘ Nimm den Einwand auf und beantworte ihn strategisch.",
+      "transferTask": "Übertragen Sie die Abwägung auf das Mandantengespräch, in dem dieselben Optionen ohne Fachsprache dargestellt werden müssen.",
+      "transferTaskInformell": "Übertrag die Abwägung auf das Mandantengespräch, wo dieselben Optionen ohne Fachsprache dargestellt werden müssen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_04",
+      "scenarioFamilyId": "fam_law_vergleich",
+      "title": "Vergleichsgespräch: Einigung ohne Gesichtsverlust ermöglichen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Verhandlungsspielräume nutzen und Zugeständnisse staffeln",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein Vergleichsgespräch so führen, dass beide Seiten aus der Einigung mit Gesicht herausgehen: Interessen benennen, Zugeständnisse staffeln, Ergebnis fixieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz führt für eine Mandantin ein Vergleichsgespräch mit der Gegenseite: Ein Baustreit, beide Seiten haben viel in Gutachten investiert, beide fürchten ein Urteil. Ihre Mandantin hat Ihnen einen Verhandlungskorridor gegeben, der deutlich unter ihrer öffentlichen Forderung liegt. Benennen Sie die gemeinsamen Interessen, staffeln Sie Zugeständnisse so, dass niemand das Gesicht verliert, und fixieren Sie ein Ergebnis.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz führt für eine Mandantin ein Vergleichsgespräch mit der Gegenseite: ein Baustreit, beide Seiten haben viel in Gutachten gesteckt, beide fürchten ein Urteil. Deine Mandantin hat dir einen Verhandlungskorridor gegeben, der deutlich unter ihrer öffentlichen Forderung liegt. Benenn die gemeinsamen Interessen, staffle Zugeständnisse so, dass niemand das Gesicht verliert, und fixiere ein Ergebnis.",
+      "speakingTask": "Eröffnen Sie das Vergleichsgespräch in vier Sätzen: gemeinsames Interesse, Risiken eines Urteils für beide, Rahmen einer fairen Lösung, erster konkreter Schritt.",
+      "interactionTask": "Der gegnerische Anwalt sagt: ‚Ihre Mandantin muss sich zuerst bewegen, wir haben die besseren Gutachten.‘ Reagieren Sie gelassen und halten Sie den Rahmen.",
+      "speakingTaskInformell": "Eröffne das Vergleichsgespräch in vier Sätzen: gemeinsames Interesse, die Risiken eines Urteils für beide, der Rahmen einer fairen Lösung, ein erster konkreter Schritt.",
+      "interactionTaskInformell": "Der gegnerische Anwalt sagt: ‚Deine Mandantin muss sich zuerst bewegen, wir haben die besseren Gutachten.‘ Reagier gelassen und halt den Rahmen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf einen Vergleich, bei dem Ihre eigene Seite die schwächere Position hat.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf einen Vergleich, bei dem eure Seite die schwächere Position hat.",
+      "tags": [
+        "LAW",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_05",
+      "scenarioFamilyId": "fam_law_mandant",
+      "title": "Mandantengespräch: Kostenunmut über die Rechnung deeskalieren",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Abrechnung transparent erklären und Vertrauen erhalten",
+      "context": "LAW",
+      "difficulty": "C1.1",
+      "learningObjective": "Die Beschwerde eines Mandanten über die Höhe einer Rechnung so beantworten, dass die Abrechnung transparent wird und die Mandatsbeziehung erhalten bleibt.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin langjähriger Mandant der fiktiven Kanzlei am Schlossplatz ist über die letzte Rechnung verärgert: Sie liegt deutlich über seiner Erwartung, obwohl die Abrechnung nach Aufwand und Gegenstandswert korrekt ist. Er spricht von ‚Abzocke‘ und droht mit einem Anwaltswechsel. Erklären Sie die Rechnung transparent, nehmen Sie den Ärger ernst und zeigen Sie einen Weg, wie solche Überraschungen künftig vermieden werden, ohne die eigene Arbeit abzuwerten.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin langjähriger Mandant der fiktiven Kanzlei am Schlossplatz ist über die letzte Rechnung sauer: Sie liegt deutlich über seiner Erwartung, obwohl sie nach Aufwand und Gegenstandswert korrekt ist. Er spricht von Abzocke und droht mit dem Anwaltswechsel. Erklär die Rechnung transparent, nimm den Ärger ernst und zeig einen Weg, wie solche Überraschungen künftig vermieden werden, ohne deine eigene Arbeit schlechtzureden.",
+      "speakingTask": "Antworten Sie in vier Sätzen: Ärger ernst nehmen, Rechnungszusammensetzung erklären, die eigene Leistung benennen, Vereinbarung für die Zukunft.",
+      "interactionTask": "Der Mandant sagt: ‚Ein paar Briefe schreiben kann doch nicht so viel kosten.‘ Erklären Sie den Unterschied zwischen sichtbarer und tatsächlicher Arbeit, ohne belehrend zu wirken.",
+      "speakingTaskInformell": "Antworte in vier Sätzen: Ärger ernst nehmen, die Rechnung erklären, die eigene Leistung benennen, eine Vereinbarung für die Zukunft.",
+      "interactionTaskInformell": "Der Mandant sagt: ‚Ein paar Briefe können doch nicht so viel kosten.‘ Erklär den Unterschied zwischen sichtbarer und tatsächlicher Arbeit, ohne belehrend zu wirken.",
+      "transferTask": "Übertragen Sie die Transparenzlogik auf ein Erstgespräch, in dem Sie die Kosten eines Verfahrens von Anfang an realistisch darstellen.",
+      "transferTaskInformell": "Übertrag die Transparenzlogik auf ein Erstgespräch, wo du die Kosten von Anfang an realistisch darstellst.",
+      "tags": [
+        "LAW",
+        "Wirtschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_law_06",
+      "scenarioFamilyId": "fam_law_schriftsatz",
+      "title": "Schriftsatz-Review: Argumentation einer jungen Kollegin verbessern",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Juristische Argumentation präzisieren und Feedback geben",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Den Entwurf eines Schriftsatzes mit klarem, wertschätzendem Feedback verbessern: Gliederung, Subsumtion, Sprache, ohne die Kollegin zu demotivieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEine junge Kollegin der fiktiven Kanzlei am Schlossplatz hat den Entwurf einer Klageschrift vorgelegt: Der Vortrag ist engagiert, aber unübersichtlich, die Subsumtion springt, und der Ton ist stellenweise polemisch. Im Reviewgespräch wollen Sie die Stärken benennen, die strukturellen Schwächen klar ansprechen und mit ihr konkrete Verbesserungen erarbeiten, ohne ihr die Lust an der Sache zu nehmen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEine junge Kollegin der fiktiven Kanzlei am Schlossplatz hat den Entwurf einer Klageschrift vorgelegt: Der Vortrag ist engagiert, aber unübersichtlich, die Subsumtion springt, und der Ton ist stellenweise polemisch. Im Reviewgespräch willst du die Stärken benennen, die strukturellen Schwächen klar ansprechen und mit ihr konkrete Verbesserungen erarbeiten, ohne ihr die Lust an der Sache zu nehmen.",
+      "speakingTask": "Strukturieren Sie Ihr Feedback in vier Sätzen: Stärke des Entwurfs, zentrale strukturelle Schwäche, Wirkung auf das Gericht, konkrete nächste Version.",
+      "interactionTask": "Die Kollegin sagt: ‚Die Polemik ist doch gut, damit das Gericht merkt, wie dreist die Gegenseite ist.‘ Erklären Sie den Unterschied zwischen Überzeugungskraft und Ton.",
+      "speakingTaskInformell": "Strukturier dein Feedback in vier Sätzen: Stärke des Entwurfs, zentrale strukturelle Schwäche, Wirkung auf das Gericht, konkrete nächste Version.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Die Polemik ist doch gut, damit das Gericht merkt, wie dreist die Gegenseite ist.‘ Erklär den Unterschied zwischen Überzeugungskraft und Ton.",
+      "transferTask": "Übertragen Sie die Feedbackstruktur auf das Review eines Vergleichsprotokolls unter Zeitdruck.",
+      "transferTaskInformell": "Übertrag die Feedbackstruktur auf das Review eines Vergleichsprotokolls unter Zeitdruck.",
+      "tags": [
+        "LAW",
+        "Gesellschaft"
+      ]
     }
   ],
   "exercises": [
@@ -1369,6 +1504,141 @@
       "transferTaskInformell": "Übertrag die Deeskalation auf ein Beschwerdegespräch über einen vermeintlichen Behandlungsfehler, wo die Fakten noch unklar sind.",
       "tags": [
         "MEDICINE",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_law_01",
+      "scenarioFamilyId": "fam_law_erstberatung",
+      "title": "Erstberatung: Anliegen aufnehmen und Erfolgsaussichten ehrlich einordnen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Mandantenanliegen strukturieren und Erwartungen steuern",
+      "context": "LAW",
+      "difficulty": "C1.1",
+      "learningObjective": "In einer Erstberatung das Anliegen strukturiert aufnehmen, den rechtlichen Rahmen verständlich skizzieren und Erfolgsaussichten ehrlich, aber nicht entmutigend einordnen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz erscheint ein Mandant zur Erstberatung: Sein ehemaliger Geschäftspartner schuldet ihm nach seiner Darstellung eine fünfstellige Summe, ein schriftlicher Vertrag existiert nur bruchstückhaft. Der Mandant erwartet eine Zusage, dass man das Geld ‚problemlos eintreiben‘ könne. Nehmen Sie den Sachverhalt strukturiert auf, erklären Sie verständlich, worauf es rechtlich ankommt, und ordnen Sie die Erfolgsaussichten ehrlich ein, ohne das Mandat zu versprechen oder zu verspielen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz kommt ein Mandant zur Erstberatung: Sein früherer Geschäftspartner schuldet ihm nach seiner Darstellung eine fünfstellige Summe, ein schriftlicher Vertrag existiert nur bruchstückhaft. Der Mandant erwartet die Zusage, dass ihr das Geld problemlos eintreiben könnt. Nimm den Sachverhalt strukturiert auf, erklär verständlich, worauf es rechtlich ankommt, und ordne die Erfolgsaussichten ehrlich ein, ohne etwas zu versprechen oder das Mandat zu verspielen.",
+      "speakingTask": "Skizzieren Sie in fünf Sätzen: die entscheidenden rechtlichen Fragen, die Beweislage, eine ehrliche Einordnung der Aussichten und die nächsten Schritte.",
+      "interactionTask": "Der Mandant sagt: ‚Die anderen Anwälte haben mir zugesagt, dass ich gewinne.‘ Reagieren Sie professionell, ohne Kollegen abzuwerten oder nachzugeben.",
+      "speakingTaskInformell": "Skizzier in fünf Sätzen: die entscheidenden rechtlichen Fragen, die Beweislage, eine ehrliche Einordnung der Aussichten und die nächsten Schritte.",
+      "interactionTaskInformell": "Der Mandant sagt: ‚Die anderen Anwälte haben mir zugesagt, dass ich gewinne.‘ Reagier professionell, ohne Kollegen schlechtzumachen oder nachzugeben.",
+      "transferTask": "Übertragen Sie die Beratungsstruktur auf eine Erstberatung per Videotelefonat, in der Sie keine Unterlagen vor sich haben.",
+      "transferTaskInformell": "Übertrag die Beratungsstruktur auf eine Erstberatung per Video, wo du keine Unterlagen vor dir hast.",
+      "tags": [
+        "LAW",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_02",
+      "scenarioFamilyId": "fam_law_verhandlung",
+      "title": "Vertragsverhandlung: Haftungsklausel für den Mandanten sichern",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Klauseln verhandeln und Interessen des Mandanten durchsetzen",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Eine einseitige Haftungsklausel in der Verhandlung verständlich kritisieren, eine ausgewogene Alternative formulieren und gegen Widerstand verteidigen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz verhandelt für einen Mittelständler einen Liefervertrag. Die Gegenseite hat eine Haftungsklausel eingebracht, die sämtliche Risiken auf Ihren Mandanten verlagert, einschließlich Schäden aus Leistungen der Gegenseite selbst. In der Verhandlungsrunde wollen Sie die Klausel verständlich kritisieren, eine ausgewogene Alternative formulieren und sie gegen den Widerstand der gegnerischen Verhandlungsführerin verteidigen, ohne das Geschäft zu gefährden.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz verhandelt für einen Mittelständler einen Liefervertrag. Die Gegenseite hat eine Haftungsklausel eingebracht, die alle Risiken auf euren Mandanten schiebt, sogar Schäden aus Leistungen der Gegenseite selbst. In der Runde willst du die Klausel verständlich kritisieren, eine ausgewogene Alternative formulieren und sie gegen den Widerstand der gegnerischen Verhandlungsführerin verteidigen, ohne das Geschäft zu gefährden.",
+      "speakingTask": "Formulieren Sie in vier Sätzen: die Kritik an der Klausel, ihre unausgewogene Wirkung, Ihre Alternative, das gemeinsame Interesse an einem fairen Vertrag.",
+      "interactionTask": "Die Verhandlungsführerin sagt: ‚Die Klausel ist bei uns Standard, die bekommen alle.‘ Begegnen Sie dem Standardargument, ohne die Runde eskalieren zu lassen.",
+      "speakingTaskInformell": "Formulier in vier Sätzen: die Kritik an der Klausel, ihre einseitige Wirkung, deine Alternative, das gemeinsame Interesse an einem fairen Vertrag.",
+      "interactionTaskInformell": "Die Verhandlungsführerin sagt: ‚Die Klausel ist bei uns Standard, die bekommen alle.‘ Kontere das Standardargument, ohne die Runde eskalieren zu lassen.",
+      "transferTask": "Übertragen Sie die Verhandlungslogik auf eine Klausel zum geistigen Eigentum in einem anderen Vertragstyp.",
+      "transferTaskInformell": "Übertrag die Verhandlungslogik auf eine Klausel zum geistigen Eigentum in einem anderen Vertragstyp.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_03",
+      "scenarioFamilyId": "fam_law_fallbesprechung",
+      "title": "Fallbesprechung: Prozessstrategie im Team abstimmen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Rechtliche Optionen mit Risiken und Kosten abwägen",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "In der internen Fallbesprechung zwei Prozessstrategien mit Beweislage, Kostenrisiko und Vergleichsoption abwägen und eine Empfehlung begründen.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz besprechen Sie mit zwei Kolleginnen einen gewerblichen Rechtsstreit: Klage in voller Höhe oder zunächst eine Teilklage, um das Kostenrisiko zu begrenzen und die Reaktion der Gegenseite zu testen. Die Beweislage ist gut, aber nicht lückenlos. Wägen Sie beide Strategien strukturiert ab, beziehen Sie die Vergleichsbereitschaft der Gegenseite ein und geben Sie eine begründete Empfehlung ab.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nIn der fiktiven Kanzlei am Schlossplatz besprichst du mit zwei Kolleginnen einen gewerblichen Rechtsstreit: Klage in voller Höhe oder erst eine Teilklage, um das Kostenrisiko zu begrenzen und die Reaktion der Gegenseite zu testen. Die Beweislage ist gut, aber nicht lückenlos. Wäge beide Strategien strukturiert ab, bezieh die Vergleichsbereitschaft der Gegenseite ein und gib eine begründete Empfehlung ab.",
+      "speakingTask": "Tragen Sie die Abwägung in vier Sätzen vor: beide Strategien, Beweislage und Kostenrisiko, Rolle der Vergleichsoption, Ihre Empfehlung.",
+      "interactionTask": "Eine Kollegin sagt: ‚Teilklage signalisiert doch nur Unsicherheit.‘ Nehmen Sie den Einwand auf und beantworten Sie ihn strategisch.",
+      "speakingTaskInformell": "Trag die Abwägung in vier Sätzen vor: beide Strategien, Beweislage und Kostenrisiko, die Rolle der Vergleichsoption, deine Empfehlung.",
+      "interactionTaskInformell": "Eine Kollegin sagt: ‚Teilklage signalisiert doch nur Unsicherheit.‘ Nimm den Einwand auf und beantworte ihn strategisch.",
+      "transferTask": "Übertragen Sie die Abwägung auf das Mandantengespräch, in dem dieselben Optionen ohne Fachsprache dargestellt werden müssen.",
+      "transferTaskInformell": "Übertrag die Abwägung auf das Mandantengespräch, wo dieselben Optionen ohne Fachsprache dargestellt werden müssen.",
+      "tags": [
+        "LAW",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_04",
+      "scenarioFamilyId": "fam_law_vergleich",
+      "title": "Vergleichsgespräch: Einigung ohne Gesichtsverlust ermöglichen",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Verhandlungsspielräume nutzen und Zugeständnisse staffeln",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Ein Vergleichsgespräch so führen, dass beide Seiten aus der Einigung mit Gesicht herausgehen: Interessen benennen, Zugeständnisse staffeln, Ergebnis fixieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz führt für eine Mandantin ein Vergleichsgespräch mit der Gegenseite: Ein Baustreit, beide Seiten haben viel in Gutachten investiert, beide fürchten ein Urteil. Ihre Mandantin hat Ihnen einen Verhandlungskorridor gegeben, der deutlich unter ihrer öffentlichen Forderung liegt. Benennen Sie die gemeinsamen Interessen, staffeln Sie Zugeständnisse so, dass niemand das Gesicht verliert, und fixieren Sie ein Ergebnis.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nDie fiktive Kanzlei am Schlossplatz führt für eine Mandantin ein Vergleichsgespräch mit der Gegenseite: ein Baustreit, beide Seiten haben viel in Gutachten gesteckt, beide fürchten ein Urteil. Deine Mandantin hat dir einen Verhandlungskorridor gegeben, der deutlich unter ihrer öffentlichen Forderung liegt. Benenn die gemeinsamen Interessen, staffle Zugeständnisse so, dass niemand das Gesicht verliert, und fixiere ein Ergebnis.",
+      "speakingTask": "Eröffnen Sie das Vergleichsgespräch in vier Sätzen: gemeinsames Interesse, Risiken eines Urteils für beide, Rahmen einer fairen Lösung, erster konkreter Schritt.",
+      "interactionTask": "Der gegnerische Anwalt sagt: ‚Ihre Mandantin muss sich zuerst bewegen, wir haben die besseren Gutachten.‘ Reagieren Sie gelassen und halten Sie den Rahmen.",
+      "speakingTaskInformell": "Eröffne das Vergleichsgespräch in vier Sätzen: gemeinsames Interesse, die Risiken eines Urteils für beide, der Rahmen einer fairen Lösung, ein erster konkreter Schritt.",
+      "interactionTaskInformell": "Der gegnerische Anwalt sagt: ‚Deine Mandantin muss sich zuerst bewegen, wir haben die besseren Gutachten.‘ Reagier gelassen und halt den Rahmen.",
+      "transferTask": "Übertragen Sie die Gesprächsführung auf einen Vergleich, bei dem Ihre eigene Seite die schwächere Position hat.",
+      "transferTaskInformell": "Übertrag die Gesprächsführung auf einen Vergleich, bei dem eure Seite die schwächere Position hat.",
+      "tags": [
+        "LAW",
+        "Gesellschaft",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "fs_law_05",
+      "scenarioFamilyId": "fam_law_mandant",
+      "title": "Mandantengespräch: Kostenunmut über die Rechnung deeskalieren",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Abrechnung transparent erklären und Vertrauen erhalten",
+      "context": "LAW",
+      "difficulty": "C1.1",
+      "learningObjective": "Die Beschwerde eines Mandanten über die Höhe einer Rechnung so beantworten, dass die Abrechnung transparent wird und die Mandatsbeziehung erhalten bleibt.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEin langjähriger Mandant der fiktiven Kanzlei am Schlossplatz ist über die letzte Rechnung verärgert: Sie liegt deutlich über seiner Erwartung, obwohl die Abrechnung nach Aufwand und Gegenstandswert korrekt ist. Er spricht von ‚Abzocke‘ und droht mit einem Anwaltswechsel. Erklären Sie die Rechnung transparent, nehmen Sie den Ärger ernst und zeigen Sie einen Weg, wie solche Überraschungen künftig vermieden werden, ohne die eigene Arbeit abzuwerten.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEin langjähriger Mandant der fiktiven Kanzlei am Schlossplatz ist über die letzte Rechnung sauer: Sie liegt deutlich über seiner Erwartung, obwohl sie nach Aufwand und Gegenstandswert korrekt ist. Er spricht von Abzocke und droht mit dem Anwaltswechsel. Erklär die Rechnung transparent, nimm den Ärger ernst und zeig einen Weg, wie solche Überraschungen künftig vermieden werden, ohne deine eigene Arbeit schlechtzureden.",
+      "speakingTask": "Antworten Sie in vier Sätzen: Ärger ernst nehmen, Rechnungszusammensetzung erklären, die eigene Leistung benennen, Vereinbarung für die Zukunft.",
+      "interactionTask": "Der Mandant sagt: ‚Ein paar Briefe schreiben kann doch nicht so viel kosten.‘ Erklären Sie den Unterschied zwischen sichtbarer und tatsächlicher Arbeit, ohne belehrend zu wirken.",
+      "speakingTaskInformell": "Antworte in vier Sätzen: Ärger ernst nehmen, die Rechnung erklären, die eigene Leistung benennen, eine Vereinbarung für die Zukunft.",
+      "interactionTaskInformell": "Der Mandant sagt: ‚Ein paar Briefe können doch nicht so viel kosten.‘ Erklär den Unterschied zwischen sichtbarer und tatsächlicher Arbeit, ohne belehrend zu wirken.",
+      "transferTask": "Übertragen Sie die Transparenzlogik auf ein Erstgespräch, in dem Sie die Kosten eines Verfahrens von Anfang an realistisch darstellen.",
+      "transferTaskInformell": "Übertrag die Transparenzlogik auf ein Erstgespräch, wo du die Kosten von Anfang an realistisch darstellst.",
+      "tags": [
+        "LAW",
+        "Wirtschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "fs_law_06",
+      "scenarioFamilyId": "fam_law_schriftsatz",
+      "title": "Schriftsatz-Review: Argumentation einer jungen Kollegin verbessern",
+      "skill": "LEGAL_COMMUNICATION",
+      "subskill": "Juristische Argumentation präzisieren und Feedback geben",
+      "context": "LAW",
+      "difficulty": "C1.2",
+      "learningObjective": "Den Entwurf eines Schriftsatzes mit klarem, wertschätzendem Feedback verbessern: Gliederung, Subsumtion, Sprache, ohne die Kollegin zu demotivieren.",
+      "germanInput": "KI-generierte, fiktive Sprachübung.\n\nEine junge Kollegin der fiktiven Kanzlei am Schlossplatz hat den Entwurf einer Klageschrift vorgelegt: Der Vortrag ist engagiert, aber unübersichtlich, die Subsumtion springt, und der Ton ist stellenweise polemisch. Im Reviewgespräch wollen Sie die Stärken benennen, die strukturellen Schwächen klar ansprechen und mit ihr konkrete Verbesserungen erarbeiten, ohne ihr die Lust an der Sache zu nehmen.",
+      "germanInputInformell": "KI-generierte, fiktive Sprachübung.\n\nEine junge Kollegin der fiktiven Kanzlei am Schlossplatz hat den Entwurf einer Klageschrift vorgelegt: Der Vortrag ist engagiert, aber unübersichtlich, die Subsumtion springt, und der Ton ist stellenweise polemisch. Im Reviewgespräch willst du die Stärken benennen, die strukturellen Schwächen klar ansprechen und mit ihr konkrete Verbesserungen erarbeiten, ohne ihr die Lust an der Sache zu nehmen.",
+      "speakingTask": "Strukturieren Sie Ihr Feedback in vier Sätzen: Stärke des Entwurfs, zentrale strukturelle Schwäche, Wirkung auf das Gericht, konkrete nächste Version.",
+      "interactionTask": "Die Kollegin sagt: ‚Die Polemik ist doch gut, damit das Gericht merkt, wie dreist die Gegenseite ist.‘ Erklären Sie den Unterschied zwischen Überzeugungskraft und Ton.",
+      "speakingTaskInformell": "Strukturier dein Feedback in vier Sätzen: Stärke des Entwurfs, zentrale strukturelle Schwäche, Wirkung auf das Gericht, konkrete nächste Version.",
+      "interactionTaskInformell": "Die Kollegin sagt: ‚Die Polemik ist doch gut, damit das Gericht merkt, wie dreist die Gegenseite ist.‘ Erklär den Unterschied zwischen Überzeugungskraft und Ton.",
+      "transferTask": "Übertragen Sie die Feedbackstruktur auf das Review eines Vergleichsprotokolls unter Zeitdruck.",
+      "transferTaskInformell": "Übertrag die Feedbackstruktur auf das Review eines Vergleichsprotokolls unter Zeitdruck.",
+      "tags": [
+        "LAW",
         "Gesellschaft"
       ]
     }
