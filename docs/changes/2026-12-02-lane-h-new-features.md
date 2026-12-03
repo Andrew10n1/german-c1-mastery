@@ -313,3 +313,7 @@ green full-suite run on the branch tip has NOT been obtained yet.
 - Fix: every test store gets its own SupervisorJob scope, tearDown
   cancelAndJoins all of them, and the roundtrip test cancelAndJoins the
   first scope before reopening the file.
+
+## DiktatScreenTest idle hang: root cause and fix (3 Dec 2026, Instinct)
+
+Lane K merge run 47056420744 shard 2: all six DiktatScreenTest tests failed with AppNotIdleException at `compose.setContent`. Bisected with a temporary single-fork CI job (removed): the hang needs `MainActivityNavigationTest`, then a `SpeechPipelineE2eTest` test that constructs `GermanSpeechRecognizerController` (Compose `mutableStateOf` fields written outside a composition), then any later compose test in the same fork. Runs: 47061715387 (green without MainActivityNavigation), 47063119749, 47065951742 (green), 47067368863 and 47068843664 (hung), 47070471024 (per-method matrix: only controller-using tests hang), 47072145518 (green with fix). Fix: SpeechPipelineE2eTest builds and drives the controller inside `Snapshot.withMutableSnapshot`. No production code or other lanes' files changed.
