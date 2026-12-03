@@ -138,9 +138,10 @@ fun CoachHubScreen(
                     DsStateView(
                         kind = DsStateKind.EMPTY,
                         title = "Noch kein Rückblick",
-                        body = "Dein erster Rückblick erscheint nach einer bewerteten Session. Starte sie unter Heute; bis dahin kannst du dem Coach direkt eine Frage stellen.",
+                        body = "Dein erster Rückblick kommt nach einer bewerteten Session.",
                         actionLabel = "Mit dem Coach sprechen",
-                        onAction = onTalkToCoach
+                        onAction = onTalkToCoach,
+                        visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE) }
                     )
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -168,6 +169,7 @@ fun CoachHubScreen(
                 }
                 DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
                     text = "KI-Training öffnen",
+                    icon = com.example.ui.icons.AppIcon.ADAPTATION,
                     testTag = "coach_ai_training_btn",
                     onClick = onOpenAiTraining
                 )
@@ -230,7 +232,8 @@ fun CoachHubScreen(
                         DsStateView(
                             kind = DsStateKind.EMPTY,
                             title = "Dein Profil entsteht",
-                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit."
+                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit.",
+                            visual = { com.example.ui.ds.DaylightRadar(values = List(6) { 0.3f }) }
                         )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.
@@ -373,14 +376,15 @@ fun CoachHubScreen(
                     DaylightSectionHeader(title = "WANN BIST DU FERTIG?")
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
+                            com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
                             Text(
-                                "Noch zu wenig Tempo-Daten. Sobald du an mehreren Tagen Schritte abgeschlossen hast, erscheint hier eine Schätzung.",
+                                "Noch zu wenig Tempo-Daten für eine Schätzung.",
                                 style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                             )
                         }
                         is com.example.domain.engine.FinishDateEstimate.Estimated -> {
                             Text(
-                                "Voraussichtlich am ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)} mit den aktuellen Einheiten fertig.",
+                                "Voraussichtlich fertig am ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)}.",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = palette.primaryAccent
                             )
@@ -431,6 +435,7 @@ fun CoachHubScreen(
         // but reachable from nowhere in the app — this row opens it.
         DsGhostAction(background = androidx.compose.ui.graphics.Color(0xFF26272C), 
             text = "Einstufungstest starten",
+            icon = com.example.ui.icons.AppIcon.QUIZ,
             onClick = onOpenPlacement,
             testTag = "coach_placement_btn"
         )

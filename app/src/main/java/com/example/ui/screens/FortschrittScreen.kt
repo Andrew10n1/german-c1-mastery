@@ -237,7 +237,7 @@ fun FortschrittScreen(
                 Spacer(modifier = Modifier.height(DsSpace.sm))
                 Text(
                     text = "${coverage.grammarCoverage.size} Grammatikthemen und ${coverage.functionCoverage.size} " +
-                        "Sprachhandlungen sind mit den 46 Einheiten verknüpft. Jede Verknüpfung nennt, was du konkret können kannst.",
+                        "Jede Sprachhandlung zeigt, was du konkret kannst.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

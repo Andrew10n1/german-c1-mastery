@@ -181,7 +181,7 @@ internal fun DaylightProfileHeader(
                     0f to gradientColors[0], 0.6f to gradientColors[1], 1f to gradientColors[2]
                 )
                 val glow = Brush.radialGradient(
-                    colors = listOf(glowColor.copy(alpha = 0.55f), Color.Transparent),
+                    colors = listOf(glowColor.copy(alpha = 0.28f), Color.Transparent),
                     center = Offset(size.width, 0f),
                     radius = 900f
                 )
