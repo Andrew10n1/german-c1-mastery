@@ -61,6 +61,7 @@ class ObjektivShotTest : BeatShotTestBase() {
     fun objektivListFallback() {
         show(setOf("LAW"))
         compose.onNodeWithTag("objektiv_list_toggle").performClick()
+        compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
         compose.onNodeWithTag("objektiv_list").assertExists()
         shot("objektiv_list")
@@ -72,9 +73,11 @@ class ObjektivShotTest : BeatShotTestBase() {
         show(emptySet()) { last = it }
         compose.onNodeWithTag("objektiv_primary").assertTextContains("Medizin hinzufügen")
         compose.onNodeWithTag("objektiv_lens").performClick()
+        compose.mainClock.advanceTimeBy(500)
         assertEquals(setOf("MEDICINE"), last)
         compose.onNodeWithTag("objektiv_primary").assertTextContains("Medizin entfernen")
         compose.onNodeWithTag("objektiv_primary").performClick()
+        compose.mainClock.advanceTimeBy(500)
         assertEquals(emptySet<String>(), last)
     }
 

@@ -339,10 +339,10 @@ private fun Dial(
                     val long = i % 6 == 0
                     rotate(i * (360f / ticks)) {
                         drawLine(
-                            color = if (long) b.AccentVioletLight else b.AccentBlue.copy(alpha = 0.75f),
-                            start = Offset(center.x, center.y - r + 2f),
-                            end = Offset(center.x, center.y - r + if (long) 22f else 12f),
-                            strokeWidth = if (long) 5f else 4f,
+                            color = if (long) b.AccentVioletLight else b.AccentVioletLight.copy(alpha = 0.55f),
+                            start = Offset(center.x, center.y - r + 2.dp.toPx()),
+                            end = Offset(center.x, center.y - r + (if (long) 14.dp.toPx() else 8.dp.toPx())),
+                            strokeWidth = if (long) 3.dp.toPx() else 2.dp.toPx(),
                             cap = StrokeCap.Round
                         )
                     }
@@ -370,10 +370,11 @@ private fun Dial(
                         focusY = 0.55f,
                         wash = listOf(0f to b.BgMid, 1f to b.BgTop),
                         scrim = listOf(
-                            0f to b.BgBase.copy(alpha = 0.25f),
-                            0.5f to b.BgBase.copy(alpha = 0.55f),
-                            1f to b.BgBase.copy(alpha = 0.7f)
+                            0f to b.BgBase.copy(alpha = 0.0f),
+                            0.55f to b.BgBase.copy(alpha = 0.25f),
+                            1f to b.BgBase.copy(alpha = 0.55f)
                         ),
+                        brightness = 1.3f,
                         modifier = Modifier.fillMaxSize()
                     )
                 }
