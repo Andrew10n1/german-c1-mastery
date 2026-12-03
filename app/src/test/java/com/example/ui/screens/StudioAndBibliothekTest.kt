@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.SemanticsActions
@@ -193,8 +195,20 @@ class StudioAndBibliothekTest {
         while (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty() &&
             attempts++ < 3
         ) {
-            compose.onNodeWithTag(toggleTag).performSemanticsAction(SemanticsActions.OnClick)
+            val toggle = compose.onNodeWithTag(toggleTag)
+            if (attempts % 2 == 1) {
+                toggle.performSemanticsAction(SemanticsActions.OnClick)
+            } else {
+                toggle.performClick()
+            }
             pumpUntilTagExists(rowTag)
+        }
+        if (compose.onAllNodes(androidx.compose.ui.test.hasTestTag(rowTag)).fetchSemanticsNodes().isEmpty()) {
+            // Diagnostic for CI: show what the screen held instead of the row.
+            throw AssertionError(
+                "Row $rowTag missing after expanding $toggleTag. Tree:\n" +
+                    compose.onRoot().printToString(maxDepth = 40).take(6000)
+            )
         }
     }
 
