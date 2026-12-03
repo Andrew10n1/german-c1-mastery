@@ -205,18 +205,23 @@ private fun ArticleOpeningStage(
                 .padding(horizontal = DsSpace.xl, vertical = DsSpace.xl),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            // Kicker on an opaque pill: amber text on a photo needs scrim >= 0.78
-            // where it sits, which would kill the photo; the pill (same pattern as
-            // the DomainHeroBand badge) is photo-independent at 8.77:1.
+            // Kicker on an opaque pill: text on a photo needs scrim >= 0.78 where
+            // it sits, which would kill the photo; the pill (same pattern as the
+            // DomainHeroBand badge) is photo-independent. Dark mode keeps the
+            // existing cream accent pill. Paper mode (3 Dec 2026, owner: no amber)
+            // rides the dark stage tokens instead of print amber: stage text on
+            // stage ink, so the light pill still pops on the photo.
+            val kickerPillBg = if (palette.isDark) palette.primaryAccent else palette.imprintStageText
+            val kickerPillText = if (palette.isDark) palette.onPrimaryAccent else palette.imprintStageBg
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.onPrimaryAccent,
+                color = kickerPillText,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .background(
-                        color = palette.primaryAccent,
+                        color = kickerPillBg,
                         shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)

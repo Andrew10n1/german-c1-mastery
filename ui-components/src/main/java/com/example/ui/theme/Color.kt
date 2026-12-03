@@ -194,8 +194,9 @@ fun darkVibePalette(): VibePalette = VibePalette(
  */
 fun paperVibePalette(): VibePalette = VibePalette(
     isDark = false,
-    canvasBg = Color(0xFFF2F3FF),        // Editorial Paper — reading environments (§10)
-    cardSurface = Color(0xFFF2F3FF),     // Deeper paper (drawer, cards)
+    // Cream paper approved by the owner 3 Dec 2026 (was cool white F2F3FF).
+    canvasBg = Color(0xFFEEE9DF),        // Editorial Paper, cream — reading environments (§10)
+    cardSurface = Color(0xFFEEE9DF),     // Deeper paper (drawer, cards)
     elevatedSurface = Color(0xFFE6DABD), // Paper rail/track
     imprintStageBg = Color(0xFF0C0E10),  // Photo stage stays dark
     imprintStageSurface = Color(0xFF171A1D),
