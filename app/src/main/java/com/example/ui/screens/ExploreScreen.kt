@@ -228,9 +228,18 @@ fun ExploreScreen(
     // feed items yet": a rotation with a loaded live report is still a
     // no-op (A-06's intent, kept), and a failed/empty load still retries
     // once on re-entry.
-    LaunchedEffect(Unit) {
-        val hasFeedItems = state.report?.resources?.any { it.origin != ResourceOrigin.CURATED } == true
-        if (!hasFeedItems && !state.isLoading) onRefresh()
+    // Keyed on the live interests (3 Dec 2026, Instinct): the first run is the entry
+    // load above; a later change of the interest set triggers a fresh fetch, so
+    // toggling topics fetches matching items instead of only re-sorting.
+    var interestsSeen by remember { mutableStateOf(false) }
+    LaunchedEffect(interestTopics) {
+        if (!interestsSeen) {
+            interestsSeen = true
+            val hasFeedItems = state.report?.resources?.any { it.origin != ResourceOrigin.CURATED } == true
+            if (!hasFeedItems && !state.isLoading) onRefresh()
+        } else if (!state.isLoading) {
+            onRefresh()
+        }
     }
 
     val allResources = state.report?.resources.orEmpty()
