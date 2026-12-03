@@ -96,6 +96,7 @@ fun SpeakHomeScreen(
     onCoachNaturalness: (String, String) -> Unit,
     onSaveCorrection: (RegisterOption, String) -> Unit,
     onResetCoach: () -> Unit,
+    onOpenApiKeySetup: () -> Unit = {},
     aiDiscussionTopic: DiscussionTopic? = null,
     aiSimulationTurn: SimulationTurn? = null,
     onGenerateDiscussionTopic: () -> Unit = {},
@@ -622,6 +623,7 @@ fun SpeakHomeScreen(
             onCoach = onCoachNaturalness,
             onSave = onSaveCorrection,
             onReset = onResetCoach,
+            onOpenApiKeySetup = onOpenApiKeySetup,
             spokenUtterance = spokenUtterance,
             // The speaking focus is the situation the learner spoke about.
             contextDe = objective
@@ -671,6 +673,7 @@ private fun NaturalnessCoachCard(
     onCoach: (String, String) -> Unit,
     onSave: (RegisterOption, String) -> Unit,
     onReset: () -> Unit,
+    onOpenApiKeySetup: () -> Unit = {},
     // §06 (29 Nov 2026): the coach's input is spoken, not typed — the last
     // completed user turn from the live conversation above, with the
     // screen's speaking focus as the situation. Reformulation and transfer
@@ -938,6 +941,9 @@ private fun NaturalnessCoachCard(
                 }
                 if (state is NaturalnessCoachUiState.Error) {
                     Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    if (state.needsApiKey) {
+                        DsGhostAction(text = "Schlüssel einrichten", onClick = onOpenApiKeySetup)
+                    }
                 }
                 if (spokenUtterance.isNotBlank()) {
                     DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })

@@ -1,5 +1,6 @@
 package com.example.ui
 
+import com.example.ai.GeminiApiKeyStore
 import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
 import com.example.domain.model.PersonalizedExercise
@@ -75,6 +76,12 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
         naturalnessCoachRequestId++
         naturalnessSaveRequestId++
         _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
+        return
+    }
+    if (!GeminiApiKeyStore.hasApiKey()) {
+        naturalnessCoachRequestId++
+        naturalnessSaveRequestId++
+        _naturalnessCoachState.value = NaturalnessCoachUiState.Error(GEMINI_NO_KEY_MESSAGE_DE, needsApiKey = true)
         return
     }
     val requestId = ++naturalnessCoachRequestId

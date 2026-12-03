@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import com.example.ai.GeminiApiKeyStore
 import com.example.ai.GeminiC1Service
 import com.example.diagnostics.FunnelLog
 import com.example.data.curriculum.C1CurriculumRepository
@@ -1311,6 +1312,10 @@ class MainViewModel internal constructor(
             _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Ready(task.taskId)
             return
         }
+        if (!GeminiApiKeyStore.hasApiKey()) {
+            _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Error(task.taskId, GEMINI_NO_KEY_MESSAGE_DE)
+            return
+        }
         _adaptiveProductionPreparation.value = AdaptiveProductionPreparationState.Loading(task.taskId)
         try {
             val resource = discoverResource(plan, task)
@@ -2521,6 +2526,11 @@ class MainViewModel internal constructor(
 
     fun generateAdaptiveAiDrills(targetPillar: C1Pillar? = null) {
         val state = controlState.value ?: return
+        if (!GeminiApiKeyStore.hasApiKey()) {
+            drillGenerationRequestId++
+            _drillGenState.value = DrillGenUiState.Error(GEMINI_NO_KEY_MESSAGE_DE, needsApiKey = true)
+            return
+        }
         val pillar = targetPillar
             ?: state.pillarSnapshots.firstOrNull()?.pillar
             ?: state.remediationPlan?.targetPillar
@@ -2566,6 +2576,10 @@ class MainViewModel internal constructor(
     fun askSocraticCoach(question: String) {
         val state = controlState.value ?: return
         if (question.isBlank()) return
+        if (!GeminiApiKeyStore.hasApiKey()) {
+            _tutorState.value = TutorStreamUiState.Error(GEMINI_NO_KEY_MESSAGE_DE, needsApiKey = true)
+            return
+        }
         viewModelScope.launch {
             _tutorState.value = TutorStreamUiState.Loading
             val buffer = StringBuilder()
