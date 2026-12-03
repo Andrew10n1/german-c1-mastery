@@ -101,7 +101,8 @@ internal fun HeuteNextStepBlock(
     step: HeuteNextStep?,
     streakLine: String?,
     minutesLine: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    streakDays: Int = 0
 ) {
     if (step == null && streakLine == null && minutesLine == null) return
     val palette = LocalVibePalette.current
@@ -115,6 +116,9 @@ internal fun HeuteNextStepBlock(
             step.detail?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
+        }
+        if (streakLine != null && foxStreakMilestone(streakDays)) {
+            FoxMoment(tag = "fox_streak")
         }
         listOfNotNull(streakLine, minutesLine).takeIf { it.isNotEmpty() }?.let {
             Text(

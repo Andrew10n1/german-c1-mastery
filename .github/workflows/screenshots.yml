@@ -45,7 +45,7 @@ jobs:
           - shard: lane-j
             tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest"
           - shard: lane-n
-            tests: "com.example.ui.screens.LaneNShotTest com.example.ui.screens.ArticleReaderPaperVariantShotTest com.example.ui.screens.MascotVariantShotTest"
+            tests: "com.example.ui.screens.LaneNShotTest com.example.ui.screens.ArticleReaderPaperVariantShotTest com.example.ui.screens.MascotVariantShotTest com.example.ui.screens.FoxMomentsShotTest"
           - shard: lane-h
             tests: "com.example.ui.screens.LaneHShotTest"
           - shard: legacy

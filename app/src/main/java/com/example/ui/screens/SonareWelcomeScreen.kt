@@ -80,6 +80,7 @@ fun SonareWelcomeScreen(
                     color = ivory
                 )
             }
+            FoxMoment(tag = "fox_welcome")
             Text(
                 text = "LANGUAGES FOR REAL LIFE",
                 style = DaylightLabel,

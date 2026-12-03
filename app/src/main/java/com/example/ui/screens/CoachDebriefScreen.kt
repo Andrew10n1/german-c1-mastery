@@ -181,6 +181,7 @@ fun CoachDebriefScreen(
 
         // The coach speaks from one distinct card (Andrew's reference element):
         // sparkle, "Dein Coach", ONE line. Flat ivory veil on charcoal, zero purple.
+        FoxMoment(tag = "fox_lesson_done")
         DsCard(
             modifier = Modifier.testTag("debrief_coach_card"),
             surfaceColors = listOf(ivory.copy(alpha = 0.05f), ivory.copy(alpha = 0.05f))

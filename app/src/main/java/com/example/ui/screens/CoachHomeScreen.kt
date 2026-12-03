@@ -225,7 +225,8 @@ fun CoachHomeScreen(
                 leadMinutes = stageLead?.estimatedMinutes ?: 0
             ),
             streakLine = heuteStreakLine(controlState.streakDays),
-            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes)
+            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
+            streakDays = controlState.streakDays
         )
 
         // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.

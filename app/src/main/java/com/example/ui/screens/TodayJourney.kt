@@ -24,7 +24,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
@@ -139,7 +138,7 @@ internal fun TodayRoute(
             // Fux keeps the empty queue company — he adds no new copy;
             // the headline + Entdecken are the one honest next step.
             // (Mascot lane, merged 29 Nov 2026, experience direction §01.)
-            MascotTyping(showTerminal = false, compact = true)
+            FoxMoment(tag = "fox_heute_empty")
             Text(
                 text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
