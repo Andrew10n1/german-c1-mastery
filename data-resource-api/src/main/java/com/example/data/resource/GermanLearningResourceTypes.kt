@@ -74,6 +74,8 @@ data class GermanLearningResource(
     val durationSeconds: Int? = null,
     /** Real word count of the full article text, for "N MIN LESEN". Null when the full text is not known. */
     val wordCount: Int? = null,
+    /** Interest topics of the source feed (InterestTopics.ALL names), set from the feed definition. */
+    val topics: Set<String> = emptySet(),
     /** §12.5 verification lifecycle state; derived from origin + reachability. */
     val verificationState: ResourceVerificationState = ResourceVerificationState.from(origin)
 )

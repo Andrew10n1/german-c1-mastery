@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.InterestTopics
 import com.example.data.resource.ResourceOrigin
 import com.example.data.resource.VideoTranscriptRepository
 import com.example.domain.engine.VideoTranscriptIngestion
@@ -228,9 +229,18 @@ fun ExploreScreen(
     // feed items yet": a rotation with a loaded live report is still a
     // no-op (A-06's intent, kept), and a failed/empty load still retries
     // once on re-entry.
-    LaunchedEffect(Unit) {
-        val hasFeedItems = state.report?.resources?.any { it.origin != ResourceOrigin.CURATED } == true
-        if (!hasFeedItems && !state.isLoading) onRefresh()
+    // Keyed on the live interests (3 Dec 2026, Instinct): the first run is the entry
+    // load above; a later change of the interest set triggers a fresh fetch, so
+    // toggling topics fetches matching items instead of only re-sorting.
+    var interestsSeen by remember { mutableStateOf(false) }
+    LaunchedEffect(interestTopics) {
+        if (!interestsSeen) {
+            interestsSeen = true
+            val hasFeedItems = state.report?.resources?.any { it.origin != ResourceOrigin.CURATED } == true
+            if (!hasFeedItems && !state.isLoading) onRefresh()
+        } else if (!state.isLoading) {
+            onRefresh()
+        }
     }
 
     val allResources = state.report?.resources.orEmpty()
@@ -494,39 +504,58 @@ fun ExploreScreen(
             val streamResources = resources.drop(1).filter { resource ->
                 resource.url != podcastStory?.url && resource.url != videoStory?.url
             }
-            val interestResources = streamResources.filter { resource ->
-                interestTopics.any { topic ->
-                    val contentTerms = "${resource.title} ${resource.summaryDe}".lowercase().split(Regex("[^\\p{L}\\p{M}]+"))
-                    topic.lowercase().split(Regex("[^\\p{L}\\p{M}]+")).any { t -> contentTerms.contains(t) }
+            // "Für dich" (3 Dec 2026, Instinct): with interests selected, this row holds ONLY
+            // items tagged with those topics (feed topics + title/summary keywords), then the
+            // rest follows under "Alle Inhalte". A topic without items shows an empty state.
+            val forYou = if (interestTopics.isEmpty()) emptyList() else
+                resources.filter { InterestTopics.matches(it, interestTopics) }.take(10)
+            val forYouUrls = forYou.map { it.url }.toSet()
+            val remainingStream = streamResources.filter { it.url !in forYouUrls }
+            val indexCard: @Composable (GermanLearningResource) -> Unit = { resource ->
+                ExploreFeedCard(
+                    resource = resource,
+                    hero = variedDomainHero(resource.heroDomain, resource.url),
+                    saved = isSaved(resource),
+                    onOpen = { openResource(resource) },
+                    onToggleSave = { onToggleSave(resource) },
+                    completed = resource.url in completedUrls,
+                    onToggleCompleted = { onToggleCompleted(resource) },
+                    height = 206.dp,
+                    titleSize = 26.sp,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (interestTopics.isNotEmpty()) {
+                item { Spacer(Modifier.height(DsSpace.xxl)) }
+                item(key = "for_you_header") { DsSectionHeader(title = "Für dich") }
+                item(key = "for_you_topics") {
+                    Text(
+                        interestTopics.sorted().joinToString("  ·  "),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("explore_for_you_topics")
+                    )
+                }
+                if (forYou.isEmpty() && !state.isLoading) {
+                    item(key = "for_you_empty") {
+                        Text(
+                            "Zu deinen Themen gibt es gerade nichts Neues. Wähle im Profil weitere Themen oder lade neu.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("explore_for_you_empty")
+                        )
+                    }
+                }
+                forYou.forEach { resource ->
+                    item(key = "for_you_${resource.url}") { indexCard(resource) }
                 }
             }
-            val remainingStream = streamResources.filter { it !in interestResources }
-            // One editorial index (experience direction §02, 29 Nov 2026):
-            // interest matches lead, the rest follows, under a single
-            // heading — the direction's "Dein nächster Lesestoff" list.
-            // That heading is mockup copy, not a repo string, so the
-            // existing "Alle Inhalte" heads the index. Order and caps
-            // (4 interest + 8 rest) are unchanged.
-            val editorialIndex = interestResources + remainingStream
-            if (editorialIndex.isNotEmpty()) {
+            if (remainingStream.isNotEmpty()) {
                 // Quiet space before the index: the stream is its own movement.
                 item { Spacer(Modifier.height(DsSpace.xxl)) }
                 item { DsSectionHeader(title = "Alle Inhalte") }
-                editorialIndex.forEach { resource ->
-                    item {
-                        ExploreFeedCard(
-                            resource = resource,
-                            hero = variedDomainHero(resource.heroDomain, resource.url),
-                            saved = isSaved(resource),
-                            onOpen = { openResource(resource) },
-                            onToggleSave = { onToggleSave(resource) },
-                            completed = resource.url in completedUrls,
-                            onToggleCompleted = { onToggleCompleted(resource) },
-                            height = 206.dp,
-                            titleSize = 26.sp,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
+                remainingStream.forEach { resource ->
+                    item { indexCard(resource) }
                 }
             }
 

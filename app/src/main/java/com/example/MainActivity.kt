@@ -1255,7 +1255,9 @@ fun GermanC1AppRoot(
                         arguments = listOf(navArgument("resourceId") { type = NavType.StringType })
                     ) { backStack ->
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val storyInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         com.example.ui.screens.PublisherSourceStoryRoute(
+                            interestTopics = storyInterests,
                             resourceId = backStack.arguments?.getString("resourceId").orEmpty(),
                             wordLookupState = wordLookupState,
                             onWordTapped = { word, sentence, sourceTitle, sourceUrl ->
