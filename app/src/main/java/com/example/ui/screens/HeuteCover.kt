@@ -110,13 +110,13 @@ internal fun HeuteCover(
             val ground = h * 0.62f
             drawRect(
                 brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to Color(0xFF0B0B0D),
-                    0.45f to Color(0xFF0B0B0D),
-                    0.62f to Color(0xFF4A2A18),
-                    1f to Color(0xFF0B0B0D)
+                    0f to com.example.ui.ds.DaylightColors.Charcoal,
+                    0.45f to com.example.ui.ds.DaylightColors.Charcoal,
+                    0.62f to com.example.ui.ds.DaylightColors.Ember.copy(alpha = 0.22f),
+                    1f to com.example.ui.ds.DaylightColors.Charcoal
                 )
             )
-            val roof = Color(0xFF26272C)
+            val roof = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.10f)
             val sil = androidx.compose.ui.graphics.Path().apply {
                 moveTo(0f, ground)
                 // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
@@ -154,7 +154,7 @@ internal fun HeuteCover(
             drawRect(
                 brush = androidx.compose.ui.graphics.Brush.verticalGradient(
                     0.62f to Color.Transparent,
-                    0.85f to Color(0xFF0B0B0D)
+                    0.85f to com.example.ui.ds.DaylightColors.Charcoal
                 )
             )
         }
