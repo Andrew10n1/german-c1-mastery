@@ -80,7 +80,9 @@ data class PlannerInput(
     val weaknessEvidenceCounts: Map<C1SkillDomain, Int> = emptyMap(),
     val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
     val dueSrsRatio: Float = 0f,
-    val interestScores: Map<String, Float> = emptyMap()
+    val interestScores: Map<String, Float> = emptyMap(),
+    /** Epoch day of the session date; drives the rotating daily wildcard slot. */
+    val epochDay: Long = 0L
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -100,7 +102,9 @@ data class DailySessionBlueprint(
     val secondarySkill: C1SkillDomain,
     val phases: List<SessionPhasePlan>,
     val reviewItemIds: List<String>,
-    val objectiveDe: String
+    val objectiveDe: String,
+    /** One rotating wildcard slot per day (story, dictation, mini-game, reader deck). */
+    val wildcard: SessionWildcard = SessionWildcard.STORY
 ) {
     val totalMinutes: Int get() = phases.sumOf { it.minutes }
 }
@@ -262,6 +266,54 @@ object DailySessionPlanner {
      * Assemble the blueprint. `anchorId`/`anchorType` tie reading, listening and vocabulary
      * to one authentic topic so the session is one connected experience (§7.13).
      */
+    /**
+     * Phase minutes blending the adaptive emphasis with the weekly rhythm 60/40.
+     * A recurring weakness still steers the session toward its skill profile, but
+     * the weekday rhythm keeps a 40% share so sessions do not collapse into one
+     * shape day after day (MASTER-SPEC §7.11 "do not overcorrect", variety guard).
+     * 3 Dec 2026, Instinct.
+     */
+    fun blendedPhaseBudgets(
+        adaptive: SessionProfile,
+        weekly: SessionProfile,
+        duration: SessionDuration,
+        targetMinutes: Int = duration.minutes
+    ): Map<SessionPhase, Int> {
+        require(targetMinutes in 1..60) { "Target session duration must be between 1 and 60 minutes." }
+        if (adaptive == weekly || targetMinutes <= SessionDuration.QUICK_15.minutes) {
+            return phaseBudgets(adaptive, duration, targetMinutes)
+        }
+        val adaptiveSource = PROFILE_BUDGETS[adaptive] ?: STANDARD_BUDGET
+        val weeklySource = PROFILE_BUDGETS[weekly] ?: STANDARD_BUDGET
+        val blended = SessionPhase.LOOP.associateWith { phase ->
+            ADAPTIVE_BLEND * (adaptiveSource[phase] ?: 0).toFloat() +
+                (1f - ADAPTIVE_BLEND) * (weeklySource[phase] ?: 0).toFloat()
+        }
+        return distributeByLargestRemainder(blended, targetMinutes)
+    }
+
+    private const val ADAPTIVE_BLEND = 0.6f
+
+    /** Largest-remainder distribution of Float phase weights onto targetMinutes; stable by weight. */
+    private fun distributeByLargestRemainder(
+        weights: Map<SessionPhase, Float>,
+        targetMinutes: Int
+    ): Map<SessionPhase, Int> {
+        val totalWeight = weights.values.sum()
+        if (totalWeight <= 0f) return emptyMap()
+        val shares = weights.mapValues { (_, w) -> w / totalWeight * targetMinutes }
+        val minutes = shares.mapValues { (_, share) -> share.toInt() }.toMutableMap()
+        var remaining = targetMinutes - minutes.values.sum()
+        while (remaining > 0) {
+            val phase = shares.maxByOrNull { (p, share) ->
+                (share - (minutes[p] ?: 0)) * 1_000_000f + share
+            }?.key ?: break
+            minutes[phase] = (minutes[phase] ?: 0) + 1
+            remaining--
+        }
+        return minutes
+    }
+
     fun build(
         topic: String,
         anchorId: String,
@@ -273,10 +325,16 @@ object DailySessionPlanner {
         val secondary = C1SkillDomain.entries.filter { it != primary }
             .maxByOrNull { (input.recentPerformanceScores[it] ?: 0f) + (input.weaknessScores[it] ?: 0f) }
             ?: C1SkillDomain.VOCABULARY
-        // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
+        // The adaptive profile steers, the weekly rhythm keeps its share (60/40),
+        // so a recurring weakness never turns every session into the same shape.
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
-        val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
+        val targetMin = input.targetMinutes ?: input.duration.minutes
+        val budgets = if (profile != input.weeklyProfile) {
+            blendedPhaseBudgets(profile, input.weeklyProfile, input.duration, targetMin)
+        } else {
+            phaseBudgets(profile, input.duration, targetMin)
+        }
         val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
@@ -296,6 +354,7 @@ object DailySessionPlanner {
             secondarySkill = secondary,
             phases = phases,
             reviewItemIds = reviewItemIds,
+            wildcard = SessionVarietyLog.wildcardForDay(input.epochDay),
             objectiveDe = if (hasAuthenticAnchor) {
                 "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
             } else {

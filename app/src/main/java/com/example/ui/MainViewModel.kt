@@ -805,7 +805,8 @@ class MainViewModel internal constructor(
             declaredInterestTopics = interests,
             coachFeedbackRequests = sources.coachFeedbackRequests,
             fieldTrackIds = fieldTrackIds,
-            personalisationProfile = profile
+            personalisationProfile = profile,
+            sessionContentLog = _sessionContentLog.value
         ).let { state ->
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
@@ -1464,6 +1465,10 @@ class MainViewModel internal constructor(
     // navigation state, scoped to the local day and the exact queue identity;
     // it carries no mastery or activity evidence (those stay on the existing
     // beat-completion path) and never re-awards on restore.
+    init {
+        loadSessionVarietyLog()
+    }
+
     private fun localEpochDay(nowMs: Long = System.currentTimeMillis()): Long =
         (nowMs + java.util.TimeZone.getDefault().getOffset(nowMs)) / 86_400_000L
 
@@ -1493,6 +1498,11 @@ class MainViewModel internal constructor(
         persistSessionProgress(beatId = beatId, skipped = true)
     }
 
+    // Session variety (3 Dec 2026, Instinct): rolling log of played beat formats,
+    // topics and items; feeds the planner's novelty bonus and anchor exclusion.
+    internal val _sessionContentLog =
+        kotlinx.coroutines.flow.MutableStateFlow<List<com.example.domain.engine.SessionContentEntry>>(emptyList())
+
     private fun persistSessionProgress(beatId: String, skipped: Boolean) {
         val queue = controlState.value?.dailySessionQueue ?: return
         if (queue.none { it.id == beatId }) return
@@ -1508,6 +1518,7 @@ class MainViewModel internal constructor(
             base.copy(completedBeatIds = base.completedBeatIds + beatId, skippedBeatIds = base.skippedBeatIds - beatId)
         }
         persistState(updated, queue.size)
+        if (!skipped) recordVarietyBeat(queue.first { it.id == beatId }, today)
     }
 
     private fun persistState(updated: SessionResumePlanner.StoredProgress, queueSize: Int) {

@@ -108,6 +108,79 @@ class DailySessionPlannerTest {
     }
 
     @Test
+    fun adaptiveEmphasisBlendsWithWeeklyRhythm60To40() {
+        // Recurring weakness points to WRITING while the weekly rhythm is BALANCED:
+        // the blend keeps the emphasis but the rhythm stays visible (3 Dec 2026,
+        // Instinct — variety guard, §7.11 "do not overcorrect").
+        val blended = DailySessionPlanner.blendedPhaseBudgets(
+            SessionProfile.WRITING, SessionProfile.BALANCED, SessionDuration.STANDARD_35, 35
+        )
+        assertEquals(35, blended.values.sum())
+        val pureWriting = DailySessionPlanner.phaseBudgets(SessionProfile.WRITING, SessionDuration.STANDARD_35, 35)
+        val pureBalanced = DailySessionPlanner.phaseBudgets(SessionProfile.BALANCED, SessionDuration.STANDARD_35, 35)
+        // PRODUCE: 0.6 * 12 (writing) + 0.4 * 8 (balanced) = 10.4 -> between the two pure shapes.
+        assertTrue(blended.getValue(SessionPhase.PRODUCE) < pureWriting.getValue(SessionPhase.PRODUCE))
+        assertTrue(blended.getValue(SessionPhase.PRODUCE) > pureBalanced.getValue(SessionPhase.PRODUCE))
+        // INPUT: 0.6 * 6 + 0.4 * 7 = 6.4 -> the weekly rhythm's share is visible.
+        assertTrue(blended.getValue(SessionPhase.INPUT) > pureWriting.getValue(SessionPhase.INPUT))
+    }
+
+    @Test
+    fun blendSumsToTargetAcrossDurationsAndKeepsEveryPhase() {
+        for (target in SessionPhase.LOOP.size..60) {
+            val blended = DailySessionPlanner.blendedPhaseBudgets(
+                SessionProfile.SPEAKING, SessionProfile.READING, SessionDuration.STANDARD_35, target
+            )
+            assertEquals("blend/$target must sum to the target", target, blended.values.sum())
+            SessionPhase.LOOP.forEach { phase ->
+                assertTrue("blend/$target: $phase needs at least one minute", (blended[phase] ?: 0) >= 1)
+            }
+        }
+    }
+
+    @Test
+    fun blendFallsBackToPureShapeWhenProfilesMatchOrQuickLoop() {
+        val same = DailySessionPlanner.blendedPhaseBudgets(
+            SessionProfile.READING, SessionProfile.READING, SessionDuration.STANDARD_35, 35
+        )
+        assertEquals(
+            DailySessionPlanner.phaseBudgets(SessionProfile.READING, SessionDuration.STANDARD_35, 35),
+            same
+        )
+        val quick = DailySessionPlanner.blendedPhaseBudgets(
+            SessionProfile.WRITING, SessionProfile.BALANCED, SessionDuration.QUICK_15, 15
+        )
+        assertEquals(
+            DailySessionPlanner.phaseBudgets(SessionProfile.WRITING, SessionDuration.QUICK_15, 15),
+            quick
+        )
+    }
+
+    @Test
+    fun blueprintKeepsAdaptiveProfileButBlendedMinutes() {
+        val blueprint = DailySessionPlanner.build(
+            topic = "Künstliche Intelligenz",
+            anchorId = "article-42",
+            anchorType = "AuthenticArticle",
+            input = PlannerInput(
+                weaknessScores = mapOf(C1SkillDomain.WRITING to 0.9f),
+                weaknessEvidenceCounts = mapOf(C1SkillDomain.WRITING to 3)
+            ),
+            reviewItemIds = listOf("expr-1")
+        )
+        // The blueprint still names the adaptive emphasis honestly...
+        assertEquals(SessionProfile.WRITING, blueprint.profile)
+        // ...but the minutes blend with the weekly rhythm instead of overriding it.
+        val pureWriting = DailySessionPlanner.phaseBudgets(SessionProfile.WRITING, SessionDuration.STANDARD_35, 35)
+        val blended = DailySessionPlanner.blendedPhaseBudgets(
+            SessionProfile.WRITING, SessionProfile.BALANCED, SessionDuration.STANDARD_35, 35
+        )
+        val produceMinutes = blueprint.phases.first { it.phase == SessionPhase.PRODUCE }.minutes
+        assertEquals(blended.getValue(SessionPhase.PRODUCE), produceMinutes)
+        assertNotEquals(pureWriting.getValue(SessionPhase.PRODUCE), produceMinutes)
+    }
+
+    @Test
     fun blueprintKeepsSkillsDistinctAndScopesTheAnchor() {
         val anchored = DailySessionPlanner.build(
             topic = "Künstliche Intelligenz",
