@@ -211,8 +211,9 @@ class StudioBibliothekShotTest : BeatShotTestBase() {
                 }
             }
         }
-        // produceState loads the library asynchronously; pump before asserting (3 Dec 2026, Instinct).
-        compose.waitForIdle()
+        // Clock is hand-stepped (autoAdvance=false): produceState needs real clock steps to
+        // publish the Ready state, waitForIdle alone never pumps (3 Dec 2026, Instinct).
+        repeat(6) { compose.mainClock.advanceTimeBy(250); compose.waitForIdle() }
         compose.onNodeWithTag("passage_card_lesesaal-passage-1").assertExists()
         shot("lesesaal_phone")
     }
