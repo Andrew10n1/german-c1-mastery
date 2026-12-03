@@ -293,6 +293,10 @@ object DaylightPlaces {
     val esslingen = R.drawable.daylight_esslingen
     val dortmund = R.drawable.daylight_dortmund
     val koeln = R.drawable.daylight_koeln
+    // 3 Dec 2026: more home-city frames, all CC BY 4.0 (credits.md 1b).
+    val esslingenBurg = R.drawable.daylight_esslingen_burg
+    val esslingenNeckar = R.drawable.daylight_esslingen_neckar
+    val stuttgartSchillerplatz = R.drawable.daylight_stuttgart_schillerplatz
 }
 
 /**

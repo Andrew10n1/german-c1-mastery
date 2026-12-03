@@ -31,6 +31,9 @@ Full records with pageids and in-app credit strings live in app/src/main/res/raw
 - topic_gesellschaft.jpg: Commons, Pablodbds, CC0 1.0 (Stadtbibliothek Stuttgart interior)
 - topic_sport.jpg: Commons, MrEnglish, CC BY-SA 3.0 (Olympiastadion Berlin interior)
 - ctx_hero_studio.jpg: Commons, Will Fisher, CC BY-SA 2.0 (Neumann U87 studio microphone)
+- daylight_esslingen_burg.webp: Commons, Flocci Nivis, CC BY 4.0 (Esslingen from Burg, crop)
+- daylight_esslingen_neckar.webp: Commons, Holger Adams, CC BY 4.0 (Esslingen panorama, crop)
+- daylight_stuttgart_schillerplatz.webp: Commons, Julian Herzog, CC BY 4.0 (Schillerplatz and Stiftskirche, Stuttgart)
 No photograph shows a person. CC BY / CC BY-SA photos must render their credit line where they
 appear; the §1b table carries the exact credit strings.
 
