@@ -89,8 +89,8 @@ fun StudioScreen(
                     index = 3,
                     photo = DaylightPlaces.berlin,
                     focusY = 0.25f,
-                    washTop = Color(0xFF0A1040),
-                    washBottom = Color(0xFF4A5AD0),
+                    washTop = com.example.ui.ds.PaletteB.BgTop,
+                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
                     tag = "Produzieren",
                     description = "Schreiben: Brandenburger Tor bei Dämmerung",
                     onClick = onStartWriting,
@@ -101,8 +101,8 @@ fun StudioScreen(
                     index = 2,
                     photo = DaylightPlaces.heidelberg,
                     focusY = 0.55f,
-                    washTop = Color(0xFFA8502A),
-                    washBottom = Color(0xFFFFA040),
+                    washTop = com.example.ui.ds.PaletteB.BgTop,
+                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
                     tag = "Produzieren",
                     description = "Sprechen: Alte Brücke in Heidelberg am Abend",
                     onClick = onStartSpeaking,
@@ -113,8 +113,8 @@ fun StudioScreen(
                     index = 1,
                     photo = DaylightPlaces.rothenburg,
                     focusY = 0.7f,
-                    washTop = Color(0xFF1A6A8A),
-                    washBottom = Color(0xFFFFE08A),
+                    washTop = com.example.ui.ds.PaletteB.BgTop,
+                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
                     tag = "Verstehen",
                     description = "Hören: Gasse in Rothenburg ob der Tauber am Mittag",
                     onClick = onStartListening,
@@ -125,8 +125,8 @@ fun StudioScreen(
                     index = 0,
                     photo = DaylightPlaces.hamburg,
                     focusY = 0.6f,
-                    washTop = Color(0xFFB8642F),
-                    washBottom = Color(0xFFFF8A5A),
+                    washTop = com.example.ui.ds.PaletteB.BgTop,
+                    washBottom = com.example.ui.ds.PaletteB.BorderStroke,
                     tag = "Verstehen",
                     description = "Lesen: Speicherstadt in Hamburg am Morgen",
                     onClick = onStartReading,
@@ -262,29 +262,22 @@ private fun SkillBand(
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
-        DaylightPhoto(
-            imageRes = photo,
-            focusY = focusY,
-            saturation = 0.8f,
-            contrast = 1.2f,
-            brightness = 0.9f,
-            wash = listOf(0f to washTop, 1f to washBottom),
-            scrim = listOf(0f to Color.Transparent, 1f to Color.Transparent),
-            modifier = Modifier.matchParentSize()
-        )
+        // Lane N (3 Dec 2026): no stock photo. Each band is a charcoal field with one
+        // ember glow whose position moves per skill (editorial, grainy-glow direction).
         Box(
             modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    listOf(washTop.copy(alpha = 0.35f), washBottom.copy(alpha = 0.35f))
-                )
+                Brush.verticalGradient(listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.CardSurface))
             )
         )
         Box(
             modifier = Modifier.matchParentSize().background(
-                Brush.horizontalGradient(
-                    0f to Color.Black.copy(alpha = 0.55f),
-                    0.65f to Color.Transparent,
-                    1f to Color.Transparent
+                Brush.radialGradient(
+                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(
+                        x = if (index % 2 == 0) 900f else 220f,
+                        y = 120f + index * 40f
+                    ),
+                    radius = 760f
                 )
             )
         )
@@ -316,8 +309,7 @@ private fun SkillBand(
                 .offset(x = (-18).dp, y = titleY)
                 .heightIn(min = 32.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color.Black.copy(alpha = 0.25f))
-                .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+                .background(com.example.ui.ds.PaletteB.ElevatedSurface)
                 .padding(horizontal = 13.dp, vertical = 7.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -356,7 +348,6 @@ private fun ToolRow(
                     maxLines = 2
                 )
             }
-            Text(text = "→", style = DaylightButtonText, color = DaylightColors.Ember)
         }
     }
 }

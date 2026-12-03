@@ -761,7 +761,7 @@ private fun FortschrittHero(
             saturation = 0.8f,
             contrast = 1.2f,
             brightness = 0.8f,
-            wash = listOf(0f to Color(0xFF6A3A1E), 1f to Color(0xFFFF9A5C)),
+            wash = listOf(0f to com.example.ui.ds.PaletteB.BorderStroke, 1f to com.example.ui.ds.PaletteB.AccentViolet),
             scrim = listOf(
                 0f to Color(0xFF1A110B).copy(alpha = 0.5f),
                 0.25f to Color(0xFF0A0A0B).copy(alpha = 0.2f),

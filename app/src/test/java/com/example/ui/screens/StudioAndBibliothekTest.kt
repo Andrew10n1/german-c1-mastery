@@ -349,7 +349,7 @@ class StudioAndBibliothekTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Was bleibt, wenn du weiterliest.").assertExists()
-        compose.onNodeWithText("Entdecken öffnen →").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Entdecken öffnen").performSemanticsAction(SemanticsActions.OnClick)
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, exploreOpened)
@@ -379,7 +379,7 @@ class StudioAndBibliothekTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Sammlung gerade nicht verfügbar").assertExists()
-        compose.onNodeWithText("Neu laden →").performClick()
+        compose.onNodeWithText("Neu laden").performClick()
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(1, retried)

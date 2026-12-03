@@ -68,27 +68,27 @@ internal fun ExploreHero(
         com.example.ui.ds.DaylightPhoto(
             imageRes = com.example.ui.ds.DaylightPlaces.berlin,
             focusY = 0.45f,
-            wash = listOf(0f to Color(0xFF1A1613), 1f to Color(0xFF8A4A2A)),
+            wash = listOf(0f to com.example.ui.ds.PaletteB.BgTop, 1f to com.example.ui.ds.PaletteB.BorderStroke),
             scrim = listOf(
-                0f to Color(0xFF121214).copy(alpha = 0.55f),
+                0f to com.example.ui.ds.PaletteB.BgTop.copy(alpha = 0.55f),
                 0.6f to Color(0xFF15110E).copy(alpha = 0.55f),
-                1f to Color(0xFF0B0B0D).copy(alpha = 0.95f)
+                1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.95f)
             ),
             modifier = Modifier.matchParentSize()
         )
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
-                    0f to Color(0xFF121214),
-                    0.6f to Color(0xFF161412),
-                    1f to Color(0xFF0B0B0D)
+                    0f to com.example.ui.ds.PaletteB.BgTop,
+                    0.6f to com.example.ui.ds.PaletteB.BgMid,
+                    1f to com.example.ui.ds.PaletteB.BgBase
                 )
             )
         )
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.radialGradient(
-                    colors = listOf(Color(0xFFFF9A5C).copy(alpha = 0.28f), Color.Transparent),
+                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.28f), Color.Transparent),
                     center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
                     radius = 900f
                 )

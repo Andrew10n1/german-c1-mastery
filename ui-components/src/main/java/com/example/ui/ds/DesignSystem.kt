@@ -252,7 +252,7 @@ fun DsScreenHeader(
             Text(
                 text = kicker.uppercase(),
                 style = DsKickerStyle,
-                color = DaylightColors.Ember
+                color = PaletteB.AccentVioletLight
             )
             Text(
                 text = title,
@@ -347,10 +347,10 @@ fun DsCard(
                 if (LocalFlatCards.current) Modifier else Modifier
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            surfaceColors ?: listOf(Color(0xFF211827), Color(0xFF141018))
+                            surfaceColors ?: listOf(PaletteB.ElevatedSurface, PaletteB.CardSurface)
                         )
                     )
-                    .border(BorderStroke(1.dp, DaylightColors.Ivory.copy(alpha = 0.12f)), shape)
+                    .border(BorderStroke(1.dp, PaletteB.BorderStroke), shape)
             )
             .then(
                 if (onClick != null) Modifier
@@ -526,12 +526,15 @@ fun DsIconChip(
                     Modifier.semantics { this.contentDescription = contentDescription }
                 } else Modifier
             )
-            .size(size)
-            .clip(MaterialTheme.shapes.medium)
-            .background(accent.copy(alpha = if (palette.isDark) 0.16f else 0.10f)),
+            .size(size),
         contentAlignment = Alignment.Center
     ) {
-        ThemeIcon(icon = icon, size = size * 0.52f, tint = accent)
+        // Lane N: no tinted box. A plain, larger glyph; ember for the primary mood.
+        ThemeIcon(
+            icon = icon,
+            size = size * 0.72f,
+            tint = if (mood == DsMood.PRIMARY) PaletteB.AccentVioletLight else accent
+        )
     }
 }
 

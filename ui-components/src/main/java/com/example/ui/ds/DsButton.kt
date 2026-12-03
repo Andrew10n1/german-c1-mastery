@@ -88,6 +88,16 @@ fun DsButton(
             if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
             Text(text, style = DsButtonLabel, color = DaylightColors.Ivory)
         }
+        DsButtonTone.Secondary -> Row(
+            base.clip(shape).background(Color(0xFF26272C))
+                .clickable(role = Role.Button, onClick = onClick)
+                .heightIn(min = 46.dp).padding(horizontal = 22.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
+            Text(text, style = DsButtonLabel, color = DaylightColors.Ivory)
+        }
         DsButtonTone.Chip -> Row(
             base.clip(shape).background(Color.White.copy(alpha = 0.07f))
                 .clickable(role = Role.Button, onClick = onClick)
