@@ -373,6 +373,7 @@ fun CoachHubScreen(
                     DaylightSectionHeader(title = "WANN BIST DU FERTIG?")
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
+                            com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
                             Text(
                                 "Noch zu wenig Tempo-Daten für eine Schätzung.",
                                 style = MaterialTheme.typography.bodySmall, color = palette.textSecondary

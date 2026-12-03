@@ -76,7 +76,7 @@ private fun PlacementResultScreen(
                     )
                     Text(
                         if (r.calibrated) {
-                            "Ausreichend beantwortete Aufgaben für einen ersten Grammatik-Ausgangspunkt."
+                            "Erster Grammatik-Ausgangspunkt."
                         } else {
                             "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
                         },
@@ -86,6 +86,10 @@ private fun PlacementResultScreen(
                 }
 
                 DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
+                com.example.ui.ds.DaylightRadar(
+                    values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
+                    accent = palette.primaryAccent
+                )
                 r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                         Row(
@@ -122,7 +126,7 @@ private fun PlacementResultScreen(
                 }
 
                 Text(
-                    "Hören, Lesen, Schreiben und Sprechen werden durch diese Kurzeinstufung nicht bewertet.",
+                    "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
                     color = palette.textSecondary
                 )

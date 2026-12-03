@@ -145,3 +145,51 @@ fun DaylightSplitBar(
         }
     }
 }
+
+/**
+ * Lane N: radar for a handful of 0..1 values (for example the six grammar areas).
+ * Ivory web, ember filled shape, no labels: the list below the radar names the axes.
+ */
+@Composable
+fun DaylightRadar(
+    values: List<Float>,
+    modifier: Modifier = Modifier,
+    line: Color = DaylightColors.Ivory.copy(alpha = 0.28f),
+    accent: Color = DaylightColors.Ember,
+) {
+    if (values.size < 3) return
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(180.dp)
+            .clearAndSetSemantics { }
+    ) {
+        val n = values.size
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        val r = minOf(size.width, size.height) / 2f - 10.dp.toPx()
+        fun point(i: Int, f: Float): Offset {
+            val a = (-Math.PI / 2.0 + 2.0 * Math.PI * i / n).toFloat()
+            return Offset(cx + r * f * kotlin.math.cos(a), cy + r * f * kotlin.math.sin(a))
+        }
+        for (ring in listOf(0.33f, 0.66f, 1f)) {
+            val web = Path()
+            for (i in 0 until n) {
+                val p = point(i, ring)
+                if (i == 0) web.moveTo(p.x, p.y) else web.lineTo(p.x, p.y)
+            }
+            web.close()
+            drawPath(web, line, style = Stroke(width = 1.dp.toPx()))
+        }
+        for (i in 0 until n) drawLine(line, Offset(cx, cy), point(i, 1f), strokeWidth = 1.dp.toPx())
+        val shape = Path()
+        for (i in 0 until n) {
+            val p = point(i, values[i].coerceIn(0.04f, 1f))
+            if (i == 0) shape.moveTo(p.x, p.y) else shape.lineTo(p.x, p.y)
+        }
+        shape.close()
+        drawPath(shape, accent.copy(alpha = 0.22f))
+        drawPath(shape, accent, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
+        for (i in 0 until n) drawCircle(accent, radius = 3.5.dp.toPx(), center = point(i, values[i].coerceIn(0.04f, 1f)))
+    }
+}

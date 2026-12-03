@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DaylightEmptyVisual
+import com.example.ui.ds.DaylightRadar
 import com.example.ui.ds.DaylightSplitBar
 import com.example.ui.ds.EmptyVisualKind
 import com.example.ui.theme.GermanC1Theme
@@ -39,6 +40,7 @@ class LaneNShotTest : ScreenCoverageBase() {
                     DaylightEmptyVisual(EmptyVisualKind.EAR)
                     DaylightEmptyVisual(EmptyVisualKind.CURVE)
                     DaylightSplitBar(listOf(70f, 40f, 80f, 15f))
+                    DaylightRadar(listOf(0.8f, 0.45f, 0.6f, 0.25f, 0.7f, 0.5f))
                 }
             }
         }
