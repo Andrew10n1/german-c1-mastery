@@ -96,7 +96,9 @@ fun FirstRunSetup(
     onOpenPlacement: () -> Unit,
     onFinish: () -> Unit,
     modifier: Modifier = Modifier,
-    today: LocalDate = LocalDate.now()
+    today: LocalDate = LocalDate.now(),
+    /** False when a parent flow already draws the progress line. */
+    showProgress: Boolean = true
 ) {
     val b = PaletteB
     val haptic = LocalHapticFeedback.current
@@ -173,7 +175,7 @@ fun FirstRunSetup(
                 }
             )
         }
-        SetupLight(step = step + 1, count = last + 2, modifier = Modifier.align(Alignment.TopCenter))
+        if (showProgress) SetupLight(step = step + 1, count = last + 2, modifier = Modifier.align(Alignment.TopCenter))
     }
 }
 

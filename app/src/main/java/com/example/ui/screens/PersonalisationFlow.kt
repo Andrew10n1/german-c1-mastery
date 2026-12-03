@@ -84,7 +84,6 @@ import kotlin.math.roundToInt
  */
 data class DayLine(val time: String, val text: String, val kind: String)
 
-private const val STAGE_COUNT = 4
 
 /** "Ich arbeite in X, lese gern über Y und möchte Z klingen." Parts that are empty drop out. */
 fun personalSentence(fields: List<String>, interests: List<String>, style: String?): String? {
@@ -122,9 +121,13 @@ fun PersonalisationFlow(
     /** One-sentence result for the reveal, see [personalSentence]; null hides it. */
     sentence: String? = null,
     /** Quiet "Später" top right during opening, dial and mix; null hides it. */
-    onSkip: (() -> Unit)? = null
+    onSkip: (() -> Unit)? = null,
+    /** First-run setup shown between mix and reveal (3 Dec 2026, lane I); null skips it. */
+    setupContent: (@Composable (onDone: () -> Unit) -> Unit)? = null
 ) {
     val b = PaletteB
+    val revealStage = if (setupContent != null) 4 else 3
+    val stageCount = revealStage + 1
     var stage by rememberSaveable { mutableIntStateOf(0) }
     val chosen = options.filter { it.id in selected }
     val roomPhoto = chosen.firstOrNull()?.photo ?: openingPhoto
@@ -149,10 +152,11 @@ fun PersonalisationFlow(
                     soundEnabled = soundEnabled
                 )
                 2 -> MixLight(chosen, weights, onWeight, onNext = { stage = 3 })
+                3 -> if (setupContent != null) setupContent { stage = 4 } else FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
                 else -> FlowReveal(roomPhoto, chosen.map { it.label }, dayLines, sentence, onFinish)
             }
         }
-        if (onSkip != null && stage < 3) {
+        if (onSkip != null && stage < revealStage) {
             Text(
                 "SPÄTER", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f),
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 12.dp)
@@ -165,7 +169,7 @@ fun PersonalisationFlow(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            repeat(STAGE_COUNT) { i ->
+            repeat(stageCount) { i ->
                 Box(
                     Modifier
                         .weight(1f)

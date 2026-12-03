@@ -121,4 +121,56 @@ class ObjektivShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("flow_reveal").assertExists()
         shot("flow_4_reveal")
     }
+
+    // 3 Dec 2026 (Instinct, lane I): first-run setup between mix and reveal.
+    @Test
+    fun flowWithSetupSteps() {
+        compose.setContent {
+            GermanC1Theme {
+                var sel by remember { mutableStateOf(setOf("ENGINEERING_AUTOMOTIVE", "IT_SOFTWARE", "MEDICINE")) }
+                var goal by remember { mutableStateOf(20) }
+                var hour by remember { mutableStateOf(19) }
+                var scale by remember { mutableStateOf(1f) }
+                var tick by remember { mutableStateOf(false) }
+                PersonalisationFlow(
+                    options = options,
+                    selected = sel,
+                    weights = emptyMap(),
+                    onToggle = { id -> sel = if (id in sel) sel - id else sel + id },
+                    onWeight = { _, _ -> },
+                    dayLines = listOf(DayLine("08:10", "Lies: Neuer Takt", "Lesen")),
+                    onFinish = {},
+                    sentence = personalSentence(listOf("IT", "Medizin"), emptyList(), null),
+                    setupContent = { done ->
+                        FirstRunSetup(
+                            roomPhoto = options.first().photo, fieldWord = "IT",
+                            examEpochDay = null, onExamEpochDay = {},
+                            goalMinutes = goal, onGoalMinutes = { goal = it },
+                            remindersEnabled = true, reminderHour = hour,
+                            onReminder = { _, h -> hour = h },
+                            textScale = scale, onTextScale = { scale = it },
+                            tickSound = tick, onTickSound = { tick = it },
+                            onOpenPlacement = {}, onFinish = done, showProgress = false
+                        )
+                    }
+                )
+            }
+        }
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("flow_start").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("objektiv_done").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("mix_next").performClick()
+        compose.mainClock.advanceTimeBy(2500)
+        compose.onNodeWithTag("setup_ziel").assertExists()
+        shot("setup_1_ziel")
+        compose.onNodeWithTag("setup_ziel_next").performClick()
+        compose.mainClock.advanceTimeBy(2500)
+        shot("setup_2_zeit")
+        compose.onNodeWithTag("setup_zeit_next").performClick()
+        compose.mainClock.advanceTimeBy(2500)
+        shot("setup_3_start")
+        compose.onNodeWithTag("setup_start_test").assertExists()
+    }
 }

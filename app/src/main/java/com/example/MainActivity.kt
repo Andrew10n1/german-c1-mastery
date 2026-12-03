@@ -227,7 +227,8 @@ fun GermanC1AppRoot(
         com.example.ui.screens.PersonalisationRoute(
             viewModel = viewModel,
             onFinish = finishPersonalisation,
-            onSkip = finishPersonalisation
+            onSkip = finishPersonalisation,
+            withSetup = true
         )
         return
     }
