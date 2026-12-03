@@ -20,4 +20,12 @@ class SessionStepTitlesTest {
             assertFalse(t.contains("Kollokation"))
         }
     }
+    @Test fun repeatedTitlesGetPartNumbers() {
+        val out = SessionStepTitles.friendlyAll(listOf(
+            DailyBeatType.SPONTANEOUS_SPEAKING to "x",
+            DailyBeatType.SRS_VOCAB_BURST to "y",
+            DailyBeatType.SPONTANEOUS_SPEAKING to "z"
+        ))
+        assertEquals(listOf("Frei sprechen · Teil 1", "Wörter festigen", "Frei sprechen · Teil 2"), out)
+    }
 }

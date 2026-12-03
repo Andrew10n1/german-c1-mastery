@@ -188,7 +188,7 @@ fun VisualLessonDeck(
                 "${module.title.uppercase()} · KARTE ${step.slide + 1}/${slides.size}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.textSecondary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )

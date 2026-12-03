@@ -26,6 +26,20 @@ object SessionStepTitles {
         return if (topic == null) label else "$label: $topic"
     }
 
+    /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
+    fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {
+        val base = items.map { friendly(it.first, it.second) }
+        val total = base.groupingBy { it }.eachCount()
+        val seen = HashMap<String, Int>()
+        return base.map { t ->
+            if ((total[t] ?: 0) < 2) t else {
+                val n = (seen[t] ?: 0) + 1
+                seen[t] = n
+                "$t · Teil $n"
+            }
+        }
+    }
+
     internal fun topicOf(engineTitle: String): String? {
         val idx = engineTitle.indexOf(':')
         if (idx < 0) return null
