@@ -1738,7 +1738,7 @@ internal fun ArticleContextDrawer(
                         DsGhostAction(
                             text = "Schließen",
                             onClick = onClose,
-                            modifier = Modifier.heightIn(min = 48.dp),
+                            modifier = Modifier.width(112.dp).heightIn(min = 48.dp),
                             testTag = "article_context_close_btn"
                         )
                     }
