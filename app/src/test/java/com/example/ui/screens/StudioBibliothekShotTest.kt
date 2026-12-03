@@ -74,7 +74,10 @@ class StudioBibliothekShotTest : BeatShotTestBase() {
                 }
             }
         }
-        compose.onNodeWithText("Szene beginnen").assertExists()
+        // Updated (3 Dec 2026, Instinct, lane I): Studio's redesign has skill bands with
+        // testTags; the old "Szene beginnen" CTA no longer exists. Assert a stable band.
+        compose.waitForIdle()
+        compose.onNodeWithTag("studio_start_speaking").assertExists()
         shot("studio_phone")
     }
 
@@ -208,6 +211,8 @@ class StudioBibliothekShotTest : BeatShotTestBase() {
                 }
             }
         }
+        // produceState loads the library asynchronously; pump before asserting (3 Dec 2026, Instinct).
+        compose.waitForIdle()
         compose.onNodeWithTag("passage_card_lesesaal-passage-1").assertExists()
         shot("lesesaal_phone")
     }
