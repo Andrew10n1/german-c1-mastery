@@ -102,6 +102,8 @@ fun SpeakHomeScreen(
     onGenerateDiscussionTopic: () -> Unit = {},
     onGenerateSimulationTurn: (String, String, String, Int, String) -> Unit = { _, _, _, _, _ -> },
     speakingScenarios: List<GoetheSpeakingScenario> = emptyList(),
+    // Lane M (3 Dec 2026, Instinct): personas picked for the learner's field mix, shown first.
+    fieldPersonas: List<com.example.audio.FieldPersona> = emptyList(),
     mediationScenarios: List<MediationScenarioItem> = emptyList(),
     onPronunciationResult: (String, Int) -> Unit = { _, _ -> },
     onWordFeedback: (List<com.example.audio.PhonemeWordFeedback>) -> Unit = {},
@@ -211,14 +213,21 @@ fun SpeakHomeScreen(
                 )
             }
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
+        // Lane M (3 Dec 2026, Instinct): with a field profile the first field persona is the default pick.
+        LaunchedEffect(fieldPersonas) {
+            if (voiceController.activeFieldPersona == null) fieldPersonas.firstOrNull()?.let { voiceController.selectFieldPersona(it) }
+        }
+        PersonaChipFlow {
+            fieldPersonas.forEach { fp ->
+                com.example.ui.ds.DsChip(
+                    text = fp.badgeDe,
+                    selected = voiceController.activeFieldPersona?.id == fp.id,
+                    onClick = { voiceController.selectFieldPersona(fp) },
+                    tag = "live_field_persona_${fp.id}"
+                )
+            }
             LiveRoleplayPersona.entries.forEach { persona ->
-                val on = persona == voiceController.activePersona
+                val on = voiceController.activeFieldPersona == null && persona == voiceController.activePersona
                 com.example.ui.ds.DsChip(
                     text = persona.badgeDe,
                     selected = on,

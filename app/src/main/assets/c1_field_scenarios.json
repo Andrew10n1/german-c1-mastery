@@ -32,7 +32,7 @@
     {
       "id": "fs_auto_02",
       "scenarioFamilyId": "fam_auto_lieferanten",
-      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil eskalationsfrei ansprechen",
+      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil sachlich ansprechen",
       "skill": "ENGINEERING_COMMUNICATION",
       "subskill": "Verbindlichkeit einfordern, ohne die Zusammenarbeit zu beschädigen",
       "context": "ENGINEERING_AUTOMOTIVE",
@@ -669,7 +669,7 @@
     {
       "id": "fs_med_06",
       "scenarioFamilyId": "fam_med_beschwerde",
-      "title": "Beschwerdegespräch: Wartezeit im Notaufnahme-Bereich deeskalieren",
+      "title": "Beschwerdegespräch: Ärger über die Wartezeit in der Notaufnahme deeskalieren",
       "skill": "MEDICAL_COMMUNICATION",
       "subskill": "Beschwerde anhören, Triage erklären, Vertrauen zurückgewinnen",
       "context": "MEDICINE",
@@ -781,7 +781,7 @@
     {
       "id": "fs_law_05",
       "scenarioFamilyId": "fam_law_mandant",
-      "title": "Mandantengespräch: Kostenunmut über die Rechnung deeskalieren",
+      "title": "Mandantengespräch: Ärger über die Rechnung deeskalieren",
       "skill": "LEGAL_COMMUNICATION",
       "subskill": "Abrechnung transparent erklären und Vertrauen erhalten",
       "context": "LAW",
@@ -1121,7 +1121,7 @@
     {
       "id": "fs_auto_02",
       "scenarioFamilyId": "fam_auto_lieferanten",
-      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil eskalationsfrei ansprechen",
+      "title": "Zulieferergespräch: Verzug bei einem Sicherheitsbauteil sachlich ansprechen",
       "skill": "ENGINEERING_COMMUNICATION",
       "subskill": "Verbindlichkeit einfordern, ohne die Zusammenarbeit zu beschädigen",
       "context": "ENGINEERING_AUTOMOTIVE",
@@ -1758,7 +1758,7 @@
     {
       "id": "fs_med_06",
       "scenarioFamilyId": "fam_med_beschwerde",
-      "title": "Beschwerdegespräch: Wartezeit im Notaufnahme-Bereich deeskalieren",
+      "title": "Beschwerdegespräch: Ärger über die Wartezeit in der Notaufnahme deeskalieren",
       "skill": "MEDICAL_COMMUNICATION",
       "subskill": "Beschwerde anhören, Triage erklären, Vertrauen zurückgewinnen",
       "context": "MEDICINE",
@@ -1870,7 +1870,7 @@
     {
       "id": "fs_law_05",
       "scenarioFamilyId": "fam_law_mandant",
-      "title": "Mandantengespräch: Kostenunmut über die Rechnung deeskalieren",
+      "title": "Mandantengespräch: Ärger über die Rechnung deeskalieren",
       "skill": "LEGAL_COMMUNICATION",
       "subskill": "Abrechnung transparent erklären und Vertrauen erhalten",
       "context": "LAW",

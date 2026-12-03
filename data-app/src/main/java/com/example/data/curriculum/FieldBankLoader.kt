@@ -84,4 +84,19 @@ object FieldBankLoader {
     /** Several items best first, for lists (Sprechen prompt pool, Prüfung task contexts). */
     fun pickMany(items: List<FieldBankItem>, profile: PersonalisationProfile, limit: Int): List<FieldBankItem> =
         profile.pick(items, limit = limit, requireMatch = true) { it.tags }
+
+    /** Up to [limit] distinct items, one slot after another, so every selected field shows up (Sprechen personas). */
+    fun pickDistinct(items: List<FieldBankItem>, profile: PersonalisationProfile, limit: Int): List<FieldBankItem> {
+        val out = linkedMapOf<String, FieldBankItem>()
+        var i = 0
+        while (out.size < limit && i < limit * 4) {
+            FieldBankLoader.pickForSlot(items, profile, i)?.let { out.putIfAbsent(it.id, it) }
+            i++
+        }
+        return out.values.toList()
+    }
+
+    /** The scene for one day: the day's epoch number is the slot, so days rotate through the selected fields. */
+    fun dailyPick(items: List<FieldBankItem>, profile: PersonalisationProfile, epochDay: Long): FieldBankItem? =
+        pickForSlot(items, profile, Math.floorMod(epochDay, 100000L).toInt())
 }
