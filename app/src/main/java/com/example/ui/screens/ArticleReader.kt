@@ -684,7 +684,9 @@ fun ArticleReaderOverlay(
     onOpenOriginal: (String) -> Unit,
     /** Optional host-supplied article reload. Never rendered as a dead button. */
     onRetry: (() -> Unit)? = null,
-    onOpenSourceStory: ((String) -> Unit)? = null
+    onOpenSourceStory: ((String) -> Unit)? = null,
+    /** Render-only: forces paper mode with this palette (used by screenshot tests to compare paper variants). */
+    paperPaletteOverride: com.example.ui.theme.VibePalette? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
     // Paper mode (29 Nov 2026): light reading for the article only — the
@@ -716,7 +718,7 @@ fun ArticleReaderOverlay(
     // the dark stage palette otherwise. The Surface below also provides it
     // as LocalVibePalette, so the drawer, masthead, word sheet and pills —
     // which read the local, not this variable — follow it too.
-    val palette = if (paperMode) paperVibePalette() else daylightNightPalette(LocalVibePalette.current)
+    val palette = if (paperMode || paperPaletteOverride != null) (paperPaletteOverride ?: paperVibePalette()) else daylightNightPalette(LocalVibePalette.current)
     val accent = palette.accentFor(DsMood.PRIMARY)
     val readyState = state as? ArticleReaderUiState.Ready
     val articleKicker = readyState?.let { ready ->
@@ -1227,7 +1229,7 @@ fun ArticleReaderOverlay(
                 onNotesChange = { notes = it },
                 immersive = immersive,
                 onToggleImmersive = { immersive = !immersive },
-                paperMode = paperMode,
+                paperMode = paperMode || paperPaletteOverride != null,
                 onTogglePaperMode = { paperMode = !paperMode },
                 sentenceTranslationState = sentenceTranslationState,
                 onTranslateSentence = onTranslateSentence,
