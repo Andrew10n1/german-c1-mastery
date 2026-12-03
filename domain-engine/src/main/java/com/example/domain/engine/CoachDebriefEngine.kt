@@ -131,14 +131,14 @@ object CoachDebriefEngine {
             val base = "Zum Wiederholen: ${it.take(3).joinToString(", ")}."
             val alternatives = pickedError?.c1AlternativesDe?.takeIf { a -> a.isNotEmpty() }
             if (alternatives != null && pickedFieldLabel != null) {
-                base + " C1-Alternativen aus ${pickedFieldLabel}: " + alternatives.take(3).joinToString(", ") + "."
+                base + " C1-Alternativen aus ${pickedFieldLabel}: " + alternatives.take(2).joinToString(", ") + "."
             } else {
                 base
             }
         } ?: pickedError?.takeIf {
             it.c1AlternativesDe.isNotEmpty() && pickedFieldLabel != null
         }?.let {
-            "C1-Alternativen aus ${pickedFieldLabel}: " + it.c1AlternativesDe.take(3).joinToString(", ") + "."
+            "C1-Alternativen aus ${pickedFieldLabel}: " + it.c1AlternativesDe.take(2).joinToString(", ") + "."
         }
 
         // Build the visible plan only from repeated/cross-session evidence.

@@ -131,27 +131,6 @@ class CoachDebriefPersonalisationTest {
         assertEquals(neutral.nextSessionSummaryDe, explicitEmpty.nextSessionSummaryDe)
     }
 
-    @Test fun `bank parser reads the Lane O envelope and field key`() {
-        val envelope = """
-            {"version": 1, "provenance": "lane-o",
-             "errorFeedback": [{"id": "fe_auto_01", "field": "ENGINEERING_AUTOMOTIVE",
-               "typicalErrorDe": "wegen dem Motor", "correctedDe": "wegen des Motors",
-               "explanationDe": "Genitiv.", "c1AlternativesDe": ["aufgrund des Motors"],
-               "tags": ["ENGINEERING_AUTOMOTIVE", "Technologie"]}]}
-        """.trimIndent()
-        val parsed = FieldErrorFeedback.fromJsonArray(envelope)
-        assertEquals(1, parsed.size)
-        assertEquals("ENGINEERING_AUTOMOTIVE", parsed[0].fieldId)
-        assertTrue("ENGINEERING_AUTOMOTIVE" in parsed[0].tags)
-        val scenariosEnvelope = """
-            {"version": 1, "scenarios": [{"id": "fs_auto_01", "title": "Abstimmungsrunde",
-              "skill": "ENGINEERING_COMMUNICATION", "context": "ENGINEERING_AUTOMOTIVE",
-              "tags": ["ENGINEERING_AUTOMOTIVE"]}]}
-        """.trimIndent()
-        val scenarios = FieldScenario.fromJsonArray(scenariosEnvelope)
-        assertEquals("Abstimmungsrunde", scenarios[0].title)
-    }
-
     @Test fun `informell register picks the informell explanation`() {
         val informellProfile = PersonalisationProfile(
             fields = mapOf("ENGINEERING_AUTOMOTIVE" to 100),

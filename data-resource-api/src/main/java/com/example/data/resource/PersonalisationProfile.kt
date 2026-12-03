@@ -184,37 +184,6 @@ data class FieldErrorFeedback(
         } else {
             explanationDe
         }
-
-    companion object {
-        fun fromJsonArray(json: String): List<FieldErrorFeedback> {
-            // Lane O bank envelope: {"version":..., "provenance":..., "errorFeedback":[...]};
-            // a bare array is accepted too.
-            val arr = runCatching { org.json.JSONObject(json).optJSONArray("errorFeedback") }.getOrNull()
-                ?: org.json.JSONArray(json)
-            return (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
-                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
-                    ?: emptyList()
-                val field = o.optString("field").ifBlank { o.optString("fieldId") }
-                FieldErrorFeedback(
-                    id = o.optString("id"),
-                    fieldId = field,
-                    pillarId = o.optString("pillarId"),
-                    archetypeId = o.optString("archetypeId"),
-                    skillDomain = o.optString("skillDomain"),
-                    contextSnippet = o.optString("contextSnippet"),
-                    situationDe = o.optString("situationDe"),
-                    typicalErrorDe = o.optString("typicalErrorDe"),
-                    correctedDe = o.optString("correctedDe"),
-                    explanationDe = o.optString("explanationDe"),
-                    explanationDeInformell = o.optString("explanationDeInformell"),
-                    c1AlternativesDe = o.optJSONArray("c1AlternativesDe")
-                        ?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
-                    tags = (tags + field).filter { it.isNotBlank() }.toSet()
-                )
-            }.filter { it.id.isNotBlank() }
-        }
-    }
 }
 
 /** One field-specific scenario entry (c1_field_scenarios.json, year-pack shape + tags). */
@@ -227,29 +196,4 @@ data class FieldScenario(
     val subRegister: String = "",
     val difficulty: String = "",
     val tags: Set<String> = emptySet()
-) {
-    companion object {
-        fun fromJsonArray(json: String): List<FieldScenario> {
-            // Lane O bank envelope: {"version":..., "provenance":..., "scenarios":[...]};
-            // a bare array is accepted too.
-            val arr = runCatching { org.json.JSONObject(json).optJSONArray("scenarios") }.getOrNull()
-                ?: org.json.JSONArray(json)
-            return (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
-                val tags = o.optJSONArray("tags")?.let { t -> (0 until t.length()).map { t.getString(it) } }
-                    ?: emptyList()
-                FieldScenario(
-                    id = o.optString("id"),
-                    scenarioFamilyId = o.optString("scenarioFamilyId"),
-                    title = o.optString("title"),
-                    skill = o.optString("skill"),
-                    context = o.optString("context"),
-                    subRegister = o.optString("subRegister"),
-                    difficulty = o.optString("difficulty"),
-                    tags = (tags + o.optString("context") + o.optString("subRegister"))
-                        .filter { it.isNotBlank() }.toSet()
-                )
-            }.filter { it.id.isNotBlank() }
-        }
-    }
-}
+)

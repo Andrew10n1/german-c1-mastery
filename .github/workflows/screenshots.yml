@@ -39,7 +39,7 @@ jobs:
           - shard: lane-a
             # Audit P5 (3 Dec 2026, Instinct, lane I): StudioBibliothekShotTest wrote
             # studio/bibliothek PNGs no shard ever ran; lesesaal_phone joins them here.
-            tests: "com.example.ui.screens.LaneAShotTest com.example.ui.screens.LaneADebriefTallShotTest com.example.ui.screens.StudioBibliothekShotTest com.example.ui.screens.ObjektivShotTest"
+            tests: "com.example.ui.screens.LaneAShotTest com.example.ui.screens.LaneADebriefTallShotTest com.example.ui.screens.LaneAFieldDebriefShotTest com.example.ui.screens.StudioBibliothekShotTest com.example.ui.screens.ObjektivShotTest"
           - shard: lane-m
             tests: "com.example.ui.screens.FlashcardShotTest com.example.ui.screens.PersonalisationShotTest"
           - shard: lane-j
