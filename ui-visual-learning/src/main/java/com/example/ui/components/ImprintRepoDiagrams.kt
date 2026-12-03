@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -286,21 +287,11 @@ private fun ClauseSnapActionRow(
                     text = "Reset", onClick = onReset,
                     tone = com.example.ui.ds.DsButtonTone.Chip
                 )
-                Button(
-                    onClick = onCheck,
-                    enabled = checkEnabled,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = com.example.ui.ds.DaylightColors.Ember,
-                        contentColor = com.example.ui.ds.DaylightColors.Charcoal,
-                        disabledContainerColor = palette.textPrimary.copy(alpha = 0.14f),
-                        disabledContentColor = palette.textPrimary.copy(alpha = 0.55f)
-                    ),
-                    shape = RoundedCornerShape(24.dp),
-                    modifier = Modifier.heightIn(min = 46.dp),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 28.dp, vertical = 12.dp)
-                ) {
-                    Text("Prüfen", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                com.example.ui.ds.DsButton(
+                    text = "Prüfen",
+                    onClick = { if (checkEnabled) onCheck() },
+                    modifier = Modifier.alpha(if (checkEnabled) 1f else 0.38f)
+                )
             }
 }
 

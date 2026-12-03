@@ -291,7 +291,7 @@ private fun SeeStage(
             highlightIndex = 1,
             accent = com.example.ui.ds.DaylightColors.Ember,
             ink = com.example.ui.ds.DaylightColors.Ivory,
-            height = 300.dp
+            height = 230.dp
         )
         Text(
             slide.highlightRule,
