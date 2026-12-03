@@ -745,6 +745,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
             .padding(DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
+        com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
         Text(
             text = "Was bleibt, wenn du weiterliest.",
             style = daylightSerif(30.sp, italic = true),

@@ -64,6 +64,7 @@ fun DiktatScreen(
     ) {
         if (reference.isBlank()) {
             DaylightCard {
+                com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.EAR)
                 Text(
                     text = "Noch kein Satz verfügbar.",
                     style = MaterialTheme.typography.titleMedium,

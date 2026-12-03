@@ -1,0 +1,147 @@
+package com.example.ui.ds
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
+
+/** What an empty state is waiting for; picks the drawing. */
+enum class EmptyVisualKind { WORDS, EAR, CURVE }
+
+/**
+ * Lane N (3 Dec 2026, Instinct): small drawn picture for empty states, so the screen
+ * shows what will appear instead of explaining it. Ivory line work with one ember
+ * accent, so it follows the dark Sonare tokens. Decorative: hidden from accessibility.
+ */
+@Composable
+fun DaylightEmptyVisual(
+    kind: EmptyVisualKind,
+    modifier: Modifier = Modifier,
+    line: Color = DaylightColors.Ivory.copy(alpha = 0.38f),
+    accent: Color = DaylightColors.Ember,
+) {
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(92.dp)
+            .clearAndSetSemantics { }
+    ) {
+        val w = size.width
+        val h = size.height
+        val stroke = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
+        when (kind) {
+            EmptyVisualKind.WORDS -> {
+                // Three fanned word cards; the front one carries an ember underline.
+                val cw = w.coerceAtMost(220.dp.toPx()) * 0.5f
+                val ch = h * 0.7f
+                val left = (w - cw) / 2f
+                val top = (h - ch) / 2f
+                for (i in 2 downTo 0) {
+                    val dx = (i - 0) * 14.dp.toPx()
+                    val dy = -(i) * 6.dp.toPx()
+                    drawRoundRect(
+                        color = if (i == 0) accent.copy(alpha = 0.10f) else Color.Transparent,
+                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
+                        size = Size(cw, ch),
+                        cornerRadius = CornerRadius(10.dp.toPx()),
+                    )
+                    drawRoundRect(
+                        color = line.copy(alpha = line.alpha * (1f - i * 0.28f)),
+                        topLeft = Offset(left + dx - 14.dp.toPx(), top + dy + 6.dp.toPx()),
+                        size = Size(cw, ch),
+                        cornerRadius = CornerRadius(10.dp.toPx()),
+                        style = stroke,
+                    )
+                }
+                val ux = left - 14.dp.toPx() + cw * 0.18f
+                val uy = top + 6.dp.toPx() + ch * 0.62f
+                drawLine(accent, Offset(ux, uy), Offset(ux + cw * 0.5f, uy), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+                drawLine(line, Offset(ux, uy - ch * 0.22f), Offset(ux + cw * 0.3f, uy - ch * 0.22f), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
+            }
+            EmptyVisualKind.EAR -> {
+                // A waveform: ivory bars with an ember peak.
+                val bars = 21
+                val gap = w / (bars + 1)
+                for (i in 0 until bars) {
+                    val t = i / (bars - 1f)
+                    val env = (1f - kotlin.math.abs(t - 0.5f) * 1.7f).coerceAtLeast(0.12f)
+                    val amp = h * 0.42f * env * (0.55f + 0.45f * kotlin.math.sin(i * 1.7f).let { kotlin.math.abs(it) })
+                    val x = gap * (i + 1)
+                    drawLine(
+                        color = if (i == bars / 2) accent else line,
+                        start = Offset(x, h / 2f - amp),
+                        end = Offset(x, h / 2f + amp),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = StrokeCap.Round,
+                    )
+                }
+            }
+            EmptyVisualKind.CURVE -> {
+                // A dashed rising curve that ends in an ember dot: the line that will fill in.
+                val path = Path().apply {
+                    moveTo(w * 0.08f, h * 0.82f)
+                    cubicTo(w * 0.35f, h * 0.80f, w * 0.55f, h * 0.55f, w * 0.92f, h * 0.16f)
+                }
+                drawPath(
+                    path = path,
+                    color = line,
+                    style = Stroke(
+                        width = 2.dp.toPx(),
+                        cap = StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(10.dp.toPx(), 8.dp.toPx())),
+                    ),
+                )
+                drawLine(line.copy(alpha = line.alpha * 0.6f), Offset(w * 0.04f, h * 0.92f), Offset(w * 0.96f, h * 0.92f), strokeWidth = 1.dp.toPx())
+                drawCircle(accent, radius = 5.dp.toPx(), center = Offset(w * 0.92f, h * 0.16f))
+            }
+        }
+    }
+}
+
+/**
+ * Lane N: one proportional bar for a split of time or effort. [weights] are relative;
+ * segments take ember at stepped opacity (no extra hues) with a thin gap between them.
+ */
+@Composable
+fun DaylightSplitBar(
+    weights: List<Float>,
+    modifier: Modifier = Modifier,
+    accent: Color = DaylightColors.Ember,
+) {
+    val total = weights.sum().takeIf { it > 0f } ?: return
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(10.dp)
+            .clip(RoundedCornerShape(5.dp))
+            .clearAndSetSemantics { },
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        weights.forEachIndexed { i, wgt ->
+            val alpha = 1f - (i.toFloat() / weights.size.coerceAtLeast(1)) * 0.6f
+            Box(
+                modifier = Modifier
+                    .weight(wgt / total)
+                    .height(10.dp)
+                    .background(accent.copy(alpha = alpha))
+            )
+        }
+    }
+}

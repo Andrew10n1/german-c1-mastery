@@ -246,10 +246,9 @@ private fun ExamIntro(
                 style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                 color = palette.textPrimary
             )
-            Text(
-                "Zeitgeführte C1-Modellprüfung, alle vier Fertigkeiten, danach transparente Auswertung.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                color = palette.textSecondary
+            com.example.ui.ds.DaylightSplitBar(
+                weights = paper.sections.map { it.kind.budgetMinutes.toFloat() },
+                accent = palette.primaryAccent
             )
 
             Column(
