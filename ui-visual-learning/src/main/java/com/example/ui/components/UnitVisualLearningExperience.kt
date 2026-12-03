@@ -1,7 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -112,17 +114,15 @@ fun UnitVisualLearningExperience(
                 } else {
                     val safeIndex = stepIndex.coerceIn(0, steps.lastIndex)
                     val step = steps[safeIndex]
-                    androidx.compose.runtime.CompositionLocalProvider(LocalVibePalette provides ivory) {
-                        ConceptVisual(
-                            diagramType = deck.diagramType,
-                            modelTitle = step.title,
-                            visualHook = step.caption,
-                            nodes = step.nodes,
-                            highlightIndex = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex },
-                            motionSpec = deck.motionSpec,
-                            accent = com.example.ui.ds.DaylightColors.Ember
-                        )
-                    }
+                    val hi = deck.motionSpec.highlightSequence.getOrElse(safeIndex) { step.highlightIndex }
+                    ConceptStage(
+                        deck = deck,
+                        step = step,
+                        highlightIndex = hi,
+                        position = safeIndex,
+                        total = steps.size,
+                        ivory = ivory
+                    )
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { stepIndex = safeIndex - 1; onPageChanged() },
@@ -330,6 +330,52 @@ private fun ContextComparison(
                     Text("Passende Variante anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+        }
+    }
+}
+
+/**
+ * One idea per screen (Lane J, 3 Dec 2026 Berlin, Instinct): a big drawn diagram with the focused part
+ * lit, one focus word and one caption line. No text rows.
+ */
+@Composable
+private fun ConceptStage(
+    deck: UnitVisualDeck,
+    step: com.example.domain.model.VisualStepCard,
+    highlightIndex: Int,
+    position: Int,
+    total: Int,
+    ivory: com.example.ui.theme.VibePalette
+) {
+    val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("concept_stage"),
+        shape = RoundedCornerShape(ivory.visualStyle.cardRadiusDp.dp),
+        color = ivory.cardSurface,
+        border = BorderStroke(1.dp, ivory.borderStroke)
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(total) { i ->
+                    androidx.compose.foundation.layout.Box(
+                        Modifier.size(if (i == position) 22.dp else 8.dp, 8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(if (i == position) com.example.ui.ds.DaylightColors.Ember else ivory.textSecondary.copy(alpha = 0.3f))
+                    )
+                }
+            }
+            ConceptDrawing(
+                diagramType = deck.diagramType,
+                nodeCount = step.nodes.size.coerceAtLeast(2),
+                highlightIndex = highlightIndex,
+                accent = com.example.ui.ds.DaylightColors.Ember,
+                ink = ivory.textPrimary,
+                height = 280.dp
+            )
+            if (focus.isNotBlank()) {
+                Text(focus, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            Text(step.caption, style = MaterialTheme.typography.bodyLarge, color = ivory.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
