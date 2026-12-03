@@ -41,7 +41,7 @@ jobs:
             # studio/bibliothek PNGs no shard ever ran; lesesaal_phone joins them here.
             tests: "com.example.ui.screens.LaneAShotTest com.example.ui.screens.LaneADebriefTallShotTest com.example.ui.screens.StudioBibliothekShotTest"
           - shard: lane-m
-            tests: "com.example.ui.screens.FlashcardShotTest"
+            tests: "com.example.ui.screens.FlashcardShotTest com.example.ui.screens.PersonalisationShotTest"
           - shard: lane-j
             tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest"
           - shard: lane-n
