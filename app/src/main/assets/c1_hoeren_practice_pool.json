@@ -1,0 +1,976 @@
+{
+ "id": "c1_hoeren_practice_pool",
+ "format": "Multiple Choice a/b/c, Übungsitems zu den 9 Lane-S-Passagen (Goethe C1 Hören Aufgabe 2 Stil)",
+ "labels": {
+  "items": "Fragen und Optionen geschrieben von Instinct, nicht von Menschen geprüft",
+  "audio": "Audio geprüft per Spracherkennungs-Abgleich, nicht von Menschen angehört"
+ },
+ "note": "Die Transkripte sind die aktuelle Textversion; das Audio wurde auf einer älteren Version aufgenommen (kleine Abweichungen möglich). Alle Antworten sind per wörtlichem Beleg im Transkript prüfbar. Keine Dopplung mit den Fragen der Mocks 01-03 beabsichtigt.",
+ "passages": [
+  {
+   "passage_id": "Meinungsfreiheit_p063",
+   "article": "Meinungsfreiheit",
+   "source": "https://de.wikipedia.org/wiki/Meinungsfreiheit",
+   "revid": 270117706,
+   "audio_file_in_lane_S_bundle": "pas/Meinungsfreiheit_p063.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Meinungsfreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.8,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wie viele Schranken nennt Art. 5 GG nach dem Text?",
+     "options": {
+      "a": "drei",
+      "b": "fünf",
+      "c": "zehn"
+     },
+     "answer": "a",
+     "evidence": "drei in Art. 5 GG genannten Schranken"
+    },
+    {
+     "n": 2,
+     "question": "Was darf ein allgemeines Gesetz nach der Sonderrechtslehre nicht tun?",
+     "options": {
+      "a": "Es darf keine Strafen vorsehen.",
+      "b": "Es darf nicht eine bestimmte Meinung als solche im Auge haben.",
+      "c": "Es darf nicht für alle Bürger gelten."
+     },
+     "answer": "b",
+     "evidence": "nicht eine bestimmte Meinung als solche im Auge haben dürfe"
+    },
+    {
+     "n": 3,
+     "question": "Warum reicht meist der Rückgriff auf die „allgemeinen Gesetze“?",
+     "options": {
+      "a": "Die übrigen Schranken wurden abgeschafft.",
+      "b": "Die übrigen Schranken gelten nur für die Presse.",
+      "c": "Die übrigen Schranken weisen keine herausragenden Besonderheiten auf."
+     },
+     "answer": "c",
+     "evidence": "keine herausragenden Besonderheiten aufweisen"
+    },
+    {
+     "n": 4,
+     "question": "Was bleibt im Einzelfall offen?",
+     "options": {
+      "a": "Wann ein Gesetz tatsächlich als allgemeines Gesetz gelten kann.",
+      "b": "Wer das Grundgesetz geschrieben hat.",
+      "c": "Ob die Meinungsfreiheit überhaupt gilt."
+     },
+     "answer": "a",
+     "evidence": "wann ein Gesetz tatsächlich als allgemeines Gesetz gelten kann"
+    },
+    {
+     "n": 5,
+     "question": "Wie bewertet der Text die Wechselwirkungslehre?",
+     "options": {
+      "a": "Sie löst das Problem endgültig.",
+      "b": "Sie macht das Problem noch komplizierter.",
+      "c": "Sie schafft die Schranken ab."
+     },
+     "answer": "b",
+     "evidence": "noch komplizierter gefasst"
+    },
+    {
+     "n": 6,
+     "question": "Wofür muss nach dem Lüth-Urteil in der freiheitlichen Demokratie grundsätzlich eine Vermutung bestehen?",
+     "options": {
+      "a": "für die Pflicht zur Zensur",
+      "b": "für die Staatssicherheit",
+      "c": "für die Freiheit der Rede"
+     },
+     "answer": "c",
+     "evidence": "grundsätzlichen Vermutung für die Freiheit der Rede"
+    },
+    {
+     "n": 7,
+     "question": "Woran sollen Gesetze, die die Meinungsfreiheit einschränken, gemessen werden?",
+     "options": {
+      "a": "an der Bedeutung der Meinungsfreiheit",
+      "b": "an der Zahl der Betroffenen",
+      "c": "an den Kosten der Durchsetzung"
+     },
+     "answer": "a",
+     "evidence": "an der Bedeutung der Meinungsfreiheit gemessen werden sollen"
+    },
+    {
+     "n": 8,
+     "question": "Was wirft die Literatur dem Gericht außerdem vor?",
+     "options": {
+      "a": "Es urteile zu langsam.",
+      "b": "Es fördere indirekt die Bewertung von Meinungen.",
+      "c": "Es ignoriere das Lüth-Urteil."
+     },
+     "answer": "b",
+     "evidence": "indirekt die Bewertung von Meinungen zu fördern"
+    }
+   ]
+  },
+  {
+   "passage_id": "Pressefreiheit_p016",
+   "article": "Pressefreiheit",
+   "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+   "revid": 271902630,
+   "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p016.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.81,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wo finden sich einfachrechtliche Regelungen des Presserechts insbesondere?",
+     "options": {
+      "a": "in den Landespressegesetzen",
+      "b": "im Strafgesetzbuch",
+      "c": "in der Gewerbeordnung"
+     },
+     "answer": "a",
+     "evidence": "insbesondere in den Landespressegesetzen"
+    },
+    {
+     "n": 2,
+     "question": "Welche Urteile werden für den Schutz des Presseerzeugnisses selbst genannt?",
+     "options": {
+      "a": "Lüth-Urteil und Lebach-Urteil",
+      "b": "Spiegel-Urteil und Cicero-Urteil",
+      "c": "Cicero-Urteil und Elfes-Urteil"
+     },
+     "answer": "b",
+     "evidence": "Spiegel-Urteil und Cicero-Urteil"
+    },
+    {
+     "n": 3,
+     "question": "Worin unterscheidet sich die Pressefreiheit von der Meinungsfreiheit?",
+     "options": {
+      "a": "Sie gilt nur für Zeitungen.",
+      "b": "Sie gilt nur in Kriegszeiten.",
+      "c": "Sie schützt Meinungsäußerungen nicht an sich."
+     },
+     "answer": "c",
+     "evidence": "nicht den Schutz von Meinungsäußerungen an sich"
+    },
+    {
+     "n": 4,
+     "question": "Wodurch muss der Staat laut Text die Rahmenbedingungen einer freien Presse sichern?",
+     "options": {
+      "a": "zum Beispiel durch Konzentrationskontrolle",
+      "b": "durch Vorzensur",
+      "c": "durch staatliche Zeitungen"
+     },
+     "answer": "a",
+     "evidence": "Konzentrationskontrolle"
+    },
+    {
+     "n": 5,
+     "question": "Wer bildet Journalisten in Deutschland aus?",
+     "options": {
+      "a": "nur staatliche Hochschulen",
+      "b": "private Journalistenschulen ohne staatlichen Einfluss",
+      "c": "das Bundesinnenministerium"
+     },
+     "answer": "b",
+     "evidence": "private Journalistenschulen bilden in eigener Regie"
+    },
+    {
+     "n": 6,
+     "question": "Was befürchten Journalisten durch die Vorratsdatenspeicherung?",
+     "options": {
+      "a": "dass sie mehr Steuern zahlen müssen",
+      "b": "dass ihre Ausbildung länger dauert",
+      "c": "dass das Vertrauensverhältnis zu Informanten stark leidet"
+     },
+     "answer": "c",
+     "evidence": "Vertrauensverhältnis von Informanten zu Journalisten stark beeinträchtigen"
+    },
+    {
+     "n": 7,
+     "question": "Wie wäre eine solche Entwicklung nach Ansicht der Journalisten zu bewerten?",
+     "options": {
+      "a": "als Angriff auf die Pressefreiheit",
+      "b": "als notwendiger Fortschritt",
+      "c": "als Randproblem"
+     },
+     "answer": "a",
+     "evidence": "Angriff auf die Pressefreiheit"
+    },
+    {
+     "n": 8,
+     "question": "Wann fallen Unterhaltungsmedien in der Abwägung unter Umständen weniger ins Gewicht?",
+     "options": {
+      "a": "wenn sie sehr hohe Auflagen haben",
+      "b": "wenn sie nur der oberflächlichen Unterhaltung dienen",
+      "c": "wenn sie online erscheinen"
+     },
+     "answer": "b",
+     "evidence": "oberflächlichen Unterhaltung dienende Presseerzeugnisse unter Umständen weniger ins Gewicht fallen"
+    },
+    {
+     "n": 9,
+     "question": "Was kann die Presse nach dem Text frei bestimmen?",
+     "options": {
+      "a": "nur die Form",
+      "b": "nur den Preis",
+      "c": "Ausrichtung, Inhalt und Form"
+     },
+     "answer": "c",
+     "evidence": "Ausrichtung, Inhalt und Form des Presseerzeugnisses frei bestimmt werden können"
+    },
+    {
+     "n": 10,
+     "question": "Unter welchen Bedingungen dürfen Journalisten abgehört werden?",
+     "options": {
+      "a": "nur unter erschwerten Bedingungen",
+      "b": "jederzeit",
+      "c": "nie"
+     },
+     "answer": "a",
+     "evidence": "nur unter erschwerten Bedingungen abgehört werden dürfen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Pressefreiheit_p060",
+   "article": "Pressefreiheit",
+   "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+   "revid": 271902630,
+   "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p060.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.7,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wessen Praxis diente 1774 als Vorbild für den Begriff Pressefreiheit?",
+     "options": {
+      "a": "die britische",
+      "b": "die französische",
+      "c": "die preußische"
+     },
+     "answer": "a",
+     "evidence": "britischen Pressepraxis"
+    },
+    {
+     "n": 2,
+     "question": "Warum waren die finanziellen Einbußen der Verlage bei Zensur hoch?",
+     "options": {
+      "a": "Die Verleger mussten Strafen zahlen.",
+      "b": "Es wurde eine ganze Nummer beschlagnahmt.",
+      "c": "Die Druckereien streikten."
+     },
+     "answer": "b",
+     "evidence": "Beschlagnahmung einer ganzen Nummer"
+    },
+    {
+     "n": 3,
+     "question": "Wie reagierten die Druckereien auf die Zensur?",
+     "options": {
+      "a": "Sie stellten den Druck ein.",
+      "b": "Sie zogen ins Ausland.",
+      "c": "Sie verlagerten die Zensur von draußen nach drinnen."
+     },
+     "answer": "c",
+     "evidence": "die Zensur von draußen nach drinnen"
+    },
+    {
+     "n": 4,
+     "question": "Warum flüchteten sich Verlage in Bücher?",
+     "options": {
+      "a": "Schriften von mehr als 20 Bögen waren nicht vorzensurpflichtig.",
+      "b": "Bücher waren billiger zu drucken.",
+      "c": "Bücher wurden nie beschlagnahmt, weil sie kurz waren."
+     },
+     "answer": "a",
+     "evidence": "Schriften von mehr als 20 Bögen nicht vorzensurpflichtig waren"
+    },
+    {
+     "n": 5,
+     "question": "Was geschah 1832 mit dem badischen Preßgesetz?",
+     "options": {
+      "a": "Es wurde verlängert.",
+      "b": "Es wurde für nichtig erklärt.",
+      "c": "Es wurde auf ganz Deutschland ausgedehnt."
+     },
+     "answer": "b",
+     "evidence": "für nichtig erklärt"
+    },
+    {
+     "n": 6,
+     "question": "Was gilt für die Paulskirchenverfassung?",
+     "options": {
+      "a": "Sie galt bis 1871.",
+      "b": "Sie wurde 1854 ersetzt.",
+      "c": "Sie trat nie in Kraft."
+     },
+     "answer": "c",
+     "evidence": "nie in Kraft trat"
+    },
+    {
+     "n": 7,
+     "question": "Was entstand 1854?",
+     "options": {
+      "a": "das erste Bundesgesetz, das die Pressefreiheit mit Einschränkungen etablierte",
+      "b": "das Reichspressegesetz",
+      "c": "die Karlsbader Beschlüsse"
+     },
+     "answer": "a",
+     "evidence": "das erste Bundesgesetz, das die Pressefreiheit mit bestimmten Einschränkungen etablierte"
+    },
+    {
+     "n": 8,
+     "question": "Wie ging die Verfassung des Kaiserreichs von 1871 mit der Pressefreiheit um?",
+     "options": {
+      "a": "Sie garantierte sie ausdrücklich.",
+      "b": "Sie erwähnte sie nicht.",
+      "c": "Sie verbot sie."
+     },
+     "answer": "b",
+     "evidence": "ebenso wenig wie andere Grundrechte erwähnt"
+    },
+    {
+     "n": 9,
+     "question": "Was brachte das Reichspressegesetz von 1874?",
+     "options": {
+      "a": "die Wiedereinführung der Zensur",
+      "b": "das Ende der Verlage",
+      "c": "eine erstmals einheitliche gesetzliche Regelung"
+     },
+     "answer": "c",
+     "evidence": "erstmals einheitlich gesetzlich geregelt"
+    },
+    {
+     "n": 10,
+     "question": "Wogegen richtete sich das Gesetz von 1878?",
+     "options": {
+      "a": "gegen gemeingefährliche Bestrebungen der Sozialdemokratie",
+      "b": "gegen ausländische Zeitungen",
+      "c": "gegen die Kirche"
+     },
+     "answer": "a",
+     "evidence": "Gesetzes gegen die gemeingefährlichen Bestrebungen der Sozialdemokratie"
+    }
+   ]
+  },
+  {
+   "passage_id": "Pressefreiheit_p137",
+   "article": "Pressefreiheit",
+   "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+   "revid": 271902630,
+   "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p137.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.85,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wie wurde die Funktion der Journalisten in Frankreich festgelegt?",
+     "options": {
+      "a": "als affirmativ",
+      "b": "als kritisch",
+      "c": "als neutral"
+     },
+     "answer": "a",
+     "evidence": "affirmativ festgelegt"
+    },
+    {
+     "n": 2,
+     "question": "Wozu sind die Medien per Verfassungsdekret verpflichtet?",
+     "options": {
+      "a": "zur Kritik an der Regierung",
+      "b": "zur Unterstützung der jeweiligen Regierungspolitik",
+      "c": "zu gleich langen Sendezeiten für alle Parteien"
+     },
+     "answer": "b",
+     "evidence": "zur Unterstützung der jeweiligen Regierungspolitik verpflichtet"
+    },
+    {
+     "n": 3,
+     "question": "Was ist in der Ausbildung der Journalisten nicht vorgesehen?",
+     "options": {
+      "a": "Grundlagen der Schreibtechnik",
+      "b": "Fremdsprachen",
+      "c": "Techniken für investigative Recherchen"
+     },
+     "answer": "c",
+     "evidence": "Techniken für investigative Recherchen oder kontroverse Interviews"
+    },
+    {
+     "n": 4,
+     "question": "Wohin weichen zunehmend mehr Journalisten aus?",
+     "options": {
+      "a": "zu Online-Medien",
+      "b": "zu staatlichen Sendern",
+      "c": "ins Ausland"
+     },
+     "answer": "a",
+     "evidence": "auf Online-Medien aus"
+    },
+    {
+     "n": 5,
+     "question": "Wie werden die Minderheitenmedien heute behandelt?",
+     "options": {
+      "a": "Sie werden besonders gefördert.",
+      "b": "Sie werden systematisch benachteiligt.",
+      "c": "Sie sind verboten."
+     },
+     "answer": "b",
+     "evidence": "systematisch benachteiligt"
+    },
+    {
+     "n": 6,
+     "question": "Wie viele deutschsprachige Elsässer gibt es laut Text?",
+     "options": {
+      "a": "etwa 100.000",
+      "b": "rund 10.000",
+      "c": "über 1 Million"
+     },
+     "answer": "c",
+     "evidence": "über 1 Mio. deutschsprachigen Elsässer"
+    },
+    {
+     "n": 7,
+     "question": "Warum hat Paris die Minderheitencharta bis heute nicht ratifiziert?",
+     "options": {
+      "a": "Frankreich erkennt offiziell keine Minderheiten an.",
+      "b": "Das Parlament hat sie abgelehnt.",
+      "c": "Die Charta ist veraltet."
+     },
+     "answer": "a",
+     "evidence": "erkennt offiziell nicht an, dass es in seinen Grenzen Minderheiten gibt"
+    },
+    {
+     "n": 8,
+     "question": "Was ist eine weitere Beeinträchtigung der Pressefreiheit?",
+     "options": {
+      "a": "der Mangel an Papier",
+      "b": "die Kapitalkonzentration in den Medien",
+      "c": "zu viele Verlage"
+     },
+     "answer": "b",
+     "evidence": "Kapitalkonzentration in den Medien"
+    },
+    {
+     "n": 9,
+     "question": "Was wird Medienunternehmern wie Lagardère und Dassault vorgeworfen?",
+     "options": {
+      "a": "Sie hätten Journalisten bestochen.",
+      "b": "Sie hätten Zeitungen verboten.",
+      "c": "Sie seien vor dem Aufkauf mit Staatsaufträgen bevorzugt worden."
+     },
+     "answer": "c",
+     "evidence": "vor ihrem Aufkauf mit großen Staatsaufträgen bevorzugt worden zu sein"
+    },
+    {
+     "n": 10,
+     "question": "Wer wird zu Pressekonferenzen mit dem Präsidenten ausgewählt?",
+     "options": {
+      "a": "nur loyale Journalisten",
+      "b": "alle akkreditierten Journalisten",
+      "c": "nur ausländische Journalisten"
+     },
+     "answer": "a",
+     "evidence": "nur loyale Journalisten ausgewählt"
+    }
+   ]
+  },
+  {
+   "passage_id": "Enthusiasmus_p004",
+   "article": "Enthusiasmus",
+   "source": "https://de.wikipedia.org/wiki/Enthusiasmus",
+   "revid": 263536377,
+   "audio_file_in_lane_S_bundle": "pas/Enthusiasmus_p004.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Enthusiasmus-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.7,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was bedeutet éntheos wörtlich?",
+     "options": {
+      "a": "gottbegeistert",
+      "b": "gottesfürchtig",
+      "c": "gottlos"
+     },
+     "answer": "a",
+     "evidence": "wörtlich „gottbegeistert“"
+    },
+    {
+     "n": 2,
+     "question": "Wofür war enthousiasmós im antiken Griechenland ein Ausdruck?",
+     "options": {
+      "a": "für eine politische Rede",
+      "b": "für eine göttliche Inbesitznahme",
+      "c": "für ein Opferfest"
+     },
+     "answer": "b",
+     "evidence": "ein Ausdruck für eine göttliche Inbesitznahme"
+    },
+    {
+     "n": 3,
+     "question": "Von wem glaubten die Anhänger der syrischen Sekte, Inspiration erwirken zu können?",
+     "options": {
+      "a": "von Dionysos",
+      "b": "von den Mänaden",
+      "c": "vom heiligen Geist"
+     },
+     "answer": "c",
+     "evidence": "durch den heiligen Geist erwirken"
+    },
+    {
+     "n": 4,
+     "question": "Wofür sind die Euchiten bekannt?",
+     "options": {
+      "a": "für ihren Glauben an die Wirksamkeit des Gebets",
+      "b": "für ihre Kriege",
+      "c": "für ihre Dichtung"
+     },
+     "answer": "a",
+     "evidence": "enthusiastischen Glauben an die Wirksamkeit des Gebets"
+    },
+    {
+     "n": 5,
+     "question": "Welche Gruppierungen galten im 16. und 17. Jahrhundert als enthusiastisch?",
+     "options": {
+      "a": "katholische Orden",
+      "b": "mehrere protestantische",
+      "c": "griechische Philosophen"
+     },
+     "answer": "b",
+     "evidence": "protestantische Gruppierungen des 16. und 17. Jahrhunderts"
+    },
+    {
+     "n": 6,
+     "question": "Gegen wen wendet sich Shaftesburys Brief unter anderem?",
+     "options": {
+      "a": "gegen die Euchiten",
+      "b": "gegen die Methodisten",
+      "c": "gegen die französischen Camisarden"
+     },
+     "answer": "c",
+     "evidence": "französischen Camisarden"
+    },
+    {
+     "n": 7,
+     "question": "Welche Natur nennt Shaftesbury in Zusammenhang mit der edleren Form?",
+     "options": {
+      "a": "die göttlich geordnete, harmonische",
+      "b": "die wilde, unberechenbare",
+      "c": "die vom Menschen zerstörte"
+     },
+     "answer": "a",
+     "evidence": "göttlich geordneten, harmonischen Natur"
+    },
+    {
+     "n": 8,
+     "question": "Welchen Mächten war der Mensch nach Ansicht der Sekte seit dem Sündenfall unterworfen?",
+     "options": {
+      "a": "den Göttern des Olymp",
+      "b": "den herrschenden bösen Mächten",
+      "c": "den Königen"
+     },
+     "answer": "b",
+     "evidence": "herrschenden bösen Mächte"
+    },
+    {
+     "n": 9,
+     "question": "Welche Methodisten werden als Beispiele genannt?",
+     "options": {
+      "a": "Sokrates und Platon",
+      "b": "Apollon und Dionysos",
+      "c": "John Wesley und George Whitefield"
+     },
+     "answer": "c",
+     "evidence": "John Wesley oder George Whitefield"
+    }
+   ]
+  },
+  {
+   "passage_id": "Frisbee_p006",
+   "article": "Frisbee",
+   "source": "https://de.wikipedia.org/wiki/Frisbee",
+   "revid": 270792835,
+   "audio_file_in_lane_S_bundle": "pas/Frisbee_p006.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Frisbee-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.79,
+   "items": [
+    {
+     "n": 1,
+     "question": "Woher stammt die Bezeichnung „Frisbee“ historisch?",
+     "options": {
+      "a": "vom Firmennamen einer Bäckerei",
+      "b": "vom Namen eines Sportlers",
+      "c": "von einem Spielzeughersteller"
+     },
+     "answer": "a",
+     "evidence": "Übertragung des Firmennamens „Frisbie Pie Company“"
+    },
+    {
+     "n": 2,
+     "question": "Wer gründete die Frisbie Pie Company?",
+     "options": {
+      "a": "Walter Frederick Morrison",
+      "b": "der Bäcker William Russel Frisbie",
+      "c": "Rich Knerr"
+     },
+     "answer": "b",
+     "evidence": "Bäcker William Russel Frisbie"
+    },
+    {
+     "n": 3,
+     "question": "Was war das Problem der weggeworfenen Kuchenformen?",
+     "options": {
+      "a": "Sie waren zu schwer.",
+      "b": "Sie rosteten schnell.",
+      "c": "Sie flogen nur über sehr kurze Distanzen."
+     },
+     "answer": "c",
+     "evidence": "nur über sehr kurze Distanzen flugfähig"
+    },
+    {
+     "n": 4,
+     "question": "Wie versuchte Morrison zuerst, die Formen zu verbessern?",
+     "options": {
+      "a": "mit Metallringen",
+      "b": "mit Gummi",
+      "c": "mit Holzrahmen"
+     },
+     "answer": "a",
+     "evidence": "mit Metallringen zu stabilisieren"
+    },
+    {
+     "n": 5,
+     "question": "Was hielt Morrison 1948 in den Händen?",
+     "options": {
+      "a": "die erste Pluto-Platte von Wham-O",
+      "b": "die erste selbstgefertigte Scheibe aus Kunststoff",
+      "c": "die erste Scheibe aus Metall"
+     },
+     "answer": "b",
+     "evidence": "erste aus Kunststoff selbstgefertigte Scheibe"
+    },
+    {
+     "n": 6,
+     "question": "Wer vertrieb die Pluto-Platte kommerziell?",
+     "options": {
+      "a": "die Frisbie Pie Company",
+      "b": "die Universität Regensburg",
+      "c": "Wham-O"
+     },
+     "answer": "c",
+     "evidence": "von Wham-O hergestellt und vertrieben"
+    },
+    {
+     "n": 7,
+     "question": "Wozu dienen die Riefen im äußeren Drittel der Oberseite?",
+     "options": {
+      "a": "Sie stabilisieren die Flugbahn.",
+      "b": "Sie machen die Scheibe leichter.",
+      "c": "Sie dienen als Griff."
+     },
+     "answer": "a",
+     "evidence": "die die Flugbahn stabilisieren"
+    },
+    {
+     "n": 8,
+     "question": "Was wusste Rich Knerr über den Namen „Frisbee“?",
+     "options": {
+      "a": "Er hatte ihn selbst erfunden.",
+      "b": "Er wusste nichts über seine Herkunft.",
+      "c": "Er kannte die Bäckerei gut."
+     },
+     "answer": "b",
+     "evidence": "wusste nichts über die Herkunft des Namens"
+    },
+    {
+     "n": 9,
+     "question": "An welcher Universität stellte Rainer Pawelke das Frisbee-Spiel 1980 vor?",
+     "options": {
+      "a": "an der Universität Oxford",
+      "b": "an der Universität Bridgeport",
+      "c": "an der Universität Regensburg"
+     },
+     "answer": "c",
+     "evidence": "an der Universität Regensburg"
+    },
+    {
+     "n": 10,
+     "question": "Wer gab das Forschungsprojekt von 1986 in Auftrag?",
+     "options": {
+      "a": "das Bundeswissenschaftsministerium",
+      "b": "Wham-O",
+      "c": "der Deutsche Sportbund"
+     },
+     "answer": "a",
+     "evidence": "vom deutschen Bundeswissenschaftsministerium in Auftrag gegebenen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Osterhase_p008",
+   "article": "Osterhase",
+   "source": "https://de.wikipedia.org/wiki/Osterhase",
+   "revid": 272332640,
+   "audio_file_in_lane_S_bundle": "pas/Osterhase_p008.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Osterhase-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wie alt könnte die Verbindung von Osterfest und Ei sein?",
+     "options": {
+      "a": "möglicherweise noch älter als das Mittelalter",
+      "b": "genau 100 Jahre",
+      "c": "erst aus dem 20. Jahrhundert"
+     },
+     "answer": "a",
+     "evidence": "möglicherweise auch früher anzusetzen"
+    },
+    {
+     "n": 2,
+     "question": "Wo fand die christliche Hasensymbolik im Mittelalter Ausdruck?",
+     "options": {
+      "a": "nur in Gesetzestexten",
+      "b": "in vielen Bildwerken",
+      "c": "nur in Liedern"
+     },
+     "answer": "b",
+     "evidence": "im Mittelalter in vielen Bildwerken ihren Ausdruck"
+    },
+    {
+     "n": 3,
+     "question": "Was verbindet die Hasen mit dem Frühling?",
+     "options": {
+      "a": "ihr Fell",
+      "b": "ihre Schnelligkeit",
+      "c": "ihre Fruchtbarkeit"
+     },
+     "answer": "c",
+     "evidence": "Fruchtbarkeit der Hasen für sich allein eine enge Verbindung zum Frühling"
+    },
+    {
+     "n": 4,
+     "question": "Wie hat beim Dreihasenbild jeder Hase zwei Ohren?",
+     "options": {
+      "a": "durch die Doppelverwendung von Ohren",
+      "b": "durch ein zusätzliches Ohrenpaar",
+      "c": "durch eine optische Täuschung im Hintergrund"
+     },
+     "answer": "a",
+     "evidence": "jeder Hase zwei Ohren hat"
+    },
+    {
+     "n": 5,
+     "question": "Was ist über die ursprüngliche Bedeutung des Dreihasenbildes bekannt?",
+     "options": {
+      "a": "Sie ist eindeutig die Dreieinigkeit.",
+      "b": "Sie ist unklar.",
+      "c": "Sie bezog sich auf Ostern."
+     },
+     "answer": "b",
+     "evidence": "die ursprüngliche Bedeutung ist unklar"
+    },
+    {
+     "n": 6,
+     "question": "Worauf könnte man von dieser Darstellung aus gekommen sein?",
+     "options": {
+      "a": "auf den Hasen als Glücksbringer",
+      "b": "auf den Hasen als Wappentier",
+      "c": "auf den Hasen als Eierlieferant"
+     },
+     "answer": "c",
+     "evidence": "Hasen als Eierlieferant gekommen"
+    },
+    {
+     "n": 7,
+     "question": "Wer übersetzte „schafan“ mit „lepusculus“?",
+     "options": {
+      "a": "Hieronymus",
+      "b": "Ambrosius",
+      "c": "Luther"
+     },
+     "answer": "a",
+     "evidence": "Hieronymus das hebräische „schafan“"
+    },
+    {
+     "n": 8,
+     "question": "Was ist ein „schafan“ eigentlich?",
+     "options": {
+      "a": "ein Hase",
+      "b": "ein Klippschliefer",
+      "c": "ein Kaninchen"
+     },
+     "answer": "b",
+     "evidence": "(Klippschliefer)"
+    },
+    {
+     "n": 9,
+     "question": "Was begründete die Auslegung der Bibelstelle?",
+     "options": {
+      "a": "das Osterfest",
+      "b": "den Brauch der Eiersuche",
+      "c": "die Hasensymbolik in der christlichen Ikonographie"
+     },
+     "answer": "c",
+     "evidence": "begründete die Hasensymbolik in der christlichen Ikonographie"
+    },
+    {
+     "n": 10,
+     "question": "Wofür steht der Fels in der Auslegung?",
+     "options": {
+      "a": "für Christus",
+      "b": "für die Kirche",
+      "c": "für den Teufel"
+     },
+     "answer": "a",
+     "evidence": "Felsen (Christus)"
+    }
+   ]
+  },
+  {
+   "passage_id": "Meinungsfreiheit_p142",
+   "article": "Meinungsfreiheit",
+   "source": "https://de.wikipedia.org/wiki/Meinungsfreiheit",
+   "revid": 270117706,
+   "audio_file_in_lane_S_bundle": "pas/Meinungsfreiheit_p142.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Meinungsfreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.88,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was lehnen die Prinzipien ab?",
+     "options": {
+      "a": "Gewalt und gewaltsame Einschüchterung",
+      "b": "Medien im Allgemeinen",
+      "c": "jede Form von Recherche"
+     },
+     "answer": "a",
+     "evidence": "Weder drohen wir mit Gewalt noch akzeptieren wir gewaltsame Einschüchterung"
+    },
+    {
+     "n": 2,
+     "question": "Wie gehen die Prinzipien mit Tabus um?",
+     "options": {
+      "a": "Sie schützen alle.",
+      "b": "Sie tolerieren keine.",
+      "c": "Sie verbieten Diskussionen."
+     },
+     "answer": "b",
+     "evidence": "tolerieren hierbei keine Tabus"
+    },
+    {
+     "n": 3,
+     "question": "Wozu brauchen die Menschen nach den Prinzipien vertrauenswürdige Medien?",
+     "options": {
+      "a": "um Geld zu verdienen",
+      "b": "um Gesetze zu schreiben",
+      "c": "um gut informiert Entscheidungen zu treffen"
+     },
+     "answer": "c",
+     "evidence": "gut informiert Entscheidungen zu treffen"
+    },
+    {
+     "n": 4,
+     "question": "Wie heißt das Buch von Garton Ash auf Deutsch?",
+     "options": {
+      "a": "Redefreiheit. Prinzipien für eine vernetzte Welt",
+      "b": "Freie Rede-Debatte",
+      "c": "Zehn Prinzipien"
+     },
+     "answer": "a",
+     "evidence": "Redefreiheit. Prinzipien für eine vernetzte Welt"
+    },
+    {
+     "n": 5,
+     "question": "Was sollen alle Menschen ohne Rücksicht auf Grenzen können?",
+     "options": {
+      "a": "nur Nachrichten lesen",
+      "b": "Informationen und Ideen suchen, empfangen und mitteilen",
+      "c": "nur eigene Meinungen veröffentlichen"
+     },
+     "answer": "b",
+     "evidence": "suchen, zu empfangen und mitzuteilen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Pressefreiheit_p117",
+   "article": "Pressefreiheit",
+   "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+   "revid": 271902630,
+   "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p117.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.82,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was kritisierte Reporter ohne Grenzen seit den Anschlägen vom 11. September 2001?",
+     "options": {
+      "a": "dass die führenden Demokratien destabilisiert seien",
+      "b": "dass es zu viele Zeitungen gebe",
+      "c": "dass Blogger nicht bezahlt würden"
+     },
+     "answer": "a",
+     "evidence": "seit den Anschlägen vom 11. September 2001 die führenden demokratischen Staaten destabilisiert seien"
+    },
+    {
+     "n": 2,
+     "question": "Was hat nach dem Text einen wachsenden Einfluss?",
+     "options": {
+      "a": "Zeitungen mit Millionenauflage",
+      "b": "religiöse und politische Tabus",
+      "c": "staatliche Sender"
+     },
+     "answer": "b",
+     "evidence": "Religiöse und politische Tabus hätten einen wachsenden Einfluss"
+    },
+    {
+     "n": 3,
+     "question": "Welche Organisation erstellte den „prison census 2010“?",
+     "options": {
+      "a": "Freedom House",
+      "b": "Reporter ohne Grenzen",
+      "c": "das Committee to Protect Journalists"
+     },
+     "answer": "c",
+     "evidence": "Committee to Protect Journalists"
+    },
+    {
+     "n": 4,
+     "question": "Was wurde in „Freedom of the Press 2009“ zum ersten Mal festgestellt?",
+     "options": {
+      "a": "Verschlechterungen in allen untersuchten Regionen",
+      "b": "Verbesserungen in Europa",
+      "c": "Gleichbleibende Zahlen"
+     },
+     "answer": "a",
+     "evidence": "Verschlechterungen in allen untersuchten Regionen der Erde"
+    },
+    {
+     "n": 5,
+     "question": "Wofür ist OhmyNews im Text ein Beispiel?",
+     "options": {
+      "a": "für eine Diktatur",
+      "b": "für Bürgerjournalismus",
+      "c": "für eine Nachrichtenagentur"
+     },
+     "answer": "b",
+     "evidence": "Beispiel: Modell der OhmyNews"
+    }
+   ]
+  }
+ ],
+ "total_items": 77
+}

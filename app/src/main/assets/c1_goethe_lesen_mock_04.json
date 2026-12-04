@@ -1,0 +1,277 @@
+{
+ "id": "c1_lesen_mock_04",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "time_min": 25,
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "source_text": {
+    "title": "Kreislaufwirtschaft (Abschnitt „Wirtschaftliche Bedeutung“, vollständig)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271571541",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Die Ellen MacArthur Foundation und McKinsey veröffentlichten 2013 den Bericht Towards the Circular Economy: Economic and Business Rationale for an Accelerated Transition, in dem die wirtschaftlichen und Geschäftsmöglichkeiten einer regenerativen Kreislaufwirtschaft hervorgehoben wurden. Sich der Zukunftsmöglichkeiten bewusst, haben einige Branchen, wie z. B. die Baubranche, bereits erste Schritte hin zu einer Kreislaufproduktion getan. Lediglich das Geschäftsmodell anzupassen behebt jedoch nicht die vielen Probleme, wie das Integrieren von zirkulären Maßnahmen in eine lineare Produktion, die weiterhin bestehen und systematisch angegangen werden müssen.\nNach Studien könnte die Einführung einer Kreislaufwirtschaft die Treibhausgasemissionen einiger Staaten um bis zu 70 % reduzieren und die Arbeitskräfte um etwa 4 % steigern. Dies würde durch die Schaffung von lokalen Arbeitsplätzen in Bereichen wie Reparatur, Wiederverwendung und Aufbereitung erreicht. Zudem würde der Bedarf an neuen Rohstoffen und die Abhängigkeit von Importen verringert.\nLaut der IfEU-Studie von 2024 im Auftrag von Powershift hat Deutschland ein hohes Potenzial beim Rohstoffrecycling, denn über 94 % des metallischen Rohstoffkonsums in Deutschlands entfalle auf Basismetalle (z. B. Eisen, Aluminium, Kupfer), welche hauptsächlich importiert werden. Somit könne in einer Kreislaufwirtschaft die Abhängigkeit von Primärrohstoffimporten erheblich gesenkt werden.\nAusgehend von Ansätzen wie Cradle-to-Cradle (C2C) weisen Kate Raworth und andere darauf hin, dass Kreislaufwirtschaften erst durch über unternehmensinterne oder den Lebenszyklus einzelner Produkte hinausgehende Kooperation möglich werde. Um diese „Zusammenarbeit unter Unbekannten“ zu ermöglichen, brauche es unter anderem die offen verfügbare, frei nutzbare und auch von Prosumern modifizierbare technische Dokumentation von Produkten (Open-Source-Hardware) sowie digitale Produktpässe.\nEs wurden zur Umsetzung der Prinzipien der Kreislaufwirtschaft verschiedene Geschäftsmodelle entwickelt:\n\nZirkuläre Lieferkette: Nutzung erneuerbarer, recycelbarer oder biologisch abbaubarer Materialien als Ersatz für lineare Inputs.\nWiedergewinnung und Recycling: Optimierung von Nebenprodukten und Abfallströmen zur Maximierung des Wertes.\nProduktlebensdauer-Verlängerung: Entwicklung von Produkten, die langlebig sind und repariert, aufgearbeitet oder aufgerüstet werden können.\nSharing-Plattformen: Ermöglichung des Zugangs zu denselben Ressourcen für mehrere Nutzer zur Verringerung der Nachfrage nach Neuproduktionen.\nProdukt-als-Service-Modell: Verlagerung des Fokus vom Produktbesitz (z. B. Besitz eines eigenen Autos) hin zur Nutzung oder Funktion des Produkts als Dienstleistung (z. B. Mietauto).\nEin Beispiel für das Produkt-als-Service-Modell ist der Reifenhersteller Michelin, der seit 2007 Nutzern von Fahrzeugflotten die Nutzung von Reifen pro gefahrenem Kilometer anbietet. Michelin bleibt Eigentümer der Reifen, sorgt für deren Wartung und Wiederaufbereitung und erhöht dadurch die Lebensdauer der Produkte. Ähnliche Modelle gibt es in anderen Branchen, wie zum Beispiel bei Textil-Leasingunternehmen, die Uniformen oder Hoteltextilien als Dienstleistung anbieten.",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Die Ellen MacArthur Foundation und McKinsey veröffentlichten im Jahr ____ einen Bericht über die Kreislaufwirtschaft.",
+     "answer": "2013",
+     "evidence": "2013",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Nach Studien könnten die Treibhausgasemissionen einiger Staaten um bis zu ____ sinken.",
+     "answer": "70 %",
+     "evidence": "70 %",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Die Zahl der Arbeitskräfte könnte um etwa ____ steigen.",
+     "answer": "4 %",
+     "evidence": "4 %",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Neue lokale Arbeitsplätze entstünden bei Reparatur, Wiederverwendung und ____.",
+     "answer": "Aufbereitung",
+     "evidence": "Aufbereitung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "Zudem würde die Abhängigkeit von ____ verringert.",
+     "answer": "Importen",
+     "evidence": "Importen",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Laut der IfEU-Studie von 2024 entfallen über 94 % des metallischen Rohstoffkonsums in Deutschland auf ____.",
+     "answer": "Basismetalle",
+     "evidence": "Basismetalle",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Kate Raworth betont, dass Kreislaufwirtschaften erst durch ____ über Unternehmensgrenzen hinaus möglich werden.",
+     "answer": "Kooperation",
+     "evidence": "Kooperation",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Dafür brauche es unter anderem digitale ____.",
+     "answer": "Produktpässe",
+     "evidence": "Produktpässe",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Michelin bietet Flottenkunden Reifen pro gefahrenem ____ an.",
+     "answer": "Kilometer",
+     "evidence": "Kilometer",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Michelin bleibt ____ der Reifen und sorgt für Wartung und Wiederaufbereitung.",
+     "answer": "Eigentümer",
+     "evidence": "Eigentümer",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
+   "time_min": 30,
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "source_text": {
+    "title": "Ehrenamt (Abschnitt „Kritik“, vier Absätze)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271855260",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt"
+   },
+   "texts": {
+    "A": "So wurden beispielsweise in England Sozialleistungen für kognitiv beeinträchtigte Personen mit der Begründung, die Versorgung würde durch ehrenamtliches Engagement kostengünstiger und selbstständig organisiert, massiv gekürzt. Es können jedoch nicht alle sozialen Aufgaben ehrenamtlich organisiert werden, was sich in diesem Fall gezeigt hat. Kritiker weisen darum darauf hin, dass als Gemeinwesenarbeit fungierendes Ehrenamt Sinnbild einer austeritären Politik sei, die keine nachhaltige Form der Wohlfahrtspflege beabsichtige. Stattdessen benötige es Formen der Zusammenarbeit, die Formen der Autonomie, Mitbestimmung sowie konkrete Besitzrechte verankerten. Silke van Dyk und Tine Haubner bezeichneten das Phänomen, dass beispielsweise ehrenamtliche Pflegehelfer und Sterbebegleiter oft prekärere Personen gleichen Alters seien, als „Community-Kapitalismus“ und Ausprägung unbezahlter Arbeit.",
+    "B": "Unter diesem Aspekt richtet sich Kritik gegen die Förderung ehrenamtlichen Engagements durch den Staat, insofern dieser nur seinen Haushalt entlasten will: Ehrenamtliche als willkommene „Melkkühe“, in Verbindung mit Kritik der Finanzierung des Haushaltes (z. B. zu geringe Besteuerung der Reichen) oder der Verwendung der Haushaltsmittel (z. B. zu hohe Ausgaben für militärische Rüstung). Claudia Pinl stellt in ihrem Buch Freiwillig zu Diensten einen Zusammenhang her zwischen „kaputtgesparten“ Kommunen, Einschnitten im sozialen Netz, der Konzentration des Reichtums bei wenigen und den Appellen an alle, sich ehrenamtlich zu betätigen, und stellt die These auf, dass Ehrenamtliche den Niedriglohn­sektor ausdehnen und die Arbeit von Hauptamtlichen dequalifizieren. Sie stopfen Löcher, die politische Entscheidungen ins Sozialwesen, die Bildung und die Infrastruktur gerissen haben. Der Lohndruck auf Professionelle und eventuell ihre Verdrängung vom Arbeitsmarkt sei ähnlich problematisch wie bei subventionierten Tätigkeiten, z. B. bei Arbeitsgelegenheit mit Mehraufwandsentschädigung, den sogenannten „Ein-Euro-Jobs“, oder bei Zivildienstleistenden. Daher seien ehrenamtliche Tätigkeiten inzwischen stark von Kritik betroffen. Wegen dieser Aspekte wird auch die Übungsleiterpauschale kritisiert.",
+    "C": "Während Überlegungen zum Ehrenamt als prosozialem Verhalten starke Beachtung finden, gilt dies für die Betrachtung des Ehrenamtes als frei-gemeinnützige Arbeit, also als Tätigkeit, nur in beschränktem Maße. „Frei-gemeinnützige Arbeit ist Arbeit in dem Sinne, dass diese Arbeit unter anderen Umständen auch bezahlt werden könnte.“ Führt man sich vor Augen, wie viele Freiwilligentätigkeiten von ihrer Struktur und Organisiertheit her ohne Probleme bezahlte Arbeitstätigkeiten sein könnten, so scheint der Arbeitsbegriff in vielen Fällen durchaus angebracht zu sein.",
+    "D": "Andererseits ist ehrenamtliches Engagement, das zugunsten derjenigen erbracht wird, die davon direkt profitieren, zu begrüßen oder eventuell sogar notwendig, wenn solche Arbeit wegen Unbezahlbarkeit sonst entfiele. Dass es „indirekte“ Profite gibt, etwa wenn Wohlhabende nicht ganz besonders und sei es über Stiftungen oder andere materielle Leistungen (neben Steuern) teilhaben – solche Gerechtigkeitsfragen sind keine Gründe gegen staatliche Förderung ehrenamtlichen Engagements. Daneben muss berücksichtigt werden, dass entsprechendes politisches Handeln auch das Ziel haben kann, Subsidiarität zu stärken."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Kürzung von Sozialleistungen in einem Land mit der Begründung, Ehrenamt sei günstiger",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "England"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Vorwurf, Ehrenamtliche dehnten den Niedriglohnsektor aus",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Niedriglohn"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Ehrenamt als Arbeit, die unter anderen Umständen auch bezahlt werden könnte",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C0": "bezahlt werden könnte"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Förderung des Ehrenamts kann die Subsidiarität stärken",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "Subsidiarität"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Der Staat will seinen Haushalt entlasten",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Haushalt entlasten"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Ehrenamtliche Arbeit wäre sonst nicht mehr finanzierbar und würde entfallen",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "entfiele"
+     }
+    },
+    {
+     "n": 7,
+     "theme": "Kritik an der staatlichen Förderung des Ehrenamts",
+     "answer": [
+      "A",
+      "B"
+     ],
+     "evidence": {
+      "A0": "austeritären Politik",
+      "B1": "Förderung ehrenamtlichen Engagements durch den Staat"
+     }
+    }
+   ],
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "time_min": 15,
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "source_text": {
+    "title": "Kunststoff (Abschnitt „Biologischer Abbau herkömmlicher Kunststoffe“, erste vier Absätze)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272111682",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Von zwei Insekten, der Dörrobstmotte Plodia interpunctuella und der Großen Wachsmotte Galleria mellonella ist bekannt, dass sie mit Hilfe von Darmbakterien Polyethylen abbauen können.\n\nDie Mottenlarve Galleria mellonella kann Polyethylen-Folien innerhalb von wenigen Stunden durchlöchern. Der genaue Mechanismus ist noch unbekannt, vermutlich besteht ein Zusammenhang mit der Fähigkeit der Mottenlarven, Wachs aus Bienenwaben zu verdauen (Wachs und Polyethylen sind sich chemisch ähnlich, in beiden spielen CH2-CH2-Bindungen eine wichtige Rolle). 2016 wurde das Bakterium Ideonella sakaiensis entdeckt, das in der Lage ist, sich von PET-Abfällen zu ernähren. Es benötigte jedoch für den Abbau eines dünnen Kunststofffilms sechs Wochen. Da es PET in seine Ausgangsstoffe Terephthalsäure und Ethylenglycol zersetzt, wäre es prinzipiell zum Recycling einsetzbar.\n\nEbenso können Mehlkäfer (Tenebrio molitor) ausschließlich mit Polystyrol ernährt werden, wobei bei Mehlkäfern der Abbauprozess noch unbekannt ist. Da Insektenlarven mit ihren Kauwerkzeugen Kunststoffe zu feinen Partikeln verarbeiten, kann der Abbau durch bakterielle Enzyme schneller erfolgen.\n\n2017 wurde in einer Publikation gezeigt, dass Tübinger Gießkannenschimmel (Aspergillus tubingensis) Polyester-urethane abbauen kann. Innerhalb von zwei Monaten konnte ein Kunststofffilm vollständig abgebaut werden.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "dass sie mit Hilfe von Darmbakterien Polyethylen ____ können.",
+     "options": {
+      "a": "abbauen",
+      "b": "aufbauen",
+      "c": "anbauen",
+      "d": "ausbauen"
+     },
+     "answer": "a",
+     "original_word": "abbauen",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "Die Mottenlarve Galleria mellonella kann Polyethylen-Folien innerhalb von wenigen Stunden ____.",
+     "options": {
+      "a": "durchlöchern",
+      "b": "durchlaufen",
+      "c": "durchsetzen",
+      "d": "durchlesen"
+     },
+     "answer": "a",
+     "original_word": "durchlöchern",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "2016 wurde das Bakterium Ideonella sakaiensis entdeckt, das in der Lage ist, sich von PET-Abfällen zu ____.",
+     "options": {
+      "a": "ernähren",
+      "b": "erwähnen",
+      "c": "erzählen",
+      "d": "erwärmen"
+     },
+     "answer": "a",
+     "original_word": "ernähren",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "Da es PET in seine Ausgangsstoffe Terephthalsäure und Ethylenglycol ____, wäre es prinzipiell zum Recycling einsetzbar.",
+     "options": {
+      "a": "zersetzt",
+      "b": "zersiedelt",
+      "c": "zerstreut",
+      "d": "zerfahren"
+     },
+     "answer": "a",
+     "original_word": "zersetzt",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "Ebenso können Mehlkäfer (Tenebrio molitor) ausschließlich mit Polystyrol ____ werden",
+     "options": {
+      "a": "ernährt",
+      "b": "erzählt",
+      "c": "erwähnt",
+      "d": "erhitzt"
+     },
+     "answer": "a",
+     "original_word": "ernährt",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}
