@@ -64,7 +64,7 @@ internal fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit
 ) {
-    val ac = SkillAccent.Pruefung
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(
         Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -143,7 +143,7 @@ private fun PlacementLoadingScreen() {
 
 @Composable
 private fun PlacementStaleScreen(onRestart: () -> Unit) {
-    val ac = SkillAccent.Pruefung
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
         Spacer(Modifier.height(24.dp))
         Text("EINSTUFUNG", style = DaylightLabel, color = ac.glow)
@@ -168,7 +168,7 @@ private fun PlacementQuestionContent(
     progress: Float,
     onOptionChosen: (Int) -> Unit
 ) {
-    val ac = SkillAccent.Pruefung
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -231,7 +231,7 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
-    val ac = SkillAccent.Pruefung
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
 
     Box(Modifier.fillMaxSize().testTag("placement")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {

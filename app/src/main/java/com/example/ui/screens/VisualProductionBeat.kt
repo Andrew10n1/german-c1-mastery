@@ -208,15 +208,15 @@ internal fun renderVisualProductionBeat(
         val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
 
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            modifier = Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Schreiben).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             // §07 WRITE (29 Nov 2026): the document surface, not a stage
             // card — kicker, topic as the headline, the prompt as one deck
             // line, the word count as a quiet meta line. No Surface, no
             // border: the text is the interface.
-            Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-            Text(prompt.topic, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+            Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Schreiben.glow)
+            Text(prompt.topic, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold), color = Color.White)
             Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
 
@@ -262,11 +262,19 @@ internal fun renderVisualProductionBeat(
                 // transparent, so text sat bare over the stage
                 // backdrop. An opaque cardSurface container puts them on
                 // 6.48:1 (textSecondary) / 14.68:1 (textPrimary) instead.
+                shape = RoundedCornerShape(22.dp),
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = palette.cardSurface,
-                    unfocusedContainerColor = palette.cardSurface,
-                    disabledContainerColor = palette.cardSurface,
-                    errorContainerColor = palette.cardSurface
+                    focusedContainerColor = com.example.ui.ds.Immersive.Glass,
+                    unfocusedContainerColor = com.example.ui.ds.Immersive.Glass,
+                    disabledContainerColor = com.example.ui.ds.Immersive.Glass,
+                    errorContainerColor = com.example.ui.ds.Immersive.Glass,
+                    focusedBorderColor = Color.Transparent,
+                    unfocusedBorderColor = Color.Transparent,
+                    disabledBorderColor = Color.Transparent,
+                    errorBorderColor = Color.Transparent,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = Color.White
                 )
             )
 
@@ -297,7 +305,7 @@ internal fun renderVisualProductionBeat(
                     color = palette.textSecondary
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
                 if (!atRoundCap) {
                 BeatPrimary(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
@@ -305,7 +313,7 @@ internal fun renderVisualProductionBeat(
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
                         onEvaluateWriting(textToEval, prompt.topic, rewriteMode, if (rewriteMode) originalDraft else null)
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxWidth(),
                     mood = pillarMood(beat.targetPillar),
                     enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
                 )
@@ -313,15 +321,13 @@ internal fun renderVisualProductionBeat(
                 BeatGhost(
                     text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
                     onClick = { showModel = !showModel },
-                    modifier = Modifier.weight(1f),
-                    background = palette.elevatedSurface
+                    modifier = Modifier.fillMaxWidth()
                 )
                 if (rewriteMode) {
                     BeatGhost(
                         text = "Zurück zu Entwurf",
                         onClick = { rewriteMode = false },
-                        modifier = Modifier.weight(1f),
-                        background = palette.elevatedSurface
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
@@ -504,18 +510,19 @@ internal fun renderVisualProductionBeat(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+                .beatStage(com.example.ui.ds.SkillAccent.Sprechen)
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
         ) {
-            // Visual prompt card
+            // Visual prompt: flat on the stage, no nested card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-                color = palette.imprintStageBg,
+                color = Color.Transparent,
                 border = null
             ) {
                 Column(
-                    modifier = Modifier.padding(DsSpace.xxl),
+                    modifier = Modifier.padding(DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
                 ) {
                     Row(
@@ -541,7 +548,7 @@ internal fun renderVisualProductionBeat(
                     // Visual speaking cue
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
-                        color = pillarColor.copy(alpha = 0.1f),
+                        color = Color.White.copy(alpha = 0.12f),
                         border = null
                     ) {
                         Column(
@@ -561,7 +568,7 @@ internal fun renderVisualProductionBeat(
                                 // (directive §3.5): large Spectral, not a
                                 // body-text line inside the cue surface.
                                 style = DsArticleTitle,
-                                color = palette.textPrimary
+                                color = Color.White
                             )
                         }
                     }
@@ -575,13 +582,13 @@ internal fun renderVisualProductionBeat(
                             .forEach { structure ->
                                 Surface(
                                     shape = DsShape.pill,
-                                    color = palette.cardSurface,
+                                    color = Color.White.copy(alpha = 0.12f),
                                     border = null
                                 ) {
                                     Text(
                                         text = structure,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = palette.textPrimary,
+                                        color = Color.White,
                                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                                     )
                                 }
