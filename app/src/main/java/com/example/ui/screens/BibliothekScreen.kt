@@ -467,17 +467,21 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
+            .background(androidx.compose.ui.graphics.Color(0xFF0B1020).copy(alpha = 0.74f))
             .padding(DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
+        com.example.ui.ds.HubScene(
+            com.example.ui.ds.HubSceneKind.Wortschatz,
+            com.example.ui.ds.HubAccent.Wortschatz,
+            Modifier.fillMaxWidth().height(140.dp)
+        )
         Text(
             text = "Was bleibt, wenn du weiterliest.",
             style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
-        com.example.ui.ds.DsButton(text = "Entdecken öffnen", onClick = onExploreMore)
+        com.example.ui.ds.GlassListRow(title = "Entdecken öffnen", onClick = onExploreMore, tag = "library_empty_explore")
     }
 }
 
