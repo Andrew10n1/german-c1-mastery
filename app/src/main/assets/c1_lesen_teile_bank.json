@@ -1281,6 +1281,593 @@
      "explanationDe": "Gefürchtet werden Einnahmeausfälle. Zu volle Ausstellungen werden nicht erwähnt."
     }
    ]
+  },
+  {
+   "id": "lesen_t3_mc_15",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Künstliche Intelligenz im Klassenzimmer",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Seit Programme zur Textgenerierung für jeden zugänglich sind, diskutieren Schulen darüber, wie sie damit umgehen sollen. Einige Lehrkräfte verbieten die Nutzung bei Hausaufgaben, weil sie nicht prüfen können, wer einen Text tatsächlich geschrieben hat. Andere setzen bewusst darauf und lassen Schüler die Antworten eines Programms bewerten und verbessern. Eine Studie an mehreren Gymnasien zeigt, dass Schüler mit diesem Ansatz die Schwächen automatisch erzeugter Texte besser erkennen. Sie zeigt aber auch, dass leistungsschwächere Schüler häufiger dazu neigen, Ergebnisse ungeprüft zu übernehmen. Die Autoren empfehlen daher, den Umgang mit solchen Werkzeugen als festen Teil des Unterrichts zu verankern und Prüfungsformen anzupassen, etwa durch mündliche Nachfragen. Ein Elternverband begrüßt dies grundsätzlich, fordert aber verbindliche Regeln für den Datenschutz, da viele Programme Eingaben speichern. Mehrere Schulen wollen im nächsten Schuljahr Pilotklassen einrichten, in denen Lehrkräfte und Schüler gemeinsam Regeln für den Umgang erarbeiten. Die Ergebnisse sollen nach einem Jahr ausgewertet und anderen Schulen des Landes zur Verfügung gestellt werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_15_q1",
+     "stemDe": "Warum verbieten manche Lehrkräfte die Nutzung?",
+     "options": [
+      "Sie können nicht prüfen, wer einen Text geschrieben hat.",
+      "Die Programme sind zu teuer.",
+      "Die Schüler lernen dadurch zu schnell.",
+      "Die Programme funktionieren nicht."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das Verbot beruht auf der fehlenden Prüfbarkeit. Zu hohe Kosten werden nicht erwähnt."
+    },
+    {
+     "id": "lesen_t3_mc_15_q2",
+     "stemDe": "Was zeigt die Studie über leistungsschwächere Schüler?",
+     "options": [
+      "Sie erkennen Fehler besser als andere.",
+      "Sie übernehmen Ergebnisse häufiger ungeprüft.",
+      "Sie nutzen die Programme seltener.",
+      "Sie schreiben bessere Texte."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Gerade diese Schüler übernehmen häufiger ungeprüft. Besseres Erkennen von Fehlern gilt für die Schüler mit dem bewertenden Ansatz allgemein."
+    },
+    {
+     "id": "lesen_t3_mc_15_q3",
+     "stemDe": "Was fordert der Elternverband?",
+     "options": [
+      "Verbindliche Regeln für den Datenschutz.",
+      "Eine Abschaffung mündlicher Prüfungen.",
+      "Mehr Hausaufgaben.",
+      "Ein Verbot aller Programme."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Verband sorgt sich um gespeicherte Eingaben. Ein Verbot fordert er nicht, er begrüßt den Ansatz grundsätzlich."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_16",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Nachbarschaftshilfe per App",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "In einem Stadtviertel nutzen inzwischen mehr als tausend Menschen eine App, über die Nachbarn kleine Gefälligkeiten austauschen. Wer gerade einkaufen geht, bietet an, etwas mitzubringen, und wer ein Werkzeug braucht, kann es ausleihen. Die Initiatorin erzählt, dass sie ursprünglich nur die Einsamkeit älterer Menschen lindern wollte. Tatsächlich sind inzwischen die Hälfte der Nutzer unter vierzig. Eine Befragung ergab, dass viele erst durch die App erfahren haben, wer im Haus nebenan wohnt. Sozialforscher sehen darin eine Chance, warnen aber, dass digitale Angebote persönliche Kontakte nicht ersetzen. Menschen ohne Smartphone blieben außen vor, und es bestehe die Gefahr, dass Hilfe zu einem Tauschgeschäft werde, bei dem man jeden Gefallen aufrechnet. Die Initiatorin will deshalb zusätzlich ein monatliches Nachbarschaftsfest veranstalten, bei dem sich die Teilnehmer persönlich kennenlernen. Die Stadtverwaltung unterstützt das Projekt mit einem kleinen Zuschuss, hat aber betont, dass sie keine Verantwortung für einzelne Vereinbarungen zwischen Nachbarn übernimmt. Wer Hilfe anbietet, tut dies freiwillig und auf eigene Verantwortung, und die App enthält dazu einen deutlichen Hinweis.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_16_q1",
+     "stemDe": "Was wollte die Initiatorin ursprünglich erreichen?",
+     "options": [
+      "Werkzeuge verkaufen.",
+      "Ein Fest organisieren.",
+      "Die Einsamkeit älterer Menschen lindern.",
+      "Eine Plattform für junge Familien schaffen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Der Ausgangspunkt war die Einsamkeit Älterer. Junge Familien sind nicht das Ziel, obwohl die Hälfte der Nutzer unter vierzig ist."
+    },
+    {
+     "id": "lesen_t3_mc_16_q2",
+     "stemDe": "Was sagt die Befragung?",
+     "options": [
+      "Die meisten Nutzer sind über sechzig.",
+      "Viele wollen die App löschen.",
+      "Viele lernten ihre Nachbarn erst durch die App kennen.",
+      "Die App ersetzt Besuche."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Viele erfuhren erst durch die App, wer nebenan wohnt. Das Alter der Nutzer wird anders beschrieben."
+    },
+    {
+     "id": "lesen_t3_mc_16_q3",
+     "stemDe": "Welche Warnung äußern Sozialforscher?",
+     "options": [
+      "Fremde dürften nichts ausleihen.",
+      "Die App sei zu billig.",
+      "Nachbarn sollten gar nicht helfen.",
+      "Digitale Angebote ersetzen persönliche Kontakte nicht."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Sie warnen vor dem Ersatz persönlicher Kontakte. Hilfe an sich lehnen sie nicht ab."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_17",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Lieferdienste unter Druck",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die Zahl der Lieferdienste für Lebensmittel hat sich in wenigen Jahren stark erhöht, doch viele Anbieter schreiben weiterhin Verluste. Der Grund liegt vor allem in den hohen Kosten für Fahrer und für die Werbung um neue Kunden. Einige Unternehmen haben deshalb ihre Mindestbestellwerte erhöht oder verlangen Gebühren für kurze Lieferungen. Marktforscher beobachten, dass Kunden diese Entwicklung kritisch sehen und häufiger direkt im Laden einkaufen. Gleichzeitig suchen die Anbieter nach neuen Einnahmequellen, etwa durch eigene Marken oder durch Werbung auf ihren Plattformen. Ein Branchenverband rechnet damit, dass es in zwei bis drei Jahren nur noch wenige große Anbieter geben wird, während kleinere regionale Dienste sich nur mit Nischenangeboten halten können. Beschäftigte kritisieren, dass die Bezahlung der Fahrer nicht mit den steigenden Anforderungen Schritt hält, und fordern einen Tarifvertrag für die gesamte Branche. Verbraucherschützer raten Kunden, Preise und Gebühren vor der Bestellung genau zu vergleichen, weil sich die Bedingungen häufig ändern. Zugleich fordern sie, dass Anbieter ihre Gebühren transparent und verständlich ausweisen, damit niemand erst an der Kasse von Zusatzkosten erfährt.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_17_q1",
+     "stemDe": "Warum schreiben viele Anbieter Verluste?",
+     "options": [
+      "Weil zu wenige Kunden bestellen.",
+      "Wegen hoher Kosten für Fahrer und Kundenwerbung.",
+      "Weil die Preise zu hoch sind.",
+      "Wegen fehlender Lager."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Genannt werden Fahrer- und Werbekosten. Zu wenige Bestellungen sind nicht der Grund, die Zahl der Anbieter ist ja gestiegen."
+    },
+    {
+     "id": "lesen_t3_mc_17_q2",
+     "stemDe": "Wie reagieren manche Kunden?",
+     "options": [
+      "Sie bestellen noch mehr.",
+      "Sie kaufen nur noch online.",
+      "Sie wechseln zu Fahrrädern.",
+      "Sie kaufen häufiger direkt im Laden."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Marktforscher sehen eine Rückkehr zum Laden. Mehr Bestellungen wären das Gegenteil."
+    },
+    {
+     "id": "lesen_t3_mc_17_q3",
+     "stemDe": "Was erwartet der Branchenverband?",
+     "options": [
+      "Einen Zuwachs kleiner Anbieter.",
+      "Das Ende aller Lieferdienste.",
+      "Sinkende Lieferpreise.",
+      "Nur noch wenige große Anbieter in zwei bis drei Jahren."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Er rechnet mit Konzentration auf wenige große Anbieter. Regionale Dienste überleben nur mit Nischenangeboten."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_09",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Streaming und das Kino",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der Streaming-Boom hat die Gewohnheiten von Filmfans verändert. Wer früher ins Kino ging, um einen bestimmten Film zu sehen, wartet heute oft ab, bis er online verfügbar ist. [1] Dennoch geben die Betreiber kleiner Kinos nicht auf. Viele setzen auf Programmkino, Gespräche mit Regisseuren und Filmreihen, die es im Netz nicht gibt. [2] Eine Umfrage unter Besuchern zeigt, dass das gemeinsame Erlebnis für viele den Hauptgrund bildet. Wer dabei war, spricht anschließend darüber und empfiehlt den Film weiter. [3] Fachleute raten den Betreibern, ihr Haus stärker als Treffpunkt zu verstehen und mit Vereinen, Schulen und Festivals zusammenzuarbeiten. Auch die Politik beginnt, kleine Kinos als kulturelle Orte zu fördern, etwa durch Zuschüsse für die Modernisierung der Technik. Ob das ausreicht, hängt davon ab, ob es gelingt, ein jüngeres Publikum dauerhaft an die Säle zu binden. Bis dahin bleibt das Kino ein Ort, an dem Geschichten gemeinsam erzählt werden, und viele Betreiber sind überzeugt, dass diese Erfahrung auch in Zukunft Menschen anziehen wird, selbst wenn Filme längst jederzeit zu Hause verfügbar sind.",
+   "pool": [
+    "Kinos haben schon immer Popcorn verkauft.",
+    "Dieser Effekt lässt sich im Wohnzimmer nicht nachbilden.",
+    "Netflix wurde in Deutschland gegründet.",
+    "Dadurch sinken die Besucherzahlen vor allem bei Blockbustern.",
+    "Diese Mischung zieht ein Publikum an, das gezielt nach Besonderem sucht."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_09_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Der Satz zieht die Folge aus dem Abwarten auf die Online-Verfügbarkeit. Der Satz über Popcorn hat keinen Bezug zur Besucherentwicklung."
+    },
+    {
+     "id": "lesen_t2_satz_09_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz fasst das besondere Programm als Mischung zusammen. Der Satz über die Gründung von Netflix gehört nicht zum Programm der Kinos."
+    },
+    {
+     "id": "lesen_t2_satz_09_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz bezieht sich auf das gemeinsame Erlebnis aus dem Satz davor. Der Satz über die Besucherzahlen passt in Lücke 1."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_10",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Elektronische Patientenakte im Alltag",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die elektronische Patientenakte soll Ärzte, Apotheken und Versicherte besser vernetzen. Befunde, Medikamente und Röntgenbilder sollen an einem Ort gespeichert sein und bei Bedarf abgerufen werden können. [1] Wer der Nutzung nicht widerspricht, bekommt die Akte automatisch von seiner Krankenkasse eingerichtet. Wer sie nicht nutzen möchte, kann das einfach erklären. [2] Datenschützer begrüßen diese Wahlfreiheit, kritisieren aber, dass viele Menschen nicht wissen, welche Daten tatsächlich gespeichert werden. Ärzte beklagen zudem, dass die Software vieler Praxen noch nicht richtig mit der Akte zusammenarbeitet. [3] Die Krankenkassen kündigen an, Informationsangebote auszubauen und Beratungstermine anzubieten. Bis die Akte im Alltag selbstverständlich ist, dürfte es jedoch noch einige Jahre dauern, zumal ältere Versicherte häufig keinen einfachen Zugang zu den nötigen Geräten haben und auf Hilfe angewiesen sind. Datenschützer fordern zudem, dass jede Nutzung einer Akte nachvollziehbar protokolliert wird, damit Versicherte jederzeit sehen können, wer ihre Daten abgerufen hat. Erst wenn dieses Vertrauen vorhanden ist, werde die Akte breit akzeptiert, davon sind viele Fachleute überzeugt, und das gelte auch für Menschen, die der Technik grundsätzlich offen gegenüberstehen.",
+   "pool": [
+    "Alle Praxen haben die gleiche Software.",
+    "Dadurch sollen Doppeluntersuchungen und gefährliche Wechselwirkungen vermieden werden.",
+    "Solche technischen Probleme verzögern den Start in der Breite.",
+    "Zwang zur Nutzung besteht allerdings nicht.",
+    "Die Akte wurde schon vor dreißig Jahren eingeführt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_10_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz nennt den Nutzen der Vernetzung. Der Satz über die Einführung vor dreißig Jahren widerspricht dem Text, der von einem Start spricht."
+    },
+    {
+     "id": "lesen_t2_satz_10_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Der Satz leitet zur Möglichkeit des Widerspruchs über. Der Satz über die gleiche Software in allen Praxen widerspricht der Kritik der Ärzte."
+    },
+    {
+     "id": "lesen_t2_satz_10_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz bezieht sich auf die Software-Probleme der Ärzte. Der Satz über die Vermeidung von Doppeluntersuchungen gehört in Lücke 1."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_18",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Flächenverbrauch und Wohnungsbau",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Jeden Tag werden in Deutschland rund fünfzig Hektar Land für Siedlungen und Straßen genutzt, obwohl die Politik seit Jahren ein deutlich niedrigeres Ziel verfolgt. Als Hauptgrund gilt der Wunsch vieler Familien nach einem Eigenheim im Grünen, das nur am Stadtrand oder auf dem Land bezahlbar ist. Umweltverbände fordern deshalb, bestehende Gebäude stärker zu nutzen, Dachgeschosse auszubauen und Baulücken zu schließen, statt neue Flächen zu versiegeln. Architekten weisen allerdings darauf hin, dass Verdichtung nur akzeptiert wird, wenn gleichzeitig Grünflächen und gute Verkehrsanbindungen erhalten bleiben. Mehrere Kommunen testen daher Modelle, bei denen Eigentümer für das Aufstocken von Häusern Zuschüsse erhalten. Ein Gutachten kommt zu dem Schluss, dass sich ein Drittel des Neubaubedarfs im Bestand decken ließe, wenn Genehmigungen schneller erteilt würden. Kritiker halten das für zu optimistisch, weil viele Umbauten an Statik, Lärmschutz oder Denkmalschutz scheitern. Die Landesregierung kündigt an, die Ergebnisse der Modellprojekte in zwei Jahren auszuwerten und danach über neue Regeln zu entscheiden. Bis dahin bleibt der Streit zwischen Verdichtung und Neubau am Stadtrand ein Dauerthema in vielen Gemeinderäten.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_18_q1",
+     "stemDe": "Was gilt als Hauptgrund für den hohen Flächenverbrauch?",
+     "options": [
+      "Der Wunsch nach einem Eigenheim im Grünen.",
+      "Der Bau neuer Straßen für den Güterverkehr.",
+      "Die hohe Zahl neuer Industriegebiete.",
+      "Das Wachstum der Großstädte."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Genannt wird das Eigenheim im Grünen. Industriegebiete werden im Text nicht als Hauptgrund aufgeführt."
+    },
+    {
+     "id": "lesen_t3_mc_18_q2",
+     "stemDe": "Was betonen die Architekten?",
+     "options": [
+      "Verdichtung ist grundsätzlich abzulehnen.",
+      "Verdichtung braucht Grünflächen und gute Anbindung.",
+      "Hochhäuser lösen alle Probleme.",
+      "Neue Flächen sind unproblematisch."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie verbinden Verdichtung mit Grünflächen. Eine grundsätzliche Ablehnung äußern sie nicht."
+    },
+    {
+     "id": "lesen_t3_mc_18_q3",
+     "stemDe": "Warum halten Kritiker das Gutachten für zu optimistisch?",
+     "options": [
+      "Viele Umbauten scheitern an Auflagen wie Statik oder Denkmalschutz.",
+      "Es fehlt Geld für Zuschüsse.",
+      "Die Eigentümer wollen nicht verkaufen.",
+      "Das Gutachten ist veraltet."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Kritiker verweisen auf Statik, Lärmschutz und Denkmalschutz. Fehlende Zuschüsse nennen sie nicht."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_19",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Open Access in der Wissenschaft",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Wissenschaftliche Aufsätze waren lange nur gegen hohe Gebühren zugänglich, die Bibliotheken an die Verlage zahlen mussten. Mit der Open-Access-Bewegung hat sich das verändert: Immer mehr Ergebnisse stehen kostenlos im Internet, finanziert werden sie von den Forschenden oder ihren Einrichtungen. Befürworter betonen, dass öffentlich finanzierte Forschung auch der Öffentlichkeit zugänglich sein sollte. Kritiker verweisen darauf, dass die Gebühren für die Veröffentlichung inzwischen so hoch sein können, dass sich kleine Institute oder Forschende aus ärmeren Ländern sie nicht leisten können. Zudem steigt die Zahl der Zeitschriften, die gegen Bezahlung fast jeden Text annehmen und kaum prüfen. Ein Fachverband schlägt deshalb gemeinnützige Plattformen vor, die von Hochschulen getragen werden und die Prüfung der Aufsätze durch unabhängige Gutachter sicherstellen. Die Umsetzung scheitert bislang jedoch an der Frage, wer die Kosten dauerhaft trägt. Mehrere Länder diskutieren, Mittel aus den Bibliotheksetats künftig direkt für solche Plattformen einzusetzen und damit den Einfluss der großen Verlage zu verringern. Bis dahin raten viele Hochschulen ihren Forschenden, vor der Veröffentlichung genau zu prüfen, welche Zeitschrift seriös arbeitet und welche Kosten entstehen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_19_q1",
+     "stemDe": "Wer finanziert die Veröffentlichung bei Open Access?",
+     "options": [
+      "Allein die Verlage.",
+      "Nur die Bibliotheken.",
+      "Die Forschenden oder ihre Einrichtungen.",
+      "Die Leser durch Abonnements."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Bei Open Access zahlen die Forschenden oder ihre Einrichtungen. Abonnements der Leser gehören zum alten Modell."
+    },
+    {
+     "id": "lesen_t3_mc_19_q2",
+     "stemDe": "Welche Kritik wird geäußert?",
+     "options": [
+      "Die Texte sind nicht lesbar.",
+      "Es gibt zu wenige Zeitschriften.",
+      "Hohe Veröffentlichungsgebühren benachteiligen manche Forschende.",
+      "Die Ergebnisse sind zu früh veröffentlicht."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Kritisiert werden die Gebühren. Eine zu geringe Zahl von Zeitschriften wird nicht beklagt, sie steigt ja."
+    },
+    {
+     "id": "lesen_t3_mc_19_q3",
+     "stemDe": "Woran scheitert der Vorschlag des Fachverbands bislang?",
+     "options": [
+      "Am Widerstand der Leser.",
+      "An der Ablehnung der Hochschulen.",
+      "An fehlenden Gutachtern.",
+      "An der Frage der dauerhaften Finanzierung."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Offen ist, wer die Kosten dauerhaft trägt. Gutachter sollen laut Vorschlag die Prüfung übernehmen."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_20",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Bürgerräte als Beratungsform",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Bürgerräte sollen Entscheidungen der Politik vorbereiten, indem zufällig ausgewählte Menschen über ein Thema beraten und Empfehlungen formulieren. Die Teilnehmenden werden so ausgelost, dass Alter, Geschlecht und Wohnort der Bevölkerung entsprechen. Experten informieren sie, bevor sie in kleinen Gruppen diskutieren. Befürworter sehen darin eine Möglichkeit, Menschen zu erreichen, die sich sonst nicht beteiligen. Skeptiker meinen, dass die Empfehlungen oft folgenlos bleiben, weil die Parlamente nicht an sie gebunden sind. Eine Studie zu mehreren Bürgerräten zeigt, dass die Teilnehmenden danach mehr Vertrauen in politische Verfahren haben, auch wenn ihre Vorschläge nicht umgesetzt wurden. Allerdings fühlen sich Menschen, die nicht ausgelost wurden, häufig übergangen und stellen die Legitimität der Ergebnisse infrage. Ein Politikwissenschaftler empfiehlt daher, die Räte mit anderen Verfahren zu verbinden und die Ergebnisse öffentlich zu erklären. Mehrere Landesregierungen planen nun, Bürgerräte regelmäßig einzusetzen und ihre Empfehlungen im Parlament ausdrücklich zu beantworten. Wie verbindlich diese Antworten sein sollen, ist noch nicht entschieden, und die Opposition verlangt klare Fristen sowie eine öffentliche Begründung, wenn Vorschläge abgelehnt werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_20_q1",
+     "stemDe": "Wie werden die Teilnehmenden ausgewählt?",
+     "options": [
+      "Sie werden von Parteien benannt.",
+      "Sie werden so ausgelost, dass sie die Bevölkerung abbilden.",
+      "Sie bewerben sich freiwillig.",
+      "Sie werden von Experten bestimmt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Das Los sorgt für eine ausgewogene Zusammensetzung. Freiwillige Bewerbungen werden nicht beschrieben."
+    },
+    {
+     "id": "lesen_t3_mc_20_q2",
+     "stemDe": "Welche Kritik äußern Skeptiker?",
+     "options": [
+      "Die Teilnehmer sind zu jung.",
+      "Die Verfahren kosten nichts.",
+      "Experten dürfen nicht informieren.",
+      "Die Empfehlungen bleiben oft folgenlos."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Die Skeptiker bemängeln fehlende Verbindlichkeit. Dass Experten nicht informieren dürften, sagen sie nicht."
+    },
+    {
+     "id": "lesen_t3_mc_20_q3",
+     "stemDe": "Was zeigt die Studie?",
+     "options": [
+      "Alle Vorschläge wurden umgesetzt.",
+      "Das Vertrauen sank deutlich.",
+      "Die Teilnehmenden verloren das Interesse.",
+      "Die Teilnehmenden vertrauen politischen Verfahren danach mehr."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Das Vertrauen stieg, obwohl Vorschläge nicht umgesetzt wurden. Eine vollständige Umsetzung wird nicht berichtet."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_21",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Der Buchmarkt im Wandel",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der deutsche Buchmarkt ist stabil, doch die Gewohnheiten der Leser verändern sich spürbar. Hörbücher und E-Books gewinnen Marktanteile, vor allem bei jüngeren Menschen, die unterwegs lesen oder hören. Gedruckte Bücher bleiben dennoch beliebt, besonders als Geschenk und im Bereich Kinder- und Jugendliteratur. Kleinere Buchhandlungen berichten, dass sie mit Lesungen, Beratung und regionalen Angeboten auf die Konkurrenz im Internet reagieren. Eine Händlerin erzählt, dass Kunden gezielt zu ihr kommen, weil sie Bücher empfohlen bekommen wollen, die sie im Netz nicht gefunden hätten. Verlage klagen jedoch über steigende Papierpreise und höhere Kosten für den Versand, die sich nicht vollständig an die Kunden weitergeben lassen. Der Börsenverein fordert deshalb, die Buchpreisbindung beizubehalten, weil sie kleinen Verlagen und Läden das Überleben sichere. Kritiker sagen, dass die Bindung die Preise künstlich hoch halte, doch eine Mehrheit der Branche sieht darin ein wichtiges Mittel zur Sicherung der Vielfalt. Buchmessen und Literaturfestivals melden steigende Besucherzahlen, was zeigt, dass das Interesse an Büchern und an persönlichen Begegnungen mit Autoren weiter groß ist.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_21_q1",
+     "stemDe": "Wer nutzt Hörbücher und E-Books besonders?",
+     "options": [
+      "Vor allem Buchhändler.",
+      "Vor allem jüngere Menschen unterwegs.",
+      "Nur Schüler im Unterricht.",
+      "Vor allem ältere Leser zu Hause."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text nennt jüngere Menschen. Ältere Leser zu Hause werden nicht als Hauptgruppe aufgeführt."
+    },
+    {
+     "id": "lesen_t3_mc_21_q2",
+     "stemDe": "Wie reagieren kleinere Buchhandlungen?",
+     "options": [
+      "Mit Lesungen, Beratung und regionalen Angeboten.",
+      "Mit dem Verkauf im Internet.",
+      "Mit niedrigeren Preisen.",
+      "Mit längeren Öffnungszeiten."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Genannt werden Lesungen und Beratung. Niedrigere Preise sind wegen der Buchpreisbindung nicht möglich."
+    },
+    {
+     "id": "lesen_t3_mc_21_q3",
+     "stemDe": "Was fordert der Börsenverein?",
+     "options": [
+      "Den Versand zu verbilligen.",
+      "Die Buchpreisbindung beizubehalten.",
+      "Mehr E-Books zu verkaufen.",
+      "Die Buchpreisbindung abzuschaffen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Verband will die Bindung behalten. Kritiker wollen sie lockern, nicht der Verband."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_22",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Weiterbildung im Unternehmen",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Viele Unternehmen klagen über fehlende Fachkräfte und setzen deshalb verstärkt auf Weiterbildung im eigenen Haus. Statt neue Mitarbeiter zu suchen, qualifizieren sie Beschäftigte für neue Aufgaben, etwa im Bereich Datenanalyse oder Programmierung. Eine Befragung zeigt, dass Beschäftigte solche Angebote vor allem dann nutzen, wenn sie in der Arbeitszeit stattfinden und der Nutzen klar erkennbar ist. Probleme entstehen, wenn Führungskräfte die Teilnahme nicht unterstützen oder die neuen Kenntnisse im Alltag nicht gefragt sind. Ein Personalleiter berichtet, dass sein Unternehmen deshalb Lernzeiten fest im Kalender eingeplant hat. Seitdem nehmen deutlich mehr Beschäftigte teil, und die Fluktuation ist gesunken. Gewerkschaften begrüßen den Trend, warnen aber, dass Weiterbildung nicht zu einer zusätzlichen Belastung werden dürfe und fordern einen Rechtsanspruch auf mehrere Tage im Jahr. Arbeitgeber lehnen eine gesetzliche Pflicht ab und verweisen auf die Vielfalt betrieblicher Lösungen. Eine Kammer rät kleineren Betrieben, sich bei der Planung zu verbünden und gemeinsame Kurse zu organisieren, damit auch sie ihren Beschäftigten Angebote machen können.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_22_q1",
+     "stemDe": "Wann nutzen Beschäftigte Weiterbildung laut Befragung vor allem?",
+     "options": [
+      "Wenn sie vom Staat verlangt wird.",
+      "Wenn sie in der Arbeitszeit stattfindet und nützlich ist.",
+      "Wenn sie am Wochenende stattfindet.",
+      "Wenn sie nichts kostet."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Entscheidend sind Arbeitszeit und erkennbarer Nutzen. Das Wochenende wird nicht genannt."
+    },
+    {
+     "id": "lesen_t3_mc_22_q2",
+     "stemDe": "Was hat der Personalleiter getan?",
+     "options": [
+      "Er hat externe Berater eingestellt.",
+      "Er hat Beschäftigte entlassen.",
+      "Er hat die Weiterbildung verboten.",
+      "Er hat Lernzeiten fest im Kalender eingeplant."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Er plante Lernzeiten fest ein. Externe Berater werden nicht erwähnt."
+    },
+    {
+     "id": "lesen_t3_mc_22_q3",
+     "stemDe": "Was fordern die Gewerkschaften?",
+     "options": [
+      "Eine Abschaffung der Weiterbildung.",
+      "Einen Rechtsanspruch auf Weiterbildungstage.",
+      "Mehr Arbeitszeit.",
+      "Weniger Urlaub."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie wollen einen Rechtsanspruch. Die Arbeitgeber lehnen eine gesetzliche Pflicht ab."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_07",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Vier Stimmen zur Gentechnik in der Landwirtschaft",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich bin Landwirt und baue seit zwanzig Jahren Mais an. Wenn eine Sorte weniger Pestizide braucht, wäre das für meinen Betrieb ein Gewinn. Allerdings möchte ich nicht von einem einzigen Saatgutkonzern abhängig sein, der Preise und Bedingungen vorgibt. Außerdem fürchte ich, dass meine Kunden solche Produkte nicht kaufen würden.\n\nText B: Ich forsche an neuen Pflanzensorten. Die Technik ist heute so präzise, dass sich einzelne Eigenschaften gezielt verändern lassen, ohne fremde Gene einzufügen. Ich halte es für einen Fehler, alle Verfahren pauschal zu verbieten, statt jedes Produkt auf seine Risiken zu prüfen. Entscheidend ist eine unabhängige, transparente Zulassung.\n\nText C: Ich bin Verbraucherin und möchte beim Einkaufen wissen, was ich esse. Eine klare Kennzeichnung ist für mich wichtiger als die Frage, ob die Technik gefährlich ist. Wenn ich mich entscheiden kann, ist es meine Sache, ob ich solche Produkte kaufe. Ohne Kennzeichnung fehlt mir das Vertrauen.\n\nText D: Ich arbeite für einen Umweltverband. Selbst wenn einzelne Sorten sicher sind, bleiben die Folgen für Artenvielfalt und für das Ökosystem schwer vorhersagbar. Wir fordern daher das Vorsorgeprinzip: Neue Verfahren sollten erst eingesetzt werden, wenn langfristige Studien vorliegen. Auch regionale Besonderheiten müssen berücksichtigt werden.",
+   "pool": [
+    "Der Sprecher verlangt vor allem klare Kennzeichnung.",
+    "Der Sprecher sieht Chancen, fürchtet aber Abhängigkeit von einem Konzern.",
+    "Der Sprecher fordert Produktprüfung statt pauschaler Verbote.",
+    "Der Sprecher will alle Kontrollen abschaffen.",
+    "Der Sprecher verlangt Vorsorge und langfristige Studien."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_07_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A nennt den Nutzen, aber auch die Abhängigkeit von einem Konzern. Die Aussage zur Produktprüfung gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_07_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Text B verlangt eine Prüfung jedes Produkts statt pauschaler Verbote. Die Aussage zur Kennzeichnung gehört zu Text C."
+    },
+    {
+     "id": "lesen_t4_zuord_07_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Text C verlangt klare Kennzeichnung, um selbst zu entscheiden. Die Aussage zur Vorsorge gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_07_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Text D fordert Vorsorge und langfristige Studien. Die Aussage zur Abhängigkeit von einem Konzern gehört zu Text A."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_08",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Vier Stimmen zur Arbeit im Alter",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich bin zweiundsechzig und arbeite gern, doch mein Rücken macht mir zu schaffen. Ich würde mir ein Modell wünschen, bei dem ich schrittweise weniger arbeite, ohne dass meine Rente viel niedriger ausfällt. Ein abrupter Wechsel wäre für mich zu hart. Mit meinen Kollegen verstehe ich mich bestens.\n\nText B: Ich bin Personalleiterin und sehe, wie viel Erfahrung uns verloren geht, wenn Ältere früh gehen. Viele würden länger bleiben, wenn die Arbeitszeit flexibler wäre und sie jüngere Kollegen anleiten könnten. Das nützt dem Wissenstransfer im Betrieb und gibt den Älteren eine Aufgabe.\n\nText C: Ich bin Ökonom und halte die Debatte für verkürzt. Wenn die Bevölkerung altert, müssen Menschen im Schnitt länger arbeiten, sonst ist die Rente nicht zu finanzieren. Das gilt allerdings nicht für körperlich schwere Berufe, für die es Ausnahmen geben muss.\n\nText D: Ich bin Gewerkschafter und lehne eine pauschale Anhebung des Rentenalters ab. Wer jahrzehntelang auf dem Bau gearbeitet hat, kann nicht mit siebzig noch Dachziegel tragen. Statt Zwang brauchen wir bessere Arbeitsbedingungen und echte Wahlmöglichkeiten. Mit den Arbeitgebern verhandeln wir darüber seit Monaten.",
+   "pool": [
+    "Der Sprecher will das Rentenalter auf fünfzig senken.",
+    "Der Sprecher wünscht sich einen gleitenden Übergang in den Ruhestand.",
+    "Der Sprecher hält längere Arbeit für notwendig, aber mit Ausnahmen.",
+    "Der Sprecher lehnt eine pauschale Anhebung des Rentenalters ab.",
+    "Der Sprecher sieht im Verbleib Älterer einen Nutzen für Wissensweitergabe."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_08_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A wünscht ein Modell mit schrittweise weniger Arbeit. Die Aussage zum Wissenstransfer gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_08_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Text B betont den Nutzen für den Wissenstransfer im Betrieb. Die Aussage über Ausnahmen gehört zu Text C."
+    },
+    {
+     "id": "lesen_t4_zuord_08_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Text C hält längere Arbeit für nötig, nennt aber Ausnahmen. Die Aussage zur Ablehnung einer pauschalen Anhebung gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_08_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D lehnt eine pauschale Anhebung ab. Die Aussage zum gleitenden Übergang gehört zu Text A."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_09",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Vier Stimmen zur Vier-Tage-Woche",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich leite ein kleines Unternehmen und habe die Vier-Tage-Woche testweise eingeführt. Die Produktivität blieb gleich, und die Krankheitstage gingen zurück. Allerdings müssen Kunden weiterhin an allen Werktagen erreichbar sein, was die Planung kompliziert macht. Ich empfehle anderen Betrieben, zuerst klein zu beginnen.\n\nText B: Ich arbeite im Pflegedienst und kann mir eine Vier-Tage-Woche kaum vorstellen. Unsere Patienten brauchen uns jeden Tag, und wir sind ohnehin zu wenige. Eine kürzere Arbeitszeit ohne mehr Personal würde die Last für die Kollegen nur erhöhen.\n\nText C: Ich bin Arbeitsmarktforscherin und sehe in der Debatte vor allem eine Frage der Branche. In Büros mit digitalen Abläufen lässt sich die Zeit leichter verdichten als in der Produktion. Entscheidend ist, ob Arbeit tatsächlich effizienter wird oder nur an weniger Tagen mehr Stunden anfallen.\n\nText D: Ich bin Arbeitgebervertreter und halte eine gesetzliche Vorgabe für falsch. Jede Branche hat andere Bedingungen, und Betriebe sollten selbst entscheiden. Eine pauschale Regel würde vor allem kleine Unternehmen belasten, die Ausfälle nicht ausgleichen können.",
+   "pool": [
+    "Der Sprecher macht den Erfolg von Branche und Effizienz abhängig.",
+    "Der Sprecher will die Wochenarbeitszeit auf sechzig Stunden erhöhen.",
+    "Der Sprecher sieht die Umsetzung wegen Personalmangels als schwierig.",
+    "Der Sprecher lehnt eine gesetzliche Vorgabe ab.",
+    "Der Sprecher hat gute Erfahrungen gemacht und rät zu kleinen Anfängen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_09_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Text A berichtet von guten Erfahrungen und rät zu kleinen Anfängen. Die Aussage zum Personalmangel gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_09_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Text B nennt den Personalmangel als Hindernis. Die Aussage zur Branche gehört zu Text C."
+    },
+    {
+     "id": "lesen_t4_zuord_09_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Text C macht den Erfolg von Branche und Effizienz abhängig. Die Aussage zur Ablehnung einer gesetzlichen Vorgabe gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_09_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D lehnt eine gesetzliche Vorgabe ab. Die Aussage über gute Erfahrungen und kleine Anfänge gehört zu Text A."
+    }
+   ]
   }
  ]
 }

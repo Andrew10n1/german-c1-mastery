@@ -21,6 +21,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Mail
+import androidx.compose.material.icons.rounded.Newspaper
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -432,85 +440,23 @@ fun FortschrittScreen(
     }
 }
 
-/** Werkzeuge card, extracted so the list can be rendered alone (3 Dec 2026, Instinct). */
+/** Werkzeuge section as icon tiles (4 Dec 2026, Instinct): one icon and a one-line label per tool. */
 @Composable
 internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
-    DsCard {
+    val tiles = listOf(
+        com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
+        com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Hearing) to com.example.ROUTE_DIKTAT,
+        com.example.ui.components.ToolTile("fortschritt_tool_Register-Leiter", "Register-Leiter", Icons.Rounded.Tune) to com.example.ROUTE_REGISTER_LEITER,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wiederhol-Prognose", "Wiederhol-Prognose", Icons.Rounded.Repeat) to com.example.ROUTE_SRS_PROGNOSE,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wochen-Brief", "Wochen-Brief", Icons.Rounded.Mail) to com.example.ROUTE_WOCHEN_BRIEF,
+    )
+    androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
         DsSectionHeader(title = "Werkzeuge")
-        FortschrittToolRow(
-            title = "Fehler-Journal",
-            subtitle = "Deine wiederkehrenden Muster, gesammelt aus allen Fertigkeiten",
-            onClick = { onOpenTool(com.example.ROUTE_FEHLER_JOURNAL) },
-        )
-        FortschrittToolRow(
-            title = "Wort-Sichtungen",
-            subtitle = "Deine gespeicherten Wörter in echten Pressesätzen",
-            onClick = { onOpenTool(com.example.ROUTE_WORT_SICHTUNGEN) },
-        )
-        FortschrittToolRow(
-            title = "Prüfungstraining",
-            subtitle = "Lesen und Hören im Prüfungsformat, mit Erklärung zu jeder Antwort",
-            onClick = { onOpenTool(com.example.ROUTE_EXAM_TRAINING) },
-        )
-        FortschrittToolRow(
-            title = "Diktat",
-            subtitle = "Schreib, was du hörst, Wort für Wort geprüft",
-            onClick = { onOpenTool(com.example.ROUTE_DIKTAT) },
-        )
-        FortschrittToolRow(
-            title = "Register-Leiter",
-            subtitle = "Locker, neutral, formell: das richtige Wort wählen",
-            onClick = { onOpenTool(com.example.ROUTE_REGISTER_LEITER) },
-        )
-        FortschrittToolRow(
-            title = "Wiederhol-Prognose",
-            subtitle = "Die nächsten 7 Tage deiner Wiederholungen",
-            onClick = { onOpenTool(com.example.ROUTE_SRS_PROGNOSE) },
-        )
-        FortschrittToolRow(
-            title = "Wochen-Brief",
-            subtitle = "Dein Brief der Woche vom Coach",
-            onClick = { onOpenTool(com.example.ROUTE_WOCHEN_BRIEF) },
-        )
-    }
-}
-
-/** Lane H tool row: one feature entry point, 48dp touch target (2 Dec 2026, Instinct). */
-@Composable
-private fun FortschrittToolRow(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-) {
-    val palette = LocalVibePalette.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .testTag("fortschritt_tool_$title"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Text(
-            text = "→",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary,
+        com.example.ui.components.ToolTileGrid(
+            tiles = tiles.map { it.first },
+            onClick = { tile -> tiles.first { it.first.tag == tile.tag }.second.let(onOpenTool) },
         )
     }
 }
