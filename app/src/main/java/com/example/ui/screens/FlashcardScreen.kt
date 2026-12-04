@@ -139,8 +139,8 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 Spacer(Modifier.height(16.dp))
                 DsButton("Zurück", onBack, tag = "flashcards_back")
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else FlashData(d.deck.filter { !it.derb }, d.ranker, d.corpusTokens, d.byId), store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
-            else -> androidx.compose.runtime.key(round) { Overview(FlashData(d.deck.filter { !it.derb }, d.ranker, d.corpusTokens, d.byId), store, today, colloquialCount = d.deck.count { it.slice != null }, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
+            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
         }
     }
 }
@@ -149,7 +149,7 @@ private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardStat
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, colloquialCount: Int, onStart: (Boolean) -> Unit, onBack: () -> Unit) {
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit) {
     val states = remember { store.load() }
     val inTraining = deck(d, states)
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
@@ -208,7 +208,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, colloquia
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
             DsButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, tag = "flashcards_start")
         }
-        val colloquial = colloquialCount
+        val colloquial = d.deck.count { it.slice != null }
         if (colloquial > 0) {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
