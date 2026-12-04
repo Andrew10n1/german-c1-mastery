@@ -26,7 +26,7 @@ class PlacementSkillBankLoaderTest {
         val json = JSONObject(
             """{"items":[
               {"id":"l1","skill":"LESEN","difficultyTier":2,"passageDe":"Text","promptDe":"p","options":["a","b","c","d"],"correctIndex":0,"explanationDe":"e"},
-              {"id":"h1","skill":"HOEREN","difficultyTier":3,"audioUnitId":"s0-diagnose","promptDe":"p","options":["a","b","c","d"],"correctIndex":3,"explanationDe":"e"},
+              {"id":"h1","skill":"HOEREN","difficultyTier":3,"transcriptDe":"Guten Tag.","promptDe":"p","options":["a","b","c","d"],"correctIndex":3,"explanationDe":"e"},
               {"id":"bad1","skill":"LESEN","difficultyTier":2,"promptDe":"p","options":["a","b","c","d"],"correctIndex":0,"explanationDe":"e"},
               {"id":"bad2","skill":"SPRECHEN","difficultyTier":2,"passageDe":"x","promptDe":"p","options":["a","b","c","d"],"correctIndex":0,"explanationDe":"e"},
               {"id":"l1","skill":"LESEN","difficultyTier":2,"passageDe":"Text","promptDe":"p","options":["a","b","c","d"],"correctIndex":0,"explanationDe":"e"}
