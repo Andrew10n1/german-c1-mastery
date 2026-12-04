@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -181,13 +182,21 @@ internal fun ExamTaskPlayer(
     Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
     Spacer(Modifier.height(8.dp))
     Text(task.titleDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
-    Spacer(Modifier.height(8.dp))
-    Text(task.instructionDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(10.dp))
+    com.example.ui.ds.ExamInfoRow("Aufgabe", listOf(task.instructionDe), "exam_instruction_info", initiallyOpen = true)
+    Spacer(Modifier.height(10.dp))
+    Text("${answers.size} von ${task.questions.size} beantwortet", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("exam_progress_label"))
+    Spacer(Modifier.height(6.dp))
+    Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface)) {
+        Box(Modifier.fillMaxWidth(answers.size.toFloat() / task.questions.size.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(PaletteB.PrimaryFill))
+    }
+    Spacer(Modifier.height(20.dp))
 
     task.passageDe?.let {
-        Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 23.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_passage"))
-        Spacer(Modifier.height(18.dp))
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
+            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_passage"))
+        }
+        Spacer(Modifier.height(24.dp))
     }
     task.transcriptDe?.let { script ->
         if (onSpeak != null && maxPlays != null) {
@@ -214,18 +223,21 @@ internal fun ExamTaskPlayer(
 
     task.questions.forEachIndexed { qi, q ->
         val outcome = result?.outcomes?.getOrNull(qi)
-        Text("${qi + 1}. ${q.stemDe}", style = daylightSerif(19.sp), color = PaletteB.TextPrimary)
-        Spacer(Modifier.height(10.dp))
+        Text("${qi + 1}. ${q.stemDe}", style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
+        Spacer(Modifier.height(14.dp))
         q.options.forEachIndexed { oi, text ->
             val chosen = answers[q.id] == oi
             val isRight = checked && oi == q.correctIndex
             val isWrongPick = checked && chosen && oi != q.correctIndex
-            OptionRow(
-                text = (if (task.format == ExamTaskFormat.SATZERGAENZUNG || task.format == ExamTaskFormat.ZUORDNUNG) "${'A' + oi}  " else "") + text,
-                selected = chosen, right = isRight, wrongPick = isWrongPick, enabled = !checked,
-                tag = "exam_q${qi}_o$oi"
-            ) { answers[q.id] = oi }
-            Spacer(Modifier.height(8.dp))
+            val st = when {
+                isRight -> com.example.ui.ds.ExamTileState.Right
+                isWrongPick -> com.example.ui.ds.ExamTileState.Wrong
+                checked -> com.example.ui.ds.ExamTileState.Dim
+                chosen -> com.example.ui.ds.ExamTileState.Selected
+                else -> com.example.ui.ds.ExamTileState.Idle
+            }
+            com.example.ui.ds.ExamOptionTile(('A' + oi).toString(), text, st, { if (!checked) answers[q.id] = oi }, "exam_q${qi}_o$oi")
+            Spacer(Modifier.height(10.dp))
         }
         if (outcome != null) {
             Spacer(Modifier.height(4.dp))
@@ -268,27 +280,5 @@ internal fun ExamTaskPlayer(
     if (result == null) {
         Spacer(Modifier.height(8.dp))
         DsButton(closeLabel, onClose, tone = DsButtonTone.Text, tag = "exam_close")
-    }
-}
-
-@Composable
-private fun OptionRow(text: String, selected: Boolean, right: Boolean, wrongPick: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
-    val border = when {
-        right -> PaletteB.AccentVioletLight
-        wrongPick -> PaletteB.TextSecondary.copy(alpha = 0.45f)
-        selected -> PaletteB.AccentBlue
-        else -> PaletteB.BorderStroke
-    }
-    val mark = when { right -> "Richtig: "; wrongPick -> "Deine Wahl: "; else -> "" }
-    Row(
-        Modifier.fillMaxWidth().clip(shape)
-            .background(if (selected || right) PaletteB.ElevatedSurface else PaletteB.CardSurface)
-            .border(1.dp, border, shape)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .semantics { role = Role.Button }
-            .padding(horizontal = 16.dp, vertical = 13.dp).testTag(tag)
-    ) {
-        Text(mark + text, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = if (right) PaletteB.AccentVioletLight else PaletteB.TextPrimary)
     }
 }
