@@ -1,5 +1,5 @@
 {
- "provenance": "Selbst verfasst (Instinct, 4 Dec 2026), pending human German review. Tiers sind Schätzungen, nicht empirisch kalibriert. HOEREN-Items fehlen noch. HOEREN: aus vorhandenen Aussagen der Hören-Bank gebaut, 1 Distraktor je Item als Verneinung einer wahren Aussage; Audio nicht gehört (unverifiedAudio).",
+ "provenance": "Selbst verfasst (Instinct, 4 Dec 2026), pending human German review. Tiers sind Schätzungen, nicht empirisch kalibriert. HOEREN-Transkripte sind selbst geschrieben und für TTS gedacht.",
  "items": [
   {
    "id": "pl_les_x_01",
@@ -125,129 +125,121 @@
    "id": "pl_hoe_x_01",
    "skill": "HOEREN",
    "difficultyTier": 1,
-   "audioUnitId": "s0-diagnose",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Guten Morgen, hier spricht die Hausverwaltung Wagner. Ich rufe an, weil am Donnerstag das Wasser im ganzen Haus abgestellt wird. Die Arbeiten an den Leitungen beginnen um acht Uhr und dauern voraussichtlich bis zum frühen Nachmittag. Bitte füllen Sie sich rechtzeitig Wasser ab. Falls Sie am Donnerstag nicht zu Hause sind, hinterlassen Sie bitte Ihren Schlüssel im Büro. Vielen Dank für Ihr Verständnis.",
+   "promptDe": "Warum ruft die Hausverwaltung an?",
    "options": [
-    "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen nur eine kleine Minderheit der Herero und Nama.",
-    "Die Nachkommen haben ihre Forderungen nach Rückgabe von Land und Entschädigung inzwischen zurückgezogen.",
-    "Zwischen 1904 und 1908 ermordeten deutsche Kolonialtruppen keine Angehörigen der Herero und Nama.",
-    "Noch heute fordern Nachkommen die Rückgabe von Land und Entschädigung von Deutschland."
+    "Die Miete wird erhöht.",
+    "Das Wasser wird am Donnerstag abgestellt.",
+    "Die Heizung wird repariert.",
+    "Es gibt einen neuen Hausmeister."
    ],
-   "correctIndex": 3,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "correctIndex": 1,
+   "explanationDe": "Die Hausverwaltung kündigt an, dass das Wasser am Donnerstag abgestellt wird."
   },
   {
    "id": "pl_hoe_x_02",
    "skill": "HOEREN",
    "difficultyTier": 1,
-   "audioUnitId": "c1x-exp-09",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Liebe Fahrgäste, wegen eines Polizeieinsatzes am Hauptbahnhof fällt die Linie 5 heute in beiden Richtungen aus. Bitte nutzen Sie die Linien 2 und 7, die zusätzlich im Fünf-Minuten-Takt fahren. Am Hauptbahnhof selbst halten die Busse heute an der Nordseite. Fahrkarten behalten ihre Gültigkeit. Wir bitten um Entschuldigung für die Unannehmlichkeiten.",
+   "promptDe": "Was sollen Fahrgäste tun?",
    "options": [
-    "Der Trend geht klar zur vollständigen Rückkehr ins Büro an fünf Tagen pro Woche.",
-    "Das Future of Work Lab befragt ausschließlich Vorstände großer Konzerne.",
-    "Der Trend geht zum hybriden Arbeiten, teils von zu Hause, teils im Büro.",
-    "Es gibt noch keinen einzigen Anwesenheits-Pflichttag."
+    "Auf die Linie 5 warten.",
+    "Ein Taxi nehmen.",
+    "Die Linien 2 und 7 benutzen.",
+    "Neue Fahrkarten kaufen."
    ],
    "correctIndex": 2,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "explanationDe": "Die Linien 2 und 7 fahren zusätzlich im Fünf-Minuten-Takt."
   },
   {
    "id": "pl_hoe_x_03",
    "skill": "HOEREN",
    "difficultyTier": 2,
-   "audioUnitId": "s1-explain",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "In unserem Team haben wir lange diskutiert, ob wir die Projektbesprechung auf den Freitagnachmittag legen. Mehrere Kollegen haben dagegen gestimmt, weil dann viele schon im Wochenende sind. Wir haben uns deshalb auf Donnerstagvormittag geeinigt. Außerdem soll die Besprechung nicht länger als eine halbe Stunde dauern, und wer nichts beizutragen hat, muss nicht kommen.",
+   "promptDe": "Worauf hat sich das Team geeinigt?",
    "options": [
-    "Im Faktenforum können nur akkreditierte Journalistinnen und Journalisten Hinweise geben.",
-    "Desinformation begegnet uns fast taeglich, oft mit politischer Agenda.",
-    "Das Waldstück-Video nährt das Gerücht, Polen bringe illegale Migranten nach Deutschland.",
-    "Faktencheck-Redaktionen verbreiten keine Richtigstellungen."
+    "Auf Freitagnachmittag für eine lange Sitzung.",
+    "Auf Donnerstagvormittag für höchstens eine halbe Stunde.",
+    "Auf eine tägliche Besprechung.",
+    "Auf eine Besprechung nur für Führungskräfte."
    ],
    "correctIndex": 1,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "explanationDe": "Die Besprechung findet donnerstags vormittags statt und dauert höchstens 30 Minuten."
   },
   {
    "id": "pl_hoe_x_04",
    "skill": "HOEREN",
    "difficultyTier": 2,
-   "audioUnitId": "c1x-exp-05",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Ich habe mich lange gegen ein Elektroauto gesträubt, vor allem wegen der Reichweite. Mittlerweile fahre ich aber seit einem Jahr eines und bin überrascht, wie wenig mich das stört. Zu Hause lade ich über Nacht, und auf längeren Strecken plane ich einen Ladestopp ein. Teurer ist der Wagen in der Anschaffung, dafür spare ich bei den Betriebskosten.",
+   "promptDe": "Was sagt die Sprecherin über die Betriebskosten?",
    "options": [
-    "Trotz Spotify und anderen Streamingdiensten: Live lebt.",
-    "Wegen Spotify und anderer Streamingdienste besucht kaum noch jemand Konzerte.",
-    "Im kleinen Kammermusiksaal stehen 420 Sitzplätze zur Verfügung.",
-    "Die Eras Tour von Taylor Swift war eine Tournee ohne besondere Größe."
+    "Sie sind höher als beim Verbrenner.",
+    "Sie sind niedriger, obwohl die Anschaffung teurer war.",
+    "Sie sind gleich hoch.",
+    "Sie hat sie nie verglichen."
    ],
-   "correctIndex": 0,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "correctIndex": 1,
+   "explanationDe": "Sie spart bei den Betriebskosten, die Anschaffung war teurer."
   },
   {
    "id": "pl_hoe_x_05",
    "skill": "HOEREN",
    "difficultyTier": 3,
-   "audioUnitId": "s0-profile",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Die Debatte um das Homeoffice wird oft zugespitzt geführt, als gäbe es nur Präsenz oder nur Heimarbeit. Die Wirklichkeit ist differenzierter. Viele Unternehmen merken, dass kreative Phasen vom persönlichen Austausch leben, konzentrierte Einzelarbeit dagegen zu Hause besser gelingt. Entscheidend ist daher weniger das Modell als die Frage, wie Teams ihre Zusammenarbeit bewusst gestalten. Wer das dem Zufall überlässt, riskiert Frust auf beiden Seiten.",
+   "promptDe": "Welche Position vertritt der Sprecher?",
    "options": [
-    "Niederländische Forschende bestätigen das Alter von 17,4 Jahren ausdrücklich.",
-    "Nach dem Lernen schadet Schlaf der Festigung neuen Wissens nachweislich.",
-    "Erwachsene achten kaum darauf, wie sie klingen; das hindert sie nicht am freien Sprechen in der neuen Sprache.",
-    "Ein angebliches Alter, ab dem Sprachlernen steil bergab gehe - eine grosse Online-Studie nannte 17,4 Jahre; niederlaendische Forscher zweifeln das an."
+    "Homeoffice sollte generell verboten werden.",
+    "Alle sollten dauerhaft von zu Hause arbeiten.",
+    "Entscheidend ist, wie Teams ihre Zusammenarbeit bewusst gestalten.",
+    "Die Debatte ist überflüssig."
    ],
-   "correctIndex": 3,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "correctIndex": 2,
+   "explanationDe": "Der Sprecher betont, dass es auf die bewusste Gestaltung der Zusammenarbeit ankommt."
   },
   {
    "id": "pl_hoe_x_06",
    "skill": "HOEREN",
    "difficultyTier": 3,
-   "audioUnitId": "s2-register",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Bei der Bewertung von Studien sollte man nicht nur auf die Schlagzeile achten. Ein Ergebnis, das in einer kleinen Gruppe gefunden wurde, lässt sich nicht ohne Weiteres verallgemeinern. Auch wer eine Studie bezahlt hat, spielt eine Rolle, ohne dass das Ergebnis deshalb automatisch falsch wäre. Hilfreich ist es, nach unabhängigen Wiederholungen zu suchen, bevor man eine Behauptung weiterverbreitet.",
+   "promptDe": "Wozu rät die Sprecherin?",
    "options": [
-    "Ehlers hat über 900 Dialektsprecher im Raum Rostock interviewt.",
-    "Nach seinen Recherchen bestätigt sich die These, Einwanderer verwässerten die Dialekte der Einheimischen.",
-    "Die Schlesier waren vorzuegliche Plattdeutschsprecher.",
-    "In der Literatur wird vertreten, Einwanderer hätten die Dialekte der Einheimischen nicht beeinflusst."
+    "Studien grundsätzlich zu ignorieren.",
+    "Nach unabhängigen Wiederholungen zu suchen.",
+    "Nur große Konzerne als Quelle zu nutzen.",
+    "Schlagzeilen vollständig zu vertrauen."
    ],
-   "correctIndex": 2,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "correctIndex": 1,
+   "explanationDe": "Sie rät, unabhängige Wiederholungen zu suchen, bevor man etwas weiterverbreitet."
   },
   {
    "id": "pl_hoe_x_07",
    "skill": "HOEREN",
    "difficultyTier": 4,
-   "audioUnitId": "s3-disagree",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Es ist verführerisch, Effizienz zum obersten Maßstab politischer Entscheidungen zu erklären. Doch wer jede Verwaltungsleistung nach Kosten und Tempo misst, übersieht, dass manche Verfahren gerade deshalb langsam sind, weil sie Rechte schützen. Eine Genehmigung, die in Minuten erteilt wird, mag effizient sein, ersetzt aber keine sorgfältige Prüfung. Das heißt nicht, dass Bürokratie sakrosankt wäre; es heißt nur, dass Geschwindigkeit allein kein Qualitätsmerkmal ist.",
+   "promptDe": "Was kritisiert der Sprecher?",
    "options": [
-    "Deutschland leidet nach Friedmans Darstellung an einem Überschuss an echter Streitkultur.",
-    "Deutschland sei zu sehr Konsensgesellschaft und brauche mehr Streit.",
-    "Was heute als Streiten gilt, ist in seinen Augen meist Sachstreit auf dem Boden der Tatsachen.",
-    "Deutschland brauche nach Friedman weniger Streit und mehr Konsens."
+    "Dass Bürokratie immer zu langsam sei.",
+    "Dass Effizienz als einziger Maßstab für Verwaltung gelten soll.",
+    "Dass Genehmigungen zu sorgfältig geprüft werden.",
+    "Dass Verwaltung zu viel kostet."
    ],
    "correctIndex": 1,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "explanationDe": "Er warnt davor, Tempo und Kosten zum alleinigen Maßstab zu machen."
   },
   {
    "id": "pl_hoe_x_08",
    "skill": "HOEREN",
    "difficultyTier": 4,
-   "audioUnitId": "s4-ethics",
-   "promptDe": "Welche Aussage passt zum gehörten Beitrag?",
+   "transcriptDe": "Wenn wir von Fachkräftemangel sprechen, meinen wir selten dasselbe. Für den einen heißt es, dass Stellen unbesetzt bleiben, für die andere, dass Bewerber nicht zu den Anforderungen passen. Beides stimmt in Teilen. Ein Teil des Problems ließe sich allerdings durch bessere Arbeitsbedingungen und flexiblere Einstiege lösen, ohne dass Zuwanderung als alleinige Antwort herhalten müsste. Gleichzeitig wäre es naiv zu glauben, Zuwanderung sei verzichtbar.",
+   "promptDe": "Was ist die Haltung der Sprecherin zur Zuwanderung?",
    "options": [
-    "Blockaden fossiler Anlagen haelt er fuer ein probates Mittel.",
-    "Malm hält Sabotage im Klimaschutz für ein illegitimes Mittel.",
-    "Das reichste Prozent verursacht nur halb so viele Emissionen wie die ärmere Hälfte.",
-    "Malm hält Blockaden fossiler Anlagen für kein geeignetes Mittel."
+    "Sie lehnt Zuwanderung ab.",
+    "Sie hält Zuwanderung für die einzige Lösung.",
+    "Sie hält sie für nicht allein ausreichend, aber auch nicht für verzichtbar.",
+    "Sie hält sie für unwichtig."
    ],
-   "correctIndex": 0,
-   "explanationDe": "Diese Aussage steht so im Beitrag; die anderen weichen davon ab.",
-   "unverifiedAudio": true
+   "correctIndex": 2,
+   "explanationDe": "Sie sagt, Zuwanderung sei nicht die alleinige Antwort, aber auch nicht verzichtbar."
   }
  ],
  "canDo": [
@@ -347,5 +339,6 @@
    "tier": 4,
    "statementDe": "Ich kann Texte sprachlich überarbeiten und Register und Stil gezielt an Leser anpassen."
   }
- ]
+ ],
+ "version": 3
 }

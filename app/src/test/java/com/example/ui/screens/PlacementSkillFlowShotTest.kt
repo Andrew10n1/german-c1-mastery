@@ -21,9 +21,9 @@ class PlacementSkillFlowShotTest : BeatShotTestBase() {
     @Test
     fun flowRunsToResult() {
         val bank = PlacementSkillBankLoader.load(androidx.test.core.app.ApplicationProvider.getApplicationContext())
-        val plan = PlacementSkillFlowPlan.build(bank, 3L, audioPlayable = { true })
+        val plan = PlacementSkillFlowPlan.build(bank, 3L, audioPlayable = { true }, ttsAvailable = true)
         var finished = false
-        compose.setContent { GermanC1Theme { PlacementSkillFlowScreen(grammarMastery = 55f, onFinished = { finished = true }, playAudio = {}, playableAudioIds = plan.questions.mapNotNull { it.item.audioUnitId }.toSet(), plan = plan) } }
+        compose.setContent { GermanC1Theme { PlacementSkillFlowScreen(grammarMastery = 55f, onFinished = { finished = true }, playAudio = {}, playableAudioIds = emptySet(), plan = plan) } }
         settle()
         shot("placement_flow_question")
         repeat(plan.questions.size) {

@@ -19,7 +19,7 @@ class PlacementSkillFlowPlanTest {
     @Test
     fun shippedBank_loadsAndPlansFourPerSkill() {
         assertEquals(16, bank.items.size)
-        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { true })
+        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { false }, ttsAvailable = true)
         assertEquals(4, plan.questions.count { it.item.skill == PlacementSkill.LESEN })
         assertEquals(4, plan.questions.count { it.item.skill == PlacementSkill.HOEREN })
         assertEquals(4, plan.canDo.count { it.skill == PlacementSkill.SPRECHEN })
@@ -38,10 +38,16 @@ class PlacementSkillFlowPlanTest {
     }
 
     @Test
-    fun onlyPlayableAudioUnitsAreKept() {
-        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { it == "s0-diagnose" || it == "s1-explain" })
-        val ids = plan.questions.filter { it.item.skill == PlacementSkill.HOEREN }.map { it.item.audioUnitId }
-        assertTrue(ids.isNotEmpty() && ids.all { it == "s0-diagnose" || it == "s1-explain" })
+    fun transcriptItemsNeedTts_andAudioUnitFallbackNeedsPlayableId() {
+        val noTts = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { true }, ttsAvailable = false)
+        // shipped v3 items have transcripts only (no audioUnitId), so without TTS nothing is asked
+        assertTrue(noTts.questions.none { it.item.skill == PlacementSkill.HOEREN })
+        val fallbackBank = PlacementSkillBankLoader.Bank(
+            listOf(PlacementSkillBankLoader.SkillItem("h", PlacementSkill.HOEREN, 1, null, "s0-diagnose", null, "p", listOf("a", "b", "c", "d"), 0, "e")),
+            bank.canDo
+        )
+        assertEquals(1, PlacementSkillFlowPlan.build(fallbackBank, 1L, audioPlayable = { it == "s0-diagnose" }).questions.size)
+        assertEquals(0, PlacementSkillFlowPlan.build(fallbackBank, 1L, audioPlayable = { false }).questions.size)
     }
 
     @Test

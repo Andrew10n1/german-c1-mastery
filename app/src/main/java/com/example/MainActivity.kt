@@ -1502,14 +1502,20 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.PlacementSkillFlowScreen(
                             grammarMastery = viewModel.placementResult.value?.overallGrammarMastery,
                             onFinished = { audioController.stop(); navController.popBackStack(ROUTE_HUB, inclusive = false) },
-                            playAudio = { unitId ->
-                                episodes[unitId]?.let { ep ->
-                                    audioController.togglePodcastStream(
-                                        com.example.audio.PodcastEpisodeItem(
-                                            feedId = "placement", sourceName = ep.sourceLabel ?: "", title = ep.title,
-                                            audioUrl = ep.audioUrl.orEmpty(), pubDate = "", durationLabel = "", summaryDe = ep.task, sourceUrl = ep.url
+                            playAudio = { item ->
+                                val script = item.transcriptDe
+                                if (script != null) {
+                                    // Self-written transcript, spoken by the app's German TTS (KI-Stimme).
+                                    audioController.speakMissionTranscript(script, "placement_${item.id}")
+                                } else {
+                                    episodes[item.audioUnitId]?.let { ep ->
+                                        audioController.togglePodcastStream(
+                                            com.example.audio.PodcastEpisodeItem(
+                                                feedId = "placement", sourceName = ep.sourceLabel ?: "", title = ep.title,
+                                                audioUrl = ep.audioUrl.orEmpty(), pubDate = "", durationLabel = "", summaryDe = ep.task, sourceUrl = ep.url
+                                            )
                                         )
-                                    )
+                                    }
                                 }
                             },
                             playableAudioIds = episodes.keys

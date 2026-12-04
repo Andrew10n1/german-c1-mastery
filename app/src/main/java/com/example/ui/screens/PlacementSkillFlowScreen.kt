@@ -51,14 +51,14 @@ import com.example.ui.ds.daylightSerif
 fun PlacementSkillFlowScreen(
     grammarMastery: Float?,
     onFinished: () -> Unit,
-    playAudio: ((String) -> Unit)? = null,
+    playAudio: ((PlacementSkillBankLoader.SkillItem) -> Unit)? = null,
     playableAudioIds: Set<String> = emptySet(),
     plan: PlacementSkillFlowPlan.Plan? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val activePlan = remember(plan) {
-        plan ?: PlacementSkillFlowPlan.build(PlacementSkillBankLoader.load(context), System.currentTimeMillis(), audioPlayable = { playAudio != null && it in playableAudioIds })
+        plan ?: PlacementSkillFlowPlan.build(PlacementSkillBankLoader.load(context), System.currentTimeMillis(), audioPlayable = { playAudio != null && it in playableAudioIds }, ttsAvailable = playAudio != null)
     }
     val objective = remember { mutableStateListOf<ObjectiveAnswer>() }
     val ratings = remember { mutableStateListOf<CanDoRating>() }
@@ -85,8 +85,8 @@ fun PlacementSkillFlowScreen(
                     Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("placement_skill_passage"))
                     Spacer(Modifier.height(16.dp))
                 }
-                if (q.item.audioUnitId != null && playAudio != null) {
-                    DsButton("Anhören oder pausieren", { playAudio(q.item.audioUnitId!!) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
+                if ((q.item.transcriptDe != null || q.item.audioUnitId != null) && playAudio != null) {
+                    DsButton("Anhören oder pausieren", { playAudio(q.item) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
                     Spacer(Modifier.height(16.dp))
                 }
                 Text(q.item.promptDe, style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
