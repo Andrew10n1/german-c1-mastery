@@ -306,13 +306,16 @@ internal fun HeuteCover(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
+                    var ctaScale by androidx.compose.runtime.remember(actionLabel) { androidx.compose.runtime.mutableStateOf(1f) }
                     Text(
                         text = actionLabel,
-                        style = DaylightButtonText,
+                        style = DaylightButtonText.copy(fontSize = DaylightButtonText.fontSize * ctaScale),
                         color = com.example.ui.ds.PaletteB.InkOnLight,
                         textAlign = TextAlign.Center,
-                        maxLines = 2,
+                        maxLines = 1,
+                        softWrap = false,
                         overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { r -> if (r.hasVisualOverflow && ctaScale > 0.7f) ctaScale -= 0.08f },
                         // CI diagnostic (14:48): a one-line label 586px wide inside a 714px box still
                         // reported visual overflow; filling the width makes layout width == box width.
                         modifier = Modifier.fillMaxWidth()
