@@ -8,8 +8,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import com.example.data.curriculum.GoetheMock
 import com.example.data.curriculum.GoetheMockLoader
 import com.example.data.curriculum.HoerenPassageLoader
+import com.example.data.curriculum.HoerenPracticeLoader
 import com.example.data.curriculum.SchreibenTaskLoader
 import org.json.JSONArray
+import org.json.JSONObject
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -65,6 +67,21 @@ class GoetheMockShotTest : BeatShotTestBase() {
         compose.waitForIdle()
         compose.onNodeWithTag("goethe_h_play").assertExists()
         shot("goethe_modelltest_hoeren_phone")
+    }
+
+    @Test fun hoerenUebungPhone() {
+        val sets = HoerenPracticeLoader.parse(JSONObject(File(assets(), HoerenPracticeLoader.FILE).readText()))
+        val p = HoerenPassageLoader.parse(JSONArray(File(assets(), HoerenPassageLoader.FILE).readText()))
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    HoerenUebungScreen(onBack = {}, sets = sets, passages = p)
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("hoeren_uebung_play").assertExists()
+        shot("hoeren_uebung_phone")
     }
 
     @Test fun schreibaufgabenPhone() {

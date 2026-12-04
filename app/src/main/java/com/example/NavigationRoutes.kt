@@ -59,6 +59,7 @@ const val ROUTE_EXAM_TRAINING = "exam_training"
 const val ROUTE_EXAM_MOCK = "exam_mock"
 const val ROUTE_EXAM_MOCK_GOETHE = "exam_mock_goethe"
 const val ROUTE_SCHREIBEN_AUFGABEN = "schreiben_aufgaben"
+const val ROUTE_HOEREN_UEBUNG = "hoeren_uebung"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
@@ -109,7 +110,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
-    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_SCHREIBEN_AUFGABEN -> ROUTE_HUB
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOEREN_UEBUNG -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route

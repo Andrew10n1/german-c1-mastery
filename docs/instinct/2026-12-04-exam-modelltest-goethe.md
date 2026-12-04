@@ -9,3 +9,4 @@
 - 13:36: Schreiben tasks replaced by lane S v3 (fixes the "drei Leitpunkte" criterion text).
 - 13:37: lane G Lesen-only mocks 04 to 06 added (tiles say "Nur Lesen"). Combined c1_modellsatz files ignored as duplicates.
 - 13:38: lane G Schreiben/Sprechen for mocks 04 to 06 merged in. Mocks 01 to 06 now have Lesen, Schreiben, Sprechen; Hören only for 01 to 03.
+- 13:39: lane G Hören practice pool (77 MC items over the 9 passages): HoerenPracticeLoader, HoerenUebungScreen (route hoeren_uebung, Werkzeuge tile "Hören üben"): play the recording, answer, check, text after checking, both labels and credit shown. Transcripts joined from the passage file. Test: HoerenPracticeLoaderTest. UNCOMPILED at app level until CI.
