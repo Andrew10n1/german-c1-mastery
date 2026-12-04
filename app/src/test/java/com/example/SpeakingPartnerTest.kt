@@ -1,0 +1,88 @@
+package com.example
+
+import com.example.ai.AIProvider
+import com.example.ai.AIRequest
+import com.example.ai.AIResponse
+import com.example.domain.speaking.SpeakingPartner
+import com.example.domain.speaking.SpeakingPartner.Turn
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
+import org.junit.Test
+
+class SpeakingPartnerTest {
+    private val sc = SpeakingPartner.scenarios.first()
+
+    private class Fake(val body: String? = null, val boom: Boolean = false) : AIProvider {
+        var lastPrompt = ""
+        override suspend fun generate(request: AIRequest): AIResponse {
+            lastPrompt = request.prompt
+            if (boom) throw java.io.IOException("offline")
+            return AIResponse(body!!, request.model, 10, 10)
+        }
+    }
+
+    @Test
+    fun `prompt carries rules, focus labels and transcript`() {
+        val p = SpeakingPartner.buildPrompt(sc, listOf(Turn(false, "Hallo"), Turn(true, "Ich wohne klein.")), "C1", listOf("KASUS_FALSCH"))
+        assertTrue(p.contains("KASUS_FALSCH"))
+        assertTrue(p.contains("LERNER: Ich wohne klein."))
+        assertTrue(p.contains("höchstens ${SpeakingPartner.MAX_REPLY_WORDS} Wörter"))
+    }
+
+    @Test
+    fun `parse keeps at most two real corrections and drops identical ones`() {
+        val json = """{"reply":"Spannend! Und wie ist die Nachbarschaft?","corrections":[
+          {"original":"ich bin gegangen zu","better":"ich bin gegangen zu","label":"X"},
+          {"original":"mit dem Auto fahren","better":"mit dem Auto zu fahren","label":"INFINITIV_ZU"},
+          {"original":"wegen dem Lärm","better":"wegen des Lärms","label":"KASUS_FALSCH"},
+          {"original":"a","better":"b","label":"DRITTE"}]}"""
+        val r = SpeakingPartner.parse(json)
+        assertEquals(2, r.corrections.size)
+        assertEquals("INFINITIV_ZU", r.corrections[0].label)
+        assertEquals("gemini", r.source)
+    }
+
+    @Test
+    fun `provider failure falls back to the offline script`() = runTest {
+        val r = SpeakingPartner.reply(Fake(boom = true), sc, listOf(Turn(false, sc.openingDe), Turn(true, "Gut.")))
+        assertEquals("offline-script", r.source)
+        assertEquals(sc.followUpsDe[0], r.replyDe)
+        assertTrue(r.corrections.isEmpty())
+    }
+
+    @Test
+    fun `no provider means opening line first and no spend`() = runTest {
+        val r = SpeakingPartner.reply(null, sc, emptyList())
+        assertEquals(sc.openingDe, r.replyDe)
+    }
+
+    @Test
+    fun `malformed model output falls back instead of crashing`() = runTest {
+        val r = SpeakingPartner.reply(Fake("{\"reply\":\"\"}"), sc, listOf(Turn(true, "Hallo")))
+        assertEquals("offline-script", r.source)
+    }
+
+    @Test
+    fun `summary counts learner words and ranks labels`() {
+        val h = listOf(Turn(false, "Frage?"), Turn(true, "Ich finde es gut so"), Turn(true, "Ja genau"))
+        val c = listOf(
+            SpeakingPartner.Correction("a", "b", "KASUS_FALSCH"),
+            SpeakingPartner.Correction("c", "d", "KASUS_FALSCH"),
+            SpeakingPartner.Correction("e", "f", "WORTSTELLUNG")
+        )
+        val s = SpeakingPartner.summarize(h, c, aiUsed = true)
+        assertEquals(2, s.turns)
+        assertEquals(6, s.learnerWords)
+        assertEquals("KASUS_FALSCH", s.topLabels.first().first)
+        assertFalse(SpeakingPartner.summarize(h, emptyList(), false).correctionsAvailable)
+    }
+
+    @Test
+    fun `session finishes after the turn limit`() {
+        val h = List(SpeakingPartner.DEFAULT_MAX_TURNS) { Turn(true, "x") }
+        assertTrue(SpeakingPartner.isFinished(h))
+        assertFalse(SpeakingPartner.isFinished(h.drop(1)))
+    }
+}
