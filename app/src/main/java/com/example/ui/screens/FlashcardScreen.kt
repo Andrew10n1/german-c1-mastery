@@ -138,6 +138,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     val today = remember { System.currentTimeMillis() / 86_400_000L }
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
+    var collocationsOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
     var catchUp by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid, StageBg))).statusBarsPadding()) {
@@ -149,8 +150,8 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 Spacer(Modifier.height(16.dp))
                 DsButton("Zurück", onBack, tag = "flashcards_back")
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed, d.comeback) else d, store, today, sizeOverride = if (catchUp) com.example.domain.engine.ComebackPolicy.catchUpSessionSize(FlashcardEngine.dueCount(d.deck, store.load(), today)).takeIf { it > 0 } else null, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
-            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; catchUp = false; running = true }, onCatchUp = { colloquialOnly = false; catchUp = true; running = true }, onBack = onBack) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed, d.comeback) else if (collocationsOnly) FlashData(FlashcardEngine.collocationDeck(d.deck), d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed, d.comeback) else d, store, today, sizeOverride = if (catchUp) com.example.domain.engine.ComebackPolicy.catchUpSessionSize(FlashcardEngine.dueCount(d.deck, store.load(), today)).takeIf { it > 0 } else null, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
+            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; collocationsOnly = false; catchUp = false; running = true }, onStartCollocations = { colloquialOnly = false; collocationsOnly = true; catchUp = false; running = true }, onCatchUp = { colloquialOnly = false; collocationsOnly = false; catchUp = true; running = true }, onBack = onBack) }
         }
     }
 }
@@ -159,7 +160,7 @@ private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardStat
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onCatchUp: () -> Unit, onBack: () -> Unit) {
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onStartCollocations: () -> Unit, onCatchUp: () -> Unit, onBack: () -> Unit) {
     val states = remember { store.load() }
     val inTraining = deck(d, states)
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
@@ -237,6 +238,14 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 DsButton("Nur Umgangssprache · $colloquial", { onStart(true) }, tone = DsButtonTone.Chip, tag = "flashcards_start_colloquial")
+            }
+        }
+        val collocations = remember(d, states) { FlashcardEngine.collocationProgress(d.deck, states) }
+        if (collocations.second > 0) {
+            // Kollokationen (4 Dec 2026, Instinct): flat chip, same style as the colloquial one.
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                DsButton("Nur Kollokationen · ${collocations.first} von ${collocations.second} sicher", onStartCollocations, tone = DsButtonTone.Chip, tag = "flashcards_start_collocations")
             }
         }
         Spacer(Modifier.height(48.dp))
@@ -323,7 +332,10 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, s
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     var hint by remember(position) { mutableStateOf(false) }
-    val hasCloze = card.clozeAnswer != null
+    // Production share (4 Dec 2026, Instinct): a guaranteed share of the session is reviewed
+    // with the meaning as cue and the learner types the German word.
+    val productionIds = remember(queue.size) { FlashcardEngine.productionIds(queue.toList(), today) }
+    val hasCloze = card.clozeAnswer != null && card.id !in productionIds
     val answer = if (hasCloze) card.clozeAnswer!! else card.expression
 
     fun finish(grade: CardGrade) {
