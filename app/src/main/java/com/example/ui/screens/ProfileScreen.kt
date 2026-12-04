@@ -939,19 +939,20 @@ fun ProfileScreen(
             }
         }
         if (confirmDeleteData) {
-            SonareDialog(
+            com.example.ui.ds.ImmersiveDialog(
                 title = "Alle Lerndaten löschen?",
-                text = "Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.",
-                confirmLabel = "Löschen",
-                dismissLabel = "Abbrechen",
-                danger = true,
+                onDismiss = { confirmDeleteData = false },
                 tag = "delete_data_dialog",
+                confirmText = "Löschen",
                 onConfirm = {
                     confirmDeleteData = false
                     onDeleteAllLearnerData()
                 },
-                onDismiss = { confirmDeleteData = false }
-            )
+                dismissText = "Abbrechen",
+                accent = SkillAccent.Sprechen
+            ) {
+                com.example.ui.ds.DialogText("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.")
+            }
         }
     }
 }
