@@ -26,7 +26,7 @@ class PronunciationDrillBankLoaderTest {
         val j = JSONObject("""{"drills":[
           {"word":"a","ipa":"[a]","targetSpan":"a","category":"UMLAUT_ROUNDING","tipDe":"t"},
           {"word":"a","ipa":"[a]","targetSpan":"a","category":"UMLAUT_ROUNDING","tipDe":"t"},
-          {"word":"b","ipa":"[b]","targetSpan":"b","category":"Z_TS","tipDe":"t"},
+          {"word":"b","ipa":"[b]","targetSpan":"b","category":"NOT_A_CATEGORY","tipDe":"t"},
           {"word":"c","ipa":"","targetSpan":"c","category":"ICH_ACH_CH","tipDe":"t"}]}""")
         assertEquals(listOf("a"), PronunciationDrillBankLoader.parse(j).map { it.word })
     }
