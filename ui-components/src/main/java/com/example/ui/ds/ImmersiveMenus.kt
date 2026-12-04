@@ -3,6 +3,7 @@ package com.example.ui.ds
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,20 +59,33 @@ fun GlassChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modif
 /** Segmented menu: glass track, white selected segment. Tags: `${tagPrefix}_$index`, as SegmentedPillMenu. */
 @Composable
 fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, tagPrefix: String = "segmented_tab") {
-    Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Immersive.Glass).padding(4.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    // Tabs share the width when each gets at least 80dp; otherwise the row scrolls and every label keeps its full width.
+    androidx.compose.foundation.layout.BoxWithConstraints(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Immersive.Glass).padding(4.dp),
     ) {
-        options.forEachIndexed { i, label ->
-            val on = i == selectedIndex
-            Box(
-                Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
-                    .background(if (on) Color.White else Color.Transparent)
-                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
-                    .testTag("${tagPrefix}_$i"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), color = if (on) Immersive.Ink else Color.White, maxLines = 1)
+        val scrolling = maxWidth / options.size.coerceAtLeast(1) < 80.dp
+        Row(
+            (if (scrolling) Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier.fillMaxWidth()).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            options.forEachIndexed { i, label ->
+                val on = i == selectedIndex
+                Box(
+                    (if (scrolling) Modifier else Modifier.weight(1f)).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
+                        .background(if (on) Color.White else Color.Transparent)
+                        .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
+                        .testTag("${tagPrefix}_$i"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        label,
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                        color = if (on) Immersive.Ink else Color.White,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = if (scrolling) 18.dp else 4.dp),
+                    )
+                }
             }
         }
     }

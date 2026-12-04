@@ -494,7 +494,7 @@ private fun BibliothekPage(
     androidx.compose.runtime.CompositionLocalProvider(
         androidx.compose.material3.LocalContentColor provides DaylightColors.Ivory
     ) {
-        Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+        Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 hero()
                 Column(
@@ -536,70 +536,58 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
  */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
+    // Scene band on top, text below it: the shelf scene never sits under the headline.
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 70.dp.toSp() }
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(170.dp)
-            .background(DaylightColors.Night)
-            .drawWithCache {
-                val linear = Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgBase, 0.6f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgBase
-                )
-                val glow = Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.BgTop.copy(alpha = 0.55f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(size.width, 0f),
-                    radius = 900f
-                )
-                onDrawBehind {
-                    drawRect(linear)
-                    drawRect(glow)
-                }
-            }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 46.dp.toSp() }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
-        ShelfScene(modifier = Modifier.matchParentSize(), backdrop = false)
-        Text(
-            text = "BIBLIOTHEK",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
-        )
-        Text(
-            text = "LESEN",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(end = 6.dp, top = 38.dp)
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onOpenReadingRoom)
-                .testTag("library_reading_room")
-                .padding(horizontal = 18.dp, vertical = 16.dp)
-        )
-        Column(
-            modifier = Modifier.fillMaxSize().padding(start = 22.dp, end = 22.dp, top = 66.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+        Box(Modifier.fillMaxWidth().height(160.dp)) {
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
+            ShelfScene(modifier = Modifier.matchParentSize(), backdrop = false)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Fundstücke",
-                style = daylightHero(heroSize),
-                color = ivory,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.semantics { heading() }
+                text = "BIBLIOTHEK",
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.92f),
+                maxLines = 1
             )
             Text(
-                text = summary.uppercase(),
+                text = "LESEN",
                 style = DaylightLabel,
-                color = ivory.copy(alpha = 0.8f),
+                color = Color.White,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                    .background(Color.White.copy(alpha = 0.16f))
+                    .clickable(role = Role.Button, onClick = onOpenReadingRoom)
+                    .testTag("library_reading_room")
+                    .padding(horizontal = 18.dp, vertical = 14.dp)
             )
         }
+        Text(
+            text = "Fundstücke",
+            style = daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(horizontal = 22.dp).semantics { heading() }
+        )
+        Text(
+            text = summary.uppercase(),
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.9f),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 22.dp)
+        )
     }
 }
 

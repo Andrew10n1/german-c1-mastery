@@ -92,7 +92,7 @@ private val StageBg = PaletteB.BgBase
 private val OnDark = PaletteB.TextPrimary
 private val Ember = com.example.ui.ds.HubAccent.Wortschatz.glow
 private val OnEmber = PaletteB.TextPrimary
-private val Soft = PaletteB.TextSecondary.copy(alpha = 0.65f)
+private val Soft = Color.White.copy(alpha = 0.84f)
 
 private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
@@ -359,7 +359,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 }
                 }
             }
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(if (revealed && result == null) 0.12f else 1f))
             if (result == null) {
                 if (!revealed) {
                     // Persistent input label (audit, 3 Dec 2026): a placeholder is not a
@@ -426,11 +426,11 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
     val glow = when (grade) {
         CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.32f), Color.Transparent), radius = 1100f)
         CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.14f), Color.Transparent), radius = 1100f)
-        CardGrade.MISSED -> Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.3f)), radius = 1400f)
+        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.30f), Color.Transparent), radius = 1300f)
     }
     Box(
         Modifier.fillMaxSize()
-            .background(StageBg.copy(alpha = 0.95f))
+            .background(com.example.ui.ds.HubAccent.Wortschatz.deep.copy(alpha = 0.97f))
             .background(glow)
             .clickable(onClick = onContinue)
             .testTag("flashcards_next"),
@@ -441,12 +441,12 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
             Spacer(Modifier.height(18.dp))
             Text(
                 when (grade) { CardGrade.KNEW -> "Richtig"; CardGrade.ALMOST -> "Fast, achte auf die Schreibung"; CardGrade.MISSED -> "Kommt gleich nochmal" },
-                style = daylightSerif(28.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result")
+                style = daylightSerif(34.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result")
             )
             Spacer(Modifier.height(10.dp))
-            Text(answer, style = daylightSerif(44.sp), color = Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
+            Text(answer, style = daylightSerif(48.sp), color = if (grade == CardGrade.MISSED) Color.White else Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
             Spacer(Modifier.height(26.dp))
-            Text("TIPPEN ZUM WEITERMACHEN", style = DaylightLabel, color = Soft)
+            Text("TIPPEN ZUM WEITERMACHEN", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
         }
     }
 }

@@ -428,7 +428,7 @@ fun CoachHubScreen(
                         Text("WARUM DAS WICHTIG IST", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.HubAccent.Coach.glow)
                         Text(priority.whyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
-                    DsGlowButton(text = "Mit meinem Coach sprechen", onClick = onTalkToCoach, mood = DsMood.PRIMARY)
+                    com.example.ui.ds.ImmersiveButton(text = "Mit meinem Coach sprechen", onClick = onTalkToCoach, tag = "coach_talk_lernplan", accent = com.example.ui.ds.HubAccent.Coach)
                 }
             }
         }

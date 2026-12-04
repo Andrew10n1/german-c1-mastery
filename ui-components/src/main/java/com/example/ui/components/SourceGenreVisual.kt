@@ -2,6 +2,11 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -104,53 +109,56 @@ fun sourceGenreFor(vararg hints: String?): SourceGenre? {
 fun SourceGenreVisualCard(genre: SourceGenre, modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
     val spec = sourceGenreSpec(genre)
-    val colors: List<Color> = listOf(palette.primaryAccent, palette.secondaryAccent, palette.goldAccent, palette.tertiaryAccent, palette.primaryAccent)
-    Surface(
-        modifier = modifier.fillMaxWidth().testTag("source_genre_visual_${genre.name}"),
-        shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
-        color = palette.cardSurface,
-        border = BorderStroke(1.2.dp, palette.borderStroke)
+    val colors: List<Color> = listOf(palette.primaryAccent, palette.secondaryAccent, palette.tertiaryAccent, palette.primaryAccent)
+    // 4 Dec 2026 (worker 4, UNCOMPILED): flat, no outer card or borders. A vertical
+    // rail of numbered nodes, hint under each label, then filled connector chips.
+    Column(
+        modifier = modifier.fillMaxWidth().testTag("source_genre_visual_${genre.name}")
+            .clip(RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp))
+            .background(palette.elevatedSurface.copy(alpha = 0.55f))
+            .padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(
-                "APP-GRAFIK · NICHT VOM ANBIETER",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textSecondary
-            )
-            Text(genre.titleDe, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            Text(genre.subtitleDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        Text(
+            "APP-GRAFIK · NICHT VOM ANBIETER",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textSecondary
+        )
+        Text(genre.titleDe, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+        Text(genre.subtitleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             spec.nodes.forEachIndexed { index, node ->
                 val color = colors[index % colors.size]
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.Top
                 ) {
-                    Surface(shape = DsShape.pill, color = color.copy(alpha = 0.18f), border = BorderStroke(1.dp, color.copy(alpha = 0.6f))) {
-                        Text(
-                            "${index + 1} · ${node.label}",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                        )
+                    Box(
+                        modifier = Modifier.size(30.dp).clip(CircleShape).background(color.copy(alpha = 0.28f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("${index + 1}", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     }
-                    Text(node.hint, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
+                        Text(node.label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        Text(node.hint, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    }
                 }
             }
-            Text(
-                spec.connectorsHeadingDe.uppercase(),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                spec.connectors.forEach { c ->
-                    Surface(
-                        shape = DsShape.pill,
-                        color = palette.elevatedSurface,
-                        border = BorderStroke(1.dp, palette.borderStroke)
-                    ) {
-                        Text(c, style = MaterialTheme.typography.labelMedium, color = palette.textPrimary, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
-                    }
-                }
+        }
+        Text(
+            spec.connectorsHeadingDe.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.primaryAccent
+        )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            spec.connectors.forEach { c ->
+                Text(
+                    c,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textPrimary,
+                    modifier = Modifier.clip(DsShape.pill).background(palette.primaryAccent.copy(alpha = 0.16f)).padding(horizontal = 12.dp, vertical = 6.dp)
+                )
             }
         }
     }

@@ -233,12 +233,13 @@ fun UebenHubScreen(
                     contentPadding = 0.dp
                 ) {
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(Modifier.weight(1.25f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
                                 text = category.title,
-                                style = com.example.ui.ds.daylightSerif(30.sp).copy(fontWeight = FontWeight.Black),
+                                style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.Black),
                                 color = androidx.compose.ui.graphics.Color.White,
-                                maxLines = 1
+                                maxLines = 1,
+                                softWrap = false
                             )
                             Text(
                                 text = category.caption,
@@ -250,7 +251,7 @@ fun UebenHubScreen(
                         com.example.ui.ds.HubScene(
                             com.example.ui.ds.HubSceneKind.Grammatik,
                             com.example.ui.ds.HubAccent.Grammatik,
-                            Modifier.size(170.dp)
+                            Modifier.weight(1f).height(140.dp)
                         )
                     }
                 }
