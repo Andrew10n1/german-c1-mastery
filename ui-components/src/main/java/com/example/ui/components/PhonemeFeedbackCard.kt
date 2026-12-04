@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.audio.GermanPhonemeCategory
 import com.example.audio.GermanPhonemeReport
 import com.example.audio.PhonemeStatus
 import com.example.audio.PhonemeWordFeedback
@@ -137,7 +138,7 @@ private fun PhonemeScoreHeader(
                     border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.55f))
                 ) {
                     Text(
-                        text = report.overallAccuracyPercent?.let { "$it% phonetische Klarheit" }
+                        text = report.overallAccuracyPercent?.let { "$it% Klarheit" }
                             ?: "Noch keine Lautbewertung",
                         style = com.example.ui.ds.DaylightLabel,
                         color = scoreColor,
@@ -257,6 +258,14 @@ private fun PhonemeWordHeatmapChips(
             }
 }
 
+private fun stripLabel(category: GermanPhonemeCategory): String = when (category) {
+    GermanPhonemeCategory.C1_WORD_STRESS -> "Akzent"
+    GermanPhonemeCategory.AUSLAUTVERHAERTUNG -> "-b/-d/-g"
+    GermanPhonemeCategory.Z_TS -> "[ts]"
+    GermanPhonemeCategory.W_V -> "[v]/[f]"
+    else -> category.ipaBadge.substringBefore(" ")
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PhonemeCategoryStrip(
@@ -289,7 +298,7 @@ private fun PhonemeCategoryStrip(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = catScore.category.ipaBadge.substringBefore(" "),
+                            text = stripLabel(catScore.category),
                             style = com.example.ui.ds.DaylightLabel,
                             color = col,
                             maxLines = 1,

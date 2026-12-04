@@ -339,7 +339,7 @@ object GermanPhonemeAnalyzer {
         if (longVowel != null) {
             return PhonemeClassification(
                 span = longVowel.value,
-                ipa = "[ː]",
+                ipa = "[${longVowel.value.first()}ː]",
                 category = GermanPhonemeCategory.VOWEL_LENGTH,
                 tip = "In ‚$lower‘ ist der Vokal lang: ruhig halten, nicht verkürzen."
             )
