@@ -109,7 +109,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Sie sind nur bis vierzehn Uhr geöffnet."
+     "explanationDe": "Richtig: Die Schalter sind nur bis vierzehn Uhr geöffnet. Eine Öffnung bis zum Abend wird nicht erwähnt."
     },
     {
      "id": "hoeren_t1_rf_02_q2",
@@ -119,7 +119,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Sie können an den Automaten erledigt werden."
+     "explanationDe": "Falsch: Überweisungen sind weiterhin möglich, nämlich an den Automaten im Foyer; nur die Schalter sind eingeschränkt."
     },
     {
      "id": "hoeren_t1_rf_02_q3",
@@ -129,7 +129,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Man soll einen Termin vereinbaren."
+     "explanationDe": "Richtig: Für Beratung soll ein Termin vereinbart werden. Dass man einfach vorbeikommen kann, sagt der Text nicht."
     },
     {
      "id": "hoeren_t1_rf_02_q4",
@@ -139,7 +139,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Sie bleibt am Freitag geschlossen."
+     "explanationDe": "Falsch: Die Geschäftsstelle am Marktplatz bleibt am Freitag komplett geschlossen, nicht nur verkürzt geöffnet."
     }
    ]
   },
@@ -161,7 +161,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Wegen der Regenvorhersage ist es eine Woche später."
+     "explanationDe": "Richtig: Das Fest findet wegen der Regenvorhersage eine Woche später statt, nicht am ursprünglichen Samstag."
     },
     {
      "id": "hoeren_t1_rf_03_q2",
@@ -171,7 +171,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Vor allem für den Nachmittag."
+     "explanationDe": "Falsch: Helfer werden vor allem für den Nachmittag gesucht. Der Vormittag wird nicht genannt."
     },
     {
      "id": "hoeren_t1_rf_03_q3",
@@ -181,7 +181,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Der Eintritt ist frei, nur für das Essen wird um eine Spende gebeten."
+     "explanationDe": "Falsch: Der Eintritt ist frei; nur für das Essen wird um eine kleine Spende gebeten."
     },
     {
      "id": "hoeren_t1_rf_03_q4",
@@ -191,7 +191,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Man trägt sich in die Liste im Eingang ein."
+     "explanationDe": "Richtig: Wer einen Kuchen mitbringen möchte, trägt sich in die Liste im Eingang ein. Eine Anmeldung per Telefon wird nicht erwähnt."
     }
    ]
   },
@@ -213,7 +213,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Der Vormittag bleibt überwiegend sonnig."
+     "explanationDe": "Richtig: Der Vormittag bleibt überwiegend sonnig, erst am Nachmittag ziehen Wolken auf."
     },
     {
      "id": "hoeren_t1_rf_04_q2",
@@ -223,7 +223,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Gewitter werden gegen sechzehn Uhr erwartet."
+     "explanationDe": "Falsch: Gewitter sind erst gegen sechzehn Uhr möglich, nicht schon am Morgen."
     },
     {
      "id": "hoeren_t1_rf_04_q3",
@@ -233,7 +233,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Das wird ausdrücklich empfohlen."
+     "explanationDe": "Richtig: Wanderer sollen spätestens am Mittag die Gipfel verlassen, um Gewittern auszuweichen."
     },
     {
      "id": "hoeren_t1_rf_04_q4",
@@ -243,7 +243,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Achtundzwanzig Grad gelten für das Tal, oben etwa zwölf."
+     "explanationDe": "Falsch: Achtundzwanzig Grad gelten für das Tal; auf zweitausend Metern sind es etwa zwölf Grad."
     }
    ]
   },
@@ -265,7 +265,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Er fährt am Haupteingang ab."
+     "explanationDe": "Falsch: Der Bus fährt am Haupteingang ab, nicht wie zuerst angekündigt am Parkplatz."
     },
     {
      "id": "hoeren_t1_rf_05_q2",
@@ -275,7 +275,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Man soll sich bis Ende der Woche verbindlich anmelden."
+     "explanationDe": "Richtig: Die verbindliche Anmeldung ist bis zum Ende der Woche nötig, damit die Restaurantplätze feststehen."
     },
     {
      "id": "hoeren_t1_rf_05_q3",
@@ -285,7 +285,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Wünsche nach vegetarischem oder veganem Essen sollen dort angegeben werden."
+     "explanationDe": "Falsch: Essenswünsche werden abgefragt; vegetarisches oder veganes Essen soll bei der Anmeldung angegeben werden."
     },
     {
      "id": "hoeren_t1_rf_05_q4",
@@ -295,7 +295,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Sie ist gegen achtzehn Uhr geplant."
+     "explanationDe": "Falsch: Die Rückfahrt ist gegen achtzehn Uhr geplant, nicht schon am frühen Nachmittag."
     }
    ]
   },
@@ -593,7 +593,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Foto und alter Ausweis werden genannt."
+     "explanationDe": "Richtig: Für den Personalausweis werden ein biometrisches Foto und der alte Ausweis verlangt. Ein Reisepass wird hier nicht genannt."
     },
     {
      "id": "hoeren_t1_rf_06_q2",
@@ -603,7 +603,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Derzeit nur mit Termin."
+     "explanationDe": "Falsch: Reisepassanträge werden derzeit nur mit Termin angenommen, nicht ohne."
     },
     {
      "id": "hoeren_t1_rf_06_q3",
@@ -613,7 +613,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Das wird zusätzlich verlangt."
+     "explanationDe": "Richtig: Für die Ummeldung wird zusätzlich die Bestätigung des Vermieters verlangt."
     },
     {
      "id": "hoeren_t1_rf_06_q4",
@@ -623,7 +623,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Es schließt um sechzehn Uhr."
+     "explanationDe": "Falsch: Das Büro schließt heute bereits um sechzehn Uhr, nicht erst um achtzehn Uhr."
     }
    ]
   },
@@ -645,7 +645,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Sie beginnt zehn Minuten später."
+     "explanationDe": "Falsch: Die Vorstellung beginnt zehn Minuten später, weil der Hauptdarsteller im Stau steht."
     },
     {
      "id": "hoeren_t1_rf_07_q2",
@@ -655,7 +655,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Das wird so gesagt."
+     "explanationDe": "Richtig: Die Pause findet nach dem zweiten Akt statt, nicht früher oder später."
     },
     {
      "id": "hoeren_t1_rf_07_q3",
@@ -665,7 +665,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Zwanzig Minuten."
+     "explanationDe": "Falsch: Die Pause dauert zwanzig Minuten, nicht eine halbe Stunde."
     },
     {
      "id": "hoeren_t1_rf_07_q4",
@@ -675,7 +675,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Das ist die Prognose der Ansage."
+     "explanationDe": "Richtig: Die Aufführung endet voraussichtlich gegen dreiundzwanzig Uhr. Dass sie früher endet, wird nicht gesagt."
     }
    ]
   },
@@ -697,7 +697,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Statt montags."
+     "explanationDe": "Richtig: Die Container werden künftig donnerstags geleert, nicht mehr montags."
     },
     {
      "id": "hoeren_t1_rf_08_q2",
@@ -707,7 +707,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Nur zwischen acht und zwanzig Uhr."
+     "explanationDe": "Falsch: Glas darf nur zwischen acht und zwanzig Uhr eingeworfen werden, nicht rund um die Uhr."
     },
     {
      "id": "hoeren_t1_rf_08_q3",
@@ -717,7 +717,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Zwei neue Container."
+     "explanationDe": "Richtig: An der Grundschule werden zwei neue Container aufgestellt, nicht an einer anderen Stelle."
     },
     {
      "id": "hoeren_t1_rf_08_q4",
@@ -727,7 +727,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Ab dem ersten Oktober."
+     "explanationDe": "Falsch: Die Änderung gilt ab dem ersten Oktober, nicht erst ab dem ersten November."
     }
    ]
   },
@@ -749,7 +749,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Die Stadtplanerin stellt drei Varianten vor."
+     "explanationDe": "Richtig: Die Stadtplanerin stellt drei Varianten vor. Dass es nur eine Variante gibt, wird nicht gesagt."
     },
     {
      "id": "hoeren_t1_rf_09_q2",
@@ -759,7 +759,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Abgestimmt wird nicht."
+     "explanationDe": "Falsch: Heute wird nicht abgestimmt; die Rückmeldungen gehen an den Stadtrat."
     },
     {
      "id": "hoeren_t1_rf_09_q3",
@@ -769,7 +769,7 @@
       "falsch"
      ],
      "correctIndex": 0,
-     "explanationDe": "Richtig: Das steht im Text."
+     "explanationDe": "Richtig: Der Stadtrat entscheidet im Dezember, nicht schon heute Abend."
     },
     {
      "id": "hoeren_t1_rf_09_q4",
@@ -779,7 +779,7 @@
       "falsch"
      ],
      "correctIndex": 1,
-     "explanationDe": "Falsch: Eine halbe Stunde."
+     "explanationDe": "Falsch: Für Fragen ist eine halbe Stunde vorgesehen, nicht nur zehn Minuten."
     }
    ]
   },
