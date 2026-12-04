@@ -53,4 +53,20 @@ class GoetheMockLoaderTest {
     @Test fun missingFilesGiveNull() {
         assertNull(GoetheMockLoader.parse(null, null))
     }
+
+    @Test fun hoerenFilesLoadWithAudioAndCredit() {
+        GoetheMockLoader.HOEREN_FILES.forEach { f ->
+            val m = GoetheMockLoader.parse(null, null, text(f))!!
+            assertEquals(f, 10, m.hoerenNotes!!.items.size)
+            assertEquals(f, 15, m.hoerenMc!!.items.size)
+            assertEquals(f, 2, m.hoerenMc!!.passages.size)
+            val ps = listOf(m.hoerenNotes!!.passage) + m.hoerenMc!!.passages
+            ps.forEach { p ->
+                assertTrue(p.id, File(dir, "hoeren_passages/${p.audioFile}").isFile)
+                assertTrue(p.id, p.attributionDe.contains("CC BY-SA"))
+                assertTrue(p.id, p.audioCheckDe.isNotBlank())
+            }
+            m.hoerenMc!!.items.forEach { i -> assertTrue(f, m.hoerenMc!!.passages.any { it.id == i.passageId }) }
+        }
+    }
 }

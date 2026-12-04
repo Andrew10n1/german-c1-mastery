@@ -43,7 +43,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Schreibaufgaben (4 Dec 2026, Instinct; UNCOMPILED until CI). 40 tasks from lane S, written by
+ * Schreibaufgaben (4 Dec 2026, Instinct; UNCOMPILED until CI). 40 tasks (v2) from lane S, written by
  * Instinct and labelled so on screen. Pick a Textsorte, get a task with 3 Leitpunkte, write, watch
  * the word count, then tick your own four criteria. No model answer, no grading, nothing saved.
  * [tasks] is injectable for tests. PaletteB only, du-form UI, Sie only inside the task wording.
@@ -74,7 +74,7 @@ fun SchreibenAufgabenScreen(
             )
             Spacer(Modifier.height(14.dp))
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(null to "Alle", "FORUMSBEITRAG" to "Forumsbeitrag", "LESERBRIEF" to "Leserbrief", "FORMELLER_BRIEF" to "Formeller Brief").forEach { (k, label) ->
+                listOf(null to "Alle", "FORUMSBEITRAG" to "Forumsbeitrag", "LESERBRIEF" to "Leserbrief", "UEBUNG_BRIEF_FREI" to "Brief, freie Übung").forEach { (k, label) ->
                     DsChip(text = label, selected = format == k, onClick = { format = k; index = 0 },
                         modifier = Modifier.heightIn(min = 48.dp), tag = "schreiben_filter_${k ?: "alle"}")
                 }
@@ -93,6 +93,7 @@ fun SchreibenAufgabenScreen(
                         Text(task.situationDe, style = body, color = PaletteB.TextSecondary, modifier = Modifier.testTag("schreiben_situation"))
                         Spacer(Modifier.height(8.dp))
                         Text(task.taskDe, style = body, color = PaletteB.TextPrimary)
+                        task.inputDe?.let { Text("Ausgangssatz: $it", style = body, color = PaletteB.TextSecondary, modifier = Modifier.testTag("schreiben_input_sentence")) }
                         task.leitpunkteDe.forEachIndexed { i, p -> Text("${i + 1}. $p", style = body, color = PaletteB.TextPrimary) }
                     }
                     Spacer(Modifier.height(12.dp))

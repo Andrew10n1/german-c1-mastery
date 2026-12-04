@@ -60,6 +60,26 @@ data class GoetheSprechen2(
     val contentPoints: List<String>, val authorship: String
 )
 
+data class GoetheHoerenPassage(
+    val id: String, val article: String, val sourceUrl: String, val audioSourceUrl: String,
+    /** Path under assets/hoeren_passages/. */
+    val audioFile: String, val durationSec: Double, val textLicence: String, val audioLicence: String,
+    val audioCheckDe: String, val transcriptDe: String, val noteDe: String
+) {
+    val attributionDe: String
+        get() = "Wikipedia-Artikel \u201E$article\u201C ($textLicence), gesprochen von Freiwilligen, Aufnahme $audioLicence. Text: $sourceUrl, Audio: $audioSourceUrl."
+}
+data class GoetheNote(val n: Int, val promptDe: String, val answer: String)
+data class GoetheHoerenMcItem(val n: Int, val questionDe: String, val options: Map<String, String>, val answer: String, val passageId: String)
+data class GoetheHoerenNotes(
+    val instructionDe: String, val minutes: Int, val passage: GoetheHoerenPassage, val items: List<GoetheNote>,
+    val deviationDe: String, val authorship: String
+)
+data class GoetheHoerenMc(
+    val instructionDe: String, val minutes: Int, val passages: List<GoetheHoerenPassage>, val items: List<GoetheHoerenMcItem>,
+    val deviationDe: String, val authorship: String
+)
+
 data class GoetheMock(
     val id: String,
     val structureNoteDe: String,
@@ -69,7 +89,9 @@ data class GoetheMock(
     val schreiben1: GoetheSchreiben1?,
     val schreiben2: GoetheSchreiben2?,
     val sprechen1: GoetheSprechen1?,
-    val sprechen2: GoetheSprechen2?
+    val sprechen2: GoetheSprechen2?,
+    val hoerenNotes: GoetheHoerenNotes? = null,
+    val hoerenMc: GoetheHoerenMc? = null
 )
 
 object GoetheMockLoader {
@@ -77,6 +99,7 @@ object GoetheMockLoader {
     const val LESEN_FILE = "c1_goethe_lesen_mock_01.json"
     const val LESEN_FILE_2 = "c1_goethe_lesen_mock_02.json"
     const val LESEN_FILE_3 = "c1_goethe_lesen_mock_03.json"
+    val HOEREN_FILES = listOf("c1_goethe_hoeren_mock_01.json", "c1_goethe_hoeren_mock_02.json", "c1_goethe_hoeren_mock_03.json")
     const val SCHREIBEN_SPRECHEN_FILE = "c1_goethe_schreiben_sprechen_mock_01.json"
     const val SCHREIBEN_SPRECHEN_FILE_2 = "c1_goethe_schreiben_sprechen_mock_02.json"
     const val SCHREIBEN_SPRECHEN_FILE_3 = "c1_goethe_schreiben_sprechen_mock_03.json"
@@ -93,16 +116,17 @@ object GoetheMockLoader {
         fun read(name: String) = runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }
             .onFailure { Log.w(TAG, "$name unreadable: ${it.message}") }.getOrNull()
         return listOfNotNull(
-            parse(read(LESEN_FILE), read(SCHREIBEN_SPRECHEN_FILE)),
-            parse(read(LESEN_FILE_2), read(SCHREIBEN_SPRECHEN_FILE_2)),
-            parse(read(LESEN_FILE_3), read(SCHREIBEN_SPRECHEN_FILE_3))
+            parse(read(LESEN_FILE), read(SCHREIBEN_SPRECHEN_FILE), read(HOEREN_FILES[0])),
+            parse(read(LESEN_FILE_2), read(SCHREIBEN_SPRECHEN_FILE_2), read(HOEREN_FILES[1])),
+            parse(read(LESEN_FILE_3), read(SCHREIBEN_SPRECHEN_FILE_3), read(HOEREN_FILES[2]))
         )
     }
 
-    fun parse(lesenJson: String?, schreibenSprechenJson: String?): GoetheMock? {
+    fun parse(lesenJson: String?, schreibenSprechenJson: String?, hoerenJson: String? = null): GoetheMock? {
         val lesen = lesenJson?.let { runCatching { JSONObject(it) }.getOrNull() }
         val ss = schreibenSprechenJson?.let { runCatching { JSONObject(it) }.getOrNull() }
-        if (lesen == null && ss == null) return null
+        val hoeren = hoerenJson?.let { runCatching { JSONObject(it) }.getOrNull() }
+        if (lesen == null && ss == null && hoeren == null) return null
         fun part(root: JSONObject?, name: String): JSONObject? {
             val arr = root?.optJSONArray("tasks") ?: return null
             return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.firstOrNull { it.optString("task") == name }
@@ -110,7 +134,7 @@ object GoetheMockLoader {
         fun <T> safe(name: String, block: () -> T?): T? =
             runCatching(block).onFailure { Log.w(TAG, "Skipping $name: ${it.message}") }.getOrNull()
         return GoetheMock(
-            id = lesen?.optString("id").orEmpty().ifBlank { ss?.optString("id").orEmpty() },
+            id = lesen?.optString("id").orEmpty().ifBlank { ss?.optString("id").orEmpty() }.ifBlank { hoeren?.optString("id").orEmpty() },
             structureNoteDe = lesen?.optString("structure_note").orEmpty(),
             lesen1 = safe("Lesen 1") { part(lesen, "Lesen Aufgabe 1")?.let(::lesen1) },
             lesen2 = safe("Lesen 2") { part(lesen, "Lesen Aufgabe 2")?.let(::lesen2) },
@@ -118,7 +142,9 @@ object GoetheMockLoader {
             schreiben1 = safe("Schreiben 1") { part(ss, "Schreiben Aufgabe 1")?.let(::schreiben1) },
             schreiben2 = safe("Schreiben 2") { part(ss, "Schreiben Aufgabe 2")?.let(::schreiben2) },
             sprechen1 = safe("Sprechen 1") { part(ss, "Sprechen Aufgabe 1")?.let(::sprechen1) },
-            sprechen2 = safe("Sprechen 2") { part(ss, "Sprechen Aufgabe 2")?.let(::sprechen2) }
+            sprechen2 = safe("Sprechen 2") { part(ss, "Sprechen Aufgabe 2")?.let(::sprechen2) },
+            hoerenNotes = safe("Hören 1") { part(hoeren, "Hören Aufgabe 1")?.let(::hoerenNotes) },
+            hoerenMc = safe("Hören 2") { part(hoeren, "Hören Aufgabe 2")?.let(::hoerenMc) }
         )
     }
 
@@ -206,4 +232,44 @@ object GoetheMockLoader {
         o.optString("format"), o.getString("situation"), o.getString("instruction"),
         strings(o.getJSONArray("options")), strings(o.getJSONArray("content_points")), o.optString("authorship")
     )
+
+    private fun hoerenPassage(o: JSONObject): GoetheHoerenPassage {
+        val src = o.getString("source")
+        val audioSrc = o.getString("audio_source")
+        require(src.startsWith("https://") && audioSrc.startsWith("https://")) { "urls must be https" }
+        val tl = o.getString("text_licence")
+        val al = o.getString("audio_licence")
+        require(tl.isNotBlank() && al.isNotBlank()) { "licence missing" }
+        return GoetheHoerenPassage(
+            o.getString("passage_id"), o.getString("article"), src, audioSrc, o.getString("audio_file_in_lane_S_bundle"),
+            o.optDouble("duration_sec", 0.0), tl, al, o.optString("audio_check"), o.getString("transcript_de"), o.optString("note")
+        )
+    }
+
+    private fun hoerenNotes(o: JSONObject): GoetheHoerenNotes {
+        val items = o.getJSONArray("items")
+        return GoetheHoerenNotes(
+            o.getString("instruction"), o.optInt("time_min"), hoerenPassage(o.getJSONObject("passage")),
+            (0 until items.length()).map { items.getJSONObject(it) }.map { GoetheNote(it.getInt("n"), it.getString("note_prompt"), it.getString("answer")) },
+            o.optString("deviation_from_exam"), o.optString("authorship")
+        )
+    }
+
+    private fun hoerenMc(o: JSONObject): GoetheHoerenMc {
+        val ps = o.getJSONArray("passages")
+        val items = o.getJSONArray("items")
+        return GoetheHoerenMc(
+            o.getString("instruction"), o.optInt("time_min"),
+            (0 until ps.length()).map { hoerenPassage(ps.getJSONObject(it)) },
+            (0 until items.length()).map { items.getJSONObject(it) }.map {
+                val opts = it.getJSONObject("options")
+                GoetheHoerenMcItem(
+                    it.getInt("n"), it.getString("question"),
+                    opts.keys().asSequence().sorted().associateWith { k -> opts.getString(k) },
+                    it.getString("answer"), it.getString("passage_id")
+                )
+            },
+            o.optString("deviation_from_exam"), o.optString("authorship")
+        )
+    }
 }

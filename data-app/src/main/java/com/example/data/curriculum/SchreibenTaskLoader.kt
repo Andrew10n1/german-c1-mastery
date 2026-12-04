@@ -5,8 +5,8 @@ import android.util.Log
 import org.json.JSONArray
 
 /**
- * Schreiben task bank (4 Dec 2026, Instinct). Lane S: 40 tasks (Forumsbeitrag, Leserbrief, formeller
- * Brief), 3 Leitpunkte, four self-check criteria each. Written by Instinct, not checked by humans
+ * Schreiben task bank (4 Dec 2026, Instinct). Lane S: 40 tasks (v2, 4 Dec 2026: Forumsbeitrag, Leserbrief,
+ * freie Brief-Übung), 5 Leitpunkte, 200+ words, four self-check criteria each, optional start sentence. Written by Instinct, not checked by humans
  * ([labelDe] says so, shown on screen). No model answers, no automatic grading. One bad item is
  * skipped (logged), a missing file is an empty list, a duplicate id keeps the first.
  */
@@ -23,13 +23,16 @@ data class SchreibenTask(
     val targetWords: String,
     val register: String,
     val criteria: List<SchreibenCriterion>,
-    val labelDe: String
+    val labelDe: String,
+    /** Optional start sentence (v2 files), written by Instinct, not a quote. */
+    val inputDe: String? = null
 ) {
     val formatDe: String
         get() = when (format) {
             "FORUMSBEITRAG" -> "Forumsbeitrag"
             "LESERBRIEF" -> "Leserbrief"
             "FORMELLER_BRIEF" -> "Formeller Brief"
+            "UEBUNG_BRIEF_FREI" -> "Brief, freie Übung"
             else -> format
         }
 }
@@ -65,7 +68,8 @@ object SchreibenTaskLoader {
                 if (!seen.add(id)) return@runCatching null
                 SchreibenTask(
                     id, o.getString("format"), o.getString("topicDe"), o.getString("situationDe"), o.getString("taskDe"),
-                    points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria, LABEL_DE
+                    points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria, LABEL_DE,
+                    o.optString("inputDe").ifBlank { null }
                 )
             }.onFailure { Log.w(TAG, "Skipping task ${o.optString("id", "?")}: ${it.message}") }.getOrNull()
         }

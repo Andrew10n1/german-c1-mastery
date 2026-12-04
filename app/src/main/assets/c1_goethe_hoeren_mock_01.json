@@ -1,0 +1,320 @@
+{
+ "id": "c1_hoeren_mock_01",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Frisbee_p006",
+    "article": "Frisbee",
+    "source": "https://de.wikipedia.org/wiki/Frisbee",
+    "revid": 270792835,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Frisbee-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Frisbee_p006.mp3",
+    "start_sec": 71.3,
+    "end_sec": 190.3,
+    "duration_sec": 119.0,
+    "asr_match": 0.79,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "Die heutige Bezeichnung „Frisbee“ lässt sich historisch auf eine Übertragung des Firmennamens „Frisbie Pie Company“ zurückführen. Dieses Familienunternehmen wurde 1871 von dem Bäcker William Russel Frisbie in Bridgeport (Connecticut) an der amerikanischen Ostküste gegründet. Diese Bäckerei verkaufte unter anderem Torten in runden Kuchenformen (Pie-Tins). In den 1940er Jahren begannen Kinder mit den weggeworfenen Formen zu spielen, die aber nur über sehr kurze Distanzen flugfähig waren. Dies beobachtete Walter Frederick Morrison, der in seiner Kindheit selbst die Kuchen der „Frisbie Pie Company“ gekauft hatte, und machte sich daran, die Flugeigenschaften zu verbessern. Er begann damit, die Formen mit Metallringen zu stabilisieren, aber das brachte nicht den erwünschten Erfolg. Nach weiterem Tüfteln hielt er 1948 die erste aus Kunststoff selbstgefertigte Scheibe in den Händen. 1951 schuf Morrison seine zweite Scheibe, die „Pluto-Platte“, die ab dem 13. Januar 1957 kommerziell von Wham-O hergestellt und vertrieben wurde. Dieses Modell besaß schon einige wichtige Merkmale, die auch die heutigen Scheiben noch aufweisen, zum Beispiel die Riefen im äußeren Drittel auf der Oberseite der Scheibe, die die Flugbahn stabilisieren. 1959 hörte Rich Knerr, einer der Inhaber von Wham-O, zum ersten Mal den Ausdruck „Frisbie/Frisbee“. Er wusste nichts über die Herkunft des Namens, ließ aber die fliegenden Scheiben unter dem Handelsnamen „Frisbee“ eintragen. 1980 stellte Rainer Pawelke innerhalb eines pädagogischen Sporttheaterprojektes das Frisbee-Spiel an der Universität Regensburg vor, an der er als Dozent in der Sportlehrerausbildung tätig war. In einem 1986 vom deutschen Bundeswissenschaftsministerium in Auftrag gegebenen Forschungsprojekt wurden unter seiner Leitung neue Bewegungsspiele mit der Frisbeescheibe entwickelt, u. a.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Gründungsjahr der Frisbie Pie Company",
+     "answer": "1871",
+     "evidence": "1871"
+    },
+    {
+     "n": 2,
+     "note_prompt": "Ort der Firmengründung",
+     "answer": "Bridgeport",
+     "evidence": "Bridgeport"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Was verkaufte die Bäckerei unter anderem?",
+     "answer": "Torten",
+     "evidence": "Torten"
+    },
+    {
+     "n": 4,
+     "note_prompt": "In welchem Jahrzehnt spielten Kinder mit den Kuchenformen?",
+     "answer": "1940er",
+     "evidence": "1940er"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Wer wollte die Flugeigenschaften verbessern?",
+     "answer": "Morrison",
+     "evidence": "Morrison"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Jahr der ersten Kunststoffscheibe",
+     "answer": "1948",
+     "evidence": "1948"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Name der zweiten Scheibe",
+     "answer": "Pluto-Platte",
+     "evidence": "Pluto-Platte"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Firma, die die Scheibe ab 1957 herstellte",
+     "answer": "Wham-O",
+     "evidence": "Wham-O"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Was stabilisiert die Flugbahn?",
+     "answer": "Riefen",
+     "evidence": "Riefen"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Universität, an der das Frisbee-Spiel 1980 vorgestellt wurde",
+     "answer": "Regensburg",
+     "evidence": "Regensburg"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Osterhase_p008",
+     "article": "Osterhase",
+     "source": "https://de.wikipedia.org/wiki/Osterhase",
+     "revid": 272332640,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Osterhase-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Osterhase_p008.mp3",
+     "start_sec": 91.3,
+     "end_sec": 200.8,
+     "duration_sec": 109.4,
+     "asr_match": 0.78,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Die Verbindung des christlichen Osterfestes mit dem Ei als Symbol ist für verschiedene europäische Länder spätestens aus dem Mittelalter bekannt, möglicherweise auch früher anzusetzen. Es gibt daneben seit Ambrosius auch eine ältere Deutung des Hasen als Auferstehungssymbol. Die vielfältige christliche Hasensymbolik fand im Mittelalter in vielen Bildwerken ihren Ausdruck, siehe Hase in der Kunst. Die Verbindung des Hasen mit dem österlichen Eierbrauch ist jedoch noch unklar, auch wenn die Fruchtbarkeit der Hasen für sich allein eine enge Verbindung zum Frühling hat. Folgende Hypothesen werden gerne angeführt: Einige frühe bemalte Ostereier zeigen das Dreihasenbild – eine Darstellung von drei Hasen mit lediglich drei Ohren insgesamt, bei denen aufgrund der „Doppelverwendung“ von Ohren dennoch jeder Hase zwei Ohren hat; dies ist heute ein bekanntes Symbol für die Dreieinigkeit (die ursprüngliche Bedeutung ist unklar). Eventuell könnte man von dieser Darstellung auf den Hasen als Eierlieferant gekommen sein. An einer Stelle der Bibel, dem Ps 104,18 , wird in älteren Übersetzungen von „Hasen“ gesprochen. Grund dafür war die lateinische Übersetzung von Spr 30,26 , in der Hieronymus das hebräische „schafan“ (Klippschliefer) mit „lepusculus“ (Häschen) übersetzte. Seit der Spätantike wurde diese Stelle als Symbol für den schwachen Menschen (Hase) interpretiert, der seine Zuflucht im Felsen (Christus) sucht. Diese Auslegung begründete die Hasensymbolik in der christlichen Ikonographie.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    },
+    {
+     "passage_id": "Enthusiasmus_p004",
+     "article": "Enthusiasmus",
+     "source": "https://de.wikipedia.org/wiki/Enthusiasmus",
+     "revid": 263536377,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Enthusiasmus-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Enthusiasmus_p004.mp3",
+     "start_sec": 68.8,
+     "end_sec": 217.3,
+     "duration_sec": 148.5,
+     "asr_match": 0.7,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Jahrhundert im Deutschen nachweisbare latinisierte Entlehnung des griechischen ἐνθουσιασμός enthousiasmós – ursprünglich mit der Bedeutung „Besessenheit durch Gott, göttliche Begeisterung“ –, eines Abstraktums von ἔνθεος éntheos (wörtlich „gottbegeistert“), das aus ἐν en („in“) und θεός theós („Gott“) gebildet ist. Ursprünglich verstand man unter einem Enthusiasten eine von einem Gott besessene Person. Im antiken Griechenland war enthousiasmós ein Ausdruck für eine göttliche Inbesitznahme: Bei Apollon, der orakelnden Pythia, bei Dionysos und den Bacchanten und Mänaden wurde die Bezeichnung „Enthusiasmus“ auch im übertragenen oder bildhaften Sinn verwendet. So spricht Sokrates von der Inspiration des Dichters als einer Form des Enthusiasmus. Er gebraucht den Begriff in einem religiösen Sinn, grenzt ihn aber ab von einem extremen religiösen Eifer oder einem übertriebenen oder falschen Glauben an religiöse Inspiration. Anhänger einer syrischen Sekte des 4. Sie glaubten, der Mensch könne durch unaufhörliches Gebet, asketische Praktiken und Meditation die Inspiration durch den heiligen Geist erwirken, ungeachtet der herrschenden bösen Mächte, denen er seit dem Sündenfall unterworfen war. Für ihren enthusiastischen Glauben an die Wirksamkeit des Gebets sind auch die Euchiten bekannt. Mehrere protestantische Gruppierungen des 16. und 17. Jahrhunderts galten in ihrem religiösen Eifer als enthusiastisch. Lord Shaftesburys einflussreicher Brief A Letter Concerning Enthusiasm (1708) wendet sich gegen die sektiererischen Praktiken der französischen Camisarden und gegen jede Form des religiösen Fanatismus. Zugleich verweist er auf eine edlere Form des „Enthusiasmus“ angesichts der göttlich geordneten, harmonischen Natur. Jahrhundert bezeichnete man in England und Nordamerika populäre Methodisten wie John Wesley oder George Whitefield pejorativ als „Enthusiasten“, und das hieß im damaligen Sprachgebrauch: blinde religiöse Fanatiker.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Seit wann ist die Verbindung des Osterfestes mit dem Ei als Symbol bekannt?",
+     "options": {
+      "a": "spätestens seit dem Mittelalter",
+      "b": "erst seit dem 19. Jahrhundert",
+      "c": "erst seit der Reformation"
+     },
+     "answer": "a",
+     "evidence": "spätestens aus dem Mittelalter bekannt",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 12,
+     "question": "Wie ist die Verbindung des Hasen mit dem österlichen Eierbrauch?",
+     "options": {
+      "a": "eindeutig geklärt",
+      "b": "noch unklar",
+      "c": "nur für England belegt"
+     },
+     "answer": "b",
+     "evidence": "noch unklar",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 13,
+     "question": "Seit Ambrosius gibt es eine ältere Deutung des Hasen als …",
+     "options": {
+      "a": "Glücksbringer",
+      "b": "Auferstehungssymbol",
+      "c": "Zeichen der Armut"
+     },
+     "answer": "b",
+     "evidence": "Deutung des Hasen als Auferstehungssymbol",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 14,
+     "question": "Was zeigt das Dreihasenbild auf einigen frühen Ostereiern?",
+     "options": {
+      "a": "drei Hasen mit insgesamt drei Ohren",
+      "b": "drei Hasen mit je drei Ohren",
+      "c": "einen Hasen mit drei Ohren"
+     },
+     "answer": "a",
+     "evidence": "drei Hasen mit lediglich drei Ohren insgesamt",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 15,
+     "question": "Wofür ist das Dreihasenbild heute ein bekanntes Symbol?",
+     "options": {
+      "a": "für die Dreieinigkeit",
+      "b": "für den Frühling",
+      "c": "für die Fruchtbarkeit"
+     },
+     "answer": "a",
+     "evidence": "bekanntes Symbol für die Dreieinigkeit",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 16,
+     "question": "Warum wird in älteren Bibelübersetzungen von „Hasen“ gesprochen?",
+     "options": {
+      "a": "wegen einer lateinischen Übersetzung, die ein hebräisches Wort mit „Häschen“ wiedergab",
+      "b": "wegen eines Abschreibfehlers im Mittelalter",
+      "c": "weil das hebräische Wort ursprünglich „Hase“ bedeutet"
+     },
+     "answer": "a",
+     "evidence": "Grund dafür war die lateinische Übersetzung",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 17,
+     "question": "Wofür wurde die Bibelstelle seit der Spätantike als Symbol gedeutet?",
+     "options": {
+      "a": "für einen starken Herrscher",
+      "b": "für den schwachen Menschen, der Zuflucht im Felsen sucht",
+      "c": "für die Wiedergeburt der Natur"
+     },
+     "answer": "b",
+     "evidence": "Symbol für den schwachen Menschen",
+     "passage_id": "Osterhase_p008"
+    },
+    {
+     "n": 18,
+     "question": "Was bedeutete enthousiasmós ursprünglich?",
+     "options": {
+      "a": "Begabung für die Dichtkunst",
+      "b": "Besessenheit durch Gott, göttliche Begeisterung",
+      "c": "übertriebene Freude über einen Erfolg"
+     },
+     "answer": "b",
+     "evidence": "Besessenheit durch Gott, göttliche Begeisterung",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 19,
+     "question": "Was verstand man ursprünglich unter einem Enthusiasten?",
+     "options": {
+      "a": "einen Priester im Tempel",
+      "b": "eine von einem Gott besessene Person",
+      "c": "einen berühmten Dichter"
+     },
+     "answer": "b",
+     "evidence": "eine von einem Gott besessene Person",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 20,
+     "question": "Wovon spricht Sokrates als einer Form des Enthusiasmus?",
+     "options": {
+      "a": "von der Inspiration des Dichters",
+      "b": "vom Wahnsinn der Herrscher",
+      "c": "von harter Arbeit"
+     },
+     "answer": "a",
+     "evidence": "Inspiration des Dichters als einer Form des Enthusiasmus",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 21,
+     "question": "Wovon grenzt Sokrates den Enthusiasmus ab?",
+     "options": {
+      "a": "von jeder Art von Inspiration",
+      "b": "vom extremen religiösen Eifer",
+      "c": "vom Glauben an die Götter"
+     },
+     "answer": "b",
+     "evidence": "extremen religiösen Eifer",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 22,
+     "question": "Wodurch glaubten die Anhänger der Sekte, die Inspiration erwirken zu können?",
+     "options": {
+      "a": "durch Opfer und Wallfahrten",
+      "b": "durch das Studium heiliger Schriften",
+      "c": "durch unaufhörliches Gebet, asketische Praktiken und Meditation"
+     },
+     "answer": "c",
+     "evidence": "unaufhörliches Gebet, asketische Praktiken und Meditation",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 23,
+     "question": "Gegen wen oder was wendet sich Shaftesburys Brief von 1708?",
+     "options": {
+      "a": "gegen sektiererische Praktiken und religiösen Fanatismus",
+      "b": "gegen die Dichtkunst",
+      "c": "gegen die Kirche insgesamt"
+     },
+     "answer": "a",
+     "evidence": "gegen jede Form des religiösen Fanatismus",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 24,
+     "question": "Worauf verweist Shaftesbury zugleich?",
+     "options": {
+      "a": "auf eine edlere Form des Enthusiasmus angesichts der harmonischen Natur",
+      "b": "auf die Notwendigkeit strengerer Gesetze",
+      "c": "auf die Gefahr neuer Sekten"
+     },
+     "answer": "a",
+     "evidence": "edlere Form des „Enthusiasmus“",
+     "passage_id": "Enthusiasmus_p004"
+    },
+    {
+     "n": 25,
+     "question": "Wie bezeichnete man Methodisten wie John Wesley abwertend?",
+     "options": {
+      "a": "als Euchiten",
+      "b": "als Enthusiasten, also blinde religiöse Fanatiker",
+      "c": "als Camisarden"
+     },
+     "answer": "b",
+     "evidence": "pejorativ als „Enthusiasten“",
+     "passage_id": "Enthusiasmus_p004"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

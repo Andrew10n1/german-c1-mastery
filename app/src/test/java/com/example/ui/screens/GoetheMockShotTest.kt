@@ -38,6 +38,20 @@ class GoetheMockShotTest : BeatShotTestBase() {
 
     private fun assets() = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
 
+    @Test fun goetheHoerenMockPhone() {
+        val m = GoetheMockLoader.parse(null, null, File(assets(), GoetheMockLoader.HOEREN_FILES[0]).readText())!!
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    GoetheModelltestScreen(onBack = {}, mocks = listOf(m), passages = emptyList(), initialMockId = m.id, initialSection = "hoeren")
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("goethe_h1_play").assertExists()
+        shot("goethe_modelltest_hoeren_mock_phone")
+    }
+
     @Test fun goetheHoerenPhone() {
         val m = mock()
         val p = HoerenPassageLoader.parse(JSONArray(File(assets(), HoerenPassageLoader.FILE).readText()))

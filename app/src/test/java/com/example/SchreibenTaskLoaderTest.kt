@@ -22,6 +22,7 @@ class SchreibenTaskLoaderTest {
         val r = SchreibenTaskLoader.parse(JSONArray("[${item("a")}]"))
         assertEquals(1, r.size)
         assertEquals("Leserbrief", r[0].formatDe)
+        assertEquals("Brief, freie Übung", SchreibenTaskLoader.parse(JSONArray("[${item("c").replace("LESERBRIEF", "UEBUNG_BRIEF_FREI")}]"))[0].formatDe)
     }
 
     @Test fun duplicateKeepsFirstAndEmptyPointsSkipped() {
@@ -29,12 +30,14 @@ class SchreibenTaskLoaderTest {
         assertEquals(listOf("a"), r.map { it.id })
     }
 
-    @Test fun realAssetHas40TasksWithThreePointsAndFourCriteria() {
+    @Test fun realAssetHas40TasksWithFivePointsAndFourCriteria() {
         val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
         val r = SchreibenTaskLoader.parse(JSONArray(File(dir, SchreibenTaskLoader.FILE).readText()))
         assertEquals(40, r.size)
         r.forEach {
-            assertEquals(it.id, 3, it.leitpunkteDe.size)
+            assertEquals(it.id, 5, it.leitpunkteDe.size)
+            assertTrue(it.id, it.minWords >= 200)
+            assertTrue(it.id, !it.inputDe.isNullOrBlank())
             assertEquals(it.id, 4, it.criteria.size)
         }
     }

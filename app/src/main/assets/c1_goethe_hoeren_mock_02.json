@@ -1,0 +1,320 @@
+{
+ "id": "c1_hoeren_mock_02",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Pressefreiheit_p060",
+    "article": "Pressefreiheit",
+    "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+    "revid": 271902630,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p060.mp3",
+    "start_sec": 605.0,
+    "end_sec": 805.5,
+    "duration_sec": 200.5,
+    "asr_match": 0.7,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "Im Deutschen trat der Begriff Pressefreiheit erstmals 1774 als Perzeption der britischen Pressepraxis auf. Die Deutsche Bundesakte wurde 1815 auch zum juristischen Garanten der Pressefreiheit: Doch schon 1819 erfolgte im Rahmen der Karlsbader Beschlüsse eine Wiedereinführung der Zensur. Wenn Artikel von Zeitungen zensiert wurden, bedeutete dies die Beschlagnahmung einer ganzen Nummer, wodurch die finanziellen Einbußen für die Verlage relativ hoch waren. Die Druckereien verlagerten daher die Zensur von draußen nach drinnen, sie verhinderten also solche Beschlagnahmungen, indem sie sich bereits bei Herstellung an die Zensurauflagen anpassten. Verlage, deren Zeitungen dennoch beschlagnahmt wurden, flüchteten sich zunehmend in Bücher, da Schriften von mehr als 20 Bögen nicht vorzensurpflichtig waren. So wurde auch 1832 das Preßgesetz in Baden von 1831 für nichtig erklärt, das „alle Censur der Druckschriften“ untersagt hatte. Bei der Revolution von 1848/49 in Deutschland forderte man erneut die Freiheit der Presse. Im Gesetzentwurf hieß es: Auch wenn die Paulskirchenverfassung nie in Kraft trat, wurde die Zensur vorerst nicht wieder eingeführt. Im Jahre 1854 entstand das erste Bundesgesetz, das die Pressefreiheit mit bestimmten Einschränkungen etablierte. In der Verfassung des Deutschen Kaiserreiches von 1871 wird die Pressefreiheit ebenso wenig wie andere Grundrechte erwähnt. Mit dem Reichspressegesetz von 1874 wurde die Pressefreiheit in Deutschland erstmals einheitlich gesetzlich geregelt, durch den Erlass des „Gesetzes gegen die gemeingefährlichen Bestrebungen der Sozialdemokratie“ 1878 wurde sie jedoch wieder eingeschränkt.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Jahr, in dem der Begriff Pressefreiheit im Deutschen erstmals auftrat",
+     "answer": "1774",
+     "evidence": "1774"
+    },
+    {
+     "n": 2,
+     "note_prompt": "Jahr der Deutschen Bundesakte",
+     "answer": "1815",
+     "evidence": "1815"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Jahr der Karlsbader Beschlüsse",
+     "answer": "1819",
+     "evidence": "1819"
+    },
+    {
+     "n": 4,
+     "note_prompt": "Was wurde beschlagnahmt, wenn Artikel zensiert wurden?",
+     "answer": "Nummer",
+     "evidence": "Nummer"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Wohin flüchteten sich Verlage mit beschlagnahmten Zeitungen?",
+     "answer": "Bücher",
+     "evidence": "Bücher"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Ab wie vielen Bögen waren Schriften nicht vorzensurpflichtig?",
+     "answer": "20",
+     "evidence": "20"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Jahr der Revolution mit der Forderung nach Pressefreiheit",
+     "answer": "1848/49",
+     "evidence": "1848/49"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Jahr des ersten Bundesgesetzes",
+     "answer": "1854",
+     "evidence": "1854"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Jahr des Reichspressegesetzes",
+     "answer": "1874",
+     "evidence": "1874"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Jahr des Gesetzes gegen die Sozialdemokratie",
+     "answer": "1878",
+     "evidence": "1878"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Pressefreiheit_p016",
+     "article": "Pressefreiheit",
+     "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+     "revid": 271902630,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p016.mp3",
+     "start_sec": 99.0,
+     "end_sec": 324.0,
+     "duration_sec": 225.0,
+     "asr_match": 0.81,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "In Deutschland ist die Pressefreiheit in Art. 5 Abs. 1 S. 2 Var. 1 GG geregelt: Der Begriff der Presse umfasst dabei alle zur Verbreitung an die Öffentlichkeit geeigneten Druckerzeugnisse, unabhängig von Auflage oder Umfang. Inwieweit Telemedien, beispielsweise Internet-Zeitungen, dem verfassungsrechtlichen Presse- oder Rundfunkbegriff (und damit der Rundfunkfreiheit und dem Rundfunkrecht) unterliegen, ist in der Fachliteratur umstritten. Einfachrechtliche Regelungen des Presserechts finden sich insbesondere in den Landespressegesetzen. Geschützt ist der gesamte Vorgang von der Beschaffung der Information über die Produktion bis hin zur Verbreitung der Nachrichten und Meinung, sowie auch das Presseerzeugnis selbst (siehe: Spiegel-Urteil und Cicero-Urteil). Die Pressefreiheit bedeutet deshalb auch, dass Ausrichtung, Inhalt und Form des Presseerzeugnisses frei bestimmt werden können, zugleich aber auch, dass Informanten geschützt werden und das Redaktionsgeheimnis gewahrt bleibt. Die Pressefreiheit unterscheidet auch nicht zwischen seriöser Presse und Boulevardmedien (siehe: Lebach-Urteil). Das inhaltliche Niveau kann in der Abwägung mit anderen Rechtsgütern eine Rolle spielen, wo lediglich der oberflächlichen Unterhaltung dienende Presseerzeugnisse unter Umständen weniger ins Gewicht fallen als ernsthafte Erörterungen mit Relevanz für die öffentliche Auseinandersetzung (vgl. Anders als die Meinungsfreiheit umfasst die Pressefreiheit nicht den Schutz von Meinungsäußerungen an sich. Neben der abwehrrechtlichen Dimension bedeutet die Pressefreiheit auch eine Institutsgarantie für eine freie Presse, deren Rahmenbedingungen der Staat zum Beispiel durch Konzentrationskontrolle (siehe auch Kommission zur Ermittlung der Konzentration im Medienbereich, Medienpolitik) sichern muss (vgl. Die Pressefreiheit konkretisiert sich zum Beispiel in einem eigenen Zeugnisverweigerungsrecht (§ 53 StPO, § 383 ZPO) für Journalisten, die auch nur unter erschwerten Bedingungen abgehört werden dürfen. Auch ist der Zugang zum Beruf des Journalisten nicht staatlich reglementiert – private Journalistenschulen bilden in eigener Regie und ohne staatlichen Einfluss Journalisten aus. Ein Pressestatus ist an bestimmte Voraussetzungen geknüpft. Deutsche Journalisten beurteilen die Vorratsdatenspeicherung und Vorstöße bezüglich staatlicher Online-Durchsuchungen derzeit sehr kritisch. Man befürchtet, solche Neuerungen könnten insbesondere das Vertrauensverhältnis von Informanten zu Journalisten stark beeinträchtigen. Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen. Eine derartige Entwicklung sei als Angriff auf die Pressefreiheit zu bewerten.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    },
+    {
+     "passage_id": "Pressefreiheit_p117",
+     "article": "Pressefreiheit",
+     "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+     "revid": 271902630,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p117.mp3",
+     "start_sec": 1020.0,
+     "end_sec": 1110.8,
+     "duration_sec": 90.8,
+     "asr_match": 0.82,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Die Nichtregierungsorganisation (NGO) Reporter ohne Grenzen kritisierte in ihrer „Rangliste der Pressefreiheit 2008“, dass seit den Anschlägen vom 11. September 2001 die führenden demokratischen Staaten destabilisiert seien und auch in diesen Ländern die Freiheitsrechte immer weiter eingeschränkt würden. Diktaturen profitierten von Konflikten und Kriegen, die im Namen des Anti-Terror-Kampfes geführt werden. Religiöse und politische Tabus hätten einen wachsenden Einfluss. (siehe auch Mohammed-Karikaturen). Der „prison census 2010“ des Committee to Protect Journalists zählte 145 inhaftierte Journalisten. 2008 waren erstmals Online-Journalisten und Blogger die von Repressionsmaßnahmen am stärksten betroffene Gruppe. In ihrem Jahresbericht „Freedom of the Press 2009“ stellte die Organisation Freedom House zum siebten Mal in Folge eine globale Einschränkung der Pressefreiheiten fest. Zum ersten Mal wurden dabei Verschlechterungen in allen untersuchten Regionen der Erde konstatiert. Das Verhältnis von Pressefreiheit und Bürgerjournalismus (Beispiel: Modell der OhmyNews) ist noch ungeklärt.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Wo ist die Pressefreiheit in Deutschland verfassungsrechtlich verankert?",
+     "options": {
+      "a": "in Art. 5 des Grundgesetzes",
+      "b": "in den Landespressegesetzen",
+      "c": "in der Strafprozessordnung"
+     },
+     "answer": "a",
+     "evidence": "Art. 5 Abs. 1 S. 2 Var. 1 GG",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 12,
+     "question": "Was umfasst der Begriff der Presse?",
+     "options": {
+      "a": "nur Zeitungen mit hoher Auflage",
+      "b": "alle zur Verbreitung an die Öffentlichkeit geeigneten Druckerzeugnisse",
+      "c": "nur staatlich zugelassene Erzeugnisse"
+     },
+     "answer": "b",
+     "evidence": "unabhängig von Auflage oder Umfang",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 13,
+     "question": "Ob Internet-Zeitungen unter den Presse- oder Rundfunkbegriff fallen, ist …",
+     "options": {
+      "a": "eindeutig geklärt",
+      "b": "in den Landespressegesetzen festgelegt",
+      "c": "in der Fachliteratur umstritten"
+     },
+     "answer": "c",
+     "evidence": "in der Fachliteratur umstritten",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 14,
+     "question": "Was ist durch die Pressefreiheit geschützt?",
+     "options": {
+      "a": "nur die Verbreitung der Nachrichten",
+      "b": "der gesamte Vorgang von der Beschaffung der Information bis zur Verbreitung",
+      "c": "nur die Veröffentlichung von Meinungen"
+     },
+     "answer": "b",
+     "evidence": "der gesamte Vorgang von der Beschaffung der Information",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 15,
+     "question": "Was bedeutet die Pressefreiheit außerdem?",
+     "options": {
+      "a": "Journalisten zahlen keine Steuern",
+      "b": "Der Staat prüft Inhalte vorab",
+      "c": "Informanten werden geschützt und das Redaktionsgeheimnis bleibt gewahrt"
+     },
+     "answer": "c",
+     "evidence": "Informanten geschützt werden und das Redaktionsgeheimnis gewahrt bleibt",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 16,
+     "question": "Zwischen welchen Medien unterscheidet die Pressefreiheit nicht?",
+     "options": {
+      "a": "zwischen seriöser Presse und Boulevardmedien",
+      "b": "zwischen Print und Online",
+      "c": "zwischen privaten und staatlichen Verlagen"
+     },
+     "answer": "a",
+     "evidence": "zwischen seriöser Presse und Boulevardmedien",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 17,
+     "question": "Für wen gilt das Zeugnisverweigerungsrecht?",
+     "options": {
+      "a": "für Verleger",
+      "b": "für Leser",
+      "c": "für Journalisten"
+     },
+     "answer": "c",
+     "evidence": "eigenen Zeugnisverweigerungsrecht",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 18,
+     "question": "Wie ist der Zugang zum Beruf des Journalisten geregelt?",
+     "options": {
+      "a": "nicht staatlich reglementiert",
+      "b": "nur über eine staatliche Prüfung",
+      "c": "nur über Hochschulen"
+     },
+     "answer": "a",
+     "evidence": "nicht staatlich reglementiert",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 19,
+     "question": "Wie beurteilen deutsche Journalisten die Vorratsdatenspeicherung?",
+     "options": {
+      "a": "überwiegend positiv",
+      "b": "gleichgültig",
+      "c": "sehr kritisch"
+     },
+     "answer": "c",
+     "evidence": "sehr kritisch",
+     "passage_id": "Pressefreiheit_p016"
+    },
+    {
+     "n": 20,
+     "question": "Was kritisierte Reporter ohne Grenzen in der Rangliste 2008?",
+     "options": {
+      "a": "dass Freiheitsrechte auch in führenden demokratischen Staaten immer weiter eingeschränkt würden",
+      "b": "dass es zu wenige Journalisten gebe",
+      "c": "dass Diktaturen schwächer geworden seien"
+     },
+     "answer": "a",
+     "evidence": "Freiheitsrechte immer weiter eingeschränkt würden",
+     "passage_id": "Pressefreiheit_p117"
+    },
+    {
+     "n": 21,
+     "question": "Wer profitiert nach dem Text von Konflikten und Kriegen?",
+     "options": {
+      "a": "Demokratien",
+      "b": "Diktaturen",
+      "c": "Nichtregierungsorganisationen"
+     },
+     "answer": "b",
+     "evidence": "Diktaturen profitierten von Konflikten und Kriegen",
+     "passage_id": "Pressefreiheit_p117"
+    },
+    {
+     "n": 22,
+     "question": "Wie viele inhaftierte Journalisten zählte der „prison census 2010“?",
+     "options": {
+      "a": "14",
+      "b": "145",
+      "c": "450"
+     },
+     "answer": "b",
+     "evidence": "145 inhaftierte Journalisten",
+     "passage_id": "Pressefreiheit_p117"
+    },
+    {
+     "n": 23,
+     "question": "Welche Gruppe war 2008 am stärksten von Repressionen betroffen?",
+     "options": {
+      "a": "Fernsehreporter",
+      "b": "Zeitungsredakteure",
+      "c": "Online-Journalisten und Blogger"
+     },
+     "answer": "c",
+     "evidence": "Online-Journalisten und Blogger",
+     "passage_id": "Pressefreiheit_p117"
+    },
+    {
+     "n": 24,
+     "question": "Was stellte Freedom House zum siebten Mal in Folge fest?",
+     "options": {
+      "a": "eine globale Einschränkung der Pressefreiheit",
+      "b": "eine Verbesserung in allen Regionen",
+      "c": "eine stabile Lage"
+     },
+     "answer": "a",
+     "evidence": "globale Einschränkung der Pressefreiheiten",
+     "passage_id": "Pressefreiheit_p117"
+    },
+    {
+     "n": 25,
+     "question": "Wie ist das Verhältnis von Pressefreiheit und Bürgerjournalismus?",
+     "options": {
+      "a": "gesetzlich geregelt",
+      "b": "noch ungeklärt",
+      "c": "eindeutig negativ"
+     },
+     "answer": "b",
+     "evidence": "noch ungeklärt",
+     "passage_id": "Pressefreiheit_p117"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

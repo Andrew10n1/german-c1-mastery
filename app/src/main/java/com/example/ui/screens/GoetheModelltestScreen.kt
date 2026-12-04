@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GoetheMock
+import com.example.data.curriculum.GoetheHoerenPassage
 import com.example.data.curriculum.GoetheMockLoader
 import com.example.data.curriculum.HoerenPassage
 import com.example.data.curriculum.HoerenPassageLoader
@@ -86,7 +87,7 @@ fun GoetheModelltestScreen(
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
             when {
                 mock == null -> GList(loaded, { mockId = it }, onBack)
-                section == null -> GHub(mock, loadedPassages.isNotEmpty(), { section = it }, { mockId = null })
+                section == null -> GHub(mock, loadedPassages.isNotEmpty() || mock.hoerenNotes != null || mock.hoerenMc != null, { section = it }, { mockId = null })
                 else -> GSection(mock, section!!, loadedPassages) { section = null }
             }
         }
@@ -156,10 +157,10 @@ private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () 
 @Composable
 private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Unit, onBack: () -> Unit) {
     GTitle("Modelltest", "goethe_title")
-    GBody("Hören: echte Aufnahmen sind da, die Fragen dazu fehlen noch.", tag = "goethe_hoeren_note", dim = true)
+    GBody(if (mock.hoerenNotes != null) "Hören: Notizen und Multiple Choice zu echten Wikipedia-Aufnahmen." else "Hören: echte Aufnahmen sind da, die Fragen dazu fehlen noch.", tag = "goethe_hoeren_note", dim = true)
     val tiles = buildList {
         if (mock.lesen1 != null || mock.lesen2 != null || mock.lesen3 != null) add(ToolTile("goethe_skill_lesen", "Lesen", Icons.Rounded.Newspaper, "3 Aufgaben"))
-        if (hasHoeren) add(ToolTile("goethe_skill_hoeren", "Hören", Icons.Rounded.Hearing, "Aufnahmen, Fragen folgen"))
+        if (hasHoeren) add(ToolTile("goethe_skill_hoeren", "Hören", Icons.Rounded.Hearing, if (mock.hoerenNotes != null) "2 Aufgaben" else "Aufnahmen, Fragen folgen"))
         if (mock.schreiben1 != null || mock.schreiben2 != null) add(ToolTile("goethe_skill_schreiben", "Schreiben", Icons.Rounded.EditNote, "2 Aufgaben"))
         if (mock.sprechen1 != null || mock.sprechen2 != null) add(ToolTile("goethe_skill_sprechen", "Sprechen", Icons.Rounded.Mic, "2 Teile"))
     }
@@ -171,7 +172,7 @@ private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Un
 @Composable
 private fun GSection(mock: GoetheMock, section: String, passages: List<HoerenPassage>, onBack: () -> Unit) {
     when (section) {
-        "hoeren" -> GHoeren(passages)
+        "hoeren" -> if (mock.hoerenNotes != null || mock.hoerenMc != null) GHoerenMock(mock) else GHoeren(passages)
         "lesen" -> GLesen(mock)
         "schreiben" -> GSchreiben(mock)
         else -> GSprechen(mock)
@@ -388,4 +389,83 @@ private fun GHoeren(passages: List<HoerenPassage>) {
     }
     Spacer(Modifier.height(12.dp))
     GCredit(p.attributionDe, "Audio nur per Skript geprüft, nicht gehört.", "goethe_h")
+}
+
+@Composable
+private fun GPlayer(p: GoetheHoerenPassage, tag: String) {
+    val context = LocalContext.current
+    val player = remember(p.id) { arrayOfNulls<MediaPlayer>(1) }
+    DisposableEffect(p.id) { onDispose { player[0]?.release(); player[0] = null } }
+    DsButton("Aufnahme anhören (${"%.1f".format(p.durationSec / 60)} Min.)", {
+        player[0]?.release()
+        player[0] = runCatching {
+            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}").use { fd ->
+                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
+            }
+        }.getOrNull()
+    }, tone = DsButtonTone.Secondary, tag = "${tag}_play")
+    Spacer(Modifier.height(10.dp))
+}
+
+@Composable
+private fun GHoerenCredit(p: GoetheHoerenPassage, tag: String) {
+    GCredit(p.attributionDe, "${p.audioCheckDe}. ${p.noteDe}".trim(), tag)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GHoerenMock(mock: GoetheMock) {
+    GTitle("Hören")
+    mock.hoerenNotes?.let { t ->
+        val ans = remember(mock.id) { mutableStateMapOf<Int, String>() }
+        var checked by remember(mock.id) { mutableStateOf(false) }
+        var showText by remember(mock.id) { mutableStateOf(false) }
+        GKicker("Aufgabe 1 · ${t.minutes} Min. · Notizen")
+        GBody(t.instructionDe)
+        GBody("Im Original hörst du den Text einmal. Hier kannst du die Aufnahme so oft anhören, wie du willst.", dim = true)
+        GPlayer(t.passage, "goethe_h1")
+        t.items.forEach { it ->
+            GBody("${it.n}. ${it.promptDe}")
+            GInput(ans[it.n].orEmpty(), "goethe_h1_input_${it.n}") { v -> ans[it.n] = v; checked = false }
+            if (checked && !GoetheMockLoader.isCorrect(ans[it.n].orEmpty(), listOf(it.answer))) {
+                GBody("Lösung: ${it.answer}", tag = "goethe_h1_solution_${it.n}", dim = true)
+            }
+        }
+        DsButton("Prüfen", { checked = true }, tone = DsButtonTone.Secondary, tag = "goethe_h1_check")
+        if (checked) GScore("${t.items.count { GoetheMockLoader.isCorrect(ans[it.n].orEmpty(), listOf(it.answer)) }} von ${t.items.size} richtig", "goethe_h1_score")
+        if (checked) {
+            DsButton(if (showText) "Text ausblenden" else "Text zeigen", { showText = !showText }, tone = DsButtonTone.Text, tag = "goethe_h1_toggle")
+            if (showText) GPanel { Text(t.passage.transcriptDe, style = Body, color = PaletteB.TextPrimary, modifier = Modifier.testTag("goethe_h1_text")) }
+        }
+        GBody(t.deviationDe, dim = true)
+        GHoerenCredit(t.passage, "goethe_h1")
+        GBody(t.authorship, tag = "goethe_h1_authorship", dim = true)
+    }
+    mock.hoerenMc?.let { t ->
+        val picked = remember(mock.id) { mutableStateMapOf<Int, String>() }
+        var checked by remember(mock.id) { mutableStateOf(false) }
+        GKicker("Aufgabe 2 · ${t.minutes} Min. · Multiple Choice")
+        GBody(t.instructionDe)
+        GBody("Im Original hörst du jeden Text zweimal. Hier kannst du ihn so oft anhören, wie du willst.", dim = true)
+        t.passages.forEachIndexed { pi, p ->
+            GKicker("Text ${pi + 1}: ${p.article}")
+            GPlayer(p, "goethe_h2_$pi")
+            t.items.filter { it.passageId == p.id }.forEach { it ->
+                GBody("${it.n}. ${it.questionDe}")
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    it.options.forEach { (k, v) ->
+                        DsChip(text = "$k) $v", selected = picked[it.n] == k, onClick = { picked[it.n] = k; checked = false },
+                            modifier = Modifier.heightIn(min = 48.dp), tag = "goethe_h2_opt_${it.n}_$k")
+                    }
+                }
+                if (checked && picked[it.n] != it.answer) GBody("Lösung: ${it.answer}) ${it.options[it.answer].orEmpty()}", tag = "goethe_h2_solution_${it.n}", dim = true)
+                Spacer(Modifier.height(10.dp))
+            }
+            GHoerenCredit(p, "goethe_h2_$pi")
+        }
+        DsButton("Prüfen", { checked = true }, tone = DsButtonTone.Secondary, tag = "goethe_h2_check")
+        if (checked) GScore("${t.items.count { picked[it.n] == it.answer }} von ${t.items.size} richtig", "goethe_h2_score")
+        GBody(t.deviationDe, dim = true)
+        GBody(t.authorship, tag = "goethe_h2_authorship", dim = true)
+    }
 }

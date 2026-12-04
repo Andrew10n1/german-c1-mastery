@@ -1,0 +1,320 @@
+{
+ "id": "c1_hoeren_mock_03",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Pressefreiheit_p137",
+    "article": "Pressefreiheit",
+    "source": "https://de.wikipedia.org/wiki/Pressefreiheit",
+    "revid": 271902630,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Pressefreiheit_p137.mp3",
+    "start_sec": 1319.7,
+    "end_sec": 1549.0,
+    "duration_sec": 229.4,
+    "asr_match": 0.85,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "Die deutschsprachige Wochenzeitung Relation des Druckers Johann Carolus gilt als erste Zeitung der Welt und erschien 1605 in Straßburg. Frankreich ist auch das Ursprungsland der Tageszeitung, ein Journal wird von Journalisten geschrieben und stammt vom französischen Begriff für Tag: jour. In Frankreich erschien mit La Gazette 1631 eines der ersten Periodika, 1835 wurde hier die erste Nachrichtenagentur Agence Havas gegründet und 1863 erschien das erste Massenblatt Le Petit Journal von Moïse Millaud, das bald eine Millionenauflage erreichte. Seit der Verfassungsänderung von Charles de Gaulle für die Fünfte Französische Republik wurde die Funktion der Journalisten als affirmativ festgelegt. Die Medien sind per Verfassungsdekret zur Unterstützung der jeweiligen Regierungspolitik verpflichtet. Die Techniken für investigative Recherchen oder kontroverse Interviews sind in der Ausbildung von Journalisten nicht vorgesehen wie etwa beim Centre de Formation des Journalistes (CFJ), das die meisten Redakteure in den staatlichen Medien absolviert haben. Daher weichen zunehmend mehr Journalisten auf Online-Medien aus. Die Minderheitenmedien der Bretonen, Korsen oder Elsässer werden heute systematisch benachteiligt. Ihnen werden Fördergelder vorenthalten, die in Deutschland und osteuropäischen Ländern üblich sind. Staatliche Stellen versuchen beispielsweise auch mit verschiedensten Mitteln zu verhindern, dass die über 1 Mio. deutschsprachigen Elsässer rein muttersprachliche Medien publizieren. Bis vor kurzem war dies sogar noch bei Strafe verboten. Insbesondere Sport- und Jugendnachrichten sollen nicht auf Deutsch erscheinen. Frankreich erkennt offiziell nicht an, dass es in seinen Grenzen Minderheiten gibt. Deshalb hat die Pariser Zentralregierung auch bis heute nicht die Europäische Minderheitencharta sowie die Europäische Charta der Regionalsprachen ratifiziert. Eine weitere Beeinträchtigung der Pressefreiheit ist Kapitalkonzentration in den Medien, die meisten Medienverlage werden von einigen wenigen Kapitaleignern kontrolliert. Medienunternehmern wie den Rüstungsindustriellen Lagardère und Dassault wird vorgeworfen, vor ihrem Aufkauf mit großen Staatsaufträgen bevorzugt worden zu sein. „Viele Medien gehören Industriellen, die von öffentlichen Aufträgen abhängig sind“, wie etwa Martin Bouygues, dem Eigentümer des Fernsehsenders TF1 und Bauunternehmer für staatliche Straßen und Brücken. Seit der Ära Sarkozy habe das Ausmaß der Medienkontrolle eine neue Dimension erreicht, symbolisch ersichtlich in den Pressekonferenzen und den traditionellen Präsidenteninterviews, zu denen nur loyale Journalisten ausgewählt und die Fragen empfehlend vorgegeben werden.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Wie heißt die erste Zeitung der Welt?",
+     "answer": "Relation",
+     "evidence": "Relation"
+    },
+    {
+     "n": 2,
+     "note_prompt": "Jahr ihres Erscheinens",
+     "answer": "1605",
+     "evidence": "1605"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Ort ihres Erscheinens",
+     "answer": "Straßburg",
+     "evidence": "Straßburg"
+    },
+    {
+     "n": 4,
+     "note_prompt": "Von welchem französischen Wort stammt „Journal“ ab?",
+     "answer": "jour",
+     "evidence": "jour"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Name des ersten Massenblatts",
+     "answer": "Le Petit Journal",
+     "evidence": "Le Petit Journal"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Gründungsjahr der Agentur Havas",
+     "answer": "1835",
+     "evidence": "1835"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Welche Funktion wurde den Journalisten seit de Gaulle zugewiesen?",
+     "answer": "affirmativ",
+     "evidence": "affirmativ"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Wozu sind die Medien per Verfassungsdekret verpflichtet? (Unterstützung der …)",
+     "answer": "Regierungspolitik",
+     "evidence": "Regierungspolitik"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Welche Minderheitenmedien werden benachteiligt? (eine Gruppe)",
+     "answer": "Elsässer",
+     "evidence": "Elsässer"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Von wem werden die meisten Medienverlage kontrolliert?",
+     "answer": "Kapitaleignern",
+     "evidence": "Kapitaleignern"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Meinungsfreiheit_p063",
+     "article": "Meinungsfreiheit",
+     "source": "https://de.wikipedia.org/wiki/Meinungsfreiheit",
+     "revid": 270117706,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Meinungsfreiheit-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Meinungsfreiheit_p063.mp3",
+     "start_sec": 859.0,
+     "end_sec": 1055.8,
+     "duration_sec": 196.8,
+     "asr_match": 0.8,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Art. 5 Abs. 2 GG regelt die Grenzen (Schranken) der Meinungsfreiheit: Wie bei den meisten anderen Grundrechten ist auch hier ausdrücklich die Möglichkeit vorgesehen, das Grundrecht durch ein Gesetz zu beschränken. Innerhalb der drei in Art. 5 GG genannten Schranken ist meist nur ein Rückgriff auf die „allgemeinen Gesetze“ nötig, da die übrigen Schranken nach der Rechtsprechung des Bundesverfassungsgerichts rechtssystematisch keine herausragenden Besonderheiten aufweisen. Im Gegensatz zu den meisten anderen Grundrechten erfordert die Beschränkung der Meinungsfreiheit aber hier mehr, denn „allgemeines“ Gesetz stellt höhere Anforderungen an den Gesetzgeber als nur „Gesetz“. Das Bundesverfassungsgericht hatte deshalb zu klären, was unter dem Begriff „allgemeines Gesetz“ zu verstehen sei, und beschrieb ein solches Gesetz so, dass es nicht eine bestimmte Meinung als solche im Auge haben dürfe (so die Sonderrechtslehre), sondern zum einen dem Schutz überragender Rechtsgüter dienen müsse und zum anderen eine Meinung allenfalls zufällig treffen dürfe – also nicht gezielt und individuell, sondern nur indirekt. Damit bleibt im Einzelfall allerdings immer noch offen, wann ein Gesetz tatsächlich als allgemeines Gesetz gelten kann oder ob es schon ein „spezielles“ ist. Im Rahmen der sogenannten „Wechselwirkungslehre“ hat das Bundesverfassungsgericht das Problem des Umgangs mit den allgemeinen Gesetzen vor dem Grundrecht noch komplizierter gefasst, indem es im sogenannten Lüth-Urteil festlegte: Die allgemeinen Gesetze müssen in ihrer das Grundrecht beschränkenden Wirkung ihrerseits im Lichte der Bedeutung dieses Grundrechts gesehen und so interpretiert werden, dass der besondere Wertgehalt dieses Rechts, der in der freiheitlichen Demokratie zu einer grundsätzlichen Vermutung für die Freiheit der Rede in allen Bereichen, namentlich aber im öffentlichen Leben, führen muss, auf jeden Fall gewahrt bleibt. Gemeint ist damit, dass Gesetze, welche die Meinungsfreiheit einschränken, ihrerseits an der Bedeutung der Meinungsfreiheit gemessen werden sollen. Dem Bundesverfassungsgericht ist darauf in der rechtswissenschaftlichen Literatur unter anderem vorgehalten worden, mit dieser Wechselwirkungslehre einen Zirkelschluss zu führen und indirekt die Bewertung von Meinungen zu fördern, was gerade nicht Sinn von Art. 5 GG sei, weil der Schutzbereich der Freiheit von Meinung dem entgegenstünde.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    },
+    {
+     "passage_id": "Meinungsfreiheit_p142",
+     "article": "Meinungsfreiheit",
+     "source": "https://de.wikipedia.org/wiki/Meinungsfreiheit",
+     "revid": 270117706,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Meinungsfreiheit-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Meinungsfreiheit_p142.mp3",
+     "start_sec": 1549.9,
+     "end_sec": 1643.9,
+     "duration_sec": 94.0,
+     "asr_match": 0.88,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Solche Sicherheitsmaßnahmen könnten essentiell dafür sein, dass andere Rechte überhaupt ausgeübt werden können. Der Historiker und Autor Timothy Garton Ash nennt in seinem 2016 auf Deutsch erschienenen Buch Redefreiheit. Prinzipien für eine vernetzte Welt zehn Prinzipien für die Redefreiheit in der digitalen Welt. Sie sind aus dem von der Universität Oxford, Sitz des Lehrstuhls Garton Ashs, betriebenen Internetplattform-Projekt freespeechdebate.com (dt. sinngemäß Freie Rede-Debatte) entwickelt, auf dem alle Recherchen zum Thema in dreizehn Sprachen dokumentiert und zur Diskussion gestellt werden: Alle Menschen müssen in der Lage und befähigt sein, frei ihre Meinung zu äußern und ohne Rücksicht auf Grenzen, Informationen und Ideen zu suchen, zu empfangen und mitzuteilen. Weder drohen wir mit Gewalt noch akzeptieren wir gewaltsame Einschüchterung. Wir nutzen jede Chance, Wissen zu verbreiten und tolerieren hierbei keine Tabus. Wir benötigen unzensierte, vielfältige und vertrauenswürdige Medien, um gut informiert Entscheidungen zu treffen und vollständig am öffentlichen Leben teilzuhaben.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen."
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Was regelt Art. 5 Abs. 2 GG?",
+     "options": {
+      "a": "die Grenzen der Meinungsfreiheit",
+      "b": "das Recht auf Versammlung",
+      "c": "die Freiheit der Presse"
+     },
+     "answer": "a",
+     "evidence": "regelt die Grenzen (Schranken) der Meinungsfreiheit",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 12,
+     "question": "Wie kann das Grundrecht nach dem Text beschränkt werden?",
+     "options": {
+      "a": "gar nicht",
+      "b": "durch ein Gesetz",
+      "c": "nur durch ein Gericht"
+     },
+     "answer": "b",
+     "evidence": "durch ein Gesetz zu beschränken",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 13,
+     "question": "Was gilt für ein „allgemeines“ Gesetz im Vergleich zu einem „Gesetz“?",
+     "options": {
+      "a": "Es stellt höhere Anforderungen an den Gesetzgeber.",
+      "b": "Es stellt niedrigere Anforderungen.",
+      "c": "Es stellt dieselben Anforderungen."
+     },
+     "answer": "a",
+     "evidence": "höhere Anforderungen an den Gesetzgeber",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 14,
+     "question": "Wer musste klären, was ein „allgemeines Gesetz“ ist?",
+     "options": {
+      "a": "der Bundestag",
+      "b": "das Bundesverfassungsgericht",
+      "c": "der Bundespräsident"
+     },
+     "answer": "b",
+     "evidence": "Das Bundesverfassungsgericht hatte deshalb zu klären",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 15,
+     "question": "Wie darf ein allgemeines Gesetz eine Meinung treffen?",
+     "options": {
+      "a": "allenfalls zufällig",
+      "b": "gezielt und individuell",
+      "c": "nur bei Straftaten"
+     },
+     "answer": "a",
+     "evidence": "allenfalls zufällig treffen dürfe",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 16,
+     "question": "Wem muss ein solches Gesetz dienen?",
+     "options": {
+      "a": "dem Schutz überragender Rechtsgüter",
+      "b": "dem Schutz der Presse",
+      "c": "der Sicherheit des Staates allein"
+     },
+     "answer": "a",
+     "evidence": "Schutz überragender Rechtsgüter",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 17,
+     "question": "In welchem Urteil wurde die Wechselwirkungslehre festgelegt?",
+     "options": {
+      "a": "im Lüth-Urteil",
+      "b": "im Spiegel-Urteil",
+      "c": "im Lebach-Urteil"
+     },
+     "answer": "a",
+     "evidence": "im sogenannten Lüth-Urteil",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 18,
+     "question": "Was folgt aus der Wechselwirkungslehre für allgemeine Gesetze?",
+     "options": {
+      "a": "Sie haben Vorrang vor dem Grundrecht.",
+      "b": "Sie werden im Lichte der Bedeutung des Grundrechts interpretiert.",
+      "c": "Sie müssen abgeschafft werden."
+     },
+     "answer": "b",
+     "evidence": "im Lichte der Bedeutung dieses Grundrechts gesehen",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 19,
+     "question": "Welchen Vorwurf macht die Literatur dem Gericht?",
+     "options": {
+      "a": "einen Zirkelschluss",
+      "b": "zu wenig Schutz der Meinungsfreiheit",
+      "c": "zu viele Schranken"
+     },
+     "answer": "a",
+     "evidence": "einen Zirkelschluss zu führen",
+     "passage_id": "Meinungsfreiheit_p063"
+    },
+    {
+     "n": 20,
+     "question": "Wofür könnten Sicherheitsmaßnahmen essentiell sein?",
+     "options": {
+      "a": "dass andere Rechte überhaupt ausgeübt werden können",
+      "b": "dass Bücher schneller erscheinen",
+      "c": "dass Plattformen mehr Geld verdienen"
+     },
+     "answer": "a",
+     "evidence": "dass andere Rechte überhaupt ausgeübt werden können",
+     "passage_id": "Meinungsfreiheit_p142"
+    },
+    {
+     "n": 21,
+     "question": "Wer nennt zehn Prinzipien für die Redefreiheit?",
+     "options": {
+      "a": "ein Richter des Bundesverfassungsgerichts",
+      "b": "der Historiker Timothy Garton Ash",
+      "c": "ein Journalist von freespeechdebate.com"
+     },
+     "answer": "b",
+     "evidence": "Der Historiker und Autor Timothy Garton Ash",
+     "passage_id": "Meinungsfreiheit_p142"
+    },
+    {
+     "n": 22,
+     "question": "Wann erschien das Buch auf Deutsch?",
+     "options": {
+      "a": "2006",
+      "b": "2010",
+      "c": "2016"
+     },
+     "answer": "c",
+     "evidence": "2016 auf Deutsch erschienenen Buch",
+     "passage_id": "Meinungsfreiheit_p142"
+    },
+    {
+     "n": 23,
+     "question": "Wer betreibt das Internetplattform-Projekt?",
+     "options": {
+      "a": "die Universität Oxford",
+      "b": "die Europäische Union",
+      "c": "ein deutscher Verlag"
+     },
+     "answer": "a",
+     "evidence": "von der Universität Oxford",
+     "passage_id": "Meinungsfreiheit_p142"
+    },
+    {
+     "n": 24,
+     "question": "In wie vielen Sprachen sind die Recherchen dokumentiert?",
+     "options": {
+      "a": "drei",
+      "b": "zehn",
+      "c": "dreizehn"
+     },
+     "answer": "c",
+     "evidence": "in dreizehn Sprachen",
+     "passage_id": "Meinungsfreiheit_p142"
+    },
+    {
+     "n": 25,
+     "question": "Welche Medien fordern die Prinzipien?",
+     "options": {
+      "a": "staatlich geführte",
+      "b": "unzensierte, vielfältige und vertrauenswürdige",
+      "c": "kostenlose"
+     },
+     "answer": "b",
+     "evidence": "unzensierte, vielfältige und vertrauenswürdige Medien",
+     "passage_id": "Meinungsfreiheit_p142"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}
