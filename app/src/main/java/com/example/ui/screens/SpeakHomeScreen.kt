@@ -1,5 +1,13 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.example.ui.ds.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,14 +21,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
@@ -72,7 +78,6 @@ import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.discussionMapFromTopic
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsBackAction
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
@@ -120,8 +125,6 @@ fun SpeakHomeScreen(
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
     onBack: () -> Unit = {},
-    /** Bundestag speech prompts (4 Dec 2026, Instinct): opens the human-sourced prototype screen. */
-    onOpenBundestag: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -163,12 +166,16 @@ fun SpeakHomeScreen(
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
-    com.example.ui.ds.ImmersiveBackdrop(accent = com.example.ui.ds.HubAccent.Sprechen, decor = com.example.ui.ds.HeroDecor.Waves) {}
+    com.example.ui.ds.ImmersiveBackdrop(
+        accent = com.example.ui.ds.SkillAccent.Sprechen,
+        modifier = modifier,
+        decor = com.example.ui.ds.HeroDecor.Waves
+    ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(scrollState)
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
@@ -177,15 +184,32 @@ fun SpeakHomeScreen(
         // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
         // DsBackAction is the nav-design lane's shared back control
         // (DesignSystem.kt); it must land before or with this file.
-        com.example.ui.ds.ImmersiveHubHeader(
-            kicker = "Sprechen",
-            title = "Sag es auf Deutsch.",
-            scene = com.example.ui.ds.HubSceneKind.Sprechen,
-            accent = com.example.ui.ds.HubAccent.Sprechen,
-            onBack = onBack,
-            backTag = "speak_back_btn",
-            height = 260
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Glass)
+                .pressScale(onBack).testTag("speak_back_btn"),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
+        }
+        // Signature scene: speech bubbles with a sound pulse, over the rose Sprechen backdrop.
+        com.example.ui.ds.SkillScene(
+            com.example.ui.ds.SceneKind.Sprechen,
+            com.example.ui.ds.SkillAccent.Sprechen,
+            Modifier.fillMaxWidth().height(168.dp)
         )
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = "SPRECHEN",
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.SkillAccent.Sprechen.glow
+            )
+            Text(
+                text = "Sag es auf Deutsch.",
+                style = androidx.compose.ui.text.TextStyle(fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+                color = androidx.compose.ui.graphics.Color.White,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -208,9 +232,9 @@ fun SpeakHomeScreen(
         task?.takeIf { it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER" }?.let { active ->
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("speak_coach_focus"),
-                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-                color = palette.cardSurface,
-                border = BorderStroke(1.dp, palette.borderStroke)
+                shape = RoundedCornerShape(24.dp),
+                color = com.example.ui.ds.Immersive.Glass,
+                border = null
             ) {
                 Column(
                     modifier = Modifier.padding(DsSpace.lg),
@@ -325,28 +349,6 @@ fun SpeakHomeScreen(
             }
         }
 
-        if (onOpenBundestag != null) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpenBundestag() }
-                    .testTag("speak_bundestag_btn"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                com.example.ui.ds.DsIconChip(
-                    icon = com.example.ui.icons.AppIcon.SPEAK,
-                    mood = com.example.ui.ds.DsMood.PRIMARY,
-                    size = 32.dp
-                )
-                Text(
-                    text = "Bundestagsreden",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
-                )
-            }
-        }
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
             Modifier
@@ -375,7 +377,7 @@ fun SpeakHomeScreen(
         var expandedScenarioId by remember { mutableStateOf<String?>(null) }
 
         speakingScenarios.forEach { scenario ->
-            DsCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}"), contentPadding = 0.dp) {
+            SpeakCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}"), contentPadding = 0.dp) {
                 Column {
                     // The cast: the context track's artwork leads the card so the
                     // scenario index reads as scenes, not a text list (26 Nov 2026).
@@ -459,7 +461,7 @@ fun SpeakHomeScreen(
                 // this scenario is consumed — a new turn is needed.
                 val mediationDraft = spokenUtterance.takeIf { it.isNotBlank() && mediationEvaluated[med.id] != it }
                 val mediationFeedback = mediationFeedbacks[med.id]
-                DsCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
+                SpeakCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             med.title,
@@ -559,7 +561,7 @@ fun SpeakHomeScreen(
                 // is consumed — a new turn is needed.
                 val drillDraft = spokenUtterance.takeIf { it.isNotBlank() && drillEvaluated[drill.id] != it }
                 val drillCoverage = drillCoverages[drill.id]
-                DsCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
+                SpeakCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         drillDraft?.let { draft ->
@@ -647,7 +649,7 @@ private fun RepairDrillCard() {
     val palette = LocalVibePalette.current
     // One curated drill per day, deterministic rotation — no AI generation.
     val drill = remember { RepairDrillFactory.todaysDrill(System.currentTimeMillis() / 86_400_000L) }
-    DsCard(modifier = Modifier.testTag("speak_repair_drill")) {
+    SpeakCard(modifier = Modifier.testTag("speak_repair_drill")) {
         DsSectionHeader(title = "Reparatur-Drill des Tages")
         Text(
             drill.titleDe,
@@ -693,7 +695,7 @@ private fun NaturalnessCoachCard(
     var consumedReformulation by remember { mutableStateOf<String?>(null) }
     var consumedTransfer by remember { mutableStateOf<String?>(null) }
     var pendingTransferToSave by remember { mutableStateOf<String?>(null) }
-    DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
+    SpeakCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         // 2 Dec 2026, Instinct (lane E): no mascot beside the feedback header.
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
@@ -807,8 +809,8 @@ private fun NaturalnessCoachCard(
                     val chosen = selected == index
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        color = if (chosen) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.12f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                        border = BorderStroke(1.dp, if (chosen) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                        color = if (chosen) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                        border = null,
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -923,7 +925,7 @@ private fun NaturalnessCoachCard(
             }
             NaturalnessCoachUiState.Loading -> {
                 listOf(14, 64, 14).forEach { h ->
-                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = com.example.ui.ds.PaletteB.ElevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
+                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = com.example.ui.ds.Immersive.Glass, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
                 }
             }
             else -> {
@@ -983,7 +985,7 @@ private fun DiscussionCard(
     var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.firstOrNull()?.id) }
     val curated = remember(selectedTopicId) { selectedTopicId?.let { DiscussionEngine.topic(it) } }
     val topic = aiTopic ?: curated
-    DsCard(modifier = Modifier.testTag("speak_discussion_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_discussion_card")) {
         DsSectionHeader(title = "Diskussion (§19)")
         Text(
             "Mehrere Perspektiven. Vertritt auch mal die Gegenposition.",
@@ -1004,8 +1006,8 @@ private fun DiscussionCard(
             DiscussionEngine.topics.forEach { t ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // (Bug scan A-03, 29 Nov 2026.) The chip was ~26 dp tall;
                     // heightIn(48.dp) + symmetric 16 dp vertical padding make
                     // it a 48 dp touch target with a centred label.
@@ -1169,14 +1171,14 @@ private fun SimulationCard(
     val scenario = remember(selectedId) { selectedId?.let { SimulationEngine.scenario(it) } }
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
-    DsCard(modifier = Modifier.testTag("speak_simulation_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_simulation_card")) {
         DsSectionHeader(title = "Szenario-Simulation (§20)")
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             SimulationEngine.scenarios.forEach { s ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
@@ -1190,7 +1192,7 @@ private fun SimulationCard(
             Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.PaletteB.AccentVioletLight)
             turn?.let { t ->
-                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = com.example.ui.ds.PaletteB.ElevatedSurface, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = com.example.ui.ds.Immersive.Glass, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
                         // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
@@ -1260,7 +1262,7 @@ private fun ListeningCard(
     var consumedSpoken by remember { mutableStateOf<String?>(null) }
     val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
-    DsCard(modifier = Modifier.testTag("speak_listening_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_listening_card")) {
         DsSectionHeader(title = "Hören (§15)")
         Text(
             "Schattenhören trainiert die Melodie, Rekonstruktion das Verstehen.",
@@ -1270,8 +1272,8 @@ private fun ListeningCard(
             listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
@@ -1367,7 +1369,21 @@ private fun SpeakSectionHeader(title: String, icon: com.example.ui.icons.AppIcon
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = LocalVibePalette.current.textPrimary
+            color = androidx.compose.ui.graphics.Color.White
         )
     }
+}
+
+/** Flat glass card for the Sprechen page (4 Dec 2026, redesign worker 1). Same signature as the old DsCard use. */
+@Composable
+private fun SpeakCard(
+    modifier: Modifier = Modifier,
+    contentPadding: androidx.compose.ui.unit.Dp = DsSpace.lg,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(com.example.ui.ds.Immersive.Glass).padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        content = content
+    )
 }

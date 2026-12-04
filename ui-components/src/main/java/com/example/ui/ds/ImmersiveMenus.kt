@@ -107,3 +107,32 @@ fun GlassListRow(title: String, onClick: () -> Unit, tag: String, modifier: Modi
         if (trailing != null) { Spacer(Modifier.width(12.dp)); trailing() }
     }
 }
+
+/** True while inside a [GlassPanel]; a nested panel draws no surface of its own (no card in a card). */
+val LocalInsideGlass = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/**
+ * Glass panel: one soft white-gradient surface, 26dp radius, no border. Same parameters as DsCard /
+ * DaylightCard so it drops in by import swap. [surfaceColors] is accepted for source compatibility and ignored.
+ * Nested inside another GlassPanel it renders only its padded content.
+ */
+@Composable
+fun GlassPanel(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    contentPadding: androidx.compose.ui.unit.Dp = 18.dp,
+    @Suppress("UNUSED_PARAMETER") surfaceColors: List<Color>? = null,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    val nested = LocalInsideGlass.current
+    val shape = RoundedCornerShape(26.dp)
+    Column(
+        modifier.fillMaxWidth()
+            .then(if (nested) Modifier else Modifier.clip(shape).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.07f)))))
+            .then(if (onClick != null) Modifier.pressScale(onClick) else Modifier)
+            .padding(if (nested) 0.dp else contentPadding),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalInsideGlass provides true) { content() }
+    }
+}

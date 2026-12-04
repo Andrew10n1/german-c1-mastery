@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Canvas
@@ -149,7 +150,7 @@ fun FortschrittScreen(
         // LearningInsightEngine (wired 25 Nov 2026): honest pattern claims with evidence.
         val insights = learningInsights?.insights.orEmpty()
         when {
-            insights.isNotEmpty() -> DsCard {
+            insights.isNotEmpty() -> GlassPanel {
                 DsSectionHeader(title = "Was dein Lernmuster zeigt")
                 insights.take(3).forEach { insight ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -171,7 +172,7 @@ fun FortschrittScreen(
                             Text(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = palette.accentFor(DsMood.PRIMARY),
+                                color = com.example.ui.ds.HubAccent.Coach.glow,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -216,7 +217,7 @@ fun FortschrittScreen(
             if (loaded == null) coverageFailed = true else curriculumCoverage = loaded
         }
         curriculumCoverage?.let { coverage ->
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 CurriculumCoverageMeter(coverage = coverage)
                 Spacer(modifier = Modifier.height(DsSpace.sm))
@@ -280,7 +281,7 @@ fun FortschrittScreen(
         }
         // A-18: a failed load is shown, not silently swallowed.
         if (coverageFailed) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 Text(
                     text = "Die Lehrplan-Abdeckung erscheint, sobald sie bereit ist.",
@@ -292,11 +293,11 @@ fun FortschrittScreen(
 
         // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)
         if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Deine Bildergalerie")
                 com.example.ui.components.VisualMemoryWall(
                     competencies = proficiencyProfile.demonstratedCompetencies,
-                    accent = palette.accentFor(DsMood.PRIMARY)
+                    accent = com.example.ui.ds.HubAccent.Coach.glow
                 )
             }
         }
@@ -306,7 +307,7 @@ fun FortschrittScreen(
             proficiencyProfile.demonstratedCompetencies.isEmpty() &&
             proficiencyProfile.remainingWeaknesses.isEmpty()
         ) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Dein Niveau")
                 Text(
                     text = "Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
@@ -317,7 +318,7 @@ fun FortschrittScreen(
         } else {
             // Competence dashboard: one real bar per evaluated skill
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Sprachprofil")
                     // 29 Nov 2026 (lane W6b): the overall ring led this card — a
                     // ring never leads and never outranks learning content
@@ -371,7 +372,7 @@ fun FortschrittScreen(
                 }
             }
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Das kannst du schon")
                     // Label wraps instead of clipping; evidence as quiet caption.
                     // 29 Nov 2026 (§08, moves 1 + 10): the "Ø NN%" average is
@@ -393,7 +394,7 @@ fun FortschrittScreen(
                 }
             }
             if (proficiencyProfile.remainingWeaknesses.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Daran arbeitest du")
                     proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
                         // 29 Nov 2026 (§08, moves 1 + 10): the accuracy
@@ -437,7 +438,7 @@ fun FortschrittScreen(
         // Lernpfad: the Roadmap stays one tap away, contextual (spec §5:
         // five primary destinations only; features may be accessed
         // contextually — Roadmap is not a sixth tab).
-        DsCard(onClick = onOpenRoadmap) {
+        GlassPanel(onClick = onOpenRoadmap) {
             DsSectionHeader(title = "Lernpfad")
             Text(
                 text = "Deine Roadmap: alle Stufen und Units im Überblick.",
@@ -477,7 +478,7 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
 @Composable
 private fun WeeklyProgressCard(report: WeeklyProgressReport) {
     val palette = LocalVibePalette.current
-    DsCard {
+    GlassPanel {
         DsSectionHeader(title = "Wochenbericht (7 Tage)")
         Text(
             text = report.noteDe,
@@ -493,14 +494,13 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "${report.totalValidAssessments}",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    color = com.example.ui.ds.HubAccent.Coach.glow
                 )
                 Text(
                     text = "Bewertungen",
@@ -511,7 +511,6 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -616,7 +615,7 @@ private fun CurriculumCoverageMeter(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.accentFor(DsMood.PRIMARY)
+    val accent = com.example.ui.ds.HubAccent.Coach.glow
     val unlinked = palette.textSecondary.copy(alpha = 0.35f)
     val unmapped = coverage.unmappedUnitIds.toSet()
     val units = coverage.mappings.map { it.unitId } + coverage.unmappedUnitIds
@@ -794,7 +793,7 @@ private fun FortschrittHero(
                 }
             }
         }
-        com.example.ui.ds.DsCard(
+        GlassPanel(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
@@ -833,7 +832,7 @@ private fun FortschrittHero(
                 )
             }
         }
-        com.example.ui.ds.DsCard(
+        GlassPanel(
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)

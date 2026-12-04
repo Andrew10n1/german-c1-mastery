@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -114,7 +115,7 @@ fun RoadmapPathScreen(
         }
 
         if (stages.isEmpty()) {
-            DsCard {
+            GlassPanel {
                 Text(
                     text = "Dein Coach baut gerade deinen Lernweg. Sobald die ersten Einheiten stehen, erscheinen sie hier.",
                     style = MaterialTheme.typography.bodySmall,
@@ -163,7 +164,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
             label = "stage_strip_drift_x"
         ).value
     } else 0f
-    DsCard {
+    GlassPanel {
         if (imageUrl != null) {
             AsyncImage(
                 model = imageUrl,
@@ -183,7 +184,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
         Text(
             text = "KAPITEL ${stage.stageIndex + 1}",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent
+            color = com.example.ui.ds.HubAccent.Ueben.glow
         )
         Text(
             text = stage.stageTitle,
@@ -198,7 +199,7 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
                 val done = unit.completedStepsCount >= UNIT_STEPS_TOTAL
                 Surface(
                     shape = RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp),
-                    color = if (done) palette.primaryAccent else palette.elevatedSurface,
+                    color = if (done) com.example.ui.ds.HubAccent.Ueben.glow else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.16f),
                     modifier = Modifier.weight(1f).height(6.dp)
                 ) {}
             }
@@ -254,7 +255,7 @@ private fun RoadmapNodeRow(
         if (state == RoadmapNodeState.CURRENT) {
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.elevatedSurface,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f),
                 modifier = Modifier
                     .align(if (nodeOnRight) Alignment.End else Alignment.Start)
                     .padding(horizontal = DsSpace.md)
@@ -262,7 +263,7 @@ private fun RoadmapNodeRow(
                 Text(
                     text = "Starte hier",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.primaryAccent,
+                    color = com.example.ui.ds.HubAccent.Ueben.glow,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
@@ -292,7 +293,7 @@ private fun RoadmapNodeCircle(
     motionEnabled: Boolean = true,
     onStart: (() -> Unit)?
 ) {
-    // Subtle pulse on the current node's Antique Gold ring. (29 Nov 2026: was "lime" — the ring is palette.primaryAccent, Antique Gold #D2A452. Comment only.)
+    // Subtle pulse on the current node's Antique Gold ring. (29 Nov 2026: was "lime" — the ring is com.example.ui.ds.HubAccent.Ueben.glow, Antique Gold #D2A452. Comment only.)
     val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT) {
         val transition = rememberInfiniteTransition(label = "node_pulse")
         transition.animateFloat(
@@ -305,11 +306,11 @@ private fun RoadmapNodeCircle(
     val palette = LocalVibePalette.current
     val bg = when (state) {
         RoadmapNodeState.DONE -> pillarColor
-        RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> palette.cardSurface
-        RoadmapNodeState.LOCKED -> palette.elevatedSurface
+        RoadmapNodeState.CURRENT, RoadmapNodeState.OPEN -> androidx.compose.ui.graphics.Color(0xFF151A33)
+        RoadmapNodeState.LOCKED -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f)
     }
     val borderColor = when (state) {
-        RoadmapNodeState.CURRENT -> palette.primaryAccent
+        RoadmapNodeState.CURRENT -> com.example.ui.ds.HubAccent.Ueben.glow
         RoadmapNodeState.OPEN -> pillarColor.copy(alpha = 0.6f)
         else -> null
     }
@@ -362,7 +363,7 @@ private fun RoadmapNodeCircle(
         when (state) {
             RoadmapNodeState.DONE -> Surface(
                 shape = CircleShape,
-                color = palette.primaryAccent,
+                color = com.example.ui.ds.HubAccent.Ueben.glow,
                 modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -376,7 +377,7 @@ private fun RoadmapNodeCircle(
             }
             RoadmapNodeState.LOCKED -> Surface(
                 shape = CircleShape,
-                color = palette.elevatedSurface,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f),
                 modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {

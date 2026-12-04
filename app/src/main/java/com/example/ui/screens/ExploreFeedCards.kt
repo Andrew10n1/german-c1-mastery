@@ -171,33 +171,35 @@ internal fun ExploreFeedCard(
         }
         DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
         // Save / complete live behind a long-press (no buttons on the card, per mockup).
-        androidx.compose.material3.DropdownMenu(
-            expanded = menuOpen,
-            onDismissRequest = { menuOpen = false },
-            shape = RoundedCornerShape(22.dp),
-            containerColor = com.example.ui.ds.Immersive.Sheet
-        ) {
-            androidx.compose.material3.DropdownMenuItem(
-                text = { Text(if (saved) "Nicht mehr merken" else "Für später merken", color = Color.White) },
-                onClick = { menuOpen = false; onToggleSave() },
-                modifier = Modifier.testTag("explore_card_save_${resource.id}")
-            )
-            if (onToggleCompleted != null) {
-                androidx.compose.material3.DropdownMenuItem(
-                    text = { Text(if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren", color = Color.White) },
-                    onClick = { menuOpen = false; onToggleCompleted() },
-                    modifier = Modifier.testTag("explore_card_complete_${resource.id}")
-                )
-            }
-            val credit = resource.imageCreditDe
-            // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
-            // While the publisher photo is not displayed, the fallback hero's credit is
-            // already on the card (badge), so no stale publisher credit is offered here.
-            if (!credit.isNullOrBlank()) {
-                androidx.compose.material3.DropdownMenuItem(
-                    text = { Text("Bild: $credit", color = Color.White.copy(alpha = 0.8f)) },
-                    onClick = { menuOpen = false }
-                )
+        if (menuOpen) {
+            com.example.ui.ds.ImmersiveModalSheet(
+                title = resource.title,
+                onDismiss = { menuOpen = false },
+                tag = "explore_card_menu_${resource.id}"
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.example.ui.ds.ImmersiveMenuRow(
+                        label = if (saved) "Nicht mehr merken" else "Für später merken",
+                        onClick = { menuOpen = false; onToggleSave() },
+                        tag = "explore_card_save_${resource.id}"
+                    )
+                    if (onToggleCompleted != null) {
+                        com.example.ui.ds.ImmersiveMenuRow(
+                            label = if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren",
+                            onClick = { menuOpen = false; onToggleCompleted() },
+                            tag = "explore_card_complete_${resource.id}"
+                        )
+                    }
+                    val credit = resource.imageCreditDe
+                    // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
+                    if (!credit.isNullOrBlank()) {
+                        com.example.ui.ds.ImmersiveMenuRow(
+                            label = "Bild: $credit",
+                            onClick = { menuOpen = false },
+                            tag = "explore_card_credit_${resource.id}"
+                        )
+                    }
+                }
             }
         }
     }

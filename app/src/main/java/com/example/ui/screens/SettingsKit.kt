@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,21 +16,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.Immersive
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.pressScale
 
 /**
  * Settings and dialog kit (4 Dec 2026, Instinct, redesign worker 3; UNCOMPILED). One flat group
@@ -80,45 +73,3 @@ internal fun settingsFieldColors(accent: SkillAccent = SkillAccent.Schreiben) = 
     focusedContainerColor = Color.White.copy(alpha = 0.06f),
     unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
 )
-
-/**
- * Confirm dialog in the sheet look: dark sheet, serif title, a primary pill and a glass pill.
- * [danger] turns the primary pill rose. Same two actions as the AlertDialog it replaces.
- */
-@Composable
-internal fun SonareDialog(
-    title: String,
-    text: String,
-    confirmLabel: String,
-    dismissLabel: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-    danger: Boolean = false,
-    tag: String = "sonare_dialog"
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(30.dp)).background(Immersive.Sheet).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Text(title, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
-            Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.85f))
-            Spacer(Modifier.height(6.dp))
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(28.dp))
-                    .background(if (danger) Immersive.Bad else Color.White)
-                    .pressScale(onConfirm).testTag("${tag}_confirm"),
-                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(confirmLabel, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, fontWeight = FontWeight.Bold), color = if (danger) Color.White else Immersive.Ink)
-            }
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(28.dp))
-                    .background(Immersive.Glass).pressScale(onDismiss).testTag("${tag}_dismiss"),
-                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(dismissLabel, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, fontWeight = FontWeight.SemiBold), color = Color.White)
-            }
-        }
-    }
-}

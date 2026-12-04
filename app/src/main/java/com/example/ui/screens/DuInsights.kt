@@ -74,7 +74,7 @@ fun StreakCalendarCard(
     dailyActivity: List<DailyActivityEntity>
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.accentFor(DsMood.PRIMARY)
+    val accent = com.example.ui.ds.HubAccent.Coach.glow
     val activeDays = remember(dailyActivity) {
         dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     }
@@ -139,7 +139,7 @@ fun ProficiencyTrendCard(
     learningObservations: List<LearningObservationEntity>
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.accentFor(DsMood.PRIMARY)
+    val accent = com.example.ui.ds.HubAccent.Coach.glow
     val labelFormat = remember { SimpleDateFormat("d. MMM", Locale.GERMANY) }
 
     // Week bucketing + evidence rule live in the domain engine; UI only renders.

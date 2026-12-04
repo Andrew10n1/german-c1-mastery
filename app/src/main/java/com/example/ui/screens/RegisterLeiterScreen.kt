@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -64,7 +65,7 @@ fun RegisterLeiterScreen(
             // Render ladders in pages: a short first screen keeps the tree small.
             var visibleCount by remember { mutableIntStateOf(REGISTER_PAGE_SIZE) }
             RegisterLadder.entries.take(visibleCount).forEach { entry ->
-                DaylightCard {
+                GlassPanel {
                     Text(
                         text = entry.concept.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
@@ -135,7 +136,7 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
     var picked by remember { mutableStateOf<String?>(null) }
 
     if (index >= quizEntries.size) {
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "Geschafft.",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -156,7 +157,7 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
         RegisterLadder.quizItem(entry.id, target, shuffleSeed = index)!!
     }
 
-    DaylightCard {
+    GlassPanel {
         Text(
             text = "FRAGE ${index + 1} VON ${quizEntries.size}",
             style = MaterialTheme.typography.labelSmall,

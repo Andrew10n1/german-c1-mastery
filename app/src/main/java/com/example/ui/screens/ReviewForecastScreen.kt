@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,7 +49,7 @@ fun ReviewForecastScreen(
         onBack = onBack,
         modifier = modifier,
     ) {
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "HEUTE · GESPEICHERTE WÖRTER",
                 style = MaterialTheme.typography.labelSmall,
@@ -74,7 +75,7 @@ fun ReviewForecastScreen(
             )
         }
 
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "7-TAGE-BLICK",
                 style = MaterialTheme.typography.labelSmall,

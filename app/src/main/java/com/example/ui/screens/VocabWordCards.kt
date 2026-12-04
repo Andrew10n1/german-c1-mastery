@@ -91,12 +91,12 @@ fun VocabWordCards(
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            com.example.ui.ds.DsButton(
+            com.example.ui.ds.ImmersiveButton(
                 text = "Zurück", onClick = { if (i > 0) index = i - 1 },
-                tone = com.example.ui.ds.DsButtonTone.Chip, tag = "vocab_prev",
+                tag = "vocab_prev", primary = false,
                 modifier = Modifier.weight(1f)
             )
-            com.example.ui.ds.DsButton(
+            com.example.ui.ds.ImmersiveButton(
                 text = "Nächstes Wort", onClick = { if (i < words.lastIndex) index = i + 1 },
                 tag = "vocab_next", modifier = Modifier.weight(1.4f)
             )

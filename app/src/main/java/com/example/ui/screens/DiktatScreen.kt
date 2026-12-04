@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -69,7 +70,7 @@ fun DiktatScreen(
         modifier = modifier,
     ) {
         if (reference.isBlank()) {
-            DaylightCard {
+            GlassPanel {
                 com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.EAR)
                 Text(
                     text = "Noch kein Satz verfügbar.",
@@ -92,7 +93,7 @@ fun DiktatScreen(
             testTag = "diktat-play",
         )
 
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "DEIN SATZ",
                 style = MaterialTheme.typography.labelSmall,
@@ -159,7 +160,7 @@ fun DiktatScreen(
         )
 
         result?.let { r ->
-            DaylightCard {
+            GlassPanel {
                 Text(
                     text = if (r.perfect) "Perfekt." else "${(r.score * 100).toInt()} % richtig",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
