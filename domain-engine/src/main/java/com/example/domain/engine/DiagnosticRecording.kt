@@ -309,7 +309,15 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
         val rating = quality.coerceIn(1, 4)
         val prev = dao.getSrsState(card.id)
         val delayedRecall = LearningEvidenceRules.isDelayedRecall(prev?.lastReviewedAt, now)
-        val schedule = PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
+        // 3 Dec 2026, Instinct — owner decision: FSRS decides review timing with the
+        // learner's target retention; the legacy law stays as the cohort fallback.
+        // Both return the same schedule shape, so the stored row needs no migration.
+        val srsConfig = srsSchedulingConfigProvider()
+        val schedule = if (srsConfig.useFsrs) {
+            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention)
+        } else {
+            PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
+        }
 
         // Saved personal vocabulary shares the SRS schedule but must not wear the
         // placeholder pillar's taxonomy (acceptance fix): pillar-carrying writes use

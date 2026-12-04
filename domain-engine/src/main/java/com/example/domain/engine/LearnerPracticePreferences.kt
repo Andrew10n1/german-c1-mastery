@@ -5,7 +5,9 @@ data class LearnerPracticePreferences(
     val feedbackIntensity: String = "Ausgewogen",
     val speakingIntensity: String = "Ausgewogen",
     val reviewFrequencyDays: Int = 1,
-    val preferredFormats: Set<String> = setOf("Story", "Infografik", "Medien")
+    val preferredFormats: Set<String> = setOf("Story", "Infografik", "Medien"),
+    /** Learner's target memory retention for review timing (0.72–0.97, default 0.90). 3 Dec 2026, Instinct. */
+    val targetRetention: Float = 0.90f
 ) {
     fun feedbackInstruction(): String = when (feedbackIntensity) {
         "Kompakt" -> "Give concise feedback: at most two prioritized issues, one example each. Preserve all required assessment fields."
