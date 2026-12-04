@@ -29,3 +29,6 @@ Open items: attribution screen text for CC-BY-SA and ODbL (share-alike applies t
 **LICENCE UNVERIFIED, NOT FOR RELEASE** until the Hunspell upstream is cleared. Attribution lines required: FrequencyWords (CC-BY-SA-4.0), lemmatization-lists (ODbL-1.0), Naber (CC-BY-SA-4.0). Fallback if unclean: Wiktionary-derived lemma data (CC BY-SA).
 
 Engine + asset + tests only. Not yet wired into the daily mission/article choice. Not verified until CI is green.
+
+## Wiring (added 4 Dec 2026)
+`AuthenticLessonEngine.selectMission(..., coverage: CoverageContext? = null)`: when given, coverage breaks ties inside the best-scoring tier (listening band 90-95 percent); null keeps the legacy hash tiebreak. No call site passes a context yet, so app behaviour is unchanged. Reading passages are not wired. Needs: a lexicon loader from assets and the learner's KnownVocabulary (rank ceiling from level, ASSUMED, plus mastered cards).

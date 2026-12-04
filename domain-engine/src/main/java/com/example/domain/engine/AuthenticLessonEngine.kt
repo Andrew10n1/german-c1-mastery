@@ -111,17 +111,33 @@ object AuthenticLessonEngine {
         }
     }
 
+    /** Optional coverage input (ASSUMED use): breaks ties inside the best-scoring tier by listening-band fit. Null = legacy hash tiebreak. */
+    data class CoverageContext(
+        val lexicon: com.example.domain.coverage.CoverageLexicon,
+        val known: com.example.domain.coverage.KnownVocabulary
+    )
+
     fun selectMission(
         missions: List<AuthenticListeningMission>,
         focusSkills: Set<C1SkillDomain>,
         weakPillars: Set<C1Pillar>,
-        epochDay: Long
+        epochDay: Long,
+        coverage: CoverageContext? = null
     ): AuthenticListeningMission? {
         val eligible = eligibleMissions(missions)
         if (eligible.isEmpty()) return null
         val best = eligible.maxOf { score(it, focusSkills, weakPillars) }
         val tier = eligible.filter { score(it, focusSkills, weakPillars) == best }
         if (tier.size == 1) return tier.first()
+        if (coverage != null) {
+            val ranked = com.example.domain.coverage.CoverageTargetSelector.rank(
+                tier.filter { it.transcriptDe.isNotBlank() }
+                    .map { com.example.domain.coverage.CoverageCandidate(it.id, it.transcriptDe) },
+                coverage.lexicon, coverage.known, com.example.domain.coverage.InputMode.LISTENING
+            )
+            val usable = ranked.filter { it.result.verdict != com.example.domain.coverage.CoverageVerdict.TOO_SHORT }
+            if (usable.isNotEmpty()) return tier.first { it.id == usable.first().candidate.id }
+        }
         val week = Math.floorDiv(epochDay, 7L)
         val order = tier.sortedBy { tiebreak(it.id, week) }
         return order[Math.floorMod(epochDay, tier.size.toLong()).toInt()]
