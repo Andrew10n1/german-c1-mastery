@@ -269,57 +269,6 @@ class VisualSessionBeatTest {
         )
     )
 
-    @Test
-    fun semanticMapMemoryBeat_rendersPartnerwahlForDecomposableCard() {
-        compose.setContent {
-            GermanC1Theme {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    renderVisualMemoryBeat(
-                        beat = memoryBeat(partnerPool.first { it.id == "col_bild_001" }),
-                        pillarColor = Color(0xFFE8A33D),
-                        onRateCard = { _, _ -> },
-                        audioController = null,
-                        onAssessVocabulary = { _, _, _, _ -> },
-                        allCards = partnerPool,
-                        onComplete = {}
-                    )
-                }
-            }
-        }
-        compose.waitForIdle()
-
-        compose.onNodeWithTag("collocation_partner_choice").assertExists()
-        compose.onNodeWithText("Fällig · Abruf 62%").assertExists()
-        compose.onNodeWithTag("collocation_partner_frame").assertExists()
-    }
-
-    @Test
-    fun semanticMapMemoryBeat_noPartnerwahlWhenCardDoesNotDecompose() {
-        // "von Dauer sein" (col_bild_048, VERB_ADVERB in the bank) has no
-        // clean partner — the beat renders exactly as before, no choice.
-        val card = vocabCard(
-            "col_bild_048", "von Dauer sein", "to be lasting",
-            "Nur verankerte Lesestrategien sind von Dauer.",
-            "Goethe C1 / Bildung & Wissenschaft"
-        )
-        compose.setContent {
-            GermanC1Theme {
-                renderVisualMemoryBeat(
-                    beat = memoryBeat(card),
-                    pillarColor = Color(0xFFE8A33D),
-                    onRateCard = { _, _ -> },
-                    audioController = null,
-                    onAssessVocabulary = { _, _, _, _ -> },
-                    allCards = partnerPool + card,
-                    onComplete = {}
-                )
-            }
-        }
-        compose.waitForIdle()
-
-        compose.onNodeWithTag("collocation_partner_choice").assertDoesNotExist()
-    }
-
     // --- Visual maps (29 Nov 2026): the SEMANTIC_MAP block renders all
     // three visuals from the whole bank, not only the ≤3-card SRS deck.
     // Fixtures are VERBATIM bank entries; every card is built with

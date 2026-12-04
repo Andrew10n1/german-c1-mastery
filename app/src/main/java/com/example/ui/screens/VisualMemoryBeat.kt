@@ -30,12 +30,10 @@ import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1VocabCard
 import com.example.audio.HybridC1AudioController
 import com.example.ui.components.VisualMemoryCard
-import com.example.ui.components.visuallearning.CollocationPartnerChoice
 import com.example.ui.components.visuallearning.CollocationWeb
 import com.example.ui.components.visuallearning.SemanticMap
 import com.example.ui.components.visuallearning.WordFormation
 import com.example.ui.components.visuallearning.centreWordFor
-import com.example.ui.components.visuallearning.collocationPartnerTaskFor
 import com.example.ui.components.visuallearning.collocationWebFor
 import com.example.ui.components.visuallearning.firstSplittableToken
 import com.example.ui.components.visuallearning.parseSynonymAntonymBank
@@ -218,21 +216,6 @@ internal fun renderVisualMemoryBeat(
                 SemanticMap(data = semanticMap)
                 val webNodes = collocationWebFor(centreWord, allCards)
                 CollocationWeb(headword = centreWord, nodes = webNodes)
-                // Partnerwahl (29 Nov 2026, innovation run): the collocation
-                // partner choice for the card on stage — the learner completes
-                // the dictionary-form frame from four real bank words, then
-                // sees the attested sentence as evidence. Renders only when
-                // the card decomposes cleanly (602/750 bank entries); when
-                // the task is null, nothing renders and the beat is exactly
-                // the current UI. The choice writes nothing to SRS.
-                collocationPartnerTaskFor(entry.card, allCards)?.let { task ->
-                    CollocationPartnerChoice(
-                        task = task,
-                        audioController = audioController,
-                        isDue = entry.isDue,
-                        retrievabilityPercent = entry.retrievabilityPercent
-                    )
-                }
                 val formationWord = firstSplittableToken(entry.card.expression) ?: centreWord
                 WordFormation(data = wordFormationFor(formationWord))
             }
