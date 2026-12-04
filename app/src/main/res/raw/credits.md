@@ -1,5 +1,17 @@
 # Credits — German C1 Mastery
 
+> **Aktueller Stand (4 Dec 2026, Instinct).** Die folgenden älteren
+> Statusblöcke sind Verlaufsnotizen. Maßgeblich gilt:
+> - Fotos stammen aus Wikimedia Commons (CC0, CC BY, CC BY-SA; Urheber und
+>   Lizenz siehe §1a und `docs/ASSET-LICENSES.md`), von Pexels
+>   (Pexels-Lizenz, keine Namensnennung nötig) und von Pixabay.
+> - Pexels-Fotos der Tagesstädte: Hamburg (ID 31414923), Rothenburg
+>   (ID 36634007 und 35413376), Heidelberg (ID 16760724), Berlin
+>   (ID 36042192). Fotografennamen sind noch nicht erfasst.
+> - Für zwei Pixabay-Titelbilder (Business, Psychologie) liegt nur der
+>   Benutzername vor, kein Seitenbeleg: UNVERIFIED.
+> - whisper.cpp steht unter der MIT-Lizenz, nicht CC0.
+
 > **Status (29 Nov 2026, base HEAD `38fa0dc3`): photo-licence verification
 > (lane 5 continuation). 3 of the 19 bundled photographs are now
 > **VERIFIED** (§1: academic, culture, science — each with its Pixabay

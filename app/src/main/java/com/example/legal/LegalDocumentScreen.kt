@@ -33,7 +33,7 @@ data class LegalDoc(val title: String, val body: String)
 private val privacyPolicy = LegalDoc(
     title = "Datenschutzerklärung",
     body = """
-Stand: 29. November 2026
+Stand: 4. Dezember 2026
 
 Diese App verarbeitet Ihre Daten ausschließlich lokal auf Ihrem Gerät, sofern unten nichts anderes steht.
 
@@ -46,6 +46,8 @@ E-Mail: [E-Mail wird ergänzt]
 • Sprachaufnahmen – lokale Erkennung (Schattenlesen, Podcast-Transkription): werden auf dem Gerät verarbeitet. Für die lokale Erkennung lädt die App – nur wenn Sie es ausdrücklich auslösen – ein Sprachmodell (Whisper Small, ca. 190 MB) von Hugging Face herunter; dabei wird Ihre IP-Adresse an Hugging Face übermittelt. Die Erkennung selbst läuft danach vollständig auf dem Gerät. Aufnahmen werden nur gespeichert, wenn Sie das unter Profil → „Sprachaufnahmen lokal speichern“ aktiviert haben.
 • Sprachaufnahmen – Live-Gespräch (Sprechtrainer): Wenn Sie ein Live-Gespräch starten, überträgt die App Ihr Mikrofon-Audio live an Google Gemini (Google LLC, USA) über die Gemini Live API – mit dem API-Schlüssel, den Sie selbst in den Profileinstellungen hinterlegt haben. Google transkribiert dabei Ihre Sprache und die Antworten des Gesprächspartners; die Gesprächsverläufe werden nur lokal auf Ihrem Gerät gespeichert. Ohne hinterlegten Schlüssel startet kein Live-Gespräch.
 • Aussprachebewertung: Nach einer Live-Sprechrunde sendet die App die Aufnahme (als Audiodatei) und ihr Transkript zusätzlich an Google Gemini, um die Aussprache zu bewerten (Phonem-Analyse). Auch das geschieht nur mit Ihrem hinterlegten API-Schlüssel.
+• KI-Stimme (Vorlesen von Hörtexten): Wenn Sie in Hör- oder Prüfungsaufgaben „KI-Stimme“ antippen, sendet die App den jeweiligen Übungstext (kein persönlicher Inhalt) zur Sprachausgabe an Google Gemini (Google LLC, USA), mit dem API-Schlüssel, den Sie selbst hinterlegt haben. Die erzeugte Audiodatei wird zum Wiederabspielen auf Ihrem Gerät zwischengespeichert.
+• Podcast-Streaming: Beim Abspielen von Podcast-Folgen ruft die App die Audiodatei direkt von den Servern des jeweiligen Anbieters ab (z. B. Deutschlandfunk, SWR, Deutschlandfunk Nova). Dabei erhält der Anbieter technisch bedingt Ihre IP-Adresse; wir haben darauf keinen Einfluss.
 • KI-Textvorschläge: nur wenn Sie selbst einen API-Schlüssel (z. B. Google Gemini) hinterlegen, sendet die App Lern-Inhalte direkt an diesen Anbieter. Wir haben keinen Zugriff auf diesen Schlüssel oder Ihre Anfragen.
 • Kaufdaten: Käufe werden von Google Play abgewickelt. Wir sehen nur, ob ein Kauf aktiv ist, nicht Ihre Zahlungsmittel.
 
@@ -56,7 +58,7 @@ Die App betreibt keinen eigenen Server und erstellt kein Benutzerkonto. Es gibt 
 Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail wird ergänzt]
 
 5. Rechte Dritter
-Die von der App genutzten Fotos stammen von Pixabay. Drei der 19 gebündelten Fotos sind in der App unter Profil → „Bildnachweise“ mit Quelle und Lizenz dokumentiert; die Lizenz der übrigen Fotos ist dort noch nicht dokumentiert. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
+Die Fotos der App stammen aus Wikimedia Commons (Lizenzen CC0, CC BY, CC BY-SA), von Pexels und von Pixabay. Quelle, Urheber und Lizenz stehen in der App unter Profil → „Bildnachweise“; für einzelne Pixabay-Fotos ist dort vermerkt, dass die Lizenzprüfung noch aussteht. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
 """.trim()
 )
 
