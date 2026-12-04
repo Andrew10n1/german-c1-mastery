@@ -20,7 +20,9 @@ data class Flashcard(
     /** True for words the learner saved from a reader, video or audio (they come first). */
     val mine: Boolean = false,
     /** Optional training slice, e.g. "Umgangssprache". */
-    val slice: String? = null
+    val slice: String? = null,
+    /** Vulgar ("derb") card: shown only in the Nur-Umgangssprache slice, never in the default session. */
+    val derb: Boolean = false
 )
 
 enum class CardGrade { KNEW, ALMOST, MISSED }
@@ -55,6 +57,9 @@ object FlashcardEngine {
         return mine + library.filter { it.expression.lowercase().trim() !in seen }
     }
 
+    /** True when the register marks the card as vulgar ("derb"). */
+    fun isDerb(register: String): Boolean = register.contains("derb", ignoreCase = true)
+
     fun buildCard(card: C1VocabCard): Flashcard {
         val cloze = makeCloze(card.expression, card.exampleDe)
         return Flashcard(
@@ -64,7 +69,8 @@ object FlashcardEngine {
             meaningEn = card.meaningEn.trim(),
             exampleDe = card.exampleDe.trim(),
             clozeSentence = cloze?.first,
-            clozeAnswer = cloze?.second
+            clozeAnswer = cloze?.second,
+            derb = isDerb(card.register)
         )
     }
 
@@ -85,7 +91,12 @@ object FlashcardEngine {
         val core = words.dropWhile { it.lowercase() in fillers }.filter { it.lowercase() !in fillers }
         if (core.isEmpty()) return null
         val phrase = core.joinToString(" ")
-        val idx = sentence.indexOf(phrase, ignoreCase = true)
+        // Particles and fillers under 4 letters ("ja", "mal", "eben") occur inside longer words, so
+        // a substring blank would cut a word in half. They are meaning-cue cards: no cloze.
+        if (phrase.length < 4) return null
+        // The phrase must start at a word start ("der Teilnehmer" must not match inside "Jeder Teilnehmer").
+        var idx = sentence.indexOf(phrase, ignoreCase = true)
+        while (idx > 0 && sentence[idx - 1].isLetter()) idx = sentence.indexOf(phrase, idx + 1, ignoreCase = true)
         if (idx >= 0) {
             val answer = sentence.substring(idx, idx + phrase.length)
             return sentence.replaceRange(idx, idx + phrase.length, blankFor(answer)) to answer

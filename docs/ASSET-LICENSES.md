@@ -51,3 +51,6 @@ All unit_*.webp and char_*.webp images are now 512 px crops, graded darker, of t
 (daylight_hamburg, daylight_rothenburg, daylight_heidelberg, daylight_berlin, daylight_rothenburg_gasse, photo_disc_berlin,
 photo_disc_blackforest, photo_listen_speicherstadt, photo_write_hall). They keep the licences and
 credits of those photographs. They replace the earlier illustrated and stock images that showed people.
+
+## Vocabulary extension batches (4 Dec 2026, Instinct)
+- c1_vocab_ext_001.json: headwords by FrequencyWords (hermitdave, OpenSubtitles-derived, CC BY-SA 4.0) ranks 2000-2600, glosses from Wiktionary German edition via kaikki.org (CC BY-SA 4.0). Example sentences are self-authored. Credit: Wiktionary contributors, FrequencyWords (Hermit Dave). German review pending.

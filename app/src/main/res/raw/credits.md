@@ -650,6 +650,21 @@ which render any `DomainHero` with its credit.
   source URL, photo ID, publish date or licence text was found for any
   bundled photograph; no provenance record was found for `char_*`.
 
+## 8. Vocabulary lists (4 Dec 2026, Instinct)
+
+- Erweiterte Vokabelkarten (`c1_vocab_ext_*.json`): die Wortauswahl nutzt
+  die Häufigkeitsliste FrequencyWords von Hermit Dave (hermitdave/FrequencyWords,
+  aus OpenSubtitles abgeleitet), Lizenz CC BY-SA 4.0.
+- Bedeutungen (englische Glossen): Wiktionary, deutsche Ausgabe, über
+  kaikki.org (Wiktionary-Mitwirkende), Lizenz CC BY-SA 4.0.
+- Beispielsätze: Tatoeba (tatoeba.org), von den Tatoeba-Mitwirkenden;
+  Autor und Quell-URL stehen je Karte in den Feldern exampleAuthor und
+  exampleUrl, Lizenz CC BY 2.0 FR (einzelne Sätze CC0 1.0). Einzelne
+  Beispiele stammen aus dem deutschen Wiktionary (CC BY-SA 4.0). Die
+  Satzauswahl erfolgte automatisch und ist nicht muttersprachlich
+  geprüft; bei Batch 009 sind auch die Glossen automatisch übernommen
+  und ungeprüft.
+
 ## 9. Übungsaufgaben aus echten Texten (4 Dec 2026, Instinct)
 
 - Lesen (Satzergänzung, Zuordnung): Absätze aus der deutschen Wikipedia,
