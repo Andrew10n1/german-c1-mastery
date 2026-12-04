@@ -202,11 +202,13 @@ object PsychometricMathEngine {
         mastery: Float,
         sigma: Float,
         currentTier: Int,
-        targetSuccessProbability: Float = 0.72f,
+        // Probe-burst desirable difficulty (owner-approved teaching fix,
+        // 4 Dec 2026, Instinct): aim at the 80-85% success band, not 72%.
+        targetSuccessProbability: Float = 0.825f,
         challengeBias: Float = 0f
     ): Int {
         val target = (targetSuccessProbability + challengeBias * 0.06f - (sigma / 100f) * 0.08f)
-            .coerceIn(0.55f, 0.82f)
+            .coerceIn(0.55f, 0.85f)
         val candidateCosts = (1..4).associateWith { tier ->
             val probability = predictedSuccess(mastery, sigma, tier)
             kotlin.math.abs(probability - target) + if (tier == currentTier.coerceIn(1, 4)) 0f else 0.035f
@@ -214,7 +216,14 @@ object PsychometricMathEngine {
         val bestTier = candidateCosts.minByOrNull { it.value }?.key ?: currentTier.coerceIn(1, 4)
         val currentCost = candidateCosts[currentTier.coerceIn(1, 4)] ?: Float.MAX_VALUE
         val bestCost = candidateCosts[bestTier] ?: Float.MAX_VALUE
-        return if (bestTier != currentTier && currentCost - bestCost < 0.07f) currentTier.coerceIn(1, 4) else bestTier
+        // 4 Dec 2026 (Instinct): with the 80-85% probe band the cost gaps compress,
+        // so the 0.07 hysteresis alone would strand a learner predicted well above
+        // the band ceiling (e.g. 93% success at tier 2) on an too-easy tier forever.
+        // Above the ceiling the band itself demands promotion; hysteresis only
+        // guards borderline moves inside the band.
+        val currentProb = predictedSuccess(mastery, sigma, currentTier.coerceIn(1, 4))
+        val aboveBandCeiling = currentProb > 0.85f
+        return if (bestTier != currentTier && currentCost - bestCost < 0.07f && !aboveBandCeiling) currentTier.coerceIn(1, 4) else bestTier
     }
 
     fun updateFromScoredEvidence(

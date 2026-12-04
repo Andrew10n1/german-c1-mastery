@@ -297,17 +297,38 @@ class DiagnosticController(
     suspend fun submitWritingRevision(
         prompt: AdaptiveProductionPrompt,
         previousRound: WritingRevisionRound,
-        revisedDraft: String
+        revisedDraft: String,
+        // Writing redesign (owner-approved, 4 Dec 2026, Instinct): the same-session
+        // rewrite re-check DEFAULTS to the free local heuristic; an AI re-check is
+        // available but never the default.
+        useAiRevisionEvaluation: Boolean = false
     ): Result<WritingRevisionStep> {
         if (writingRevisionLoop.isUnchanged(previousRound.draft, revisedDraft)) {
             return Result.failure(IllegalStateException("The revision is unchanged from the previous draft."))
         }
-        val evaluated = geminiService.evaluateWritingRevision(
-            prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
-        )
-        if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
-        val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
-            .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        val step = if (useAiRevisionEvaluation) {
+            val evaluated = geminiService.evaluateWritingRevision(
+                prompt, revisedDraft, previousRound.draft, previousRound.assessment, learnerProfileProvider()
+            )
+            if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
+            WritingRevisionLoop.forProfile(currentDifficultyProfile())
+                .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
+        } else {
+            WritingRevisionLoop.forProfile(currentDifficultyProfile())
+                .revisionRound(
+                    previousRound,
+                    revisedDraft,
+                    WritingRevisionAssessment(
+                        assessment = WritingFeedbackEngine.localRevisionAssessment(
+                            taskPrompt = prompt.contextDe.ifBlank { prompt.instructionDe },
+                            essay = revisedDraft
+                        ),
+                        // The local heuristic cannot judge whether the previous AI
+                        // feedback was addressed - honest false, wording says so.
+                        addressedPreviousFeedback = false
+                    )
+                )
+        }
         recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
@@ -1065,7 +1086,14 @@ class DiagnosticController(
             writingPrompts = curriculum.getWritingPrompts(),
             readingPassages = curriculum.getReadingPassages(),
             authenticListeningMissions = curriculum.getAuthenticListeningMissions(),
+            // Coverage-targeted input (owner-approved teaching fix, 4 Dec 2026,
+            // Instinct): known = cards recalled at least once (repetitions >= 1).
+            knownVocabTokens = com.example.domain.vocabulary.VocabCoverage.knownTokens(
+                srsStates.filter { it.repetitions >= 1 }
+                    .mapNotNull { st -> mergedVocab.firstOrNull { it.id == st.cardId }?.expression }
+            ),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
+            todayEpochDay = todayEpochDay,
             declaredInterestTopics = declaredInterestTopics,
             liveDiscoverPick = com.example.data.resource.LiveResourcePool.pick(
                 remediationPlan?.skill,

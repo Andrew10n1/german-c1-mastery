@@ -84,6 +84,13 @@ object StintSequenceOptimizer {
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
         declaredInterestTopics: Set<String> = emptySet(),
+        // Coverage-targeted input (4 Dec 2026, Instinct; owner-approved teaching fix):
+        // tokens the learner already knows (VocabCoverage.knownTokens over cards
+        // recalled at least once). Empty = coverage targeting off (interest pick only).
+        knownVocabTokens: Set<String> = emptySet(),
+        // Writing redesign (owner-approved, 4 Dec 2026, Instinct): short timed
+        // writes only on WritingCadencePolicy days. -1 = cadence off (tests, other callers).
+        todayEpochDay: Long = -1L,
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
@@ -133,10 +140,30 @@ object StintSequenceOptimizer {
         val listeningCandidateTexts = eligibleListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
         }
-        val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
-            ?.let { readingPassages[it] }
-        val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
-            ?.let { eligibleListeningMissions[it] }
+        val interestPassageIndex = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
+        // Coverage-targeted input (owner-approved teaching fix, 4 Dec 2026, Instinct):
+        // prefer a reading text at 95-98% known words. When nothing sits in the band
+        // (or no known-vocab model exists yet) fall back to the interest pick - the
+        // honest fallback, never a forced out-of-band text.
+        val selectedPassage = CoverageBandSelector.pickInBand(
+            candidates = readingPassages,
+            textOf = { it.text },
+            knownTokens = knownVocabTokens,
+            minCoverage = CoverageBandSelector.READING_MIN,
+            maxCoverage = CoverageBandSelector.READING_MAX,
+            preferredIndex = interestPassageIndex ?: 0
+        )?.item ?: interestPassageIndex?.let { readingPassages[it] }
+        val interestMissionIndex = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
+        // Listening at about 95% known: same selector, wider band around 0.95.
+        val selectedMission = CoverageBandSelector.pickInBand(
+            candidates = eligibleListeningMissions,
+            // No transcript on the model: same surrogate text as the interest ranker.
+            textOf = { "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}" },
+            knownTokens = knownVocabTokens,
+            minCoverage = CoverageBandSelector.LISTENING_MIN,
+            maxCoverage = CoverageBandSelector.LISTENING_MAX,
+            preferredIndex = interestMissionIndex ?: 0
+        )?.item ?: interestMissionIndex?.let { eligibleListeningMissions[it] }
         // Listening activities must be drawn from the TRUST-GATED mission pool,
         // not only from the stricter seven-stage lesson-eligible subset: a
         // verified episode without curated in-transcript collocations is still
@@ -379,16 +406,19 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (writingPrompts.isNotEmpty()) {
+        // Writing redesign (owner-approved, 4 Dec 2026, Instinct): 2-3 short timed
+        // writes per week (Mon/Wed/Fri) replace the weekly long write; immediate AI
+        // feedback + same-session rewrite happen in the writing flow itself.
+        if (writingPrompts.isNotEmpty() && (todayEpochDay < 0 || WritingCadencePolicy.isShortWriteDay(todayEpochDay))) {
             val prompt = writingPrompts[(stintOffset + topVital.targetDifficultyTier) % writingPrompts.size]
             candidates.add(
                 DailySessionBeat(
                     id = "beat_writing_${prompt.id}_$stintOffset",
                     sectorNumber = 0,
                     beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
-                    title = "Schreibzyklus: ${prompt.topic}",
-                    controllerReason = "C1-Struktur, Register und Wiederholung aus eigenen Fehlern steuern",
-                    estimatedMinutes = 12,
+                    title = "Kurzschreiben (${WritingCadencePolicy.SHORT_WRITE_MINUTES} Min): ${prompt.topic}",
+                    controllerReason = "Kurzer zeitbegrenzter Text mit direkter Rückmeldung und Überarbeitung im selben Durchgang",
+                    estimatedMinutes = WritingCadencePolicy.SHORT_WRITE_MINUTES,
                     targetPillar = C1Pillar.RHETORIK,
                     evPerMinute = 22f,
                     writingPrompt = prompt,
@@ -861,9 +891,19 @@ object StintSequenceOptimizer {
             for (i in candidates.indices) {
                 val beat = candidates[i]
                 if (beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING) {
+                    // 4/3/2 repeat-retell drill (owner-approved teaching fix,
+                    // 4 Dec 2026, Instinct): retell today's anchor content three
+                    // times under shrinking time (4/3/2 min) on speaking days.
+                    val retell = RetellDrillPolicy.drillPrompt(
+                        sourceTitle = selectedPassage?.title ?: selectedMission?.title ?: prompt.title,
+                        stimulusDe = selectedPassage?.text ?: selectedMission?.listeningMissionDe ?: prompt.contextBrief,
+                        promptIndex = beat.adaptiveProductionPrompts.size,
+                        idSuffix = "${prompt.id}_$stintOffset"
+                    )
                     candidates[i] = beat.copy(
                         adaptiveProductionPrompts = beat.adaptiveProductionPrompts +
-                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size)
+                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size) +
+                            retell.copy(promptIndex = beat.adaptiveProductionPrompts.size + 1)
                     )
                 }
             }
