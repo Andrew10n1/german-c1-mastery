@@ -115,7 +115,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(24.dp))
                             Text(set.article, style = daylightSerif(32.sp), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 3)
                             Spacer(Modifier.height(10.dp))
-                            Text("Tippe auf Play und hör zu. Dann beantwortest du $n Fragen.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"))
+                            Text("Tippe auf Play und hör zu. Dann beantwortest du $n Fragen.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"))
                             Spacer(Modifier.height(28.dp))
                             DsButton("Zu den Fragen", { step = 1 }, tag = "hoeren_uebung_start")
                         }
@@ -147,19 +147,19 @@ fun HoerenUebungScreen(
                             Text("richtig", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
                             Spacer(Modifier.height(24.dp))
                             if (transcript != null) {
-                                DsButton(if (showText) "Text ausblenden" else "Text lesen", { showText = !showText }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_toggle")
+                                DsButton(if (showText) "Text ausblenden" else "Text lesen", { showText = !showText }, modifier = Modifier.fillMaxWidth(), tone = DsButtonTone.Secondary, tag = "hoeren_uebung_toggle")
                                 if (showText) {
                                     Spacer(Modifier.height(14.dp))
                                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
-                                        Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_text"))
+                                        Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_text"))
                                     }
                                 }
                                 Spacer(Modifier.height(12.dp))
                             }
-                            DsButton("Nochmal", { picked.clear(); showText = false; step = 0 }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_again")
+                            DsButton("Nochmal", { picked.clear(); showText = false; step = 0 }, modifier = Modifier.fillMaxWidth(), tone = DsButtonTone.Secondary, tag = "hoeren_uebung_again")
                             if (loadedSets.size > 1) {
                                 Spacer(Modifier.height(12.dp))
-                                DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, tag = "hoeren_uebung_next")
+                                DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, modifier = Modifier.fillMaxWidth(), tag = "hoeren_uebung_next")
                             }
                         }
                     }

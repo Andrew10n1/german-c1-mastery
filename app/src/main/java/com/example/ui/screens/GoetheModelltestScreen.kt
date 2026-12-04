@@ -104,7 +104,7 @@ fun GoetheModelltestScreen(
     }
 }
 
-private val Body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
+private val Body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
 
 @Composable private fun GTitle(t: String, tag: String? = null) {
     Text(t, style = daylightSerif(34.sp), color = PaletteB.TextPrimary, modifier = if (tag != null) Modifier.testTag(tag) else Modifier)

@@ -90,7 +90,7 @@ fun ExamTrainingScreen(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Übungen im Format von Goethe C1. Eigens verfasste Texte, keine Original-Prüfung.",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
                 )
                 Spacer(Modifier.height(20.dp))
                 if (onOpenModelltest != null) {
@@ -194,7 +194,7 @@ internal fun ExamTaskPlayer(
 
     task.passageDe?.let {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
-            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_passage"))
+            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_passage"))
         }
         Spacer(Modifier.height(24.dp))
     }
@@ -243,7 +243,7 @@ internal fun ExamTaskPlayer(
             Spacer(Modifier.height(4.dp))
             Text(
                 (if (outcome.correct) "Richtig. " else if (outcome.chosenIndex == null) "Nicht beantwortet. " else "Nicht ganz. ") + q.explanationDe,
-                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp),
                 color = PaletteB.TextSecondary.copy(alpha = 0.9f), modifier = Modifier.testTag("exam_expl_$qi")
             )
         }
@@ -261,14 +261,14 @@ internal fun ExamTaskPlayer(
             Spacer(Modifier.height(4.dp))
             Text(
                 if (result.allCorrect) "Alles richtig. Weiter so." else "Lies die Erklärungen und probier die Aufgabe noch einmal.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.85f)
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.85f)
             )
         }
         task.transcriptDe?.let {
             Spacer(Modifier.height(14.dp))
             Text("Text zum Nachlesen", style = DaylightLabel, color = PaletteB.AccentVioletLight)
             Spacer(Modifier.height(6.dp))
-            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_transcript"))
+            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_transcript"))
         }
         Spacer(Modifier.height(16.dp))
         if (allowRetry) {
