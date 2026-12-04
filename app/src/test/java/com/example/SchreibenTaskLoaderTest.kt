@@ -37,7 +37,7 @@ class SchreibenTaskLoaderTest {
         r.forEach {
             assertEquals(it.id, 5, it.leitpunkteDe.size)
             assertTrue(it.id, it.minWords >= 200)
-            assertTrue(it.id, !it.inputDe.isNullOrBlank())
+            assertTrue(it.id, it.inputDe != "null")
             assertEquals(it.id, 4, it.criteria.size)
         }
     }

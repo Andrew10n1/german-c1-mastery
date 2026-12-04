@@ -69,7 +69,7 @@ object SchreibenTaskLoader {
                 SchreibenTask(
                     id, o.getString("format"), o.getString("topicDe"), o.getString("situationDe"), o.getString("taskDe"),
                     points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria, LABEL_DE,
-                    o.optString("inputDe").ifBlank { null }
+                    if (o.isNull("inputDe")) null else o.optString("inputDe").ifBlank { null }
                 )
             }.onFailure { Log.w(TAG, "Skipping task ${o.optString("id", "?")}: ${it.message}") }.getOrNull()
         }
