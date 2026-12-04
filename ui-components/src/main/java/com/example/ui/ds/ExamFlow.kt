@@ -128,19 +128,19 @@ fun ExamBadge(icon: ImageVector, modifier: Modifier = Modifier, size: Int = 84, 
 fun ExamInfoRow(title: String, lines: List<String>, tag: String, modifier: Modifier = Modifier, initiallyOpen: Boolean = false) {
     var open by remember { mutableStateOf(initiallyOpen) }
     val turn by animateFloatAsState(if (open) 180f else 0f, label = "exam_info_turn")
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).testTag(tag)) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.horizontalGradient(listOf(PaletteB.AccentVioletLight.copy(alpha = if (open) 0.20f else 0.12f), Color.Transparent))).testTag(tag)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Rounded.Info, contentDescription = null, tint = PaletteB.AccentVioletLight, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(12.dp))
-            Text(title, style = ExamSmall.copy(fontWeight = FontWeight.SemiBold), color = PaletteB.TextSecondary, modifier = Modifier.weight(1f))
+            Text(title, style = ExamSmall.copy(fontWeight = FontWeight.SemiBold), color = Color.White.copy(alpha = 0.9f), modifier = Modifier.weight(1f))
             Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.size(22.dp).rotate(turn))
         }
         if (open) {
             Column(Modifier.padding(start = 48.dp, end = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                lines.forEachIndexed { i, l -> Text(l, style = ExamSmall, color = PaletteB.TextSecondary.copy(alpha = 0.75f), modifier = Modifier.testTag("${tag}_line_$i")) }
+                lines.forEachIndexed { i, l -> Text(l, style = ExamSmall, color = Color.White.copy(alpha = 0.82f), modifier = Modifier.testTag("${tag}_line_$i")) }
             }
         }
     }

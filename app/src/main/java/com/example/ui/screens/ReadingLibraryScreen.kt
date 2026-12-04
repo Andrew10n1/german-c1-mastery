@@ -229,6 +229,7 @@ fun ReadingLibraryScreen(
                             subtitle = "Lies, was Menschen schreiben.",
                             bleed = DsSpace.screenX,
                             subtitleCaps = false,
+                            height = 236.dp,
                             scene = { ShelfScene(Modifier.fillMaxSize(), backdrop = false) }
                         )
                         // 30 Nov 2026: the domain chip rail is gone (flat navigation).

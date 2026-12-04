@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -102,6 +106,8 @@ private fun stepsFor(slides: List<VisualSlide>): List<Step> = slides.flatMapInde
     }
 }
 
+private val deckAccent = com.example.ui.ds.SkillAccent.Lesen
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VisualLessonDeck(
@@ -160,6 +166,15 @@ fun VisualLessonDeck(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(32.dp))
+            .background(Brush.verticalGradient(listOf(deckAccent.deep.copy(alpha = 0.92f), com.example.ui.ds.Immersive.Ink)))
+            .drawBehind {
+                // Signature: one soft glow in the top corner plus two faint rings, like the Lesen scene.
+                val c = androidx.compose.ui.geometry.Offset(size.width * 0.9f, size.height * 0.04f)
+                drawCircle(Brush.radialGradient(listOf(deckAccent.bright.copy(alpha = 0.45f), Color.Transparent), center = c, radius = size.width * 0.8f), radius = size.width * 0.8f, center = c)
+                for (i in 1..2) drawCircle(Color.White.copy(alpha = 0.06f), radius = size.width * (0.25f + i * 0.14f), center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+            }
+            .padding(18.dp)
             .testTag("visual_lesson_deck")
             .pointerInput(index, compressed, trapShown) {
                 var total = 0f
@@ -176,7 +191,7 @@ fun VisualLessonDeck(
             steps.indices.forEach { i ->
                 Box(
                     Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-                        .background(if (i <= index) palette.primaryAccent else palette.borderStroke)
+                        .background(if (i <= index) deckAccent.glow else Color.White.copy(alpha = 0.16f))
                 )
             }
         }
@@ -187,7 +202,7 @@ fun VisualLessonDeck(
             Text(
                 "${module.title.uppercase()} · KARTE ${step.slide + 1}/${slides.size}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textSecondary,
+                color = Color.White.copy(alpha = 0.8f),
                 maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -195,7 +210,7 @@ fun VisualLessonDeck(
             Text(
                 step.stage.label + if (slide.isAiSynthesized) " · KI-generiert" else "",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.primaryAccent,
+                color = deckAccent.glow,
                 maxLines = 1
             )
         }
@@ -245,9 +260,10 @@ fun VisualLessonDeck(
             onClick = primaryAction,
             testTag = if (isLast && primaryText == finishText) "visual_deck_finish" else "visual_deck_next"
         )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            if (index > 0) BeatGhost(text = "Zurück", onClick = { back() })
-            BeatGhost(text = "Überspringen", onClick = onFinished)
+        Row(Modifier.fillMaxWidth()) {
+            if (index > 0) BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
+            if (index > 0) Spacer(Modifier.size(10.dp))
+            BeatGhost(text = "Überspringen", onClick = onFinished, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -259,7 +275,7 @@ private fun SeeStage(
     grammarVisual: @Composable (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
-    Text(slide.headline, style = DsArticleTitle, color = palette.textPrimary)
+    Text(slide.headline, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
     // Hosted visual: only when the beat declared support AND the host
     // supplied the matching visualisation. Anything else renders the
     // slide's own diagram — a beat with no declared support never gets a
@@ -268,7 +284,7 @@ private fun SeeStage(
         Text(
             visualSupport.labelDe.uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent,
+            color = deckAccent.glow,
             modifier = Modifier.testTag("visual_see_supported")
         )
         grammarVisual()
@@ -289,14 +305,14 @@ private fun SeeStage(
             diagramType = archetype,
             nodeCount = 3,
             highlightIndex = 1,
-            accent = com.example.ui.ds.DaylightColors.Ember,
+            accent = deckAccent.glow,
             ink = com.example.ui.ds.DaylightColors.Ivory,
             height = 230.dp
         )
         Text(
             slide.highlightRule,
             style = MaterialTheme.typography.bodyLarge,
-            color = palette.textSecondary,
+            color = Color.White.copy(alpha = 0.82f),
             maxLines = 2,
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -318,8 +334,8 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     val ms = Motion.ENTER_MS
     Text(
         if (compressed) "So klingt es präziser" else "So sagst du es im Alltag",
-        style = DsArticleTitle,
-        color = palette.textPrimary
+        style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
+        color = Color.White
     )
     // Before: one tile per word. After tapping "Verdichten" the tiles fold away and the
     // compact C1 phrase takes their place, with the rule as the label between.
@@ -350,18 +366,18 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     }
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-        color = palette.primaryAccent.copy(alpha = 0.14f),
+        color = Color.White.copy(alpha = 0.12f),
         border = null
     ) {
         Text(
             slide.highlightRule,
             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-            color = palette.primaryAccent,
+            color = deckAccent.glow,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
         )
     }
-    Text(slide.keyInsight, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+    Text(slide.keyInsight, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
 }
 
 @Composable
@@ -375,7 +391,7 @@ private fun WordTile(word: String, color: Color) {
         Text(
             word,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = palette.textPrimary,
+            color = Color.White,
             modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp)
         )
     }
@@ -385,10 +401,10 @@ private fun WordTile(word: String, color: Color) {
 private fun ExampleStage(slide: VisualSlide) {
     val palette = LocalVibePalette.current
     val key = slide.highlightRule.substringBefore("+").trim()
-    Text("Im Satz", style = DsArticleTitle, color = palette.textPrimary)
+    Text("Im Satz", style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
-        color = palette.elevatedSurface,
+        color = com.example.ui.ds.Immersive.Glass,
         border = null,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -398,9 +414,9 @@ private fun ExampleStage(slide: VisualSlide) {
                 highlightPhrase = key,
                 accent = palette.primaryAccent,
                 style = MaterialTheme.typography.titleLarge,
-                color = palette.textPrimary
+                color = Color.White
             )
-            Text(slide.microExampleGloss, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+            Text(slide.microExampleGloss, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
         }
     }
 }
@@ -410,7 +426,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
     val palette = LocalVibePalette.current
     // Reduced motion, read once per function: the snap-in below collapses
     // to an instant reveal under reduced motion.
-    Text("Achtung, Falle", style = DsArticleTitle, color = palette.textPrimary)
+    Text("Achtung, Falle", style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
     if (!shown) {
         // The bait: a closed trap. Warning-red frame, the dare — the
         // learner knows something is wrong here before they see what.
@@ -434,7 +450,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
                     Text(
                         "Hier passieren die meisten Fehler. Tippe auf „Falle zeigen“ — und sie schnappt zu.",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = palette.textSecondary,
+                        color = Color.White.copy(alpha = 0.82f),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -461,16 +477,16 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
                         color = palette.warningRed
                     )
                 }
-                Text(slide.commonTrap, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+                Text(slide.commonTrap, style = MaterialTheme.typography.bodyLarge, color = Color.White)
                 Surface(
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = palette.primaryAccent.copy(alpha = 0.14f),
+                    color = Color.White.copy(alpha = 0.12f),
                     border = null
                 ) {
                     Text(
                         "Merke: ${slide.highlightRule}",
                         style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                        color = palette.primaryAccent,
+                        color = deckAccent.glow,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
                     )
