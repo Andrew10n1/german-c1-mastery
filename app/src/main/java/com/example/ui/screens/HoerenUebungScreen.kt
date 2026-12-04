@@ -5,18 +5,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -39,24 +40,30 @@ import com.example.data.curriculum.HoerenPracticeSet
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
-import com.example.ui.ds.DsChip
+import com.example.ui.ds.ExamBadge
+import com.example.ui.ds.ExamInfoRow
+import com.example.ui.ds.ExamOptionTile
+import com.example.ui.ds.ExamTileState
+import com.example.ui.ds.ExamTopBar
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Hören Übung (4 Dec 2026, Instinct; UNCOMPILED until CI). Practice with the 77 lane G questions
- * over the 9 real Spoken Wikipedia passages: play the recording as often as you like, answer, check,
- * then see the text. Shows both labels (questions written by Instinct; audio checked by script, not
- * by ear) and the credit line. Nothing is saved. [sets] and [passages] are injectable for tests.
+ * Hören üben, redesigned 4 Dec 2026 (Instinct; UNCOMPILED until CI). One step per screen: listen,
+ * then one question at a time with big answer tiles and instant feedback, then a score. Labels and
+ * the credit sit behind an info row. Step 0 = listen, 1..n = questions, n+1 = result. [initialStep],
+ * [previewPicks] and [infoOpen] let renders show a state. Nothing is saved.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HoerenUebungScreen(
     onBack: () -> Unit,
     sets: List<HoerenPracticeSet>? = null,
     passages: List<HoerenPassage>? = null,
+    initialStep: Int = 0,
+    previewPicks: Map<Int, String> = emptyMap(),
+    infoOpen: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -68,73 +75,114 @@ fun HoerenUebungScreen(
     }
     var index by remember { mutableStateOf(0) }
     val set = loadedSets.getOrNull(index % loadedSets.size.coerceAtLeast(1))
-    val body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
-    val small = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp)
     val player = remember { arrayOfNulls<MediaPlayer>(1) }
     DisposableEffect(Unit) { onDispose { player[0]?.release(); player[0] = null } }
+    fun play(s: HoerenPracticeSet) {
+        player[0]?.release()
+        player[0] = runCatching {
+            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${s.audioFile}").use { fd ->
+                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
+            }
+        }.getOrNull()
+    }
 
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("hoeren_uebung")) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
-            Text("Hören üben", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
-            Spacer(Modifier.height(10.dp))
-            if (set == null) {
-                Text("Noch keine Aufgaben verfügbar.", style = body, color = PaletteB.TextSecondary, modifier = Modifier.testTag("hoeren_uebung_empty"))
-            } else androidx.compose.runtime.key(set.passageId) {
-                val picked = remember { mutableStateMapOf<Int, String>() }
-                var checked by remember { mutableStateOf(false) }
-                var showText by remember { mutableStateOf(false) }
-                val transcript = loadedPassages.firstOrNull { it.id == set.passageId }?.transcriptDe
-                Text("Aufnahme ${index % loadedSets.size + 1} von ${loadedSets.size}: ${set.article}", style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("hoeren_uebung_head"))
-                Spacer(Modifier.height(8.dp))
-                DsButton("Aufnahme anhören", {
-                    player[0]?.release()
-                    player[0] = runCatching {
-                        context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${set.audioFile}").use { fd ->
-                            MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
+        if (set == null) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                ExamTopBar("Hören üben", 0f, onBack, "hoeren_uebung")
+                Spacer(Modifier.height(48.dp))
+                ExamBadge(Icons.Rounded.Hearing)
+                Spacer(Modifier.height(18.dp))
+                Text("Noch keine Aufgaben", style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_empty"))
+            }
+        } else androidx.compose.runtime.key(set.passageId) {
+            val picked = remember { mutableStateMapOf<Int, String>().apply { putAll(previewPicks) } }
+            var step by remember { mutableStateOf(initialStep) }
+            var showText by remember { mutableStateOf(false) }
+            val n = set.items.size
+            val transcript = loadedPassages.firstOrNull { it.id == set.passageId }?.transcriptDe
+            val label = when {
+                step == 0 -> "Aufnahme ${index % loadedSets.size + 1} von ${loadedSets.size}"
+                step <= n -> "Frage $step von $n"
+                else -> "Ergebnis"
+            }
+            Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
+                ExamTopBar(label, step.toFloat() / (n + 1), onBack, "hoeren_uebung")
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    when {
+                        step == 0 -> {
+                            ExamBadge(Icons.Rounded.PlayArrow, size = 120, onClick = { play(set) }, tag = "hoeren_uebung_play")
+                            Spacer(Modifier.height(24.dp))
+                            Text(set.article, style = daylightSerif(32.sp), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 3)
+                            Spacer(Modifier.height(10.dp))
+                            Text("Tippe auf Play und hör zu. Dann beantwortest du $n Fragen.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"))
+                            Spacer(Modifier.height(28.dp))
+                            DsButton("Zu den Fragen", { step = 1 }, tag = "hoeren_uebung_start")
                         }
-                    }.getOrNull()
-                }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_play")
-                Spacer(Modifier.height(14.dp))
-                set.items.forEach { it ->
-                    Text("${it.n}. ${it.questionDe}", style = body, color = PaletteB.TextSecondary)
-                    Spacer(Modifier.height(8.dp))
-                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        it.options.forEach { (k, v) ->
-                            DsChip(text = "$k) $v", selected = picked[it.n] == k, onClick = { picked[it.n] = k; checked = false },
-                                modifier = Modifier.heightIn(min = 48.dp), tag = "hoeren_uebung_opt_${it.n}_$k")
+                        step <= n -> {
+                            val item = set.items[step - 1]
+                            val chosen = picked[item.n]
+                            Text(item.questionDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
+                            Spacer(Modifier.height(22.dp))
+                            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                item.options.forEach { (k, v) ->
+                                    val st = when {
+                                        chosen == null -> ExamTileState.Idle
+                                        k == item.answer -> ExamTileState.Right
+                                        k == chosen -> ExamTileState.Wrong
+                                        else -> ExamTileState.Dim
+                                    }
+                                    ExamOptionTile(k, v, st, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k")
+                                }
+                            }
+                            Spacer(Modifier.height(20.dp))
+                            Row2(
+                                left = { DsButton("Nochmal hören", { play(set) }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_replay") },
+                                right = if (chosen != null) ({ DsButton(if (step == n) "Ergebnis" else "Weiter", { step += 1 }, tag = "hoeren_uebung_next_q") }) else null
+                            )
                         }
-                    }
-                    if (checked && picked[it.n] != it.answer) {
-                        Spacer(Modifier.height(6.dp))
-                        Text("Lösung: ${it.answer}) ${it.options[it.answer].orEmpty()}", style = body, color = PaletteB.TextSecondary.copy(alpha = 0.75f), modifier = Modifier.testTag("hoeren_uebung_solution_${it.n}"))
-                    }
-                    Spacer(Modifier.height(12.dp))
-                }
-                DsButton("Prüfen", { checked = true }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_check")
-                if (checked) {
-                    Spacer(Modifier.height(10.dp))
-                    Text("${set.items.count { picked[it.n] == it.answer }} von ${set.items.size} richtig", style = daylightSerif(22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_score"))
-                    if (transcript != null) {
-                        Spacer(Modifier.height(10.dp))
-                        DsButton(if (showText) "Text ausblenden" else "Text zeigen", { showText = !showText }, tone = DsButtonTone.Text, tag = "hoeren_uebung_toggle")
-                        if (showText) {
-                            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface).padding(16.dp)) {
-                                Text(transcript, style = body, color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_text"))
+                        else -> {
+                            val right = set.items.count { picked[it.n] == it.answer }
+                            Text("$right / $n", style = daylightSerif(64.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_score"))
+                            Text("richtig", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
+                            Spacer(Modifier.height(24.dp))
+                            if (transcript != null) {
+                                DsButton(if (showText) "Text ausblenden" else "Text lesen", { showText = !showText }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_toggle")
+                                if (showText) {
+                                    Spacer(Modifier.height(14.dp))
+                                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
+                                        Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_text"))
+                                    }
+                                }
+                                Spacer(Modifier.height(12.dp))
+                            }
+                            DsButton("Nochmal", { picked.clear(); showText = false; step = 0 }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_again")
+                            if (loadedSets.size > 1) {
+                                Spacer(Modifier.height(12.dp))
+                                DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, tag = "hoeren_uebung_next")
                             }
                         }
                     }
                 }
-                Spacer(Modifier.height(14.dp))
-                if (loadedSets.size > 1) {
-                    DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_next")
-                    Spacer(Modifier.height(14.dp))
-                }
-                Text("Quelle: ${set.attributionDe}", style = small, color = PaletteB.TextSecondary.copy(alpha = 0.65f), modifier = Modifier.testTag("hoeren_uebung_source"))
-                Spacer(Modifier.height(4.dp))
-                Text("${set.itemsLabelDe}. ${set.audioLabelDe}.", style = small, color = PaletteB.TextSecondary.copy(alpha = 0.65f), modifier = Modifier.testTag("hoeren_uebung_labels"))
+                Spacer(Modifier.height(12.dp))
+                ExamInfoRow(
+                    "Quelle und Hinweise",
+                    listOf(
+                        "Fragen: ${set.itemsLabelDe}.",
+                        "Audio: ${set.audioLabelDe}.",
+                        "Quelle: ${set.attributionDe}"
+                    ),
+                    "hoeren_uebung_info", initiallyOpen = infoOpen
+                )
             }
-            Spacer(Modifier.height(18.dp))
-            DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "hoeren_uebung_back")
         }
+    }
+}
+
+@Composable
+private fun Row2(left: @Composable () -> Unit, right: (@Composable () -> Unit)?) {
+    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        left()
+        if (right != null) right()
     }
 }

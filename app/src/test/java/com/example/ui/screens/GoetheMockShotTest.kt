@@ -69,34 +69,42 @@ class GoetheMockShotTest : BeatShotTestBase() {
         shot("goethe_modelltest_hoeren_phone")
     }
 
-    @Test fun hoerenUebungPhone() {
+    private fun hoerenState(name: String, step: Int, picks: Map<Int, String>, info: Boolean, tag: String) {
         val sets = HoerenPracticeLoader.parse(JSONObject(File(assets(), HoerenPracticeLoader.FILE).readText()))
         val p = HoerenPassageLoader.parse(JSONArray(File(assets(), HoerenPassageLoader.FILE).readText()))
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
-                    HoerenUebungScreen(onBack = {}, sets = sets, passages = p)
+                    HoerenUebungScreen(onBack = {}, sets = sets, passages = p, initialStep = step, previewPicks = picks, infoOpen = info)
                 }
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("hoeren_uebung_play").assertExists()
-        shot("hoeren_uebung_phone")
+        compose.onNodeWithTag(tag).assertExists()
+        shot(name)
     }
 
-    @Test fun schreibaufgabenPhone() {
+    @Test fun hoerenUebungListen() = hoerenState("hoeren_uebung_1_listen", 0, emptyMap(), false, "hoeren_uebung_play")
+    @Test fun hoerenUebungFrage() = hoerenState("hoeren_uebung_2_frage", 1, mapOf(1 to "a"), false, "hoeren_uebung_question")
+    @Test fun hoerenUebungErgebnisInfo() = hoerenState("hoeren_uebung_3_ergebnis_info", 99, emptyMap(), true, "hoeren_uebung_info")
+
+    private fun schreibenState(name: String, step: Int, text: String, info: Boolean, tag: String) {
         val t = SchreibenTaskLoader.parse(JSONArray(File(assets(), SchreibenTaskLoader.FILE).readText()))
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
-                    SchreibenAufgabenScreen(onBack = {}, tasks = t)
+                    SchreibenAufgabenScreen(onBack = {}, tasks = t, initialStep = step, initialText = text, infoOpen = info)
                 }
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("schreiben_situation").assertExists()
-        shot("schreibaufgaben_phone")
+        compose.onNodeWithTag(tag).assertExists()
+        shot(name)
     }
+
+    @Test fun schreibenWahl() = schreibenState("schreiben_1_wahl", 0, "", false, "schreiben_title")
+    @Test fun schreibenAufgabe() = schreibenState("schreiben_2_aufgabe", 1, "", false, "schreiben_situation")
+    @Test fun schreibenSchreiben() = schreibenState("schreiben_3_schreiben", 2, "Sehr geehrte Damen und Herren, die Vier-Tage-Woche hat viele Vorteile für Beschäftigte, weil sie mehr Zeit für Familie und Erholung bietet. " .repeat(6), true, "schreiben_ring")
 
     private fun render(section: String?, tag: String, name: String) {
         val m = mock()
