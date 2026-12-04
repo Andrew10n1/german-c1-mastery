@@ -34,3 +34,6 @@ Owner-approved learning-lane teaching fixes on `feat/teaching-fixes` (base: main
 CoverageBandSelectorTest (7), WritingCadencePolicyTest (6),
 WritingRevisionLocalCheckTest (3), RetellDrillPolicyTest (4),
 ProbeDifficultyTargetTest (2).
+
+## CI note (4 Dec 2026, Instinct)
+Tip commit 45126603 (compile fix: WritingRevisionAssessment wrap in DiagnosticController) touched only domain-engine, so the changed-module router skipped the app unit suite ("Nothing for shard"). This docs commit forces full app-test routing so the suite runs on the real tip.
