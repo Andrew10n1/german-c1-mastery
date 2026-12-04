@@ -46,13 +46,36 @@ class VocabBlockPolicyTest {
 
     @Test
     fun `produce never drops below the speaking minimum`() {
+        // The minimum is a drawing floor, not a raise: the floor may pull PRODUCE
+        // down TO the minimum but never past it. BALANCED/35 gives PRODUCE 7, so a
+        // minimum of 4 leaves 3 donatable minutes and the 0.5 block is fundable.
         val budgets = budgets35().toMutableMap()
         budgets[SessionPhase.LANGUAGE] = 1
-        val speakingMin = 10
+        val speakingMin = 4
         val out = VocabBlockPolicy.enforceLanguageFloor(
             budgets, 0.0, baseShare = 0.5f, speakingProduceMinimum = speakingMin
         )
         assertTrue(out[SessionPhase.PRODUCE]!! >= speakingMin)
+        assertEquals(budgets.values.sum(), out.values.sum())
+    }
+
+    @Test
+    fun `a speaking minimum above the produce budget blocks produce as a donor`() {
+        // PRODUCE starts at 7 and the minimum is 10: nothing may be drawn from it,
+        // and the unfunded remainder stays an honest partial block.
+        val budgets = budgets35().toMutableMap()
+        budgets[SessionPhase.LANGUAGE] = 1
+        val produceBefore = budgets[SessionPhase.PRODUCE]!!
+        val out = VocabBlockPolicy.enforceLanguageFloor(
+            budgets, 0.0, baseShare = 0.5f, speakingProduceMinimum = 10
+        )
+        assertEquals(produceBefore, out[SessionPhase.PRODUCE]!!)
+        // The other donors can still fund the block in full: PRODUCE simply
+        // contributes nothing, and the sum is preserved without it.
+        assertEquals(
+            VocabBlockPolicy.blockMinutes(budgets.values.sum(), 0.0, baseShare = 0.5f),
+            out[SessionPhase.LANGUAGE]!!
+        )
         assertEquals(budgets.values.sum(), out.values.sum())
     }
 
