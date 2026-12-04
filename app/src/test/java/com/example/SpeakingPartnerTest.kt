@@ -86,3 +86,33 @@ class SpeakingPartnerTest {
         assertFalse(SpeakingPartner.isFinished(h.drop(1)))
     }
 }
+
+class SpeakingPartnerSessionTest {
+    private val sc = com.example.domain.speaking.SpeakingPartner.scenarios.first()
+
+    @Test
+    fun `offline session runs to the turn limit and finishes`() = runTest {
+        val s = com.example.domain.speaking.SpeakingPartnerSession(sc, null, maxTurns = 2)
+        s.start()
+        s.onLearnerSpoke("Ich wohne in Stuttgart.")
+        val st = s.onLearnerSpoke("Es gefällt mir gut.")
+        assertEquals(com.example.domain.speaking.SpeakingPartnerSession.Phase.Finished, st.phase)
+        assertEquals(2, s.summary().turns)
+        assertFalse(s.summary().correctionsAvailable)
+    }
+
+    @Test
+    fun `empty recognition does not count as a turn`() = runTest {
+        val s = com.example.domain.speaking.SpeakingPartnerSession(sc, null)
+        s.start()
+        val st = s.onLearnerSpoke("   ")
+        assertEquals(1, st.history.size)
+        assertEquals(com.example.domain.speaking.SpeakingPartnerSession.Phase.WaitingForLearner, st.phase)
+    }
+
+    @Test
+    fun `speech before start is ignored`() = runTest {
+        val s = com.example.domain.speaking.SpeakingPartnerSession(sc, null)
+        assertEquals(0, s.onLearnerSpoke("Hallo").history.size)
+    }
+}
