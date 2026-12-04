@@ -203,7 +203,7 @@ fun VisualSessionBeat(
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
     // One signal accent: amber. Pillar identity lives in label + icon, not hue.
-    // Lane J (3 Dec 2026 Berlin, Instinct): amber/ember is banned; the signal accent is PaletteB violet.
+    // Lane J (3 Dec 2026 Berlin, Instinct): amber/signal is banned; the signal accent is PaletteB violet.
     val pillarColor = com.example.ui.ds.PaletteB.AccentVioletLight
 
     // Visual beat type mapping
@@ -211,7 +211,9 @@ fun VisualSessionBeat(
 
     Box(modifier = modifier.fillMaxSize()) {
         // Theme ambient backdrop
-        SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
+        // 4 Dec 2026 (redesign worker 1): immersive accent backdrop per beat type replaces the flat ambient gradient.
+        val (beatAccent, beatScene) = beatLook(visualBeatType)
+        com.example.ui.ds.ImmersiveBackdrop(accent = beatAccent, decor = com.example.ui.ds.HeroDecor.Dots) {}
         // Focus Stage scene stage (item 1): full-bleed key art for this beat's
         // scene type, drifting slowly behind the content, scrimmed for readability.
         val stageSceneType = beat.personalizedExercise?.visualSceneType
@@ -245,6 +247,7 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
+                BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
                 val gatePass = beatHasRenderableContent(
@@ -432,11 +435,49 @@ private fun VisualBeatBottomAction(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Color.Transparent, com.example.ui.ds.Immersive.Base.copy(alpha = 0.85f))))
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-            com.example.ui.ds.DsButton(text = "Weiter zum nächsten Schritt", onClick = onContinue)
+        BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+    }
+}
+
+/** Accent and vector scene per beat type, so every step has its own look. */
+private fun beatLook(type: VisualBeatType): Pair<com.example.ui.ds.SkillAccent, com.example.ui.ds.SceneKind> = when (type) {
+    VisualBeatType.VISUAL_LESSON -> com.example.ui.ds.SkillAccent.Lesen to com.example.ui.ds.SceneKind.Lesen
+    VisualBeatType.VISUAL_STORY -> com.example.ui.ds.SkillAccent.Lesen to com.example.ui.ds.SceneKind.Lesen
+    VisualBeatType.VISUAL_MEMORY -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
+    VisualBeatType.VISUAL_PRODUCTION -> com.example.ui.ds.SkillAccent.Schreiben to com.example.ui.ds.SceneKind.Schreiben
+    VisualBeatType.VISUAL_SITUATION -> com.example.ui.ds.SkillAccent.Sprechen to com.example.ui.ds.SceneKind.Sprechen
+    VisualBeatType.VISUAL_MEDIA -> com.example.ui.ds.SkillAccent.Hoeren to com.example.ui.ds.SceneKind.Hoeren
+    VisualBeatType.VISUAL_TRANSFER -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
+}
+
+/**
+ * Compact step header: kicker + big title on the left, a 84dp vector scene mark on the right.
+ * Kept short on purpose so the first interaction of every beat stays above the fold.
+ */
+@Composable
+private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAccent, scene: com.example.ui.ds.SceneKind) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg).padding(top = DsSpace.sm, bottom = DsSpace.xs).testTag("beat_header"),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                beat.targetPillar.shortLabel.uppercase(),
+                style = com.example.ui.ds.DaylightLabel,
+                color = accent.glow
+            )
+            Text(
+                beat.title,
+                style = androidx.compose.ui.text.TextStyle(fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
+                color = Color.White,
+                maxLines = 3,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
         }
+        com.example.ui.ds.SkillScene(scene, accent, Modifier.size(84.dp))
     }
 }
 
@@ -653,14 +694,14 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
                     val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct().take(4) }
-                    val ember = com.example.ui.ds.PaletteB.AccentVioletLight
+                    val signal = com.example.ui.ds.PaletteB.AccentVioletLight
                     val ivoryC = com.example.ui.ds.DaylightColors.Ivory
                     @Composable
                     fun Avatar(name: String, size: androidx.compose.ui.unit.Dp, ring: Boolean) {
                         Box(
                             Modifier.size(size).clip(androidx.compose.foundation.shape.CircleShape)
                                 .background(ivoryC.copy(alpha = 0.10f))
-                                .border(if (ring) 2.dp else 1.dp, if (ring) ember else ivoryC.copy(alpha = 0.3f), androidx.compose.foundation.shape.CircleShape),
+                                .border(if (ring) 2.dp else 1.dp, if (ring) signal else ivoryC.copy(alpha = 0.3f), androidx.compose.foundation.shape.CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(name.take(1).uppercase(), style = androidx.compose.ui.text.TextStyle(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontSize = (size.value * 0.46f).sp, color = ivoryC))
@@ -684,12 +725,12 @@ internal fun renderVisualLessonBeat(
                             val bubble: @Composable () -> Unit = {
                                 Box(
                                     Modifier.widthIn(max = 270.dp)
-                                        .background(if (right) ember.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .background(if (right) signal.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
                                     Text(
                                         buildAnnotatedString {
-                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ember)) { append("$speaker: ") }
+                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = signal)) { append("$speaker: ") }
                                             append(line.substringAfter(": "))
                                         },
                                         style = MaterialTheme.typography.bodyMedium,
