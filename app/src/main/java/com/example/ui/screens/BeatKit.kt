@@ -1,6 +1,9 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,3 +103,14 @@ internal fun BeatPanel(
         content = content,
     )
 }
+
+
+/** Self-contained immersive stage for a beat step: accent gradient, corner glow, two faint rings. Draws its own ground, so it also holds when no backdrop is behind it. */
+internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this
+    .clip(RoundedCornerShape(30.dp))
+    .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.92f), Immersive.Ink)))
+    .drawBehind {
+        val c = Offset(size.width * 0.92f, size.height * 0.03f)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.40f), Color.Transparent), center = c, radius = size.width * 0.8f), radius = size.width * 0.8f, center = c)
+        for (i in 1..2) drawCircle(Color.White.copy(alpha = 0.06f), radius = size.width * (0.22f + i * 0.14f), center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+    }
