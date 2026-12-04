@@ -46,17 +46,22 @@ data class ExamTask(
     /** Attribution for human free-licence sources (4 Dec 2026, owner directive); null while texts are unreplaced. */
     val licence: String? = null,
     /** Attribution: where the human source text lives. */
-    val sourceUrl: String? = null
+    val sourceUrl: String? = null,
+    /** Ready-made credit line of the human source (e.g. Wikipedia revision, authors, licence), shown with the task. */
+    val attributionDe: String? = null
 )
 
 object ExamTaskBankLoader {
     private const val TAG = "ExamTaskBankLoader"
     const val LESEN_FILE = "c1_lesen_teile_bank.json"
     const val HOEREN_FILE = "c1_hoeren_clips_bank.json"
+    /** Human-sourced Lesen prototype sets (Wikipedia, CC BY-SA 4.0), loaded after the main bank. */
+    val LESEN_EXTRA_FILES = listOf("c1_lesen_satzergaenzung_wikipedia_proto.json", "c1_lesen_zuordnung_wikipedia_proto.json")
 
     /** Options (MC) and pools (Satzergänzung, Zuordnung) are shuffled on load when [random] is given; richtig/falsch keeps its order. */
     fun loadLesen(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
-        load(LESEN_FILE, ExamTaskSkill.LESEN, context, random)
+        (listOf(LESEN_FILE) + LESEN_EXTRA_FILES).flatMap { load(it, ExamTaskSkill.LESEN, context, random) }
+            .distinctBy { it.id }
     fun loadHoeren(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
         load(HOEREN_FILE, ExamTaskSkill.HOEREN, context, random)
 
@@ -126,8 +131,9 @@ object ExamTaskBankLoader {
         return ExamTask(
             id, skill, e.getInt("teil"), format, e.getString("domain"), e.getString("titleDe"),
             e.getString("instructionDe"), passage, transcript, shuffled,
-            licence = e.optString("licence").ifBlank { null },
-            sourceUrl = e.optString("sourceUrl").ifBlank { null }
+            licence = e.optString("licence").ifBlank { null } ?: e.optJSONObject("source")?.optString("textLicense")?.ifBlank { null },
+            sourceUrl = e.optString("sourceUrl").ifBlank { null } ?: e.optJSONObject("source")?.optString("sourceUrl")?.ifBlank { null },
+            attributionDe = e.optJSONObject("source")?.optString("attribution")?.ifBlank { null }
         )
     }
 

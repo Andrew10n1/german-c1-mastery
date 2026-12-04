@@ -286,6 +286,10 @@ internal fun ExamTaskPlayer(
         }
         DsButton(closeLabel, onClose, tone = DsButtonTone.Text, tag = "exam_close")
     }
+    task.attributionDe?.let {
+        Spacer(Modifier.height(12.dp))
+        Text("Quelle: $it", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 16.sp), color = PaletteB.TextSecondary.copy(alpha = 0.55f), modifier = Modifier.testTag("exam_attribution"))
+    }
     if (result == null) {
         Spacer(Modifier.height(8.dp))
         DsButton(closeLabel, onClose, tone = DsButtonTone.Text, tag = "exam_close")

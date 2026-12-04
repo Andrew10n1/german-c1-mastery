@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,6 +52,9 @@ fun DiktatScreen(
     modifier: Modifier = Modifier,
     onPlayAudio: () -> Unit = {},
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
+    /** Credit line of the human sentence and recording (Diktat bank), shown with the result. */
+    attributionDe: String? = null,
+    onNext: (() -> Unit)? = null,
 ) {
     var answer by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<DictationResult?>(null) }
@@ -201,6 +205,17 @@ fun DiktatScreen(
                 },
                 testTag = "diktat-retry",
             )
+            if (onNext != null) {
+                DaylightPrimaryButton(
+                    text = "Nächster Satz",
+                    onClick = onNext,
+                    mood = com.example.ui.ds.DsMood.SECONDARY,
+                    testTag = "diktat-next",
+                )
+            }
+            attributionDe?.let {
+                ExamInfoRow("Quelle", listOf("Quelle: $it"), "diktat-attribution")
+            }
         }
     }
 }

@@ -21,7 +21,7 @@ class ExamTaskBankIntegrityTest {
     private val hoeren by lazy { ExamTaskBankLoader.loadHoeren() }
 
     @Test fun everyTaskInTheFilesLoads() {
-        assertEquals(raw(ExamTaskBankLoader.LESEN_FILE).getJSONArray("tasks").length(), lesen.size)
+        assertEquals((listOf(ExamTaskBankLoader.LESEN_FILE) + ExamTaskBankLoader.LESEN_EXTRA_FILES).sumOf { raw(it).getJSONArray("tasks").length() }, lesen.size)
         assertEquals(raw(ExamTaskBankLoader.HOEREN_FILE).getJSONArray("tasks").length(), hoeren.size)
         assertTrue(lesen.isNotEmpty() && hoeren.isNotEmpty())
     }
