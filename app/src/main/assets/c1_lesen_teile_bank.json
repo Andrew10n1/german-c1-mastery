@@ -1868,6 +1868,117 @@
      "explanationDe": "Text D lehnt eine gesetzliche Vorgabe ab. Die Aussage über gute Erfahrungen und kleine Anfänge gehört zu Text A."
     }
    ]
+  },
+  {
+   "id": "lesen_t2_satz_11",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Sensoren in der Landwirtschaft",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Auf immer mehr Feldern messen Sensoren, wie feucht der Boden ist und wie viel Stickstoff die Pflanzen aufnehmen. Die Landwirte können dadurch gezielt bewässern und düngen, statt die gesamte Fläche gleichmäßig zu behandeln. [1] Studien zeigen, dass sich der Wasserverbrauch um ein Fünftel senken lässt, ohne dass der Ertrag sinkt. Die Technik hat jedoch ihren Preis, und viele kleine Betriebe zögern. [2] Hersteller bieten deshalb Mietmodelle an, bei denen die Landwirte nur für die Nutzung bezahlen. Ein weiteres Problem ist die Datenhoheit: Viele Betriebe wissen nicht, wer die gesammelten Informationen weiterverwenden darf. [3] Der Bauernverband fordert klare Regeln, die festlegen, dass die Daten dem Landwirt gehören. Fachleute erwarten, dass sich die Technik in den nächsten Jahren weiter verbreiten wird, vor allem wenn die Preise sinken und die Systeme einfacher zu bedienen sind. Mehrere Hochschulen untersuchen derzeit, wie sich die Daten so aufbereiten lassen, dass sie auch kleine Betriebe ohne Fachwissen nutzen können.",
+   "pool": [
+    "Diese Frage ist bislang rechtlich kaum geregelt.",
+    "Das spart nicht nur Ressourcen, sondern schont auch das Grundwasser.",
+    "Die Anschaffung rechnet sich oft erst nach mehreren Jahren.",
+    "Die meisten Landwirte lehnen jede Technik ab.",
+    "Sensoren wurden zuerst im Weinbau eingesetzt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_11_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz fasst den Nutzen zusammen und führt zu den Studien. Der Satz über den Weinbau passt nicht zur Argumentation."
+    },
+    {
+     "id": "lesen_t2_satz_11_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz nennt die Kostenfrage, auf die die Mietmodelle antworten. Der Satz über die Ablehnung jeder Technik widerspricht dem Text."
+    },
+    {
+     "id": "lesen_t2_satz_11_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz leitet von der Datenhoheit zu den Regeln über. Der Satz über das Grundwasser gehört in Lücke 1."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_12",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Digitale Pausen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Immer mehr Menschen versuchen, ihre Zeit am Bildschirm bewusst zu begrenzen. Manche legen das Telefon abends in eine Schublade, andere nutzen Apps, die den Zugriff auf bestimmte Seiten sperren. [1] Eine Studie zeigt, dass schon eine Woche mit weniger Bildschirmzeit Schlaf und Stimmung verbessern kann. Allerdings fällt der Verzicht vielen schwer, weil Arbeit und Privatleben oft über dieselben Geräte laufen. [2] Psychologen empfehlen daher, feste Zeiten zu vereinbaren und diese auch gegenüber Kollegen und Familie klar anzukündigen. Wichtig sei, den Verzicht nicht als Strafe zu erleben, sondern als Gewinn an freier Zeit. [3] Manche Teilnehmer berichten, dass sie in den ersten Tagen unruhig waren und erst danach die Vorteile gespürt haben. Experten betonen, dass es nicht um einen vollständigen Verzicht geht, sondern darum, bewusster zu entscheiden, wann ein Gerät nützlich ist und wann es nur ablenkt. Einige Unternehmen bieten ihren Beschäftigten inzwischen sogar Kurse an, in denen der bewusste Umgang mit digitalen Geräten geübt wird, und berichten von weniger Stress im Arbeitsalltag.",
+   "pool": [
+    "Schlaf ist für die Gesundheit unwichtig.",
+    "Das Ergebnis überrascht viele Teilnehmende.",
+    "Dieser Effekt zeigte sich allerdings nicht bei allen gleichermaßen.",
+    "Bildschirme wurden in Deutschland verboten.",
+    "Hier hilft es, Regeln für sich selbst zu entwickeln."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_12_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz leitet von den Methoden zu den Studienergebnissen über. Der Satz über das Verbot widerspricht dem Text."
+    },
+    {
+     "id": "lesen_t2_satz_12_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz bezieht sich auf die Schwierigkeit des Verzichts und führt zu den Empfehlungen. Der Satz über die Unwichtigkeit von Schlaf widerspricht der Studie."
+    },
+    {
+     "id": "lesen_t2_satz_12_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz relativiert die Wirkung und passt zu den Berichten über die ersten Tage. Der Satz über das überraschende Ergebnis steht schon in Lücke 1."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_13",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Genossenschaften als Alternative",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Genossenschaften erleben eine Renaissance: In Städten entstehen Wohnprojekte, auf dem Land übernehmen Bürger gemeinsam Dorfläden. Jedes Mitglied hat unabhängig vom eingezahlten Betrag eine Stimme, was Entscheidungen demokratischer macht. [1] Befürworter sehen darin ein Gegenmodell zu Unternehmen, die vor allem auf kurzfristigen Gewinn ausgerichtet sind. Skeptiker verweisen darauf, dass Entscheidungen oft lange dauern und dass die Mitglieder nicht immer das nötige Fachwissen mitbringen. [2] Erfolgreiche Genossenschaften setzen deshalb auf angestellte Fachleute für das Tagesgeschäft und lassen die Mitglieder über Grundsatzfragen abstimmen. Auch bei der Finanzierung gibt es Hürden, denn Banken verlangen häufig höhere Sicherheiten. [3] Förderprogramme der Länder sollen helfen, diese Lücke zu schließen, indem sie Bürgschaften übernehmen. Ob das Modell auch in großen Branchen eine Chance hat, bleibt offen, doch die Zahl der Neugründungen steigt seit Jahren. Gleichzeitig wächst das Interesse junger Gründer, die nach Alternativen zu klassischen Unternehmensformen suchen und dabei bewusst auf Mitbestimmung setzen. Politiker aller Parteien loben das Engagement, streiten aber noch darüber, wie viel öffentliche Unterstützung dafür angemessen ist.",
+   "pool": [
+    "Gerade neue Projekte haben es daher schwer, Kredite zu bekommen.",
+    "Alle Mitglieder erhalten den gleichen Lohn.",
+    "Dieses Problem lässt sich teilweise lösen, wenn Aufgaben klar verteilt werden.",
+    "Genossenschaften sind in Deutschland verboten.",
+    "Dadurch bleibt das Kapital in der Region und stärkt die lokale Wirtschaft."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_13_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz erklärt den Vorteil des Modells und führt zur Kritik der Befürworter. Der Satz über das Verbot widerspricht dem Text."
+    },
+    {
+     "id": "lesen_t2_satz_13_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz bezieht sich auf lange Entscheidungen und Fachwissen. Der Satz über den gleichen Lohn wird im Text nicht behauptet."
+    },
+    {
+     "id": "lesen_t2_satz_13_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz leitet von der Finanzierung zu den Förderprogrammen über. Der Satz über das Kapital in der Region steht in Lücke 1."
+    }
+   ]
   }
  ]
 }

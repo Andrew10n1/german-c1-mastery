@@ -38,6 +38,11 @@ Full records with pageids and in-app credit strings live in app/src/main/res/raw
 No photograph shows a person. CC BY / CC BY-SA photos must render their credit line where they
 appear; the §1b table carries the exact credit strings.
 
+## Icons (Apache License 2.0)
+UI icons, including the Werkzeuge tool tiles (4 Dec 2026, Instinct), come from Google's
+Material Symbols / Material Icons set via androidx compose material-icons-extended.
+Licence: https://www.apache.org/licenses/LICENSE-2.0 — attribution not required.
+
 ## Generated art
 daylight_grain.png is random noise generated in code. Skill-art (waveforms, rings, strata)
 is drawn in Compose and has no external asset.
