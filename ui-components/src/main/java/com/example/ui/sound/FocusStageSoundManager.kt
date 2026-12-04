@@ -188,6 +188,7 @@ object FocusStageSoundManager {
 
     fun startAmbience(cue: Cue) {
         if (isMuted()) return
+        if (!::appContext.isInitialized) return // not initialised yet (tests, early start): stay silent
         require(cue.name.startsWith("AMBIENCE")) { "startAmbience needs an AMBIENCE cue" }
         stopAmbience()
         val res = soundRes[cue] ?: return
