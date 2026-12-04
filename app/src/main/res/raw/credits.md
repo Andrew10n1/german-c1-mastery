@@ -428,6 +428,11 @@ visual-weight question for the type owner, not a licence problem.
 - whisper.cpp (`app/src/main/cpp/whisper.cpp`) — MIT License, see its
   LICENSE file. (Already stated in the repo `LICENSE`; repeated here
   only as a pointer.)
+- Material Symbols / Material Icons (Google, Apache License 2.0) —
+  used for the Werkzeuge icon tiles and other UI icons via the
+  androidx compose material-icons-extended library. No attribution in
+  the UI required by the licence; recorded here for completeness.
+  (4 Dec 2026, Instinct.)
 
 ## 7. Legal texts that cite this file — wording gaps recorded
 
@@ -659,3 +664,14 @@ which render any `DomainHero` with its credit.
   Satzauswahl erfolgte automatisch und ist nicht muttersprachlich
   geprüft; bei Batch 009 sind auch die Glossen automatisch übernommen
   und ungeprüft.
+
+## 9. Übungsaufgaben aus echten Texten (4 Dec 2026, Instinct)
+
+- Lesen (Satzergänzung, Zuordnung): Absätze aus der deutschen Wikipedia,
+  Lizenz CC BY-SA 4.0. Autorinnen und Autoren stehen in der
+  Versionsgeschichte des jeweiligen Artikels; die Aufgabe nennt Artikel,
+  Version und Link bei jeder Aufgabe. Die Texte wurden automatisch zu
+  Aufgaben umgebaut (gekürzt, Sätze entfernt).
+- Diktat: Sätze von Tatoeba-Mitwirkenden (CC BY 2.0 FR) mit den
+  Aufnahmen derselben Mitwirkenden (CC BY 4.0). Autor, Satz-Link und
+  Lizenz stehen bei jedem Satz nach dem Prüfen.
