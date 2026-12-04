@@ -318,9 +318,14 @@ class DiagnosticController(
                 .revisionRound(
                     previousRound,
                     revisedDraft,
-                    WritingFeedbackEngine.localRevisionAssessment(
-                        taskPrompt = prompt.contextDe.ifBlank { prompt.instructionDe },
-                        essay = revisedDraft
+                    WritingRevisionAssessment(
+                        assessment = WritingFeedbackEngine.localRevisionAssessment(
+                            taskPrompt = prompt.contextDe.ifBlank { prompt.instructionDe },
+                            essay = revisedDraft
+                        ),
+                        // The local heuristic cannot judge whether the previous AI
+                        // feedback was addressed - honest false, wording says so.
+                        addressedPreviousFeedback = false
                     )
                 )
         }
