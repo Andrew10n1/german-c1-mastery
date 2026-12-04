@@ -891,9 +891,19 @@ object StintSequenceOptimizer {
             for (i in candidates.indices) {
                 val beat = candidates[i]
                 if (beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING) {
+                    // 4/3/2 repeat-retell drill (owner-approved teaching fix,
+                    // 4 Dec 2026, Instinct): retell today's anchor content three
+                    // times under shrinking time (4/3/2 min) on speaking days.
+                    val retell = RetellDrillPolicy.drillPrompt(
+                        sourceTitle = selectedPassage?.title ?: selectedMission?.title ?: prompt.title,
+                        stimulusDe = selectedPassage?.text ?: selectedMission?.listeningMissionDe ?: prompt.contextBrief,
+                        promptIndex = beat.adaptiveProductionPrompts.size,
+                        idSuffix = "${prompt.id}_$stintOffset"
+                    )
                     candidates[i] = beat.copy(
                         adaptiveProductionPrompts = beat.adaptiveProductionPrompts +
-                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size)
+                            pronunciation.copy(promptIndex = beat.adaptiveProductionPrompts.size) +
+                            retell.copy(promptIndex = beat.adaptiveProductionPrompts.size + 1)
                     )
                 }
             }
