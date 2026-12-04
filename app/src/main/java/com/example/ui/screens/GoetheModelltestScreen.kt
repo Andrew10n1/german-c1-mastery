@@ -20,10 +20,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material3.Text
+import android.media.MediaPlayer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GoetheMock
 import com.example.data.curriculum.GoetheMockLoader
+import com.example.data.curriculum.HoerenPassage
+import com.example.data.curriculum.HoerenPassageLoader
 import com.example.ui.components.ToolTile
 import com.example.ui.components.ToolTileGrid
 import com.example.ui.ds.DaylightLabel
@@ -62,6 +67,7 @@ import kotlinx.coroutines.withContext
 fun GoetheModelltestScreen(
     onBack: () -> Unit,
     mocks: List<GoetheMock>? = null,
+    passages: List<HoerenPassage>? = null,
     initialMockId: String? = null,
     initialSection: String? = null,
     modifier: Modifier = Modifier
@@ -70,6 +76,9 @@ fun GoetheModelltestScreen(
     val loaded by produceState(mocks ?: emptyList(), mocks) {
         if (mocks == null) value = withContext(Dispatchers.IO) { GoetheMockLoader.load(context) }
     }
+    val loadedPassages by produceState(passages ?: emptyList(), passages) {
+        if (passages == null) value = withContext(Dispatchers.IO) { HoerenPassageLoader.load(context) }
+    }
     var mockId by remember { mutableStateOf(initialMockId) }
     var section by remember { mutableStateOf(initialSection) }
     val mock = mockId?.let { id -> loaded.firstOrNull { it.id == id } }
@@ -77,8 +86,8 @@ fun GoetheModelltestScreen(
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
             when {
                 mock == null -> GList(loaded, { mockId = it }, onBack)
-                section == null -> GHub(mock, { section = it }, { mockId = null })
-                else -> GSection(mock, section!!) { section = null }
+                section == null -> GHub(mock, loadedPassages.isNotEmpty(), { section = it }, { mockId = null })
+                else -> GSection(mock, section!!, loadedPassages) { section = null }
             }
         }
     }
@@ -145,11 +154,12 @@ private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () 
 }
 
 @Composable
-private fun GHub(mock: GoetheMock, onSection: (String) -> Unit, onBack: () -> Unit) {
+private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Unit, onBack: () -> Unit) {
     GTitle("Modelltest", "goethe_title")
-    GBody("Hören fehlt noch: dafür gibt es noch keine Aufnahmen mit Quelle.", tag = "goethe_hoeren_note", dim = true)
+    GBody("Hören: echte Aufnahmen sind da, die Fragen dazu fehlen noch.", tag = "goethe_hoeren_note", dim = true)
     val tiles = buildList {
         if (mock.lesen1 != null || mock.lesen2 != null || mock.lesen3 != null) add(ToolTile("goethe_skill_lesen", "Lesen", Icons.Rounded.Newspaper, "3 Aufgaben"))
+        if (hasHoeren) add(ToolTile("goethe_skill_hoeren", "Hören", Icons.Rounded.Hearing, "Aufnahmen, Fragen folgen"))
         if (mock.schreiben1 != null || mock.schreiben2 != null) add(ToolTile("goethe_skill_schreiben", "Schreiben", Icons.Rounded.EditNote, "2 Aufgaben"))
         if (mock.sprechen1 != null || mock.sprechen2 != null) add(ToolTile("goethe_skill_sprechen", "Sprechen", Icons.Rounded.Mic, "2 Teile"))
     }
@@ -159,8 +169,9 @@ private fun GHub(mock: GoetheMock, onSection: (String) -> Unit, onBack: () -> Un
 }
 
 @Composable
-private fun GSection(mock: GoetheMock, section: String, onBack: () -> Unit) {
+private fun GSection(mock: GoetheMock, section: String, passages: List<HoerenPassage>, onBack: () -> Unit) {
     when (section) {
+        "hoeren" -> GHoeren(passages)
         "lesen" -> GLesen(mock)
         "schreiben" -> GSchreiben(mock)
         else -> GSprechen(mock)
@@ -348,4 +359,33 @@ private fun GSprechen(mock: GoetheMock) {
         }
         GBody(t.authorship, tag = "goethe_sp2_authorship", dim = true)
     }
+}
+
+@Composable
+private fun GHoeren(passages: List<HoerenPassage>) {
+    val context = LocalContext.current
+    var index by remember { mutableStateOf(0) }
+    var showText by remember { mutableStateOf(false) }
+    val player = remember { arrayOfNulls<MediaPlayer>(1) }
+    DisposableEffect(Unit) { onDispose { player[0]?.release(); player[0] = null } }
+    GTitle("Hören")
+    val p = passages.getOrNull(index % passages.size.coerceAtLeast(1))
+    if (p == null) { GBody("Noch keine Aufnahme verfügbar.", tag = "goethe_h_empty"); return }
+    GBody("Aufnahme ${index % passages.size + 1} von ${passages.size} · etwa ${(p.durationSec / 60).let { "%.1f".format(it) }} Min. Eine echte Wikipedia-Aufnahme. Fragen dazu kommen noch.", tag = "goethe_h_info", dim = true)
+    DsButton("Aufnahme anhören", {
+        player[0]?.release()
+        player[0] = runCatching {
+            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}").use { fd ->
+                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
+            }
+        }.getOrNull()
+    }, tone = DsButtonTone.Secondary, tag = "goethe_h_play")
+    Spacer(Modifier.height(12.dp))
+    DsButton(if (showText) "Text ausblenden" else "Text zeigen", { showText = !showText }, tone = DsButtonTone.Text, tag = "goethe_h_toggle")
+    if (showText) GPanel { Text(p.transcriptDe, style = Body, color = PaletteB.TextPrimary, modifier = Modifier.testTag("goethe_h_text")) }
+    if (passages.size > 1) {
+        DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; showText = false; index = (index + 1) % passages.size }, tone = DsButtonTone.Secondary, tag = "goethe_h_next")
+    }
+    Spacer(Modifier.height(12.dp))
+    GCredit(p.attributionDe, "Audio nur per Skript geprüft, nicht gehört.", "goethe_h")
 }

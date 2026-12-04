@@ -78,6 +78,8 @@ object GoetheMockLoader {
     const val LESEN_FILE_2 = "c1_goethe_lesen_mock_02.json"
     const val LESEN_FILE_3 = "c1_goethe_lesen_mock_03.json"
     const val SCHREIBEN_SPRECHEN_FILE = "c1_goethe_schreiben_sprechen_mock_01.json"
+    const val SCHREIBEN_SPRECHEN_FILE_2 = "c1_goethe_schreiben_sprechen_mock_02.json"
+    const val SCHREIBEN_SPRECHEN_FILE_3 = "c1_goethe_schreiben_sprechen_mock_03.json"
 
     /** Normal form for gap answers: trimmed, single spaces. Spelling and case count. */
     fun normalise(s: String): String = s.trim().replace(Regex("\\s+"), " ")
@@ -85,15 +87,15 @@ object GoetheMockLoader {
     fun isCorrect(answer: String, accepted: List<String>): Boolean =
         normalise(answer).isNotEmpty() && accepted.any { normalise(it) == normalise(answer) }
 
-    /** Mock 01 has Lesen, Schreiben and Sprechen; mocks 02 and 03 have Lesen only (no file for the rest yet). */
+    /** Mocks 01 to 03 each have Lesen, Schreiben and Sprechen. No Hören questions yet. */
     fun load(context: Context?): List<GoetheMock> {
         if (context == null) return emptyList()
         fun read(name: String) = runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }
             .onFailure { Log.w(TAG, "$name unreadable: ${it.message}") }.getOrNull()
         return listOfNotNull(
             parse(read(LESEN_FILE), read(SCHREIBEN_SPRECHEN_FILE)),
-            parse(read(LESEN_FILE_2), null),
-            parse(read(LESEN_FILE_3), null)
+            parse(read(LESEN_FILE_2), read(SCHREIBEN_SPRECHEN_FILE_2)),
+            parse(read(LESEN_FILE_3), read(SCHREIBEN_SPRECHEN_FILE_3))
         )
     }
 

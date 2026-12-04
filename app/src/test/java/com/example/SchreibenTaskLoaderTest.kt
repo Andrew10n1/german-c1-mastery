@@ -1,0 +1,41 @@
+package com.example
+
+import com.example.data.curriculum.SchreibenTaskLoader
+import org.json.JSONArray
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/** Schreiben task loader (4 Dec 2026, Instinct): inline fixtures plus the real 40-task asset. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SchreibenTaskLoaderTest {
+    private fun item(id: String, points: String = """["a","b","c"]""") =
+        """{"id":"$id","format":"LESERBRIEF","topicDe":"T","situationDe":"S","taskDe":"Schreiben Sie.","leitpunkteDe":$points,"minWords":150,"targetWords":"150-190","register":"formell",""" +
+            """"criteria":[{"key":"k","labelDe":"K","maxPoints":5,"descriptorDe":"D"}],"label":"written by Instinct, not human-reviewed"}"""
+
+    @Test fun validItemParses() {
+        val r = SchreibenTaskLoader.parse(JSONArray("[${item("a")}]"))
+        assertEquals(1, r.size)
+        assertEquals("Leserbrief", r[0].formatDe)
+    }
+
+    @Test fun duplicateKeepsFirstAndEmptyPointsSkipped() {
+        val r = SchreibenTaskLoader.parse(JSONArray("[${item("a")},${item("a")},${item("b", "[]")}]"))
+        assertEquals(listOf("a"), r.map { it.id })
+    }
+
+    @Test fun realAssetHas40TasksWithThreePointsAndFourCriteria() {
+        val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+        val r = SchreibenTaskLoader.parse(JSONArray(File(dir, SchreibenTaskLoader.FILE).readText()))
+        assertEquals(40, r.size)
+        r.forEach {
+            assertEquals(it.id, 3, it.leitpunkteDe.size)
+            assertEquals(it.id, 4, it.criteria.size)
+        }
+    }
+}

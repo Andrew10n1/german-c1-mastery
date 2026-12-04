@@ -998,6 +998,10 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_SCHREIBEN_AUFGABEN) {
+                        com.example.ui.screens.SchreibenAufgabenScreen(onBack = { popOrGoHome() })
+                    }
+
                     composable(ROUTE_EXAM_MOCK_GOETHE) {
                         com.example.ui.screens.GoetheModelltestScreen(onBack = { popOrGoHome() })
                     }

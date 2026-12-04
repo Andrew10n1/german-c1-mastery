@@ -1,0 +1,189 @@
+{
+ "id": "c1_schreiben_sprechen_mock_03",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 1",
+   "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+   "time_min": 65,
+   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "min_words": 200,
+   "topics": [
+    {
+     "id": 1,
+     "title": "Windkraft in der Nachbarschaft",
+     "context": "In Ihrer Gemeinde soll ein Windpark gebaut werden. Auf einer Bürgerversammlung wird über Schattenwurf, Immobilienpreise und das Landschaftsbild gestritten (Wikipedia, Windkraftanlage, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=272625626).",
+     "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Bedeutung erneuerbarer Energien",
+      "Befürchtungen der Anwohner",
+      "Möglichkeiten, Belastungen zu verringern",
+      "Argumente für und gegen den Windpark",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Digitale Kluft",
+     "context": "Eine Zeitung berichtet, dass ältere Menschen und Menschen mit niedrigem Einkommen seltener das Internet nutzen. Wer Zugang zu modernen Kommunikationstechniken hat, hat bessere soziale und wirtschaftliche Chancen (Wikipedia, Digitale Kluft, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=272531477, sinngemäß).",
+     "task": "Schreiben Sie einen Leserbrief mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Beschreibung des Problems",
+      "Gruppen, die besonders betroffen sind",
+      "Folgen für die Betroffenen",
+      "Mögliche Maßnahmen von Staat und Gesellschaft",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    }
+   ],
+   "checklist_for_self_assessment": [
+    "Alle fünf Leitpunkte behandelt?",
+    "Aufbau mit Einleitung, Hauptteil, Schluss?",
+    "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+    "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+    "Mindestens 200 Wörter?"
+   ],
+   "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+   "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Lieber Max,\n\nder Elektriker war nicht da! Er hatte sich für Dienstag zwischen 8 und 12 Uhr angekündigt, ich habe extra einen Urlaubstag genommen und bis 14 Uhr gewartet. Angerufen hat niemand, und im Büro ging keiner ans Telefon. Am Mittwoch hieß es dann nur, der Termin sei leider vergessen worden.\n\nDer Urlaubstag ist weg, und die Küche hat immer noch keine richtige Steckdose. Ich schreibe heute an die Firma und will wissen, wann der Mann endlich kommt.\n\nGruß\nKarin",
+   "letter_2": "An Elektro Maier GmbH, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nich __(01)__ mich auf unser Telefonat vom 2. Juni. Sie hatten mir zugesagt, dass Ihr Mitarbeiter am Dienstag zwischen 8 und 12 Uhr bei mir vorbeikommen __(02)__. Ich habe extra einen Urlaubstag genommen und bis 14 Uhr __(03)__.\n\nLeider ist niemand __(04)__. Auch telefonisch war bei Ihnen __(05)__ zu erreichen. Erst am Mittwoch teilte man mir mit, der Termin sei vergessen worden. Dadurch ist mir ein Urlaubstag verloren __(06)__.\n\nIch bitte Sie, mir __(07)__ spätestens Freitag einen neuen Termin zu nennen. Außerdem erwarte ich, dass die Anfahrt nicht in Rechnung gestellt __(08)__. Bitte bestätigen Sie mir beides schriftlich, damit ich meinen Arbeitgeber rechtzeitig __(09)__ kann.\n\nMit freundlichen __(10)__\nKarin Vogel",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "beziehe"
+     ],
+     "why": "sich beziehen auf, 1. Person"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "würde",
+      "werde",
+      "wird"
+     ],
+     "why": "Indirekte Rede / Zukunft mit Modalverb-Ersatz"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "gewartet"
+     ],
+     "why": "Perfekt, vgl. Brief 1"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "erschienen",
+      "gekommen"
+     ],
+     "why": "Perfekt mit sein"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "niemand",
+      "keiner"
+     ],
+     "why": "Negativpronomen, vgl. Brief 1"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "gegangen"
+     ],
+     "why": "verloren gehen, Partizip II"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bis"
+     ],
+     "why": "bis spätestens + Zeitangabe"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "wird",
+      "werde"
+     ],
+     "why": "Passiv in dass-Satz"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "informieren",
+      "benachrichtigen"
+     ],
+     "why": "Verb im Infinitiv am Satzende nach 'kann'; Bedeutung: dem Arbeitgeber Bescheid geben"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "prompts": [
+    {
+     "candidate": 1,
+     "stimulus": "Immer mehr Menschen kaufen online ein, statt in Geschäften. Welche Vor- und welche Nachteile sehen Sie darin?",
+     "points": [
+      "Beispiele für Online-Einkäufe (eigene Erfahrung?)",
+      "Bedeutung des Onlinehandels in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    },
+    {
+     "candidate": 2,
+     "stimulus": "Viele Städte wollen weniger Müll erzeugen und Produkte länger nutzen, zum Beispiel durch Reparatur und Wiederverwendung.",
+     "points": [
+      "Beispiel für Wiederverwendung oder Reparatur (eigene Erfahrung?)",
+      "Bedeutung von Mülltrennung und Recycling in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    }
+   ],
+   "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "situation": "Ihre Nachbarschaftsinitiative hat von der Stadt Geld für ein Projekt bekommen und muss sich auf einen Vorschlag einigen.",
+   "options": [
+    "Ein Gemeinschaftsgarten auf einer freien Fläche",
+    "Ein Reparaturcafé in einem leerstehenden Laden",
+    "Ein Nachbarschaftsfest mit Flohmarkt"
+   ],
+   "content_points": [
+    "Kosten und Aufwand",
+    "Nutzen für die Nachbarschaft",
+    "Wer übernimmt die Organisation?"
+   ],
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

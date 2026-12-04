@@ -7,6 +7,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
 import com.example.data.curriculum.GoetheMock
 import com.example.data.curriculum.GoetheMockLoader
+import com.example.data.curriculum.HoerenPassageLoader
+import com.example.data.curriculum.SchreibenTaskLoader
+import org.json.JSONArray
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -31,6 +34,37 @@ class GoetheMockShotTest : BeatShotTestBase() {
             File(dir, GoetheMockLoader.LESEN_FILE).readText(),
             File(dir, GoetheMockLoader.SCHREIBEN_SPRECHEN_FILE).readText()
         )!!
+    }
+
+    private fun assets() = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+
+    @Test fun goetheHoerenPhone() {
+        val m = mock()
+        val p = HoerenPassageLoader.parse(JSONArray(File(assets(), HoerenPassageLoader.FILE).readText()))
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    GoetheModelltestScreen(onBack = {}, mocks = listOf(m), passages = p, initialMockId = m.id, initialSection = "hoeren")
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("goethe_h_play").assertExists()
+        shot("goethe_modelltest_hoeren_phone")
+    }
+
+    @Test fun schreibaufgabenPhone() {
+        val t = SchreibenTaskLoader.parse(JSONArray(File(assets(), SchreibenTaskLoader.FILE).readText()))
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    SchreibenAufgabenScreen(onBack = {}, tasks = t)
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("schreiben_situation").assertExists()
+        shot("schreibaufgaben_phone")
     }
 
     private fun render(section: String?, tag: String, name: String) {

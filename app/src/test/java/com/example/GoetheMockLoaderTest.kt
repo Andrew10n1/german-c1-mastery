@@ -25,11 +25,12 @@ class GoetheMockLoaderTest {
         assertNotNull(m.sprechen2)
     }
 
-    @Test fun lesenOnlyMocksLoadWithSourceAttribution() {
-        listOf(GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3).forEach { f ->
-            val m = GoetheMockLoader.parse(text(f), null)!!
+    @Test fun mocks02And03HaveAllPartsWithSourceAttribution() {
+        listOf(GoetheMockLoader.LESEN_FILE_2 to GoetheMockLoader.SCHREIBEN_SPRECHEN_FILE_2, GoetheMockLoader.LESEN_FILE_3 to GoetheMockLoader.SCHREIBEN_SPRECHEN_FILE_3).forEach { (f, g) ->
+            val m = GoetheMockLoader.parse(text(f), text(g))!!
             assertNotNull(f, m.lesen1); assertNotNull(f, m.lesen2); assertNotNull(f, m.lesen3)
-            assertNull(f, m.schreiben1)
+            assertNotNull(f, m.schreiben1); assertNotNull(f, m.schreiben2); assertNotNull(f, m.sprechen1); assertNotNull(f, m.sprechen2)
+            assertEquals(10, m.schreiben2!!.items.size)
             assertTrue(f, m.lesen1!!.source.url.startsWith("https://de.wikipedia.org/"))
             assertTrue(f, m.lesen3!!.source.licence.contains("CC BY-SA"))
             assertTrue(f, m.lesen3!!.authorship.contains("nicht von Menschen"))

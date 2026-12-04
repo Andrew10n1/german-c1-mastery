@@ -1,0 +1,189 @@
+{
+ "id": "c1_schreiben_sprechen_mock_02",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 1",
+   "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+   "time_min": 65,
+   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "min_words": 200,
+   "topics": [
+    {
+     "id": 1,
+     "title": "Fachkräftemangel und Zuwanderung",
+     "context": "In einem Online-Forum wird diskutiert, wie ein Land mit dem Mangel an Fachkräften umgehen soll. Laut einer Berechnung des IAB aus dem Jahr 2021 (zitiert in Wikipedia, Fachkräftemangel, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=271184491) könnte die Zahl der Erwerbspersonen in Deutschland bis 2035 um 7,2 Millionen sinken.",
+     "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Ursachen des Fachkräftemangels",
+      "Rolle der Zuwanderung",
+      "Rolle von Ausbildung und Weiterbildung",
+      "Mögliche Folgen für Wirtschaft und Gesellschaft",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Mehrsprachigkeit in der Schule",
+     "context": "Eine Lokalzeitung fragt Leserinnen und Leser, ob Kinder in der Grundschule mehrere Sprachen lernen sollten. Früher galt Mehrsprachigkeit häufig als problematisch, heute werden die Vorteile hervorgehoben (Wikipedia, Mehrsprachigkeit, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=271854940, sinngemäß).",
+     "task": "Schreiben Sie einen Leserbrief mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Bedeutung von Fremdsprachen in Ihrem Land",
+      "Vorteile früher Mehrsprachigkeit",
+      "Mögliche Probleme und Belastungen für Kinder",
+      "Rolle von Schule und Eltern",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    }
+   ],
+   "checklist_for_self_assessment": [
+    "Alle fünf Leitpunkte behandelt?",
+    "Aufbau mit Einleitung, Hauptteil, Schluss?",
+    "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+    "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+    "Mindestens 200 Wörter?"
+   ],
+   "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+   "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Lena,\n\nwir sind gestern aus Salzburg zurückgekommen, und der Urlaub war leider nicht so erholsam wie geplant. Das Hotel hatte uns ein ruhiges Zimmer mit Blick auf den Garten zugesichert, aber wir bekamen eines direkt an der Straße, wo schon um sechs Uhr morgens die Baustelle losging. An der Rezeption zuckte man nur mit den Schultern und sagte uns, alle anderen Zimmer seien belegt.\n\nWir haben für drei Nächte 540 Euro bezahlt. Deshalb schreibe ich jetzt an die Hotelleitung und bitte um eine Teilerstattung.\n\nBis bald\nTom",
+   "letter_2": "An die Hotelleitung, Hotel Alpenblick, Salzburg\n\nSehr __(0)__ Damen und Herren,\n\nvom 3. bis 6. Mai habe ich in Ihrem Hotel ein Doppelzimmer __(01)__. Bei der Buchung wurde mir ein ruhiges Zimmer mit Blick __(02)__ den Garten zugesichert. Tatsächlich lag unser Zimmer direkt an der Straße, __(03)__ eine Baustelle schon um sechs Uhr morgens Lärm verursachte.\n\nIch habe __(04)__ der Rezeption um ein anderes Zimmer gebeten. Man teilte mir lediglich __(05)__, dass alle übrigen Zimmer belegt seien. Eine Lösung wurde mir leider nicht angeboten.\n\nFür die drei Nächte habe ich 540 Euro __(06)__. Eine Teilerstattung von 30 Prozent halte ich unter diesen Umständen für __(07)__. Ich bitte Sie daher, mir den Betrag bis zum 30. Mai auf mein Konto zu __(08)__. Falls Sie dazu nicht bereit sind, bitte ich Sie __(09)__ eine Begründung.\n\nMit freundlichen __(10)__\nTom Berger",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "gebucht",
+      "reserviert"
+     ],
+     "why": "Perfekt mit haben"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "auf"
+     ],
+     "why": "Blick auf + Akkusativ"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "wo"
+     ],
+     "why": "Relativsatz mit Ort"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "bei",
+      "an"
+     ],
+     "why": "bei/an der Rezeption"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "mit"
+     ],
+     "why": "mitteilen: Man teilte mir mit"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "bezahlt",
+      "gezahlt"
+     ],
+     "why": "Perfekt, vgl. Brief 1"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "angemessen",
+      "gerechtfertigt",
+      "angebracht",
+      "fair"
+     ],
+     "why": "Adjektiv nach 'für'"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "überweisen"
+     ],
+     "why": "Betrag auf ein Konto überweisen"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "um"
+     ],
+     "why": "bitten um + Akkusativ"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "prompts": [
+    {
+     "candidate": 1,
+     "stimulus": "Immer mehr Menschen lernen Sprachen mit Apps statt im Sprachkurs. Welche Vor- und welche Nachteile sehen Sie darin?",
+     "points": [
+      "Beispiele für Sprachlern-Apps (eigene Erfahrung?)",
+      "Bedeutung von Fremdsprachen in Ihrem eigenen Land",
+      "Argumente, die für diese Art des Lernens sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    },
+    {
+     "candidate": 2,
+     "stimulus": "Viele Menschen engagieren sich unentgeltlich in Vereinen, Initiativen oder Hilfsorganisationen. Manche Kritiker sagen, der Staat verlasse sich zu sehr darauf.",
+     "points": [
+      "Beispiel für ein Ehrenamt (eigene Erfahrung?)",
+      "Bedeutung des Ehrenamts in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    }
+   ],
+   "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "situation": "Ihr Verein hat 2.000 Euro Spendengelder gesammelt und will damit ein gemeinsames Projekt verwirklichen. Sie müssen sich auf einen Vorschlag einigen.",
+   "options": [
+    "Ein Sommerfest für den ganzen Stadtteil",
+    "Neue Spielgeräte für den Kinderspielplatz",
+    "Ein Computerkurs für ältere Menschen"
+   ],
+   "content_points": [
+    "Kosten und Nutzen",
+    "Wer profitiert davon?",
+    "Organisation und Zeitaufwand"
+   ],
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}
