@@ -84,6 +84,9 @@ object StintSequenceOptimizer {
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
         declaredInterestTopics: Set<String> = emptySet(),
+        // Narrow reading (owner-approved, 4 Dec 2026, Instinct): passages the learner
+        // already finished; a started series continues with its next part first.
+        completedReadingPassageIds: Set<String> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
@@ -133,8 +136,13 @@ object StintSequenceOptimizer {
         val listeningCandidateTexts = eligibleListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
         }
-        val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
-            ?.let { readingPassages[it] }
+        // Narrow reading (owner-approved, 4 Dec 2026, Instinct): when the learner has
+        // started a topic/author series, its next unread part leads - staying with one
+        // author and topic recycles vocabulary (narrow-reading evidence).
+        val seriesContinuation = NarrowReadingPolicy.nextInSeries(readingPassages, completedReadingPassageIds)
+        val selectedPassage = seriesContinuation
+            ?: topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
+                ?.let { readingPassages[it] }
         val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
             ?.let { eligibleListeningMissions[it] }
         // Listening activities must be drawn from the TRUST-GATED mission pool,
