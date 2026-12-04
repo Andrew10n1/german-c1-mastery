@@ -121,6 +121,7 @@ fun SpeakHomeScreen(
     // wires this to popOrGoHome() at the ROUTE_SPEAK call site in
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
+    onOpenBundestag: (() -> Unit)? = null,
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -344,6 +345,23 @@ fun SpeakHomeScreen(
                     Spacer(Modifier.height(DsSpace.xs))
                 }
             }
+        }
+
+        if (onOpenBundestag != null) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(com.example.ui.ds.Immersive.Glass)
+                    .pressScale { onOpenBundestag() }
+                    .testTag("speak_bundestag_btn")
+                    .padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Bundestagsreden", style = MaterialTheme.typography.titleMedium, color = Color.White)
+            }
+            Spacer(Modifier.height(DsSpace.xs))
         }
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }

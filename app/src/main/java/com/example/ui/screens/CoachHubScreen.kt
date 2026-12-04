@@ -106,7 +106,7 @@ fun CoachHubScreen(
             options = sections.map { it.first },
             selectedIndex = sections.indexOfFirst { it.second == section }.coerceAtLeast(0),
             onSelect = { section = sections[it].second },
-            testTagPrefix = "coach_section"
+            tagPrefix = "coach_section"
         )
 
         when (section) {
