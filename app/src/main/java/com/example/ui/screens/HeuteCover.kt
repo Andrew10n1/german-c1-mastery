@@ -265,7 +265,7 @@ internal fun HeuteCover(
                         Box(
                             Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(
                                 when {
-                                    done -> sk.color
+                                    done -> androidx.compose.ui.graphics.lerp(sk.color, Color.White, 0.40f)
                                     i == nextIndex -> Color.White
                                     else -> Color.White.copy(alpha = 0.16f)
                                 }
@@ -284,9 +284,9 @@ internal fun HeuteCover(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = phrase?.german ?: standfirst ?: headline,
-                    style = daylightSerif(32.sp, lineHeightEm = 1.08f),
+                    style = daylightSerif(28.sp, lineHeightEm = 1.1f),
                     color = ivory,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(18.dp))

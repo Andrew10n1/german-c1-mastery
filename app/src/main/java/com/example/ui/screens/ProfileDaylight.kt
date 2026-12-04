@@ -168,7 +168,9 @@ internal fun DaylightProfileHeader(
     glowColor: Color = com.example.ui.ds.PaletteB.BgTop,
     contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp,
     photo: Int? = null,
-    photoFocusY: Float = 0.5f
+    photoFocusY: Float = 0.5f,
+    /** Optional decorative scene drawn over the photo, under the text (redesign worker 3). */
+    scene: (@Composable () -> Unit)? = null
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -191,6 +193,7 @@ internal fun DaylightProfileHeader(
             }
     ) {
         if (photo != null) MastheadPhoto(photo, photoFocusY, Modifier.matchParentSize())
+        scene?.invoke()
         val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
         val sizes = listOf(78.dp, 70.dp, 64.dp, 56.dp)
         val fitted = remember(title, availablePx, titleSize) {
