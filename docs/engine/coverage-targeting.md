@@ -16,7 +16,7 @@ no production caller).
 | Source | Use | Licence |
 |---|---|---|
 | hermitdave/FrequencyWords, de 2018 50k (OpenSubtitles) | surface-form counts | content CC-BY-SA-4.0, code MIT |
-| michmech/lemmatization-lists, German | form -> lemma pairs | ODbL-1.0 (upstream: Hunspell dictionaries, Naber's Morphologie-Lexikon; their own licences are NOT yet checked) |
+| michmech/lemmatization-lists, German | form -> lemma pairs | ODbL-1.0 (upstream: Naber's Morphologie-Lexikon, checked 4 Dec 2026: CC BY-SA 4.0 per danielnaber.de/morphologie; Hunspell dictionaries from OpenOffice.org: per-dictionary licences NOT yet checked) |
 
 Requested but NOT used:
 - DeReWo (IDS Mannheim): its page says commercial use is not allowed. Fails the free-licence rule if the app is ever sold.
@@ -26,4 +26,6 @@ Requested but NOT used:
 Open items: attribution screen text for CC-BY-SA and ODbL (share-alike applies to the derived asset); confirm Hunspell/Naber upstream terms; OpenSubtitles is spoken-register, so formal C1 vocabulary ranks low and coverage is underestimated for written texts (conservative direction).
 
 ## Status
+**LICENCE UNVERIFIED, NOT FOR RELEASE** until the Hunspell upstream is cleared. Attribution lines required: FrequencyWords (CC-BY-SA-4.0), lemmatization-lists (ODbL-1.0), Naber (CC-BY-SA-4.0). Fallback if unclean: Wiktionary-derived lemma data (CC BY-SA).
+
 Engine + asset + tests only. Not yet wired into the daily mission/article choice. Not verified until CI is green.
