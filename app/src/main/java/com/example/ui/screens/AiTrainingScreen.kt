@@ -61,6 +61,8 @@ import com.example.ui.ds.SkillScene
 import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.pressScale
 import com.example.ui.icons.AppIcon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 /**
  * KI-Training, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
@@ -271,7 +273,7 @@ fun AiTrainingScreen(
             Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onExit).testTag("ai_training_back"), contentAlignment = Alignment.Center) {
-                        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
                     }
                     Spacer(Modifier.width(14.dp))
                     Text("Zurück", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
