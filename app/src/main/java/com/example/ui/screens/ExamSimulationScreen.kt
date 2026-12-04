@@ -485,7 +485,6 @@ private fun ReadingProbesTask(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (task.passageTextDe != null) {
-            // The passage sits on the paper card: near-white page, ink text.
             com.example.ui.ds.ExamPassagePanel(task.passageTextDe.orEmpty(), ac, title = task.passageTitleDe)
         } else {
             Text(task.passageTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)

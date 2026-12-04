@@ -339,7 +339,7 @@ fun ImmersiveHubFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(modifier.fillMaxSize()) {
-        ImmersiveBackdrop(accent = accent, decor = decor) {}
+        HubBackdrop(accent)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding()) {
             Column(
                 Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 22.dp).padding(top = 12.dp, bottom = 120.dp),
@@ -366,32 +366,38 @@ fun ImmersiveHubHeader(
     subtitle: String? = null,
     height: Int = 280,
 ) {
-    Box(modifier.fillMaxWidth().height(height.dp)) {
-        HubScene(scene, accent, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f))
-        Box(
-            Modifier.matchParentSize().background(
-                Brush.horizontalGradient(0f to Color(0xFF080B18).copy(alpha = 0.55f), 0.55f to Color(0xFF080B18).copy(alpha = 0.20f), 1f to Color.Transparent)
-            )
-        )
-        Box(
-            Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onBack).testTag(backTag),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
-        }
-        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.72f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            GlassChip(kicker.uppercase())
-            Text(
-                title,
-                style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 44.sp),
-                color = Color.White,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.semantics { heading() },
-            )
-            if (subtitle != null) {
-                Text(subtitle, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.86f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+    // The scene lives in its own band above the text and never sits under a headline.
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.fillMaxWidth().height(if (height >= 260) 170.dp else 140.dp)) {
+            HubScene(scene, accent, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f))
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(Color(0xFF0B1020).copy(alpha = 0.55f)).pressScale(onBack).testTag(backTag),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
             }
         }
+        GlassChip(kicker.uppercase())
+        Text(
+            title,
+            style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 44.sp),
+            color = Color.White,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.semantics { heading() },
+        )
+        if (subtitle != null) {
+            Text(subtitle, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.92f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** Full-bleed skill backdrop without the fixed bottom decor (decor showed through between scrolling panels). */
+@Composable
+private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
+    Canvas(modifier.fillMaxSize().background(Immersive.Base)) {
+        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.95f), Immersive.Base), startY = 0f, endY = size.height * 0.85f))
+        val c1 = Offset(size.width * 0.85f, size.height * 0.10f)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.50f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
     }
 }

@@ -61,8 +61,6 @@ import com.example.ui.ds.SkillScene
 import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.pressScale
 import com.example.ui.icons.AppIcon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 
 /**
  * KI-Training, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
@@ -273,18 +271,22 @@ fun AiTrainingScreen(
             Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onExit).testTag("ai_training_back"), contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
+                        Icon(AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
                     }
                     Spacer(Modifier.width(14.dp))
                     Text("Zurück", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
                 }
-                Spacer(Modifier.height(18.dp))
-                Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
-                Spacer(Modifier.height(6.dp))
-                Text("Trainiere deine Fehler.", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 42.sp), color = Color.White)
-                Spacer(Modifier.height(10.dp))
-                SkillScene(SceneKind.Ki, ac, Modifier.fillMaxWidth().height(110.dp))
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(8.dp))
+                // Compact header so the drill answers and the tutor field start in the first screen.
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
+                        Spacer(Modifier.height(4.dp))
+                        Text("Trainiere deine Fehler.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Black, lineHeight = 33.sp), color = Color.White)
+                    }
+                    SkillScene(SceneKind.Ki, ac, Modifier.size(92.dp))
+                }
+                Spacer(Modifier.height(12.dp))
                 AiTrainingDrillSection(
                     drillGenState = drillGenState,
                     arenaState = arenaState,

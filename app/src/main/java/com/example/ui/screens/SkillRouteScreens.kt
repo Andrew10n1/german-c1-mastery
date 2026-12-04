@@ -249,7 +249,6 @@ fun ListeningRouteScreen(
                         Column(modifier = Modifier.testTag("listening_mission_list")) {
                             loadedAuthentic.forEach { mission ->
                                 SkillPickerRow(
-                                    accent = SkillAccent.Hoeren,
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
                                     onClick = { selectedAuthenticId = mission.id }
@@ -258,7 +257,6 @@ fun ListeningRouteScreen(
                             }
                             loadedMedia.forEach { mission ->
                                 SkillPickerRow(
-                                    accent = SkillAccent.Hoeren,
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
                                     onClick = { selectedMediaId = mission.id }
@@ -391,7 +389,6 @@ fun WritingRouteScreen(
                     Column(modifier = Modifier.testTag("writing_prompt_list")) {
                         loadedPrompts.forEach { writingPrompt ->
                             SkillPickerRow(
-                                accent = SkillAccent.Schreiben,
                                 title = writingPrompt.topic,
                                 meta = "${writingPrompt.requiredRegister} · mindestens ${writingPrompt.minWords} Wörter",
                                 onClick = { selectedPromptId = writingPrompt.id }
@@ -453,7 +450,7 @@ private fun ImmersivePicker(
 
 /** Flat glass picker row: bold title, one meta line, chevron disc. */
 @Composable
-private fun SkillPickerRow(title: String, meta: String, accent: SkillAccent, onClick: () -> Unit) {
+private fun SkillPickerRow(title: String, meta: String, accent: SkillAccent = SkillAccent.Hoeren, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass)
             .pressScale(onClick).testTag("skill_picker_entry").padding(horizontal = 18.dp, vertical = 16.dp),

@@ -74,7 +74,7 @@ fun FehlerJournalScreen(
             Text(
                 text = "${stats.mastered} gemeistert",
                 style = MaterialTheme.typography.labelLarge,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                color = DaylightColors.Ivory.copy(alpha = 0.92f),
             )
         }
 
@@ -88,7 +88,7 @@ fun FehlerJournalScreen(
                 Text(
                     text = "Sobald dir in Übungen etwas wiederholt passiert, erscheint es hier mit dem richtigen Muster.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
         } else {
@@ -97,7 +97,7 @@ fun FehlerJournalScreen(
                     Text(
                         text = journalCategoryLabel(entry.record.category).uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                        color = DaylightColors.Cream,
                     )
                     Text(
                         text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",
@@ -112,7 +112,7 @@ fun FehlerJournalScreen(
                     Text(
                         text = "${entry.record.occurrences}× gesehen · $skills",
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )

@@ -96,7 +96,7 @@ fun GlassTextField(value: String, onValueChange: (String) -> Unit, placeholder: 
 fun GlassListRow(title: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, value: String? = null, trailing: (@Composable () -> Unit)? = null) {
     Row(
         modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(22.dp))
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.07f))))
+            .background(Brush.verticalGradient(listOf(Color(0xFF0B1020).copy(alpha = 0.74f), Color(0xFF0B1020).copy(alpha = 0.64f))))
             .pressScale(onClick).testTag(tag).padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -128,7 +128,7 @@ fun GlassPanel(
     val shape = RoundedCornerShape(26.dp)
     Column(
         modifier.fillMaxWidth()
-            .then(if (nested) Modifier else Modifier.clip(shape).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.07f)))))
+            .then(if (nested) Modifier else Modifier.clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF0B1020).copy(alpha = 0.74f), Color(0xFF0B1020).copy(alpha = 0.64f)))))
             .then(if (onClick != null) Modifier.pressScale(onClick) else Modifier)
             .padding(if (nested) 0.dp else contentPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),

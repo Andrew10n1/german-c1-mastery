@@ -69,7 +69,7 @@ fun RegisterLeiterScreen(
                     Text(
                         text = entry.concept.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                        color = DaylightColors.Cream,
                     )
                     RegisterLevel.entries.forEach { level ->
                         Row(
@@ -80,7 +80,7 @@ fun RegisterLeiterScreen(
                             Text(
                                 text = registerLevelLabel(level),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = DaylightColors.Ivory.copy(alpha = 0.6f),
+                                color = DaylightColors.Ivory.copy(alpha = 0.86f),
                                 modifier = Modifier.weight(0.38f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -98,7 +98,7 @@ fun RegisterLeiterScreen(
                     Text(
                         text = entry.note,
                         style = MaterialTheme.typography.bodySmall,
-                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -145,7 +145,7 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
             Text(
                 text = "${quizEntries.size} Registerfragen beantwortet.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                color = DaylightColors.Ivory.copy(alpha = 0.92f),
             )
         }
         DaylightPrimaryButton(text = "Zurück zur Leiter", onClick = onExitQuiz, testTag = "register-quiz-done")
@@ -161,7 +161,7 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
         Text(
             text = "FRAGE ${index + 1} VON ${quizEntries.size}",
             style = MaterialTheme.typography.labelSmall,
-            color = DaylightColors.Cream.copy(alpha = 0.85f),
+            color = DaylightColors.Cream,
         )
         Text(
             text = "„${item.concept}“ · ${registerLevelLabel(item.targetLevel)}?",

@@ -51,7 +51,7 @@ fun WortSichtungenScreen(
                 Text(
                     text = "Sobald eines deiner Wörter in einem neuen Artikel oder Transkript auftaucht, siehst du den Satz hier.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
         } else {
@@ -79,7 +79,7 @@ fun WortSichtungenScreen(
                         color = if (url != null) {
                             DaylightColors.Cream
                         } else {
-                            DaylightColors.Ivory.copy(alpha = 0.72f)
+                            DaylightColors.Ivory.copy(alpha = 0.92f)
                         },
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
