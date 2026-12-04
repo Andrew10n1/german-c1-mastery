@@ -23,7 +23,8 @@ object GrammarBankLoader {
     /** Asset files read in order; later batches are added here. */
     val ASSET_NAMES = listOf("c1_grammar_bank.json")
 
-    fun load(context: Context): List<C1QuizItem> {
+    fun load(context: Context?): List<C1QuizItem> {
+        if (context == null) return emptyList()
         val seen = mutableSetOf<String>()
         return ASSET_NAMES.flatMap { name ->
             val raw = runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
