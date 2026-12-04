@@ -1,8 +1,0 @@
-com.example.diagnostics.core-diagnostics-pngs-0 /home/sandbox/work/repo/core-diagnostics/build/generated/res/pngs/debug
-com.example.diagnostics.core-diagnostics-updated_navigation_xml-1 /home/sandbox/work/repo/core-diagnostics/build/generated/updated_navigation_xml/debug
-com.example.diagnostics.core-diagnostics-mergeDebugResources-2 /home/sandbox/work/repo/core-diagnostics/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-com.example.diagnostics.core-diagnostics-mergeDebugResources-3 /home/sandbox/work/repo/core-diagnostics/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-com.example.diagnostics.core-diagnostics-debug-4 /home/sandbox/work/repo/core-diagnostics/build/intermediates/merged_res/debug/mergeDebugResources
-com.example.diagnostics.core-diagnostics-debug-5 /home/sandbox/work/repo/core-diagnostics/build/intermediates/packaged_res/debug/packageDebugResources
-com.example.diagnostics.core-diagnostics-debug-6 /home/sandbox/work/repo/core-diagnostics/src/debug/res
-com.example.diagnostics.core-diagnostics-main-7 /home/sandbox/work/repo/core-diagnostics/src/main/res

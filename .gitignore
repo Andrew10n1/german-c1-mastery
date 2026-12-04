@@ -9,7 +9,8 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+# All module build outputs (was /build only; module dirs slipped in)
+build/
 /captures
 .externalNativeBuild
 .cxx
