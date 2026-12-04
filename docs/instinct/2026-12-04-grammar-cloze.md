@@ -1,0 +1,12 @@
+# Grammar cloze from human sources (4 Dec 2026, Instinct)
+- GrammarClozeLoader (data-app) parses lane G cloze batches: c1_cloze_tatoeba_002.json (300 items,
+  Tatoeba, CC BY 2.0 FR) and c1_cloze_wikinews_003.json (25 items, de.wikinews.org, CC BY 2.5,
+  articles before 25 Sep 2005 public domain). Per-item attribution kept: source, source_title
+  (Wikinews), source_url, author, licence, licence_url, processing.
+- Prompt constant "Welches Wort stand im Originalsatz?" (per item in the files, loader default).
+  Item rules: answer in options, options distinct, ____ gap marker, https source_url, known
+  C1Pillar, author and licence non-blank, unique id. A bad item is skipped (logged), a missing file
+  is an empty list, a duplicate id keeps the first.
+- Not wired to any screen yet. Tests: GrammarClozeLoaderTest (inline fixtures),
+  ClozeBatchIntegrityTest (real assets). Local pre-check of both batches passed (counts, options,
+  prompts, URLs). App side UNCOMPILED until CI.

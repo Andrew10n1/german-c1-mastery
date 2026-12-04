@@ -1,0 +1,91 @@
+package com.example.data.curriculum
+
+import android.content.Context
+import android.util.Log
+import com.example.domain.model.C1Pillar
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Human-sourced grammar cloze loader (4 Dec 2026, Instinct). Lane G batches: Tatoeba
+ * (c1_cloze_tatoeba_*, CC BY 2.0 FR) and Wikinews (c1_cloze_wikinews_*, CC BY 2.5, older articles
+ * public domain). Every item keeps its per-item attribution (source, source_url, author, licence,
+ * licence_url; Wikinews adds source_title). The prompt is constant:
+ * "Welches Wort stand im Originalsatz?".
+ *
+ * Loading mirrors ExamTaskBankLoader: one bad item never fails the batch (skipped, logged), a
+ * missing file is an empty list, a duplicate item id keeps the first.
+ */
+data class GrammarClozeItem(
+    val id: String,
+    val pillar: C1Pillar,
+    val promptDe: String,
+    /** The sentence with the answer replaced by a ____ gap. */
+    val sentenceGap: String,
+    val answer: String,
+    val options: List<String>,
+    val source: String,
+    /** Wikinews only: the article the sentence comes from. */
+    val sourceTitle: String?,
+    val sourceUrl: String,
+    val author: String,
+    val licence: String,
+    val licenceUrl: String?,
+    /** Lane note on how the cloze was produced, e.g. "deterministic regex cloze". */
+    val processing: String?
+)
+
+object GrammarClozeLoader {
+    private const val TAG = "GrammarClozeLoader"
+    const val PROMPT_DE = "Welches Wort stand im Originalsatz?"
+    val FILES = listOf("c1_cloze_tatoeba_002.json", "c1_cloze_wikinews_003.json")
+
+    fun load(context: Context?): List<GrammarClozeItem> {
+        if (context == null) return emptyList()
+        return FILES.flatMap { name ->
+            runCatching { parse(JSONArray(context.assets.open(name).bufferedReader().use { it.readText() })) }
+                .onFailure { Log.w(TAG, "$name unreadable: ${it.message}") }
+                .getOrDefault(emptyList())
+        }
+    }
+
+    fun parse(arr: JSONArray): List<GrammarClozeItem> {
+        val seen = mutableSetOf<String>()
+        return (0 until arr.length()).mapNotNull { i ->
+            val o = arr.optJSONObject(i) ?: return@mapNotNull null
+            runCatching { parseItem(o, seen) }
+                .onFailure { Log.w(TAG, "Skipping cloze ${o.optString("id", "?")}: ${it.message}") }
+                .getOrNull()
+        }
+    }
+
+    private fun parseItem(o: JSONObject, seen: MutableSet<String>): GrammarClozeItem? {
+        val id = o.getString("id")
+        val pillar = C1Pillar.entries.find { it.name.equals(o.getString("pillar"), ignoreCase = true) }
+            ?: error("unknown pillar ${o.getString("pillar")}")
+        val answer = o.getString("answer")
+        val options = o.getJSONArray("options").let { a -> (0 until a.length()).map { a.getString(it) } }
+        require(answer in options) { "answer not in options" }
+        require(options.toSet().size == options.size) { "duplicate options" }
+        require(o.getString("sentence_gap").contains("____")) { "gap marker missing" }
+        require(o.getString("source_url").startsWith("https://")) { "source_url must be https" }
+        require(o.getString("licence").isNotBlank()) { "licence missing" }
+        require(o.getString("author").isNotBlank()) { "author missing" }
+        if (!seen.add(id)) return null
+        return GrammarClozeItem(
+            id = id,
+            pillar = pillar,
+            promptDe = o.optString("prompt").ifBlank { PROMPT_DE },
+            sentenceGap = o.getString("sentence_gap"),
+            answer = answer,
+            options = options,
+            source = o.getString("source"),
+            sourceTitle = o.optString("source_title").ifBlank { null },
+            sourceUrl = o.getString("source_url"),
+            author = o.getString("author"),
+            licence = o.getString("licence"),
+            licenceUrl = o.optString("licence_url").ifBlank { null },
+            processing = o.optString("processing").ifBlank { null }
+        )
+    }
+}
