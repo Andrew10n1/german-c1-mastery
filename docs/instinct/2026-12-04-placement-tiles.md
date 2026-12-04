@@ -5,3 +5,4 @@
 - 14:40: Placement flow gets the skill-accent hero, gradient progress, accent tiles and button (ExamFlow.kt re-copied from the goethe branch). UNCOMPILED at app level until CI.
 - 14:48: fixed unresolved icon (Quiz -> Assignment) in the placement hero.
 - 14:54: hero icon switched to Rounded.CheckCircle (known to resolve).
+- 14:58: import for Rounded.CheckCircle (extension icon needs its own import).
