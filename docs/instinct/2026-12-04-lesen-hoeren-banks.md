@@ -7,3 +7,4 @@ New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoe
 - Hören batches 001 and 002 v4 (MC explanations expanded) replaced v3 by id.
 - Two seed Lesen tasks (lesen_t3_mc_01, lesen_t2_satz_01) rewritten to 150+ words, same ids and answers.
 - Lesen batches 001 and 002 v2 (expanded explanations) replaced earlier versions by id. Zuordnung 003 and my two seeds unchanged.
+- Lesen batch 003 v2 (one explanation fixed) replaced v1 by id.
