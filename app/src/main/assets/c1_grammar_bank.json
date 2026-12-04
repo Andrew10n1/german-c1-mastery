@@ -1,0 +1,1051 @@
+{
+ "provenance": "KI-generiert, pending human German review",
+ "licence": "self-authored, CC0",
+ "noticeDe": "Originale Übungsaufgaben, maschinell erstellt und noch nicht von einer Deutschlehrkraft geprüft; keine offizielle C1-Prüfung.",
+ "topics": [
+  {
+   "id": "verben-praeposition",
+   "titleDe": "Verben mit festen Präpositionen",
+   "pillar": "NOMEN_VERB",
+   "level": "C1",
+   "explanationDe": "Viele Verben verlangen eine feste Präposition, die man nicht aus der Bedeutung ableiten kann. Lernen Sie Verb und Präposition als Einheit, samt Kasus. Der Bezug auf einen Nebensatz läuft über ein Pronominaladverb (darauf, davon, dafür).",
+   "examplesDe": [
+    "Sie wartet auf eine Antwort der Behörde.",
+    "Das Ergebnis hängt von der Stichprobe ab.",
+    "Ich rechne damit, dass die Preise steigen."
+   ],
+   "items": [
+    {
+     "id": "gr_verben-praeposition_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Er hat sich ___ das Stipendium beworben.",
+     "options": [
+      "auf",
+      "zu",
+      "an",
+      "um"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Sich bewerben um: Man bewirbt sich um eine Stelle oder ein Stipendium.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Wir verzichten ___ einen Teil des Honorars.",
+     "options": [
+      "für",
+      "auf",
+      "an",
+      "von"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Verzichten auf + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_03",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Die Ergebnisse hängen stark ___ der Stichprobe ab.",
+     "options": [
+      "auf",
+      "mit",
+      "von",
+      "an"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Abhängen von + Dativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_04",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Bitte erinnern Sie mich ___ den Termin.",
+     "options": [
+      "über",
+      "für",
+      "an",
+      "auf"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Erinnern an + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_05",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Die Verwaltung verfügt über ausreichende Mittel.",
+      "Die Verwaltung verfügt an ausreichende Mittel.",
+      "Die Verwaltung verfügt von ausreichenden Mitteln.",
+      "Die Verwaltung verfügt mit ausreichenden Mitteln."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Verfügen über + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_06",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 2,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Er hat sich an der Kritik geärgert.",
+      "Er hat sich auf die Kritik geärgert.",
+      "Er hat sich über die Kritik geärgert.",
+      "Er hat sich für die Kritik geärgert."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Sich ärgern über + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_07",
+     "type": "MC",
+     "difficulty": 3,
+     "promptDe": "Der Ausschuss setzt sich ___ dem Vorwurf auseinander.",
+     "options": [
+      "an",
+      "mit",
+      "auf",
+      "über"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sich auseinandersetzen mit + Dativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_08",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Er rechnet damit, dass die Preise steigen“?",
+     "options": [
+      "Er rechnet an steigenden Preisen.",
+      "Er rechnet mit steigenden Preisen.",
+      "Er rechnet über steigende Preise.",
+      "Er rechnet auf steigende Preise."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Rechnen mit + Dativ; der dass-Satz wird zur Nominalgruppe.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_09",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "Die Ärztin warnte ___, dass die Risiken unterschätzt werden.",
+     "options": [
+      "davor",
+      "darüber",
+      "dafür",
+      "dagegen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Warnen vor + Dativ, bei einem Nebensatz: davor.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_verben-praeposition_10",
+     "type": "MC",
+     "difficulty": 2,
+     "promptDe": "Es handelt sich ___ einen Irrtum.",
+     "options": [
+      "um",
+      "von",
+      "für",
+      "über"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sich handeln um + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  },
+  {
+   "id": "nomen-praeposition",
+   "titleDe": "Nomen mit festen Präpositionen",
+   "pillar": "NOMEN_VERB",
+   "level": "C1",
+   "explanationDe": "Auch viele Nomen haben eine feste Präposition, oft dieselbe wie das verwandte Verb (Angst vor, Verzicht auf), aber nicht immer. Diese Verbindungen prägen Nachrichten- und Amtssprache.",
+   "examplesDe": [
+    "Die Nachfrage nach Elektroautos steigt.",
+    "Ihre Abhängigkeit von Gas war groß.",
+    "Er hat Anspruch auf Entschädigung."
+   ],
+   "items": [
+    {
+     "id": "gr_nomen-praeposition_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Die Nachfrage ___ Elektroautos steigt.",
+     "options": [
+      "für",
+      "an",
+      "auf",
+      "nach"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Nachfrage nach + Dativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Der Verzicht ___ Bargeld hat Folgen.",
+     "options": [
+      "auf",
+      "für",
+      "an",
+      "von"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Verzicht auf + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_03",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Ihre Angst ___ dem Versagen war groß.",
+     "options": [
+      "von",
+      "über",
+      "vor",
+      "an"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Angst vor + Dativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_04",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Die Abhängigkeit ___ Importen wächst.",
+     "options": [
+      "an",
+      "von",
+      "zu",
+      "auf"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Abhängigkeit von + Dativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_05",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Es besteht ein Anspruch ___ Entschädigung.",
+     "options": [
+      "zu",
+      "an",
+      "für",
+      "auf"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Anspruch auf + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_06",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Die Verantwortung ___ die Sicherheit liegt beim Betreiber.",
+     "options": [
+      "an",
+      "über",
+      "zu",
+      "für"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Verantwortung für + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_07",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "Sein Beitrag ___ Diskussion war wichtig.",
+     "options": [
+      "auf die",
+      "an der",
+      "bei der",
+      "zur"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Beitrag zu + Dativ (zu + der = zur).",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_08",
+     "type": "MC",
+     "difficulty": 3,
+     "promptDe": "Welche Präposition passt: die Entscheidung ___ den Antrag?",
+     "options": [
+      "über",
+      "an",
+      "auf",
+      "mit"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Entscheidung über + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_09",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Die Entscheidung auf den Antrag fällt im Mai.",
+      "Die Entscheidung über den Antrag fällt im Mai.",
+      "Die Entscheidung an den Antrag fällt im Mai.",
+      "Die Entscheidung mit dem Antrag fällt im Mai."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Entscheidung über + Akkusativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_nomen-praeposition_10",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Sie hat Angst, dass sie scheitert“?",
+     "options": [
+      "Sie hat Angst vor dem Scheitern.",
+      "Sie hat Angst vor das Scheitern.",
+      "Sie hat Angst auf dem Scheitern.",
+      "Sie hat Angst für dem Scheitern."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Angst vor + Dativ; das Verb wird zum Nomen.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  },
+  {
+   "id": "adjektivdeklination",
+   "titleDe": "Adjektivdeklination in allen Kontexten",
+   "pillar": "SATZGEFUEGE",
+   "level": "C1",
+   "explanationDe": "Die Adjektivendung zeigt Kasus, Numerus und Genus, wenn der Artikel das nicht schon tut. Nach bestimmtem Artikel gilt meist -e oder -en. Ohne Artikel trägt das Adjektiv die Endung des Artikels (frisches Brot, starken Regens).",
+   "examplesDe": [
+    "Mit einer erfahrenen Kollegin",
+    "Trotz des schlechten Wetters",
+    "Frisches Brot schmeckt am besten."
+   ],
+   "items": [
+    {
+     "id": "gr_adjektivdeklination_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Er sprach mit einer erfahren___ Kollegin.",
+     "options": [
+      "e",
+      "em",
+      "en",
+      "er"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Dativ Singular Femininum nach unbestimmtem Artikel: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Trotz des schlecht___ Wetters fand das Fest statt.",
+     "options": [
+      "es",
+      "er",
+      "e",
+      "en"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Genitiv Singular Neutrum nach bestimmtem Artikel: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_03",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Wir suchen einen erfahren___ Mitarbeiter.",
+     "options": [
+      "en",
+      "er",
+      "es",
+      "e"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Akkusativ Maskulinum nach unbestimmtem Artikel: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_04",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "Frisch___ Brot schmeckt am besten.",
+     "options": [
+      "en",
+      "es",
+      "er",
+      "e"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Ohne Artikel, Nominativ Neutrum: -es.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_05",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "Das ist die Meinung vieler erfahren___ Ärzte.",
+     "options": [
+      "es",
+      "en",
+      "e",
+      "er"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Nach viele im Genitiv Plural: -er.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_06",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Alle neu___ Studierenden erhalten ein Passwort.",
+     "options": [
+      "es",
+      "en",
+      "e",
+      "er"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Nach alle im Nominativ Plural: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_07",
+     "type": "MC",
+     "difficulty": 3,
+     "promptDe": "Welche Form ist korrekt: mit ___ Arbeit?",
+     "options": [
+      "harter",
+      "hartem",
+      "harte",
+      "harten"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Dativ Singular Femininum ohne Artikel: -er.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_08",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Aufgrund starkem Regens wurde das Spiel abgesagt.",
+      "Aufgrund starker Regens wurde das Spiel abgesagt.",
+      "Aufgrund starken Regens wurde das Spiel abgesagt.",
+      "Aufgrund starke Regens wurde das Spiel abgesagt."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Genitiv Maskulinum ohne Artikel: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_09",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Die Firma sucht qualifizierte Bewerber.",
+      "Die Firma sucht qualifizierten Bewerber.",
+      "Die Firma sucht qualifizierter Bewerber.",
+      "Die Firma sucht qualifiziert Bewerber."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Akkusativ Plural ohne Artikel: -e.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_adjektivdeklination_10",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Ich gratuliere dir zu deinem neu___ Job.",
+     "options": [
+      "er",
+      "e",
+      "es",
+      "en"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Dativ Maskulinum nach Possessivartikel: -en.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  },
+  {
+   "id": "doppelkonnektoren",
+   "titleDe": "Zweiteilige Konnektoren",
+   "pillar": "SATZGEFUEGE",
+   "level": "C1",
+   "explanationDe": "Zweiteilige Konnektoren verbinden Satzteile oder Sätze: sowohl … als auch, weder … noch, entweder … oder, nicht nur … sondern auch, zwar … aber, je … desto. Achten Sie auf die Verbstellung: Nach desto steht das Verb direkt hinter dem Vergleichswort.",
+   "examplesDe": [
+    "Sie ist weder pünktlich noch zuverlässig.",
+    "Je mehr man übt, desto besser wird man.",
+    "Nicht nur kam er zu spät, sondern er vergaß auch die Unterlagen."
+   ],
+   "items": [
+    {
+     "id": "gr_doppelkonnektoren_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Je länger die Sitzung dauerte, ___ müder wurden die Teilnehmer.",
+     "options": [
+      "als",
+      "desto",
+      "noch",
+      "dass"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Je + Komparativ, desto + Komparativ.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Sie ist weder pünktlich ___ zuverlässig.",
+     "options": [
+      "sondern",
+      "und",
+      "oder",
+      "noch"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Weder … noch.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_03",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Er spricht nicht nur Deutsch, ___ auch Türkisch.",
+     "options": [
+      "aber",
+      "sowie",
+      "noch",
+      "sondern"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Nicht nur … sondern auch.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_04",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Entweder du hilfst mir jetzt, ___ ich schaffe es nicht.",
+     "options": [
+      "sondern",
+      "oder",
+      "aber",
+      "noch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Entweder … oder.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_05",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Das Angebot ist zwar günstig, ___ die Qualität überzeugt nicht.",
+     "options": [
+      "aber",
+      "weil",
+      "denn",
+      "sondern"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Zwar … aber drückt Einräumen und Einschränken aus.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_06",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Sowohl die Lehrer ___ die Eltern waren dagegen.",
+     "options": [
+      "noch",
+      "oder",
+      "sondern auch",
+      "als auch"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Sowohl … als auch.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_07",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Er ist intelligent und fleißig“?",
+     "options": [
+      "Er ist sowohl intelligent als auch fleißig.",
+      "Er ist sowohl intelligent oder fleißig.",
+      "Er ist entweder intelligent und fleißig.",
+      "Er ist weder intelligent noch fleißig."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sowohl … als auch verbindet zwei Eigenschaften, die beide zutreffen.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_08",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Nicht das Angebot noch die Bedingungen haben uns überzeugt.",
+      "Weder das Angebot noch die Bedingungen haben uns überzeugt.",
+      "Weder das Angebot und die Bedingungen haben uns überzeugt.",
+      "Weder das Angebot oder die Bedingungen haben uns überzeugt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Weder … noch verbindet zwei verneinte Glieder; oder und und passen nicht dazu.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_09",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Je mehr man übt, desto besser wird man.",
+      "Je mehr übt man, desto besser wird man.",
+      "Desto mehr man übt, je besser wird man.",
+      "Je mehr man übt, desto man besser wird."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Nach desto + Komparativ steht das finite Verb direkt dahinter; je leitet einen Nebensatz mit Verb am Ende ein.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_doppelkonnektoren_10",
+     "type": "LUECKE",
+     "difficulty": 4,
+     "promptDe": "Nicht nur ___ er zu spät, sondern er vergaß auch die Unterlagen.",
+     "options": [
+      "kommt",
+      "er kam",
+      "wäre",
+      "kam"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Steht „nicht nur“ am Satzanfang, folgt das Verb direkt: Nicht nur kam er …",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  },
+  {
+   "id": "genitiv-praepositionen",
+   "titleDe": "Präpositionen mit Genitiv",
+   "pillar": "SATZGEFUEGE",
+   "level": "C1",
+   "explanationDe": "Präpositionen wie wegen, trotz, aufgrund, infolge, angesichts, während, innerhalb und außerhalb verlangen den Genitiv. Sie ersetzen Nebensätze und gehören zum formellen Stil. In der gesprochenen Sprache hört man oft den Dativ („wegen dem Regen“); in der Standardsprache gilt der Genitiv.",
+   "examplesDe": [
+    "Wegen des Streiks fiel der Zug aus.",
+    "Trotz seiner Krankheit arbeitete er.",
+    "Angesichts der steigenden Kosten wurde das Projekt gestoppt."
+   ],
+   "items": [
+    {
+     "id": "gr_genitiv-praepositionen_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Wegen ___ Streiks fiel der Zug aus.",
+     "options": [
+      "den",
+      "dem",
+      "der",
+      "des"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Wegen + Genitiv; Streik ist maskulin: des Streiks.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Trotz ___ Warnung ging er los.",
+     "options": [
+      "den",
+      "die",
+      "der",
+      "dem"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Trotz + Genitiv; Warnung ist feminin: der Warnung.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_03",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Angesichts ___ steigenden Kosten wurde das Projekt gestoppt.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "dem"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Angesichts + Genitiv Plural: der steigenden Kosten.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_04",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Infolge ___ Unwetters wurde die Straße gesperrt.",
+     "options": [
+      "des",
+      "dem",
+      "das",
+      "der"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Infolge + Genitiv; Unwetter ist neutral: des Unwetters.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_05",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Während ___ Sitzung blieb das Handy aus.",
+     "options": [
+      "der",
+      "das",
+      "die",
+      "den"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Während + Genitiv; Sitzung ist feminin: der Sitzung.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_06",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Außerhalb ___ Öffnungszeiten ist das Büro geschlossen.",
+     "options": [
+      "dem",
+      "der",
+      "die",
+      "den"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Außerhalb + Genitiv Plural: der Öffnungszeiten.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_07",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 2,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Aufgrund die Verspätung verpassten wir den Anschluss.",
+      "Aufgrund den Verspätung verpassten wir den Anschluss.",
+      "Aufgrund der Verspätung verpassten wir den Anschluss.",
+      "Aufgrund dem Verspätung verpassten wir den Anschluss."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Aufgrund + Genitiv: der Verspätung.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_08",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante entspricht der Standardsprache und sagt dasselbe wie: „Weil es stark regnete, fiel das Fest aus“?",
+     "options": [
+      "Wegen des starken Regen fiel das Fest aus.",
+      "Wegen des starken Regens fiel das Fest aus.",
+      "Wegen starken Regen fiel das Fest aus.",
+      "Wegen den starken Regen fiel das Fest aus."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Wegen + Genitiv: des starken Regens. „Wegen dem Regen“ ist umgangssprachlich.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_09",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Obwohl er krank war, arbeitete er“?",
+     "options": [
+      "Wegen seiner Krankheit arbeitete er.",
+      "Trotz seiner Krankheit arbeitete er.",
+      "Trotz seine Krankheit arbeitete er.",
+      "Trotz seiner Krankheit er arbeitete."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Trotz + Genitiv; das Verb bleibt an Position 2.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_genitiv-praepositionen_10",
+     "type": "MC",
+     "difficulty": 2,
+     "promptDe": "Welche Präposition verlangt den Genitiv?",
+     "options": [
+      "nach",
+      "mit",
+      "bei",
+      "innerhalb"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Mit, bei und nach verlangen den Dativ; innerhalb verlangt den Genitiv.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  },
+  {
+   "id": "infinitivkonstruktionen",
+   "titleDe": "Infinitivkonstruktionen: um … zu, ohne … zu, (an)statt … zu",
+   "pillar": "SATZGEFUEGE",
+   "level": "C1",
+   "explanationDe": "Mit zu + Infinitiv lassen sich Nebensätze verkürzen, wenn das Subjekt gleich bleibt: um … zu (Zweck), ohne … zu (fehlende Begleithandlung), (an)statt … zu (Alternative). Bei trennbaren Verben steht zu zwischen Präfix und Verb (abzuschließen). Modalverben und können stehen mit reinem Infinitiv.",
+   "examplesDe": [
+    "Er arbeitet viel, um das Projekt rechtzeitig abzuschließen.",
+    "Sie ging, ohne sich zu verabschieden.",
+    "Anstatt sich zu beschweren, suchte er eine Lösung."
+   ],
+   "items": [
+    {
+     "id": "gr_infinitivkonstruktionen_01",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Sie verließ den Raum, ___ ein Wort zu sagen.",
+     "options": [
+      "weil",
+      "um",
+      "ohne",
+      "damit"
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Ohne … zu: Sie sagte kein Wort.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_02",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Er arbeitet viel, ___ das Projekt rechtzeitig abzuschließen.",
+     "options": [
+      "um",
+      "dass",
+      "ohne",
+      "damit"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Um … zu nennt den Zweck bei gleichem Subjekt.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_03",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "___ sich zu beschweren, suchte er eine Lösung.",
+     "options": [
+      "Damit",
+      "Um",
+      "Weil",
+      "Anstatt"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Anstatt … zu nennt eine Alternative.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_04",
+     "type": "LUECKE",
+     "difficulty": 2,
+     "promptDe": "Es ist wichtig, die Frist ___ beachten.",
+     "options": [
+      "ob",
+      "zu",
+      "dass",
+      "um zu"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Nach es ist wichtig steht zu + Infinitiv.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_05",
+     "type": "LUECKE",
+     "difficulty": 3,
+     "promptDe": "Er versprach, die Unterlagen morgen ___.",
+     "options": [
+      "mitzubringen",
+      "zumitbringen",
+      "mitbringen zu",
+      "mit zu bringen"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Bei trennbaren Verben steht zu zwischen Präfix und Verb, zusammengeschrieben.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_06",
+     "type": "FEHLERKORREKTUR",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist korrekt?",
+     "options": [
+      "Sie hat vergessen, die Tür zu abschließen.",
+      "Sie hat vergessen, die Tür abzuschließen.",
+      "Sie hat vergessen, die Tür abschließen zu.",
+      "Sie hat vergessen, die Tür abzu schließen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "abschließen ist trennbar: abzuschließen.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_07",
+     "type": "TRANSFORMATION",
+     "difficulty": 3,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Er hofft, dass er die Prüfung besteht“?",
+     "options": [
+      "Er hofft, dass die Prüfung zu bestehen.",
+      "Er hofft, die Prüfung zu bestehen.",
+      "Er hofft, um die Prüfung zu bestehen.",
+      "Er hofft, die Prüfung bestehen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Bei gleichem Subjekt genügt zu + Infinitiv, ohne um.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_08",
+     "type": "MC",
+     "difficulty": 2,
+     "promptDe": "Bei welchem Verb steht der Infinitiv ohne zu?",
+     "options": [
+      "beschließen",
+      "können",
+      "vergessen",
+      "versuchen"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Modalverben stehen mit reinem Infinitiv.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_09",
+     "type": "TRANSFORMATION",
+     "difficulty": 4,
+     "promptDe": "Welche Variante sagt dasselbe wie: „Sie ging, und sie verabschiedete sich nicht“?",
+     "options": [
+      "Sie ging, ohne dass sich zu verabschieden.",
+      "Sie ging, ohne sich verabschieden.",
+      "Sie ging, um sich nicht zu verabschieden.",
+      "Sie ging, ohne sich zu verabschieden."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Ohne … zu ersetzt die verneinte Begleithandlung; um … nicht zu würde einen Zweck nennen.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    },
+    {
+     "id": "gr_infinitivkonstruktionen_10",
+     "type": "MC",
+     "difficulty": 3,
+     "promptDe": "Welcher Satz ist in der Standardsprache korrekt?",
+     "options": [
+      "Sie braucht nur anzurufen, und wir helfen ihr.",
+      "Sie braucht nur zu anrufen, und wir helfen ihr.",
+      "Sie braucht nur anrufen, und wir helfen ihr.",
+      "Sie braucht nur anzurufen zu, und wir helfen ihr."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Brauchen steht in der Standardsprache mit zu (anzurufen); ohne zu ist umgangssprachlich.",
+     "provenance": "KI-generiert, pending human German review",
+     "licence": "self-authored, CC0"
+    }
+   ]
+  }
+ ]
+}
