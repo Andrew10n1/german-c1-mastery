@@ -163,7 +163,7 @@ private fun MockList(
     Spacer(Modifier.height(6.dp))
     Text(
         "Vier Tests im Format von Goethe C1. Eigene Texte, keine Original-Prüfung, kürzer als in der echten Prüfung.",
-        style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
+        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
     )
     Spacer(Modifier.height(18.dp))
     ExamModeSwitch(examMode, onExamMode)
@@ -275,7 +275,7 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit) {
         val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
         Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
         Spacer(Modifier.height(8.dp))
-        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_write_task_${t.teil}"))
+        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_write_task_${t.teil}"))
         Spacer(Modifier.height(12.dp))
         BasicTextField(
             value = text, onValueChange = { text = it },
@@ -293,9 +293,9 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("mock_write_model_text_${t.teil}")) {
                 Text("Mustertext", style = DaylightLabel, color = PaletteB.AccentVioletLight)
                 Spacer(Modifier.height(6.dp))
-                Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
+                Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
                 Spacer(Modifier.height(10.dp))
-                Text("Darauf achtest du: ${t.criteriaDe}", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
+                Text("Darauf achtest du: ${t.criteriaDe}", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
             }
         }
         Spacer(Modifier.height(24.dp))
@@ -311,7 +311,7 @@ private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, on
         var showModel by remember(t.teil) { mutableStateOf(false) }
         Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
         Spacer(Modifier.height(8.dp))
-        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_speak_task_${t.teil}"))
+        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_speak_task_${t.teil}"))
         Spacer(Modifier.height(8.dp))
         Text(
             buildString {
@@ -322,7 +322,7 @@ private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, on
         )
         if (t.noteDe.isNotBlank()) {
             Spacer(Modifier.height(6.dp))
-            Text(t.noteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
+            Text(t.noteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
         }
         Spacer(Modifier.height(10.dp))
         if (!showModel) {
@@ -331,7 +331,7 @@ private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, on
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("mock_speak_model_text_${t.teil}")) {
                 Text("Musterskizze", style = DaylightLabel, color = PaletteB.AccentVioletLight)
                 Spacer(Modifier.height(6.dp))
-                Text(t.modelDe ?: "Für diesen Teil gibt es noch keine Musterskizze.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
+                Text(t.modelDe ?: "Für diesen Teil gibt es noch keine Musterskizze.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
             }
         }
         Spacer(Modifier.height(24.dp))

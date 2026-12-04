@@ -85,7 +85,7 @@ fun SchreibenAufgabenScreen(
     var index by remember { mutableStateOf(0) }
     val pool = loaded.filter { format == null || it.format == format }
     val task = pool.getOrNull(index % pool.size.coerceAtLeast(1))
-    val body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
+    val body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
     val stepLabel = when (step) { 0 -> "Schreiben"; 1 -> "Aufgabe"; else -> "Schreiben" }
 
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("schreiben_aufgaben")) {
@@ -208,7 +208,7 @@ private fun PointRow(n: Int, text: String) {
             Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.AccentVioletLight)
         }
         Spacer(Modifier.width(12.dp))
-        Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 21.sp), color = PaletteB.TextPrimary)
+        Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 21.sp), color = PaletteB.TextPrimary)
     }
 }
 
