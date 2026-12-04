@@ -20,6 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.semantics.Role
@@ -133,7 +136,9 @@ fun DiktatScreen(
             )
         }
 
-        DaylightPrimaryButton(
+        if (answer.isBlank()) {
+            DiktatDisabledCheck()
+        } else DaylightPrimaryButton(
             text = "Prüfen",
             onClick = {
                 val r = DictationScorer.score(
@@ -220,3 +225,28 @@ fun DiktatScreen(
         }
     }
 }
+
+
+/** Deliberate disabled state for "Prüfen": dark glass pill with a lock-quiet label, not flat grey. */
+@androidx.compose.runtime.Composable
+private fun DiktatDisabledCheck() {
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .disabledGlass()
+            .testTag("diktat-check"),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        Text(
+            "Prüfen",
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.62f),
+        )
+    }
+}
+
+private fun Modifier.disabledGlass(): Modifier =
+    this.clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+        .background(androidx.compose.ui.graphics.Color(0xFF0B1020).copy(alpha = 0.55f))
+        .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f), androidx.compose.foundation.shape.RoundedCornerShape(28.dp))

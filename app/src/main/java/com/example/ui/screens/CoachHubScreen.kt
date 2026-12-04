@@ -102,6 +102,7 @@ fun CoachHubScreen(
             accent = com.example.ui.ds.HubAccent.Coach,
             onBack = onBack,
             backTag = "coach_back",
+            showScene = false,
         )
 
         com.example.ui.ds.GlassSegmentedMenu(
