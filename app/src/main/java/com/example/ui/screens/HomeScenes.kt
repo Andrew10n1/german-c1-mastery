@@ -219,3 +219,28 @@ fun SkillRingsScene(fractions: List<Float>, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/**
+ * Profil header: a halo of three slow-turning dashed rings with a soft violet and teal glow at
+ * the right edge, so the header reads as "you" without a face or a mascot. Transparent, sits
+ * over the header photo.
+ */
+@Composable
+fun HaloScene(modifier: Modifier = Modifier, phase: Float = rememberScenePhase(60)) {
+    Canvas(modifier) {
+        val c = Offset(size.width * 0.88f, size.height * 0.5f)
+        val base = minOf(size.width, size.height * 2.2f)
+        drawCircle(Brush.radialGradient(listOf(Color(0xFF8B5CF6).copy(alpha = 0.40f), Color(0xFF1AA6C4).copy(alpha = 0.12f), Color.Transparent), center = c, radius = base * 0.5f), base * 0.5f, c)
+        for (i in 0 until 3) {
+            val r = base * (0.14f + 0.09f * i)
+            val dir = if (i % 2 == 0) 1f else -1f
+            rotate(dir * phase * 360f, c) {
+                drawCircle(
+                    Color.White.copy(alpha = 0.30f - 0.07f * i), r, c,
+                    style = Stroke(1.5f * density, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(6f * density, 10f * density)))
+                )
+            }
+        }
+        drawCircle(Color.White.copy(alpha = 0.85f), 3.5f * density, c)
+    }
+}
