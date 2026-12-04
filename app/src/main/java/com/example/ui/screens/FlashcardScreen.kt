@@ -88,7 +88,7 @@ import kotlinx.coroutines.withContext
  */
 private val StageBg = PaletteB.BgBase
 private val OnDark = PaletteB.TextPrimary
-private val Ember = PaletteB.AccentVioletLight
+private val Ember = com.example.ui.ds.HubAccent.Wortschatz.glow
 private val OnEmber = PaletteB.TextPrimary
 private val Soft = PaletteB.TextSecondary.copy(alpha = 0.65f)
 
@@ -128,7 +128,9 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
-    Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid, StageBg))).statusBarsPadding()) {
+    Box(modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base).statusBarsPadding()) {
+        // 4 Dec 2026 redesign worker 2: green Wortschatz backdrop for the whole flashcard flow.
+        com.example.ui.ds.ImmersiveBackdrop(accent = com.example.ui.ds.HubAccent.Wortschatz, decor = com.example.ui.ds.HeroDecor.Dots) {}
         val d = data
         when {
             d == null -> Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center))

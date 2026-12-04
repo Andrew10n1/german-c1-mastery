@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -221,31 +223,34 @@ fun UebenHubScreen(
         // Dashboard grid deleted (directive §4.2): the areas are one quiet
         // single-column list of text-led rows, not equal cards in two columns.
         // heroKey stays on Category for callers; no image is rendered here.
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+        // 4 Dec 2026 redesign worker 2: each area is a scene tile (Grammatik: sentence blocks, the verb moves to
+        // position 2), not an icon row. Tag, title and caption are unchanged.
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             categories.forEach { category ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .clickable(role = Role.Button, onClick = category.onClick)
-                        .testTag(category.testTag)
-                        .padding(vertical = DsSpace.xs),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                    verticalAlignment = Alignment.CenterVertically
+                com.example.ui.ds.GlassPanel(
+                    onClick = category.onClick,
+                    modifier = Modifier.testTag(category.testTag),
+                    contentPadding = 0.dp
                 ) {
-                    DsIconChip(icon = category.icon, mood = DsMood.PRIMARY, size = 36.dp)
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = category.title,
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            maxLines = 1
-                        )
-                        Text(
-                            text = category.caption,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            maxLines = 2
+                    Row(Modifier.fillMaxWidth().padding(start = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = category.title,
+                                style = com.example.ui.ds.daylightSerif(30.sp).copy(fontWeight = FontWeight.Black),
+                                color = androidx.compose.ui.graphics.Color.White,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = category.caption,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
+                                maxLines = 2
+                            )
+                        }
+                        com.example.ui.ds.HubScene(
+                            com.example.ui.ds.HubSceneKind.Grammatik,
+                            com.example.ui.ds.HubAccent.Grammatik,
+                            Modifier.size(170.dp)
                         )
                     }
                 }

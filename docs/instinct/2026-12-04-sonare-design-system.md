@@ -55,3 +55,5 @@ Worker 3 batch 6 (4 Dec 2026, Instinct, UNCOMPILED): Entdecken cards and Objekti
 Worker 2 v3 (4 Dec 2026, Instinct, UNCOMPILED app code): GlassPanel structural cards, Coach, Fortschritt, Roadmap, Debrief and Lane H screens, gold removed. Replaces v1 and v2 (SpeakHome excluded; worker 1 owns it).
 
 Worker 1 batch 2 (4 Dec 2026, Instinct, UNCOMPILED app code): Paywall, SkillRoute, SpeakHome, exam screens. LegalDocumentScreen from this batch was NOT applied (user STOP: no legal screens). Worker 3 batch 7: dialogs and sheets on ImmersiveDialog.
+
+Worker 2 v4 (4 Dec 2026, Instinct, UNCOMPILED app code): Heute below-cover blocks, debrief text field, Üben Grammatik scene tile, Flashcards backdrop. Replaces v1 to v3 (SpeakHome excluded).

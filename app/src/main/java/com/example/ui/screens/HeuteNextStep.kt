@@ -120,7 +120,7 @@ internal fun HeuteNextStepBlock(
             Text(
                 it.joinToString(" · "),
                 style = MaterialTheme.typography.labelMedium,
-                color = com.example.ui.ds.DaylightColors.Ember, // audit 2 #3: ember, no amber
+                color = com.example.ui.ds.HubAccent.Coach.glow,
                 modifier = Modifier.testTag("heute_streak_line")
             )
         }
@@ -134,19 +134,12 @@ internal fun HeuteCoachCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .border(BorderStroke(1.dp, palette.borderStroke), shape)
-            .clickable(role = Role.Button, onClick = onOpenCoach)
-            .heightIn(min = 56.dp)
-            .padding(16.dp)
-            .testTag("heute_coach_card"),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+    // 4 Dec 2026 redesign worker 2: glass panel instead of a bordered box; no gold kicker.
+    com.example.ui.ds.GlassPanel(
+        modifier = modifier.heightIn(min = 56.dp).testTag("heute_coach_card"),
+        onClick = onOpenCoach
     ) {
-        Text(note.kicker, style = DsKickerStyle, color = palette.goldAccent)
+        Text(note.kicker, style = DsKickerStyle, color = com.example.ui.ds.HubAccent.Coach.glow)
         Text(note.line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         Text("Mit dem Coach besprechen", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
     }
