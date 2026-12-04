@@ -34,6 +34,7 @@ Full records with pageids and in-app credit strings live in app/src/main/res/raw
 - daylight_esslingen_burg.webp: Commons, Flocci Nivis, CC BY 4.0 (Esslingen from Burg, crop)
 - daylight_esslingen_neckar.webp: Commons, Holger Adams, CC BY 4.0 (Esslingen panorama, crop)
 - daylight_stuttgart_schillerplatz.webp: Commons, Julian Herzog, CC BY 4.0 (Schillerplatz and Stiftskirche, Stuttgart)
+- img_reader_hero_business.jpg: Commons, Jorge Franganillo, CC BY 2.0, File:Frankfurt Bankenviertel (50569312891).jpg, pageid 121245075 (4 Dec 2026, replaces the unverified Pixabay binary; 1280x800 crop)
 No photograph shows a person. CC BY / CC BY-SA photos must render their credit line where they
 appear; the §1b table carries the exact credit strings.
 

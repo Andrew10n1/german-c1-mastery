@@ -61,7 +61,7 @@ private val topicImages = mapOf(
 private val topicCredits = mapOf(
     "Technologie" to "Foto: Ingo Dierking · CC BY-SA 4.0",
     "Wissenschaft" to "Foto: luvqs · Pixabay",
-    "Wirtschaft" to "Foto: Pexels",
+    "Wirtschaft" to "Foto: Jorge Franganillo · CC BY 2.0",
     "Kultur" to "Foto: onkelglocke · Pixabay",
     "Umwelt" to "Foto: Dietmar Rabich · CC BY-SA 4.0",
     "Sport" to "Foto: MrEnglish · CC BY-SA 3.0"
