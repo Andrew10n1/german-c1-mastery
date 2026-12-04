@@ -22,6 +22,13 @@ class ExamTrainingShotTest : BeatShotTestBase() {
     private val lesen = ExamTaskBankLoader.loadLesen(null, null)
     private val hoeren = ExamTaskBankLoader.loadHoeren(null, null)
 
+    /** performScrollTo needs a running clock: on the frozen shot clock it deadlocks (2 Dec 2026 finding). */
+    private fun scrollTo(tag: String) {
+        compose.mainClock.autoAdvance = true
+        try { compose.onNodeWithTag(tag).performScrollTo() } finally { compose.mainClock.autoAdvance = false }
+        settle()
+    }
+
     @Test
     fun listThenLesenTaskThenResult() {
         var spoken = 0
@@ -35,12 +42,12 @@ class ExamTrainingShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("exam_task_${first.id}").performClick(); settle()
         compose.onNodeWithTag("exam_passage").assertIsDisplayed()
         shot("exam_training_task_lesen")
-        compose.onNodeWithTag("exam_q0_o0").performScrollTo().performClick(); settle()
-        compose.onNodeWithTag("exam_check").performScrollTo().performClick(); settle()
-        compose.onNodeWithTag("exam_result").performScrollTo().assertIsDisplayed()
+        scrollTo("exam_q0_o0"); compose.onNodeWithTag("exam_q0_o0").performClick(); settle()
+        scrollTo("exam_check"); compose.onNodeWithTag("exam_check").performClick(); settle()
+        scrollTo("exam_result"); compose.onNodeWithTag("exam_result").assertIsDisplayed()
         compose.onNodeWithTag("exam_expl_0").assertExists()
         shot("exam_training_result_lesen")
-        compose.onNodeWithTag("exam_retry").performScrollTo().performClick(); settle()
+        scrollTo("exam_retry"); compose.onNodeWithTag("exam_retry").performClick(); settle()
         compose.onNodeWithTag("exam_check").assertExists()
         assertEquals(0, spoken)
     }
@@ -61,8 +68,8 @@ class ExamTrainingShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("exam_play").performClick(); settle()
         assertEquals(1, spoken)
         shot("exam_training_task_hoeren")
-        compose.onNodeWithTag("exam_check").performScrollTo().performClick(); settle()
-        compose.onNodeWithTag("exam_transcript").performScrollTo().assertIsDisplayed()
+        scrollTo("exam_check"); compose.onNodeWithTag("exam_check").performClick(); settle()
+        scrollTo("exam_transcript"); compose.onNodeWithTag("exam_transcript").assertIsDisplayed()
         shot("exam_training_result_hoeren")
     }
 

@@ -9,3 +9,4 @@ New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoe
 - Lesen batches 001 and 002 v2 (expanded explanations) replaced earlier versions by id. Zuordnung 003 and my two seeds unchanged.
 - Lesen batch 003 v2 (one explanation fixed) replaced v1 by id.
 - Hören batch 003 (8 tasks) merged; 28 Hören tasks.
+- ExamTrainingShotTest: scroll with a running clock (frozen clock deadlocks performScrollTo, OOM in run 47298706204). UNCOMPILED.
