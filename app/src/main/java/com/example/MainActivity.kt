@@ -1480,7 +1480,20 @@ fun GermanC1AppRoot(
                     composable(ROUTE_PLACEMENT) {
                         com.example.ui.screens.PlacementScreen(
                             viewModel = viewModel,
-                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) }
+                            onFinished = {
+                                navController.navigate(ROUTE_PLACEMENT_SKILLS) {
+                                    popUpTo(ROUTE_PLACEMENT) { inclusive = true }
+                                }
+                            }
+                        )
+                    }
+
+                    composable(ROUTE_PLACEMENT_SKILLS) {
+                        // Hören is skipped until audio playback is wired (playAudio = null).
+                        com.example.ui.screens.PlacementSkillFlowScreen(
+                            grammarMastery = viewModel.placementResult.value?.overallGrammarMastery,
+                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) },
+                            playAudio = null
                         )
                     }
 
@@ -1611,6 +1624,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
     articleReaderActive || route?.startsWith("session") == true ||
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
+        route == ROUTE_PLACEMENT_SKILLS ||
         route == ROUTE_PERSONALISATION ||
         route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||
