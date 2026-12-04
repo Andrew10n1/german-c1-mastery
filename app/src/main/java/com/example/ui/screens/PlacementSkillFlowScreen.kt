@@ -52,12 +52,13 @@ fun PlacementSkillFlowScreen(
     grammarMastery: Float?,
     onFinished: () -> Unit,
     playAudio: ((String) -> Unit)? = null,
+    playableAudioIds: Set<String> = emptySet(),
     plan: PlacementSkillFlowPlan.Plan? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val activePlan = remember(plan) {
-        plan ?: PlacementSkillFlowPlan.build(PlacementSkillBankLoader.load(context), System.currentTimeMillis(), playAudio != null)
+        plan ?: PlacementSkillFlowPlan.build(PlacementSkillBankLoader.load(context), System.currentTimeMillis(), audioPlayable = { playAudio != null && it in playableAudioIds })
     }
     val objective = remember { mutableStateListOf<ObjectiveAnswer>() }
     val ratings = remember { mutableStateListOf<CanDoRating>() }
@@ -67,6 +68,9 @@ fun PlacementSkillFlowScreen(
 
     if (step >= total) {
         val profile = remember(step) { PlacementSkillProfile.build(objective.toList(), ratings.toList(), grammarMastery, null) }
+        androidx.compose.runtime.LaunchedEffect(profile) {
+            runCatching { com.example.data.curriculum.PlacementSkillResultStore.save(context.applicationContext, profile) }
+        }
         PlacementSkillResultScreen(profile, onContinue = onFinished, modifier = modifier)
         return
     }
@@ -82,7 +86,7 @@ fun PlacementSkillFlowScreen(
                     Spacer(Modifier.height(16.dp))
                 }
                 if (q.item.audioUnitId != null && playAudio != null) {
-                    DsButton("Anhören", { playAudio(q.item.audioUnitId!!) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
+                    DsButton("Anhören oder pausieren", { playAudio(q.item.audioUnitId!!) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
                     Spacer(Modifier.height(16.dp))
                 }
                 Text(q.item.promptDe, style = daylightSerif(22.sp), color = PaletteB.TextPrimary)

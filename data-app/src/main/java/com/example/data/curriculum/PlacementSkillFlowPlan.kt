@@ -10,14 +10,11 @@ object PlacementSkillFlowPlan {
 
     data class Plan(val questions: List<Question>, val canDo: List<PlacementSkillBankLoader.CanDoStatement>)
 
-    /** [audioAvailable] false drops HOEREN items, since they cannot be played; Hören then stays "offen". */
-    fun build(bank: PlacementSkillBankLoader.Bank, seed: Long, audioAvailable: Boolean): Plan {
-        val skills = buildList {
-            add(PlacementSkill.LESEN)
-            if (audioAvailable) add(PlacementSkill.HOEREN)
-        }
+    /** HOEREN items are kept only when [audioPlayable] accepts their audioUnitId; with none playable Hören stays "offen". */
+    fun build(bank: PlacementSkillBankLoader.Bank, seed: Long, audioPlayable: (String) -> Boolean = { false }): Plan {
+        val skills = listOf(PlacementSkill.LESEN, PlacementSkill.HOEREN)
         val questions = skills.flatMap { skill ->
-            bank.items.filter { it.skill == skill }.groupBy { it.difficultyTier }.toSortedMap().values.map { tierItems ->
+            bank.items.filter { it.skill == skill && (skill != PlacementSkill.HOEREN || (it.audioUnitId != null && audioPlayable(it.audioUnitId!!))) }.groupBy { it.difficultyTier }.toSortedMap().values.map { tierItems ->
                 val item = tierItems.minBy { it.id }
                 val rnd = Random(seed xor item.id.hashCode().toLong())
                 val order = item.options.indices.shuffled(rnd)

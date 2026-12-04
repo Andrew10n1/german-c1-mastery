@@ -11,6 +11,6 @@ Status: domain-engine compiles locally; everything else UNCOMPILED. CI is the pr
 ## Flow (added same day)
 - PlacementSkillFlowPlan (data-app): one Lesen item and one Hören item per tier, one can-do per tier for Sprechen and Schreiben, options shuffled per item with a seed.
 - PlacementSkillFlowScreen: questions, can-do ratings, then the five-row result. Reached from route placement_skills, which the grammar placement now opens when it finishes (before: it went back to the hub).
-- Hören items are NOT asked yet: playAudio is null in the route, so Hören shows "offen". Audio playback of the unit ids is not wired.
-- Nothing is saved. The result is shown once and the flow returns to the hub.
+- Hören: the route plays the unit's curated listening episode (RepoBundleLoader unit.listeningEpisode.audioUrl) with HybridC1AudioController.togglePodcastStream, same player family as the session listening step. Only units with a real audioUrl are asked; otherwise Hören stays "offen". CAVEAT: the whole episode streams from 0:00, the bank has no clip offsets, and the audio was never heard by us.
+- Persistence: PlacementSkillResultStore (DataStore file german_c1_placement_skills, no Room). Saved when the result screen appears, latest only. Nothing in the planner reads it yet; PlacementSkillResultStore.flow/load is the hook.
 - Asset c1_placement_skill_bank.json (lane S, v2: 8 Hören flagged unverifiedAudio, 8 Lesen, 16 can-do). Tiers are uncalibrated. UNCOMPILED.

@@ -19,7 +19,7 @@ class PlacementSkillFlowPlanTest {
     @Test
     fun shippedBank_loadsAndPlansFourPerSkill() {
         assertEquals(16, bank.items.size)
-        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioAvailable = true)
+        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { true })
         assertEquals(4, plan.questions.count { it.item.skill == PlacementSkill.LESEN })
         assertEquals(4, plan.questions.count { it.item.skill == PlacementSkill.HOEREN })
         assertEquals(4, plan.canDo.count { it.skill == PlacementSkill.SPRECHEN })
@@ -28,8 +28,8 @@ class PlacementSkillFlowPlanTest {
 
     @Test
     fun shuffledOptions_keepTheCorrectAnswerAndAreStablePerSeed() {
-        val a = PlacementSkillFlowPlan.build(bank, 7L, true)
-        val b = PlacementSkillFlowPlan.build(bank, 7L, true)
+        val a = PlacementSkillFlowPlan.build(bank, 7L, { true })
+        val b = PlacementSkillFlowPlan.build(bank, 7L, { true })
         assertEquals(a.questions.map { it.shuffledOptions }, b.questions.map { it.shuffledOptions })
         a.questions.forEach { q ->
             assertEquals(q.item.options[q.item.correctIndex], q.shuffledOptions[q.correctShuffledIndex])
@@ -38,8 +38,15 @@ class PlacementSkillFlowPlanTest {
     }
 
     @Test
+    fun onlyPlayableAudioUnitsAreKept() {
+        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { it == "s0-diagnose" || it == "s1-explain" })
+        val ids = plan.questions.filter { it.item.skill == PlacementSkill.HOEREN }.map { it.item.audioUnitId }
+        assertTrue(ids.isNotEmpty() && ids.all { it == "s0-diagnose" || it == "s1-explain" })
+    }
+
+    @Test
     fun withoutAudio_noListeningQuestionsAreAsked() {
-        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioAvailable = false)
+        val plan = PlacementSkillFlowPlan.build(bank, 1L, audioPlayable = { false })
         assertTrue(plan.questions.none { it.item.skill == PlacementSkill.HOEREN })
     }
 }

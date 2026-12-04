@@ -1489,11 +1489,30 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_PLACEMENT_SKILLS) {
-                        // Hören is skipped until audio playback is wired (playAudio = null).
+                        // Hören plays the curated episode of the unit through the same controller as the session
+                        // listening step; only units with a real audioUrl are asked.
+                        val skillCtx = androidx.compose.ui.platform.LocalContext.current
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        val episodes = remember {
+                            com.example.data.curriculum.RepoBundleLoader.load(skillCtx).units
+                                .mapNotNull { u -> u.listeningEpisode?.takeIf { !it.audioUrl.isNullOrBlank() } }
+                                .associateBy { it.unitId }
+                        }
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
                         com.example.ui.screens.PlacementSkillFlowScreen(
                             grammarMastery = viewModel.placementResult.value?.overallGrammarMastery,
-                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) },
-                            playAudio = null
+                            onFinished = { audioController.stop(); navController.popBackStack(ROUTE_HUB, inclusive = false) },
+                            playAudio = { unitId ->
+                                episodes[unitId]?.let { ep ->
+                                    audioController.togglePodcastStream(
+                                        com.example.audio.PodcastEpisodeItem(
+                                            feedId = "placement", sourceName = ep.sourceLabel ?: "", title = ep.title,
+                                            audioUrl = ep.audioUrl.orEmpty(), pubDate = "", durationLabel = "", summaryDe = ep.task, sourceUrl = ep.url
+                                        )
+                                    )
+                                }
+                            },
+                            playableAudioIds = episodes.keys
                         )
                     }
 
