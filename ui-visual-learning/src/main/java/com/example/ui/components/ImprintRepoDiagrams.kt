@@ -563,10 +563,10 @@ fun SentenceSurgeryVisualCard(
  */
 fun grammarRoleColor(role: GrammarRole): Color = when (role) {
     GrammarRole.SUBJEKT -> Color(0xFF9EC1FF)
-    GrammarRole.PRAEDIKAT -> Color(0xFFE8A33D)
+    GrammarRole.PRAEDIKAT -> Color(0xFF8B7BFF)
     GrammarRole.OBJEKT -> Color(0xFFFFB4A2)
     GrammarRole.ANGABE -> Color(0xFF8FE3B0)
-    GrammarRole.KONNEKTOR -> Color(0xFFFFD479)
+    GrammarRole.KONNEKTOR -> Color(0xFF7FD6E8)
     GrammarRole.NOMINALSTIL -> Color(0xFFD7B4FF)
 }
 

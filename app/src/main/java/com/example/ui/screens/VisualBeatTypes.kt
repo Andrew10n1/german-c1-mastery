@@ -96,7 +96,7 @@ internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
             .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, palette.borderStroke)
+        border = null
     ) {
         Column(
             modifier = Modifier.padding(DsSpace.xxl),

@@ -83,7 +83,7 @@ internal fun MediaBeatAudioSection(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                 color = palette.elevatedSurface,
-                border = BorderStroke(1.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text("KI-HÖRBEISPIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
@@ -91,7 +91,7 @@ internal fun MediaBeatAudioSection(
                         "Dieses Hörbeispiel ist eine KI-Stimme aus einem fiktiven Übungstext – kein echter Rundfunkbeitrag.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    DsGlowButton(
+                    BeatPrimary(
                         text = if (audioController.activeKey?.startsWith("mis_") == true && audioController.isPlaying)
                             "KI-Stimme stoppen" else "KI-Stimme abspielen",
                         onClick = { audioController.speakMissionTranscript(mission.transcriptDe, mission.id) },

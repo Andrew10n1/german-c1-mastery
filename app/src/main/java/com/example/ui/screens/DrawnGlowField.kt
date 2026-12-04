@@ -53,6 +53,15 @@ fun DrawnGlowField(
                     radius = r,
                     center = c
                 )
+                // Signature mark (4 Dec 2026): faint concentric rings around the glow core, like a sound pulse.
+                for (i in 1..4) {
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.07f - i * 0.012f),
+                        radius = r * (0.18f + i * 0.13f),
+                        center = c,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+                    )
+                }
                 // Bottom falloff into the page so the field has no hard edge.
                 drawRect(
                     brush = Brush.verticalGradient(

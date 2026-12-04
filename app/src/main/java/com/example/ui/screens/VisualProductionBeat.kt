@@ -299,7 +299,7 @@ internal fun renderVisualProductionBeat(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.fillMaxWidth()) {
                 if (!atRoundCap) {
-                DaylightPrimaryButton(
+                BeatPrimary(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
@@ -310,14 +310,14 @@ internal fun renderVisualProductionBeat(
                     enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
                 )
                 }
-                DsGhostAction(
+                BeatGhost(
                     text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
                     onClick = { showModel = !showModel },
                     modifier = Modifier.weight(1f),
                     background = palette.elevatedSurface
                 )
                 if (rewriteMode) {
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Zurück zu Entwurf",
                         onClick = { rewriteMode = false },
                         modifier = Modifier.weight(1f),
@@ -330,7 +330,7 @@ internal fun renderVisualProductionBeat(
                 is WritingEvalUiState.Loading -> {
                     // Loading state (directive §5.3, 29 Nov 2026): skeleton
                     // lines with a plain-language label, not a spinner.
-                    DsCard(contentPadding = com.example.ui.ds.DsSpace.xxl) {
+                    BeatPanel(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                         Text(
                             "Entwurf wird bewertet …",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -361,7 +361,7 @@ internal fun renderVisualProductionBeat(
                     // The draft was kept — offer to resubmit the same text instead of retyping.
                     if (writingEvalState.canRetry) {
                         val retryTopic = writingEvalState.retryTopic
-                        DsGhostAction(
+                        BeatGhost(
                             text = "Erneut bewerten",
                             onClick = { onRetryWriting?.invoke(retryTopic) },
                             background = palette.elevatedSurface
@@ -445,7 +445,7 @@ internal fun renderVisualProductionBeat(
                         )
 
                         if (!rewriteMode) {
-                            DaylightPrimaryButton(
+                            BeatPrimary(
                                 text = "Jetzt eigenständig überarbeiten",
                                 onClick = {
                                     // Save the first draft before independent revision (§17 REFINE → REWRITE).
@@ -470,7 +470,7 @@ internal fun renderVisualProductionBeat(
                                 mood = pillarMood(beat.targetPillar)
                             )
                         } else {
-                            DaylightPrimaryButton(
+                            BeatPrimary(
                                 text = "Schreibzyklus abschließen",
                                 onClick = {
                                     onSaveWritingSubmission(
@@ -512,7 +512,7 @@ internal fun renderVisualProductionBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(
                     modifier = Modifier.padding(DsSpace.xxl),
@@ -542,7 +542,7 @@ internal fun renderVisualProductionBeat(
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
                         color = pillarColor.copy(alpha = 0.1f),
-                        border = BorderStroke(1.dp, palette.borderStroke)
+                        border = null
                     ) {
                         Column(
                             modifier = Modifier.padding(DsSpace.lg),
@@ -576,7 +576,7 @@ internal fun renderVisualProductionBeat(
                                 Surface(
                                     shape = DsShape.pill,
                                     color = palette.cardSurface,
-                                    border = BorderStroke(1.dp, palette.borderStroke)
+                                    border = null
                                 ) {
                                     Text(
                                         text = structure,
@@ -700,6 +700,6 @@ internal fun SituationAssessmentResult(
             Text("DAS NIMMST DU MIT", style = label, color = ivory.copy(alpha = 0.85f))
             Text(result.keyTakeawayDe, style = body, color = ivory)
         }
-        DaylightPrimaryButton(text = "Weiter", onClick = onComplete, testTag = "situation_complete_btn")
+        BeatPrimary(text = "Weiter", onClick = onComplete, testTag = "situation_complete_btn")
     }
 }
