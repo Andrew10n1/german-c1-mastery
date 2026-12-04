@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
@@ -162,9 +163,12 @@ fun SpeakHomeScreen(
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
 
+    Box(modifier = modifier.fillMaxSize()) {
+    com.example.ui.ds.ImmersiveBackdrop(accent = com.example.ui.ds.HubAccent.Sprechen, decor = com.example.ui.ds.HeroDecor.Waves) {}
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .verticalScroll(scrollState)
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
@@ -173,45 +177,15 @@ fun SpeakHomeScreen(
         // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
         // DsBackAction is the nav-design lane's shared back control
         // (DesignSystem.kt); it must land before or with this file.
-        DsBackAction(text = "Zurück", onClick = onBack, testTag = "speak_back_btn")
-        // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
-        // coaching content start in the first viewport.
-        // 30 Nov 2026 overhaul: one dark voice stage. Photo header, a single
-        // strip of partner names, then the live deck. Nothing else above it.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(168.dp)
-                .clip(RoundedCornerShape(20.dp))
-        ) {
-            // City photo with the shared palette B scrim (same as Bibliothek and Profil).
-            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.3f, Modifier.fillMaxSize())
-            // Left scrim: keeps the white serif title readable on the bright photo.
-            Box(
-                modifier = Modifier.matchParentSize().background(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(
-                        0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f),
-                        0.6f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
-                        1f to androidx.compose.ui.graphics.Color.Transparent
-                    )
-                )
-            )
-            Column(
-                modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.lg),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    text = "SPRECHEN",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
-                )
-                Text(
-                    text = "Sag es auf Deutsch.",
-                    style = com.example.ui.ds.daylightHero(44.sp),
-                    color = com.example.ui.ds.PaletteB.TextPrimary
-                )
-            }
-        }
+        com.example.ui.ds.ImmersiveHubHeader(
+            kicker = "Sprechen",
+            title = "Sag es auf Deutsch.",
+            scene = com.example.ui.ds.HubSceneKind.Sprechen,
+            accent = com.example.ui.ds.HubAccent.Sprechen,
+            onBack = onBack,
+            backTag = "speak_back_btn",
+            height = 260
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -664,6 +638,7 @@ fun SpeakHomeScreen(
         // §3.5 (29 Nov 2026, W6a): the live deck used to render last, inside
         // this Surface at the bottom of the screen. It now renders first,
         // directly under the header; this Surface is deleted, not moved.
+    }
     }
 }
 
