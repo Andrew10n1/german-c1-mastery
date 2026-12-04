@@ -3518,6 +3518,2716 @@
           "licence": "self-authored, CC0"
         }
       ]
+    },
+    {
+      "id": "adversativ-konnektoren",
+      "titleDe": "Adversative und einräumende Konnektoren",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Gegensätze markieren: während, wohingegen (Nebensatz, Verb am Ende), hingegen, dagegen, jedoch, allerdings, einerseits … andererseits (Adverbien, Verb nach dem Konnektor), aber/doch/sondern (Hauptsatzverbindung). Sondern steht nach einer Verneinung und ersetzt das Verneinte.",
+      "examplesDe": [
+        "Die Stadt wächst, während das Dorf schrumpft.",
+        "Er ist sparsam, sie hingegen gibt gern Geld aus.",
+        "Er ist nicht faul, sondern überarbeitet."
+      ],
+      "items": [
+        {
+          "id": "gr_adversativ-konnektoren_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Stadt wächst, ___ das Dorf schrumpft.",
+          "options": [
+            "weil",
+            "falls",
+            "während",
+            "damit"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Während kann Gegensätze markieren.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er ist sparsam, sie ___ gibt gern Geld aus.",
+          "options": [
+            "denn",
+            "hingegen",
+            "sondern",
+            "weil"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Hingegen steht im Mittelfeld und markiert den Gegensatz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Das Angebot klingt gut, ___ hat es einen Haken.",
+          "options": [
+            "falls",
+            "weil",
+            "sodass",
+            "allerdings"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Allerdings schränkt ein; das Verb folgt direkt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_04",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er ist nicht faul, ___ überarbeitet.",
+          "options": [
+            "sondern",
+            "denn",
+            "dass",
+            "aber"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Sondern ersetzt das Verneinte.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_05",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wann steht „sondern“?",
+          "options": [
+            "Nach einer Frage.",
+            "Nach einer Verneinung, wenn das Gegenteil folgt.",
+            "Immer statt aber.",
+            "Vor Nebensätzen mit Verb am Ende."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Sondern setzt eine Verneinung voraus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_06",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er mag Tee, wohingegen sie Kaffee bevorzugt.",
+            "Er mag Tee, wohingegen sie bevorzugt Kaffee.",
+            "Er mag Tee, wohingegen sie Kaffee bevorzugt sie.",
+            "Er mag Tee, wohingegen bevorzugt sie Kaffee."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Wohingegen leitet einen Nebensatz mit Verb am Ende ein.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_07",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Peter ist ruhig, Anna ist laut“?",
+          "options": [
+            "Peter ist ruhig, während Anna ist laut.",
+            "Peter ist ruhig, während Anna laut ist sie.",
+            "Peter ist ruhig, während Anna laut ist.",
+            "Peter ist ruhig, während ist Anna laut."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Während + Nebensatz mit Verb am Ende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_08",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Kosten sinken; die Qualität steigt ___.",
+          "options": [
+            "dagegen",
+            "weil",
+            "als",
+            "damit"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Dagegen markiert den Gegensatz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_09",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Einerseits ist die Lösung günstig, ___ ist sie unflexibel.",
+          "options": [
+            "deshalb",
+            "einerseits",
+            "andererseits",
+            "zudem"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Einerseits … andererseits.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_10",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welcher Konnektor ist adversativ?",
+          "options": [
+            "sodass",
+            "falls",
+            "wohingegen",
+            "obwohl"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Wohingegen markiert den Gegensatz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_11",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Der Plan ist gut, ___ fehlt das Geld.",
+          "options": [
+            "doch",
+            "damit",
+            "sodass",
+            "weil"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Doch steht auf Position 0 und verbindet Hauptsätze.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_12",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Zwar ist das Angebot teuer, ___ ist es sein Geld wert.",
+          "options": [
+            "deshalb",
+            "weil",
+            "sodass",
+            "dennoch"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Dennoch schließt an zwar an.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_adversativ-konnektoren_13",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was gilt für „jedoch“?",
+          "options": [
+            "Es schickt das Verb ans Ende.",
+            "Es kann im Vorfeld oder im Mittelfeld stehen.",
+            "Es steht nur auf Position 0.",
+            "Es leitet einen Nebensatz ein."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Jedoch ist ein Adverb.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "modale-konnektoren",
+      "titleDe": "Modale Konnektoren: indem, ohne dass, je nachdem",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Indem und dadurch, dass nennen das Mittel (Wie?). Ohne dass und ohne … zu nennen etwas, das nicht geschieht. Je nachdem, … drückt Abhängigkeit aus. Alle Nebensätze haben das Verb am Ende; ohne … zu und indem sind bei gleichem Subjekt möglich.",
+      "examplesDe": [
+        "Man lernt, indem man übt.",
+        "Er ging, ohne dass jemand ihn bemerkte.",
+        "Je nachdem, wie viel Zeit bleibt, entscheiden wir."
+      ],
+      "items": [
+        {
+          "id": "gr_modale-konnektoren_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Man lernt eine Sprache am besten, ___ man sie spricht.",
+          "options": [
+            "obwohl",
+            "falls",
+            "damit",
+            "indem"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Indem nennt das Mittel.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er verließ das Büro, ___ jemand ihn bemerkte.",
+          "options": [
+            "falls",
+            "indem",
+            "damit",
+            "ohne dass"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Ohne dass bei verschiedenen Subjekten.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "___ Sie die Taste drücken, startet das Gerät.",
+          "options": [
+            "Sodass",
+            "Damit",
+            "Indem",
+            "Obwohl"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Hier: Mittel oder Weg zum Ergebnis.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_04",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er verbesserte sein Deutsch, ___ er jeden Tag las.",
+          "options": [
+            "sodass",
+            "obwohl",
+            "falls",
+            "dadurch, dass"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Dadurch, dass nennt das Mittel.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_05",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Wir entscheiden je ___, wie viel Zeit bleibt.",
+          "options": [
+            "danach",
+            "nach",
+            "dadurch",
+            "nachdem"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Je nachdem, wie …",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_06",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "___ dass er gefragt wurde, nahm er das Wort.",
+          "options": [
+            "Falls",
+            "Damit",
+            "Weil",
+            "Ohne"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Ohne dass.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_07",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Er löste das Problem, weil er nachts arbeitete“ im Sinn von Mittel?",
+          "options": [
+            "Er löste das Problem, indem er arbeitete nachts.",
+            "Er löste das Problem, obwohl er nachts arbeitete.",
+            "Er löste das Problem, indem er nachts arbeitete.",
+            "Er löste das Problem, indem arbeitete er nachts."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Indem + Nebensatz mit Verb am Ende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_08",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Sie öffnete die Tür mit einem Schlüssel“?",
+          "options": [
+            "Sie öffnete die Tür, indem einen Schlüssel sie benutzte.",
+            "Sie öffnete die Tür, damit sie einen Schlüssel benutzte.",
+            "Sie öffnete die Tür, indem sie einen Schlüssel benutzte.",
+            "Sie öffnete die Tür, obwohl sie einen Schlüssel benutzte."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Instrumental: indem.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_09",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was drückt „ohne dass“ aus?",
+          "options": [
+            "Etwas geschieht nicht, während die Haupthandlung stattfindet.",
+            "Einen Grund.",
+            "Eine Bedingung.",
+            "Einen Zweck."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Ohne dass nennt, was fehlt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_10",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wann steht „ohne … zu“ statt „ohne dass“?",
+          "options": [
+            "Nur bei Modalverben.",
+            "Nie.",
+            "Wenn beide Sätze dasselbe Subjekt haben.",
+            "Wenn der Nebensatz verneint ist."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Ohne zu setzt gleiches Subjekt voraus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_11",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er half uns, ohne dass wir ihn darum baten.",
+            "Er half uns, ohne wir ihn darum baten.",
+            "Er half uns, ohne dass wir ihn darum bitten haben.",
+            "Er half uns, ohne dass wir baten ihn darum."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Verb am Ende, dass bleibt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_modale-konnektoren_12",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Sie sparte Geld, indem ging sie weniger aus.",
+            "Sie sparte Geld, indem sie ging weniger aus.",
+            "Sie sparte Geld, indem sie weniger auszugehen.",
+            "Sie sparte Geld, indem sie weniger ausging."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Trennbares Verb im Nebensatz: ausging am Ende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "als-ob-vergleich",
+      "titleDe": "Irreale Vergleiche mit als ob und als",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Irreale Vergleiche mit als ob (Verb am Ende) oder als (Verb direkt dahinter) stehen im Konjunktiv II: Er tut so, als ob er nichts wüsste / als wüsste er nichts. Die würde-Form ist möglich: als würde er schlafen.",
+      "examplesDe": [
+        "Er tut so, als ob er nichts wüsste.",
+        "Sie sieht aus, als hätte sie nicht geschlafen.",
+        "Es klingt, als würde jemand klopfen."
+      ],
+      "items": [
+        {
+          "id": "gr_als-ob-vergleich_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er tut so, ___ er nichts wüsste.",
+          "options": [
+            "weil",
+            "wenn",
+            "damit",
+            "als ob"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Als ob leitet den irrealen Vergleich ein.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Sie sieht aus, als ___ sie nicht geschlafen hätte.",
+          "options": [
+            "dass",
+            "falls",
+            "weil",
+            "ob"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Als ob … hätte.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Es klingt, als ___ jemand an der Tür klopfen.",
+          "options": [
+            "hatte",
+            "wird",
+            "wäre",
+            "würde"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Als würde … + Infinitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_04",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er tat, als hätte er mich nicht hören.",
+            "Er tat, als er hatte mich nicht gehört.",
+            "Er tat, als hat er mich nicht gehört.",
+            "Er tat, als hätte er mich nicht gehört."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Als + Konjunktiv II direkt nach als.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_05",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welcher Modus steht nach „als ob“ in der Standardsprache?",
+          "options": [
+            "Konjunktiv I",
+            "Imperativ",
+            "Indikativ",
+            "Konjunktiv II"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Irrealer Vergleich: Konjunktiv II.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_06",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wo steht das Verb bei „als“ ohne „ob“?",
+          "options": [
+            "am Satzende",
+            "direkt nach „als“",
+            "nach dem Subjekt",
+            "vor „als“"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Als hätte er … (Verb an Position 2).",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_07",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Er tut so, als ob er schliefe“?",
+          "options": [
+            "Er tut so, als ob er schliefe, schlafen.",
+            "Er tut so, als schliefe er.",
+            "Er tut so, als ob schliefe er.",
+            "Er tut so, als er schliefe."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Ohne ob rückt das Verb nach vorn.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_08",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie behandelt mich, ___ ich ein Kind wäre.",
+          "options": [
+            "als ob",
+            "weil",
+            "damit",
+            "falls"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Irrealer Vergleich.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_09",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Es sieht so ___, als ob es gleich regnen würde.",
+          "options": [
+            "aus",
+            "vor",
+            "nach",
+            "an"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Aussehen: Es sieht so aus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_10",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 4,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Es ist nicht so, als ob wir hätten keine Wahl.",
+            "Es ist nicht so, als ob hätten wir keine Wahl.",
+            "Es ist nicht so, als ob wir keine Wahl hätten.",
+            "Es ist nicht so, als wir keine Wahl hätten ob."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Als ob: Verb am Ende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_11",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz drückt einen irrealen Vergleich aus?",
+          "options": [
+            "Er rennt, als ob er verfolgt würde.",
+            "Er rennt, weil er verfolgt wird.",
+            "Er rennt, obwohl er verfolgt wird.",
+            "Er rennt, damit er verfolgt wird."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Nur der erste vergleicht mit einer unwirklichen Situation.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_als-ob-vergleich_12",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welche Form ist nach „als ob“ in der Standardsprache korrekt?",
+          "options": [
+            "als ob sie hat Zeit",
+            "als ob sie Zeit haben",
+            "als ob sie Zeit hätte",
+            "als ob sie Zeit hatte"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Konjunktiv II von haben: hätte.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "wechselpraepositionen",
+      "titleDe": "Wechselpräpositionen: Wo? Wohin?",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "An, auf, hinter, in, neben, über, unter, vor, zwischen stehen mit Akkusativ bei Richtung (Wohin?) und mit Dativ bei Ort (Wo?). Verben der Bewegung und Veränderung (stellen, legen, hängen, setzen) verlangen Akkusativ, Zustandsverben (stehen, liegen, hängen, sitzen) Dativ.",
+      "examplesDe": [
+        "Er hängt das Bild an die Wand.",
+        "Das Bild hängt an der Wand.",
+        "Die Konferenz findet in der Stadthalle statt."
+      ],
+      "items": [
+        {
+          "id": "gr_wechselpraepositionen_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er hängt das Bild an ___ Wand.",
+          "options": [
+            "dem",
+            "der",
+            "den",
+            "die"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Wohin? Akkusativ Femininum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_02",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Das Bild hängt an ___ Wand.",
+          "options": [
+            "die",
+            "dem",
+            "den",
+            "der"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Wo? Dativ Femininum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_03",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie legt das Buch auf ___ Tisch.",
+          "options": [
+            "dem",
+            "der",
+            "die",
+            "den"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Wohin? Akkusativ Maskulinum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_04",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Das Buch liegt auf ___ Tisch.",
+          "options": [
+            "den",
+            "dem",
+            "der",
+            "die"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Wo? Dativ Maskulinum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_05",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Wir gehen in ___ Stadt.",
+          "options": [
+            "die",
+            "dem",
+            "den",
+            "der"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Wohin? Akkusativ Femininum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_06",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Konferenz findet in ___ Stadthalle statt.",
+          "options": [
+            "dem",
+            "den",
+            "der",
+            "die"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Wo? Dativ Femininum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_07",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welche Frage führt bei Wechselpräpositionen zum Akkusativ?",
+          "options": [
+            "Wann?",
+            "Wohin?",
+            "Wo?",
+            "Woher?"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Richtung verlangt Akkusativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_08",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er stellt die Vase auf der Tisch.",
+            "Er stellt die Vase auf des Tisch.",
+            "Er stellt die Vase auf den Tisch.",
+            "Er stellt die Vase auf dem Tisch."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Stellen: Wohin? Akkusativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_09",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Die Vase steht auf die Tisch.",
+            "Die Vase steht auf dem Tisch.",
+            "Die Vase steht auf der Tisch.",
+            "Die Vase steht auf den Tisch."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Stehen: Wo? Dativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_10",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welche Präposition ist keine Wechselpräposition?",
+          "options": [
+            "an",
+            "über",
+            "mit",
+            "auf"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Mit verlangt immer Dativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_11",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Das Flugzeug fliegt über ___ Alpen.",
+          "options": [
+            "die",
+            "den",
+            "der",
+            "dem"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Richtung, Akkusativ Plural.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_12",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Der Hubschrauber schwebt über ___ Stadt.",
+          "options": [
+            "dem",
+            "der",
+            "die",
+            "den"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Ort, Dativ Femininum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_wechselpraepositionen_13",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante beschreibt das Ergebnis von: „Sie stellt die Lampe neben das Sofa“?",
+          "options": [
+            "Die Lampe steht neben dem Sofa.",
+            "Die Lampe steht neben der Sofa.",
+            "Die Lampe steht neben das Sofa.",
+            "Die Lampe steht neben dem Sofas."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Das Ergebnis ist ein Ort: Dativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "temporale-praepositionen",
+      "titleDe": "Temporale Präpositionen",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Zeit mit Präpositionen: seit (Beginn, bis jetzt), ab (Beginn), bis (Ende), vor (zurück), gegen (ungefähr), innerhalb von / binnen (Frist), während (Dauer, Genitiv), nach, um (Uhrzeit), am (Tag), im (Monat).",
+      "examplesDe": [
+        "Die Frist läuft bis Freitag.",
+        "Ab nächstem Monat gelten neue Preise.",
+        "Er kommt gegen 18 Uhr."
+      ],
+      "items": [
+        {
+          "id": "gr_temporale-praepositionen_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Frist läuft ___ Freitag.",
+          "options": [
+            "vor",
+            "ab",
+            "seit",
+            "bis"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Bis nennt den Endpunkt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_02",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ nächstem Monat gelten neue Preise.",
+          "options": [
+            "Während",
+            "Seit",
+            "Vor",
+            "Ab"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Ab nennt den Beginn in der Zukunft.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Die Lieferung erfolgt ___ drei Werktagen.",
+          "options": [
+            "innerhalb von",
+            "gegen",
+            "seit",
+            "zwischen"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Innerhalb von nennt eine Frist.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_04",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er kommt ___ 18 Uhr.",
+          "options": [
+            "während",
+            "binnen",
+            "gegen",
+            "seit"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Gegen heißt ungefähr.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_05",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "___ des Konzerts war das Fotografieren verboten.",
+          "options": [
+            "Bis",
+            "Ab",
+            "Seit",
+            "Während"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Während + Genitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_06",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Ich habe ihn ___ Jahren nicht gesehen.",
+          "options": [
+            "für",
+            "seit",
+            "ab",
+            "vor"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Seit nennt eine Dauer bis jetzt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_07",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Das war ___ drei Jahren.",
+          "options": [
+            "ab",
+            "vor",
+            "seit",
+            "für"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Vor + Dativ: zurück.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_08",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ Abschluss des Vertrags gelten neue Regeln.",
+          "options": [
+            "Nach",
+            "Bei",
+            "Zu",
+            "An"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Nach nennt das, was zeitlich folgt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_09",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welche Präposition verlangt den Genitiv?",
+          "options": [
+            "gegen",
+            "nach",
+            "während",
+            "seit"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Während + Genitiv (Standardsprache).",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_10",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was bedeutet „binnen“?",
+          "options": [
+            "seit",
+            "außerhalb",
+            "nach",
+            "innerhalb"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Binnen drei Tagen: innerhalb von drei Tagen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_11",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Seit der Umzug arbeitet er von zu Hause.",
+            "Seit des Umzug arbeitet er von zu Hause.",
+            "Seit dem Umzug arbeitet er von zu Hause.",
+            "Seit den Umzug arbeitet er von zu Hause."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Seit + Dativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_temporale-praepositionen_12",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Wir treffen uns am Montag zu 10 Uhr.",
+            "Wir treffen uns am Montag um 10 Uhr.",
+            "Wir treffen uns auf Montag um 10 Uhr.",
+            "Wir treffen uns im Montag um 10 Uhr."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Am + Tag, um + Uhrzeit.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "lassen-brauchen",
+      "titleDe": "Verwendungen von lassen und brauchen",
+      "pillar": "NOMEN_VERB",
+      "level": "C1",
+      "explanationDe": "Lassen kann veranlassen (Er lässt das Auto reparieren), erlauben oder, mit sich, ein Passiv mit Können ausdrücken (Das lässt sich leicht beweisen). Mit Infinitiv steht im Perfekt der Ersatzinfinitiv (hat reparieren lassen). Brauchen mit nicht/nur steht in der Standardsprache mit zu.",
+      "examplesDe": [
+        "Er lässt sich die Haare schneiden.",
+        "Das Problem lässt sich lösen.",
+        "Du brauchst nicht zu kommen."
+      ],
+      "items": [
+        {
+          "id": "gr_lassen-brauchen_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er lässt sich die Haare ___.",
+          "options": [
+            "geschnitten",
+            "zu schneiden",
+            "schneiden",
+            "schnitt"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Lassen + Infinitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Ich habe das Auto reparieren ___.",
+          "options": [
+            "gelassen",
+            "gelasst",
+            "lassen",
+            "zu lassen"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Ersatzinfinitiv im Perfekt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_03",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 4,
+          "promptDe": "Welcher Satz ist korrekt (Standardsprache)?",
+          "options": [
+            "Sie hat uns warten lassen.",
+            "Sie hat uns warten gelassen.",
+            "Sie hat uns warten gelassen hat.",
+            "Sie hat uns gewartet lassen."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Ersatzinfinitiv: warten lassen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_04",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Das lässt sich leicht ___.",
+          "options": [
+            "zu beweisen",
+            "beweist",
+            "bewiesen",
+            "beweisen"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Sich lassen + Infinitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_05",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was bedeutet „Die Tür lässt sich nicht öffnen“?",
+          "options": [
+            "Man kann die Tür nicht öffnen.",
+            "Die Tür darf nicht geöffnet werden.",
+            "Jemand öffnet die Tür nicht.",
+            "Die Tür öffnet niemand."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Sich lassen + Infinitiv = man kann.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_06",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was bedeutet „Er lässt den Anwalt kommen“?",
+          "options": [
+            "Er verhindert es.",
+            "Er veranlasst, dass der Anwalt kommt.",
+            "Er wartet.",
+            "Er geht zum Anwalt."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Lassen = veranlassen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_07",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie braucht nicht lange ___ warten.",
+          "options": [
+            "zu",
+            "ob",
+            "um zu",
+            "dass"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Brauchen + zu + Infinitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_08",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Du brauchst es nur ___ sagen.",
+          "options": [
+            "um",
+            "statt",
+            "ohne",
+            "zu"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Nur brauchen zu.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_09",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt (Standardsprache)?",
+          "options": [
+            "Du brauchst nicht zu kommst.",
+            "Du brauchst nicht kommen.",
+            "Du brauchst nicht kommen zu.",
+            "Du brauchst nicht zu kommen."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Standardsprache: brauchen mit zu.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_10",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Man kann das Problem lösen“?",
+          "options": [
+            "Das Problem lässt sich lösen.",
+            "Das Problem lässt sich gelöst.",
+            "Das Problem lässt sich zu lösen.",
+            "Das Problem lässt lösen sich."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Sich lassen + Infinitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_11",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Die Daten lassen ___ auf zwei Arten deuten.",
+          "options": [
+            "uns",
+            "sich",
+            "dich",
+            "ihn"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Reflexiv in der 3. Person: sich.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_lassen-brauchen_12",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz hat passivische Bedeutung?",
+          "options": [
+            "Ich lasse die Tür offen.",
+            "Das Gerät lässt sich einfach bedienen.",
+            "Sie lässt ihn warten.",
+            "Er lässt das Gerät fallen."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Nur der erste drückt eine Möglichkeit aus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "mittelfeld-reihenfolge",
+      "titleDe": "Reihenfolge im Mittelfeld",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Im Mittelfeld folgt meist: Pronomen (Akkusativ vor Dativ), dann Nomen (Dativ vor Akkusativ), dann Angaben in der Reihenfolge temporal, kausal, modal, lokal (TeKaMoLo). Nicht steht vor dem Teil, der verneint wird, oder vor dem Verbende.",
+      "examplesDe": [
+        "Wir fahren morgen wegen des Termins mit dem Zug nach Berlin.",
+        "Er hat es dem Kollegen geschickt.",
+        "Er hat das Buch nicht gelesen."
+      ],
+      "items": [
+        {
+          "id": "gr_mittelfeld-reihenfolge_01",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz hat die neutrale Reihenfolge?",
+          "options": [
+            "Wir fahren nach Berlin mit dem Zug wegen des Termins morgen.",
+            "Wir fahren wegen des Termins morgen nach Berlin mit dem Zug.",
+            "Wir fahren morgen wegen des Termins mit dem Zug nach Berlin.",
+            "Wir fahren mit dem Zug wegen des Termins nach Berlin morgen."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Temporal, kausal, modal, lokal.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_02",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz hat die neutrale Reihenfolge?",
+          "options": [
+            "Die Sitzung findet online heute wegen des Streiks statt.",
+            "Die Sitzung findet online wegen des Streiks heute statt.",
+            "Die Sitzung findet wegen des Streiks online heute statt.",
+            "Die Sitzung findet heute wegen des Streiks online statt."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Temporal vor kausal vor modal.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_03",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Wofür steht TeKaMoLo?",
+          "options": [
+            "tempo, kasus, modus, logik",
+            "temporal, kausal, modal, lokal",
+            "temporal, kausal, modus, lokativ",
+            "Tempus, Kasus, Modus, Lokal"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Reihenfolge der Angaben.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_04",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er hat dem Kollegen es geschickt.",
+            "Er es hat dem Kollegen geschickt.",
+            "Er hat es dem Kollegen geschickt.",
+            "Er hat geschickt es dem Kollegen."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Pronomen vor Nomen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_05",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Sie hat es ihrer Chefin gegeben.",
+            "Sie hat ihrer Chefin es gegeben.",
+            "Sie hat gegeben es ihrer Chefin.",
+            "Sie es hat ihrer Chefin gegeben."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Pronomen vor Nomen im Mittelfeld.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_06",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Der Verein hat dem Spieler gestern angeboten einen Vertrag.",
+            "Der Verein hat angeboten dem Spieler gestern einen Vertrag.",
+            "Der Verein hat dem Spieler gestern einen Vertrag angeboten.",
+            "Der Verein dem Spieler hat gestern einen Vertrag angeboten."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Partizip steht am Satzende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_07",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Ich habe ihm das Buch gegeben gestern.",
+            "Ich habe gegeben ihm das Buch gestern.",
+            "Ich habe ihm das Buch gestern gegeben.",
+            "Ich ihm habe das Buch gestern gegeben."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Partizip am Ende der Satzklammer.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_08",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was steht im Mittelfeld meist zuerst?",
+          "options": [
+            "Pronomen",
+            "Ortsangaben",
+            "das Partizip",
+            "Nomen im Akkusativ"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Pronomen rücken nach vorn.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_09",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wo steht „nicht“ bei der Verneinung des ganzen Satzes?",
+          "options": [
+            "Direkt hinter dem Subjekt.",
+            "Immer im Vorfeld.",
+            "Nach dem Partizip.",
+            "Vor dem Partizip am Satzende."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Er hat das Buch nicht gelesen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_10",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er hat ___ gestern geschickt.",
+          "options": [
+            "es geschickt",
+            "ihm es",
+            "es ihm",
+            "geschickt es"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Akkusativpronomen vor Dativpronomen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_11",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Gestern der Chef den Bericht hat gelesen.",
+            "Gestern hat der Chef den Bericht gelesen.",
+            "Gestern der Chef hat den Bericht gelesen.",
+            "Gestern hat gelesen der Chef den Bericht."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Verb an Position 2, Partizip am Ende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_mittelfeld-reihenfolge_12",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er will morgen fahren nach Berlin.",
+            "Er will morgen nach Berlin fahren.",
+            "Er morgen will nach Berlin fahren.",
+            "Er will fahren morgen nach Berlin."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Infinitiv am Satzende.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "apposition-genitivattribut",
+      "titleDe": "Genitivattribut und Apposition",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Das Genitivattribut steht nach dem Bezugswort (das Auto meines Bruders). Eine Apposition steht im selben Kasus wie ihr Bezugswort und wird mit Kommas abgetrennt (Frau Müller, die Leiterin der Abteilung, …).",
+      "examplesDe": [
+        "Die Entscheidung des Ministers wurde kritisiert.",
+        "Herr Weber, unser Berater, kommt morgen.",
+        "Das Auto meines Bruders ist neu."
+      ],
+      "items": [
+        {
+          "id": "gr_apposition-genitivattribut_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Entscheidung ___ Ministers wurde kritisiert.",
+          "options": [
+            "den",
+            "dem",
+            "der",
+            "des"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Genitiv Maskulinum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Frau Müller, ___ Leiterin der Abteilung, hat zugestimmt.",
+          "options": [
+            "der",
+            "dem",
+            "die",
+            "den"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Die Apposition steht im Nominativ wie Frau Müller.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Wir sprachen mit Herrn Schmidt, dem ___ der Firma.",
+          "options": [
+            "Geschäftsführer",
+            "Geschäftsführerin",
+            "Geschäftsführen",
+            "Geschäftsführers"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Apposition im Dativ wie Herrn Schmidt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_04",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Ankunft des ___ wurde verschoben. (Kollege)",
+          "options": [
+            "Kollegem",
+            "Kollegens",
+            "Kollege",
+            "Kollegen"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "N-Deklination im Genitiv.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_05",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Das Auto von meines Bruders ist neu.",
+            "Das Auto meines Bruders ist neu.",
+            "Das Auto meinem Bruder ist neu.",
+            "Das Auto mein Bruders ist neu."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Genitivattribut nach dem Nomen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_06",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welche Struktur ist ein Genitivattribut?",
+          "options": [
+            "das Haus meiner Eltern",
+            "das Haus in der Stadt",
+            "das Haus, das alt ist",
+            "das alte Haus"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Nomen im Genitiv nach dem Bezugswort.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_07",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Tasche ___ Frau liegt im Flur.",
+          "options": [
+            "der",
+            "dem",
+            "den",
+            "die"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Genitiv Femininum: der.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_08",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Er ist der Sohn von dem Chef“?",
+          "options": [
+            "Er ist der Sohn des Chefs.",
+            "Er ist der Sohn des Chef.",
+            "Er ist der Sohn dem Chefs.",
+            "Er ist der Sohn den Chefs."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Genitiv Maskulinum mit -s.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_09",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Das Ende ___ Jahres ist nah.",
+          "options": [
+            "der",
+            "den",
+            "dem",
+            "des"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Genitiv Neutrum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_10",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Herr Weber, unserem Berater, kommt morgen.",
+            "Herr Weber, unser Beraters, kommt morgen.",
+            "Herr Weber, unser Berater, kommt morgen.",
+            "Herr Weber, unseren Berater, kommt morgen."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Apposition im Nominativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_11",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Ich kenne Herrn Weber, unseres Beraters.",
+            "Ich kenne Herrn Weber, unserem Berater.",
+            "Ich kenne Herrn Weber, unseren Berater.",
+            "Ich kenne Herrn Weber, unser Berater."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Apposition im Akkusativ.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_apposition-genitivattribut_12",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wie heißt „unser Berater“ in: „Herr Weber, unser Berater, kommt“?",
+          "options": [
+            "Subjekt",
+            "Objekt",
+            "Adverbial",
+            "Apposition"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Nachgestellte Erläuterung im selben Kasus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "satzadverbien",
+      "titleDe": "Satzadverbien und Einstellungsadverbien",
+      "pillar": "RHETORIK",
+      "level": "C1",
+      "explanationDe": "Satzadverbien (leider, hoffentlich, vermutlich, immerhin, ohnehin, übrigens, jedenfalls, stattdessen) kommentieren den ganzen Satz. Sie stehen im Vorfeld (dann folgt das Verb) oder im Mittelfeld.",
+      "examplesDe": [
+        "Leider hat der Zug Verspätung.",
+        "Immerhin hat es nicht geregnet.",
+        "Hoffentlich kommt er pünktlich."
+      ],
+      "items": [
+        {
+          "id": "gr_satzadverbien_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Der Zug hat ___ Verspätung. Das ist ärgerlich.",
+          "options": [
+            "hoffentlich",
+            "immerhin",
+            "übrigens",
+            "leider"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Leider drückt Bedauern aus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_02",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Das Wetter war schlecht. ___ hat es nicht geregnet.",
+          "options": [
+            "Immerhin",
+            "Übrigens",
+            "Leider",
+            "Folglich"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Immerhin nennt einen Lichtblick.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_03",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Wir müssen ___ morgen früh aufstehen, also bleiben wir nicht lange.",
+          "options": [
+            "ohnehin",
+            "hoffentlich",
+            "übrigens",
+            "leider"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Ohnehin: sowieso.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_04",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er kommt ___ nicht mehr.",
+          "options": [
+            "wohl",
+            "doch",
+            "mal",
+            "gar"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Wohl drückt Vermutung aus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_05",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "___ habe ich Ihre Mail erhalten.",
+          "options": [
+            "Immerhin",
+            "Übrigens",
+            "Ohnehin",
+            "Jedenfalls"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Übrigens leitet eine Nebenbemerkung ein.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_06",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Was drückt „hoffentlich“ aus?",
+          "options": [
+            "Zweifel",
+            "Gewissheit",
+            "Wunsch des Sprechers",
+            "Ablehnung"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Hoffentlich nennt einen Wunsch.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_07",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Was drückt „vermutlich“ aus?",
+          "options": [
+            "Wunsch",
+            "Gewissheit",
+            "Warnung",
+            "Annahme"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Vermutlich ist eine Annahme.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_08",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Ich weiß nicht, ob er kommt. ___ sage ich ihm Bescheid.",
+          "options": [
+            "Immerhin",
+            "Übrigens",
+            "Ohnehin",
+            "Jedenfalls"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Jedenfalls nennt, was unabhängig davon gilt.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_09",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er hat nicht angerufen. ___ hat er mir eine Mail geschrieben.",
+          "options": [
+            "Deshalb",
+            "Folglich",
+            "Hoffentlich",
+            "Stattdessen"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Stattdessen nennt die Alternative.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_10",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Hoffentlich pünktlich kommt er.",
+            "Hoffentlich kommt pünktlich er.",
+            "Hoffentlich kommt er pünktlich.",
+            "Hoffentlich er kommt pünktlich."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Nach dem Satzadverb im Vorfeld folgt das Verb.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_11",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Welches Wort drückt Bedauern aus?",
+          "options": [
+            "bestimmt",
+            "vielleicht",
+            "hoffentlich",
+            "leider"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Leider.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_satzadverbien_12",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Es ist schade, dass er nicht kommt“?",
+          "options": [
+            "Er kommt immerhin nicht.",
+            "Er kommt ohnehin nicht.",
+            "Er kommt leider nicht.",
+            "Er kommt hoffentlich nicht."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Leider drückt Bedauern aus.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "genus-plural-homonyme",
+      "titleDe": "Genus, Plural und Wörter mit zwei Bedeutungen",
+      "pillar": "NOMEN_VERB",
+      "level": "C1",
+      "explanationDe": "Manche Nomen haben je nach Genus oder Plural eine andere Bedeutung: der See / die See, das Steuer / die Steuer, der Band / das Band, die Leiter / der Leiter, Worte / Wörter. Lernwörter mit lateinischer oder griechischer Endung bilden besondere Plurale (Museen, Praktika, Themen).",
+      "examplesDe": [
+        "Im Park stehen mehrere Bänke.",
+        "Die Museen sind heute geschlossen.",
+        "Er sagte nur wenige Worte."
+      ],
+      "items": [
+        {
+          "id": "gr_genus-plural-homonyme_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ Datum steht oben auf dem Brief.",
+          "options": [
+            "Die",
+            "Den",
+            "Das",
+            "Der"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Das Datum, Plural: die Daten.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_02",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welche Pluralform von „das Thema“ ist gebräuchlich?",
+          "options": [
+            "Themer",
+            "Themata",
+            "Themen",
+            "Themas"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Standardplural: Themen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_03",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Alle ___ der Stadt sind heute geschlossen (Museum).",
+          "options": [
+            "Musea",
+            "Museen",
+            "Museumen",
+            "Museums"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Plural: Museen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_04",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Er hat zwei ___ gemacht (Praktikum).",
+          "options": [
+            "Praktikumen",
+            "Praktiken",
+            "Praktika",
+            "Praktikums"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Plural: Praktika.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_05",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was bedeutet „der Gehalt“?",
+          "options": [
+            "der Ruf",
+            "der Anteil eines Stoffes",
+            "ein Gebäude",
+            "der Lohn"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Der Gehalt = Anteil; das Gehalt = Lohn.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_06",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Was bedeutet „die Leiter“?",
+          "options": [
+            "die Führung",
+            "der Chef",
+            "der Weg",
+            "ein Steiggerät"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Der Leiter ist der Chef.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_07",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Was bedeutet „die See“?",
+          "options": [
+            "der Teich",
+            "das Meer",
+            "der Binnensee",
+            "der Fluss"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Der See ist ein Binnengewässer.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_08",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Was bedeutet „der Band“?",
+          "options": [
+            "ein Stoffstreifen",
+            "eine Musikgruppe",
+            "ein Stahlband",
+            "ein Buch eines mehrteiligen Werks"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Das Band: Streifen; die Band: Musikgruppe.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_09",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Was bedeutet „das Steuer“?",
+          "options": [
+            "der Zoll",
+            "das Gehalt",
+            "das Lenkrad",
+            "die Abgabe an den Staat"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Die Steuer ist die Abgabe.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_10",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Im Park stehen mehrere ___. (Sitzgelegenheiten)",
+          "options": [
+            "Banken",
+            "Banke",
+            "Bänke",
+            "Bänken"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Plural von Bank (Sitzmöbel): Bänke.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_11",
+          "type": "MC",
+          "difficulty": 4,
+          "promptDe": "Welche Form passt: „Er sagte nur wenige ___“ (ein zusammenhängender Satz)?",
+          "options": [
+            "Worte",
+            "Wörter",
+            "Wörte",
+            "Worten"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Worte: zusammenhängende Äußerungen; Wörter: einzelne Wörter.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_genus-plural-homonyme_12",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welche Form passt: „Das Wörterbuch enthält 50 000 ___“?",
+          "options": [
+            "Wörtern",
+            "Wortes",
+            "Worte",
+            "Wörter"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Einzelne Wörter: Wörter.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "kommaregeln",
+      "titleDe": "Kommaregeln",
+      "pillar": "RHETORIK",
+      "level": "C1",
+      "explanationDe": "Kommas trennen Haupt- und Nebensätze, Aufzählungen ohne und/oder und eingeschobene Relativsätze, Appositionen und Datumsangaben im Satz. Vor und/oder steht kein Komma bei Aufzählungen. Vor aber, doch, sondern steht ein Komma.",
+      "examplesDe": [
+        "Er sagte, dass er kommt.",
+        "Das Buch, das ich gelesen habe, war spannend.",
+        "Sie kaufte Brot, Milch und Eier."
+      ],
+      "items": [
+        {
+          "id": "gr_kommaregeln_01",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er sagte dass er kommt.",
+            "Er sagte, dass, er kommt.",
+            "Er sagte, dass er kommt.",
+            "Er sagte dass, er kommt."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Vor dass steht ein Komma.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_02",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Das Buch das ich gelesen habe war spannend.",
+            "Das Buch das ich gelesen habe, war spannend.",
+            "Das Buch, das ich gelesen habe war spannend.",
+            "Das Buch, das ich gelesen habe, war spannend."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Relativsatz in Kommas.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_03",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er ist, reich aber unglücklich.",
+            "Er ist reich, aber unglücklich.",
+            "Er ist reich aber unglücklich.",
+            "Er ist reich aber, unglücklich."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Komma vor aber.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_04",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Sie kaufte Brot Milch und Eier.",
+            "Sie kaufte Brot, Milch, und Eier.",
+            "Sie kaufte Brot, Milch und Eier.",
+            "Sie kaufte, Brot, Milch und Eier."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Kein Komma vor und.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_05",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Nachdem, er gegangen war, räumten wir auf.",
+            "Nachdem er gegangen war, räumten wir auf.",
+            "Nachdem er gegangen war räumten wir auf.",
+            "Nachdem er gegangen war, räumten, wir auf."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Komma nach dem Nebensatz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_06",
+          "type": "MC",
+          "difficulty": 2,
+          "promptDe": "Vor welcher Konjunktion steht in Aufzählungen kein Komma?",
+          "options": [
+            "aber",
+            "sondern",
+            "doch",
+            "und"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Vor und steht in Aufzählungen kein Komma.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_07",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wo steht das Komma bei einem eingeschobenen Nebensatz?",
+          "options": [
+            "nur danach",
+            "nirgends",
+            "nur davor",
+            "davor und danach"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Eingeschoben: Komma auf beiden Seiten.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_08",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Der Chef, der gerade angekommen war begrüßte alle.",
+            "Der Chef der gerade, angekommen war begrüßte alle.",
+            "Der Chef der gerade angekommen war, begrüßte alle.",
+            "Der Chef, der gerade angekommen war, begrüßte alle."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Beide Kommas des Relativsatzes.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_09",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Am Montag dem 5. Mai, beginnt der Kurs.",
+            "Am Montag, dem 5. Mai beginnt der Kurs.",
+            "Am Montag dem 5. Mai beginnt der Kurs.",
+            "Am Montag, dem 5. Mai, beginnt der Kurs."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Nachgestellte Datumsangabe in Kommas.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_10",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Obwohl, es spät war, arbeitete sie weiter.",
+            "Obwohl es spät war, arbeitete sie weiter.",
+            "Obwohl es spät war arbeitete sie weiter.",
+            "Obwohl es spät war, arbeitete, sie weiter."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Komma nach dem Nebensatz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_11",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er fragte ob, wir Zeit haben.",
+            "Er fragte, ob, wir Zeit haben.",
+            "Er fragte ob wir Zeit haben.",
+            "Er fragte, ob wir Zeit haben."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Komma vor ob.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_kommaregeln_12",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Sie lachte, weil, er so komisch war.",
+            "Sie lachte weil er so komisch war.",
+            "Sie lachte, weil er so komisch war.",
+            "Sie lachte weil, er so komisch war."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Komma vor weil.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "n-deklination",
+      "titleDe": "N-Deklination",
+      "pillar": "NOMEN_VERB",
+      "level": "C1",
+      "explanationDe": "Schwache Maskulina (Kollege, Student, Präsident, Kunde, Junge, Mensch, Herr, Bauer) haben in allen Kasus außer Nominativ Singular die Endung -(e)n. Besonders: der Name, des Namens.",
+      "examplesDe": [
+        "Wir haben mit dem Kollegen gesprochen.",
+        "Die Idee des Studenten überzeugte.",
+        "Die Bedeutung des Namens ist unklar."
+      ],
+      "items": [
+        {
+          "id": "gr_n-deklination_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Wir haben mit dem ___ gesprochen. (Kollege)",
+          "options": [
+            "Kollegem",
+            "Kollegens",
+            "Kollegen",
+            "Kollege"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Dativ: -n.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_02",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Die Idee des ___ überzeugte. (Student)",
+          "options": [
+            "Studentes",
+            "Student",
+            "Studenten",
+            "Studentens"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Genitiv: -en.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_03",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie kennt den ___. (Präsident)",
+          "options": [
+            "Präsidenter",
+            "Präsident",
+            "Präsidentes",
+            "Präsidenten"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Akkusativ: -en.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_04",
+          "type": "LUECKE",
+          "difficulty": 4,
+          "promptDe": "Die Bedeutung des ___ ist unklar. (Name)",
+          "options": [
+            "Names",
+            "Namenes",
+            "Namens",
+            "Namen"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Der Name: Genitiv des Namens.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_05",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie fragt den ___. (Experte)",
+          "options": [
+            "Experte",
+            "Expertes",
+            "Experten",
+            "Experter"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Akkusativ: -n.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_06",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welches Nomen folgt der n-Deklination?",
+          "options": [
+            "der Tisch",
+            "der Raum",
+            "der Junge",
+            "der Lehrer"
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Junge: den Jungen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_07",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Welches Nomen folgt der n-Deklination?",
+          "options": [
+            "der Vater",
+            "der Mensch",
+            "der Stuhl",
+            "der Wagen"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Mensch: den Menschen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_08",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Ich habe den Junge gesehen.",
+            "Ich habe dem Jungen gesehen.",
+            "Ich habe den Jungens gesehen.",
+            "Ich habe den Jungen gesehen."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Akkusativ: den Jungen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_09",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 2,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Er hilft dem Kundens.",
+            "Er hilft den Kunden.",
+            "Er hilft dem Kunden.",
+            "Er hilft dem Kunde."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Dativ: dem Kunden.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_10",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Der Hof des Bauern liegt am Fluss.",
+            "Der Hof des Bauers liegt am Fluss.",
+            "Der Hof dem Bauern liegt am Fluss.",
+            "Der Hof des Bauer liegt am Fluss."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Genitiv: des Bauern.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_11",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Ich gratuliere dem ___ zum Erfolg. (Kandidat)",
+          "options": [
+            "Kandidaten",
+            "Kandidatens",
+            "Kandidat",
+            "Kandidates"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Dativ: -en.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_n-deklination_12",
+          "type": "LUECKE",
+          "difficulty": 3,
+          "promptDe": "Der Mut des ___ ist groß. (Held)",
+          "options": [
+            "Helden",
+            "Held",
+            "Heldens",
+            "Heldes"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Genitiv: -en.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
+    },
+    {
+      "id": "pronominaladverbien",
+      "titleDe": "Pronominaladverbien: darauf, worauf, damit",
+      "pillar": "SATZGEFUEGE",
+      "level": "C1",
+      "explanationDe": "Pronominaladverbien (da(r)- + Präposition: darauf, daran; wo(r)- + Präposition: worauf, womit) ersetzen Präposition + Sache oder Sachverhalt. Bei Personen steht die Präposition mit Pronomen (auf wen, mit wem). Mit einem Nebensatz verweist das Pronominaladverb oft voraus: Ich warte darauf, dass er antwortet.",
+      "examplesDe": [
+        "Worauf wartest du? Auf den Bus.",
+        "Ich freue mich darauf, dich zu sehen.",
+        "Es kommt darauf an, ob wir genug Zeit haben."
+      ],
+      "items": [
+        {
+          "id": "gr_pronominaladverbien_01",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ wartest du? Auf den Bus.",
+          "options": [
+            "Wofür",
+            "Womit",
+            "Wovon",
+            "Worauf"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Warten auf: worauf.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_02",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Er denkt oft ___, im Ausland zu arbeiten.",
+          "options": [
+            "davon",
+            "dafür",
+            "darauf",
+            "daran"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Denken an: daran.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_03",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Ich ärgere mich ___, dass er nie anruft.",
+          "options": [
+            "darüber",
+            "dagegen",
+            "darauf",
+            "darum"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Sich ärgern über: darüber.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_04",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "Sie besteht ___, dass wir pünktlich sind.",
+          "options": [
+            "darauf",
+            "daran",
+            "darüber",
+            "davon"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Bestehen auf: darauf.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_05",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ hängt das Ergebnis ab? Von der Stichprobe.",
+          "options": [
+            "Wovon",
+            "Worauf",
+            "Woran",
+            "Womit"
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Abhängen von: wovon.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_06",
+          "type": "LUECKE",
+          "difficulty": 2,
+          "promptDe": "___ beschäftigst du dich gerade?",
+          "options": [
+            "Wozu",
+            "Mit wem",
+            "Wofür",
+            "Womit"
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Sich beschäftigen mit: womit.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_07",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Ich freue mich darauf, dich zu sehen.",
+            "Ich freue mich davon, dich zu sehen.",
+            "Ich freue mich dafür, dich zu sehen.",
+            "Ich freue mich auf, dich zu sehen."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Sich freuen auf: darauf.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_08",
+          "type": "FEHLERKORREKTUR",
+          "difficulty": 3,
+          "promptDe": "Welcher Satz ist korrekt?",
+          "options": [
+            "Es kommt darauf an, ob wir genug Zeit haben.",
+            "Es kommt daran an, ob wir genug Zeit haben.",
+            "Es kommt davon an, ob wir genug Zeit haben.",
+            "Es kommt darum an, ob wir genug Zeit haben."
+          ],
+          "correctIndex": 0,
+          "explanationDe": "Ankommen auf: darauf.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_09",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wofür verwendet man Pronominaladverbien wie darauf und womit?",
+          "options": [
+            "Für Personen.",
+            "Nur mit Akkusativ.",
+            "Nur im Plural.",
+            "Für Sachen und Sachverhalte."
+          ],
+          "correctIndex": 3,
+          "explanationDe": "Bei Personen steht Präposition + Pronomen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_10",
+          "type": "MC",
+          "difficulty": 3,
+          "promptDe": "Wie fragt man nach einer Person: „Ich warte auf meinen Chef“?",
+          "options": [
+            "Worauf wartest du?",
+            "Auf wen wartest du?",
+            "Womit wartest du?",
+            "Wofür wartest du?"
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Personen: Präposition + wen.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_11",
+          "type": "TRANSFORMATION",
+          "difficulty": 3,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Ich warte auf die Antwort“ (mit Nebensatz)?",
+          "options": [
+            "Ich warte dafür, dass er antwortet.",
+            "Ich warte auf, dass er antwortet.",
+            "Ich warte darauf, dass er antwortet.",
+            "Ich warte darauf, er antwortet."
+          ],
+          "correctIndex": 2,
+          "explanationDe": "Darauf verweist auf den dass-Satz.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        },
+        {
+          "id": "gr_pronominaladverbien_12",
+          "type": "TRANSFORMATION",
+          "difficulty": 4,
+          "promptDe": "Welche Variante sagt dasselbe wie: „Sie hat sich um die Organisation gekümmert“ (mit Nebensatz)?",
+          "options": [
+            "Sie hat sich um gekümmert, dass alles klappt.",
+            "Sie hat sich darum gekümmert, dass alles klappt.",
+            "Sie hat sich darum gekümmert, alles klappt.",
+            "Sie hat sich darauf gekümmert, dass alles klappt."
+          ],
+          "correctIndex": 1,
+          "explanationDe": "Sich kümmern um: darum.",
+          "provenance": "KI-generiert, pending human German review",
+          "licence": "self-authored, CC0"
+        }
+      ]
     }
   ]
 }
