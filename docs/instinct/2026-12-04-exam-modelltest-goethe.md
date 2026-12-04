@@ -18,3 +18,4 @@
 - 14:19: KI-Training drill options are ExamOptionTile (was ghost rows with plain check marks and red text), explanation in an info row. UNCOMPILED at app level until CI.
 - 14:30: Goethe hub and list are big icon rows; Goethe Schreiben 1 is now choose task, choose topic, briefing, write (ring, task and checklist folds). Prüfungstraining passage folds away after the first answer (Text anzeigen button). Schreibaufgaben info row moved into the scroll so the next button is never hidden. UNCOMPILED at app level until CI.
 - 14:31: ExamTrainingShotTest also renders the Lesen task after the first answer (passage folded).
+- 14:33: Stronger visual language per Andrew: SkillAccent colours (Hören teal, Schreiben violet, Lesen green, Sprechen rose, no gold/amber/orange), ExamHero gradient header with canvas shapes, AccentButton, AccentDisc, gradient progress and ring. Applied to Hören üben and Schreibaufgaben. ui-components compiles locally; app module UNCOMPILED until CI.
