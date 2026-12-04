@@ -1,3 +1,2 @@
-# Content: Aussprache prototype, 11 items (4 Dec 2026, Instinct)
-
-Data only, not wired. Focus on ö. Each item has IPA from Wiktionary, Commons audio (mp3 under assets/aussprache/mp3), licence and author. Audio: per Spracherkennung geprüft (11 of 11), nicht von Menschen angehört. 89 more items are selected, audio still downloading.
+# 2026-12-04 Instinct: Aussprache 21 items
+- 20 oe/oe-words + 1 Fremdwort, IPA, per-file licence and author, Spracherkennung 21/21 [nicht von Menschen angehoert]. Data only, no wiring. No CI run.
