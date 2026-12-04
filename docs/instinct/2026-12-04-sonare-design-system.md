@@ -61,3 +61,5 @@ Worker 2 v4 (4 Dec 2026, Instinct, UNCOMPILED app code): Heute below-cover block
 Worker 1 batch 3 (4 Dec 2026, Instinct, UNCOMPILED): SpeakHomeScreen replaced (white pill primary, glass secondary).
 
 Compile fixes 3 (4 Dec 2026, Instinct, UNCOMPILED): SpeakHome keeps the onOpenBundestag entry from main, Coach menu uses tagPrefix, SkillRoute picker rows pass the skill accent.
+
+Worker 2 v6 delta applied (4 Dec 2026, Instinct, UNCOMPILED app code): EditorialStoryCard kicker, StreakCalendarCard and ProficiencyTrendCard glass panels.

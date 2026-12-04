@@ -101,7 +101,7 @@ fun StreakCalendarCard(
     }
     val activeCount = activeLast7.count { it }
 
-    DsCard {
+    com.example.ui.ds.GlassPanel {
         DsSectionHeader(title = "Dein Rhythmus")
         Row(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
@@ -116,10 +116,10 @@ fun StreakCalendarCard(
                 }
                 Box(
                     modifier = Modifier
-                        .size(10.dp)
-                        .clip(RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
-                        .background(if (active) accent else androidx.compose.ui.graphics.Color.Transparent)
-                        .border(1.dp, borderColor, RoundedCornerShape(palette.visualStyle.tinyRadiusDp.dp))
+                        .size(if (isToday) 18.dp else 14.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(if (active) accent else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f))
+                        .border(if (isToday) 2.dp else 0.dp, borderColor, androidx.compose.foundation.shape.CircleShape)
                 )
             }
             Text(
@@ -170,7 +170,7 @@ fun ProficiencyTrendCard(
         }
     }
 
-    DsCard {
+    com.example.ui.ds.GlassPanel {
         DsSectionHeader(
             title = "Dein Fortschritt",
             trailing = {
@@ -211,7 +211,7 @@ fun ProficiencyTrendCard(
                                 .height(88.dp)
                                 // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                 .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
-                                .background(palette.cardSurface),
+                                .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f)),
                             contentAlignment = Alignment.BottomCenter
                         ) {
                             if (week.average != null) {
