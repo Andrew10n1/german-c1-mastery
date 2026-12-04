@@ -44,7 +44,7 @@ class ExamTrainingShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("exam_task_${first.id}").performClick(); settle()
         compose.onNodeWithTag("exam_passage").assertIsDisplayed()
         shot("exam_training_task_lesen")
-        scrollTo("exam_q0_o0"); compose.onNodeWithTag("exam_q0_o0").performClick(); settle()
+        scrollTo("exam_q0_o0"); compose.onNodeWithTag("exam_q0_o0").performClick(); settle(); shot("exam_training_task_lesen_answered")
         scrollTo("exam_check"); compose.onNodeWithTag("exam_check").performClick(); settle()
         scrollTo("exam_result"); compose.onNodeWithTag("exam_result").assertIsDisplayed()
         compose.onNodeWithTag("exam_expl_0").assertExists()
