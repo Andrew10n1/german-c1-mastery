@@ -1,0 +1,242 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.curriculum.ExamTask
+import com.example.data.curriculum.ExamTaskBankLoader
+import com.example.data.curriculum.ExamTaskFormat
+import com.example.data.curriculum.ExamTaskScoring
+import com.example.data.curriculum.ExamTaskSkill
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
+import com.example.ui.ds.PaletteB
+import com.example.ui.ds.daylightSerif
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/**
+ * Lesen and Hören Prüfungstraining (4 Dec 2026, Instinct): pick a task, answer it, check it, read
+ * why each answer is right or wrong. Training simulation, not exam material (the banks say so).
+ * Hören transcripts are spoken by [onSpeak] (the app's KI-Stimme); with no [onSpeak] the transcript
+ * is shown after the check instead. Nothing is saved. PaletteB only, du-form, flat.
+ */
+@Composable
+fun ExamTrainingScreen(
+    onBack: () -> Unit,
+    onSpeak: ((transcript: String, taskId: String) -> Unit)? = null,
+    lesenTasks: List<ExamTask>? = null,
+    hoerenTasks: List<ExamTask>? = null,
+    initialSkill: ExamTaskSkill = ExamTaskSkill.LESEN,
+    initialTaskId: String? = null,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val lesen by produceState(lesenTasks ?: emptyList(), lesenTasks) {
+        if (lesenTasks == null) value = withContext(Dispatchers.IO) { ExamTaskBankLoader.loadLesen(context) }
+    }
+    val hoeren by produceState(hoerenTasks ?: emptyList(), hoerenTasks) {
+        if (hoerenTasks == null) value = withContext(Dispatchers.IO) { ExamTaskBankLoader.loadHoeren(context) }
+    }
+    var skill by remember { mutableStateOf(initialSkill) }
+    var openId by remember { mutableStateOf(initialTaskId) }
+    val tasks = if (skill == ExamTaskSkill.LESEN) lesen else hoeren
+    val open = openId?.let { id -> (lesen + hoeren).firstOrNull { it.id == id } }
+
+    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("exam_training")) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
+            if (open == null) {
+                Text("Prüfungstraining", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Übungen im Format von Goethe C1. Eigens verfasste Texte, keine Original-Prüfung.",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
+                )
+                Spacer(Modifier.height(20.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SkillChip("Lesen", skill == ExamTaskSkill.LESEN, "exam_skill_lesen") { skill = ExamTaskSkill.LESEN }
+                    SkillChip("Hören", skill == ExamTaskSkill.HOEREN, "exam_skill_hoeren") { skill = ExamTaskSkill.HOEREN }
+                }
+                Spacer(Modifier.height(18.dp))
+                if (tasks.isEmpty()) {
+                    Text("Gerade sind keine Aufgaben geladen.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("exam_empty"))
+                }
+                tasks.sortedWith(compareBy({ it.teil }, { it.id })).forEach { t ->
+                    TaskRow(t) { openId = t.id }
+                    Spacer(Modifier.height(10.dp))
+                }
+                Spacer(Modifier.height(14.dp))
+                DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "exam_back")
+            } else {
+                ExamTaskPlayer(open, onSpeak, onClose = { openId = null })
+            }
+        }
+    }
+}
+
+@Composable
+private fun TaskRow(t: ExamTask, onClick: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface)
+            .clickable(onClick = onClick).semantics { role = Role.Button }
+            .padding(horizontal = 16.dp, vertical = 14.dp).testTag("exam_task_${t.id}")
+    ) {
+        Text(t.titleDe, style = daylightSerif(19.sp), color = PaletteB.TextPrimary)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Teil ${t.teil} · ${ExamTaskScoring.formatLabelDe(t.format)} · ${t.questions.size} ${if (t.questions.size == 1) "Aufgabe" else "Aufgaben"}",
+            style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f)
+        )
+    }
+}
+
+@Composable
+private fun SkillChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    Box(
+        Modifier.clip(RoundedCornerShape(20.dp))
+            .background(if (selected) PaletteB.ElevatedSurface else PaletteB.CardSurface)
+            .border(1.dp, if (selected) PaletteB.AccentVioletLight else PaletteB.BorderStroke, RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick).semantics { role = Role.Tab }
+            .padding(horizontal = 18.dp, vertical = 10.dp).testTag(tag)
+    ) {
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (selected) PaletteB.AccentVioletLight else PaletteB.TextPrimary)
+    }
+}
+
+@Composable
+private fun ExamTaskPlayer(task: ExamTask, onSpeak: ((String, String) -> Unit)?, onClose: () -> Unit) {
+    val answers = remember(task.id) { mutableStateMapOf<String, Int>() }
+    var checked by remember(task.id) { mutableStateOf(false) }
+    val result = if (checked) ExamTaskScoring.score(task, answers.toMap()) else null
+
+    Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+    Spacer(Modifier.height(8.dp))
+    Text(task.titleDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
+    Spacer(Modifier.height(8.dp))
+    Text(task.instructionDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
+    Spacer(Modifier.height(16.dp))
+
+    task.passageDe?.let {
+        Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 23.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_passage"))
+        Spacer(Modifier.height(18.dp))
+    }
+    task.transcriptDe?.let { script ->
+        if (onSpeak != null) {
+            DsButton("Anhören oder pausieren", { onSpeak(script, task.id) }, tone = DsButtonTone.Secondary, tag = "exam_play")
+            Spacer(Modifier.height(6.dp))
+            Text("KI-Stimme, braucht Internet. Du kannst den Text beliebig oft anhören.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f))
+        } else if (!checked) {
+            Text("Die Sprachausgabe ist gerade nicht verfügbar. Den Text siehst du nach dem Prüfen.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("exam_no_tts"))
+        }
+        Spacer(Modifier.height(18.dp))
+    }
+
+    task.questions.forEachIndexed { qi, q ->
+        val outcome = result?.outcomes?.getOrNull(qi)
+        Text("${qi + 1}. ${q.stemDe}", style = daylightSerif(19.sp), color = PaletteB.TextPrimary)
+        Spacer(Modifier.height(10.dp))
+        q.options.forEachIndexed { oi, text ->
+            val chosen = answers[q.id] == oi
+            val isRight = checked && oi == q.correctIndex
+            val isWrongPick = checked && chosen && oi != q.correctIndex
+            OptionRow(
+                text = (if (task.format == ExamTaskFormat.SATZERGAENZUNG || task.format == ExamTaskFormat.ZUORDNUNG) "${'A' + oi}  " else "") + text,
+                selected = chosen, right = isRight, wrongPick = isWrongPick, enabled = !checked,
+                tag = "exam_q${qi}_o$oi"
+            ) { answers[q.id] = oi }
+            Spacer(Modifier.height(8.dp))
+        }
+        if (outcome != null) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                (if (outcome.correct) "Richtig. " else if (outcome.chosenIndex == null) "Nicht beantwortet. " else "Nicht ganz. ") + q.explanationDe,
+                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp),
+                color = PaletteB.TextSecondary.copy(alpha = 0.9f), modifier = Modifier.testTag("exam_expl_$qi")
+            )
+        }
+        Spacer(Modifier.height(18.dp))
+    }
+
+    if (result == null) {
+        DsButton("Prüfen", { checked = true }, tag = "exam_check")
+        if (answers.size < task.questions.size) {
+            Text("Noch ${task.questions.size - answers.size} offen. Unbeantwortete zählen als falsch.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f), modifier = Modifier.padding(top = 8.dp))
+        }
+    } else {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("exam_result")) {
+            Text("${result.correctCount} von ${result.total} richtig", style = daylightSerif(24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_score"))
+            Spacer(Modifier.height(4.dp))
+            Text(
+                if (result.allCorrect) "Alles richtig. Weiter so." else "Lies die Erklärungen und probier die Aufgabe noch einmal.",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.85f)
+            )
+        }
+        task.transcriptDe?.let {
+            Spacer(Modifier.height(14.dp))
+            Text("Text zum Nachlesen", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+            Spacer(Modifier.height(6.dp))
+            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_transcript"))
+        }
+        Spacer(Modifier.height(16.dp))
+        DsButton("Nochmal versuchen", { answers.clear(); checked = false }, tone = DsButtonTone.Secondary, tag = "exam_retry")
+        Spacer(Modifier.height(8.dp))
+        DsButton("Zur Liste", onClose, tone = DsButtonTone.Text, tag = "exam_close")
+    }
+    if (result == null) {
+        Spacer(Modifier.height(8.dp))
+        DsButton("Zur Liste", onClose, tone = DsButtonTone.Text, tag = "exam_close")
+    }
+}
+
+@Composable
+private fun OptionRow(text: String, selected: Boolean, right: Boolean, wrongPick: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    val border = when {
+        right -> PaletteB.AccentVioletLight
+        wrongPick -> PaletteB.TextSecondary.copy(alpha = 0.45f)
+        selected -> PaletteB.AccentBlue
+        else -> PaletteB.BorderStroke
+    }
+    val mark = when { right -> "Richtig: "; wrongPick -> "Deine Wahl: "; else -> "" }
+    Row(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(if (selected || right) PaletteB.ElevatedSurface else PaletteB.CardSurface)
+            .border(1.dp, border, shape)
+            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
+            .semantics { role = Role.Button }
+            .padding(horizontal = 16.dp, vertical = 13.dp).testTag(tag)
+    ) {
+        Text(mark + text, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = if (right) PaletteB.AccentVioletLight else PaletteB.TextPrimary)
+    }
+}

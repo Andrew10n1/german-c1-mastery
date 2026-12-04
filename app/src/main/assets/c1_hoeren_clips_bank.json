@@ -313,22 +313,22 @@
      "id": "hoeren_t2_mc_02_q1",
      "stemDe": "Warum heizen sich Städte stärker auf?",
      "options": [
+      "Weil es dort weniger regnet.",
       "Weil dort mehr Menschen leben.",
       "Weil Asphalt und Beton Wärme speichern.",
-      "Weil es dort weniger regnet.",
       "Weil Bäume Wärme abgeben."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanationDe": "Genannt wird die Wärmespeicherung von Asphalt und Beton."
     },
     {
      "id": "hoeren_t2_mc_02_q2",
      "stemDe": "Was bewertet die Referentin als weniger wirksam?",
      "options": [
-      "Bäume.",
+      "Eine frühe Planung.",
       "Helle Dächer.",
       "Sprühnebel auf Plätzen.",
-      "Eine frühe Planung."
+      "Bäume."
      ],
      "correctIndex": 2,
      "explanationDe": "Sprühnebel kühlt nur punktuell."
@@ -339,8 +339,8 @@
      "options": [
       "Bäume brauchen Jahre, bis sie Schatten spenden.",
       "Helle Dächer sind teuer.",
-      "Die Temperaturen steigen jedes Jahr um zehn Grad.",
-      "Das Umland wird zu heiß."
+      "Das Umland wird zu heiß.",
+      "Die Temperaturen steigen jedes Jahr um zehn Grad."
      ],
      "correctIndex": 0,
      "explanationDe": "Bäume wachsen langsam; darauf bezieht sich die Aussage."
@@ -373,24 +373,24 @@
      "id": "hoeren_t2_mc_03_q2",
      "stemDe": "Was hat die Sprecherin später getan?",
      "options": [
-      "Sie hat aufgehört nachzufragen und stattdessen beobachtet.",
-      "Sie hat die Abteilung gewechselt.",
       "Sie hat Kritik vermieden.",
-      "Sie hat eine Schulung besucht."
+      "Sie hat die Abteilung gewechselt.",
+      "Sie hat eine Schulung besucht.",
+      "Sie hat aufgehört nachzufragen und stattdessen beobachtet."
      ],
-     "correctIndex": 0,
+     "correctIndex": 3,
      "explanationDe": "Am Anfang fragte sie viel nach, später beobachtete sie und machte Notizen."
     },
     {
      "id": "hoeren_t2_mc_03_q3",
      "stemDe": "Was rät sie Neuen?",
      "options": [
-      "Möglichst schnell Kritik zu äußern.",
       "Sich eine Vertrauensperson zu suchen.",
+      "Möglichst schnell Kritik zu äußern.",
       "Alle Mails sofort zu beantworten.",
       "Nur fachlich zu arbeiten."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanationDe": "Sie rät zu einer Vertrauensperson für offene Fragen."
     }
    ]
@@ -409,10 +409,10 @@
      "id": "hoeren_t2_mc_04_q1",
      "stemDe": "Welches Problem gibt es bei Karton?",
      "options": [
-      "Er ist teurer als Kunststoff.",
+      "Er ist schwerer zu bedrucken.",
       "Er schützt empfindliche Waren schlechter.",
       "Er ist nicht recycelbar.",
-      "Er ist schwerer zu bedrucken."
+      "Er ist teurer als Kunststoff."
      ],
      "correctIndex": 1,
      "explanationDe": "Genannt wird der schlechtere Schutz und das höhere Gewicht."
@@ -422,21 +422,21 @@
      "stemDe": "Wie hoch ist der Anteil von Karton bei den Sendungen?",
      "options": [
       "Etwa zwanzig Prozent.",
-      "Die Hälfte.",
       "Achtzig Prozent.",
+      "Die Hälfte.",
       "Alle Sendungen."
      ],
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanationDe": "Achtzig Prozent der Sendungen."
     },
     {
      "id": "hoeren_t2_mc_04_q3",
      "stemDe": "Was ist noch offen?",
      "options": [
-      "Ob die Kunden Karton mögen.",
+      "Ob Karton teurer wird.",
       "Ob die Zusatzfolie tatsächlich Kunststoff spart.",
-      "Ob die Firma weiter wächst.",
-      "Ob Karton teurer wird."
+      "Ob die Kunden Karton mögen.",
+      "Ob die Firma weiter wächst."
      ],
      "correctIndex": 1,
      "explanationDe": "Der Sprecher sagt, die nächsten Monate würden es zeigen."
@@ -457,24 +457,24 @@
      "id": "hoeren_t2_mc_05_q1",
      "stemDe": "Was bedeutet verteiltes Lernen?",
      "options": [
-      "Alles an einem Tag zu lernen.",
       "Inhalte in wachsenden Abständen zu wiederholen.",
-      "Nur mit anderen zusammen zu lernen.",
-      "Jeden Tag ein neues Thema zu lernen."
+      "Jeden Tag ein neues Thema zu lernen.",
+      "Alles an einem Tag zu lernen.",
+      "Nur mit anderen zusammen zu lernen."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanationDe": "Die Wiederholung erfolgt am nächsten Tag, nach drei Tagen, nach einer Woche."
     },
     {
      "id": "hoeren_t2_mc_05_q2",
      "stemDe": "Warum wirkt das Verfahren besser?",
      "options": [
-      "Weil es weniger Zeit braucht.",
       "Weil die Anstrengung des Erinnerns den Lerneffekt verstärkt.",
       "Weil man weniger vergisst.",
+      "Weil es weniger Zeit braucht.",
       "Weil man mehr Pausen macht."
      ],
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanationDe": "Der Sprecher nennt die Anstrengung als Ursache des Effekts."
     }
    ]
@@ -493,12 +493,12 @@
      "id": "hoeren_t2_mc_06_q1",
      "stemDe": "Was ändert sich für die Beschäftigten?",
      "options": [
-      "Sie erfassen die Zeit täglich in einer App.",
       "Sie müssen weniger arbeiten.",
-      "Sie tragen die Stunden jetzt wöchentlich ein.",
-      "Die Überstunden entfallen."
+      "Die Überstunden entfallen.",
+      "Sie erfassen die Zeit täglich in einer App.",
+      "Sie tragen die Stunden jetzt wöchentlich ein."
      ],
-     "correctIndex": 0,
+     "correctIndex": 2,
      "explanationDe": "Künftig wird täglich in einer App erfasst."
     },
     {
@@ -506,8 +506,8 @@
      "stemDe": "Unter welcher Bedingung stimmte der Betriebsrat zu?",
      "options": [
       "Die Daten dienen nicht der Leistungskontrolle.",
-      "Die Schulung ist Pflicht.",
       "Es gibt mehr Urlaub.",
+      "Die Schulung ist Pflicht.",
       "Die App ist kostenlos."
      ],
      "correctIndex": 0,
@@ -517,10 +517,10 @@
      "id": "hoeren_t2_mc_06_q3",
      "stemDe": "Wie lange dauert die Übergangsfrist?",
      "options": [
-      "Zwei Wochen.",
-      "Vier Wochen.",
       "Einen Monat nach der Schulung.",
-      "Es gibt keine."
+      "Vier Wochen.",
+      "Es gibt keine.",
+      "Zwei Wochen."
      ],
      "correctIndex": 1,
      "explanationDe": "Vorgesehen sind vier Wochen."
@@ -554,11 +554,11 @@
      "stemDe": "Wie viel Lithium soll die neue Anlage zurückgewinnen?",
      "options": [
       "Etwa die Hälfte.",
-      "Rund neunzig Prozent.",
       "Ein Zehntel.",
-      "Alles."
+      "Alles.",
+      "Rund neunzig Prozent."
      ],
-     "correctIndex": 1,
+     "correctIndex": 3,
      "explanationDe": "Genannt werden rund neunzig Prozent."
     },
     {
@@ -566,11 +566,11 @@
      "stemDe": "Womit arbeitet die Anlage zunächst?",
      "options": [
       "Mit alten Elektroauto-Batterien.",
-      "Mit Produktionsabfällen.",
       "Mit importierten Zellen.",
+      "Mit Produktionsabfällen.",
       "Mit Haushaltsbatterien."
      ],
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanationDe": "Ein Großteil der Batterien kommt erst später zurück."
     }
    ]

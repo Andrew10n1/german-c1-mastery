@@ -987,6 +987,15 @@ fun GermanC1AppRoot(
                         }
                     }
 
+                    composable(ROUTE_EXAM_TRAINING) {
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
+                        com.example.ui.screens.ExamTrainingScreen(
+                            onBack = { audioController.stop(); popOrGoHome() },
+                            onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_$taskId") },
+                        )
+                    }
+
                     composable(ROUTE_DIKTAT) {
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val reference = remember(savedWords) {
