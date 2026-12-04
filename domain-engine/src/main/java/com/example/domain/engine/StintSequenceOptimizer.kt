@@ -83,6 +83,10 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage> = emptyList(),
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
+        // Vocab block (owner-approved, 4 Dec 2026, Instinct): known-vocab coverage
+        // 0..1 shrinks the LANGUAGE floor; share stays a config parameter.
+        vocabCoverage: Double = 0.0,
+        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE,
         declaredInterestTopics: Set<String> = emptySet(),
         // Coverage-targeted input (4 Dec 2026, Instinct; owner-approved teaching fix):
         // tokens the learner already knows (VocabCoverage.knownTokens over cards
@@ -1183,6 +1187,8 @@ object StintSequenceOptimizer {
             ordered = ordered,
             dailyGoalMinutes = effectiveGoalMinutes,
             effectiveGoalMinutes = effectiveGoalMinutes,
+            vocabCoverage = vocabCoverage,
+            vocabBlockShare = vocabBlockShare,
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
             orderedSrs = orderedSrs,
@@ -1276,7 +1282,9 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
         stintOffset: Int,
-        effectiveGoalMinutes: Int
+        effectiveGoalMinutes: Int,
+        vocabCoverage: Double = 0.0,
+        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
@@ -1363,6 +1371,8 @@ object StintSequenceOptimizer {
             weaknessEvidenceCounts = evidenceBySkill,
             recentPerformanceScores = recentBySkill,
             dueSrsRatio = dueRatio,
+            vocabCoverage = vocabCoverage,
+            vocabBlockShare = vocabBlockShare,
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 

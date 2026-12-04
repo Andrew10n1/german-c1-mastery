@@ -1100,6 +1100,12 @@ class DiagnosticController(
             ),
             weekdayFocusSkills = WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay),
             todayEpochDay = todayEpochDay,
+            // Vocab block (owner-approved, 4 Dec 2026, Instinct): coverage = share of
+            // the active vocabulary the learner has recalled at least once.
+            vocabCoverage = if (mergedVocab.isEmpty()) 0.0 else {
+                val recalled = srsStates.count { st -> st.repetitions >= 1 && mergedVocab.any { it.id == st.cardId } }
+                recalled.toDouble() / mergedVocab.size
+            },
             declaredInterestTopics = declaredInterestTopics,
             liveDiscoverPick = com.example.data.resource.LiveResourcePool.pick(
                 remediationPlan?.skill,
