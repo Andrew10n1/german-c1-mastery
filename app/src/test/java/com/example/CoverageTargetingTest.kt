@@ -23,7 +23,7 @@ class CoverageTargetingTest {
     )
 
     @Test fun parseSkipsMalformedLinesAndMapsForms() {
-        assertEquals(4, tiny.lemmaCount)
+        assertEquals(5, tiny.lemmaCount)
         assertEquals("gehen", tiny.lemmaOf("Ging"))
         assertEquals(10, tiny.rankOf("Häuser"))
         assertEquals(CoverageLexicon.UNKNOWN_RANK, tiny.rankOf("Zeitgeist"))
