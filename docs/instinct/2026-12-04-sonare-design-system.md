@@ -40,3 +40,5 @@ SkillRingsScene wired to Fortschritt coverage, Heute hierarchy, HaloScene on Pro
 
 ## Exam/practice scenes (4 Dec 2026, Instinct, from worker 1)
 SkillAccent.Pruefung, Pruefung/Kompass/Ki scenes; Placement, AiTraining, ExamSimulation, ExamMock moved onto the immersive system. ui-components compiled; app screens UNCOMPILED until CI.
+
+Compile fixes after CI (4 Dec 2026, Instinct): AiTraining back icon uses the ImageVector arrow, Profil halo scene uses fillMaxSize.

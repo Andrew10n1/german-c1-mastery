@@ -236,7 +236,7 @@ fun ProfileScreen(
             trailing = { StyleCrest(style = accentStyle) },
             photo = com.example.ui.ds.DaylightPlaces.heidelberg,
             photoFocusY = 0.55f,
-            scene = { HaloScene(Modifier.matchParentSize()) }
+            scene = { HaloScene(Modifier.fillMaxSize()) }
         )
 
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
