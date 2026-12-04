@@ -77,8 +77,9 @@ fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boo
             drawCircle(if (lit) acc.glow else Color.White.copy(alpha = 0.25f), radius = (if (lit) 7f else 5f) * density * pulse, center = p)
         }
         // sun disc, half set into the horizon (hidden on compact screens, where text sits there)
-        if (showSun)
-        drawCircle(Brush.linearGradient(listOf(Color.White, Color(0xFFC4B5FD)), start = Offset(sun.x, sun.y - w * 0.07f), end = Offset(sun.x, sun.y + w * 0.07f)), radius = w * 0.07f, center = sun)
+        if (showSun) {
+            drawCircle(Brush.linearGradient(listOf(Color.White, Color(0xFFC4B5FD)), start = Offset(sun.x, sun.y - w * 0.07f), end = Offset(sun.x, sun.y + w * 0.07f)), radius = w * 0.07f, center = sun)
+        }
         if (!backdrop) return@Canvas
         // two ridge layers in front of the sun
         val ridgeA = androidx.compose.ui.graphics.Path().apply {
