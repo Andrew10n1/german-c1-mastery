@@ -46,7 +46,7 @@ fun rememberScenePhase(seconds: Int = 24): Float {
  * skill). Nodes up to [litSteps] glow; the next one breathes. Soft sound rings widen from the sun.
  */
 @Composable
-fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boolean = true, phase: Float = rememberScenePhase()) {
+fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boolean = true, showSun: Boolean = true, phase: Float = rememberScenePhase()) {
     Canvas(modifier) {
         val w = size.width; val h = size.height
         val sun = Offset(w * 0.5f, h * 0.78f)
@@ -76,7 +76,8 @@ fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boo
             if (lit) drawCircle(Brush.radialGradient(listOf(acc.glow.copy(alpha = 0.55f), Color.Transparent), center = p, radius = 30f * density * pulse), radius = 30f * density * pulse, center = p)
             drawCircle(if (lit) acc.glow else Color.White.copy(alpha = 0.25f), radius = (if (lit) 7f else 5f) * density * pulse, center = p)
         }
-        // sun disc, half set into the horizon
+        // sun disc, half set into the horizon (hidden on compact screens, where text sits there)
+        if (showSun)
         drawCircle(Brush.linearGradient(listOf(Color.White, Color(0xFFC4B5FD)), start = Offset(sun.x, sun.y - w * 0.07f), end = Offset(sun.x, sun.y + w * 0.07f)), radius = w * 0.07f, center = sun)
         if (!backdrop) return@Canvas
         // two ridge layers in front of the sun
