@@ -962,6 +962,410 @@
      "explanationDe": "Der Referent fordert eine Kombination aus Speicher, Versickerung und kontrolliertem Ablauf, keine Einzelmaßnahme."
     }
    ]
+  },
+  {
+   "id": "hoeren_t1_rf_10",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Ansage in der Universitätsbibliothek",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Studierende, die Universitätsbibliothek erweitert ab Montag ihre Öffnungszeiten. In der Prüfungsphase ist der Lesesaal bis zweiundzwanzig Uhr geöffnet. Die Gruppenarbeitsräume können nur online reserviert werden, und zwar für höchstens zwei Stunden am Tag. Bücher aus dem Magazin müssen bis zwölf Uhr bestellt werden, wenn Sie sie noch am selben Nachmittag abholen möchten. Laptops dürfen im Lesesaal benutzt werden, Telefonate sind dort jedoch nicht erlaubt.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_10_q1",
+     "stemDe": "In der Prüfungsphase ist der Lesesaal bis zweiundzwanzig Uhr geöffnet.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Der Lesesaal ist in der Prüfungsphase bis zweiundzwanzig Uhr offen. Eine frühere Schließung wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_10_q2",
+     "stemDe": "Gruppenarbeitsräume kann man direkt vor Ort ohne Reservierung nutzen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Räume lassen sich nur online reservieren, nicht spontan vor Ort."
+    },
+    {
+     "id": "hoeren_t1_rf_10_q3",
+     "stemDe": "Magazinbücher müssen für die Abholung am selben Tag bis zwölf Uhr bestellt werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Wer am selben Nachmittag abholen will, muss bis zwölf Uhr bestellen. Eine Bestellung am Nachmittag reicht dafür nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_10_q4",
+     "stemDe": "Im Lesesaal darf man mit dem Laptop arbeiten und telefonieren.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Laptops sind erlaubt, Telefonate aber nicht. Nur der erste Teil der Aussage stimmt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_11",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Durchsage der Stadtwerke",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Tag, hier ist die Information der Stadtwerke. Wegen Bauarbeiten an der Hauptleitung wird am Mittwoch in den Stadtteilen Nord und Ost das Wasser von acht bis vierzehn Uhr abgestellt. Betroffene Haushalte werden gebeten, vorher Wasser für den Notbedarf zu sammeln. Nach der Wiederinbetriebnahme kann das Wasser kurzzeitig trüb sein, es ist aber unbedenklich. Wer auf Wasser für medizinische Zwecke angewiesen ist, kann sich an die Hotline wenden, dort wird ein Notversorgungspunkt vermittelt.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_11_q1",
+     "stemDe": "Das Wasser wird am Mittwoch in zwei Stadtteilen abgestellt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Betroffen sind Nord und Ost, also zwei Stadtteile. Die ganze Stadt ist nicht betroffen."
+    },
+    {
+     "id": "hoeren_t1_rf_11_q2",
+     "stemDe": "Die Abschaltung dauert bis achtzehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Das Wasser kommt laut Ansage schon um vierzehn Uhr zurück, nicht erst um achtzehn Uhr."
+    },
+    {
+     "id": "hoeren_t1_rf_11_q3",
+     "stemDe": "Trübes Wasser nach der Abschaltung ist gesundheitsschädlich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Das Wasser kann kurz trüb sein, ist aber unbedenklich. Gesundheitsschädlich wird es nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_11_q4",
+     "stemDe": "Wer medizinisch auf Wasser angewiesen ist, kann die Hotline anrufen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Über die Hotline wird ein Notversorgungspunkt vermittelt. Ein Lieferdienst der Stadtwerke wird nicht erwähnt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_12",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Radiobeitrag über Einsamkeit",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "In einer neuen Umfrage gaben vierzig Prozent der jungen Erwachsenen an, sich zumindest zeitweise einsam zu fühlen. Überraschend ist, dass ältere Menschen laut der Studie seltener betroffen sind als erwartet. Die Forscher erklären das mit stabileren sozialen Netzen im Alter, etwa durch Nachbarschaft und Ehrenamt. Soziale Medien helfen offenbar nur dann, wenn sie bestehende Kontakte pflegen und nicht ersetzen. Die Autoren raten zu regelmäßigen, festen Treffen statt zu spontanen Kontakten.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_12_q1",
+     "stemDe": "Vierzig Prozent der jungen Erwachsenen fühlen sich manchmal einsam.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Vierzig Prozent nennen zumindest zeitweise Einsamkeit. Eine dauerhafte Einsamkeit wird nicht behauptet."
+    },
+    {
+     "id": "hoeren_t1_rf_12_q2",
+     "stemDe": "Ältere Menschen sind laut Studie häufiger einsam als junge.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Ältere sind seltener betroffen als erwartet, nicht häufiger."
+    },
+    {
+     "id": "hoeren_t1_rf_12_q3",
+     "stemDe": "Soziale Medien helfen, wenn sie bestehende Kontakte ergänzen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie helfen nur, wenn sie Kontakte pflegen und nicht ersetzen. Als Ersatz für Treffen taugen sie laut Text nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_12_q4",
+     "stemDe": "Die Autoren empfehlen vor allem spontane Kontakte.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Empfohlen werden regelmäßige, feste Treffen statt spontaner Kontakte."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_13",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Mitarbeiterinformation zur Vier-Tage-Woche",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Kolleginnen und Kollegen, wir starten im Januar einen Pilotversuch mit der Vier-Tage-Woche in der Abteilung Kundenservice. Die Wochenarbeitszeit wird dabei von vierzig auf zweiunddreißig Stunden verkürzt, das Gehalt bleibt gleich. Die Erreichbarkeit für Kunden muss jedoch an allen fünf Werktagen gewährleistet bleiben, deshalb arbeiten die Teams im Wechsel. Nach sechs Monaten werten wir Krankenstand, Kundenzufriedenheit und Produktivität aus. Erst danach entscheiden wir, ob andere Abteilungen folgen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_13_q1",
+     "stemDe": "Der Versuch beginnt im Januar im Kundenservice.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Der Pilotversuch startet im Januar in der Abteilung Kundenservice. Die ganze Firma ist nicht betroffen."
+    },
+    {
+     "id": "hoeren_t1_rf_13_q2",
+     "stemDe": "Das Gehalt wird wegen der kürzeren Arbeitszeit gekürzt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Das Gehalt bleibt gleich. Nur die Arbeitszeit sinkt von vierzig auf zweiunddreißig Stunden."
+    },
+    {
+     "id": "hoeren_t1_rf_13_q3",
+     "stemDe": "Kunden sollen nur noch an vier Tagen erreichbar sein.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Erreichbarkeit bleibt an allen fünf Werktagen bestehen, die Teams wechseln sich ab."
+    },
+    {
+     "id": "hoeren_t1_rf_13_q4",
+     "stemDe": "Über eine Ausweitung wird nach der Auswertung entschieden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Erst nach sechs Monaten und der Auswertung wird über andere Abteilungen entschieden. Eine sofortige Ausweitung ist nicht geplant."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_14",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Nachrichten: Neue Solaranlage",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Auf einer ehemaligen Mülldeponie am Stadtrand ist eine Solaranlage mit zwölf Megawatt Leistung in Betrieb gegangen. Sie kann rechnerisch etwa dreitausend Haushalte versorgen. Da die Fläche nicht mehr landwirtschaftlich genutzt werden kann, gab es kaum Widerstand. Die Betreiber betonen, dass unter den Modulen Schafe weiden sollen, um die Fläche ohne Maschinen zu pflegen. Ein Batteriespeicher ist erst für das nächste Jahr geplant, so dass abends zunächst Strom aus dem Netz bezogen wird.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_14_q1",
+     "stemDe": "Die Anlage steht auf einer ehemaligen Mülldeponie.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Als Standort wird die frühere Deponie genannt. Ein Acker war es nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_14_q2",
+     "stemDe": "Die Anlage versorgt rechnerisch dreißigtausend Haushalte.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Genannt werden etwa dreitausend Haushalte. Die Zahl dreißigtausend kommt nicht vor."
+    },
+    {
+     "id": "hoeren_t1_rf_14_q3",
+     "stemDe": "Schafe sollen die Fläche zwischen den Modulen pflegen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Schafe sollen die Fläche ohne Maschinen pflegen. Eine Pflege durch Mähroboter wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_14_q4",
+     "stemDe": "Ein Batteriespeicher ist bereits in Betrieb.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Der Speicher ist erst für das nächste Jahr geplant, deshalb kommt abends Netzstrom."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_12",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Vortrag: Ehrenamt im Wandel",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In Deutschland engagiert sich fast jeder Dritte ehrenamtlich. Auffällig ist, dass die klassische Vereinsmitgliedschaft abnimmt, während kurzfristige Projekte beliebter werden. Das hat auch mit veränderten Arbeitszeiten zu tun: Wer im Schichtdienst arbeitet, kann sich schlecht auf wöchentliche Termine festlegen. Viele Vereine reagieren darauf, indem sie kleinere Aufgaben anbieten, die sich online organisieren lassen. Kritiker bemängeln allerdings, dass dadurch die Bindung an die Gemeinschaft schwächer wird.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_12_q1",
+     "stemDe": "Was nimmt laut Vortrag ab?",
+     "options": [
+      "Das Interesse der Schichtarbeiter.",
+      "Das Engagement insgesamt.",
+      "Die klassische Vereinsmitgliedschaft.",
+      "Die Zahl der Projekte."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Abnehmen soll die klassische Vereinsmitgliedschaft. Das Engagement insgesamt bleibt hoch, fast jeder Dritte ist aktiv."
+    },
+    {
+     "id": "hoeren_t2_mc_12_q2",
+     "stemDe": "Warum ist feste Teilnahme für manche schwierig?",
+     "options": [
+      "Wegen hoher Mitgliedsbeiträge.",
+      "Wegen fehlender Vereine.",
+      "Wegen zu vieler Projekte.",
+      "Wegen wechselnder Arbeitszeiten, etwa im Schichtdienst."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der Schichtdienst macht wöchentliche Termine schwierig. Beiträge oder fehlende Vereine werden nicht als Grund genannt."
+    },
+    {
+     "id": "hoeren_t2_mc_12_q3",
+     "stemDe": "Welche Kritik wird geäußert?",
+     "options": [
+      "Online-Aufgaben sind zu teuer.",
+      "Die Bindung an die Gemeinschaft wird schwächer.",
+      "Vereine nehmen keine Neuen mehr auf.",
+      "Es gibt zu wenige kleine Aufgaben."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Kritiker sehen die Bindung an die Gemeinschaft schwinden. Dass Online-Aufgaben teuer seien, sagt niemand."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_13",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Vortrag: Neue Regeln für Mieter",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Seit Jahresbeginn gilt eine neue Regelung für Nebenkostenabrechnungen. Vermieter müssen die Abrechnung spätestens zwölf Monate nach Ende des Abrechnungszeitraums vorlegen, sonst können sie Nachzahlungen in der Regel nicht mehr verlangen. Mieter haben das Recht, die Belege einzusehen, und sollten Einwände innerhalb von zwölf Monaten erheben. Eine Beratungsstelle weist darauf hin, dass viele Abrechnungen Fehler enthalten, vor allem bei den Heizkosten. Deshalb lohnt sich eine genaue Prüfung, auch wenn sie Zeit kostet.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_13_q1",
+     "stemDe": "Was passiert, wenn der Vermieter die Abrechnung zu spät vorlegt?",
+     "options": [
+      "Der Vertrag endet sofort.",
+      "Die Miete wird automatisch gesenkt.",
+      "Er kann Nachzahlungen meist nicht mehr verlangen.",
+      "Der Mieter muss doppelt zahlen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Bei verspäteter Abrechnung sind Nachzahlungen meist ausgeschlossen. Eine Mietsenkung oder ein Vertragsende wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t2_mc_13_q2",
+     "stemDe": "Welches Recht haben Mieter?",
+     "options": [
+      "Sie dürfen die Miete einbehalten.",
+      "Sie dürfen die Belege einsehen.",
+      "Sie dürfen die Abrechnung selbst erstellen.",
+      "Sie dürfen die Heizung abstellen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Mieter dürfen die Belege einsehen und Einwände erheben. Die Miete einzubehalten wird nirgends erlaubt."
+    },
+    {
+     "id": "hoeren_t2_mc_13_q3",
+     "stemDe": "Wo sind laut Beratungsstelle besonders oft Fehler?",
+     "options": [
+      "Bei den Müllgebühren.",
+      "Bei der Kaution.",
+      "Bei den Heizkosten.",
+      "Bei der Grundmiete."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Die Beratungsstelle nennt vor allem die Heizkosten. Grundmiete und Kaution sind nicht Teil der Abrechnung im Text."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_14",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Gespräch: Eine Übersetzerin über ihre Arbeit",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Ich übersetze seit fünfzehn Jahren Romane aus dem Spanischen. Am schwierigsten sind nicht die Vokabeln, sondern der Ton. Ein Satz kann ironisch oder ernst gemeint sein, und das muss man im Deutschen mit ganz anderen Mitteln ausdrücken. Ich lese deshalb jede Passage mehrmals laut, bevor ich sie festlege. Früher habe ich allein gearbeitet, heute tausche ich mich öfter mit den Autoren aus, was meine Arbeit sehr bereichert. Viele denken, Maschinen würden uns ersetzen, ich sehe das gelassen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_14_q1",
+     "stemDe": "Was findet sie am schwierigsten?",
+     "options": [
+      "Das Lernen neuer Vokabeln.",
+      "Das lange Arbeiten am Computer.",
+      "Die Zusammenarbeit mit Verlagen.",
+      "Den Ton eines Textes zu treffen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Schwierig ist der Ton, nicht die Vokabeln. Verlage und Computerarbeit sind kein Thema."
+    },
+    {
+     "id": "hoeren_t2_mc_14_q2",
+     "stemDe": "Wie geht sie mit einer Passage um?",
+     "options": [
+      "Sie kürzt sie sofort.",
+      "Sie liest sie mehrmals laut.",
+      "Sie überträgt sie wörtlich.",
+      "Sie lässt sie von Autoren schreiben."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie liest jede Passage mehrmals laut. Eine wörtliche Übertragung würde den Ton verfehlen."
+    },
+    {
+     "id": "hoeren_t2_mc_14_q3",
+     "stemDe": "Wie sieht sie die Konkurrenz durch Maschinen?",
+     "options": [
+      "Sie fürchtet um ihren Beruf.",
+      "Sie lehnt Technik grundsätzlich ab.",
+      "Sie bleibt gelassen.",
+      "Sie arbeitet nur noch mit Maschinen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Sie sagt, sie sehe das gelassen. Angst um den Beruf äußert sie nicht."
+    }
+   ]
   }
  ]
 }
