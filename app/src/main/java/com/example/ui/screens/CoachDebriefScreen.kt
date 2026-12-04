@@ -297,12 +297,11 @@ fun CoachDebriefScreen(
                     showAdjust = false
                 }, mood = DsMood.PRIMARY)
             } else {
-                androidx.compose.material3.OutlinedTextField(
+                com.example.ui.ds.GlassTextField(
                     value = disagreeText,
                     onValueChange = { disagreeText = it },
-                    label = { Text("Was stimmt an der Einschätzung nicht?") },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 2
+                    placeholder = "Was stimmt an der Einschätzung nicht?",
+                    maxLines = 4
                 )
                 DsGlowButton(text = "Feedback senden", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, disagreementDe = disagreeText))
