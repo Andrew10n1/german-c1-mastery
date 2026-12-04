@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -77,23 +78,29 @@ fun PlacementSkillFlowScreen(
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("placement_skill_flow")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
             Text("Frage ${step + 1} von $total", style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("placement_skill_progress"))
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface)) {
+                Box(Modifier.fillMaxWidth((step + 1f) / total.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(PaletteB.PrimaryFill))
+            }
+            Spacer(Modifier.height(24.dp))
             if (step < nQ) {
                 val q = activePlan.questions[step]
                 var chosen by remember(step) { mutableStateOf<Int?>(null) }
                 q.item.passageDe?.let {
-                    Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("placement_skill_passage"))
-                    Spacer(Modifier.height(16.dp))
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
+                        Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("placement_skill_passage"))
+                    }
+                    Spacer(Modifier.height(20.dp))
                 }
                 if ((q.item.transcriptDe != null || q.item.audioUnitId != null) && playAudio != null) {
                     DsButton("Anhören oder pausieren", { playAudio(q.item) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
                     Spacer(Modifier.height(16.dp))
                 }
-                Text(q.item.promptDe, style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
-                Spacer(Modifier.height(16.dp))
+                Text(q.item.promptDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary)
+                Spacer(Modifier.height(20.dp))
                 q.shuffledOptions.forEachIndexed { i, text ->
-                    ChoiceRow(text, selected = chosen == i, tag = "placement_skill_option_$i") { chosen = i }
-                    Spacer(Modifier.height(10.dp))
+                    com.example.ui.ds.ExamOptionTile(('A' + i).toString(), text, if (chosen == i) com.example.ui.ds.ExamTileState.Selected else com.example.ui.ds.ExamTileState.Idle, { chosen = i }, "placement_skill_option_$i")
+                    Spacer(Modifier.height(12.dp))
                 }
                 Spacer(Modifier.height(12.dp))
                 DsButton("Weiter", {
@@ -101,7 +108,6 @@ fun PlacementSkillFlowScreen(
                     objective += ObjectiveAnswer(q.item.skill, q.item.difficultyTier, c == q.correctShuffledIndex)
                     step++
                 }, tag = "placement_skill_next")
-                if (chosen == null) Text("Wähle eine Antwort.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp))
             } else {
                 val s = activePlan.canDo[step - nQ]
                 Text(s.skill.labelDe, style = DaylightLabel, color = PaletteB.TextSecondary.copy(alpha = 0.7f))
@@ -109,11 +115,11 @@ fun PlacementSkillFlowScreen(
                 Text(s.statementDe, style = daylightSerif(24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("placement_skill_statement"))
                 Spacer(Modifier.height(20.dp))
                 listOf("Noch nicht" to 0, "Teilweise" to 1, "Sicher" to 2).forEach { (label, value) ->
-                    ChoiceRow(label, selected = false, tag = "placement_skill_rate_$value") {
+                    com.example.ui.ds.ExamOptionTile(label.take(1), label, com.example.ui.ds.ExamTileState.Idle, {
                         ratings += CanDoRating(s.skill, s.tier, value)
                         step++
-                    }
-                    Spacer(Modifier.height(10.dp))
+                    }, "placement_skill_rate_$value")
+                    Spacer(Modifier.height(12.dp))
                 }
             }
         }
