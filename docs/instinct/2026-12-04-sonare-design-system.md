@@ -37,3 +37,6 @@ HubScene vector scenes, hub frame and header; LaneHChrome, Üben, Coach, SpeakHo
 
 ## Home batch 3 (4 Dec 2026, Instinct, from worker 3, UNCOMPILED until CI)
 SkillRingsScene wired to Fortschritt coverage, Heute hierarchy, HaloScene on Profil, personalisation progress segments.
+
+## Exam/practice scenes (4 Dec 2026, Instinct, from worker 1)
+SkillAccent.Pruefung, Pruefung/Kompass/Ki scenes; Placement, AiTraining, ExamSimulation, ExamMock moved onto the immersive system. ui-components compiled; app screens UNCOMPILED until CI.
