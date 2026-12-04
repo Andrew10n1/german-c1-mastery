@@ -81,7 +81,7 @@ object HubAccent {
     val Journal = SkillAccent(Color(0xFF7A1D44), Color(0xFFD0406F), Color(0xFFF7A8C4))
 }
 
-enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeuge, Journal, Ladder, Forecast, Brief, Diktat }
+enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeuge, Journal, Ladder, Forecast, Brief, Diktat, Progress, Roadmap }
 
 /** 0..1 repeating clock, [seconds] per loop. */
 @Composable
@@ -115,6 +115,8 @@ fun HubScene(kind: HubSceneKind, accent: SkillAccent, modifier: Modifier = Modif
             HubSceneKind.Forecast -> forecastScene(accent, clock, w, h)
             HubSceneKind.Brief -> briefScene(accent, clock, c, u)
             HubSceneKind.Diktat -> diktatScene(accent, clock, c, u)
+            HubSceneKind.Progress -> progressScene(accent, clock, c, u)
+            HubSceneKind.Roadmap -> roadmapScene(accent, clock, w, h)
         }
     }
 }
@@ -295,6 +297,34 @@ private fun DrawScope.diktatScene(a: SkillAccent, p: Float, c: Offset, u: Float)
         val frac = (shown - i + 1f).coerceIn(0f, 1f)
         drawRoundRect(a.glow, Offset(c.x + u * 0.04f, c.y - u * 0.16f + i * u * 0.12f), Size(u * 0.40f * frac * (1f - 0.18f * i), u * 0.03f), CornerRadius(u * 0.015f))
     }
+}
+
+/** Fortschritt: a score ring that fills, with rising columns beside it. */
+private fun DrawScope.progressScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
+    val r = u * 0.26f; val ringC = Offset(c.x + u * 0.12f, c.y - u * 0.04f)
+    drawCircle(Color.White.copy(alpha = 0.16f), r, ringC, style = Stroke(u * 0.07f))
+    val sweep = 360f * (0.55f + 0.30f * tri(p))
+    drawArc(Brush.sweepGradient(listOf(a.glow, Color.White, a.glow), ringC), -90f, sweep, false, Offset(ringC.x - r, ringC.y - r), Size(r * 2, r * 2), style = Stroke(u * 0.07f, cap = StrokeCap.Round))
+    for (i in 0..3) {
+        val bh = u * (0.12f + 0.09f * i)
+        drawRoundRect(Color.White.copy(alpha = 0.30f + 0.15f * i), Offset(c.x - u * 0.62f + i * u * 0.07f, c.y + u * 0.30f - bh), Size(u * 0.045f, bh), CornerRadius(u * 0.02f))
+    }
+}
+
+/** Roadmap: a road climbing through four chapter nodes to a summit marker; the current node pulses. */
+private fun DrawScope.roadmapScene(a: SkillAccent, p: Float, w: Float, h: Float) {
+    val pts = listOf(Offset(w * 0.12f, h * 0.86f), Offset(w * 0.42f, h * 0.66f), Offset(w * 0.30f, h * 0.42f), Offset(w * 0.70f, h * 0.30f), Offset(w * 0.86f, h * 0.10f))
+    val road = Path().apply { moveTo(pts[0].x, pts[0].y); for (i in 1 until pts.size) quadraticBezierTo((pts[i - 1].x + pts[i].x) / 2f + (if (i % 2 == 0) -w * 0.12f else w * 0.12f), (pts[i - 1].y + pts[i].y) / 2f, pts[i].x, pts[i].y) }
+    drawPath(road, Color.White.copy(alpha = 0.22f), style = Stroke(h * 0.07f, cap = StrokeCap.Round))
+    drawPath(road, Soft, style = Stroke(h * 0.012f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(h * 0.04f, h * 0.04f))))
+    pts.forEachIndexed { i, o ->
+        val cur = i == 2
+        if (cur) drawCircle(a.glow.copy(alpha = 0.55f), h * (0.07f + 0.03f * tri(p * 2f)), o)
+        drawCircle(if (i <= 2) Color.White else Color.White.copy(alpha = 0.45f), h * 0.034f, o)
+    }
+    val t = pts.last()
+    val flag = Path().apply { moveTo(t.x, t.y - h * 0.02f); lineTo(t.x, t.y - h * 0.16f); lineTo(t.x + h * 0.11f, t.y - h * 0.12f); lineTo(t.x, t.y - h * 0.08f) }
+    drawPath(flag, a.glow)
 }
 
 /**

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import com.example.ui.ds.pressScale
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -252,7 +254,7 @@ private fun SkillBand(
             .fillMaxWidth()
             .height(height)
             .clip(if (last) RoundedCornerShape(0.dp) else DiagonalBottomShape(28.dp))
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressScale(onClick)
             .testTag(testTag)
             .semantics { contentDescription = description }
     ) {
@@ -268,6 +270,32 @@ private fun SkillBand(
                 1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f)
             ),
             modifier = Modifier.matchParentSize()
+        )
+        // Worker 3 (4 Dec 2026, UNCOMPILED): each band gets its skill light from the right and its
+        // vector glyph (headphones, page, bubble, pen) bottom right, so the skills read apart at a glance.
+        val bandAccent = when (skill) {
+            DaylightSkill.LESEN -> com.example.ui.ds.SkillAccent.Lesen
+            DaylightSkill.HOEREN -> com.example.ui.ds.SkillAccent.Hoeren
+            DaylightSkill.SPRECHEN -> com.example.ui.ds.SkillAccent.Sprechen
+            DaylightSkill.SCHREIBEN -> com.example.ui.ds.SkillAccent.Schreiben
+        }
+        Box(
+            Modifier.matchParentSize().background(
+                androidx.compose.ui.graphics.Brush.horizontalGradient(
+                    0.35f to Color.Transparent,
+                    1f to bandAccent.bright.copy(alpha = 0.38f)
+                )
+            )
+        )
+        com.example.ui.ds.SkillScene(
+            kind = when (skill) {
+                DaylightSkill.LESEN -> com.example.ui.ds.SceneKind.Lesen
+                DaylightSkill.HOEREN -> com.example.ui.ds.SceneKind.Hoeren
+                DaylightSkill.SPRECHEN -> com.example.ui.ds.SceneKind.Sprechen
+                DaylightSkill.SCHREIBEN -> com.example.ui.ds.SceneKind.Schreiben
+            },
+            accent = bandAccent,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = if (last) 14.dp else 38.dp).size(112.dp)
         )
         Text(
             text = skill.labelDe,

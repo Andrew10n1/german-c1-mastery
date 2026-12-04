@@ -1,0 +1,109 @@
+package com.example.ui.ds
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Immersive menus (dialogs live in worker 4's ImmersiveDialogs.kt) (4 Dec 2026, redesign worker 2; UNCOMPILED). Replaces the
+ * outlined text field and the pill menu in hub screens. Filled glass only, no outlines.
+ */
+
+/** Selectable glass chip, 48dp high. Selected = white with ink text; idle = glass with white text. */
+@Composable
+fun GlassChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tag: String? = null) {
+    val bg by animateColorAsState(if (selected) Color.White else Immersive.Glass, label = "chip_bg")
+    Box(
+        modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(bg)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
+            .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = if (selected) Immersive.Ink else Color.White, maxLines = 1)
+    }
+}
+
+/** Segmented menu: glass track, white selected segment. Tags: `${tagPrefix}_$index`, as SegmentedPillMenu. */
+@Composable
+fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, tagPrefix: String = "segmented_tab") {
+    Row(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Immersive.Glass).padding(4.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEachIndexed { i, label ->
+            val on = i == selectedIndex
+            Box(
+                Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
+                    .background(if (on) Color.White else Color.Transparent)
+                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
+                    .testTag("${tagPrefix}_$i"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center), color = if (on) Immersive.Ink else Color.White, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Filled glass text field with a placeholder; no outline. */
+@Composable
+fun GlassTextField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, maxLines: Int = 3, tag: String? = null) {
+    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp)) {
+        if (value.isEmpty()) Text(placeholder, style = TextStyle(fontSize = 16.sp), color = Color.White.copy(alpha = 0.65f))
+        BasicTextField(
+            value = value, onValueChange = onValueChange, maxLines = maxLines,
+            textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White),
+            cursorBrush = SolidColor(Color.White),
+            modifier = Modifier.fillMaxWidth().then(if (tag != null) Modifier.testTag(tag) else Modifier),
+        )
+    }
+}
+
+/** Settings-style list row: glass bar with a title, optional one-line value and a trailing slot. No card in a card. */
+@Composable
+fun GlassListRow(title: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, value: String? = null, trailing: (@Composable () -> Unit)? = null) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(22.dp))
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.07f))))
+            .pressScale(onClick).testTag(tag).padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold), color = Color.White)
+            if (value != null) Text(value, style = TextStyle(fontSize = 14.sp, lineHeight = 19.sp), color = Color.White.copy(alpha = 0.78f), maxLines = 2)
+        }
+        if (trailing != null) { Spacer(Modifier.width(12.dp)); trailing() }
+    }
+}

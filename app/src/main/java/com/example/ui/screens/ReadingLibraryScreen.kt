@@ -228,7 +228,8 @@ fun ReadingLibraryScreen(
                             title = "Lesesaal",
                             subtitle = "Lies, was Menschen schreiben.",
                             bleed = DsSpace.screenX,
-                            subtitleCaps = false
+                            subtitleCaps = false,
+                            scene = { ShelfScene(Modifier.fillMaxSize(), backdrop = false) }
                         )
                         // 30 Nov 2026: the domain chip rail is gone (flat navigation).
                         if (false && domains.size > 1) {
