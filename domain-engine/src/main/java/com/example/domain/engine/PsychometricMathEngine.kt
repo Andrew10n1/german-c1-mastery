@@ -202,11 +202,13 @@ object PsychometricMathEngine {
         mastery: Float,
         sigma: Float,
         currentTier: Int,
-        targetSuccessProbability: Float = 0.72f,
+        // Probe-burst desirable difficulty (owner-approved teaching fix,
+        // 4 Dec 2026, Instinct): aim at the 80-85% success band, not 72%.
+        targetSuccessProbability: Float = 0.825f,
         challengeBias: Float = 0f
     ): Int {
         val target = (targetSuccessProbability + challengeBias * 0.06f - (sigma / 100f) * 0.08f)
-            .coerceIn(0.55f, 0.82f)
+            .coerceIn(0.55f, 0.85f)
         val candidateCosts = (1..4).associateWith { tier ->
             val probability = predictedSuccess(mastery, sigma, tier)
             kotlin.math.abs(probability - target) + if (tier == currentTier.coerceIn(1, 4)) 0f else 0.035f
