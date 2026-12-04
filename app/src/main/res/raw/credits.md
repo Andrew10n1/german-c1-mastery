@@ -428,6 +428,11 @@ visual-weight question for the type owner, not a licence problem.
 - whisper.cpp (`app/src/main/cpp/whisper.cpp`) — MIT License, see its
   LICENSE file. (Already stated in the repo `LICENSE`; repeated here
   only as a pointer.)
+- Material Symbols / Material Icons (Google, Apache License 2.0) —
+  used for the Werkzeuge icon tiles and other UI icons via the
+  androidx compose material-icons-extended library. No attribution in
+  the UI required by the licence; recorded here for completeness.
+  (4 Dec 2026, Instinct.)
 
 ## 7. Legal texts that cite this file — wording gaps recorded
 
