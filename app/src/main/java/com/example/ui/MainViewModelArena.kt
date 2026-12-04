@@ -7,7 +7,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.diagnostics.FunnelLog
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
+import com.example.domain.engine.AutoAdvancePolicy
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -152,6 +154,21 @@ internal fun MainViewModel.submitArenaAnswerImpl() {
                     )
                 }
                 if (shouldMutate) maybeTriggerAutonomousAiMutation()
+                // Dead-time cut (4 Dec 2026, Instinct): a correct answer moves on by itself after a
+                // reading dwell; wrong answers wait for the learner. "Weiter" stays live meanwhile.
+                val dwell = AutoAdvancePolicy.dwellMs(
+                    correct = isCorrect,
+                    usedHintOrIntervention = intervention != null,
+                    isLastItem = current.questionNumber >= current.totalQuestions,
+                    feedbackChars = item.explanationDe.length + item.trapNote.length
+                )
+                if (dwell != null) {
+                    delay(dwell)
+                    val now = _arenaState.value
+                    if (requestId == arenaAnswerRequestId && now.currentItem?.id == item.id &&
+                        now.isSubmitted && !now.isAdvancing && now.submissionError == null
+                    ) advanceArenaQuestionImpl()
+                }
             } catch (cancelled: CancellationException) {
                 if (requestId == arenaAnswerRequestId) {
                     _arenaState.update { state ->
