@@ -496,7 +496,7 @@
       "id": "sp_x_01",
       "title": "Gehalt ansprechen",
       "targetSentence": "Ich würde gern mit Ihnen über meine Gehaltsentwicklung sprechen, sofern Ihnen der Zeitpunkt passt.",
-      "category": "REDEMITTEL_ERÖFFNUNG",
+      "category": "REDEMITTEL_EROEFFNUNG",
       "contextBrief": "Gespräch mit der Vorgesetzten beginnen.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -532,7 +532,7 @@
       "id": "sp_x_03",
       "title": "Versehen einräumen",
       "targetSentence": "Mir ist dabei ein Versehen unterlaufen, das ich selbstverständlich umgehend korrigieren werde.",
-      "category": "REDEMITTEL_EINGESTÄNDNIS",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
       "contextBrief": "Fehler im Job zugeben.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -604,7 +604,7 @@
       "id": "sp_x_07",
       "title": "Wortbeitrag einleiten",
       "targetSentence": "Dazu möchte ich einen Gedanken beisteuern, der in der bisherigen Debatte zu kurz gekommen ist.",
-      "category": "RHETORIK_ÜBERGANG",
+      "category": "RHETORIK_UEBERGANG",
       "contextBrief": "In Diskussion einsteigen.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -622,7 +622,7 @@
       "id": "sp_x_08",
       "title": "Zustimmung mit Vorbehalt",
       "targetSentence": "Im Grundsatz stimme ich Ihnen zu, nur halte ich den zweiten Punkt für zu optimistisch.",
-      "category": "REDEMITTEL_ZUGESTÄNDNIS",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
       "contextBrief": "Teilzustimmung.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -676,7 +676,7 @@
       "id": "sp_x_11",
       "title": "Rückfrage zur Datenlage",
       "targetSentence": "Könnten Sie kurz erläutern, auf welcher Datengrundlage diese Prognose beruht?",
-      "category": "REDEMITTEL_RÜCKFRAGE",
+      "category": "REDEMITTEL_RUECKFRAGE",
       "contextBrief": "Fachliche Rückfrage.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -730,7 +730,7 @@
       "id": "sp_x_14",
       "title": "Missverständnis klären",
       "targetSentence": "Ich glaube, hier liegt ein Missverständnis vor, das sich mit einem kurzen Blick in die Unterlagen klären lässt.",
-      "category": "GESPRÄCH_KLÄRUNG",
+      "category": "GESPRAECH_KLAERUNG",
       "contextBrief": "Klarstellung.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -982,7 +982,7 @@
       "id": "sp_x_28",
       "title": "Gegenposition würdigen",
       "targetSentence": "Dieses Argument verdient durchaus Beachtung, trägt aber nur dann, wenn man die Prämisse teilt.",
-      "category": "REDEMITTEL_ZUGESTÄNDNIS",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
       "contextBrief": "Gegenargument würdigen.",
       "difficultyLevel": "C1.2",
       "phoneticFocusWords": [
@@ -1054,7 +1054,7 @@
       "id": "sp_x_32",
       "title": "Beschwerde im Restaurant",
       "targetSentence": "Entschuldigung, die Bestellung ist leider nicht korrekt, könnten Sie das bitte überprüfen?",
-      "category": "PRAGMATIK_ABSCHWÄCHUNG",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
       "contextBrief": "Höflich reklamieren.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [
@@ -1162,7 +1162,7 @@
       "id": "sp_x_38",
       "title": "Meinung zu Neuerung",
       "targetSentence": "Ich bin gegenüber der Neuerung grundsätzlich aufgeschlossen, möchte aber erst die Probephase abwarten.",
-      "category": "REDEMITTEL_ABWÄGUNG",
+      "category": "REDEMITTEL_ABWAEGUNG",
       "contextBrief": "Abwägend sprechen.",
       "difficultyLevel": "C1.1",
       "phoneticFocusWords": [

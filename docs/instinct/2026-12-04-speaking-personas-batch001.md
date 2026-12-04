@@ -4,3 +4,5 @@ Merged 23 speaking scenarios into c1_year_speaking_scenarios.json (10 -> 33) and
 Status: UNCOMPILED locally. CI is the proof. Test: SpeakingPersonaBankMergeTest.
 
 Speaking prompts batch 002: 38 prompts merged into c1_speaking_prompts.json (24 -> 62). category is a free-text String in the loader, not an enum. Test added to SpeakingPersonaBankMergeTest.
+
+Writing prompts batch 001: 20 prompts (w_x_*) merged into c1_year_writing_prompts.json (53 -> 73). modelResponse is a 50-70 word outline, so each is prefixed '[Skizze, keine Mustertext-Vollversion]' until full versions exist. Speaking prompt category codes (upper-case with underscore) normalised to ASCII.
