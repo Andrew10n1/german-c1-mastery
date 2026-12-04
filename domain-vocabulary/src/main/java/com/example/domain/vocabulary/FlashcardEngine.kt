@@ -164,6 +164,23 @@ object FlashcardEngine {
         return picked + newCards
     }
 
+    /** Ids of bank collocations start with this prefix (c1_collocations_bank.json). */
+    const val COLLOCATION_ID_PREFIX = "col_"
+
+    /** The collocation cards of a deck, in deck order. Does not touch Flashcard.slice (the screen reads slice as "colloquial"). */
+    fun collocationDeck(deck: List<Flashcard>): List<Flashcard> =
+        deck.filter { it.id.startsWith(COLLOCATION_ID_PREFIX) }
+
+    /** A session of due and new collocation cards only. */
+    fun collocationSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6): List<Flashcard> =
+        buildSession(collocationDeck(deck), states, today, size, maxNew)
+
+    /** (known, total) collocations; known means Leitner box 2 or higher. */
+    fun collocationProgress(deck: List<Flashcard>, states: Map<String, CardState>): Pair<Int, Int> {
+        val cols = collocationDeck(deck)
+        return cols.count { (states[it.id]?.box ?: 0) >= 2 } to cols.size
+    }
+
     fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
         deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
 
