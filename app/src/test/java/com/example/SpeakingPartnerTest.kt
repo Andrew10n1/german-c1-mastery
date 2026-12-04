@@ -116,3 +116,42 @@ class SpeakingPartnerSessionTest {
         assertEquals(0, s.onLearnerSpoke("Hallo").history.size)
     }
 }
+
+class SpeakingPartnerReviewTest {
+    private val turns = listOf(
+        com.example.domain.speaking.SpeakingPartner.Turn(false, "Wie wohnst du?"),
+        com.example.domain.speaking.SpeakingPartner.Turn(true, "Ich wohne mit mein Bruder.")
+    )
+
+    private class P(val body: String?, val boom: Boolean = false) : com.example.ai.AIProvider {
+        var prompt = ""
+        override suspend fun generate(request: com.example.ai.AIRequest): com.example.ai.AIResponse {
+            prompt = request.prompt
+            if (boom) throw java.io.IOException("x")
+            return com.example.ai.AIResponse(body!!, request.model, 1, 1)
+        }
+    }
+
+    @Test fun `review returns parsed corrections capped at six`() = runTest {
+        val items = (1..9).joinToString(",") { """{"original":"a$it","better":"b$it","label":"L"}""" }
+        val p = P("""{"corrections":[$items]}""")
+        val r = com.example.domain.speaking.SpeakingPartner.reviewTranscript(p, turns)
+        assertEquals(6, r.corrections.size)
+        assertEquals("gemini", r.source)
+        assertTrue(p.prompt.contains("LERNER: Ich wohne mit mein Bruder."))
+    }
+
+    @Test fun `no provider or failure never invents corrections`() = runTest {
+        assertEquals("unavailable", com.example.domain.speaking.SpeakingPartner.reviewTranscript(null, turns).source)
+        val r = com.example.domain.speaking.SpeakingPartner.reviewTranscript(P(null, boom = true), turns)
+        assertTrue(r.corrections.isEmpty())
+        assertEquals("unavailable", r.source)
+    }
+
+    @Test fun `no learner turn means no call`() = runTest {
+        val p = P("""{"corrections":[]}""")
+        val r = com.example.domain.speaking.SpeakingPartner.reviewTranscript(p, turns.take(1))
+        assertEquals("unavailable", r.source)
+        assertEquals("", p.prompt)
+    }
+}

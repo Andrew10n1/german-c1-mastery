@@ -1148,7 +1148,7 @@ class ExampleRobolectricTest {
 
     @Test
     fun `live roleplay personas and gemini live voice controller initialize and switch cleanly`() = runTest {
-        assertEquals(4, LiveRoleplayPersona.entries.size)
+        assertEquals(6, LiveRoleplayPersona.entries.size)
         assertTrue(LiveRoleplayPersona.entries.all { it.voiceName.isNotBlank() && it.systemPromptDe.isNotBlank() })
 
         val context = ApplicationProvider.getApplicationContext<Context>()

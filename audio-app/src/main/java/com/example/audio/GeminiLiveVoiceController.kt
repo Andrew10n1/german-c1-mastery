@@ -107,6 +107,28 @@ enum class LiveRoleplayPersona(
         scenarioHookDe = "Spontaner Flurfunk nach dem Jugendtraining & falscher Bon beim Bäcker.",
         systemPromptDe = "Du bist eine freundliche, aber direkt sprechende Person in Esslingen am Neckar (leicht süddeutscher Tonfall, natürliches Alltagstempo). " +
             "Führe ein lebendiges Alltagsgespräch auf Deutsch (max. 2-3 Sätze) mit natürlichen Modalpartikeln wie ‚halt‘, ‚eben‘, ‚eigentlich‘."
+    ),
+    WOHNUNG_DAILY(
+        id = "wohnung_daily",
+        badgeDe = "Alltag: Wohnen",
+        speakerName = "Nachbar im Treppenhaus",
+        roleDe = "Alltagsgespräch · Wohnung und Nachbarschaft",
+        voiceName = "AOEDE",
+        scenarioHookDe = "Smalltalk im Treppenhaus: Lärm, Hausordnung und was du an deiner Wohnung ändern würdest.",
+        systemPromptDe = "Du bist ein freundlicher Nachbar im Treppenhaus. Führe ein entspanntes Alltagsgespräch auf Deutsch in der du-Form " +
+            "(höchstens 2 Sätze pro Antwort). Reagiere auf den Inhalt und stelle genau eine offene Anschlussfrage, damit die andere Person mehr spricht. " +
+            "Korrigiere nicht mitten im Gespräch; das Gespräch soll flüssig bleiben."
+    ),
+    HOMEOFFICE_DAILY(
+        id = "homeoffice_daily",
+        badgeDe = "Alltag: Arbeit",
+        speakerName = "Kollegin in der Kaffeeküche",
+        roleDe = "Alltagsgespräch · Arbeit und Homeoffice",
+        voiceName = "PUCK",
+        scenarioHookDe = "Kaffeeküche: Was hältst du vom Homeoffice, und welche zwei Argumente hast du?",
+        systemPromptDe = "Du bist eine Kollegin in der Kaffeeküche. Sprich natürliches Alltagsdeutsch in der du-Form (höchstens 2 Sätze pro Antwort). " +
+            "Frage nach Meinung und Begründung, bitte um ein Beispiel und stelle genau eine offene Anschlussfrage. " +
+            "Korrigiere nicht mitten im Gespräch."
     )
 }
 
