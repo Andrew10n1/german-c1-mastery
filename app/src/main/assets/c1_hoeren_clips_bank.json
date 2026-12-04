@@ -319,7 +319,7 @@
       "Weil Bäume Wärme abgeben."
      ],
      "correctIndex": 2,
-     "explanationDe": "Genannt wird die Wärmespeicherung von Asphalt und Beton."
+     "explanationDe": "Der Text nennt die Wärmespeicherung von Asphalt und Beton. Dass es dort mehr Menschen gibt oder weniger regnet, wird nicht als Grund genannt."
     },
     {
      "id": "hoeren_t2_mc_02_q2",
@@ -331,7 +331,7 @@
       "Bäume."
      ],
      "correctIndex": 2,
-     "explanationDe": "Sprühnebel kühlt nur punktuell."
+     "explanationDe": "Sprühnebel kühlt nur punktuell und wirkt deshalb weniger. Bäume und helle Dächer werden dagegen als wirksam bezeichnet."
     },
     {
      "id": "hoeren_t2_mc_02_q3",
@@ -343,7 +343,7 @@
       "Die Temperaturen steigen jedes Jahr um zehn Grad."
      ],
      "correctIndex": 0,
-     "explanationDe": "Bäume wachsen langsam; darauf bezieht sich die Aussage."
+     "explanationDe": "Bäume brauchen Jahre, bis sie Schatten geben, deshalb muss früh geplant werden. Die Kosten heller Dächer werden nicht als Grund genannt."
     }
    ]
   },
@@ -367,7 +367,7 @@
       "Die Bezahlung."
      ],
      "correctIndex": 1,
-     "explanationDe": "Fachlich ist die Sprecherin gut angekommen; schwierig waren die ungeschriebenen Regeln."
+     "explanationDe": "Fachlich ist die Sprecherin gut angekommen. Schwierig waren die unausgesprochenen Regeln, etwa wer wann Mails beantwortet."
     },
     {
      "id": "hoeren_t2_mc_03_q2",
@@ -379,7 +379,7 @@
       "Sie hat aufgehört nachzufragen und stattdessen beobachtet."
      ],
      "correctIndex": 3,
-     "explanationDe": "Am Anfang fragte sie viel nach, später beobachtete sie und machte Notizen."
+     "explanationDe": "Am Anfang fragte sie viel nach, später beobachtete sie und machte Notizen. Einen Abteilungswechsel oder eine Schulung nennt sie nicht."
     },
     {
      "id": "hoeren_t2_mc_03_q3",
@@ -391,7 +391,7 @@
       "Nur fachlich zu arbeiten."
      ],
      "correctIndex": 0,
-     "explanationDe": "Sie rät zu einer Vertrauensperson für offene Fragen."
+     "explanationDe": "Sie rät zu einer Vertrauensperson für offene Fragen. Schnelle Kritik oder sofortiges Beantworten aller Mails empfiehlt sie nicht."
     }
    ]
   },
@@ -415,7 +415,7 @@
       "Er ist teurer als Kunststoff."
      ],
      "correctIndex": 1,
-     "explanationDe": "Genannt wird der schlechtere Schutz und das höhere Gewicht."
+     "explanationDe": "Karton schützt empfindliche Waren schlechter und ist schwerer. Dass er teurer wäre, sagt der Sprecher nicht."
     },
     {
      "id": "hoeren_t2_mc_04_q2",
@@ -427,7 +427,7 @@
       "Alle Sendungen."
      ],
      "correctIndex": 1,
-     "explanationDe": "Achtzig Prozent der Sendungen."
+     "explanationDe": "Achtzig Prozent der Sendungen gehen inzwischen in Karton, nicht nur zwanzig Prozent oder alle."
     },
     {
      "id": "hoeren_t2_mc_04_q3",
@@ -439,7 +439,7 @@
       "Ob die Firma weiter wächst."
      ],
      "correctIndex": 1,
-     "explanationDe": "Der Sprecher sagt, die nächsten Monate würden es zeigen."
+     "explanationDe": "Offen ist, ob die Zusatzfolie am Ende wirklich Kunststoff spart. Dass Kunden Karton mögen, ist laut Text überwiegend geklärt."
     }
    ]
   },
@@ -463,7 +463,7 @@
       "Nur mit anderen zusammen zu lernen."
      ],
      "correctIndex": 0,
-     "explanationDe": "Die Wiederholung erfolgt am nächsten Tag, nach drei Tagen, nach einer Woche."
+     "explanationDe": "Verteiltes Lernen heißt, in wachsenden Abständen zu wiederholen. Alles an einem Tag zu lernen ist das Gegenteil davon."
     },
     {
      "id": "hoeren_t2_mc_05_q2",
@@ -475,7 +475,7 @@
       "Weil man mehr Pausen macht."
      ],
      "correctIndex": 0,
-     "explanationDe": "Der Sprecher nennt die Anstrengung als Ursache des Effekts."
+     "explanationDe": "Die Anstrengung des Erinnerns verstärkt den Lerneffekt. Dass man dabei weniger vergisst, sagt der Text nicht, im Gegenteil: Man vergisst zwischendurch."
     }
    ]
   },
@@ -499,7 +499,7 @@
       "Sie tragen die Stunden jetzt wöchentlich ein."
      ],
      "correctIndex": 2,
-     "explanationDe": "Künftig wird täglich in einer App erfasst."
+     "explanationDe": "Künftig wird täglich in einer App erfasst; bisher trug man die Stunden am Monatsende in eine Tabelle ein, nicht wöchentlich."
     },
     {
      "id": "hoeren_t2_mc_06_q2",
@@ -511,7 +511,7 @@
       "Die App ist kostenlos."
      ],
      "correctIndex": 0,
-     "explanationDe": "Das ist die genannte Bedingung."
+     "explanationDe": "Der Betriebsrat stimmte nur zu, wenn die Daten nicht zur Leistungskontrolle genutzt werden. Eine Pflichtschulung nennt der Text nicht."
     },
     {
      "id": "hoeren_t2_mc_06_q3",
@@ -523,7 +523,7 @@
       "Zwei Wochen."
      ],
      "correctIndex": 1,
-     "explanationDe": "Vorgesehen sind vier Wochen."
+     "explanationDe": "Vorgesehen ist eine Übergangsfrist von vier Wochen. Die Schulung ist freiwillig und kein Teil der Frist."
     }
    ]
   },
@@ -547,7 +547,7 @@
       "Weil Lithium nicht wertvoll ist."
      ],
      "correctIndex": 0,
-     "explanationDe": "Die Zellen enthalten mehrere Metalle, die sich schwer trennen lassen."
+     "explanationDe": "Die Zellen enthalten mehrere wertvolle Metalle, die sich schwer trennen lassen. Dass es zu wenige Batterien gibt, wird nicht gesagt."
     },
     {
      "id": "hoeren_t2_mc_07_q2",
@@ -559,7 +559,7 @@
       "Rund neunzig Prozent."
      ],
      "correctIndex": 3,
-     "explanationDe": "Genannt werden rund neunzig Prozent."
+     "explanationDe": "Die Anlage soll rund neunzig Prozent des Lithiums zurückgewinnen, nicht nur die Hälfte."
     },
     {
      "id": "hoeren_t2_mc_07_q3",
@@ -571,7 +571,7 @@
       "Mit Haushaltsbatterien."
      ],
      "correctIndex": 2,
-     "explanationDe": "Ein Großteil der Batterien kommt erst später zurück."
+     "explanationDe": "Ein Großteil der Batterien kommt erst in einigen Jahren zurück, deshalb nutzt die Anlage zunächst Produktionsabfälle."
     }
    ]
   },
@@ -803,7 +803,7 @@
       "Bei kurzen Texten."
      ],
      "correctIndex": 1,
-     "explanationDe": "Paraphrasen erkennt sie schlecht."
+     "explanationDe": "Die Software versagt bei Paraphrasen, also sinngemäßen Umformulierungen. Bei wörtlichen Übernahmen funktioniert sie laut Text gut."
     },
     {
      "id": "hoeren_t2_mc_08_q2",
@@ -815,7 +815,7 @@
       "Strengere Strafen."
      ],
      "correctIndex": 2,
-     "explanationDe": "Schulung früh statt erst bei Verdacht."
+     "explanationDe": "Die Referentin empfiehlt, früh im Zitieren zu schulen. Mehr Software oder strengere Strafen nennt sie nicht."
     }
    ]
   },
@@ -839,7 +839,7 @@
       "Mehr Blockbuster."
      ],
      "correctIndex": 0,
-     "explanationDe": "Dokumentarfilme und Gespräche."
+     "explanationDe": "Das Kino zeigt weniger Blockbuster und mehr Dokumentarfilme mit Gesprächen. Mehr Blockbuster wäre das Gegenteil."
     },
     {
      "id": "hoeren_t2_mc_09_q2",
@@ -851,7 +851,7 @@
       "Der Förderverein."
      ],
      "correctIndex": 1,
-     "explanationDe": "Das Café bringt laut Sprecher ein Drittel der Einnahmen; die Eintrittspreise sind gleich geblieben."
+     "explanationDe": "Das Café bringt ein Drittel der Einnahmen. Die Eintrittspreise sind gleich geblieben und bringen daher nicht den neuen Anteil."
     },
     {
      "id": "hoeren_t2_mc_09_q3",
@@ -863,7 +863,7 @@
       "Es gibt keine Förderung."
      ],
      "correctIndex": 1,
-     "explanationDe": "Die Mietsteigerung wird genannt."
+     "explanationDe": "Die Lage bleibt unsicher, weil die Miete im nächsten Jahr steigt. Das Publikum ist laut Text jünger geworden, nicht älter."
     }
    ]
   },
@@ -887,7 +887,7 @@
       "Die Stimme für wirkungslos zu halten."
      ],
      "correctIndex": 3,
-     "explanationDe": "Der häufigste Grund war empfundene Wirkungslosigkeit."
+     "explanationDe": "Am häufigsten nannten die Befragten, ihre Stimme sei wirkungslos. Zeitmangel und Unwissen kamen erst danach."
     },
     {
      "id": "hoeren_t2_mc_10_q2",
@@ -899,7 +899,7 @@
       "Wahllokale im Supermarkt."
      ],
      "correctIndex": 1,
-     "explanationDe": "Genannt werden Gesprächsabende mit Kandidaten und automatisch verschickte Briefwahlunterlagen; eine Wahlpflicht ist nicht erwähnt."
+     "explanationDe": "Geplant sind Gesprächsabende und automatisch verschickte Briefwahlunterlagen. Eine Wahlpflicht wird nicht erwähnt."
     },
     {
      "id": "hoeren_t2_mc_10_q3",
@@ -911,7 +911,7 @@
       "Nie."
      ],
      "correctIndex": 0,
-     "explanationDe": "Ob die Maßnahmen wirken, zeigt sich laut Text im nächsten Jahr, nicht sofort."
+     "explanationDe": "Das Ergebnis zeigt sich erst im nächsten Jahr, nicht sofort."
     }
    ]
   },
@@ -935,7 +935,7 @@
       "Flächen, auf denen Wasser versickern kann."
      ],
      "correctIndex": 3,
-     "explanationDe": "Grünstreifen, Mulden, durchlässiges Pflaster."
+     "explanationDe": "Gegen Starkregen helfen Flächen, auf denen Wasser versickern kann, etwa Mulden und durchlässiges Pflaster. Dichte Flächen verschärfen das Problem."
     },
     {
      "id": "hoeren_t2_mc_11_q2",
@@ -947,7 +947,7 @@
       "Pflegekosten und Platzbedarf."
      ],
      "correctIndex": 3,
-     "explanationDe": "Der Text nennt Kosten für Pflege und den Platzbedarf als Nachteil; Hitze wird nicht erwähnt."
+     "explanationDe": "Der Nachteil sind Pflegekosten und Platzbedarf. Dass die Maßnahmen die Stadt aufheizen, sagt der Text nicht, im Gegenteil: Sie kühlen."
     },
     {
      "id": "hoeren_t2_mc_11_q3",
@@ -959,7 +959,7 @@
       "Eine Kombination mehrerer Maßnahmen."
      ],
      "correctIndex": 3,
-     "explanationDe": "Keine Einzelmaßnahme reicht."
+     "explanationDe": "Der Referent fordert eine Kombination aus Speicher, Versickerung und kontrolliertem Ablauf, keine Einzelmaßnahme."
     }
    ]
   }
