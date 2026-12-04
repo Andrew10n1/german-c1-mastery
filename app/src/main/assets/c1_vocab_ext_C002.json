@@ -5,7 +5,7 @@
  "vocabCards": [
   {
    "id": "xv_C002_001",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Moin",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -13,11 +13,11 @@
    "exampleDe": "In Hamburg sagt man den ganzen Tag lang Moin, egal wann.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_002",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Servus",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -25,11 +25,11 @@
    "exampleDe": "In München begrüßt man Freunde mit Servus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_003",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Grüß Gott",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -37,11 +37,11 @@
    "exampleDe": "Im Schwarzwald sagen viele Leute Grüß Gott zur Begrüßung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_004",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Tschö",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -49,11 +49,11 @@
    "exampleDe": "Im Rheinland verabschiedet man sich oft mit Tschö.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_005",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Hallöchen",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -61,11 +61,11 @@
    "exampleDe": "Hallöchen, ich wollte kurz nachfragen, ob du Zeit hast.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_006",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Na, alles klar?",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -73,11 +73,11 @@
    "exampleDe": "Na, alles klar? Lange nicht gesehen, wie geht es dir?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_007",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Wie geht's?",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -85,11 +85,11 @@
    "exampleDe": "Hallo Maria, wie geht's dir und der Familie?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_008",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Was geht?",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -97,11 +97,11 @@
    "exampleDe": "Hey, was geht? Hast du heute Abend Lust auf Pizza?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_009",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Alles gut.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -109,11 +109,11 @@
    "exampleDe": "Alles gut, mach dir keine Sorgen, wir bekommen das hin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_010",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Geht klar.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -121,11 +121,11 @@
    "exampleDe": "Geht klar, ich bringe die Getränke morgen mit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_011",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Passt schon.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -133,11 +133,11 @@
    "exampleDe": "Passt schon, der Kaffee geht heute auf mich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_012",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Kein Ding.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -145,11 +145,11 @@
    "exampleDe": "Kein Ding, ich hole dich gern vom Bahnhof ab.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_013",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Mir egal.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -157,11 +157,11 @@
    "exampleDe": "Mir egal, entscheide du einfach, wohin wir gehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_014",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Keine Ahnung.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -169,11 +169,11 @@
    "exampleDe": "Keine Ahnung, wo der Schlüssel schon wieder steckt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_015",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Schon gut.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -181,11 +181,11 @@
    "exampleDe": "Schon gut, du musst dich nicht entschuldigen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_016",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Echt jetzt?",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -193,11 +193,11 @@
    "exampleDe": "Echt jetzt? Du hast die Prüfung wirklich bestanden?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_017",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Na klar.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -205,11 +205,11 @@
    "exampleDe": "Na klar helfe ich dir morgen beim Umzug.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_018",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Auf jeden Fall.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -217,11 +217,11 @@
    "exampleDe": "Ich komme auf jeden Fall zu deiner Feier.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_019",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ganz genau.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -229,11 +229,11 @@
    "exampleDe": "Ganz genau, das habe ich auch gemeint.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_020",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Von wegen!",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -241,11 +241,11 @@
    "exampleDe": "Von wegen Ruhe, die Baustelle lärmt von morgens bis abends.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_021",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Wahnsinn!",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -253,11 +253,11 @@
    "exampleDe": "Wahnsinn, wie schnell die Zeit vergeht!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_022",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ach du Schreck!",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -265,11 +265,11 @@
    "exampleDe": "Ach du Schreck, ich habe den Herd angelassen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_023",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ach du meine Güte!",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -277,11 +277,11 @@
    "exampleDe": "Ach du meine Güte, was ist denn hier passiert?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_024",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Du Armer!",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -289,11 +289,11 @@
    "exampleDe": "Du Armer, hast du immer noch Fieber?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_025",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Mensch",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -301,11 +301,11 @@
    "exampleDe": "Mensch, jetzt hör doch mal zu, das ist wichtig!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_026",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Mensch Meier",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -313,11 +313,11 @@
    "exampleDe": "Mensch Meier, was für ein Verkehr heute Morgen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_027",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Hoppla",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -325,11 +325,11 @@
    "exampleDe": "Hoppla, da bin ich wohl auf die falsche Taste gekommen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_028",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Nanu",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -337,11 +337,11 @@
    "exampleDe": "Nanu, bist du heute schon so früh im Büro?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_029",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Igitt",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -349,11 +349,11 @@
    "exampleDe": "Igitt, der Joghurt im Kühlschrank ist längst abgelaufen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_030",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Uff",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -361,11 +361,11 @@
    "exampleDe": "Uff, das war ein extrem anstrengender Arbeitstag.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_031",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Puh",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -373,11 +373,11 @@
    "exampleDe": "Puh, die Prüfung ist endlich geschafft.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_032",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Jein",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -385,11 +385,11 @@
    "exampleDe": "Hast du Lust? Jein, ich bin eigentlich ziemlich müde.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_033",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Tschüss",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -397,11 +397,11 @@
    "exampleDe": "Tschüss, bis morgen, und grüß deine Eltern von mir!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_034",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Bis später.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -409,11 +409,11 @@
    "exampleDe": "Bis später, ich muss jetzt kurz zum Zahnarzt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_035",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Bis dann.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -421,11 +421,11 @@
    "exampleDe": "Wir sehen uns Freitag, bis dann!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_036",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Mach's gut.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -433,11 +433,11 @@
    "exampleDe": "Mach's gut und melde dich, wenn du angekommen bist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_037",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Schönen Feierabend.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -445,11 +445,11 @@
    "exampleDe": "Schönen Feierabend, wir sehen uns morgen früh.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_038",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Schönes Wochenende.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -457,11 +457,11 @@
    "exampleDe": "Schönes Wochenende und erhol dich gut!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_039",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Digga",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Freizeit",
@@ -469,11 +469,11 @@
    "exampleDe": "Digga, das glaubst du doch selbst nicht!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_040",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Alter",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Freizeit",
@@ -481,11 +481,11 @@
    "exampleDe": "Alter, hast du das Spiel gestern gesehen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_041",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Bro",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Freizeit",
@@ -493,7 +493,7 @@
    "exampleDe": "Danke, Bro, du hast mir echt den Tag gerettet.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_042",
@@ -1025,7 +1025,7 @@
   },
   {
    "id": "xv_C002_086",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "mfg",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1033,11 +1033,11 @@
    "exampleDe": "Unter jeder Mail steht bei ihm nur mfg und sein Name.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_087",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "lg",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -1045,11 +1045,11 @@
    "exampleDe": "Sie beendet jede Nachricht mit lg und einem Smiley.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_088",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "vlt",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -1057,11 +1057,11 @@
    "exampleDe": "Im Chat schreibt er oft vlt statt vielleicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_089",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "kA",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -1069,11 +1069,11 @@
    "exampleDe": "Auf meine Frage kam nur die Antwort kA.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_090",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "hdl",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
@@ -1081,11 +1081,11 @@
    "exampleDe": "Sie schrieb am Ende der Nachricht hdl und ein Herz.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_091",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "bzw.",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1093,11 +1093,11 @@
    "exampleDe": "Das kostet zwanzig bzw. dreißig Euro, je nach Größe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_092",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "ggf.",
    "grammarTag": "Füllwort",
    "register": "formell / Arbeit",
@@ -1105,11 +1105,11 @@
    "exampleDe": "Bringen Sie ggf. Ihren Ausweis zum Termin mit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_093",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "z. B.",
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
@@ -1117,11 +1117,11 @@
    "exampleDe": "Viele Städte, z. B. Freiburg, setzen auf Radwege.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_094",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "usw.",
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
@@ -1129,11 +1129,11 @@
    "exampleDe": "Wir brauchen Brot, Käse, Obst usw. für das Picknick.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_095",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "ASAP",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1141,7 +1141,7 @@
    "exampleDe": "Bitte schick mir die Datei ASAP, es ist dringend.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_096",
@@ -1469,7 +1469,7 @@
   },
   {
    "id": "xv_C002_124",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ich bin gleich bei Ihnen.",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1477,7 +1477,7 @@
    "exampleDe": "Ich bin gleich bei Ihnen, einen Moment bitte.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_125",
@@ -1493,7 +1493,7 @@
   },
   {
    "id": "xv_C002_126",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ich rufe zurück.",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1501,7 +1501,7 @@
    "exampleDe": "Ich rufe zurück, sobald ich die Unterlagen habe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_127",
@@ -1517,7 +1517,7 @@
   },
   {
    "id": "xv_C002_128",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Können Sie das wiederholen?",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1525,11 +1525,11 @@
    "exampleDe": "Entschuldigung, können Sie das wiederholen, die Verbindung ist schlecht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_129",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Wie war Ihr Name noch mal?",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1537,11 +1537,11 @@
    "exampleDe": "Entschuldigung, wie war Ihr Name noch mal?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_130",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ich melde mich.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1549,11 +1549,11 @@
    "exampleDe": "Ich melde mich, sobald ich mehr weiß.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_131",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Sprechen wir morgen.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1561,11 +1561,11 @@
    "exampleDe": "Sprechen wir morgen weiter, heute bin ich zu müde.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_132",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Ich schicke dir den Link.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1573,11 +1573,11 @@
    "exampleDe": "Ich schicke dir den Link gleich per Mail.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_133",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Das klappt.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1585,11 +1585,11 @@
    "exampleDe": "Das klappt, ich bin um zehn Uhr im Büro.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_134",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Das passt mir gut.",
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Arbeit",
@@ -1597,11 +1597,11 @@
    "exampleDe": "Dienstag passt mir gut, da habe ich Zeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_135",
-   "pillar": "MODALPARTIKELN",
+   "pillar": "NOMEN_VERB",
    "expression": "Wir sind im Verzug.",
    "grammarTag": "Füllwort",
    "register": "neutral / Arbeit",
@@ -1609,7 +1609,7 @@
    "exampleDe": "Wir sind im Verzug, weil die Lieferung fehlt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK"
   },
   {
    "id": "xv_C002_136",
