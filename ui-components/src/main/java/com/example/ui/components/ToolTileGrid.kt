@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** One tool: an icon and a short one-line label. [tag] becomes the test tag. */
 data class ToolTile(val tag: String, val label: String, val icon: ImageVector, val detail: String? = null)
@@ -78,9 +79,9 @@ fun ToolTileGrid(
                             Spacer(Modifier.size(14.dp))
                             Text(
                                 text = tile.label,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, lineHeight = 22.sp),
                                 color = Color.White,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             if (tile.detail != null) {
@@ -95,7 +96,7 @@ fun ToolTileGrid(
                         }
                     }
                 }
-                repeat(columns - rowTiles.size) { Spacer(Modifier.weight(1f)) }
+                // A lone last tile fills the row (no empty half).
             }
         }
     }

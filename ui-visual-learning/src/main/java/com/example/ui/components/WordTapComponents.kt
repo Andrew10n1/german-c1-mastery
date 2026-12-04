@@ -563,10 +563,15 @@ fun WordMeaningSheet(
 ) {
     if (state == WordLookupUiState.Idle) return
     val palette = LocalVibePalette.current
+    // Immersive shell (4 Dec 2026, worker 4, UNCOMPILED): dark sheet colour, 34dp top radius, slim white handle.
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        dragHandle = { BottomSheetDefaults.DragHandle() },
-        containerColor = palette.cardSurface
+        shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
+        dragHandle = {
+            Box(Modifier.padding(top = 12.dp, bottom = 6.dp).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)))
+        },
+        containerColor = com.example.ui.ds.Immersive.Sheet,
+        contentColor = androidx.compose.ui.graphics.Color.White
     ) {
         Column(
             modifier = Modifier

@@ -228,22 +228,27 @@ private fun ArticleOpeningStage(
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
+            // Source chip (4 Dec 2026, worker 4, UNCOMPILED): label sits on a glass pill so it stays legible on any
+            // photo; credit follows in a lighter tone. Same texts as before.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.imprintStageText.copy(alpha = 0.78f),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = androidx.compose.ui.graphics.Color.White,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), DsShape.pill)
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
                 )
                 if (!credit.isNullOrBlank()) {
                     Text(
                         text = "· $credit",
                         style = MaterialTheme.typography.labelSmall,
-                        color = palette.imprintStageText.copy(alpha = 0.62f),
+                        color = palette.imprintStageText.copy(alpha = 0.75f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -254,8 +259,8 @@ private fun ArticleOpeningStage(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(2.dp)
-                .background(palette.primaryAccent)
+                .height(3.dp)
+                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(palette.primaryAccent, palette.heroSecondaryAccent)))
         )
     }
 }

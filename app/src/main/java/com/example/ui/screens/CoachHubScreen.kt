@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,14 +119,31 @@ fun CoachHubScreen(
                 val debrief = adaptation?.coachDebrief ?: lastCoachDebrief
                 val improvements = learnerEvidenceReport?.improvements.orEmpty()
                 if (debrief == null && improvements.isEmpty()) {
-                    DsStateView(
-                        kind = DsStateKind.EMPTY,
-                        title = "Noch kein Rückblick",
-                        body = "Dein erster Rückblick kommt nach einer bewerteten Session.",
-                        actionLabel = "Mit dem Coach sprechen",
-                        onAction = onTalkToCoach,
-                        visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE) }
-                    )
+                    com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("coach_empty_rueckblick"), contentPadding = 0.dp) {
+                        com.example.ui.ds.HubScene(
+                            com.example.ui.ds.HubSceneKind.Coach,
+                            com.example.ui.ds.HubAccent.Coach,
+                            Modifier.fillMaxWidth().height(150.dp)
+                        )
+                        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                "Noch kein Rückblick",
+                                style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.Black),
+                                color = androidx.compose.ui.graphics.Color.White
+                            )
+                            Text(
+                                "Dein erster Rückblick kommt nach einer bewerteten Session.",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
+                            )
+                            com.example.ui.ds.ImmersiveButton(
+                                text = "Mit dem Coach sprechen",
+                                onClick = onTalkToCoach,
+                                tag = "coach_talk_btn",
+                                accent = com.example.ui.ds.HubAccent.Coach
+                            )
+                        }
+                    }
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                         Text(
@@ -145,7 +164,7 @@ fun CoachHubScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
-                            DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Debrief öffnen", onClick = onOpenDebrief)
+                            com.example.ui.ds.ImmersiveButton(text = "Debrief öffnen", onClick = onOpenDebrief, tag = "coach_open_debrief", primary = false)
                         }
                     }
                 }

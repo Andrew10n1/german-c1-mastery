@@ -208,20 +208,23 @@ fun SpeakHomeScreen(
                 modifier = Modifier.semantics { heading() }
             )
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            LiveRoleplayPersona.entries.forEach { persona ->
-                val on = persona == voiceController.activePersona
-                SpeakChip(
-                    text = persona.badgeDe,
-                    selected = on,
-                    onClick = { voiceController.selectPersona(persona) },
-                    tag = "live_persona_${persona.id}"
-                )
+        SpeakCard(modifier = Modifier.testTag("speak_persona_panel")) {
+            Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                LiveRoleplayPersona.entries.forEach { persona ->
+                    val on = persona == voiceController.activePersona
+                    SpeakChip(
+                        text = persona.badgeDe,
+                        selected = on,
+                        onClick = { voiceController.selectPersona(persona) },
+                        tag = "live_persona_${persona.id}"
+                    )
+                }
             }
         }
         // Lane P (3 Dec 2026, Instinct): the coach's current speaking objective was fed to the
@@ -252,7 +255,7 @@ fun SpeakHomeScreen(
             }
         }
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 340.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             // Lane N: no card around the deck; it sits on the canvas (no box in a box).
             color = androidx.compose.ui.graphics.Color.Transparent,
@@ -370,7 +373,7 @@ fun SpeakHomeScreen(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(28.dp))
-                .background(com.example.ui.ds.Immersive.Glass)
+                .background(androidx.compose.ui.graphics.Color(0xFF0E1428).copy(alpha = 0.94f))
                 .pressScale { showMoreSpeak = !showMoreSpeak }
                 .testTag("speak_more_btn")
                 .padding(horizontal = 14.dp),

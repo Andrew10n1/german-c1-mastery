@@ -80,7 +80,7 @@ fun DiktatScreen(
                 Text(
                     text = "Speichere Wörter mit Beispielsatz, dann startet das Diktat.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
             return@LaneHDaylightScreen
@@ -97,7 +97,7 @@ fun DiktatScreen(
             Text(
                 text = "DEIN SATZ",
                 style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                color = DaylightColors.Cream,
             )
             TextField(
                 value = answer,
