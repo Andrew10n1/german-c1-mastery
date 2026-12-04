@@ -6,3 +6,6 @@
 - ExampleRobolectricTest: `assertEquals(5, categoryScores.size)` changed to `GermanPhonemeCategory.entries.size` (the category count is the enum size by design).
 - Visible UI risk: PhonemeFeedbackCard.PhonemeCategoryStrip lays categories out in one Row with equal weight, so 9 columns instead of 5. NOT rendered or checked. Needs a render before merge.
 - Compiles locally: domain-engine, audio-app, ai-gemini. Tests UNCOMPILED until CI: PhonemeEnumExtensionTest.
+
+## Category strip layout (same day)
+PhonemeCategoryStrip is now a FlowRow with at most five items per row (9 categories: 5 + 4) instead of nine equal columns. Render test PhonemeCategoryStripShotTest writes phoneme_category_strip_nine.png in CI. UNCOMPILED app test until CI.

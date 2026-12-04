@@ -263,9 +263,12 @@ private fun PhonemeCategoryStrip(
     report: GermanPhonemeReport,
     palette: VibePalette
 ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            // 4 Dec 2026 (Instinct): nine categories wrap into rows of five instead of nine equal columns.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().testTag("phoneme_category_strip"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                maxItemsInEachRow = 5
             ) {
                 report.categoryScores.forEach { catScore ->
                     val frac by animateFloatAsState(
