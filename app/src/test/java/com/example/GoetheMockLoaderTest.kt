@@ -68,7 +68,7 @@ class GoetheMockLoaderTest {
     }
 
     @Test fun hoerenFilesLoadWithAudioAndCredit() {
-        GoetheMockLoader.HOEREN_FILES.forEach { f ->
+        (GoetheMockLoader.HOEREN_FILES + GoetheMockLoader.HOEREN_FILES_456).forEach { f ->
             val m = GoetheMockLoader.parse(null, null, text(f))!!
             assertEquals(f, 10, m.hoerenNotes!!.items.size)
             assertEquals(f, 15, m.hoerenMc!!.items.size)
