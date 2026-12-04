@@ -1,0 +1,36 @@
+package com.example
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SpeakingPersonaBankMergeTest {
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private fun ids(asset: String, key: String): List<String> {
+        val arr = JSONObject(context.assets.open(asset).bufferedReader().use { it.readText() }).getJSONArray(key)
+        return (0 until arr.length()).map { arr.getJSONObject(it).getString("id") }
+    }
+
+    @Test
+    fun speakingScenarios_mergedBatch_hasUniqueIds() {
+        val ids = ids("c1_year_speaking_scenarios.json", "speakingScenarios")
+        assertEquals(33, ids.size)
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test
+    fun personas_mergedBatch_hasUniqueIds() {
+        val ids = ids("c1_field_personas.json", "personas")
+        assertEquals(44, ids.size)
+        assertEquals(ids.size, ids.toSet().size)
+        assertTrue(ids.none { it.isBlank() })
+    }
+}
