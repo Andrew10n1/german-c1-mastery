@@ -164,14 +164,17 @@ object YearExpansionLoader {
                 "c1_vocab_ext_005.json", "c1_vocab_ext_006.json", "c1_vocab_ext_007.json", "c1_vocab_ext_008.json",
                 "c1_vocab_ext_009.json", "c1_vocab_ext_B001.json", "c1_vocab_ext_B002.json", "c1_vocab_ext_B003.json",
                 "c1_vocab_ext_C001.json", "c1_vocab_ext_C002.json", "c1_vocab_ext_C003.json", "c1_vocab_ext_C004.json",
-                "c1_vocab_ext_C005.json", "c1_vocab_ext_C006.json", "c1_vocab_ext_C007.json", "c1_vocab_ext_C008.json"
+                "c1_vocab_ext_C005.json", "c1_vocab_ext_C006.json", "c1_vocab_ext_C007.json", "c1_vocab_ext_C008.json",
+                "c1_vocab_ext_C009.json", "c1_vocab_ext_C010.json", "c1_vocab_ext_C011.json"
             ).flatMap { name ->
                 runCatching { parseVocabCards(readJsonObject(context, name).optJSONArray("vocabCards")) }
                     .getOrDefault(emptyList())
             }
             // Dedupe on lowercased expression, first wins (deck cards before extension batches).
+            // 4 Dec 2026 (owner pick via Main): the human-sentence rebuilds repeat expressions across
+            // batches; the first occurrence wins so no word appears twice in the app.
             val extraVocab = (parseVocabCards(chunksRoot.optJSONArray("vocabCards")) + vocabExtBatches)
-                .distinctBy { it.id }
+                .distinctBy { it.expression.trim().lowercase() }
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
             val scenarioDerivedProbes = deriveIrtProbesFromScenarios(extraExercises)
             val missionDerivedProbes = deriveIrtProbesFromAuthenticMissions(authenticMissions)
