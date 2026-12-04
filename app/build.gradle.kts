@@ -115,6 +115,8 @@ android {
     }
   }
   compileOptions {
+    // 4 Dec 2026, Instinct: java.time on minSdk 24 (lint NewApi, real fix).
+    isCoreLibraryDesugaringEnabled = true
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
@@ -284,6 +286,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 // in the Phase 4 cleanup — no code or docs referenced it, and the permission
 // flows already use the Activity Result API.
 dependencies {
+  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
   implementation(project(":core-model"))
   implementation(project(":core-diagnostics"))
   implementation(project(":data-local"))
