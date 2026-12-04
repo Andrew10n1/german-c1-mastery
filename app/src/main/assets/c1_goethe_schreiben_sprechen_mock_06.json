@@ -1,0 +1,186 @@
+{
+ "id": "c1_schreiben_sprechen_mock_06",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 1",
+   "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+   "time_min": 65,
+   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "min_words": 200,
+   "topics": [
+    {
+     "id": 1,
+     "title": "Vier-Tage-Woche",
+     "context": "In einem Wirtschaftsmagazin wird diskutiert, ob Vollzeitbeschäftigte künftig nur noch vier Tage pro Woche arbeiten sollten.",
+     "task": "Schreiben Sie einen Leserbrief mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Ihre eigene Arbeitszeit oder die Ihres Umfelds",
+      "Bedeutung der Arbeit in der Gesellschaft Ihres Landes",
+      "Vorteile einer kürzeren Arbeitswoche",
+      "Mögliche Probleme für Unternehmen",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Tourismus in kleinen Städten",
+     "context": "In einer historischen Kleinstadt kommen im Sommer mehr Touristen als Einwohner. Der Stadtrat überlegt, die Zahl der Besucher zu begrenzen.",
+     "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Ihre eigenen Erfahrungen als Reisende/r",
+      "Bedeutung des Tourismus in Ihrem Land",
+      "Vorteile für die Stadt",
+      "Nachteile für die Einwohner",
+      "Ihre persönliche Meinung"
+     ]
+    }
+   ],
+   "checklist_for_self_assessment": [
+    "Alle fünf Leitpunkte behandelt?",
+    "Aufbau mit Einleitung, Hauptteil, Schluss?",
+    "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+    "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+    "Mindestens 200 Wörter?"
+   ],
+   "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+   "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Paul,\n\nich muss das Fitnessstudio loswerden. Seit dem 1. Juli wohne ich in Hamburg, das Studio ist knapp 60 Kilometer von meiner neuen Wohnung entfernt, ich kann gar nicht mehr hin. Der Vertrag läuft noch bis November, 39 Euro im Monat.\n\nIn den Bedingungen steht, dass man bei einem Umzug sonderkündigen darf. Ich kündige also heute, schicke eine Kopie der Meldebescheinigung mit und bitte um eine schriftliche Bestätigung.\n\nBis dann\nAlex",
+   "letter_2": "An FitLine Studio GmbH, Mitgliederverwaltung\n\nSehr __(0)__ Damen und Herren,\n\nhiermit __(01)__ ich meinen Vertrag, Mitgliedsnummer 48213, außerordentlich zum nächstmöglichen Termin.\n\nDer Grund: Ich bin am 1. Juli berufsbedingt nach Hamburg __(02)__. Das Studio ist von meiner neuen Wohnung etwa 60 Kilometer __(03)__. Eine regelmäßige Nutzung ist daher nicht mehr __(04)__. Nach Ihren Allgemeinen Geschäftsbedingungen besteht in solchen Fällen ein Recht __(05)__ Sonderkündigung.\n\nEine Kopie der Meldebescheinigung füge ich diesem Schreiben __(06)__. Ich bitte Sie, mir den Eingang der Kündigung schriftlich zu __(07)__. Bitte ziehen Sie ab dem Vertragsende keine Beiträge mehr von meinem Konto __(08)__. Sollten Sie die Sonderkündigung nicht akzeptieren, bitte ich um eine schriftliche __(09)__.\n\nMit freundlichen __(10)__\nAlexander Frey",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "kündige"
+     ],
+     "why": "1. Person Präsens, vgl. Brief 1"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "umgezogen",
+      "gezogen"
+     ],
+     "why": "Perfekt mit sein"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "entfernt"
+     ],
+     "why": "Kilometer entfernt, vgl. Brief 1"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "möglich"
+     ],
+     "why": "Adjektiv nach 'nicht mehr', vgl. Brief 1 'kann gar nicht mehr hin'"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "auf"
+     ],
+     "why": "Recht auf + Akkusativ"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "bei"
+     ],
+     "why": "beifügen, trennbares Verb am Satzende; vgl. 'schicke ... mit'"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bestätigen"
+     ],
+     "why": "bitten, zu + Infinitiv, vgl. Brief 1"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "ein"
+     ],
+     "why": "einziehen, trennbares Verb"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "Begründung",
+      "Erklärung",
+      "Stellungnahme"
+     ],
+     "why": "Nomen nach Adjektiv"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "prompts": [
+    {
+     "candidate": 1,
+     "stimulus": "Künstliche Intelligenz wird im Alltag und im Beruf immer häufiger eingesetzt. Welche Chancen und welche Risiken sehen Sie?",
+     "points": [
+      "Beispiel für den Einsatz von KI (eigene Erfahrung?)",
+      "Bedeutung neuer Technologien in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    },
+    {
+     "candidate": 2,
+     "stimulus": "Immer mehr Menschen leben allein in der Stadt. Welche Folgen hat das für den Alltag und das Zusammenleben?",
+     "points": [
+      "Beispiel für Wohnformen (eigene Erfahrung?)",
+      "Bedeutung der Familie in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    }
+   ],
+   "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "situation": "Ihre Deutschkursgruppe will am Kursende gemeinsam etwas unternehmen. Ihr Budget beträgt 400 Euro. Sie müssen sich auf einen Vorschlag einigen.",
+   "options": [
+    "Ein Wochenende in einer Jugendherberge in den Bergen",
+    "Ein gemeinsames Abendessen mit Stadtführung",
+    "Ein Tagesausflug mit Besuch eines Museums"
+   ],
+   "content_points": [
+    "Kosten pro Person",
+    "Wer kann teilnehmen (Zeit, Mobilität)?",
+    "Gelegenheit, Deutsch zu sprechen"
+   ],
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

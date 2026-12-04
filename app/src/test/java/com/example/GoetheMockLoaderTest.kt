@@ -37,8 +37,21 @@ class GoetheMockLoaderTest {
         }
     }
 
+    @Test fun mocks04To06HaveLesenSchreibenSprechen() {
+        GoetheMockLoader.LESEN_FILES_456.indices.forEach { i ->
+            val f = GoetheMockLoader.LESEN_FILES_456[i]
+            val m = GoetheMockLoader.parse(text(f), text(GoetheMockLoader.SCHREIBEN_SPRECHEN_FILES_456[i]))!!
+            assertEquals(f, 10, m.lesen1!!.items.size)
+            assertTrue(f, m.lesen2!!.items.size in 6..10)
+            assertEquals(f, 5, m.lesen3!!.items.size)
+            assertNotNull(f, m.schreiben1); assertEquals(f, 10, m.schreiben2!!.items.size)
+            assertNotNull(f, m.sprechen1); assertNotNull(f, m.sprechen2)
+            assertTrue(f, m.lesen1!!.source.url.startsWith("https://de.wikipedia.org/"))
+        }
+    }
+
     @Test fun mockIdsAreUnique() {
-        val ids = listOf(GoetheMockLoader.LESEN_FILE, GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3)
+        val ids = (listOf(GoetheMockLoader.LESEN_FILE, GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3) + GoetheMockLoader.LESEN_FILES_456)
             .map { GoetheMockLoader.parse(text(it), null)!!.id }
         assertEquals(ids.size, ids.toSet().size)
     }

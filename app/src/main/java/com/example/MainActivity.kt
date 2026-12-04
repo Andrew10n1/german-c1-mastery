@@ -998,6 +998,10 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_HOEREN_UEBUNG) {
+                        com.example.ui.screens.HoerenUebungScreen(onBack = { popOrGoHome() })
+                    }
+
                     composable(ROUTE_SCHREIBEN_AUFGABEN) {
                         com.example.ui.screens.SchreibenAufgabenScreen(onBack = { popOrGoHome() })
                     }

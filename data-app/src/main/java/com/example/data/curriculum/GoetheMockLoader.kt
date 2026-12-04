@@ -99,6 +99,9 @@ object GoetheMockLoader {
     const val LESEN_FILE = "c1_goethe_lesen_mock_01.json"
     const val LESEN_FILE_2 = "c1_goethe_lesen_mock_02.json"
     const val LESEN_FILE_3 = "c1_goethe_lesen_mock_03.json"
+    /** Mocks 04 to 06: Lesen plus Schreiben/Sprechen, no Hören file yet. */
+    val LESEN_FILES_456 = listOf("c1_goethe_lesen_mock_04.json", "c1_goethe_lesen_mock_05.json", "c1_goethe_lesen_mock_06.json")
+    val SCHREIBEN_SPRECHEN_FILES_456 = listOf("c1_goethe_schreiben_sprechen_mock_04.json", "c1_goethe_schreiben_sprechen_mock_05.json", "c1_goethe_schreiben_sprechen_mock_06.json")
     val HOEREN_FILES = listOf("c1_goethe_hoeren_mock_01.json", "c1_goethe_hoeren_mock_02.json", "c1_goethe_hoeren_mock_03.json")
     const val SCHREIBEN_SPRECHEN_FILE = "c1_goethe_schreiben_sprechen_mock_01.json"
     const val SCHREIBEN_SPRECHEN_FILE_2 = "c1_goethe_schreiben_sprechen_mock_02.json"
@@ -119,7 +122,7 @@ object GoetheMockLoader {
             parse(read(LESEN_FILE), read(SCHREIBEN_SPRECHEN_FILE), read(HOEREN_FILES[0])),
             parse(read(LESEN_FILE_2), read(SCHREIBEN_SPRECHEN_FILE_2), read(HOEREN_FILES[1])),
             parse(read(LESEN_FILE_3), read(SCHREIBEN_SPRECHEN_FILE_3), read(HOEREN_FILES[2]))
-        )
+        ) + LESEN_FILES_456.indices.mapNotNull { parse(read(LESEN_FILES_456[it]), read(SCHREIBEN_SPRECHEN_FILES_456[it])) }
     }
 
     fun parse(lesenJson: String?, schreibenSprechenJson: String?, hoerenJson: String? = null): GoetheMock? {
