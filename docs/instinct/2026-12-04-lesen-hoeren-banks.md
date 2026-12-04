@@ -1,2 +1,3 @@
 # Lesen Teile 2-4 and Hören clip banks (4 Dec 2026, Instinct)
 New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoeren_clips_bank.json. Seed content: 2 Lesen tasks (MC, Satzergänzung), 2 Hören tasks (richtig/falsch, MC), self-written, machine-reviewed only. Not wired to any screen. Format spec for lane S: docs/content/lane-s-lesen-hoeren-spec-2026-12-04.md. data-app compiles locally; tests UNCOMPILED until CI.
+- Batches merged 4 Dec 2026: Lesen batch 001 (9 tasks) and Hören batch 001 (10 tasks) from lane S. Options and pools shuffle on load (richtig/falsch keeps order). ZUORDNUNG now rejects reused pool entries. Spec lists domain keys, ZUORDNUNG example and supported parts. UNCOMPILED tests until CI.

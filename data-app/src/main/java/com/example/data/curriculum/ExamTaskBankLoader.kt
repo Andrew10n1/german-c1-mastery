@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import org.json.JSONObject
 import java.io.File
+import kotlin.random.Random
 
 /**
  * Lesen (Teile 2 to 4) and Hören (short clips) exam-task banks (4 Dec 2026, Instinct).
@@ -47,10 +48,13 @@ object ExamTaskBankLoader {
     const val LESEN_FILE = "c1_lesen_teile_bank.json"
     const val HOEREN_FILE = "c1_hoeren_clips_bank.json"
 
-    fun loadLesen(context: Context? = null): List<ExamTask> = load(LESEN_FILE, ExamTaskSkill.LESEN, context)
-    fun loadHoeren(context: Context? = null): List<ExamTask> = load(HOEREN_FILE, ExamTaskSkill.HOEREN, context)
+    /** Options (MC) and pools (Satzergänzung, Zuordnung) are shuffled on load when [random] is given; richtig/falsch keeps its order. */
+    fun loadLesen(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
+        load(LESEN_FILE, ExamTaskSkill.LESEN, context, random)
+    fun loadHoeren(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
+        load(HOEREN_FILE, ExamTaskSkill.HOEREN, context, random)
 
-    private fun load(name: String, skill: ExamTaskSkill, context: Context?): List<ExamTask> {
+    private fun load(name: String, skill: ExamTaskSkill, context: Context?, random: Random?): List<ExamTask> {
         val raw = (if (context != null) {
             runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
         } else null) ?: listOf(
@@ -61,20 +65,20 @@ object ExamTaskBankLoader {
             Log.w(TAG, "$name not found; serving empty list.")
             return emptyList()
         }
-        return runCatching { parse(JSONObject(raw), skill) }
+        return runCatching { parse(JSONObject(raw), skill, random) }
             .onFailure { Log.w(TAG, "$name unreadable, serving empty list: ${it.message}", it) }
             .getOrDefault(emptyList())
     }
 
-    fun parse(root: JSONObject, skill: ExamTaskSkill): List<ExamTask> {
+    fun parse(root: JSONObject, skill: ExamTaskSkill, random: Random? = null): List<ExamTask> {
         val tasks = root.optJSONArray("tasks") ?: return emptyList()
         val seen = mutableSetOf<String>()
         return (0 until tasks.length()).mapNotNull { i ->
-            runCatching { parseTask(tasks.getJSONObject(i), skill, seen) }.getOrNull()
+            runCatching { parseTask(tasks.getJSONObject(i), skill, seen, random) }.getOrNull()
         }
     }
 
-    private fun parseTask(e: JSONObject, skill: ExamTaskSkill, seen: MutableSet<String>): ExamTask? {
+    private fun parseTask(e: JSONObject, skill: ExamTaskSkill, seen: MutableSet<String>, random: Random?): ExamTask? {
         val id = e.getString("id")
         require(e.getString("skill") == skill.name) { "task $id has the wrong skill" }
         val format = ExamTaskFormat.valueOf(e.getString("format"))
@@ -106,12 +110,30 @@ object ExamTaskBankLoader {
         if (format == ExamTaskFormat.SATZERGAENZUNG) {
             val text = passage ?: error("task $id needs passageDe")
             (1..questions.size).forEach { n -> require(text.contains("[$n]")) { "task $id passage lacks gap [$n]" } }
-            require(questions.map { it.correctIndex }.toSet().size == questions.size) { "task $id reuses a pool sentence" }
+        }
+        if (format == ExamTaskFormat.SATZERGAENZUNG || format == ExamTaskFormat.ZUORDNUNG) {
+            require(questions.map { it.correctIndex }.toSet().size == questions.size) { "task $id reuses a pool entry" }
         }
         if (!seen.add(id)) return null
+        val shuffled = if (random == null || format == ExamTaskFormat.RICHTIG_FALSCH) questions
+        else shuffleQuestions(questions, format, random)
         return ExamTask(
             id, skill, e.getInt("teil"), format, e.getString("domain"), e.getString("titleDe"),
-            e.getString("instructionDe"), passage, transcript, questions
+            e.getString("instructionDe"), passage, transcript, shuffled
         )
+    }
+
+    /** Shuffles options and keeps correctIndex pointing at the same text. Pools share one order across the task. */
+    private fun shuffleQuestions(qs: List<ExamQuestion>, format: ExamTaskFormat, random: Random): List<ExamQuestion> {
+        if (format == ExamTaskFormat.MC) return qs.map { shuffleOne(it, random) }
+        val order = qs.first().options.indices.shuffled(random)
+        return qs.map { q ->
+            q.copy(options = order.map { q.options[it] }, correctIndex = order.indexOf(q.correctIndex))
+        }
+    }
+
+    private fun shuffleOne(q: ExamQuestion, random: Random): ExamQuestion {
+        val order = q.options.indices.shuffled(random)
+        return q.copy(options = order.map { q.options[it] }, correctIndex = order.indexOf(q.correctIndex))
     }
 }
