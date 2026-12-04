@@ -108,7 +108,7 @@
       "Es berät Antragsteller bei Umbauten."
      ],
      "correctIndex": 1,
-     "explanationDe": "Das Programm prüft die Vollständigkeit und leitet einfache Fälle weiter. Dass es selbst genehmigt, bestreitet die Verwaltung ausdrücklich."
+     "explanationDe": "Das Programm prüft Unterlagen und leitet einfache Fälle weiter. Dass es selbst genehmigt, bestreitet die Verwaltung ausdrücklich."
     },
     {
      "id": "lesen_t3_mc_02_q2",
@@ -120,7 +120,7 @@
       "Vor Beschwerden von Antragstellern."
      ],
      "correctIndex": 1,
-     "explanationDe": "Der Personalrat fürchtet, Mitarbeiter würden nur noch Fehler korrigieren und ihr Fachwissen verlieren. Über Kosten oder Beschwerden steht nichts im Text."
+     "explanationDe": "Der Personalrat fürchtet den Verlust von Fachwissen. Kosten oder Beschwerden von Antragstellern werden im Text nicht genannt."
     },
     {
      "id": "lesen_t3_mc_02_q3",
@@ -132,7 +132,7 @@
       "Von der Entscheidung des Denkmalschutzes."
      ],
      "correctIndex": 1,
-     "explanationDe": "Die Auswertung im Herbst soll darüber entscheiden. Der Personalrat hat laut Text kein Vetorecht."
+     "explanationDe": "Eine Auswertung im Herbst soll entscheiden. Der Personalrat hat laut Text kein Mitspracherecht über die Ausweitung."
     }
    ]
   },
@@ -156,7 +156,7 @@
       "Weniger Konflikte unter Nachbarn."
      ],
      "correctIndex": 1,
-     "explanationDe": "Sie wollte zufällige Begegnungen fördern. Konflikte waren nicht das Ziel, sondern eine Folge."
+     "explanationDe": "Die Architektin wollte zufällige Begegnungen fördern. Konflikte waren nur eine Folge, nicht das Ziel."
     },
     {
      "id": "lesen_t3_mc_03_q2",
@@ -168,7 +168,7 @@
       "Die Siedlung ist unbeliebt."
      ],
      "correctIndex": 1,
-     "explanationDe": "Drei Viertel kennen mindestens fünf Nachbarn. Dass Bewohner Zäune wünschen, steht nicht im Text."
+     "explanationDe": "Drei Viertel kennen mindestens fünf Nachbarn. Dass die Bewohner Zäune wünschen, steht nirgends."
     },
     {
      "id": "lesen_t3_mc_03_q3",
@@ -180,7 +180,7 @@
       "Die Hecken sind gepflegt."
      ],
      "correctIndex": 1,
-     "explanationDe": "Die Soziologen sagen, offene Grenzen böten mehr Anlass zum Streit, aber auch mehr Gelegenheiten zur Klärung."
+     "explanationDe": "Die Soziologen sagen, offene Grenzen böten auch mehr Gelegenheit, Streit zu klären. Dass es keine Konflikte gibt, widerspricht dem Text."
     },
     {
      "id": "lesen_t3_mc_03_q4",
@@ -192,7 +192,7 @@
       "Die Befragung war zu klein."
      ],
      "correctIndex": 0,
-     "explanationDe": "Der Text nennt als Grund, dass in Lindenhof viele Familien seit Jahrzehnten wohnen."
+     "explanationDe": "Der Text nennt, dass viele Familien seit Jahrzehnten dort wohnen. Die Befragungsgröße oder Kosten werden nicht als Grund genannt."
     }
    ]
   },
@@ -216,7 +216,7 @@
       "Die Produktion wurde ins Ausland verlegt."
      ],
      "correctIndex": 1,
-     "explanationDe": "Viele beziehen wichtige Komponenten von mindestens zwei Anbietern. Das Gegenteil, nur der billigste Anbieter, galt früher."
+     "explanationDe": "Wichtige Komponenten kommen häufiger von mindestens zwei Anbietern. Nur beim billigsten Anbieter zu kaufen galt früher."
     },
     {
      "id": "lesen_t3_mc_04_q2",
@@ -228,7 +228,7 @@
       "Widerstandsfähigkeit ist nicht messbar."
      ],
      "correctIndex": 1,
-     "explanationDe": "Der Text beschreibt, dass Lager und mehrere Lieferanten Geld binden und die Bilanz belasten."
+     "explanationDe": "Der Gegensatz meint, dass mehr Sicherheit zusätzlich kostet, etwa durch Lager und mehrere Lieferanten. Dass Effizienz automatisch robust macht, widerspricht dem Text."
     },
     {
      "id": "lesen_t3_mc_04_q3",
@@ -240,7 +240,7 @@
       "Er wurde dazu gesetzlich verpflichtet."
      ],
      "correctIndex": 1,
-     "explanationDe": "Er ist überzeugt, dass sich die Mehrkosten rechnen, sobald ein Engpass kommt."
+     "explanationDe": "Der Zulieferer erwartet, dass sich die Mehrkosten bei einem Engpass rechnen. Rabatte oder gesetzliche Pflichten nennt er nicht."
     }
    ]
   },
@@ -264,7 +264,7 @@
       "Wie lange man vor Prüfungen schlafen soll."
      ],
      "correctIndex": 1,
-     "explanationDe": "Gesichert ist laut Text nur, dass Schlaf wichtig fürs Lernen ist; die Rolle der Phasen ist strittig."
+     "explanationDe": "Gesichert ist nur, dass Schlaf für das Lernen wichtig ist. Welche Phase was festigt, ist laut Text strittig."
     },
     {
      "id": "lesen_t3_mc_05_q2",
@@ -276,7 +276,7 @@
       "Gestörter Schlaf verbessert das Erkennen von Zusammenhängen."
      ],
      "correctIndex": 0,
-     "explanationDe": "Das ist die Aussage der Studie. Die Einbußen nach Störung waren bei den Zusammenhängen größer."
+     "explanationDe": "Die Studie legt nahe: Tiefschlaf festigt Fakten, Traumschlaf hilft beim Verknüpfen. Die umgekehrte Zuordnung steht nicht im Text."
     },
     {
      "id": "lesen_t3_mc_05_q3",
@@ -288,7 +288,7 @@
       "Die Begriffe waren zu schwer."
      ],
      "correctIndex": 0,
-     "explanationDe": "Der Text nennt die kleine Gruppe aus jungen Erwachsenen als Grund."
+     "explanationDe": "Die Gruppe war klein und bestand nur aus jungen Erwachsenen. Eine fehlende Kontrollgruppe wird nicht erwähnt."
     }
    ]
   },
@@ -312,7 +312,7 @@
       "Turniere werden abgeschafft."
      ],
      "correctIndex": 1,
-     "explanationDe": "Die Jüngeren würden sich gern engagieren, scheuen aber die Verbindlichkeit."
+     "explanationDe": "Viele Jüngere würden sich gern engagieren, scheuen aber die Verbindlichkeit. Mangelndes Interesse, wie oft behauptet, widerlegt die Untersuchung."
     },
     {
      "id": "lesen_t3_mc_06_q2",
@@ -324,7 +324,7 @@
       "Die Buchhaltung ausgelagert."
      ],
      "correctIndex": 1,
-     "explanationDe": "Sie zerlegen Aufgaben in kleine Projekte von wenigen Wochen."
+     "explanationDe": "Einige Vereine zerlegen Aufgaben in kleine Projekte. Dass Ämter abgeschafft werden, steht nicht im Text."
     },
     {
      "id": "lesen_t3_mc_06_q3",
@@ -336,7 +336,7 @@
       "Stellvertreter sind rechtlich unzulässig."
      ],
      "correctIndex": 1,
-     "explanationDe": "Kritiker meinen, solche Modelle lösten dauerhafte Aufgaben nicht."
+     "explanationDe": "Kritiker sagen, solche Modelle lösten dauerhafte Aufgaben wie Buchhaltung nicht. Kosten werden nicht kritisiert."
     },
     {
      "id": "lesen_t3_mc_06_q4",
@@ -348,7 +348,7 @@
       "Mehr Werbung für das Ehrenamt."
      ],
      "correctIndex": 2,
-     "explanationDe": "Der Verband empfiehlt ausdrücklich die Mischung aus beidem."
+     "explanationDe": "Der Verband empfiehlt beides: feste Ämter mit Stellvertretern und befristete Projekte. Nur eines von beiden wäre nicht die Empfehlung."
     }
    ]
   },
@@ -373,19 +373,19 @@
      "id": "lesen_t2_satz_02_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 1,
-     "explanationDe": "Der Satz greift das „Statussymbol“ auf und leitet mit „jedoch“ zur Veränderung über."
+     "explanationDe": "Der Satz greift das Statussymbol Dienstwagen auf und leitet mit „jedoch“ zur Veränderung über. Der Satz zu Autoherstellern passt nicht, weil die Preise sonst nirgends Thema sind."
     },
     {
      "id": "lesen_t2_satz_02_q2",
      "stemDe": "Lücke 2",
      "correctIndex": 0,
-     "explanationDe": "„Stattdessen“ bezieht sich auf den Verzicht aus dem vorigen Satz und nennt die Alternative."
+     "explanationDe": "„Stattdessen“ bezieht sich auf den Verzicht aus dem vorigen Satz und nennt die Alternative. Der Satz über das Autofahren ungern passt nicht, weil er keine Alternative nennt."
     },
     {
      "id": "lesen_t2_satz_02_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 3,
-     "explanationDe": "Der Satz ergänzt die Perspektive der Unternehmen, passend zu „Steuerlast“ davor und „Personalberater“ danach."
+     "explanationDe": "Der Satz ergänzt die Sicht der Unternehmen und passt zwischen „Steuerlast“ und „Personalberater“. Der Satz zum Mobilitätsbudget ist schon in Lücke 2 gebraucht."
     }
    ]
   },
@@ -410,19 +410,19 @@
      "id": "lesen_t2_satz_03_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 1,
-     "explanationDe": "„Damit“ zieht die Folgerung aus der Speicherleistung im ersten Satz."
+     "explanationDe": "„Damit“ zieht die Folgerung aus der Speicherleistung im ersten Satz. Der Satz über nährstoffarme Böden hat keinen Bezug zum Klimaschutz."
     },
     {
      "id": "lesen_t2_satz_03_q2",
      "stemDe": "Lücke 2",
      "correctIndex": 0,
-     "explanationDe": "„Dieser Speicher“ greift den Kohlenstoffspeicher auf und führt zur Entwässerung weiter."
+     "explanationDe": "„Dieser Speicher“ greift den Kohlenstoffspeicher auf und führt zur Entwässerung weiter. Der Satz über den Wasserstand passt erst in Lücke 3."
     },
     {
      "id": "lesen_t2_satz_03_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 4,
-     "explanationDe": "Der Satz erklärt, worauf es bei der Wiedervernässung ankommt, bevor die Landwirte genannt werden."
+     "explanationDe": "Der Satz erklärt, worauf es bei der Wiedervernässung ankommt. Die Milliarden des Bundes passen nicht, weil der Absatz davor schon von Fördermitteln des Landes spricht."
     }
    ]
   },
@@ -447,19 +447,19 @@
      "id": "lesen_t2_satz_04_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 0,
-     "explanationDe": "Der Satz erklärt die Ursache und bereitet die Fachbegriffe vor."
+     "explanationDe": "Der Satz erklärt die Ursache und bereitet die Fachbegriffe vor. Der Satz über Studierende passt nicht, weil davor von Menschen allgemein die Rede ist."
     },
     {
      "id": "lesen_t2_satz_04_q2",
      "stemDe": "Lücke 2",
      "correctIndex": 4,
-     "explanationDe": "Der Satz nennt die Folge der Gegenwartsverzerrung; der nächste Satz beginnt mit der Gegenmaßnahme."
+     "explanationDe": "Der Satz nennt die Folge der Gegenwartsverzerrung. Der Satz über Ratgeber und Zeitpläne passt nicht, weil danach die Gegenmaßnahme folgt."
     },
     {
      "id": "lesen_t2_satz_04_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 2,
-     "explanationDe": "„Dadurch“ bezieht sich auf das Zerlegen der Aufgabe; das Beispiel danach illustriert die geringe Hemmschwelle."
+     "explanationDe": "„Dadurch“ bezieht sich auf das Zerlegen der Aufgabe. Der Satz über Gehirn und Belohnung steht schon in Lücke 1."
     }
    ]
   },
@@ -484,19 +484,19 @@
      "id": "lesen_t2_satz_05_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 0,
-     "explanationDe": "Der Satz begründet den Vorteil von Teams und passt zum Vergleich davor."
+     "explanationDe": "Der Satz begründet den Vorteil von Teams und passt zum Vergleich davor. Der Satz über Streit passt erst nach „Allerdings“."
     },
     {
      "id": "lesen_t2_satz_05_q2",
      "stemDe": "Lücke 2",
      "correctIndex": 1,
-     "explanationDe": "Er stützt „Allerdings … keine Garantie“ mit der Konfliktursache."
+     "explanationDe": "Er stützt „Allerdings … keine Garantie“ mit der Konfliktursache. Der Satz über das Alter der Gründer hat keinen Bezug zu Teams."
     },
     {
      "id": "lesen_t2_satz_05_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 4,
-     "explanationDe": "„Unklare Zuständigkeiten“ passt zu „Aufgaben und Anteile verteilt“ im folgenden Satz und begründet das Interesse der Investoren."
+     "explanationDe": "„Unklare Zuständigkeiten“ passt zu „Aufgaben und Anteile verteilt“ im Folgesatz. Der Satz über Mindestkapital von Banken passt nicht zu den Investoren."
     }
    ]
   },
@@ -520,7 +520,7 @@
       "Die Zahl der Bewerbungen."
      ],
      "correctIndex": 1,
-     "explanationDe": "Die meisten Rückfragen betrafen nicht die Höhe, sondern die Kriterien."
+     "explanationDe": "Die meisten Rückfragen betrafen die Kriterien der Einstufung, nicht die Höhe der Gehälter."
     },
     {
      "id": "lesen_t3_mc_07_q2",
@@ -532,7 +532,7 @@
       "Es nahm die Maßnahme zurück."
      ],
      "correctIndex": 0,
-     "explanationDe": "Das Unternehmen veröffentlichte einen Leitfaden."
+     "explanationDe": "Das Unternehmen erstellte einen Leitfaden zur Einstufung. Die Maßnahme wurde nicht zurückgenommen."
     },
     {
      "id": "lesen_t3_mc_07_q3",
@@ -544,7 +544,7 @@
       "Führungskräfte verdienen weniger."
      ],
      "correctIndex": 1,
-     "explanationDe": "Begründungen für Gehaltsentscheidungen waren bislang nicht üblich."
+     "explanationDe": "Abteilungsleiter müssen Gehaltsentscheidungen begründen, was bislang nicht üblich war. Dass sie keine Gehälter mehr festlegen dürfen, steht nicht im Text."
     },
     {
      "id": "lesen_t3_mc_07_q4",
@@ -556,7 +556,7 @@
       "Ob sich Lohnunterschiede langfristig verringern."
      ],
      "correctIndex": 3,
-     "explanationDe": "Dazu sei es nach so kurzer Zeit zu früh."
+     "explanationDe": "Offen ist, ob sich die Lohnunterschiede langfristig verringern. Dass mehr Bewerbungen eingehen, ist dagegen schon belegt."
     }
    ]
   },
@@ -580,7 +580,7 @@
       "Sie ist nur in Krankenhäusern verfügbar."
      ],
      "correctIndex": 2,
-     "explanationDe": "Die Umfrage nennt fehlendes Wissen und Datenschutzbedenken."
+     "explanationDe": "Viele wissen nicht, wie man die Akte aktiviert, oder haben Datenschutzbedenken. Die Kosten werden nicht genannt."
     },
     {
      "id": "lesen_t3_mc_08_q2",
@@ -592,7 +592,7 @@
       "Versicherte können selbst bestimmen, wer was sieht, aber das ist schwer verständlich."
      ],
      "correctIndex": 3,
-     "explanationDe": "Das Recht besteht, ist aber schwer verständlich."
+     "explanationDe": "Versicherte bestimmen selbst, wer was sieht, aber das Recht ist schwer verständlich. Dass Daten automatisch an alle gehen, widerspricht dem Text."
     },
     {
      "id": "lesen_t3_mc_08_q3",
@@ -604,7 +604,7 @@
       "Die Software sei langsam und der Aufwand hoch."
      ],
      "correctIndex": 3,
-     "explanationDe": "Das wird im Text genannt."
+     "explanationDe": "Ärzte beklagen langsame Software und hohen Aufwand. Eine zu einfache Akte kritisiert niemand."
     },
     {
      "id": "lesen_t3_mc_08_q4",
@@ -616,7 +616,7 @@
       "Wenn genügend Daten vorliegen."
      ],
      "correctIndex": 3,
-     "explanationDe": "Der Nutzen zeige sich, sobald genügend Daten vorhanden seien."
+     "explanationDe": "Befürworter sehen den Nutzen, sobald genügend Daten vorliegen. Dass er sofort eintritt, sagt der Text nicht."
     }
    ]
   },
@@ -640,7 +640,7 @@
       "Hausaufgaben werden überall abgeschafft."
      ],
      "correctIndex": 0,
-     "explanationDe": "Genannt wird die Hälfte der Eltern mit mindestens einem Streit pro Woche."
+     "explanationDe": "Die Hälfte der Eltern streitet mindestens einmal pro Woche über Hausaufgaben. Dass sie nie streiten, widerspricht der Befragung."
     },
     {
      "id": "lesen_t3_mc_09_q2",
@@ -652,7 +652,7 @@
       "Eltern sollen die Aufgaben selbst erledigen."
      ],
      "correctIndex": 0,
-     "explanationDe": "Hilfe ja, Erledigen nein."
+     "explanationDe": "Pädagogen raten zu Hilfe ohne Erledigen der Aufgaben. Das Gegenteil, ganz herauszuhalten oder alles selbst zu machen, wird nicht empfohlen."
     },
     {
      "id": "lesen_t3_mc_09_q3",
@@ -664,7 +664,7 @@
       "Sie verschlechterten das Familienklima."
      ],
      "correctIndex": 2,
-     "explanationDe": "Das ist die genannte Kritik."
+     "explanationDe": "Manche Lehrkräfte bemängeln, dass leistungsschwächere Kinder in Lernzeiten weniger Unterstützung bekommen als zu Hause. Kosten sind kein Thema."
     },
     {
      "id": "lesen_t3_mc_09_q4",
@@ -676,7 +676,7 @@
       "Das Modell wurde abgelehnt."
      ],
      "correctIndex": 2,
-     "explanationDe": "Der Text sagt, eine endgültige Bewertung stehe noch aus."
+     "explanationDe": "Eine endgültige Bewertung steht noch aus. Dass das Modell abgelehnt oder überall eingeführt wird, steht nicht im Text."
     }
    ]
   },
@@ -700,7 +700,7 @@
       "Durch Einzahlungen von etwa zweihundert Anwohnern."
      ],
      "correctIndex": 3,
-     "explanationDe": "Rund zweihundert Menschen zahlten je fünfzig Euro ein."
+     "explanationDe": "Rund zweihundert Anwohner zahlten je fünfzig Euro ein. Ein Bankkredit oder städtische Zuschüsse werden nicht erwähnt."
     },
     {
      "id": "lesen_t3_mc_10_q2",
@@ -712,7 +712,7 @@
       "Alle Mitglieder gemeinsam täglich."
      ],
      "correctIndex": 0,
-     "explanationDe": "Die Versammlung entscheidet nur einmal im Jahr über Preise und Öffnungszeiten."
+     "explanationDe": "Das Tagesgeschäft liegt bei einer angestellten Geschäftsführerin. Die Mitglieder entscheiden nur einmal im Jahr über Preise und Öffnungszeiten."
     },
     {
      "id": "lesen_t3_mc_10_q3",
@@ -724,7 +724,7 @@
       "Mitglieder sind zugleich Kunden und Eigentümer und erwarten schnelle Änderungen."
      ],
      "correctIndex": 3,
-     "explanationDe": "Das ist die genannte Schwierigkeit."
+     "explanationDe": "Mitglieder sind zugleich Kunden und Eigentümer und erwarten schnelle Änderungen. Zu wenig Kunden oder hohe Miete nennt sie nicht als größte Schwierigkeit."
     },
     {
      "id": "lesen_t3_mc_10_q4",
@@ -736,7 +736,7 @@
       "Ob das Café schließt."
      ],
      "correctIndex": 1,
-     "explanationDe": "Der Text sagt, dies sei noch unklar."
+     "explanationDe": "Unklar ist, ob die Vermietung eines Veranstaltungsraums Einnahmen bringt. Dass das Café schwarze Zahlen schreibt, ist bereits klar."
     }
    ]
   },
@@ -760,7 +760,7 @@
       "Lichtverschmutzung ist die einzige Ursache."
      ],
      "correctIndex": 0,
-     "explanationDe": "Das ist das Ergebnis der Untersuchung."
+     "explanationDe": "Die Untersuchung zeigt, dass Blühstreifen die Zahl der Wildbienen erhöhen können. Dass Pflanzenschutzmittel unschädlich seien, steht nicht im Text."
     },
     {
      "id": "lesen_t3_mc_11_q2",
@@ -772,7 +772,7 @@
       "Es gebe zu viele Blühstreifen."
      ],
      "correctIndex": 1,
-     "explanationDe": "Das ist die genannte Kritik."
+     "explanationDe": "Der Bauernverband kritisiert, dass die Förderung die Ertragsausfälle nicht vollständig deckt. Zu strenge Kontrollen nennt er nicht."
     },
     {
      "id": "lesen_t3_mc_11_q3",
@@ -784,7 +784,7 @@
       "Die Studie war zu groß."
      ],
      "correctIndex": 1,
-     "explanationDe": "Der Text nennt Böden und Klima als Grund."
+     "explanationDe": "Böden und Klima sind unterschiedlich, deshalb sind die Effekte nicht ohne Weiteres übertragbar. Die Größe der Studie wird nicht als Grund genannt."
     },
     {
      "id": "lesen_t3_mc_11_q4",
@@ -796,7 +796,7 @@
       "Das Programm einzustellen."
      ],
      "correctIndex": 1,
-     "explanationDe": "Sie sprechen sich für Ausweitung und jährliche Überprüfung aus."
+     "explanationDe": "Die Autoren wollen das Programm ausweiten und jährlich prüfen. Einstellen oder Förderung streichen wollen sie nicht."
     }
    ]
   },
@@ -820,7 +820,7 @@
       "Sie werden von jüngeren bevorzugt."
      ],
      "correctIndex": 0,
-     "explanationDe": "Der Text nennt als Ergebnis der Studie, dass Teams mit gemeinsamen Pausen besser zusammenarbeiten. Schaden oder Zeitverlust werden nicht behauptet."
+     "explanationDe": "Teams mit gemeinsamen Pausen arbeiten besser zusammen. Dass sie schaden oder nur Jüngere sie bevorzugen, steht nicht im Text."
     },
     {
      "id": "lesen_t3_mc_12_q2",
@@ -832,7 +832,7 @@
       "Wenn man in der Kantine isst."
      ],
      "correctIndex": 0,
-     "explanationDe": "E-Mails in der Pause verhindern Erholung."
+     "explanationDe": "Wer sich in der Pause mit E-Mails befasst, erholt sich kaum. Spazieren und Essen in der Kantine werden nicht als Problem genannt."
     },
     {
      "id": "lesen_t3_mc_12_q3",
@@ -844,7 +844,7 @@
       "Sie sind zu teuer."
      ],
      "correctIndex": 1,
-     "explanationDe": "Kritiker bemängeln, dass solche Angebote vor allem in Großunternehmen existieren; in kleinen Betrieben sei Flexibilität schwer umzusetzen."
+     "explanationDe": "Kritisiert wird, dass die Angebote vor allem in Großunternehmen existieren. Zu hohe Kosten werden nicht erwähnt."
     },
     {
      "id": "lesen_t3_mc_12_q4",
@@ -856,7 +856,7 @@
       "Als Teil der Arbeitsleistung."
      ],
      "correctIndex": 3,
-     "explanationDe": "Die Studienautorin empfiehlt, die Pause nicht als verlorene Zeit, sondern als Teil der Arbeitsleistung zu betrachten."
+     "explanationDe": "Die Autorin sieht die Pause als Teil der Arbeitsleistung, nicht als verlorene Zeit."
     }
    ]
   },
