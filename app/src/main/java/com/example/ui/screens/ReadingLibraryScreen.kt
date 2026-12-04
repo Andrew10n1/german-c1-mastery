@@ -391,7 +391,7 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "DOMÄNE ${domainLabel(passage.domain).uppercase()}",
+                text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
                 style = DsKickerStyle,
                 color = com.example.ui.ds.HubAccent.Wortschatz.glow,
                 maxLines = 1,
