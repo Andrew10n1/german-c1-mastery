@@ -574,6 +574,394 @@
      "explanationDe": "Ein Großteil der Batterien kommt erst später zurück."
     }
    ]
+  },
+  {
+   "id": "hoeren_t1_rf_06",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Hinweis im Bürgerbüro",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Tag und herzlich willkommen im Bürgerbüro. Bitte ziehen Sie eine Wartenummer am Eingang. Für die Beantragung eines Personalausweises benötigen Sie ein biometrisches Foto und Ihren alten Ausweis. Anträge für einen Reisepass nehmen wir derzeit nur mit Termin an. Wer seinen Wohnsitz ummelden möchte, braucht zusätzlich die Bestätigung des Vermieters. Das Büro schließt heute bereits um sechzehn Uhr.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_06_q1",
+     "stemDe": "Für den Personalausweis braucht man ein biometrisches Foto.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Foto und alter Ausweis werden genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q2",
+     "stemDe": "Reisepassanträge werden ohne Termin angenommen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Derzeit nur mit Termin."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q3",
+     "stemDe": "Für die Ummeldung braucht man die Bestätigung des Vermieters.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das wird zusätzlich verlangt."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q4",
+     "stemDe": "Das Büro schließt heute um achtzehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Es schließt um sechzehn Uhr."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_07",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Ansage im Theater",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Meine Damen und Herren, die heutige Vorstellung beginnt mit zehn Minuten Verspätung, da der Hauptdarsteller im Stau steht. Die Pause dauert zwanzig Minuten und findet nach dem zweiten Akt statt. Bitte schalten Sie Ihre Mobiltelefone aus. Garderobe und Getränke finden Sie im Foyer. Wegen der Länge des Stücks endet die Aufführung voraussichtlich gegen dreiundzwanzig Uhr. Wir wünschen Ihnen einen schönen Abend.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_07_q1",
+     "stemDe": "Die Vorstellung beginnt pünktlich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie beginnt zehn Minuten später."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q2",
+     "stemDe": "Die Pause findet nach dem zweiten Akt statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das wird so gesagt."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q3",
+     "stemDe": "Die Pause dauert eine halbe Stunde.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Zwanzig Minuten."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q4",
+     "stemDe": "Die Aufführung endet gegen dreiundzwanzig Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das ist die Prognose der Ansage."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_08",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Meldung zur Altglassammlung",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Anwohnerinnen und Anwohner, ab dem ersten Oktober ändert sich die Abholung des Altglases in unserem Stadtteil. Die Container werden nicht mehr montags, sondern donnerstags geleert. Bitte werfen Sie Glas nur zwischen acht und zwanzig Uhr ein. Zusätzlich werden an der Grundschule zwei neue Container aufgestellt. Wer Fragen hat, erreicht die Abfallberatung unter der Nummer auf der städtischen Internetseite.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_08_q1",
+     "stemDe": "Die Container werden künftig donnerstags geleert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Statt montags."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q2",
+     "stemDe": "Glas darf rund um die Uhr eingeworfen werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Nur zwischen acht und zwanzig Uhr."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q3",
+     "stemDe": "An der Grundschule werden zwei Container aufgestellt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Zwei neue Container."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q4",
+     "stemDe": "Die Änderung gilt ab dem ersten November.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Ab dem ersten Oktober."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_09",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Hinweis zur Bürgerversammlung",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Abend, die Bürgerversammlung zum Thema Verkehrsberuhigung beginnt gleich. Zuerst stellt die Stadtplanerin die drei Varianten vor, danach haben Sie eine halbe Stunde Zeit für Fragen. Bitte melden Sie sich per Handzeichen, ein Mitarbeiter bringt Ihnen das Mikrofon. Abgestimmt wird heute nicht, die Rückmeldungen gehen an den Stadtrat, der im Dezember entscheidet. Wer nicht sprechen möchte, kann Anregungen auf den Zetteln am Ausgang hinterlassen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_09_q1",
+     "stemDe": "Es werden drei Varianten vorgestellt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Stadtplanerin stellt drei Varianten vor."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q2",
+     "stemDe": "Heute wird über die Varianten abgestimmt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Abgestimmt wird nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q3",
+     "stemDe": "Der Stadtrat entscheidet im Dezember.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das steht im Text."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q4",
+     "stemDe": "Für Fragen gibt es zehn Minuten.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Eine halbe Stunde."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_08",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Vortrag: Plagiate erkennen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Plagiate sind nicht nur ein moralisches, sondern auch ein praktisches Problem. Viele Hochschulen setzen Software ein, die Texte mit Datenbanken vergleicht. Das funktioniert gut bei wörtlichen Übernahmen, versagt aber bei Paraphrasen, also sinngemäßen Umformulierungen ohne Quellenangabe. Deshalb kommt es auf die Prüferinnen an: Wer die Literatur kennt, erkennt Passagen, die auffällig geschliffen wirken. Die Referentin empfiehlt, Studierende früh im Zitieren zu schulen, statt erst bei Verdacht zu reagieren.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_08_q1",
+     "stemDe": "Wo versagt die Software?",
+     "options": [
+      "Bei wörtlichen Übernahmen.",
+      "Bei sinngemäßen Umformulierungen ohne Quelle.",
+      "Bei fremdsprachigen Texten.",
+      "Bei kurzen Texten."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Paraphrasen erkennt sie schlecht."
+    },
+    {
+     "id": "hoeren_t2_mc_08_q2",
+     "stemDe": "Was empfiehlt die Referentin?",
+     "options": [
+      "Mehr Software einzusetzen.",
+      "Prüfungen abzuschaffen.",
+      "Früh im Zitieren zu schulen.",
+      "Strengere Strafen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Schulung früh statt erst bei Verdacht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_09",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Interview: Ein kleines Kino überlebt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Wir haben vor drei Jahren fast geschlossen, weil nach der Pandemie die Besucher ausblieben. Dann haben wir das Programm geändert: weniger Blockbuster, mehr Dokumentarfilme und Gespräche mit Regisseuren. Das Publikum ist jünger geworden, als wir dachten. Die Eintrittspreise sind gleich geblieben, dafür haben wir das Café ausgebaut, das inzwischen ein Drittel der Einnahmen bringt. Allerdings bleibt die Lage unsicher, weil die Miete im nächsten Jahr steigt. Wir hoffen auf Unterstützung durch einen Förderverein.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_09_q1",
+     "stemDe": "Wie hat das Kino sein Programm verändert?",
+     "options": [
+      "Weniger Blockbuster, mehr Dokumentarfilme.",
+      "Nur noch Kinderfilme.",
+      "Nur noch Stummfilme.",
+      "Mehr Blockbuster."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Dokumentarfilme und Gespräche."
+    },
+    {
+     "id": "hoeren_t2_mc_09_q2",
+     "stemDe": "Was bringt ein Drittel der Einnahmen?",
+     "options": [
+      "Die Vermietung.",
+      "Das Café.",
+      "Die Eintrittspreise.",
+      "Der Förderverein."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Das Café bringt laut Sprecher ein Drittel der Einnahmen; die Eintrittspreise sind gleich geblieben."
+    },
+    {
+     "id": "hoeren_t2_mc_09_q3",
+     "stemDe": "Warum bleibt die Lage unsicher?",
+     "options": [
+      "Das Publikum wird älter.",
+      "Die Miete steigt im nächsten Jahr.",
+      "Die Preise sinken.",
+      "Es gibt keine Förderung."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Mietsteigerung wird genannt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_10",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Gespräch: Wahlbeteiligung vor Ort",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In unserer Gemeinde lag die Wahlbeteiligung bei der letzten Kommunalwahl bei nur vierzig Prozent. Wir haben die Menschen gefragt, warum sie nicht gewählt haben. Am häufigsten hörten wir, dass sie ihre Stimme für wirkungslos halten. Erst danach kamen Zeitmangel und Unwissen über die Kandidaten. Deshalb planen wir Gesprächsabende, bei denen sich die Kandidaten vorstellen. Außerdem sollen Briefwahlunterlagen künftig automatisch verschickt werden, um die Hürde zu senken. Ob das die Beteiligung erhöht, wird sich im nächsten Jahr zeigen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_10_q1",
+     "stemDe": "Was war der häufigste Grund fürs Nichtwählen?",
+     "options": [
+      "Die Briefwahl.",
+      "Unwissen über Kandidaten.",
+      "Zeitmangel.",
+      "Die Stimme für wirkungslos zu halten."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der häufigste Grund war empfundene Wirkungslosigkeit."
+    },
+    {
+     "id": "hoeren_t2_mc_10_q2",
+     "stemDe": "Was ist geplant?",
+     "options": [
+      "Kürzere Wahlzeiten.",
+      "Gesprächsabende mit Kandidaten und automatisch verschickte Briefwahlunterlagen.",
+      "Eine Wahlpflicht.",
+      "Wahllokale im Supermarkt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Genannt werden Gesprächsabende mit Kandidaten und automatisch verschickte Briefwahlunterlagen; eine Wahlpflicht ist nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t2_mc_10_q3",
+     "stemDe": "Wann zeigt sich das Ergebnis?",
+     "options": [
+      "Im nächsten Jahr.",
+      "In fünf Jahren.",
+      "Sofort.",
+      "Nie."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Ob die Maßnahmen wirken, zeigt sich laut Text im nächsten Jahr, nicht sofort."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_11",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Vortrag: Regenwasser in der Stadt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Bei Starkregen können die Kanäle in vielen Städten die Wassermengen nicht mehr aufnehmen. Eine Lösung sind Flächen, auf denen Wasser versickern kann: Grünstreifen, Mulden und durchlässige Pflaster. Diese Maßnahmen entlasten die Kanalisation und kühlen zugleich die Umgebung. Der Nachteil liegt in den Kosten für Pflege und im Platzbedarf. Der Referent betont, dass keine Einzelmaßnahme ausreicht, sondern eine Kombination aus Speicher, Versickerung und kontrolliertem Ablauf nötig sei.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_11_q1",
+     "stemDe": "Welche Flächen helfen gegen Starkregen?",
+     "options": [
+      "Asphaltierte Plätze.",
+      "Parkplätze.",
+      "Dichte Pflaster.",
+      "Flächen, auf denen Wasser versickern kann."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Grünstreifen, Mulden, durchlässiges Pflaster."
+    },
+    {
+     "id": "hoeren_t2_mc_11_q2",
+     "stemDe": "Welcher Nachteil wird genannt?",
+     "options": [
+      "Sie sind illegal.",
+      "Sie sind zu laut.",
+      "Sie heizen die Stadt auf.",
+      "Pflegekosten und Platzbedarf."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der Text nennt Kosten für Pflege und den Platzbedarf als Nachteil; Hitze wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t2_mc_11_q3",
+     "stemDe": "Was fordert der Referent?",
+     "options": [
+      "Nur Kanäle ausbauen.",
+      "Nur Speicher bauen.",
+      "Nichts tun.",
+      "Eine Kombination mehrerer Maßnahmen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Keine Einzelmaßnahme reicht."
+    }
+   ]
   }
  ]
 }

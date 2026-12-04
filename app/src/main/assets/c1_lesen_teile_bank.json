@@ -859,6 +859,221 @@
      "explanationDe": "Die Studienautorin empfiehlt, die Pause nicht als verlorene Zeit, sondern als Teil der Arbeitsleistung zu betrachten."
     }
    ]
+  },
+  {
+   "id": "lesen_t4_zuord_02",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Vier Stimmen zur Bürgerbeteiligung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Als Verwaltungsangestellte begrüße ich frühe Beteiligung, weil sie Konflikte entschärft, bevor Pläne fertig sind. Allerdings braucht jedes Verfahren klare Regeln, wer wann gehört wird, sonst verzögern sich Entscheidungen um Monate und die Kosten steigen erheblich. Das Verfahren dauert derzeit durchschnittlich zwei Jahre.\n\nText B: Ich wohne direkt neben der geplanten Straße und habe von den Plänen erst durch die Zeitung erfahren. Beteiligung, die erst nach den wichtigen Weichenstellungen beginnt, ist für mich ein Schauspiel. Ich wünsche mir Information, bevor entschieden wird.\n\nText C: Als Stadtrat bin ich gewählt, um Entscheidungen zu treffen. Beteiligungsverfahren dürfen unsere Verantwortung nicht ersetzen. Sie sind sinnvoll, wenn sie Vorschläge liefern, aber die endgültige Abwägung muss bei den gewählten Vertretern bleiben.\n\nText D: Ich leite ein Bauunternehmen und erlebe, wie Verfahren Projekte verteuern. Zwar halte ich Anhörungen für richtig, aber unbegrenzte Einspruchsmöglichkeiten gefährden Investitionen. Nötig sind feste Fristen, nach denen Einwände nicht mehr berücksichtigt werden.",
+   "pool": [
+    "Beteiligung nützt nur, wenn sie rechtzeitig und mit Information vor der Entscheidung beginnt.",
+    "Beteiligung soll Vorschläge liefern, ohne die Verantwortung der Gewählten zu ersetzen.",
+    "Verfahren brauchen klare Regeln und Zeitrahmen, damit sie Entscheidungen nicht verzögern.",
+    "Einwände sollten nach festen Fristen ausgeschlossen werden, damit Investitionen sicher bleiben.",
+    "Bürger sollten über Bauprojekte direkt abstimmen dürfen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_02_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Text A fordert klare Regeln, wer wann gehört wird, damit Verfahren nicht ewig dauern. Die Aussage zu festen Fristen für Einwände gehört dagegen zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B kritisiert, dass Beteiligung zu spät beginnt, und wünscht Information vor der Entscheidung. Von einem Zeitrahmen für Verfahren ist hier keine Rede."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Text C will die letzte Abwägung bei den Gewählten lassen. Die Forderung nach rechtzeitiger Information gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D fordert feste Fristen, nach denen Einwände nicht mehr zählen. Die Aussage über klare Regeln und Zeitrahmen insgesamt passt eher zu Text A."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_03",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Vier Stimmen zur Zukunft der Stadtbibliothek",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich komme seit dreißig Jahren in die Bibliothek und schätze den ruhigen Lesesaal. Digitale Angebote sind schön, aber sie ersetzen keinen Ort, an dem man ungestört denken kann. Wenn Flächen für Spielecken weichen, verliert die Bibliothek ihren Kern.\n\nText B: Als Mutter freue ich mich über die neue Kinderecke und die Vorlesestunden am Samstag. Meine Tochter hat dadurch Spaß am Lesen bekommen. Ich wünsche mir, dass die Bibliothek ein Ort für alle Generationen wird und nicht nur für Studierende.\n\nText C: Ich studiere und brauche vor allem Arbeitsplätze und stabiles Internet. Leider sind die Plätze in der Prüfungsphase ab neun Uhr belegt. Ich würde längere Öffnungszeiten am Abend sehr begrüßen, auch wenn dafür weniger Bücher angeschafft werden.\n\nText D: Als Bibliotheksleiterin versuche ich, alle Wünsche zu vereinen. Ein Umbau kann mehr Flächen schaffen, aber das Budget ist begrenzt. Wir prüfen deshalb, ob wir mit Vereinen kooperieren und Räume mehrfach nutzen können, etwa für Lesungen am Abend.",
+   "pool": [
+    "Die Bibliothek soll Familien und alle Altersgruppen ansprechen.",
+    "Der Wert der Bibliothek liegt für den Sprecher in ruhigen Räumen zum Lesen und Denken.",
+    "Längere Öffnungszeiten sind wichtiger als ein größerer Bestand.",
+    "Das begrenzte Budget soll durch Kooperationen und Mehrfachnutzung ausgeglichen werden.",
+    "Die Bibliothek sollte komplett digitalisiert werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_03_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A schätzt vor allem die ruhigen Räume zum Lesen und Denken. Die Aussage über Familien und alle Altersgruppen gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B freut sich über Kinderecke und Vorlesestunden und wünscht eine Bibliothek für alle Generationen. Die Aussage über ruhige Räume gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Text C will längere Öffnungszeiten, selbst auf Kosten des Bestands. Die Aussage zum Budget gehört zur Bibliotheksleiterin in Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D nennt das begrenzte Budget und Ideen für Kooperationen und Mehrfachnutzung. Die Aussage über Öffnungszeiten gehört zu Text C."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_04",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Vier Stimmen zum Radwegeausbau",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich fahre täglich zwölf Kilometer zur Arbeit und fühle mich auf vielen Strecken unsicher. Breitere, getrennte Radwege wären für mich entscheidend. Mit dem Auto wäre ich schneller, aber ich möchte nicht darauf angewiesen sein. Mein Arbeitsweg führt über drei große Kreuzungen.\n\nText B: Mein Geschäft liegt an einer Hauptstraße, auf der Parkplätze für neue Radwege wegfallen sollen. Ich verstehe das Anliegen, fürchte aber, dass ältere Kunden nicht mehr zu mir kommen können. Eine Lösung mit Kurzzeitparkplätzen in Nebenstraßen wäre ein Kompromiss.\n\nText C: Wir untersuchen seit zwei Jahren, wie sich Radwege auf das Unfallgeschehen auswirken. Städte mit baulich getrennten Wegen verzeichnen deutlich weniger schwere Unfälle. Allerdings zeigen unsere Daten auch, dass Kreuzungen weiterhin kritisch bleiben.\n\nText D: Als Mitglied des Stadtrats kenne ich beide Seiten. Der Ausbau kostet viel, und der Haushalt ist knapp. Ich plädiere für ein Programm in Etappen, das zuerst die gefährlichsten Strecken verbessert und die Wirkung jährlich überprüft.",
+   "pool": [
+    "Der Ausbau soll schrittweise und an den gefährlichsten Stellen beginnen, mit jährlicher Prüfung.",
+    "Wegfallende Parkplätze könnten durch Ersatz in Nebenstraßen ausgeglichen werden.",
+    "Getrennte Radwege senken schwere Unfälle, lösen aber nicht alle Probleme an Kreuzungen.",
+    "Sichere Radwege sind für den Sprecher die Voraussetzung, aufs Auto zu verzichten.",
+    "Radwege sollten aus dem Straßenverkehr ganz herausgenommen werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_04_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Text A fordert sichere, getrennte Wege, um nicht aufs Auto angewiesen zu sein. Die Aussage zum Ausbau in Etappen gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Text B schlägt Ersatz für wegfallende Parkplätze in Nebenstraßen vor. Von Sicherheit am Radweg ist in diesem Text nicht die Rede."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Text C belegt weniger schwere Unfälle, nennt aber Kreuzungen als Problem. Die Aussage zu Parkplätzen gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Text D plädiert für Etappen mit jährlicher Prüfung. Die Aussage über Unfallzahlen gehört zu Text C."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_05",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Vier Stimmen zur Promotion",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich promoviere im dritten Jahr und arbeite nebenbei in einer Teilzeitstelle. Die Doppelbelastung ist enorm. Eine feste Finanzierung für die gesamte Promotionsdauer würde mir helfen, mich auf die Forschung zu konzentrieren und nicht jedes Semester nach Verträgen zu suchen. Nach meiner Erfahrung hängt der Erfolg stark von der Betreuung ab.\n\nText B: Als Betreuerin sehe ich, dass viele Doktoranden isoliert arbeiten. Regelmäßige Kolloquien und gemeinsame Seminare könnten den Austausch verbessern. Entscheidend ist, dass sich Betreuer nicht nur zum Abschluss, sondern schon früh Zeit für Gespräche nehmen.\n\nText C: Ich habe meine Promotion abgebrochen und arbeite heute in der Industrie. Rückblickend war mir zu unklar, welche Perspektiven die Wissenschaft bietet. Ich hätte mir früher Beratung zu Karrierewegen außerhalb der Universität gewünscht.\n\nText D: Als Professor halte ich die Qualität der Arbeiten für wichtiger als die Dauer. Eine feste Frist würde Studierende unter Druck setzen und gute Themen verhindern. Wichtig ist, dass Betreuung verbindlich ist und Meilensteine klar vereinbart werden.",
+   "pool": [
+    "Der Sprecher wünscht sich frühere Beratung zu Berufswegen außerhalb der Universität.",
+    "Der Sprecher fordert eine durchgehende Finanzierung, um sich auf die Forschung zu konzentrieren.",
+    "Regelmäßiger Austausch und früh verfügbare Betreuer sollen Isolation verringern.",
+    "Qualität geht vor Dauer, aber Betreuung soll verbindlich sein.",
+    "Promotionen sollten nur noch in Unternehmen stattfinden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_05_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A wünscht sich eine durchgehende Finanzierung, um sich auf die Forschung zu konzentrieren. Die Aussage über Beratung zu Berufswegen gehört zu Text C."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Text B nennt Kolloquien und frühe Gespräche mit Betreuern gegen Isolation. Die Aussage über Qualität vor Dauer gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Text C wünscht frühere Beratung zu Berufswegen außerhalb der Universität. Die Aussage über Finanzierung gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D stellt Qualität vor Dauer und verlangt verbindliche Betreuung. Die Aussage über Austausch gehört zu Text B."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_06",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Vier Stimmen zum Wahlalter",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich bin sechzehn und beschäftige mich seit Jahren mit Politik. Wenn Entscheidungen über Klima und Bildung meine Zukunft betreffen, möchte ich mitreden. Wer arbeiten und Steuern zahlen darf, kann auch wählen. Ich halte die Frage für wichtiger als die meisten Debatten dieses Jahres.\n\nText B: Ich bin Lehrerin und unterrichte Politik in der zehnten Klasse. Viele Schüler sind interessiert, aber das Wissen über Parteien und Abläufe ist sehr unterschiedlich. Wenn das Wahlalter sinkt, braucht es mehr politische Bildung ab der siebten Klasse.\n\nText C: Ich bin dagegen, das Wahlalter zu senken. Mit sechzehn sind viele noch stark von Eltern und Freunden beeinflusst. Ich sehe auch ein Risiko, dass populistische Parteien gezielt Jugendliche ansprechen.\n\nText D: Als Politikwissenschaftler weise ich darauf hin, dass die Wahlbeteiligung junger Menschen in Ländern mit Wahlalter 16 nicht niedriger ist. Vorläufige Studien deuten sogar auf eine höhere Beteiligung im späteren Leben hin, wenn früh gewählt wurde.",
+   "pool": [
+    "Ein niedrigeres Wahlalter erfordert zusätzliche politische Bildung in der Schule.",
+    "Der Sprecher lehnt die Absenkung wegen möglicher Beeinflussung ab.",
+    "Erste Studien deuten darauf hin, dass frühes Wählen die spätere Beteiligung erhöhen kann.",
+    "Wer von Entscheidungen betroffen ist, soll auch mitentscheiden dürfen.",
+    "Das Wahlalter sollte auf vierzehn gesenkt werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_06_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Text A begründet das Wahlrecht damit, dass Entscheidungen den Sprecher selbst betreffen. Die Aussage zu Studien über spätere Beteiligung gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B verlangt mehr politische Bildung bei sinkendem Wahlalter. Die Aussage zur Betroffenheit gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Text C lehnt die Absenkung wegen möglicher Beeinflussung ab. Die Aussage zur Bildung gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Text D verweist auf Studien zur späteren Beteiligung. Die Aussage über Ablehnung wegen Beeinflussung gehört zu Text C."
+    }
+   ]
   }
  ]
 }
