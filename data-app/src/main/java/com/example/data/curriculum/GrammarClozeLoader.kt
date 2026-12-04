@@ -41,7 +41,9 @@ object GrammarClozeLoader {
     val FILES = listOf(
         "c1_cloze_tatoeba_002.json", "c1_cloze_wikinews_003.json",
         "c1_cloze_wikipedia_004_nomen_verb.json", "c1_cloze_wikipedia_005_nominalisierung.json",
-        "c1_cloze_wikipedia_006_adjektiv_nomen.json"
+        "c1_cloze_wikipedia_006_adjektiv_nomen.json",
+        "c1_cloze_wikipedia_007_nomen_verb.json", "c1_cloze_wikipedia_008_nominalisierung.json",
+        "c1_cloze_wikipedia_009_adjektiv_nomen.json"
     )
 
     fun load(context: Context?): List<GrammarClozeItem> {

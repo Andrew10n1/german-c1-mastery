@@ -51,9 +51,12 @@ class ClozeBatchIntegrityTest {
         val items = listOf(
             "c1_cloze_wikipedia_004_nomen_verb.json",
             "c1_cloze_wikipedia_005_nominalisierung.json",
-            "c1_cloze_wikipedia_006_adjektiv_nomen.json"
+            "c1_cloze_wikipedia_006_adjektiv_nomen.json",
+            "c1_cloze_wikipedia_007_nomen_verb.json",
+            "c1_cloze_wikipedia_008_nominalisierung.json",
+            "c1_cloze_wikipedia_009_adjektiv_nomen.json"
         ).flatMap { batch(it) }
-        assertEquals(1056, items.size)
+        assertEquals(2256, items.size)
         assertWellFormed(items)
         items.forEach {
             assertEquals("CC BY-SA 4.0", it.getString("licence"))
