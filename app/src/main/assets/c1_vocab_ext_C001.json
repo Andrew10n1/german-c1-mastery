@@ -1,6 +1,6 @@
 {
- "provenance": "Self-authored (machine-written) expressions and example sentences for spoken, colloquial German; headword selection cross-checked against Wiktionary German edition via kaikki.org (CC BY-SA 4.0, attribution: Wiktionary contributors). No Wiktionary or Tatoeba text copied. Not frequency-ranked (idioms and particles have no FrequencyWords rank); ordered by estimated everyday frequency, particles and fillers first.",
- "review": "pending human German review",
+ "provenance": "Self-authored (machine-written) expressions and example sentences for spoken, colloquial German; headword selection cross-checked against Wiktionary German edition via kaikki.org (CC BY-SA 4.0, attribution: Wiktionary contributors). No Wiktionary or Tatoeba text copied. Not frequency-ranked (idioms and particles have no FrequencyWords rank); ordered by estimated everyday frequency, particles and fillers first. EXAMPLE SENTENCES REPLACED: every exampleDe is now an unmodified Tatoeba sentence (CC BY 2.0 FR, or CC0 where marked) or an unreferenced Wiktionary example (CC BY-SA 4.0), selected automatically; see exampleSource/exampleUrl/exampleAuthor/exampleLicence per card.",
+ "review": "examples auto-selected from Tatoeba and Wiktionary, not reviewed; headwords and meanings machine-written, pending human German review",
  "licenceStatus": "verified",
  "vocabCards": [
   {
@@ -10,10 +10,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "just; simply (that's how it is)",
-   "exampleDe": "Es regnet eben in Hamburg ziemlich oft, daran gewöhnt man sich.",
+   "exampleDe": "Gehen wir eben kurz in mein Büro.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10030004",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_002",
@@ -22,10 +27,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "reassuring; sure enough",
-   "exampleDe": "Keine Sorge, das wird schon gut gehen, du schaffst das.",
+   "exampleDe": "Er war schon gestorben, als wir hier angekommen sind.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10000181",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_003",
@@ -34,10 +44,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "go ahead; feel free to",
-   "exampleDe": "Du kannst ruhig länger schlafen, wir haben genug Zeit.",
+   "exampleDe": "Wenn man nichts zu sagen hat, darf man ruhig schweigen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10026136",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_004",
@@ -46,10 +61,15 @@
    "grammarTag": "Partikel",
    "register": "neutral / Alltag",
    "meaningEn": "just; only (urging)",
-   "exampleDe": "Lass dich nur nicht von den anderen beeinflussen.",
+   "exampleDe": "Hier ist ein Ding richtig genannt, aber nur eines.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8813334",
+   "exampleAuthor": "shekitten",
+   "exampleLicence": "CC0 1.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_005",
@@ -58,10 +78,15 @@
    "grammarTag": "Partikel",
    "register": "neutral / Alltag",
    "meaningEn": "by any chance",
-   "exampleDe": "Hast du etwa schon wieder meinen Schlüssel verlegt?",
+   "exampleDe": "In diesen Bierkrug geht etwa ein halber Liter.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10049762",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_006",
@@ -70,10 +95,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "really; (rhetorical) some",
-   "exampleDe": "Das war vielleicht ein anstrengender Tag, sage ich dir!",
+   "exampleDe": "Vielleicht komme ich diesen Sommer nach Griechenland.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10001812",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_007",
@@ -82,10 +112,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "my, what; expressing surprise",
-   "exampleDe": "Das ist aber nett von dir, vielen Dank für die Einladung.",
+   "exampleDe": "Aber er hat ja gar nichts an!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11624150",
+   "exampleAuthor": "shekitten",
+   "exampleLicence": "CC0 1.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_008",
@@ -94,10 +129,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well; so",
-   "exampleDe": "Also, ich weiß nicht, ob das wirklich eine gute Idee ist.",
+   "exampleDe": "Ich kann noch nicht einmal Englisch, also schon gar kein Deutsch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10012259",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_009",
@@ -106,10 +146,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well; oh well",
-   "exampleDe": "Na ja, so schlecht war der Film eigentlich nicht.",
+   "exampleDe": "Die beiden Frauern sind sehr sympathisch, die Männer – na ja, eher weniger.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10527237",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_010",
@@ -118,10 +163,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well; so; hey",
-   "exampleDe": "Na, wie war dein erster Arbeitstag in der neuen Firma?",
+   "exampleDe": "Na, hast du das Wochenende gut verbracht?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1015583",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_011",
@@ -130,10 +180,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well; oh well (resigned)",
-   "exampleDe": "Tja, da kann man jetzt leider nichts mehr machen.",
+   "exampleDe": "Tja, du hast die nun mal gewählt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11937565",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_012",
@@ -142,10 +197,32 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well; so-so",
-   "exampleDe": "Naja, ganz zufrieden bin ich mit dem Ergebnis nicht.",
+   "exampleDe": "Naja.... mein Haus ist nicht groß genug.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/822619",
+   "exampleAuthor": "ayu",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_013",
+   "pillar": "MODALPARTIKELN",
+   "expression": "sozusagen",
+   "grammarTag": "Füllwort",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "so to speak; as it were",
+   "exampleDe": "Du bist sozusagen wie ein Fisch auf dem Trockenen.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10082147",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_014",
@@ -154,10 +231,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "virtually; kind of",
-   "exampleDe": "Das Projekt ist quasi abgeschlossen, es fehlen nur Kleinigkeiten.",
+   "exampleDe": "Dank des Internets kann man quasi alles lernen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12647107",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_015",
@@ -166,10 +248,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "somehow; kind of",
-   "exampleDe": "Irgendwie habe ich ein ungutes Gefühl bei der Sache.",
+   "exampleDe": "Einzelkind sein - wie schön. Man scheint irgendwie freier zu sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10301429",
+   "exampleAuthor": "VOsakosa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_016",
@@ -178,10 +265,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "hold on",
-   "exampleDe": "Halt mal kurz, ich muss erst meine Brille suchen.",
+   "exampleDe": "Halt mal einen Moment die Luft an.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1037361",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_017",
@@ -190,10 +282,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "anyway; in any case",
-   "exampleDe": "Ich gehe eh gleich zum Supermarkt, soll ich dir etwas mitbringen?",
+   "exampleDe": "Du wirst es ja eh nicht lesen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10868543",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_018",
@@ -202,10 +299,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "anyway; in any case",
-   "exampleDe": "Das Wochenende ist sowieso schon komplett verplant.",
+   "exampleDe": "Ich fahre sowieso schon über der zulässigen Höchstgeschwindigkeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10131793",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_019",
@@ -214,10 +316,15 @@
    "grammarTag": "Partikel",
    "register": "neutral / Alltag",
    "meaningEn": "anyway; as it is",
-   "exampleDe": "Wir müssen ohnehin noch einkaufen, wir können also auch den Wein besorgen.",
+   "exampleDe": "Die machen es auf der Baustelle ohnehin so, wie sie wollen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11617195",
+   "exampleAuthor": "kotik",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_020",
@@ -226,10 +333,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "in any case; anyway",
-   "exampleDe": "Jedenfalls bin ich froh, dass die Prüfung endlich vorbei ist.",
+   "exampleDe": "Jedenfalls bist du jetzt, wie gerade gesagt, an der Reihe, einen auszugeben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11700107",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_021",
@@ -238,10 +350,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "by the way",
-   "exampleDe": "Übrigens habe ich gestern deine ehemalige Kollegin in der Stadt getroffen.",
+   "exampleDe": "Übrigens, meinen Sie, dass es irgendetwas nach dem Tod gibt?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1012983",
+   "exampleAuthor": "Manfredo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_022",
@@ -250,10 +367,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "however; admittedly",
-   "exampleDe": "Die Wohnung ist schön, allerdings ist die Miete ziemlich hoch.",
+   "exampleDe": "Die japanischen Schultaschen sind sehr solide. Allerdings bei dem Preis der Schultasche ...",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10156253",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_023",
@@ -262,10 +384,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to be honest",
-   "exampleDe": "Ehrlich gesagt habe ich keine Lust, heute Abend auszugehen.",
+   "exampleDe": "Ehrlich gesagt gefällt mir sein Lebenswandel nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1013902",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_024",
@@ -274,10 +401,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "tell me; say",
-   "exampleDe": "Sag mal, hast du eigentlich schon Pläne für Silvester?",
+   "exampleDe": "Sag mal, wie oft kommst du nach Rom?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10826217",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_025",
@@ -286,10 +418,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "you know",
-   "exampleDe": "Weißt du, ich habe einfach das Gefühl, dass hier etwas nicht stimmt.",
+   "exampleDe": "Das ist ungerecht, und das weißt du auch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10000202",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_026",
@@ -298,10 +435,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "you know what I mean",
-   "exampleDe": "Er ist halt so, du weißt schon, ein bisschen schwierig.",
+   "exampleDe": "Du weißt schon, was zu tun ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10056734",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_027",
@@ -310,10 +452,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "or something",
-   "exampleDe": "Wir könnten ins Kino gehen oder so, falls es nicht regnet.",
+   "exampleDe": "Er geht so oder so, egal was passiert.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10915513",
+   "exampleAuthor": "Zephyr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_028",
@@ -322,10 +469,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "and so on; and stuff",
-   "exampleDe": "Sie hat ständig Stress mit Arbeit und so, deshalb ist sie müde.",
+   "exampleDe": "Ich kann mich doch auch nicht um meine Eltern kümmern und so.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1034104",
+   "exampleAuthor": "Kiwisplit",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_029",
@@ -334,10 +486,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "right?; isn't it (south German)",
-   "exampleDe": "Du kommst morgen auch zur Feier, gell?",
+   "exampleDe": "Es sind immer noch Fehler drinnen, gell?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13690112",
+   "exampleAuthor": "brauchinet",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_030",
@@ -346,10 +503,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "right?; tag question",
-   "exampleDe": "Das Essen war richtig lecker, oder?",
+   "exampleDe": "Ich weiß nicht, ob er älter oder jünger ist als ich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10000532",
+   "exampleAuthor": "sakslane",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_031",
@@ -358,10 +520,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "isn't it; right?",
-   "exampleDe": "Sie sind doch Herr Müller aus Stuttgart, nicht wahr?",
+   "exampleDe": "Ich sah sie vorbeigehen, aber sie nahm mich nicht wahr.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10018388",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_032",
@@ -370,10 +537,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "really; very",
-   "exampleDe": "Das Konzert gestern Abend war echt der Wahnsinn.",
+   "exampleDe": "Ich bin echt müde und möchte früh schlafen gehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10071692",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_033",
@@ -382,10 +554,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "totally; completely",
-   "exampleDe": "Ich bin total müde, weil ich kaum geschlafen habe.",
+   "exampleDe": "Dieser Typ ist entweder total plemplem oder der genialste Troll aller Zeiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10033039",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_034",
@@ -394,10 +571,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "totally; really",
-   "exampleDe": "Der neue Chef ist voll nett, das hätte ich nicht gedacht.",
+   "exampleDe": "Unser Rudel ist so voll.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10660654",
+   "exampleAuthor": "AmarMecheri",
+   "exampleLicence": "CC0 1.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_035",
@@ -406,10 +588,32 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "super; hugely",
-   "exampleDe": "Die Aussicht vom Turm war einfach mega schön.",
+   "exampleDe": "Ich hab dich mega lieb.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13664256",
+   "exampleAuthor": "Vortarulo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_036",
+   "pillar": "NOMEN_VERB",
+   "expression": "krass",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "extreme; wild; crazy",
+   "exampleDe": "Du hast ihn getroffen?! Das ist krass!",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/14069877",
+   "exampleAuthor": "Ioan_Cristian",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_037",
@@ -418,10 +622,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "awesome; cool (vulgar-ish)",
-   "exampleDe": "Das neue Album ist wirklich geil, hör mal rein.",
+   "exampleDe": "Hab keine Kohle für ein Hobby, aber Snowboarden ist leider geil.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13453419",
+   "exampleAuthor": "kotowaza",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_038",
@@ -430,10 +639,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "cool; great",
-   "exampleDe": "Dein neuer Mitbewohner scheint echt cool zu sein.",
+   "exampleDe": "Deutschland ist den Deutschen anscheinend nicht cool genug.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10295911",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_039",
@@ -442,10 +656,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "annoying",
-   "exampleDe": "Die ständigen Werbeanrufe sind wirklich nervig.",
+   "exampleDe": "Kleinkinder sind so nervig! Doch lieben tue ich sie.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13777909",
+   "exampleAuthor": "TanukiKun",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_040",
+   "pillar": "NOMEN_VERB",
+   "expression": "mies",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "lousy; bad",
+   "exampleDe": "Die Stimmung in der Armee ist mies.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3013535",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_041",
@@ -454,10 +690,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "dumb; silly",
-   "exampleDe": "Das war eine ziemlich doofe Idee von mir, tut mir leid.",
+   "exampleDe": "Doof bleibt doof, da helfen keine Pillen. Selbst Aspirin versagt!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1266198",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_042",
+   "pillar": "NOMEN_VERB",
+   "expression": "bescheuert",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "crazy; idiotic",
+   "exampleDe": "Entweder du bist ein Genie oder bescheuert. Könnte auch beides zutreffen?",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1144200",
+   "exampleAuthor": "Hans07",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_043",
@@ -466,10 +724,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "crazy; mad",
-   "exampleDe": "Bist du verrückt geworden, bei diesem Wetter loszufahren?",
+   "exampleDe": "Du bist so lustig, und die Deutschen sind verrückt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11502954",
+   "exampleAuthor": "AmarMecheri",
+   "exampleLicence": "CC0 1.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_044",
@@ -478,10 +741,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "broken; exhausted",
-   "exampleDe": "Nach dem langen Flug war ich völlig kaputt.",
+   "exampleDe": "Du musst mit dem Saufen aufhören! Du machst dich kaputt!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10048921",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_045",
@@ -490,10 +758,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "exhausted; done in",
-   "exampleDe": "Nach der Prüfungsphase bin ich ehrlich gesagt ziemlich fertig.",
+   "exampleDe": "Ich muss wirklich meine Hausaufgaben fertig machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10021389",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_046",
+   "pillar": "NOMEN_VERB",
+   "expression": "pleite",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Finanzen",
+   "meaningEn": "broke; bankrupt",
+   "exampleDe": "Das Unternehmen hat wegen der Wirtschaftskrise Pleite gemacht.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11295136",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_047",
@@ -502,10 +792,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "annoyed; cross",
-   "exampleDe": "Meine Schwester ist sauer, weil ich ihren Geburtstag vergessen habe.",
+   "exampleDe": "Sie kann deswegen nicht mehr sauer sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10171470",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_048",
@@ -514,10 +809,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "in a bad mood; peeved",
-   "exampleDe": "Er war ziemlich stinkig, als er von der Absage erfuhr.",
+   "exampleDe": "Dieser Satz stinkt schon meilenweit nach einer Phrase.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10269528",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_049",
@@ -526,10 +826,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "annoyed; fed up",
-   "exampleDe": "Sie wirkte genervt von den vielen Nachfragen.",
+   "exampleDe": "Ich bin genervt, da mein Handy kaputt ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13848739",
+   "exampleAuthor": "Ioan_Cristian",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_050",
@@ -538,10 +843,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; top-notch",
-   "exampleDe": "Das Essen im neuen Restaurant war einfach spitze.",
+   "exampleDe": "Sie folgten einander an der Spitze des Unternehmens.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10254170",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_051",
@@ -550,10 +860,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; terrific",
-   "exampleDe": "Die Idee mit dem gemeinsamen Ausflug finde ich klasse.",
+   "exampleDe": "Ich bin der Größte in meiner Klasse.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1004922",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_052",
@@ -562,10 +877,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "rubbish; damn it",
-   "exampleDe": "So ein Mist, ich habe meinen Regenschirm im Zug vergessen!",
+   "exampleDe": "Ich brauche dringend Urlaub. Ich mache nur noch Mist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10459302",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_053",
@@ -574,10 +894,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "nonsense; rubbish",
-   "exampleDe": "Red doch keinen Quatsch, das glaubt dir doch keiner.",
+   "exampleDe": "Du redest Quatsch. Ich will dir nicht einmal zuhören.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10010246",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_054",
@@ -586,10 +911,32 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "nonsense; rubbish",
-   "exampleDe": "Was er sagt, ist Käse.",
+   "exampleDe": "Vom Geruch von Makkaroni mit Käse wird mir schlecht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1034411",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_055",
+   "pillar": "NOMEN_VERB",
+   "expression": "der Stress",
+   "grammarTag": "Nomen",
+   "register": "umgangssprachlich / Arbeit",
+   "meaningEn": "stress; hassle",
+   "exampleDe": "Stress kann einen großen negativen Einfluss auf deine Gesundheit haben.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10113885",
+   "exampleAuthor": "giefingl",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_056",
@@ -598,10 +945,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "mate; buddy",
-   "exampleDe": "Mein Kumpel hilft mir morgen beim Umzug.",
+   "exampleDe": "Frag mich nicht, Kumpel. Ich habe keine Ahnung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11292553",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_057",
@@ -610,10 +962,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "guy; bloke",
-   "exampleDe": "Wer war eigentlich der Typ, der dich vorhin angesprochen hat?",
+   "exampleDe": "Woran erkenne ich, ob ein Typ mich mag?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10074977",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_058",
@@ -622,10 +979,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "dough; money",
-   "exampleDe": "Mir fehlt leider noch die Knete für das Auto.",
+   "exampleDe": "Er sagte mir, daß er Knete brauche.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12581839",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_059",
@@ -634,10 +996,32 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "cash; dough",
-   "exampleDe": "Er macht Kohle.",
+   "exampleDe": "Wie gewinnen wir die Kohle aus dem Boden?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11844849",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_060",
+   "pillar": "NOMEN_VERB",
+   "expression": "der Kram",
+   "grammarTag": "Nomen",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "stuff; junk",
+   "exampleDe": "Kümmere dich zuerst um deinen eigenen Kram.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10074474",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_061",
@@ -646,10 +1030,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "stuff; things",
-   "exampleDe": "Wohin mit dem Zeug?",
+   "exampleDe": "Was ist das für ein grünes Zeug?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10012356",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_062",
@@ -658,10 +1047,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "noise; row",
-   "exampleDe": "Die Nachbarn machen schon wieder Krach.",
+   "exampleDe": "Sie kann sich mit Ach und Krach selber ein Abendessen kochen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10146687",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_063",
@@ -670,10 +1064,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "trouble; annoyance",
-   "exampleDe": "Das gibt noch Ärger.",
+   "exampleDe": "Sie waren auf der Suche nach Ärger.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10083976",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_064",
@@ -682,10 +1081,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "trouble; bust-up",
-   "exampleDe": "Zwischen den beiden Geschwistern gab es mal wieder Zoff.",
+   "exampleDe": "Bei denen gibt es auch jedesmal Zoff, wenn sie sich treffen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8960730",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_065",
@@ -694,10 +1098,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "pad; digs",
-   "exampleDe": "Meine Bude ist winzig.",
+   "exampleDe": "Sie wohnte in einer winzigen Bude unweit des Bahnhofs.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10952376",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_066",
@@ -706,10 +1115,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "mess; pickle",
-   "exampleDe": "Jetzt sitzen wir mitten im Schlamassel, weil niemand die Rechnung bezahlt hat.",
+   "exampleDe": "Siehst du denn nicht, was du für einen Schlamassel angerichtet hast?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12612062",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_067",
@@ -718,10 +1132,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "chaos; mess",
-   "exampleDe": "Nach der Party herrschte in der Küche das Chaos.",
+   "exampleDe": "Herrscht in einem kompletten Chaos trotzdem ein System?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1058738",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_068",
@@ -730,10 +1149,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "fun; joke",
-   "exampleDe": "Das war nur Spaß.",
+   "exampleDe": "Es macht Spaß, in den Wellen zu spielen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10010921",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_069",
@@ -742,10 +1166,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "clothes; gear",
-   "exampleDe": "Ich muss dringend neue Klamotten für den Winter kaufen.",
+   "exampleDe": "Du mokierst dich immer über meine Klamotten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10148011",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_070",
@@ -754,10 +1183,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "crate; box",
-   "exampleDe": "Wir haben für die Feier einen Kasten Wasser dabei.",
+   "exampleDe": "Das Haus von den Schmidts ist aber ein hässlicher Kasten!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12871585",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_071",
@@ -766,10 +1200,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "banger; box (car)",
-   "exampleDe": "Die Kiste springt nicht an.",
+   "exampleDe": "Ich habe die Kiste geöffnet. Sie war leer.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1013538",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_072",
@@ -778,10 +1217,32 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "clown; twit",
-   "exampleDe": "Der Heini fährt wie wild.",
+   "exampleDe": "Gestern war Heini wieder ganz schön betrunken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1224674",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_073",
+   "pillar": "NOMEN_VERB",
+   "expression": "der Spinner",
+   "grammarTag": "Nomen",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "nutcase; crank",
+   "exampleDe": "Nur arme Spinner würden ihren eigenen Kindern so etwas antun lassen.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2450533",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_074",
@@ -790,10 +1251,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "idiot; fool (south German)",
-   "exampleDe": "Ich war ein Depp, dass ich ihm Geld lieh.",
+   "exampleDe": "Jeder Depp mit einer Kamera hält sich für einen Fotografen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1105582",
+   "exampleAuthor": "Haehnchenpaella",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_075",
@@ -802,10 +1268,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "show-off",
-   "exampleDe": "Der Angeber prahlt wieder.",
+   "exampleDe": "Den Angeber habe ich trotzdem in die Tasche gesteckt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1251426",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_076",
@@ -814,10 +1285,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "moaning; grumbling",
-   "exampleDe": "Ich kann das Gemecker im Büro nicht mehr hören.",
+   "exampleDe": "Ich kann mit meiner Zeit Besseres anfangen, als hier zu sitzen und mir dein Gemecker anzuhören.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5763591",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_077",
@@ -826,10 +1302,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to annoy; to get on nerves",
-   "exampleDe": "Er will einfach nicht aufhören, uns zu nerven.",
+   "exampleDe": "Ihre Stimme geht mir auf die Nerven.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10017921",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_078",
@@ -838,10 +1319,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to moan; to grumble",
-   "exampleDe": "Statt immer nur zu meckern, könntest du auch mal helfen.",
+   "exampleDe": "Der ist seit geschlagenen zwei Stunden nur am Meckern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10165420",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_079",
@@ -850,10 +1336,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to chat; to blather",
-   "exampleDe": "Wir wollen heute Abend lange quatschen.",
+   "exampleDe": "Nein, ich habe keine Zeit zum Quatschen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10166776",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_080",
@@ -862,10 +1353,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to waffle; to yak",
-   "exampleDe": "Er kann stundenlang labern, ohne etwas zu sagen.",
+   "exampleDe": "Die labern bloß dummes Zeug.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10711169",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_081",
@@ -874,10 +1370,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to grumble; to gripe",
-   "exampleDe": "Die Gäste fingen an, über das Warten zu motzen.",
+   "exampleDe": "Er motzt schon den ganzen Tag.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/motzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_082",
@@ -886,10 +1387,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to hang out; to chill",
-   "exampleDe": "Am Wochenende wollen wir einfach bei Freunden abhängen.",
+   "exampleDe": "Die Lösung dieses Problems könnte von mehreren Faktoren abhängen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13597106",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_083",
@@ -898,10 +1404,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to chill; to relax",
-   "exampleDe": "Nach der Arbeit will ich einfach nur auf dem Sofa chillen.",
+   "exampleDe": "Ich muss Leute finden, mit denen ich chillen kann.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2723155",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_084",
@@ -910,10 +1421,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to game; to gamble",
-   "exampleDe": "Mein Bruder will jeden Abend am Computer zocken.",
+   "exampleDe": "Ich hätte meine Hausaufgaben machen sollen, anstatt zu zocken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13796083",
+   "exampleAuthor": "Nins",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_085",
@@ -922,10 +1438,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to do a part-time job",
-   "exampleDe": "Im Studium musste ich in einer Bar jobben.",
+   "exampleDe": "Viele Studenten jobben im Sommer.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13433220",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_086",
@@ -934,10 +1455,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to sleep; to kip",
-   "exampleDe": "Am Sonntag will ich bis mittags pennen.",
+   "exampleDe": "Ich will pennen, also haltet die Klappe!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10194581",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_087",
@@ -946,10 +1472,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to scoff; to tuck in",
-   "exampleDe": "Die Kinder wollen den ganzen Kuchen futtern.",
+   "exampleDe": "Seeotter lieben es, auf dem Rücken schwimmend Muscheln zu futtern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11780529",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_088",
@@ -958,10 +1489,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to munch",
-   "exampleDe": "Er will vor dem Fernseher sein Brötchen mampfen.",
+   "exampleDe": "Ich hätte gerne etwas zu mampfen zu meinem Bier.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/759406",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C001_089",
+   "pillar": "NOMEN_VERB",
+   "expression": "klauen",
+   "grammarTag": "Verb",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "to nick; to steal",
+   "exampleDe": "Meine Frau hat die seltsame Angewohnheit, Toilettenpapier aus öffentlichen Toiletten zu klauen.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1350842",
+   "exampleAuthor": "Manfredo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_090",
@@ -970,10 +1523,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get it; to grasp",
-   "exampleDe": "Ich kann die Erklärung einfach nicht schnallen.",
+   "exampleDe": "Bitten schnallen Sie sich während des Starts und der Landung an.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1511481",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_091",
@@ -982,10 +1540,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get; to check",
-   "exampleDe": "Kannst du bitte checken, wann der Zug abfährt?",
+   "exampleDe": "Bitte checken Sie mindestens eine Stunde vor der Abreise ein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2024335",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_092",
@@ -994,10 +1557,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get it; to understand",
-   "exampleDe": "Ich will endlich kapieren, wie die App geht.",
+   "exampleDe": "In Veränderungsprozessen geht es um kapieren und nicht kopieren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10726417",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_093",
@@ -1006,22 +1574,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to cheat; to wangle",
-   "exampleDe": "Beim Kartenspiel darf man nicht tricksen.",
+   "exampleDe": "Er wurde während der Prüfung beim Tricksen erwischt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2045726",
+   "exampleAuthor": "Sirio60",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
-   "id": "xv_C001_095",
+   "id": "xv_C001_094",
    "pillar": "NOMEN_VERB",
-   "expression": "abkacken",
+   "expression": "blicken",
    "grammarTag": "Verb",
-   "register": "umgangssprachlich / derb",
-   "meaningEn": "to flop; to crash (vulgar)",
-   "exampleDe": "Ich hoffe, dass der Laptop heute nicht abkacken wird.",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "to get; to understand",
+   "exampleDe": "Du musst wirklich mal den Tatsachen ins Auge blicken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10547901",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_096",
@@ -1030,10 +1608,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to mess up; to botch",
-   "exampleDe": "Ich will das Gespräch nicht vermasseln.",
+   "exampleDe": "Etwas gegen die Wand fahren, bedeutet vermasseln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2125923",
+   "exampleAuthor": "freddy1",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_097",
@@ -1042,22 +1625,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to gamble away; to blow",
-   "exampleDe": "Er hat sein ganzes Geld beim Pokern verzockt.",
+   "exampleDe": "Du willst dein Geld doch wohl nicht an diesem Spielautomaten verzocken, oder etwa doch?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_098",
-   "pillar": "NOMEN_VERB",
-   "expression": "auskotzen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to vent; to throw up",
-   "exampleDe": "Sie musste sich bei ihrer Freundin einfach mal auskotzen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11555022",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_099",
@@ -1066,22 +1642,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to laze around",
-   "exampleDe": "Wir wollen den ganzen Tag nur rumhängen.",
+   "exampleDe": "Magst du kommen und zusammen rumhängen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_100",
-   "pillar": "NOMEN_VERB",
-   "expression": "rumzicken",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to act up; to be moody",
-   "exampleDe": "Du brauchst nicht wieder rumzicken, bitte.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8237770",
+   "exampleAuthor": "MisterTrouser",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_101",
@@ -1090,10 +1659,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to check out",
-   "exampleDe": "Ich will kurz abchecken, ob der Laden offen ist.",
+   "exampleDe": "Wir ziehen um, und ich muss noch eine Liste abchecken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/abchecken",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_102",
@@ -1102,10 +1676,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get going; to set off",
-   "exampleDe": "Wir müssen langsam losmachen, sonst verpassen wir den Zug.",
+   "exampleDe": "Ich konnte mich mit Müh und Not losmachen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10715713",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_103",
@@ -1114,22 +1693,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get worked up",
-   "exampleDe": "Du sollst dich nicht aufregen.",
+   "exampleDe": "Du musst dich über so eine Kleinigkeit nicht dermaßen aufregen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1968558",
+   "exampleAuthor": "Tamy",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_104",
    "pillar": "NOMEN_VERB",
    "expression": "sich verpissen",
    "grammarTag": "Verb",
-   "register": "umgangssprachlich / derb",
+   "register": "umgangssprachlich / Alltag",
    "meaningEn": "to bugger off (vulgar)",
-   "exampleDe": "Nach dem Streit hat er sich einfach verpisst.",
+   "exampleDe": "Dieser Vollidiot soll sich jetzt endlich verpissen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/verpissen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_105",
@@ -1138,22 +1727,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to slip away; to sneak off",
-   "exampleDe": "Beim Abwasch hat er sich wieder heimlich verdrückt.",
+   "exampleDe": "Humbug! Du suchst eine Ausrede um dich zu verdrücken, was?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_106",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich ranhalten",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to get a move on",
-   "exampleDe": "Wir müssen uns ranhalten, die Frist läuft bald ab.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10852300",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_107",
@@ -1162,34 +1744,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get going",
-   "exampleDe": "Wir sollten uns langsam auf die Socken machen.",
+   "exampleDe": "Ich sollte mich langsam auf die Socken machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_108",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Nerv töten",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to drive someone crazy",
-   "exampleDe": "Dieses Piepen kann einem den Nerv töten.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_109",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf den Keks gehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to get on one's nerves",
-   "exampleDe": "Das geht mir echt auf den Keks.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2997974",
+   "exampleAuthor": "pne",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_110",
@@ -1198,46 +1761,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get on one's nerves",
-   "exampleDe": "Das laute Gerede kann einem schnell auf den Wecker gehen.",
+   "exampleDe": "Wie lange willst du mir noch mit deinen dummen Fragen auf den Wecker gehen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_111",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf dem Schlauch stehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be slow on the uptake",
-   "exampleDe": "Entschuldige, ich glaube, ich muss gerade auf dem Schlauch stehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_112",
-   "pillar": "NOMEN_VERB",
-   "expression": "Bahnhof verstehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "not to understand a word",
-   "exampleDe": "Bei seinem Fachchinesisch muss ich Bahnhof verstehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_113",
-   "pillar": "NOMEN_VERB",
-   "expression": "die Nase voll haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be fed up",
-   "exampleDe": "Nach Wochen im Büro kann man schnell die Nase voll haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10217733",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_114",
@@ -1246,34 +1778,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to be sick and tired",
-   "exampleDe": "Nach drei Wochen Dauerregen kann man die Schnauze voll haben.",
+   "exampleDe": "Die Schnauze voll haben, das heißt, dass man es leid ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_115",
-   "pillar": "NOMEN_VERB",
-   "expression": "keinen Bock haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "not to feel like it",
-   "exampleDe": "Wer keinen Bock haben will auf Sport, bleibt eben zu Hause.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_116",
-   "pillar": "NOMEN_VERB",
-   "expression": "Bock haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to feel like it",
-   "exampleDe": "Ich würde gern Bock haben auf Kino, aber ich bin zu müde.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/9694523",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_117",
@@ -1282,10 +1795,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to be lucky",
-   "exampleDe": "Man muss im Leben manchmal einfach Schwein haben.",
+   "exampleDe": "Ich hoffe, dass Sie Schwein haben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/959429",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_118",
@@ -1294,10 +1812,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "lucky you; phew",
-   "exampleDe": "Schwein gehabt, der Bus ist uns nicht vor der Nase weggefahren.",
+   "exampleDe": "Da haben wir ja noch mal Schwein gehabt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1306436",
+   "exampleAuthor": "enteka",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_119",
@@ -1306,10 +1829,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "tough luck",
-   "exampleDe": "Pech gehabt, die letzten Karten waren schon ausverkauft.",
+   "exampleDe": "Diesmal habe ich Glück und die anderen haben Pech gehabt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8972602",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_120",
@@ -1318,22 +1846,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to kick the bucket",
-   "exampleDe": "Der alte Bauer musste leider ins Gras beißen.",
+   "exampleDe": "Er wird euch ins Gras beißen lassen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_121",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Löffel abgeben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to kick the bucket",
-   "exampleDe": "Der Onkel wird bald den Löffel abgeben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/969",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_122",
@@ -1342,130 +1863,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to drive up the wall",
-   "exampleDe": "Sein Zuspätkommen kann mich auf die Palme bringen.",
+   "exampleDe": "Was kann Sie auf die Palme bringen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_123",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf die Barrikaden gehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Gesellschaft",
-   "meaningEn": "to go up in arms",
-   "exampleDe": "Die Anwohner sind wegen des Neubaus auf die Barrikaden gegangen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_124",
-   "pillar": "NOMEN_VERB",
-   "expression": "Tomaten auf den Augen haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be blind to the obvious",
-   "exampleDe": "Du musst Tomaten auf den Augen haben, der Schlüssel liegt doch da.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_125",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Vogel abschießen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to take the biscuit",
-   "exampleDe": "Mit der Ausrede wollte er den Vogel abschießen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_126",
-   "pillar": "NOMEN_VERB",
-   "expression": "einen Vogel haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be nuts",
-   "exampleDe": "Du musst einen Vogel haben, bei Sturm zu segeln.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_127",
-   "pillar": "NOMEN_VERB",
-   "expression": "einen Dachschaden haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be nuts",
-   "exampleDe": "Der hat doch einen Dachschaden, wenn er das wirklich macht.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_128",
-   "pillar": "NOMEN_VERB",
-   "expression": "nicht alle Tassen im Schrank haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to have lost one's marbles",
-   "exampleDe": "Wer so schwimmt, muss nicht alle Tassen im Schrank haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_129",
-   "pillar": "NOMEN_VERB",
-   "expression": "einen Knall haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be crazy",
-   "exampleDe": "Er muss einen Knall haben, nachts Schlagzeug zu spielen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_130",
-   "pillar": "NOMEN_VERB",
-   "expression": "Haare auf den Zähnen haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be tough; sharp-tongued",
-   "exampleDe": "Die Chefin soll Haare auf den Zähnen haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_131",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem auf den Zahn fühlen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to sound someone out",
-   "exampleDe": "Der Chef will jemandem auf den Zahn fühlen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_132",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem die Daumen drücken",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to keep one's fingers crossed",
-   "exampleDe": "Vor Prüfungen sollte man jemandem die Daumen drücken.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/7092752",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_133",
@@ -1474,250 +1880,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to keep fingers crossed",
-   "exampleDe": "Wir drücken euch beim Finale die Daumen!",
+   "exampleDe": "Ich werde dir die Daumen drücken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_134",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden auf die Schippe nehmen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to pull someone's leg",
-   "exampleDe": "Du nimmst mich doch gerade auf die Schippe, oder?",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_135",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden veräppeln",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to pull someone's leg",
-   "exampleDe": "Wollen Sie mich veräppeln? So viel kostet das nie!",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_136",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden verarschen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / derb",
-   "meaningEn": "to take the mickey",
-   "exampleDe": "Willst du mich verarschen? Das kann doch nicht dein Ernst sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_137",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden abzocken",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to rip someone off",
-   "exampleDe": "Manche Läden wollen Touristen einfach abzocken.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_138",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden anpflaumen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to snap at someone",
-   "exampleDe": "Er wollte mich vor allen anpflaumen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_139",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem den Kopf waschen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to give someone a talking-to",
-   "exampleDe": "Der Trainer wollte jemandem den Kopf waschen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_140",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem die kalte Schulter zeigen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to give the cold shoulder",
-   "exampleDe": "Seit dem Streit zeigt sie mir nur noch die kalte Schulter.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_141",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem unter die Arme greifen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to give someone a hand",
-   "exampleDe": "Nachbarn sollten einander beim Umzug unter die Arme greifen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_142",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem etwas stecken",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to tip someone off",
-   "exampleDe": "Ein Kollege wollte mir etwas stecken über die Stelle.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_143",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden im Stich lassen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to leave someone in the lurch",
-   "exampleDe": "Im Notfall werde ich dich nie im Stich lassen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_144",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem einen Korb geben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to turn someone down",
-   "exampleDe": "Sie wollte ihm einen Korb geben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_145",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem einen Bären aufbinden",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to pull someone's leg",
-   "exampleDe": "Mein Bruder wollte mir mal wieder einen Bären aufbinden.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_146",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem den Rücken stärken",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Arbeit",
-   "meaningEn": "to back someone up",
-   "exampleDe": "Eine Firma sollte dem Projektleiter den Rücken stärken.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_147",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem auf die Nerven gehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to get on someone's nerves",
-   "exampleDe": "Der Baulärm kann jemandem auf die Nerven gehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_148",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem Beine machen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to light a fire under someone",
-   "exampleDe": "Man muss dem Lieferanten Beine machen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_149",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem ein Dorn im Auge sein",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to be a thorn in someone's side",
-   "exampleDe": "Laute Musik kann jemandem ein Dorn im Auge sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_150",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem den Wind aus den Segeln nehmen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to take the wind out of someone's sails",
-   "exampleDe": "Er wollte der Kritikerin den Wind aus den Segeln nehmen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_151",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem etwas auf die Nase binden",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to blab to someone",
-   "exampleDe": "Man muss nicht jedem etwas auf die Nase binden.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_152",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemandem die Show stehlen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to steal someone's thunder",
-   "exampleDe": "Der Praktikant wollte dem Chef die Show stehlen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_153",
-   "pillar": "NOMEN_VERB",
-   "expression": "jemanden ins Boot holen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to get someone on board",
-   "exampleDe": "Wir sollten den Betriebsrat ins Boot holen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/982609",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_154",
@@ -1726,22 +1897,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to put one's back into it",
-   "exampleDe": "Das Team will sich ins Zeug legen.",
+   "exampleDe": "Wir müssen uns ab jetzt mehr ins Zeug legen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_155",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich ins Fäustchen lachen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to laugh up one's sleeve",
-   "exampleDe": "Die Konkurrenz wird sich ins Fäustchen lachen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4914278",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_156",
@@ -1750,58 +1914,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to make oneself scarce",
-   "exampleDe": "Er wollte sich schnell aus dem Staub machen.",
+   "exampleDe": "Na, wollen wir uns dann aus dem Staub machen, bevor man uns findet?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_157",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich einen Kopf machen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to worry; to rack one's brain",
-   "exampleDe": "Du musst dir keinen Kopf machen, ich löse das.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_158",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich die Kante geben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Freizeit",
-   "meaningEn": "to get plastered",
-   "exampleDe": "Auf Feiern wollen sich manche die Kante geben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_159",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich krumm legen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to scrimp and save",
-   "exampleDe": "Sie mussten sich jahrelang krumm legen für das Haus.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_160",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich in Schale werfen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to dress up",
-   "exampleDe": "Für die Hochzeit will ich mich in Schale werfen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12508714",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_161",
@@ -1810,34 +1931,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to tear one's hair out",
-   "exampleDe": "Eltern können sich wegen Noten die Haare raufen.",
+   "exampleDe": "Ich hätte mir die Haare raufen können.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_162",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich lumpen lassen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to be stingy; to splash out",
-   "exampleDe": "Der Chef wollte sich nicht lumpen lassen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_163",
-   "pillar": "NOMEN_VERB",
-   "expression": "sich (Dativ) die Hacken ablaufen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to run oneself ragged",
-   "exampleDe": "Wegen der Wohnung musste ich mir die Hacken ablaufen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12572501",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_164",
@@ -1846,46 +1948,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Finanzen",
    "meaningEn": "to keep afloat",
-   "exampleDe": "Mit Nebenjobs kann er sich finanziell über Wasser halten.",
+   "exampleDe": "Er kann sich über Wasser halten, schwimmt aber nicht besonders gut.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_165",
-   "pillar": "NOMEN_VERB",
-   "expression": "über den Tellerrand blicken",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to think outside the box",
-   "exampleDe": "Gute Teams blicken auch mal über den Tellerrand.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_166",
-   "pillar": "NOMEN_VERB",
-   "expression": "um den heißen Brei herumreden",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to beat around the bush",
-   "exampleDe": "Hör auf, um den heißen Brei herumreden zu wollen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_167",
-   "pillar": "NOMEN_VERB",
-   "expression": "Tacheles reden",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to talk straight",
-   "exampleDe": "Jetzt reden wir mal Tacheles, was habt ihr euch dabei gedacht?",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13833053",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_168",
@@ -1894,22 +1965,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to speak plainly",
-   "exampleDe": "Der Trainer redete nach dem Spiel Klartext.",
+   "exampleDe": "Wir müssen uns der Wirklichkeit stellen und Klartext reden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_169",
-   "pillar": "NOMEN_VERB",
-   "expression": "kein Blatt vor den Mund nehmen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to not mince words",
-   "exampleDe": "Meine Oma wird kein Blatt vor den Mund nehmen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11825999",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_170",
@@ -1918,34 +1982,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to do things properly",
-   "exampleDe": "Jetzt lass uns endlich Nägel mit Köpfen machen.",
+   "exampleDe": "Wir müssen jetzt Nägel mit Köpfen machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_171",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Nagel auf den Kopf treffen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to hit the nail on the head",
-   "exampleDe": "Mit der Analyse konntest du den Nagel auf den Kopf treffen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_172",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf dem Teppich bleiben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to keep one's feet on the ground",
-   "exampleDe": "Bitte versuch, auf dem Teppich bleiben zu können.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13343029",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_173",
@@ -1954,46 +1999,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to be on one's guard",
-   "exampleDe": "Bei Online-Angeboten sollte man immer auf der Hut sein.",
+   "exampleDe": "Hier muß man sehr auf der Hut sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_174",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf der Leitung stehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be slow on the uptake",
-   "exampleDe": "Ich muss heute irgendwie auf der Leitung stehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_175",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf Wolke sieben schweben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be on cloud nine",
-   "exampleDe": "Seit der Verlobung will sie auf Wolke sieben schweben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_176",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf dem Zahnfleisch gehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to be running on empty",
-   "exampleDe": "Nach der langen Schicht gehe ich völlig auf dem Zahnfleisch.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12601158",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_177",
@@ -2002,34 +2016,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "first time; straight away",
-   "exampleDe": "Die Prüfung hat er auf Anhieb bestanden.",
+   "exampleDe": "Auf Anhieb fällt mir das Datum nicht ein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_178",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf die Reihe kriegen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to get sorted; to manage",
-   "exampleDe": "Er will sein Leben auf die Reihe kriegen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_179",
-   "pillar": "NOMEN_VERB",
-   "expression": "auf Pump leben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to live on credit",
-   "exampleDe": "Viele müssen heute auf Pump leben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11550787",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_180",
@@ -2038,22 +2033,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to botch; to bungle",
-   "exampleDe": "Ich will das Projekt nicht in den Sand setzen.",
+   "exampleDe": "Ihr Dummköpfe! Nichts kann man euch anvertrauen! Alles müsst ihr in den Sand setzen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_181",
-   "pillar": "NOMEN_VERB",
-   "expression": "in die Hose gehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to go belly-up",
-   "exampleDe": "Der Plan wird leider in die Hose gehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6791308",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_182",
@@ -2062,70 +2050,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to ignore; to disregard",
-   "exampleDe": "Man sollte Warnungen nie in den Wind schlagen.",
+   "exampleDe": "Man sollte gute Argumente nicht einfach in den Wind schlagen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_183",
-   "pillar": "NOMEN_VERB",
-   "expression": "in den Sternen stehen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to be up in the air",
-   "exampleDe": "Ob wir verreisen, soll in den Sternen stehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_184",
-   "pillar": "NOMEN_VERB",
-   "expression": "im Eimer sein",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be ruined; broken",
-   "exampleDe": "Der Fernseher muss im Eimer sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_185",
-   "pillar": "NOMEN_VERB",
-   "expression": "im Argen liegen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to be in a bad way",
-   "exampleDe": "Im Bildungssystem kann vieles im Argen liegen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_186",
-   "pillar": "NOMEN_VERB",
-   "expression": "im Trüben fischen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to cast about blindly",
-   "exampleDe": "Ohne Daten müssen wir nur im Trüben fischen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_187",
-   "pillar": "NOMEN_VERB",
-   "expression": "am Hungertuch nagen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to be starving; destitute",
-   "exampleDe": "Viele Künstler nagen am Hungertuch.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5133813",
+   "exampleAuthor": "dispy",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_188",
@@ -2134,34 +2067,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to keep at it",
-   "exampleDe": "Du musst am Ball bleiben, dann klappt es.",
+   "exampleDe": "Wenn man fließend Englisch können will, muß man am Ball bleiben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_189",
-   "pillar": "NOMEN_VERB",
-   "expression": "am seidenen Faden hängen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to hang by a thread",
-   "exampleDe": "Sein Leben hing damals am seidenen Faden.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_190",
-   "pillar": "NOMEN_VERB",
-   "expression": "am Rad drehen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to flip; to panic",
-   "exampleDe": "Bei dem Stress will ich am Rad drehen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12457794",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_191",
@@ -2170,10 +2084,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to read between the lines",
-   "exampleDe": "Man muss zwischen den Zeilen lesen können.",
+   "exampleDe": "Man kann es zwischen den Zeilen lesen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1658967",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_192",
@@ -2182,10 +2101,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to be neglected; miss out",
-   "exampleDe": "Bei dem Stress darf die Familie nicht zu kurz kommen.",
+   "exampleDe": "Weder das Fitnesstraining noch das Faulenzen dürfen bei ihr zu kurz kommen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5337293",
+   "exampleAuthor": "Sciuro_Kvar",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_193",
@@ -2194,10 +2118,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Arbeit",
    "meaningEn": "to get to the point",
-   "exampleDe": "Lass uns bitte langsam zur Sache kommen.",
+   "exampleDe": "Ohne viele Worte zu machen, werde ich direkt zur Sache kommen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1752401",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_194",
@@ -2206,10 +2135,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "luckily; fortunately",
-   "exampleDe": "Zum Glück habe ich den Zug noch erwischt.",
+   "exampleDe": "Ich bin zur Bank gegangen und musste zum Glück nicht anstehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10203207",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_195",
@@ -2218,10 +2152,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "thoroughly; completely",
-   "exampleDe": "Er hat uns nach Strich und Faden belogen.",
+   "exampleDe": "Er hat meine Tochter nach Strich und Faden eingewickelt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/787804",
+   "exampleAuthor": "Hans_Adler",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_196",
@@ -2230,22 +2169,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to knock someone's socks off",
-   "exampleDe": "Das Angebot kann dich vom Hocker hauen.",
+   "exampleDe": "Es würde dich vom Hocker hauen, wenn ich dir die volle Wahrheit sagte.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_197",
-   "pillar": "NOMEN_VERB",
-   "expression": "bis über beide Ohren verliebt sein",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be head over heels",
-   "exampleDe": "Er muss bis über beide Ohren verliebt sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1708908",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_198",
@@ -2254,10 +2186,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to blurt it out",
-   "exampleDe": "Ich will nicht mit der Tür ins Haus fallen, aber ich brauche Geld.",
+   "exampleDe": "Man sollte nie mit der Tür ins Haus fallen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2353926",
+   "exampleAuthor": "freddy1",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_199",
@@ -2266,10 +2203,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to play with fire",
-   "exampleDe": "Wer so investiert, will mit dem Feuer spielen.",
+   "exampleDe": "Kinder dürfen nicht mit dem Feuer spielen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6045414",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_200",
@@ -2278,34 +2220,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to take a sledgehammer to crack a nut",
-   "exampleDe": "Für diese Kleinigkeit einen Anwalt zu holen, ist mit Kanonen auf Spatzen schießen.",
+   "exampleDe": "Man soll nicht mit Kanonen auf Spatzen schießen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_201",
-   "pillar": "NOMEN_VERB",
-   "expression": "mit Pauken und Trompeten",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "spectacularly; with a bang",
-   "exampleDe": "Er ist bei der Prüfung mit Pauken und Trompeten durchgefallen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_202",
-   "pillar": "NOMEN_VERB",
-   "expression": "mit allen Wassern gewaschen sein",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to be a wily old hand",
-   "exampleDe": "Der Verhandler muss mit allen Wassern gewaschen sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/458042",
+   "exampleAuthor": "Espi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_203",
@@ -2314,10 +2237,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Gesellschaft",
    "meaningEn": "to follow the crowd",
-   "exampleDe": "Er will lieber mit den Wölfen heulen.",
+   "exampleDe": "Zuweilen muss man ein wenig mit den Wölfen heulen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2894910",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_204",
@@ -2326,10 +2254,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Arbeit",
    "meaningEn": "to scrutinise",
-   "exampleDe": "Die Prüfer wollen die Bilanz unter die Lupe nehmen.",
+   "exampleDe": "Ich werde dich genau unter die Lupe nehmen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/537840",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_205",
@@ -2338,10 +2271,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "in private; one-on-one",
-   "exampleDe": "Können wir das bitte unter vier Augen besprechen?",
+   "exampleDe": "Ich muss mich mal unter vier Augen mit ihm unterhalten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10080727",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_206",
@@ -2350,22 +2288,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to get left out",
-   "exampleDe": "Dieser Punkt darf nicht unter den Tisch fallen.",
+   "exampleDe": "Dieses Argument ist nicht zielführend. Ich meine, wir könnten es unter den Tisch fallen lassen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_207",
-   "pillar": "NOMEN_VERB",
-   "expression": "über den Berg sein",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Gesundheit",
-   "meaningEn": "to be out of the woods",
-   "exampleDe": "Nach der Operation will er endlich über den Berg sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2502248",
+   "exampleAuthor": "freddy1",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_208",
@@ -2374,46 +2305,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "to make ends meet",
-   "exampleDe": "Mit dem Gehalt will ich über die Runden kommen.",
+   "exampleDe": "Wie werden wir über die Runden kommen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_209",
-   "pillar": "NOMEN_VERB",
-   "expression": "über den Haufen werfen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Arbeit",
-   "meaningEn": "to scrap; to upset",
-   "exampleDe": "Der Regen kann Pläne über den Haufen werfen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_210",
-   "pillar": "NOMEN_VERB",
-   "expression": "durch die Blume sagen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to say tactfully",
-   "exampleDe": "Sie wollte mir Kritik nur durch die Blume sagen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_211",
-   "pillar": "NOMEN_VERB",
-   "expression": "hinter Gittern sitzen",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Recht",
-   "meaningEn": "to be behind bars",
-   "exampleDe": "Der Betrüger muss lange hinter Gittern sitzen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6641373",
+   "exampleAuthor": "Felixjp",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_212",
@@ -2422,10 +2322,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "headlong; in a rush",
-   "exampleDe": "Er hat die Stadt Hals über Kopf verlassen.",
+   "exampleDe": "Du musst dich nicht so Hals über Kopf anziehen. Wir haben Zeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11526895",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_213",
@@ -2434,10 +2339,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to go hand in hand",
-   "exampleDe": "Wachstum und Umweltschutz müssen Hand in Hand gehen.",
+   "exampleDe": "Das ist eine Stadt, wo Vergangenheit und Gegenwart Hand in Hand gehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/14057990",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_214",
@@ -2446,34 +2356,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to step on it",
-   "exampleDe": "Wenn wir pünktlich ankommen wollen, musst du Gas geben.",
+   "exampleDe": "Wir müssen Gas geben, damit wir nicht zurückfallen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_215",
-   "pillar": "NOMEN_VERB",
-   "expression": "Kohldampf haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be ravenous",
-   "exampleDe": "Nach der Wanderung werden wir Kohldampf haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_216",
-   "pillar": "NOMEN_VERB",
-   "expression": "Kohldampf schieben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be starving",
-   "exampleDe": "Bis zum Abendessen musste ich ordentlich Kohldampf schieben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10739623",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_217",
@@ -2482,70 +2373,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to let off steam",
-   "exampleDe": "Beim Joggen kann ich gut Dampf ablassen.",
+   "exampleDe": "Ich muss nur mal etwas Dampf ablassen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_218",
-   "pillar": "NOMEN_VERB",
-   "expression": "Gift und Galle spucken",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be spitting fury",
-   "exampleDe": "Der Vermieter wird Gift und Galle spucken.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_219",
-   "pillar": "NOMEN_VERB",
-   "expression": "Feuer und Flamme sein",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be gung-ho",
-   "exampleDe": "Die Kinder müssen Feuer und Flamme sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_220",
-   "pillar": "NOMEN_VERB",
-   "expression": "Farbe bekennen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Arbeit",
-   "meaningEn": "to show one's colours",
-   "exampleDe": "Jetzt müssen die Politiker endlich Farbe bekennen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_221",
-   "pillar": "NOMEN_VERB",
-   "expression": "Fersengeld geben",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to take to one's heels",
-   "exampleDe": "Die Jungs mussten Fersengeld geben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_222",
-   "pillar": "NOMEN_VERB",
-   "expression": "Fracksausen haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be scared stiff",
-   "exampleDe": "Vor dem Auftritt hatte er richtig Fracksausen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3261180",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_223",
@@ -2554,22 +2390,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to have stage fright",
-   "exampleDe": "Vor dem Vortrag hatte sie ziemliches Lampenfieber.",
+   "exampleDe": "Lampenfieber haben immer nur die, die etwas vorspielen wollen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_224",
-   "pillar": "NOMEN_VERB",
-   "expression": "Langeweile haben",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Alltag",
-   "meaningEn": "to be bored",
-   "exampleDe": "Am Sonntag werden die Kinder Langeweile haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2672887",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_225",
@@ -2578,22 +2407,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to kill time",
-   "exampleDe": "Wir mussten am Bahnhof die Zeit totschlagen.",
+   "exampleDe": "Bei einer Zugfahrt kann man mit Lesen die Zeit totschlagen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_226",
-   "pillar": "NOMEN_VERB",
-   "expression": "Maulaffen feilhalten",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to stand gawping",
-   "exampleDe": "Steh nicht da und halte Maulaffen feil, hilf mir lieber!",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/469760",
+   "exampleAuthor": "Espi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_227",
@@ -2602,10 +2424,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to mess around",
-   "exampleDe": "Die Kinder haben im Garten nur Blödsinn gemacht.",
+   "exampleDe": "Man sollte jetzt allerdings auch keinen Blödsinn machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/9831661",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_228",
@@ -2614,70 +2441,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to screw up",
-   "exampleDe": "Ich wollte bei der Arbeit keinen Mist bauen.",
+   "exampleDe": "Irren ist menschlich. Aber wer richtigen Mist bauen will, braucht einen Computer!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_229",
-   "pillar": "NOMEN_VERB",
-   "expression": "Schiss haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / derb",
-   "meaningEn": "to be scared",
-   "exampleDe": "Ich werde vor dem Zahnarzt Schiss haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_230",
-   "pillar": "NOMEN_VERB",
-   "expression": "Mumm haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to have guts",
-   "exampleDe": "Man muss Mumm haben, ehrlich zu sein.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_231",
-   "pillar": "NOMEN_VERB",
-   "expression": "Dusel haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to be lucky",
-   "exampleDe": "Beim Wetter muss man oft Dusel haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_232",
-   "pillar": "NOMEN_VERB",
-   "expression": "Moos haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to be loaded",
-   "exampleDe": "Wer im Lotto gewinnt, kann plötzlich Moos haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_233",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Durchblick haben",
-   "grammarTag": "Redewendung",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to know what's going on",
-   "exampleDe": "Beim Papierkram muss man den Durchblick haben.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1929254",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_234",
@@ -2686,10 +2458,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to lose the thread",
-   "exampleDe": "Im Vortrag kann man leicht den Faden verlieren.",
+   "exampleDe": "Theseus durfte nicht den Faden verlieren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1216778",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_235",
@@ -2698,10 +2475,15 @@
    "grammarTag": "Redewendung",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to keep one's mouth shut",
-   "exampleDe": "Du solltest besser den Mund halten, bis du alles weißt.",
+   "exampleDe": "Verehrte gnädige Frau, würden Sie bitte einen Moment den Mund halten!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1160332",
+   "exampleAuthor": "Hans07",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_236",
@@ -2710,10 +2492,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Alltag",
    "meaningEn": "to get the short end of the stick",
-   "exampleDe": "Der Mieter wird wieder den Kürzeren ziehen.",
+   "exampleDe": "Ich möchte nicht den Kürzeren ziehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4398856",
+   "exampleAuthor": "Dokuyaku",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_237",
@@ -2722,22 +2509,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Arbeit",
    "meaningEn": "to cream off the best",
-   "exampleDe": "Die Konzerne wollen den Rahm abschöpfen.",
+   "exampleDe": "Wie lange muss man unbehandelte Milch stehen lassen, um den Rahm abschöpfen zu können?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C001_238",
-   "pillar": "NOMEN_VERB",
-   "expression": "den Hut nehmen",
-   "grammarTag": "Redewendung",
-   "register": "neutral / Arbeit",
-   "meaningEn": "to resign; step down",
-   "exampleDe": "Nach dem Skandal musste der Minister den Hut nehmen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4186198",
+   "exampleAuthor": "raggione",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_239",
@@ -2746,10 +2526,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Arbeit",
    "meaningEn": "to call the shots",
-   "exampleDe": "In der Abteilung will die Chefin den Ton angeben.",
+   "exampleDe": "Obwohl Skorpione den Ton angeben, folgen Steinböcke dicht dahinter.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13918665",
+   "exampleAuthor": "IAlexI",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C001_240",
@@ -2758,10 +2543,15 @@
    "grammarTag": "Redewendung",
    "register": "neutral / Finanzen",
    "meaningEn": "to tighten one's belt",
-   "exampleDe": "Wegen der hohen Preise müssen wir den Gürtel enger schnallen.",
+   "exampleDe": "Ich muss den Gürtel enger schnallen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1514654",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   }
  ]
 }

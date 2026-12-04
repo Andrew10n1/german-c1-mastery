@@ -1,6 +1,6 @@
 {
- "provenance": "Self-authored (machine-written) expressions and example sentences: modal particle combinations, fillers, colloquial adjectives and verbs; headword selection cross-checked against Wiktionary German edition via kaikki.org (tags umgangssprachlich/salopp; CC BY-SA 4.0, attribution: Wiktionary contributors). No Wiktionary or Tatoeba text copied. Not frequency-ranked; ordered by estimated everyday use.",
- "review": "pending human German review",
+ "provenance": "Self-authored (machine-written) expressions and example sentences: modal particle combinations, fillers, colloquial adjectives and verbs; headword selection cross-checked against Wiktionary German edition via kaikki.org (tags umgangssprachlich/salopp; CC BY-SA 4.0, attribution: Wiktionary contributors). No Wiktionary or Tatoeba text copied. Not frequency-ranked; ordered by estimated everyday use. EXAMPLE SENTENCES REPLACED: every exampleDe is now an unmodified Tatoeba sentence (CC BY 2.0 FR, or CC0 where marked) or an unreferenced Wiktionary example (CC BY-SA 4.0), selected automatically; see exampleSource/exampleUrl/exampleAuthor/exampleLicence per card.",
+ "review": "examples auto-selected from Tatoeba and Wiktionary, not reviewed; headwords and meanings machine-written, pending human German review",
  "licenceStatus": "verified",
  "vocabCards": [
   {
@@ -10,10 +10,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "why don't you (soft request)",
-   "exampleDe": "Komm doch mal vorbei, wenn du in der Nähe bist.",
+   "exampleDe": "Sehen wir doch mal, ob wir irgendwie helfen können!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10043266",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_002",
@@ -22,10 +27,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "yes, all right (impatient)",
-   "exampleDe": "Ja doch, ich bin ja schon auf dem Weg!",
+   "exampleDe": "Weinen nützt nichts. Es hört dich ja doch niemand.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10311881",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_003",
@@ -34,10 +44,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "after all; just the same",
-   "exampleDe": "Am Ende hat es eben doch geklappt.",
+   "exampleDe": "Um die Worte Einsteins aufzugreifen, gilt nun: Gott würfelt eben doch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1766402",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_004",
@@ -46,10 +61,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "after all; still",
-   "exampleDe": "Zum Glück haben wir doch noch einen Parkplatz gefunden.",
+   "exampleDe": "Backen wir doch noch ein paar Kekse!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10000182",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_005",
@@ -58,10 +78,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "surely; I hope not",
-   "exampleDe": "Das kann doch wohl nicht dein Ernst sein.",
+   "exampleDe": "Sie werden doch wohl Ihr Wort halten?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10596291",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_006",
@@ -70,10 +95,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "just (like that); that's how it is",
-   "exampleDe": "So ist das Leben nun mal, daran kannst du nichts ändern.",
+   "exampleDe": "Die Streicheleinheiten fehlen mir schon manchmal, aber das ist nun mal so.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10527158",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_007",
@@ -82,10 +112,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "just (try); simply",
-   "exampleDe": "Probier das Gericht einfach mal, es schmeckt gut.",
+   "exampleDe": "Probieren Sie es doch einfach mal aus!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13600620",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_008",
@@ -94,10 +129,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "quickly; just for a sec",
-   "exampleDe": "Ich gehe mal eben zum Bäcker, bin gleich zurück.",
+   "exampleDe": "Ich muss die Mutter festziehen. Gib mir mal eben den Engländer!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12248564",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_009",
@@ -106,10 +146,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "for a moment",
-   "exampleDe": "Kannst du mal kurz auf mein Gepäck aufpassen?",
+   "exampleDe": "Ich muss mal kurz zur China Construction Bank.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10266941",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_010",
@@ -118,10 +163,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "just (to see); merely",
-   "exampleDe": "Ich wollte nur mal fragen, ob du Zeit hast.",
+   "exampleDe": "Ich sehe nur mal nach, ob sie da ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10658474",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_011",
@@ -130,10 +180,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "whatever you do, don't",
-   "exampleDe": "Sag es ihr bloß nicht, sie wird sonst furchtbar wütend.",
+   "exampleDe": "Ich weiß bloß nicht, wie ich es machen soll.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10032187",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_012",
@@ -142,10 +197,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "just don't",
-   "exampleDe": "Nur nicht aufgeben, du bist fast am Ziel.",
+   "exampleDe": "Ich will mich nur nicht mit dir streiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10031313",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_013",
@@ -154,10 +214,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "be sure not to",
-   "exampleDe": "Vergiss ja nicht, den Schlüssel mitzunehmen.",
+   "exampleDe": "Schrei nicht so, er ist ja nicht taub.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1004915",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_014",
@@ -166,10 +231,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "ever; in the meantime",
-   "exampleDe": "Hast du schon mal in Italien gearbeitet?",
+   "exampleDe": "Ich kann kein Englisch und schon mal gar kein Deutsch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10012268",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_015",
@@ -178,10 +248,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "again already",
-   "exampleDe": "Der Zug hat schon wieder Verspätung, das nervt.",
+   "exampleDe": "Der Tag neigt sich schon wieder dem Ende zu.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10003870",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_016",
@@ -190,10 +265,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "least of all",
-   "exampleDe": "Ich möchte heute nicht kochen und schon gar nicht abwaschen.",
+   "exampleDe": "Er kann kein Englisch und Deutsch schon gar nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11122485",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_017",
@@ -202,10 +282,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "all the more; even more so",
-   "exampleDe": "Jetzt erst recht, wir geben nicht auf!",
+   "exampleDe": "Er trinkt nicht einmal Bier, und erst recht keinen Whiskey.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1146907",
+   "exampleAuthor": "Haehnchenpaella",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_018",
@@ -214,10 +299,32 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "precisely for that reason",
-   "exampleDe": "Gerade deshalb möchte ich dir helfen.",
+   "exampleDe": "Trauer existiert gerade deshalb, weil es Glück gibt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13728804",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_019",
+   "pillar": "NOMEN_VERB",
+   "expression": "ausgerechnet",
+   "grammarTag": "Adverb",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "of all things; of all people",
+   "exampleDe": "Warum muss der Maulwurf seine Hügel immer ausgerechnet in meinen Beeten aufwerfen?",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10714493",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_020",
@@ -226,10 +333,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "at all; anyway",
-   "exampleDe": "Hast du überhaupt schon etwas gegessen heute?",
+   "exampleDe": "Ich mag keine Schokolade. Ich mag eigentlich überhaupt nichts Süßes.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10047581",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_021",
@@ -238,10 +350,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "not at all",
-   "exampleDe": "Das Essen hat mir überhaupt nicht geschmeckt.",
+   "exampleDe": "Ich bin auf dein Leben überhaupt nicht neidisch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1004370",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_022",
@@ -250,10 +367,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "already anyway",
-   "exampleDe": "Er ist ohnehin schon sehr müde und sollte schlafen.",
+   "exampleDe": "Du steckst ohnehin schon tief genug in Schwierigkeiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12652333",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_023",
@@ -262,10 +384,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "on top of that",
-   "exampleDe": "Es regnet und jetzt wird es auch noch kalt.",
+   "exampleDe": "Ich will auch noch aus anderen Gründen hierbleiben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10031870",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_024",
@@ -274,10 +401,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "then after all",
-   "exampleDe": "Wir haben dann doch ein Taxi genommen.",
+   "exampleDe": "Dem wollte ich was verklickern, aber ich habe dann doch nichts gesagt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11623897",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_025",
@@ -286,10 +418,15 @@
    "grammarTag": "Partikel",
    "register": "neutral / Alltag",
    "meaningEn": "you see; namely (reason)",
-   "exampleDe": "Ich konnte nicht kommen, ich hatte nämlich Fieber.",
+   "exampleDe": "Sie wurde wütend. Was er sagte, war nämlich gelogen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10760857",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_026",
@@ -298,22 +435,15 @@
    "grammarTag": "Partikel",
    "register": "neutral / Alltag",
    "meaningEn": "anyway; as it is (Austria)",
-   "exampleDe": "Wir haben ohnedies noch Zeit, es eilt nicht.",
+   "exampleDe": "Wir müssen ohnedies zweimal fahren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
-  },
-  {
-   "id": "xv_C003_027",
-   "pillar": "MODALPARTIKELN",
-   "expression": "gelt",
-   "grammarTag": "Partikel",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "right?; isn't it (Bavarian)",
-   "exampleDe": "Das schmeckt gut, gelt?",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1957394",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_028",
@@ -322,10 +452,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "right?; innit (northern German)",
-   "exampleDe": "Das war ein schöner Abend, ne?",
+   "exampleDe": "Hast du keinen Bock, kaufst du dir ne Ziege.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1523821",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_029",
@@ -334,10 +469,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "right? (Berlin)",
-   "exampleDe": "Das war eine gute Idee, wa?",
+   "exampleDe": "Ich bin Tai­wa­ne­se.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6119992",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_030",
@@ -346,10 +486,15 @@
    "grammarTag": "Partikel",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "isn't it (spoken)",
-   "exampleDe": "Das ist doch schön, nich?",
+   "exampleDe": "Das sind Ketzer. Nich dich vor ihnen in Acht!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10266178",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_031",
@@ -358,10 +503,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "hmm",
-   "exampleDe": "Hm, da muss ich kurz nachdenken.",
+   "exampleDe": "In Andalusien mit dem Fahrrad? Hm, das hört sich nicht schlecht an!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12184460",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_032",
@@ -370,10 +520,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "um; er",
-   "exampleDe": "Ähm, ich glaube, ich habe das falsch verstanden.",
+   "exampleDe": "Ähm, einmal Cheeseburger. Nein, doch nicht. Oder doch? Also, lieber einmal Chickenburger, zweimal bitte!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11303610",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_033",
@@ -382,10 +537,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "all right then",
-   "exampleDe": "Also gut, dann gehen wir eben jetzt.",
+   "exampleDe": "Also gut. Dass ich keinen Hunger habe, war gelogen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12063467",
+   "exampleAuthor": "brauchinet",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_034",
@@ -394,10 +554,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "fine; all right",
-   "exampleDe": "Na gut, ich komme mit, aber nur kurz.",
+   "exampleDe": "Na gut! Wenn du hierbleibst, dann gehe ich weg.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11137424",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_035",
@@ -406,10 +571,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "so what",
-   "exampleDe": "Na und, dann habe ich eben verschlafen.",
+   "exampleDe": "Na, und wo soll man das jetzt hintun?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12877065",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_036",
@@ -418,22 +588,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "well, fine",
-   "exampleDe": "Na schön, dann machen wir es eben so.",
+   "exampleDe": "Na schön. Glaub doch, was du willst!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
-  },
-  {
-   "id": "xv_C003_037",
-   "pillar": "MODALPARTIKELN",
-   "expression": "na bitte",
-   "grammarTag": "Füllwort",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "there you are; what did I say",
-   "exampleDe": "Na bitte, es geht doch, siehst du?",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11491424",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_038",
@@ -442,10 +605,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "you see",
-   "exampleDe": "Siehst du, genau das habe ich dir vorhin gesagt.",
+   "exampleDe": "Siehst du dir noch immer Zeichentrickfilme an?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10050002",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_039",
@@ -454,10 +622,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "as I said",
-   "exampleDe": "Wie gesagt, ich kann morgen leider nicht.",
+   "exampleDe": "Trotzdem möchte ich, wie gesagt, nicht generell darauf bestehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1766170",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_040",
@@ -466,10 +639,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "in other words",
-   "exampleDe": "Wir ziehen um, sprich, ich bin bald weg.",
+   "exampleDe": "Wenn du mich nicht abonniert hast, sprich mich nicht an!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10089560",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_041",
@@ -478,10 +656,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "strictly speaking",
-   "exampleDe": "Genau genommen war es gar nicht seine Schuld.",
+   "exampleDe": "Das Problem liegt nicht darin. Oder, genau genommen, nicht nur darin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13862792",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_042",
@@ -490,10 +673,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "basically",
-   "exampleDe": "Im Grunde genommen ist das nicht so schwierig.",
+   "exampleDe": "Im Grunde sündigt nur der, der keine Phantasie hat.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10496103",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_043",
@@ -502,10 +690,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "in principle",
-   "exampleDe": "Im Prinzip habe ich nichts dagegen.",
+   "exampleDe": "Im Prinzip bin ich mit dir einverstanden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1297117",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_044",
@@ -514,10 +707,32 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "in the end",
-   "exampleDe": "Im Endeffekt ist es egal, wer es macht.",
+   "exampleDe": "Der Fortgang der wissenschaftlichen Entwicklung ist im Endeffekt eine ständige Flucht vor dem Staunen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2233384",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_045",
+   "pillar": "MODALPARTIKELN",
+   "expression": "gewissermaßen",
+   "grammarTag": "Füllwort",
+   "register": "neutral / Alltag",
+   "meaningEn": "in a way",
+   "exampleDe": "Das Thema pfeift gewissermaßen auf dem letzten Loch.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1081831",
+   "exampleAuthor": "sacredceltic",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_046",
@@ -526,10 +741,15 @@
    "grammarTag": "Füllwort",
    "register": "neutral / Alltag",
    "meaningEn": "well; now",
-   "exampleDe": "Nun, wir werden sehen, wie es weitergeht.",
+   "exampleDe": "Von nun an werde ich vorsichtiger sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10219282",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_047",
@@ -538,10 +758,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "really; actually",
-   "exampleDe": "Er hat die Stelle tatsächlich bekommen.",
+   "exampleDe": "Vielleicht gebe ich tatsächlich zu viel Geld aus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10181592",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_048",
@@ -550,10 +775,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "simply; plain and simple",
-   "exampleDe": "Das war schlicht und einfach ein Fehler.",
+   "exampleDe": "Was Sie da von mir verlangen ist schlicht und einfach unmöglich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10580388",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_049",
@@ -562,10 +792,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "more or less",
-   "exampleDe": "Das stimmt mehr oder weniger, aber nicht ganz.",
+   "exampleDe": "Es ist alles mehr oder weniger gleich geblieben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12595182",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_050",
@@ -574,10 +809,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "virtually; almost",
-   "exampleDe": "Die Arbeit ist so gut wie erledigt.",
+   "exampleDe": "Es gibt so gut wie niemanden, der das nicht weiß.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1000881",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_051",
@@ -586,10 +826,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "not really",
-   "exampleDe": "Ich habe nicht wirklich Lust, heute zu kochen.",
+   "exampleDe": "Das hättest du nicht wirklich tun müssen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10091301",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_052",
@@ -598,10 +843,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "under no circumstances",
-   "exampleDe": "Du darfst das auf keinen Fall vergessen.",
+   "exampleDe": "Tut mir leid, aber ohne Kondom geht es auf keinen Fall.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10164322",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_053",
@@ -610,10 +860,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "absolutely; by all means",
-   "exampleDe": "Du musst den Film unbedingt ansehen.",
+   "exampleDe": "Dieses Eis solltest du unbedingt mal probieren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10018841",
+   "exampleAuthor": "Melang",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_054",
@@ -622,10 +877,32 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "definitely; surely",
-   "exampleDe": "Das wird bestimmt ein toller Abend.",
+   "exampleDe": "Brauchst du auch ganz bestimmt sonst nichts?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10005125",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_055",
+   "pillar": "NOMEN_VERB",
+   "expression": "womöglich",
+   "grammarTag": "Adverb",
+   "register": "neutral / Alltag",
+   "meaningEn": "possibly; perhaps",
+   "exampleDe": "Viele Jugendliche in Deutschland werden womöglich durch Armut ausgebremst.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10705011",
+   "exampleAuthor": "MrOhno",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_056",
@@ -634,10 +911,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "apparently",
-   "exampleDe": "Anscheinend ist heute das Büro geschlossen.",
+   "exampleDe": "In der Bettenstation gibt es anscheinend keine Heizung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10039709",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_057",
@@ -646,10 +928,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "evidently",
-   "exampleDe": "Offenbar haben alle die Nachricht schon gelesen.",
+   "exampleDe": "Offenbar wird sie mir nicht mehr geben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10495373",
+   "exampleAuthor": "brauchinet",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_058",
@@ -658,10 +945,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "probably",
-   "exampleDe": "Wir kommen wahrscheinlich etwas später an.",
+   "exampleDe": "Wir haben wahrscheinlich nicht genug Zeit, um das heute fertigzubekommen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10013923",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_059",
@@ -670,10 +962,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "still; nevertheless",
-   "exampleDe": "Es hat geregnet, wir sind trotzdem gewandert.",
+   "exampleDe": "Das ist zwar viel, aber trotzdem nicht genug.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10001508",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_060",
@@ -682,10 +979,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "not anyway",
-   "exampleDe": "Ich habe sowieso nicht viel Zeit.",
+   "exampleDe": "Ich gebe dir meines. Es gefällt mir sowieso nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12219242",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_061",
@@ -694,10 +996,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "to be on the safe side",
-   "exampleDe": "Ich nehme sicherheitshalber einen Schirm mit.",
+   "exampleDe": "Wir haben noch reichlich Zeit, aber lasst uns sicherheitshalber ein Taxi nehmen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3740768",
+   "exampleAuthor": "freddy1",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_062",
@@ -706,10 +1013,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "if need be",
-   "exampleDe": "Zur Not schlafen wir einfach im Auto.",
+   "exampleDe": "Auf Wein kann ich zur Not verzichten, aber nicht auf Kaffee.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10191529",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_063",
@@ -718,10 +1030,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "if necessary",
-   "exampleDe": "Wir können notfalls auch zu Fuß gehen.",
+   "exampleDe": "Agieren Sie zügig im Falle eines Notfalls?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2459290",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_064",
@@ -730,10 +1047,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "hopefully",
-   "exampleDe": "Hoffentlich kommt der Zug heute pünktlich.",
+   "exampleDe": "Na, hoffentlich hat dich niemand dabei gesehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10025080",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_065",
@@ -742,10 +1064,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "unfortunately",
-   "exampleDe": "Leider habe ich morgen schon einen Termin.",
+   "exampleDe": "Das ist leider nicht das, was passiert ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10015523",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_066",
@@ -754,10 +1081,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "not really",
-   "exampleDe": "Ich will eigentlich nicht mehr warten.",
+   "exampleDe": "Ich fühle mich eigentlich nicht, als wäre ich müde.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10132521",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_067",
@@ -766,10 +1098,15 @@
    "grammarTag": "Füllwort",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "honestly",
-   "exampleDe": "Ehrlich, das habe ich nicht gewusst.",
+   "exampleDe": "Er ist ehrlich bis auf die Knochen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "MODAL_PARTICLE_MATRIX",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10009574",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_068",
@@ -778,10 +1115,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "occasionally",
-   "exampleDe": "Er ruft gelegentlich bei seiner Oma an.",
+   "exampleDe": "Gelegentlich übersteigt die Population an Elefanten den Warenbestand meines Porzellanladens.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10989088",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_069",
@@ -790,10 +1132,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "never in a million years",
-   "exampleDe": "Nie im Leben würde ich bei dem Wetter laufen.",
+   "exampleDe": "Nie im Leben habe ich so etwas gesehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10324395",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_070",
@@ -802,10 +1149,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "certainly",
-   "exampleDe": "Das wird mit Sicherheit nicht einfach.",
+   "exampleDe": "Du wirst die Prüfung bestehen, mit Sicherheit!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10178756",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_071",
@@ -814,10 +1166,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "hard to believe",
-   "exampleDe": "Kaum zu glauben, dass es schon Dezember ist.",
+   "exampleDe": "Es ist kaum zu glauben, was hierzulande gerade vor sich geht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12482925",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_072",
@@ -826,10 +1183,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "as before",
-   "exampleDe": "Alles wie gehabt, es hat sich nichts geändert.",
+   "exampleDe": "Es ist keine wesentliche Änderung festzustellen. Alles wie gehabt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6368148",
+   "exampleAuthor": "raggione",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_073",
@@ -838,10 +1200,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "forever; ages",
-   "exampleDe": "Wir haben uns ewig nicht mehr gesehen.",
+   "exampleDe": "Ich bin schon ewig nicht mehr gesegelt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10212297",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_074",
@@ -850,22 +1217,15 @@
    "grammarTag": "Adverb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "pretty; quite",
-   "exampleDe": "Der Film war ziemlich langweilig.",
+   "exampleDe": "Du scheinst hier ziemlich beschäftigt zu sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_075",
-   "pillar": "MODALPARTIKELN",
-   "expression": "echt jetzt",
-   "grammarTag": "Füllwort",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "really now",
-   "exampleDe": "Echt jetzt, das meinst du nicht ernst?",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "MODAL_PARTICLE_MATRIX"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10059642",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_076",
@@ -874,10 +1234,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "wild; far out",
-   "exampleDe": "Das Konzert war einfach abgefahren.",
+   "exampleDe": "Er ist gerade abgefahren – vor etwa einer Minute.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11283889",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_077",
@@ -886,10 +1251,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "spot-on; perfect",
-   "exampleDe": "Der Plan klingt astrein.",
+   "exampleDe": "Um astreines Holz zu erhalten, wurden die Bäume sehr eng gepflanzt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/astrein",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_078",
@@ -898,10 +1268,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; very strong",
-   "exampleDe": "Die Mannschaft hat bärenstark gespielt.",
+   "exampleDe": "Er sah eher wie ein bärenstarker Holzfäller als wie ein Balletttänzer aus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1506568",
+   "exampleAuthor": "PeterR",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_079",
@@ -910,10 +1285,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / derb",
    "meaningEn": "crappy (vulgar)",
-   "exampleDe": "Mir ging es gestern echt beschissen.",
+   "exampleDe": "Das Leben ist wie eine Hühnerleiter, kurz und beschissen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1176106",
+   "exampleAuthor": "Hans07",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_080",
@@ -922,10 +1302,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "daft; crazy",
-   "exampleDe": "Das war eine ziemlich bekloppte Idee.",
+   "exampleDe": "Man muss bekloppt sein, um so etwas zu machen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1081020",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_081",
@@ -934,10 +1319,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "stupid; annoying",
-   "exampleDe": "Das ist wirklich blöd gelaufen.",
+   "exampleDe": "Ich bin nicht so blöd, wie die Leute meinen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10171335",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_082",
@@ -946,10 +1336,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "silly; daft",
-   "exampleDe": "Das war ein ziemlich dämlicher Fehler.",
+   "exampleDe": "Ein Dämlack ist, wenn auch dämlich, immer noch ein Mensch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10285262",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_083",
@@ -958,10 +1353,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; neat (dated)",
-   "exampleDe": "Das ist ein dufter Typ.",
+   "exampleDe": "Die Seiten dieses alten Buches duften so süß.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11516992",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_084",
+   "pillar": "NOMEN_VERB",
+   "expression": "eklig",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "disgusting",
+   "exampleDe": "Ich fühle mich schlecht, eklig und faul.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12935936",
+   "exampleAuthor": "haciahmet",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_085",
@@ -970,10 +1387,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "nasty; mean",
-   "exampleDe": "Das war ein ziemlich fieser Trick.",
+   "exampleDe": "Ja, ich bin fies, aber ich habe sonst keine Hobbys!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1824102",
+   "exampleAuthor": "moskbnea",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_086",
@@ -982,10 +1404,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "quick; snappy",
-   "exampleDe": "Wir müssen flott arbeiten, sonst schaffen wir es nicht.",
+   "exampleDe": "Geh Zähne putzen, aber flott!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10555565",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_087",
@@ -994,10 +1421,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "huge; gigantic",
-   "exampleDe": "Der Kuchen war gigantisch groß.",
+   "exampleDe": "Dieser Teppich ist gigantisch und tauglich, die ganze Fläche zu bedecken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5943689",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_088",
@@ -1006,10 +1438,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "lousy; dreadful",
-   "exampleDe": "Der Film war einfach grottig.",
+   "exampleDe": "Auch hatte sie nie die Grüne Grotte besucht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1697255",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_089",
+   "pillar": "NOMEN_VERB",
+   "expression": "heftig",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "intense; harsh",
+   "exampleDe": "Es hat gestern nicht nur heftig gestürmt, sondern auch stark geregnet.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1031269",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_090",
@@ -1018,10 +1472,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "pretty; nice",
-   "exampleDe": "Die Wohnung ist wirklich hübsch eingerichtet.",
+   "exampleDe": "Du siehst sehr hübsch aus heute Abend.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10020384",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_091",
@@ -1030,10 +1489,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "crisp; snappy",
-   "exampleDe": "Der Salat war schön knackig.",
+   "exampleDe": "Die Frucht ist frisch und knackig.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/7057071",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_092",
@@ -1042,10 +1506,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "odd; strange",
-   "exampleDe": "Das klingt wirklich komisch.",
+   "exampleDe": "Es mag komisch klingen, aber was sie sagte, stimmt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1018421",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_093",
@@ -1054,10 +1523,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "sick; (youth) crazy",
-   "exampleDe": "Das ist doch krank, wie viel das kostet.",
+   "exampleDe": "Seine Mutter ist krank vor Sorge um ihn.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1002877",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_094",
@@ -1066,10 +1540,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "laid-back; cool",
-   "exampleDe": "Er sieht in dem Anzug richtig lässig aus.",
+   "exampleDe": "Sie ist äußerst lässig, du bist äußerst lächerlich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10099485",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_095",
@@ -1078,10 +1557,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "lukewarm; mild",
-   "exampleDe": "Der Kaffee ist nur noch lau.",
+   "exampleDe": "Wie arbeiten nicht für lau.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11918763",
+   "exampleAuthor": "Naina",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_096",
@@ -1090,10 +1574,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "poor; lousy",
-   "exampleDe": "Das Geschäft läuft zurzeit ziemlich mau.",
+   "exampleDe": "Der Rücklauf war für die Partei äußerst mau.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1302697",
+   "exampleAuthor": "sacredceltic",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_097",
@@ -1102,10 +1591,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "puny; measly",
-   "exampleDe": "Das Gehalt ist mickrig.",
+   "exampleDe": "Mit meinem mickrigen Gehalt kann ich keine großen Sprünge machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/mickrig",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_098",
@@ -1114,10 +1608,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "chubby; cosy",
-   "exampleDe": "Im Zimmer ist es schön mollig warm.",
+   "exampleDe": "Auf dem Familienfoto sehe ich so mollig aus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12203968",
+   "exampleAuthor": "nexx",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_099",
@@ -1126,10 +1625,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "brand new",
-   "exampleDe": "Das Auto ist nagelneu.",
+   "exampleDe": "Habt ihr euch ein nagelneues Auto gekauft?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10898044",
+   "exampleAuthor": "toivo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_100",
@@ -1138,10 +1642,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "okay; fine",
-   "exampleDe": "Das Hotel war okay, aber nichts Besonderes.",
+   "exampleDe": "Das ist okay, wir können heute getrennt bezahlen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1057985",
+   "exampleAuthor": "Sprachprofi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_101",
@@ -1150,10 +1659,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "stuffed; full up",
-   "exampleDe": "Nach dem Essen war ich pappsatt.",
+   "exampleDe": "Wenn ich das höre, bin ich schon pappsatt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/pappsatt",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_102",
@@ -1162,10 +1676,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "spotless",
-   "exampleDe": "Die Wohnung war picobello aufgeräumt.",
+   "exampleDe": "Es gibt nichts zu beanstanden. Alles picobello!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10673139",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_103",
@@ -1174,10 +1693,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "flat; flabbergasted",
-   "exampleDe": "Ich bin ganz platt von der Nachricht.",
+   "exampleDe": "Ich muss mein Fahrrad schieben, da einer der Reifen platt ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1190991",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_104",
@@ -1186,10 +1710,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; splendid",
-   "exampleDe": "Das ist eine prima Idee.",
+   "exampleDe": "Es ist prima, dass du uns morgen helfen kannst!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13886807",
+   "exampleAuthor": "Ioan_Cristian",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_105",
@@ -1198,10 +1727,32 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "full of beans",
-   "exampleDe": "Nach der Kur war er wieder quietschfidel.",
+   "exampleDe": "Auf der Geburtstagsfeier waren die Kinder quietschfidel.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/quietschfidel",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_106",
+   "pillar": "NOMEN_VERB",
+   "expression": "riesig",
+   "grammarTag": "Adjektiv",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "huge",
+   "exampleDe": "Der Park war riesig; da haben wir uns fast verirrt.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10455282",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_107",
@@ -1210,10 +1761,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / derb",
    "meaningEn": "dead stupid",
-   "exampleDe": "Das war wirklich saublöd von mir.",
+   "exampleDe": "Was habe ich mit meinem saublöden Image zu tun?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2447502",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_108",
@@ -1222,10 +1778,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "limp; washed out",
-   "exampleDe": "Nach der Hitze fühle ich mich völlig schlapp.",
+   "exampleDe": "Warum fühle ich mich heute so schlapp?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13493312",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_109",
@@ -1234,10 +1795,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "weird; quirky",
-   "exampleDe": "Der Typ hat einen ziemlich schrägen Humor.",
+   "exampleDe": "Segelschiffe sind in der Lage, schräg gegen den Wind zu segeln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11458396",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_110",
@@ -1246,10 +1812,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "quirky",
-   "exampleDe": "Ihr Onkel ist ein schrulliger alter Mann.",
+   "exampleDe": "Ihr schrulliges Verhalten ist allen ein bißchen unangenehm.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12808340",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_111",
@@ -1258,10 +1829,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; well done",
-   "exampleDe": "Das hast du echt sauber gemacht.",
+   "exampleDe": "Ist dieser Fluss sauber genug, um darin zu schwimmen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10054788",
+   "exampleAuthor": "Melang",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_112",
@@ -1270,10 +1846,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "dirt cheap",
-   "exampleDe": "Das Sofa war spottbillig.",
+   "exampleDe": "Die Miete ist spottbillig, also beschwere ich mich nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1901697",
+   "exampleAuthor": "marcelostockle",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_113",
@@ -1282,10 +1863,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "filthy rich",
-   "exampleDe": "Seine Familie ist steinreich.",
+   "exampleDe": "Jana tat immer so, als wäre sie steinreich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11311837",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_114",
@@ -1294,10 +1880,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great",
-   "exampleDe": "Das Wetter ist heute einfach super.",
+   "exampleDe": "Es gibt einen super Panjaber in der Nähe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10106452",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_115",
@@ -1306,10 +1897,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "great; fantastic",
-   "exampleDe": "Das war ein toller Abend.",
+   "exampleDe": "Der Wetterbericht ist heute nicht so toll.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10586891",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_116",
@@ -1318,10 +1914,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "spick and span; tiptop",
-   "exampleDe": "Die Wohnung war tipptopp sauber.",
+   "exampleDe": "Der einstige Obdachlose wohnt heute in einer tipptopp Wohnung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2652070",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_117",
@@ -1330,10 +1931,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "incredible",
-   "exampleDe": "Das ist wirklich unglaublich, was hier passiert.",
+   "exampleDe": "Seine Geschichte war so unglaublich, dass sie fast schon wieder glaubwürdig war.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10025177",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_118",
@@ -1342,10 +1948,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "hungover",
-   "exampleDe": "Ich bin heute total verkatert.",
+   "exampleDe": "Der Chauffeur des Fahrzeugs ist verkatert.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5926229",
+   "exampleAuthor": "list",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_119",
@@ -1354,10 +1965,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "smitten; in love",
-   "exampleDe": "Er ist bis über beide Ohren verknallt.",
+   "exampleDe": "Es stimmt, daß ich in sie verknallt war.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12407661",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_120",
@@ -1366,10 +1982,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "scatty; spaced out",
-   "exampleDe": "Sie ist heute total verpeilt.",
+   "exampleDe": "Sie ist ein bisschen verpeilt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8689155",
+   "exampleAuthor": "Luiaard",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_121",
@@ -1378,10 +1999,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "powerful; massive",
-   "exampleDe": "Der Aufprall war wuchtig.",
+   "exampleDe": "Sie wollte sich eben umwenden, da wurde sie wuchtig über die Balustrade gestoßen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10706510",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_122",
@@ -1390,10 +2016,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "moody; catty",
-   "exampleDe": "Sie war heute ziemlich zickig.",
+   "exampleDe": "Der Pfad führte im Zickzack den steilen Hang hoch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10129319",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_123",
@@ -1402,22 +2033,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "tight-lipped; reserved",
-   "exampleDe": "Der Chef war bei dem Thema sehr zugeknöpft.",
+   "exampleDe": "Er ist nicht so zugeknöpft wie die Großstädter.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_124",
-   "pillar": "NOMEN_VERB",
-   "expression": "abschmieren",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to crash; to go down",
-   "exampleDe": "Der Computer will gleich abschmieren, ich speichere schnell.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11701898",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_125",
@@ -1426,34 +2050,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to slim down",
-   "exampleDe": "Ich will vor dem Urlaub noch abspecken.",
+   "exampleDe": "Man muss den Verwaltungsapparat abspecken und effizienter machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/7817970",
+   "exampleAuthor": "raggione",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
-   "id": "xv_C003_126",
+   "id": "xv_C003_128",
    "pillar": "NOMEN_VERB",
-   "expression": "anranzen",
+   "expression": "ausflippen",
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to bawl out",
-   "exampleDe": "Der Chef wollte ihn vor allen anranzen.",
+   "meaningEn": "to flip out",
+   "exampleDe": "Meine Mutter würde ausflippen, wenn sie davon erführe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_127",
-   "pillar": "NOMEN_VERB",
-   "expression": "aufbrezeln",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to doll up",
-   "exampleDe": "Wir wollen uns für die Party aufbrezeln.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4683028",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_129",
@@ -1462,22 +2084,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to blow one's top",
-   "exampleDe": "Gleich wird er wohl ausrasten.",
+   "exampleDe": "Sag mir einfach die Wahrheit! Ich verspreche, dass ich nicht ausrasten werde.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_130",
-   "pillar": "NOMEN_VERB",
-   "expression": "ausbüxen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to run away; to escape",
-   "exampleDe": "Der Hund konnte aus dem Garten ausbüxen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3385993",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_131",
@@ -1486,10 +2101,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to chatter (southwestern)",
-   "exampleDe": "Die Kinder wollen den ganzen Tag babbeln.",
+   "exampleDe": "Hansi babbelte unentwegt vor sich hin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/babbeln",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_132",
@@ -1498,10 +2118,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to hit on; to chat up",
-   "exampleDe": "Er wollte sie in der Bar baggern.",
+   "exampleDe": "Von den beiden Baggern auf der Baustelle ist einer spurlos verschwunden, wahrscheinlich geklaut.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10648387",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_133",
@@ -1510,10 +2135,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to cram; to swot",
-   "exampleDe": "Vor der Prüfung muss ich noch büffeln.",
+   "exampleDe": "Der Mensch soll lernen, nur die Ochsen büffeln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10451041",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_134",
@@ -1522,22 +2152,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to play games (idly)",
-   "exampleDe": "Er will den ganzen Abend am Handy daddeln.",
+   "exampleDe": "Allemfeldt hockt in einer Tour vorm Computer und daddelt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_135",
-   "pillar": "NOMEN_VERB",
-   "expression": "dissen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Freizeit",
-   "meaningEn": "to diss; to disrespect",
-   "exampleDe": "Er hat seinen Kollegen vor allen gedisst.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/daddeln",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_136",
@@ -1546,10 +2169,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to see through",
-   "exampleDe": "Ich will den Plan jetzt durchziehen.",
+   "exampleDe": "Ich kann das nicht durchziehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1953575",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_137",
@@ -1558,10 +2186,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to cave in",
-   "exampleDe": "Unter Druck wird er wohl einknicken.",
+   "exampleDe": "Jetzt darf man nicht mehr einknicken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/9734265",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_138",
@@ -1570,10 +2203,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to wobble; to waffle",
-   "exampleDe": "Das Rad fing an zu eiern.",
+   "exampleDe": "Die Schildkrötenjungen schlüpften aus den Eiern und liefen zum Meer.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10695675",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_139",
@@ -1582,10 +2220,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to loll; to slouch",
-   "exampleDe": "Er will den ganzen Tag nur auf dem Sofa fläzen.",
+   "exampleDe": "Die Lagerleiter fläzten sich auf ihre Matten, anstatt zu arbeiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/fläzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_140",
@@ -1594,10 +2237,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to blub; to snivel",
-   "exampleDe": "Sie musste bei dem Film richtig flennen.",
+   "exampleDe": "Hör auf zu flennen! Was weg ist, ist weg!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12482158",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_141",
@@ -1606,10 +2254,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to flail; to wave about",
-   "exampleDe": "Er begann, wild mit den Armen zu fuchteln.",
+   "exampleDe": "Die Kinder fuchteln beim Spielen oft herum.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12655957",
+   "exampleAuthor": "Fabe86",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_142",
@@ -1618,10 +2271,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to work; to function",
-   "exampleDe": "Das Gerät will einfach nicht funzen.",
+   "exampleDe": "Obwohl ich alles richtig gemacht hatte, funzte das Programm nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/funzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_143",
@@ -1630,10 +2288,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to laze around",
-   "exampleDe": "Am Wochenende will ich nur gammeln.",
+   "exampleDe": "Der Apfel fängt an zu gammeln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/851528",
+   "exampleAuthor": "User4473",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_144",
@@ -1642,22 +2305,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to gawp; to stare",
-   "exampleDe": "Er kann stundenlang auf den Bildschirm glotzen.",
+   "exampleDe": "Hör auf, so klebrig zu glotzen; ich bin nicht zum Begaffen da!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_145",
-   "pillar": "NOMEN_VERB",
-   "expression": "herumalbern",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to mess about",
-   "exampleDe": "Die Kinder wollen nur herumalbern.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1962744",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_146",
@@ -1666,10 +2322,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to lounge about",
-   "exampleDe": "Wir wollen den Sonntag nur herumgammeln.",
+   "exampleDe": "Wenn die Sekretärinnen herumgammeln, weiß man, dass der Betrieb verlottert ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10157943",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_147",
+   "pillar": "NOMEN_VERB",
+   "expression": "heulen",
+   "grammarTag": "Verb",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "to blub; to cry",
+   "exampleDe": "Ich wollte einfach nur zum Heulen nach Hause.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10517693",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_148",
@@ -1678,10 +2356,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to quit; to chuck in",
-   "exampleDe": "Er will seinen Job hinschmeißen.",
+   "exampleDe": "Wenn da nicht meine Familie wäre, würde ich diese Arbeit hinschmeißen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/345055",
+   "exampleAuthor": "lilygilder",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_149",
@@ -1690,10 +2373,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to manage; to sort out",
-   "exampleDe": "Ich will das irgendwie hinkriegen.",
+   "exampleDe": "Werden Sie es hinkriegen, mein Auto zu reparieren?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1105616",
+   "exampleAuthor": "jast",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_150",
@@ -1702,10 +2390,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to smoke weed",
-   "exampleDe": "Er soll mit dem Kiffen aufhören.",
+   "exampleDe": "Er sitzt den ganzen Tag in seinem Zimmer und kifft und macht nichts anderes.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/kiffen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_151",
@@ -1714,10 +2407,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to snog",
-   "exampleDe": "Die beiden wollen im Park knutschen.",
+   "exampleDe": "Ich habe sie beim Knutschen in meinem Büro erwischt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10571288",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_152",
@@ -1726,10 +2424,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / derb",
    "meaningEn": "to puke (vulgar)",
-   "exampleDe": "Mir ist so schlecht, ich muss gleich kotzen.",
+   "exampleDe": "Mir ist schlecht, ich glaube, ich muss gleich kotzen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/kotzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_153",
@@ -1738,46 +2441,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to bawl; to brawl",
-   "exampleDe": "Die Betrunkenen fingen an zu krakeelen.",
+   "exampleDe": "Da krakeelen ein paar Besoffene.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_154",
-   "pillar": "NOMEN_VERB",
-   "expression": "löhnen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to cough up",
-   "exampleDe": "Dafür muss man ganz schön löhnen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_155",
-   "pillar": "NOMEN_VERB",
-   "expression": "nölen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to whine",
-   "exampleDe": "Hör auf zu nölen, wir sind gleich da.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_156",
-   "pillar": "NOMEN_VERB",
-   "expression": "palavern",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to yak",
-   "exampleDe": "Sie wollen stundenlang palavern.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/krakeelen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_157",
@@ -1786,22 +2458,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to tell tales",
-   "exampleDe": "Du sollst nicht immer petzen.",
+   "exampleDe": "Petzen ist eine Form des Verrats.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_158",
-   "pillar": "NOMEN_VERB",
-   "expression": "piesacken",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to pester; to tease",
-   "exampleDe": "Die Geschwister wollen sich ständig piesacken.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/5843871",
+   "exampleAuthor": "raggione",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_159",
@@ -1810,22 +2475,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to bawl",
-   "exampleDe": "Das Kind fing an zu plärren.",
+   "exampleDe": "Hör auf, wie ein Mädchen zu plärren!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_160",
-   "pillar": "NOMEN_VERB",
-   "expression": "posen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Freizeit",
-   "meaningEn": "to pose",
-   "exampleDe": "Er will vor dem Auto posen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11273516",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_161",
@@ -1834,10 +2492,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to rant; to hassle",
-   "exampleDe": "Betrunkene fingen an zu pöbeln.",
+   "exampleDe": "Mich nerven besoffene Leute, die vor meinem Fenster grölen und pöbeln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8868235",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_162",
@@ -1846,10 +2509,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "to lend; to borrow",
-   "exampleDe": "Kannst du mir bis morgen zwanzig Euro pumpen?",
+   "exampleDe": "Das Herz dient dazu, um Blut zu pumpen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1152563",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_163",
@@ -1858,10 +2526,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to blather",
-   "exampleDe": "Er kann ohne Pause quasseln.",
+   "exampleDe": "Ich habe den ganzen Nachmittag damit verbracht, mit Freunden zu quasseln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1764118",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_164",
@@ -1870,46 +2543,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get it; to grasp",
-   "exampleDe": "Ich konnte nicht raffen, was er meinte.",
+   "exampleDe": "Am besten raffen wir den Stoff hier ein bisschen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_165",
-   "pillar": "NOMEN_VERB",
-   "expression": "relaxen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Freizeit",
-   "meaningEn": "to relax",
-   "exampleDe": "Am Strand will ich nur relaxen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_166",
-   "pillar": "NOMEN_VERB",
-   "expression": "rumkriegen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to talk round",
-   "exampleDe": "Er wollte sie zum Mitkommen rumkriegen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_167",
-   "pillar": "NOMEN_VERB",
-   "expression": "rumpöbeln",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to mouth off",
-   "exampleDe": "Der Mann fing an, im Bus rumzupöbeln.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10738577",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_168",
@@ -1918,10 +2560,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to do sloppy work",
-   "exampleDe": "Bei der Arbeit darf man nicht schludern.",
+   "exampleDe": "Wer bei der Erstellung neuer Wörterbucheinträge schludert, bekommt es schnell mit einem erfahrenen Autor zu tun.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/schludern",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_169",
@@ -1930,10 +2577,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to slave away",
-   "exampleDe": "Ich musste den ganzen Tag schuften.",
+   "exampleDe": "Während wir Übrigen schuften, essen die Raubritter von goldenen Tellern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12663188",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_170",
@@ -1942,10 +2594,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to skip; to play truant",
-   "exampleDe": "Er wollte heute den Unterricht schwänzen.",
+   "exampleDe": "Warum schwänzen wir nicht heute die Schule?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11862350",
+   "exampleAuthor": "Naina",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_171",
@@ -1954,10 +2611,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to waffle",
-   "exampleDe": "Er kann stundenlang schwafeln, ohne etwas zu sagen.",
+   "exampleDe": "Ich hasse Leute, die nur von sich selbst schwafeln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13586052",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_172",
@@ -1966,10 +2628,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to stir up trouble",
-   "exampleDe": "Er will wieder im Büro stänkern.",
+   "exampleDe": "Er stänkert mit seiner Zigarre das ganze Zimmer voll.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/stänkern",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_173",
@@ -1978,10 +2645,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to rummage; to browse",
-   "exampleDe": "Ich will im Buchladen ein wenig stöbern.",
+   "exampleDe": "Wonach stöberst du in meinen Sachen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/stöbern",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_174",
@@ -1990,10 +2662,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to botch",
-   "exampleDe": "Ich will die Prüfung nicht vergeigen.",
+   "exampleDe": "Heute war der Solist nicht gut drauf, er vergeigte nicht nur einen Ton.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/vergeigen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_175",
@@ -2002,22 +2679,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to ruin; to mangle",
-   "exampleDe": "Er wollte das Rezept nicht verhunzen.",
+   "exampleDe": "Viele befürchten, dass wir durch zu viele Windkraftanlagen die Landschaft regelrecht verhunzen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_176",
-   "pillar": "NOMEN_VERB",
-   "expression": "verkloppen",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Finanzen",
-   "meaningEn": "to flog; to sell off",
-   "exampleDe": "Wir wollen unser altes Sofa verkloppen.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/verhunzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_177",
@@ -2026,10 +2696,32 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to let slip",
-   "exampleDe": "Ich habe mich verplappert und alles verraten.",
+   "exampleDe": "Verplappern wir nicht noch mehr Zeit!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/14024580",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
+  },
+  {
+   "id": "xv_C003_178",
+   "pillar": "NOMEN_VERB",
+   "expression": "verschlafen",
+   "grammarTag": "Verb",
+   "register": "umgangssprachlich / Alltag",
+   "meaningEn": "to oversleep",
+   "exampleDe": "Ich habe verschlafen und meinen Bus verpasst.",
+   "trapWarning": "",
+   "visualHint": "",
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11916794",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_179",
@@ -2038,10 +2730,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to come out with",
-   "exampleDe": "Er kann nur Unsinn verzapfen.",
+   "exampleDe": "Welchen Mist werden die morgen wieder verzapfen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6885124",
+   "exampleAuthor": "Hans07",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_180",
@@ -2050,22 +2747,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Freizeit",
    "meaningEn": "to pre-drink",
-   "exampleDe": "Wir wollen vor dem Club bei mir vorglühen.",
+   "exampleDe": "Das Vorglühen, das bei unserem alten Auto nötig war, hat uns alle sehr genervt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_C003_181",
-   "pillar": "NOMEN_VERB",
-   "expression": "wuseln",
-   "grammarTag": "Verb",
-   "register": "umgangssprachlich / Alltag",
-   "meaningEn": "to bustle about",
-   "exampleDe": "Die Kinder wuseln durch die Wohnung.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/vorglühen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_182",
@@ -2074,10 +2764,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to fidget; to wriggle",
-   "exampleDe": "Das Kind kann nicht aufhören zu zappeln.",
+   "exampleDe": "Zappeln wie ein Fisch auf dem Trockenen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/642029",
+   "exampleAuthor": "samueldora",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_C003_183",
@@ -2086,10 +2781,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "to scrape together",
-   "exampleDe": "Ich muss das Geld erst zusammenkratzen.",
+   "exampleDe": "Das Geld für den Skiurlaub werden wir schon irgendwie zusammenkratzen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Wiktionary (German edition via kaikki.org)",
+   "exampleUrl": "https://de.wiktionary.org/wiki/zusammenkratzen",
+   "exampleAuthor": "Wiktionary contributors",
+   "exampleLicence": "CC BY-SA 4.0",
+   "exampleSelection": "auto-selected, not reviewed"
   }
  ]
 }
