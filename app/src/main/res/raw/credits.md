@@ -649,3 +649,14 @@ which render any `DomainHero` with its credit.
   `hero_editorial_focus`, `chapter_stage`, `char_learner`: no per-photo
   source URL, photo ID, publish date or licence text was found for any
   bundled photograph; no provenance record was found for `char_*`.
+
+## 9. Übungsaufgaben aus echten Texten (4 Dec 2026, Instinct)
+
+- Lesen (Satzergänzung, Zuordnung): Absätze aus der deutschen Wikipedia,
+  Lizenz CC BY-SA 4.0. Autorinnen und Autoren stehen in der
+  Versionsgeschichte des jeweiligen Artikels; die Aufgabe nennt Artikel,
+  Version und Link bei jeder Aufgabe. Die Texte wurden automatisch zu
+  Aufgaben umgebaut (gekürzt, Sätze entfernt).
+- Diktat: Sätze von Tatoeba-Mitwirkenden (CC BY 2.0 FR) mit den
+  Aufnahmen derselben Mitwirkenden (CC BY 4.0). Autor, Satz-Link und
+  Lizenz stehen bei jedem Satz nach dem Prüfen.

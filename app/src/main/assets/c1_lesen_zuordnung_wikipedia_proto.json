@@ -1,0 +1,1187 @@
+{
+ "format": "Goethe C1 Lesen Teil 4 – Wikipedia-Absatz-Überschrift (Prototyp)",
+ "noticeDe": "Übungsbank aus echten, von Menschen geschriebenen Wikipedia-Texten (CC BY-SA 4.0). Automatisch zu Aufgaben verarbeitet. Kein Original-Prüfungsmaterial.",
+ "reviewStatus": "automatically assembled from human-written text; no machine-written German content; quality screening by script only",
+ "tasks": [
+  {
+   "id": "lesen_t4_zuord_wp01",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Antibiotikaresistenz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Nach ihrer Anwendung bei Menschen oder Tieren werden die Abbauprodukte von Antibiotika ausgeschieden. Diese gelangen dann letzten Endes in Gewässer wie Flüsse, Seen oder das Meer. Die Abbauprodukte können immer noch wirksam sein und dort, wo sie sich befinden, immer noch weiter Resistenzentwicklungen bei Bakterien verursachen. So wurden im Oberflächenwasser der Ostsee in der Umgebung von Greifswald mehrere Stämme von ESBL-produzierenden Stämmen von Escherichia coli gefunden.\n\nText B: Resistenz durch Mutation: Mutationen im Genom finden natürlicherweise in einer Größenordnung von ca. 10−7 statt. Die Mutationsrate kann sich jedoch sprunghaft erhöhen, wenn durch spezifische Faktoren das Korrekturlesen („proof reading“) der DNA-Polymerase deaktiviert wird. Das kann ein Weg sein schneller Resistenzen oder günstige Eigenschaften zu erwerben. Sie können zur Resistenz gegen ein Antibiotikum führen, welche sodann bei Exposition zum entsprechenden Antibiotikum zu einem Selektionsvorteil führt.\n\nText C: Es werden in der Regel automatisierte und in jedem Fall standardisierte Verfahren angewendet. Nach der Resistenzbestimmung werden die nachgewiesenen Keime als S – sensibel, I – Intermediär oder R – resistent bezeichnet. Die Resistenzbestimmung dient dem Mikrobiologen und dem behandelnden Arzt zur Auswahl einer gezielten antibiotischen Therapie.\n\nText D: Es werden verschiedene Mechanismen diskutiert. Dazu gehört u. a., dass höhere Temperaturen das Wachstum und die Vermehrungsrate von Bakterien beschleunigen und den horizontalen Gentransfer fördern können, über den Antibiotika-Resistenzgene zwischen Bakterien ausgetauscht werden. Durch den Klimawandel häufiger auftretende Dürren und Veränderungen im Wasserkreislauf können die mikrobiellen Gemeinschaften in Böden und Gewässern verändern. Wärmere Bedingungen können außerdem die Häufigkeit bestimmter Infektionen und damit den Antibiotikaverbrauch weiter erhöhen.",
+   "pool": [
+    "Mögliche Wirkmechanismen",
+    "Resistenzbestimmung",
+    "Abbauprodukte von Antibiotika in der Umwelt",
+    "Arten der Antibiotikaresistenz",
+    "Überproduktion"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp01_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abbauprodukte von Antibiotika in der Umwelt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp01_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Arten der Antibiotikaresistenz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp01_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Resistenzbestimmung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp01_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Mögliche Wirkmechanismen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antibiotikaresistenz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antibiotikaresistenz&oldid=269627740",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antibiotikaresistenz&action=history",
+    "revisionId": 269627740,
+    "revisionTimestamp": "2026-08-13T17:17:07Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Antibiotikaresistenz“, Wikipedia (de), Version 269627740 vom 2026-08-13, https://de.wikipedia.org/w/index.php?title=Antibiotikaresistenz&oldid=269627740 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp02",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Arbeitsrecht (Deutschland)",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Mitbestimmung besteht in sozialen, personellen und wirtschaftlichen Angelegenheiten. Für alle Tatbestände muss ein kollektiver Bezug als ungeschriebene Voraussetzung vorliegen, so dass die Maßnahme nicht auf das einzelne Arbeitsverhältnis gerichtet sein darf, sondern stets eine Vielzahl an Arbeitnehmer erreichen muss. Der Grad an Mitbestimmung des Betriebsrats ist in sozialen Angelegenheiten am höchsten, denn hier sind die beabsichtichtigten Maßnahmen des Arbeitgebers mitbestimmungspflichtig, also dürfen ohne Zustimmung des Betriebsrats nicht durchgeführt werden. Nach der Theorie der Wirksamkeitsvoraussetzung sind Maßnahmen ohne Zustimmung des Betriebsrats im Individualarbeitsverhältnis rechtswidrig und begründen kein Weisungsrecht des Arbeitgebers.\n\nText B: Ausgangspunkt des Arbeitsrechts ist der Arbeitsvertrag, durch den das Arbeitsverhältnis überhaupt erst begründet wird. Der Arbeitsvertrag ist eingebettet in ein komplexes System arbeitsrechtlicher Regulierungen durch Betriebsvereinbarungen bzw. Dienstvereinbarung (im öffentlichen Dienst), Tarifverträge, nationale Gesetze und Verordnungen sowie durch supranationale EU-Richtlinien und EU-Verordnungen. Auch der Rechtsprechung durch die nationalen Gerichte und den Europäischen Gerichtshof (EuGH) kommt eingeschränkt eine rechtsetzende Funktion zu.\n\nText C: So geht die Arbeitsrechtswissenschaft – unabhängig von der politischen Einbettung – stets vom dargestellten strukturellen Ungleichgewicht aus, das sich in den verschiedenen Normen des Individual- und Kollektivarbeitsrecht widerspiegelt. Arbeitsrecht ist damit in erster Linie Arbeitnehmerschutzrecht. Voraussetzung ist stets, dass ein Arbeitsverhältnis nach § 611a BGB vorliegt, damit die Person auch als Arbeitnehmer qualifiziert wird. Wenn ein Arbeitsverhältnis vorliegt, greifen von sich heraus die arbeitsrechtlichen Vorschriften, ohne dass es eines Nachweis des Ungleichgewichts im Einzelfall bedarf.\n\nText D: Unter dem kollektiven Arbeitsrecht versteht man das Recht der arbeitsrechtlichen Koalitionen (Gewerkschaften und Arbeitgeberverbände), das Tarifvertrags­recht, das Arbeitskampfrecht (Streiks und Aussperrungen) sowie das Mitbestimmungsrecht in Unternehmen und Betrieben. Das kollektive Arbeitsrecht geht von einem Dualismus von Gewerkschaften (Tarifrecht) und den Betriebsräten (Betriebsverfassungsrecht) aus: Gewerkschaften und Arbeitgeberverbände schließen Tarifverträge ab, die kraft Tarifbindung oder einzelvertragliche Einbeziehung für alle Beteiligten gelten. Der Abschluss von Tarifverträgen ist durch die Tarifautonomie in Art. 9 Abs. 3 GG geschützt.",
+   "pool": [
+    "Strukturprinzipien des Arbeitsrechts",
+    "Tarifvertragsrecht",
+    "Kollektives Arbeitsrecht",
+    "Betriebsverfassungsrecht",
+    "Arbeitsvertrag"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp02_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Betriebsverfassungsrecht“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp02_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Arbeitsvertrag“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp02_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Strukturprinzipien des Arbeitsrechts“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp02_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kollektives Arbeitsrecht“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Arbeitsrecht (Deutschland)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Arbeitsrecht_(Deutschland)&oldid=263316965",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Arbeitsrecht_(Deutschland)&action=history",
+    "revisionId": 263316965,
+    "revisionTimestamp": "2026-01-14T05:06:59Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Arbeitsrecht (Deutschland)“, Wikipedia (de), Version 263316965 vom 2026-01-14, https://de.wikipedia.org/w/index.php?title=Arbeitsrecht_(Deutschland)&oldid=263316965 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp03",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Architektur",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Der moderne Mensch ist fast ständig von Bauwerken umgeben, die Stimmung und Psyche positiv wie negativ beeinflussen. Auch auf die physische Gesundheit kann die gebaute Umwelt Einfluss haben. Der Umgang mit Architektur bestimmt das alltägliche Leben stärker als Musik, Literatur oder Malerei. Die Qualität des Lebensumfeldes sollte ein wichtiges gesellschaftliches Anliegen sein.\n\nText B: Nach Vitruv (De Architectura) beruht Architektur auf drei Prinzipien: Stabilität (Firmitas), Nützlichkeit (Utilitas) und Anmut/Schönheit (Venustas). Dabei muss allen drei Kategorien gleichermaßen und gleichwertig Rechnung getragen werden. Sie sollen einerseits das architektonische Entwerfen bestimmen, andererseits als Kriterien zur Beurteilung der fertigen Gebäude dienen.\n\nText C: Die Vorstellung, was bei Entwurf und Herstellung eines Bauwerkes die eigentliche architektonische Leistung ist und das Bauwerk über das rein Zweckhafte hinaushebt, hat sich im Laufe des vergangenen Jahrhunderts deutlich gewandelt: Bis Ende des 19. Jahrhunderts war es vor allem die Verwendung überlieferter Bauformen (Stil) mit oft ornamentalen Ausschmückungen, in denen sich der künstlerische Rang als Mehrwert und Schönheit eines Bauwerkes in bewusster Opposition zu einer Pragmatik manifestierte.\n\nText D: Die Geschichte der Architektur ist so alt wie die Menschheitsgeschichte und mit dieser als kulturelles Element eng verwoben. Entsprechend dieser hohen Bedeutung werden enzyklopädisch zwei Begriffe geschieden: Einen chronologischen Überblick über die einzelnen Entwicklungsschritte findet man unter den Stichworten Geschichte der Architektur beziehungsweise Baustil, die Erläuterungen zu Methodik und Gebiet des Faches im Artikel Architekturgeschichte. Das Fach Architekturgeschichte ist der Teil der Kulturwissenschaften, der sich mit vorwiegend kunstwissenschaftlicher und in zweiter Linie mit ingenieurswissenschaftlicher und soziologischer Methodik mit der historischen Dimension der Architektur beschäftigt.",
+   "pool": [
+    "Bedeutung",
+    "Abgrenzung zum allgemeinen Bauen",
+    "Architekturgeschichte",
+    "Wortherkunft",
+    "Klassische Architektur"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp03_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bedeutung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp03_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Klassische Architektur“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp03_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abgrenzung zum allgemeinen Bauen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp03_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Architekturgeschichte“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Architektur",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Architektur&oldid=271851689",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Architektur&action=history",
+    "revisionId": 271851689,
+    "revisionTimestamp": "2026-11-03T09:23:23Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Architektur“, Wikipedia (de), Version 271851689 vom 2026-11-03, https://de.wikipedia.org/w/index.php?title=Architektur&oldid=271851689 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp04",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Bildungssystem in Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Schullehrer müssen in Deutschland ein spezielles Lehramtsstudium absolviert haben. Ausbilder, die in der dualen Berufsausbildung tätig sind, müssen eine abgeschlossene Ausbildung im jeweiligen Beruf und darüber hinaus auch entweder eine Prüfung nach der Ausbildereignungsverordnung (AEVO) oder eine Meisterprüfung absolviert haben.\n\nText B: Die wichtigste Schule im Primarbereich ist in Deutschland die Grundschule, deren Besuch für alle Kinder, die nicht die Angebote einer Förderschule in Anspruch nehmen, verbindlich ist. Grundschulen umfassen in der Regel die Klassenstufen 1–4 (in Berlin und Brandenburg: 1–6); auf lokaler Ebene existieren daneben weitere Modelle.\n\nText C: Bei Schulleistungsuntersuchungen bzw. Bildungsstudien wie den PISA-Studien schneidet Deutschland im weltweiten Vergleich häufig nur mittelmäßig oder sogar unterdurchschnittlich ab, wobei einzelne Länder wie Sachsen und Bayern deutlich besser abschneiden als der Rest Deutschlands, ohne damit in Europa hervorzustechen. Weitere Vergleichsergebnisse liefert das Institut zur Qualitätsentwicklung im Bildungswesen mit dem Bildungstrend. Die Ergebnisse werden auch bildungspolitisch genutzt.\n\nText D: Die breitere Entwicklung des allgemeinbildenden Schulsystems setzte erst im Spätmittelalter und mit der Reformation ein. So entstanden in den Städten neben den größeren Dom- und Klosterschulen an städtischen Pfarrkirchen Gemeindeschulen, Schreibschulen in Verantwortung der Kommunen, private sogenannte Winkelschulen für bürgerliche Söhne sowie Schulen, die kaufmännische Kenntnisse, z. B. der Kameralistik, vermittelten. Spezielle Standesschulen kamen auf, etwa als Ritterakademien, dem Vorläufer der sich später ausbildenden Realschule.",
+   "pool": [
+    "Berufliche Fortbildung",
+    "Primär- und Sekundarbereich",
+    "Lehrende im Primär- und Sekundärbereich",
+    "Leistungsvergleiche",
+    "Geschichte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp04_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Lehrende im Primär- und Sekundärbereich“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp04_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Primär- und Sekundarbereich“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp04_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Leistungsvergleiche“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp04_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschichte“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bildungssystem in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bildungssystem_in_Deutschland&oldid=272195473",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bildungssystem_in_Deutschland&action=history",
+    "revisionId": 272195473,
+    "revisionTimestamp": "2026-11-15T20:30:41Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Bildungssystem in Deutschland“, Wikipedia (de), Version 272195473 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Bildungssystem_in_Deutschland&oldid=272195473 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp05",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Eigenwert bedeutet, dass die Biodiversität wegen des ihr von Menschen beigemessenen Wertes an sich geschätzt wird. Diese Wertschätzung betrifft z. B. ihre Existenz an sich, ihre persönliche und kulturelle Bedeutung für den Einzelnen im Sinne von Erinnerungswert und Heimat, ihre besondere Eigenart oder auch die Möglichkeit, dem Individuum spezielle Erfahrungen, wie z. B. die der Wildnis, zu vermitteln. Aus Sicht des Ökosystem-Dienstleistungsansatzes werden die Elemente, Strukturen, Zustände und Prozesse ökologischer Systeme, denen Eigenwerte zugeschrieben werden, meist als kulturelle Ökosystem-Dienstleistungen gefasst.\n\nText B: In allen Regionen mit hoher biologischer Vielfalt leben zudem viele indigene und lokale Gemeinschaften. Die International Society for Ethnobiology geht davon aus, dass sich 99 Prozent der weltweit nutzbaren genetischen Ressourcen in deren Obhut befinden. Ob ein direkter Zusammenhang zwischen biologischer und kultureller Vielfalt besteht, ist nicht nachweisbar. Die große Vielfalt indigener Kulturen und die mit Abstand größte Zahl verschiedener Sprachen ist jedoch auffallend.\n\nText C: Die funktionalen Eigenschaften von Arten haben einen starken Einfluss auf die Eigenschaften eines Ökosystems. Aus der relativen Häufigkeit einer Art allein lässt sich dabei nicht immer die Bedeutung dieser Art für das Ökosystem ableiten. Auch relativ seltene Arten können die Beschaffenheit des Ökosystems stark beeinflussen.\n\nText D: Bereits seit längerem existiert der Begriff der „Diversität“ als ökologischer Fachterminus zur Beschreibung der „Verschiedenheit“ der Eigenschaften von Lebensgemeinschaften oder ökologischen Systemen (α- und γ-Diversität, siehe unten). Das bekannteste Beschreibungsmaß für die Diversität ist neben der Artenzahl (species richness) der aus der Informationstheorie abgeleitete Shannon-Wiener-Index. Er berücksichtigt sowohl die Häufigkeitsverteilung als auch den Artenreichtum. Ein weiterer verbreiteter Diversitätsindex in der Biologie ist der Simpson-Index.",
+   "pool": [
+    "Wert für Pharmazie und Welternährung",
+    "Fachbegriff in der Biologie",
+    "Biologische und kulturelle Vielfalt",
+    "Biodiversität und Funktionalität von Ökosystemen",
+    "Eigenwert und Selbstwert"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp05_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Eigenwert und Selbstwert“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp05_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Biologische und kulturelle Vielfalt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp05_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Biodiversität und Funktionalität von Ökosystemen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp05_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Fachbegriff in der Biologie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biodiversität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&action=history",
+    "revisionId": 270842972,
+    "revisionTimestamp": "2026-09-28T06:24:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Biodiversität“, Wikipedia (de), Version 270842972 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp06",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Buchdruck",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Setzt der Setzer in Buchseiten, so hat er diese auch mit einem Kolumnentitel zu versehen, der ein Toter genannt wird, wenn er nur aus der Seitenzahl besteht, oder ein Lebender, sobald er ein Stichwort oder eine kurze Angabe des Seiteninhalts enthält.\n\nText B: Die Zunft der Buchdrucker führt das Buchdruckerwappen, von dem die Buchdruckermarken der einzelnen Betriebe und Druckereien zu unterscheiden sind. Bevor sich das Lektorat etablierte, war es üblich, mit öffentlichen Aushängen von Vorab-Aushängen (Aushängebogen) die Öffentlichkeit bei der Suche von Druck- und Satzfehlern aufzufordern und auf das spätere Druckerzeugnis werblich hinzuweisen. Im 16. Jahrhundert bildete der Druck der Schriften Martin Luthers fast ein Drittel der gesamten Auflage.\n\nText C: Gutenbergs Druckverfahren löste einerseits das manuelle Kopieren von Büchern ab, andererseits verdrängte es bald die herkömmliche Herstellung von Blockbüchern mittels Blockdruck. Das Setzen der vorgefertigten Lettern war viel einfacher und schneller als die Herstellung von Druckplatten für den Blockdruck. Der von Gutenberg erfundene Buchdruck mit beweglichen Lettern und Druckpresse machte das Buch zu einem Massenartikel, da Bücher für eine breitere Allgemeinheit erschwinglich wurden.\n\nText D: Die Nachhaltigkeitsberichterstattung in der Druckbranche wird durch die neue CSRD-Richtlinie der EU und die damit verbundenen europäischen Nachhaltigkeitsberichtsstandards (ESRS) maßgeblich beeinflusst. Diese verpflichten Unternehmen ab einer bestimmten Größe zur Erstellung eines Nachhaltigkeitsberichts, der Informationen über ihre ökologischen, sozialen und unternehmerischen Auswirkungen offenlegt. Entsprechend wird in der Druckbranche zunehmend auf einen energie- und ressourceneffizienten Buchdruck geachtet. Dies geschieht vornehmlich durch den Bezug von Ökostrom, den Einsatz von Recyclingpapier und den Verzicht auf mineralölhaltige Farben sowie durch CO2-Kompensation.",
+   "pool": [
+    "Johannes Gutenberg",
+    "Form und Ablage von Typen",
+    "Verwendung der Typen, das Setzen",
+    "Frühe Buchproduktion in Europa",
+    "Technische Weiterentwicklung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp06_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Verwendung der Typen, das Setzen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp06_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Frühe Buchproduktion in Europa“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp06_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Johannes Gutenberg“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp06_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Technische Weiterentwicklung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Buchdruck",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Buchdruck&oldid=269019864",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Buchdruck&action=history",
+    "revisionId": 269019864,
+    "revisionTimestamp": "2026-07-22T18:45:10Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Buchdruck“, Wikipedia (de), Version 269019864 vom 2026-07-22, https://de.wikipedia.org/w/index.php?title=Buchdruck&oldid=269019864 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp07",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Bürgerbeteiligung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Rund 120 „breit repräsentativ“ ausgewählte Menschen aus ganz Schottland diskutierten an sechs Wochenenden über Schottlands Zukunft – über Themen wie Brexit und Schottlands Unabhängigkeit, auch zu Staatsfinanzen und wie sie in einem unabhängigen Schottland aussehen würden. Auch über Themen, die sie selbst einbringen – wie u. a. eine bessere Zukunft für jüngere Generationen und wie man die Politiker dazu bringen könnte, damit sie mehr zuhören als reden.\n\nText B: (Teil der Volksrechte), die (wie die Konkordanz) alle einbeziehende, breit untereinander abstimmende, aushandelnde und ausgleichende politische Willensbildung, die volle Souveränität der Bürgerinnen* und Bürger, das Vernehmlassungsverfahren, welches auch beim Umsetzen der Abstimmungsresultate (Volksentscheide) zum Zuge kommt – u. a. m.\n\nText C: Neben den in der Tabelle genannten Kategorien „Informieren“ … „Ermächtigen“ sind für die unternehmerische Bürgerbeteiligung noch die Aspekte „Investition in die Energiegenossenschaft“ sowie „Teilhabe am wirtschaftlichen Ertrag“ von Bedeutung, die den Bürgern explizit darzulegen sind, um sie von einer Beteiligung zu überzeugen.\n\nText D: Diese einige Jahrzehnte zurückliegende Einschätzung weicht auch in Deutschland zunehmend einem Willen zum Austausch mit dem Volk. Die Zusammenarbeit mit einer interessierten Bürgerschaft wird sowohl durch einen Einblick in die Bedürfnisse und Meinungen unterschiedlicher Bevölkerungsgruppen als auch das Wissen der Menschen vor Ort genutzt. Durch Kommunikation werden widerstreitende Interessen ausgeglichen und Stolpersteine bei der Planung von Vorhaben erkannt.",
+   "pool": [
+    "Deutschland",
+    "Schottland",
+    "Laufende direktdemokratische Beteiligung",
+    "Spektrum der Bürgerbeteiligung",
+    "Frankreich"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp07_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Schottland“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp07_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Laufende direktdemokratische Beteiligung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp07_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Spektrum der Bürgerbeteiligung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp07_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bürgerbeteiligung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&oldid=272473626",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&action=history",
+    "revisionId": 272473626,
+    "revisionTimestamp": "2026-11-25T19:17:21Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Bürgerbeteiligung“, Wikipedia (de), Version 272473626 vom 2026-11-25, https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&oldid=272473626 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp08",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Cyber-Mobbing",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Im Cyberspace mobben Kinder und Jugendliche anders, beispielsweise setzen sie hinter dem Rücken ihres Mitschülers anonym per Handy ein Gerücht in die Welt, Betroffene werden per Handykamera gefilmt, unter Umständen in auch aktiv herbeigeführten entwürdigenden, bloßstellenden oder gewalttätigen Situationen. Hier gibt es kein Entkommen, das Internet vergisst nichts, Einträge zu löschen, gestaltet sich außerordentlich schwierig und aufwändig.\n\nText B: Gut ausgebildete und ständig betreute Social-Media-Kanäle zählen zu den besten Vorsorgemöglichkeiten gegen Cyber-Mobbing für Unternehmen. Kommt es zu Nutzerkritiken, kann die Kritik auf den eigenen Plattformen kontrolliert, überblickt und kommentiert werden. Vernachlässigen Unternehmen die Pflege der Online-Präsenzen, erhöht sich die Gefahr, dass sich die Kritik auf viele verschiedene Webseiten verlagert und so für Unternehmen zur Gefahr für die Reputation und das Tagesgeschäft wird.\n\nText C: Bisher gibt es noch sehr wenig Forschung zur Prävention von Cyber-Mobbing. Allerdings zeigen erste Studien, dass es möglich ist, das Risiko zu senken, Opfer zu werden. Allgemein anerkannt ist, bei der Bewegung im Internet nicht leichtfertig persönliche Daten und Darstellungen in schriftlicher und/oder bildlicher Form zu hinterlassen, um sich nicht in besonderer Weise angreif- und verletzbar zu machen. Ebenso ist das Mobben von anderen oder das Nutzen von Chaträumen mit extremen Inhalten ein Risikofaktor.\n\nText D: Das Jugendschutzgesetz enthält spezielle Passagen, die sich auf Mediennutzung beziehen. Im Zusammenhang mit gewalthaltigen Medien erscheint der Teilaspekt der Nachahmung, das Aufgreifen und Ausleben einer Idee durch junge Menschen als relevant für das Verständnis auch von Schulschießereien. Darauf deuten dort Nachahmungen von Heldenfiguren durch die Täter aus bekannten Filmen oder Computerspielen hin. Die Gefahr von Nachahmungstaten und Trittbrettfahrern steige zudem durch die Häufung der Fälle und der Medienpräsenz.",
+   "pool": [
+    "Deutschland",
+    "Opfer",
+    "Unternehmen",
+    "Zwischen Jugendlichen",
+    "Persönliche Vorsorge"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp08_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zwischen Jugendlichen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp08_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Unternehmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp08_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Persönliche Vorsorge“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp08_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Cyber-Mobbing",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Cyber-Mobbing&oldid=268712204",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Cyber-Mobbing&action=history",
+    "revisionId": 268712204,
+    "revisionTimestamp": "2026-07-11T15:10:51Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Cyber-Mobbing“, Wikipedia (de), Version 268712204 vom 2026-07-11, https://de.wikipedia.org/w/index.php?title=Cyber-Mobbing&oldid=268712204 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp09",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Datenschutz-Grundverordnung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Nach Art. 13 und 14 muss jeder betroffenen Person bei einer Datenerhebung in einer Datenschutzerklärung umfangreich Auskunft unter anderem über Zweck, Empfänger und Verantwortliche der Datenverarbeitung, Dauer der Datenspeicherung, Rechte zur Berichtigung, Sperren und Löschen und Verwendung der Daten für Profiling-Zwecke gegeben werden. Wenn sich der Zweck ändert, ist die betroffene Person aktiv zu informieren.\n\nText B: Für die effektive Durchsetzung des Datenschutzrechts sind nun weitaus höhere Bußgelder als bisher möglich. Zudem können die Datenschutzaufsichtsbehörden künftig durchsetzbare Anordnungen und Bußgelder nicht nur gegen private Datenverarbeiter, sondern auch gegenüber Behörden erlassen, wenn das im nationalen Recht vorgesehen ist.\n\nText C: Im zuständigen LIBE-Ausschuss des EU-Parlaments wurden schlussendlich über 3.100 Abänderungsanträge gegenüber dem Entwurf der EU-Kommission eingebracht. Generell setzten sich die meisten sozialdemokratischen und grünen Abgeordneten für eine Verstärkung oder Präzisierung des Entwurfs ein, während sich die meisten konservativen und liberalen Abgeordneten für eine Lockerung im Sinne der IT-Wirtschaft starkmachten.\n\nText D: Die DSGVO sieht vor, dass durch nationales Recht an vielen Stellen eine Erweiterung oder detaillierte Festlegung des Datenschutzrechtes erfolgt. Dies erfolgt über so genannte „Öffnungsklauseln“, von denen die DSGVO – je nach Zählweise – 50 bis 60 enthält. Einige verlangen eine Rechtshandlung der Mitgliedstaaten, die Mehrzahl erlaubt jedoch die Ausnutzung von Spielräumen durch nationale Vorschriften. Der Handlungsspielraum ist grundsätzlich insofern begrenzt, als die Harmonisierung des Datenschutzes durch die DSGVO nicht unterlaufen werden darf.",
+   "pool": [
+    "Öffnungsklauseln",
+    "Sanktionen",
+    "Lobbyarbeit",
+    "= Zweckbindung =",
+    "Transparenz"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp09_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Transparenz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp09_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sanktionen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp09_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Lobbyarbeit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp09_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Öffnungsklauseln“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Datenschutz-Grundverordnung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&action=history",
+    "revisionId": 272663040,
+    "revisionTimestamp": "2026-12-01T14:39:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Datenschutz-Grundverordnung“, Wikipedia (de), Version 272663040 vom 2026-12-01, https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp10",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Denkmalschutz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Im nachrichtlichen System (auch: ipso-jure-System, deklaratives System) stellt das Gesetz grundsätzlich alle Objekte, welche die im Gesetz definierten Kriterien erfüllen, als Denkmal unter Schutz. Dies gilt auch, wenn die Objekte noch im Boden unentdeckt sind oder in der Flur nicht aufgefunden werden können. Denkmallisten haben dann nur informellen, nachrichtlichen Charakter.\n\nText B: Die Agentur für Kulturerbe (RCE) spielt vor allem eine Rolle bei nationalen Denkmälern (niederländisch rijksmonumenten). Sie benennt nationale Denkmäler im Namen des Ministers für Bildung, Kultur und Wissenschaft, gewährt eine Subvention für die Restaurierung und Wartung, führt das nationale niederländische Denkmalregister (niederländisch rijksmonumentenregister) und berät Gemeinden bei größeren Änderungen an nationalen Denkmälern.\n\nText C: Spezialgesetze sind die Archivgesetze, das Gesetz zum Schutz von Kulturgut, das Fideikommissabwicklungsrecht und Gesetze, die spezielle Gegenstände schützen. Dazu zählt das Archivrecht mit einer erheblichen Schnittmenge mit dem Datenschutzrecht. Eine Schnittmenge gibt es mit dem Naturschutzrecht, soweit Gartendenkmalpflege oder der Schutz von Kulturlandschaften betroffen sind.\n\nText D: In Deutschland ist das Denkmalrecht ein Teilgebiet des besonderen Verwaltungsrechts und befasst sich mit der rechtlichen Definition und dem Schutz von Kulturdenkmalen, dem Umgang mit ihnen und mit der finanziellen Förderung denkmalgerechter Instandsetzung. Strafrechtlich werden öffentliche Kulturdenkmäler gegen eine dann als Gemeinschädliche Sachbeschädigung bewertete unbefugte Zerstörung, Beschädigung oder erhebliche, nicht nur vorübergehende Veränderung des Erscheinungsbildes geschützt.",
+   "pool": [
+    "Deutschland",
+    "Spezialgesetze",
+    "Zweck",
+    "Zwei Systeme ihrer Wirksamkeit",
+    "Niederlande"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp10_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zwei Systeme ihrer Wirksamkeit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp10_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Niederlande“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp10_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Spezialgesetze“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp10_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Denkmalschutz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&action=history",
+    "revisionId": 271963766,
+    "revisionTimestamp": "2026-11-07T16:15:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Denkmalschutz“, Wikipedia (de), Version 271963766 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp11",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Digitalisierung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Mit Blick auf die Digitalisierungsprozess sind Schnittstellen zwischen der digitalen Welt und der Außenwelt von entscheidender Bedeutung. Digitale Information wird auf analogen Geräten ausgegeben oder an physischen Gütern angebracht, um von Menschen oder von der gleichen Maschine zeitversetzt oder von anderen Maschinen erneut gelesen werden zu können.\n\nText B: Auf der anderen Seite wird auch Kritik geäußert, von der Kritik automatisierter Schülerbewertung aufgrund technischer Mängel bis hin zur Forderung zum Verbot digitaler Medien wegen möglicher gesundheitlichen Nebenwirkungen, wie sie z. B. der Psychiater Manfred Spitzer darstellt. Zwar muss der kompetente Umgang mit digitalen Medien zuerst erlernt werden, aber – dies vorausgesetzt – sind seine Haltungen laut Appel, Markus & Schreiner, Constanze wissenschaftlich nicht uneingeschränkt haltbar. Es zeigt sich beispielsweise, dass das Lernen unterstützt durch Computer, Internet und digitale Lernspiele Vorteile bringt.\n\nText C: Zusammenfassend kann gesagt werden, dass „Digitalisierung“ ein seit Jahrzehnten stattfindendes Ereignis einer laufenden Umstellung und Nutzung von computerbasierten Technologien für organisatorische oder geschäftliche Zwecke ist. Der Begriff wird häufig als Bezeichnung für die „digitale Transformation“ genutzt, meint aber in seiner ursprünglichen Form die Methoden und Techniken zur Erfassung und Erzeugung von Daten in digitaler Form.\n\nText D: Kritisiert wird auch der Verbrauch von Rohstoffen. Bei der Herstellung eines Laptops gehen nur zirka 2 Prozent der Materialien in das Produkt selbst ein. Der Abbau von Lithium beispielsweise, das für die Akkus verwendet wird, aber auch die Kühlung der Rechenzentren erfordern enorme Mengen Wasser.",
+   "pool": [
+    "Nachhaltigkeit",
+    "Begriff",
+    "Bildung",
+    "Schnittstellen",
+    "Kostenbetrachtung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp11_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Schnittstellen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp11_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bildung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp11_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Begriff“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp11_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nachhaltigkeit“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Digitalisierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&action=history",
+    "revisionId": 271818935,
+    "revisionTimestamp": "2026-11-02T00:07:47Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Digitalisierung“, Wikipedia (de), Version 271818935 vom 2026-11-02, https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp12",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Ehrenamt",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Ein Beispiel für eine hohe ehrenamtliche Beteiligung der Bevölkerung sind die USA. Die ersten Siedler waren sehr auf gegenseitige private Hilfe angewiesen. Die vorherrschenden Religionen in den USA bieten selten die Wohltätigkeit von Klöstern oder sonstigen religiösen Einrichtungen an. Die Demokratie ist schon relativ alt und das öffentliche Sozialsystem weniger entwickelt als in Europa.\n\nText B: Beim Corporate Volunteering handelt es sich um die Förderung von Freiwilligenarbeit durch Unternehmen, die ihren Mitarbeitern eine jährliche Freistellung gewähren, mit der sie sich freiwillig bei einer Wohltätigkeitsorganisation ihrer Wahl engagieren können. Dies soll das Vertrauen und die Loyalität der Verbraucher stärken und das Image eines Unternehmens verbessern und die Mitarbeiterbindung erhöhen.\n\nText C: In einigen Einrichtungen und Handlungsfeldern – etwa im sozialen bzw. karitativen Bereich – ist eine enge Zusammenarbeit zwischen Professionellen und Ehrenamtlichen typisch. Beispielsweise zeichnen sich ambulant betreuten Wohngemeinschaften üblicherweise durch einen Mix von beruflichen Hilfen, von Angehörigen und von bürgerschaftlich engagierten Personen aus.\n\nText D: § 40 Abs. 1 Satz 1 SGB IV bestimmt ausdrücklich, dass etwa die Mitglieder der Selbstverwaltungsorgane der Sozialversicherungsträger sowie die Versichertenältesten und die Vertrauenspersonen ihre Tätigkeit ehrenamtlich ausüben. Die Vorstandsmitglieder der Orts-, Betriebs- und Innungskrankenkassen sowie Ersatzkassen üben ihre Tätigkeit dagegen hauptamtlich aus (§ 35a Abs. 3 Satz 1 SGB IV).",
+   "pool": [
+    "USA",
+    "Corporate Volunteering / Betriebliche Freiwilligenarbeit",
+    "= Umsatzsteuer =",
+    "Environmental Volunteering / Freiwilligenarbeit im Umweltbereich",
+    "Zusammenarbeit von ehrenamtlichen und professionellen Kräften"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp12_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „USA“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp12_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Corporate Volunteering / Betriebliche Freiwilligenarbeit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp12_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zusammenarbeit von ehrenamtlichen und professionellen Kräften“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp12_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „= Umsatzsteuer =“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Ehrenamt",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Ehrenamt&oldid=271855260",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Ehrenamt&action=history",
+    "revisionId": 271855260,
+    "revisionTimestamp": "2026-11-03T11:52:01Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Ehrenamt“, Wikipedia (de), Version 271855260 vom 2026-11-03, https://de.wikipedia.org/w/index.php?title=Ehrenamt&oldid=271855260 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp13",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Elektromobilität",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Brennstoffzellenfahrzeuge (englisch fuel cell electric vehicle, kurz FCEV) beziehen ihre Energie aus einer mitgeführten Brennstoffzelle, die Wasserstoff in elektrische Energie umwandelt. Durch die mehrfache Energieumwandlung entsteht ein deutlich schlechterer Wirkungsgrad als bei Akkumulatoren, jedoch kann der Wasserstoff in wenigen Minuten nachgetankt werden. Auch Brennstoffzellenfahrzeuge sind wie batterieelektrische Fahrzeuge lokal emissionsfrei.\n\nText B: Abgesehen von verschiedenen technischen Restriktionen in der Akkutechnik ist die Ladegeschwindigkeit vor allem von der Leistung des Ladegerätes abhängig. Während der Ladevorgang bei einem herkömmlichen Haushaltsanschluss mit 3,3 kW bei einem Elektrofahrzeug mit einer Batterie von etwa 20 kWh ca. 6–8 Stunden dauert, so reduziert ein 11-kW-Anschluss die Ladezeit auf ca. 2 Stunden. Deutlich schnellere Ladezeiten sind mit Schnellladeeinrichtungen möglich: Bei 50 und mehr kW ist ein Elektrofahrzeug meist in ca. 30 Minuten für eine Weiterfahrt ausreichend mit ca. 80 % geladen.\n\nText C: Elektroautos sind in Gebieten geringer Geschwindigkeit (zum Beispiel Wohngebieten) oder beim Anfahren an Kreuzungen und Ampeln für die Umwelt deutlich leiser. Busse, Räum- oder Müllfahrzeuge mit Elektroantrieb sind im gesamten Geschwindigkeitsspektrum des Stadtverkehrs deutlich leiser. Dasselbe gilt für Mofas, Mopeds und Motorräder.\n\nText D: Beim dieselelektrischen Antrieb wird über elektrische Energie mit Hilfe eines Dieselmotors und eines Generators erzeugt und für den Antrieb durch einen Elektromotor genutzt. Diese Form der Energieübertragung wird z. B. bei Lokomotiven, Schiffen, U-Booten und großen Lastkraftwagen eingesetzt, wo das Getriebe durch einen starken Verbrennungsmotor überlastet wäre.",
+   "pool": [
+    "Ladeinfrastruktur",
+    "Brennstoffzellenfahrzeug",
+    "Dieselelektrischer Antrieb",
+    "Hybridelektrokraftfahrzeug",
+    "Vor- und Nachteile von Elektrofahrzeugen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp13_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Brennstoffzellenfahrzeug“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp13_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ladeinfrastruktur“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp13_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vor- und Nachteile von Elektrofahrzeugen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp13_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Dieselelektrischer Antrieb“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Elektromobilität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Elektromobilität&oldid=271817613",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Elektromobilität&action=history",
+    "revisionId": 271817613,
+    "revisionTimestamp": "2026-11-01T22:28:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Elektromobilität“, Wikipedia (de), Version 271817613 vom 2026-11-01, https://de.wikipedia.org/w/index.php?title=Elektromobilität&oldid=271817613 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp14",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Energiewende in Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Als Energiewende wird in Deutschland der Übergang von der nicht-nachhaltigen Nutzung von fossilen Energieträgern sowie der Kernenergie zu einer nachhaltigen Energieversorgung mittels erneuerbarer Energien bezeichnet. Ziel der Energiewende ist es, den gesamten deutschen Energiebedarf mit erneuerbaren Energien zu erzeugen. Von besonderer Bedeutung ist angesichts der maßgeblich vom Menschen verursachten globalen Erwärmung heutzutage die Dekarbonisierung der Energiewirtschaft durch Ende der Nutzung von fossilen Energieträgern wie Erdöl, Kohle und Erdgas. Ebenso stellen die Endlichkeit der fossilen Energieträger sowie die Gefahren der Kernenergie wichtige Gründe für die Energiewende dar.\n\nText B: Drei Mio. Tonnen Einsparung bei den Haushalten waren Folge der milderen Witterung und des Energiesparens in Privathaushalten, die wahrscheinlich gleichermaßen eine Folge besserer Energieeffizienz, aber eben auch der Inflation und daher des ungewollten Zwangs zu sparen war. Dasselbe gilt für drei Mio. Tonnen reduzierten CO2-Ausstoßes infolge eines geringeren Stromverbrauchs in allen Lebens- und Wirtschaftsbereichen außerhalb der Industrie.\n\nText C: Der Bundesrechnungshof kommt in seinem Sonderbericht zur Umsetzung der Energiewende bei der Stromversorgung zu dem Urteil, dass die im Energiewirtschaftsgesetz vorgegebenen Ziele, wonach die Energieversorgung sicher, bezahlbar und umweltverträglich sein soll, verfehlt werden. Die sichere Versorgung sei gefährdet, der Strom teuer, während die Bundesregierung die Auswirkungen der Energiewende auf Landschaft, Natur und Umwelt nicht umfassend bewerten könne.\n\nText D: Forscher des Potsdam-Instituts für Klimafolgenforschung warnen, dass durch den Kohleausstieg der CO2-Ausstoß sogar steigen könnte, wenn begleitend keine ausreichende Kohlenstoffbepreisung eingeführt würde. Ohne eine solche Bepreisung könnte die Nachfrage nach Emissionsberechtigungszertifikaten im europäischen Emissionshandel und damit auch deren Preis sinken, wodurch Stromproduzenten im Ausland mehr der dann billigeren Emissions-Berechtigungen kaufen und so ihren CO2-Ausstoß steigern könnten. Um dies zu vermeiden, müsse ein CO2-Mindestpreis eingeführt werden.",
+   "pool": [
+    "Kohleausstieg",
+    "Entwicklung der erneuerbaren Energien",
+    "Zielsetzung",
+    "Motivation und Hintergrund",
+    "Bericht des Bundesrechnungshofs 2024"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp14_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Motivation und Hintergrund“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp14_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Entwicklung der erneuerbaren Energien“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp14_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bericht des Bundesrechnungshofs 2024“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp14_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kohleausstieg“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Energiewende in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Energiewende_in_Deutschland&oldid=271950080",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Energiewende_in_Deutschland&action=history",
+    "revisionId": 271950080,
+    "revisionTimestamp": "2026-11-07T06:42:39Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Energiewende in Deutschland“, Wikipedia (de), Version 271950080 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Energiewende_in_Deutschland&oldid=271950080 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp15",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Europäische Union",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die meisten anderen überseeischen Hoheitsgebiete der Mitgliedstaaten der Europäischen Union sind von den Verträgen entweder erfasst oder mit der EU assoziiert. Rechtsgrundlage dafür ist Art. 198 AEUV, nach dem die Europäische Union das Ziel der Förderung der wirtschaftlichen und sozialen Entwicklung und die Herstellung enger Wirtschaftsbeziehungen mit den assoziierten Ländern und Hoheitsgebieten ins Auge fasst. Nach Art. 200 AEUV sind diese Gebiete auch Teil der europäischen Zollunion.\n\nText B: Außerdem fördert die EU unter anderem die Kooperation vor allem kleiner und mittlerer Unternehmen bei der Forschung und Entwicklung innovativer Produkte für Wachstumsmärkte. Auch nach außen hin treten die EU-Länder als einheitlicher Wirtschaftsblock auf und werden etwa in der Welthandelsorganisation vom Handelskommissar vertreten.\n\nText C: Je nach Politikfeld hat die EU unterschiedliche Kompetenzen und Abstimmungsverfahren. Grundsätzlich sind die Rechtsakte, die gemäß den Rechtsetzungsverfahren der EU von den europäischen Institutionen – Kommission, Rat und Parlament – beschlossen werden, bindend. Da hier auch die Regierungen einzelner Staaten überstimmt werden können, spricht man von der supranationalen (überstaatlichen) Gemeinschaftsmethode. In einigen Politikfeldern, etwa der Handelspolitik, wird zwar einstimmig abgestimmt, die Beschlüsse sind dann jedoch bindend und können von den einzelnen Staaten nicht widerrufen werden.\n\nText D: Die Symbole der Europäischen Union entsprechen funktional den Hoheitszeichen und sonstigen Symbolen von Nationalstaaten. Sie sollen die Politik der Europäischen Union als Gemeinschaft von Nationalstaaten widerspiegeln. Zu diesen Symbolen zählen die Europaflagge, die Europahymne, der Europatag, das Europamotto sowie die Währung Euro.",
+   "pool": [
+    "Recht",
+    "Symbole",
+    "Sprachen",
+    "Wirtschaftspolitik",
+    "Mitgliedstaaten"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp15_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Mitgliedstaaten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp15_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wirtschaftspolitik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp15_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Recht“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp15_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Symbole“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Europäische Union",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&action=history",
+    "revisionId": 272491772,
+    "revisionTimestamp": "2026-11-26T09:21:18Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Europäische Union“, Wikipedia (de), Version 272491772 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp16",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Föderalismus in Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Charakteristisch für den deutschen Föderalismus ist seine besondere Form der Anwendung als sog. Exekutivföderalismus. Definitionsgemäß bezeichnet der Begriff Exekutivföderalismus ein politisches System, bei dem eine enge Verzahnung der Exekutiven auf Bundesebene und Länderebene gegeben ist, bei gleichzeitig relativer Machtlosigkeit der Landesparlamente.\n\nText B: Begründet wurde dies zum einen mit der föderalen Tradition Deutschlands. Zum anderen war durch die föderale Staatsordnung eine Beschränkung politischer Macht durch ihre Aufteilung auf unterschiedliche Ebenen gegeben. Des Weiteren bestand durch die bundesstaatliche Organisation die Möglichkeit des Beitritts weiterer Länder.\n\nText C: Als wesentlicher Vorzug einer föderalen Organisationsform wird von ihren Befürwortern die Beschränkung politischer Macht durch ihre Aufteilung auf unterschiedliche Ebenen hervorgehoben. Durch diese vertikale Gewaltenteilung entstehen zum einen mehrere Ebenen der politischen Teilhabe und Einflussmöglichkeiten, zum anderen ergeben sich unterschiedliche Formen und Wege der politischen Aufgabenerfüllung. Die Vorteile der Gewaltenteilung zeigen sich vor allem vor dem Hintergrund der Erfahrungen mit dem Zentralismus des Dritten Reiches. Insbesondere durch die örtliche Verteilung und Verschränkung von Kompetenzen auf verschiedene Institutionen und Personen soll eine erneute Kompetenzbündelung verhindert werden.\n\nText D: Ständig wechselnde Machtverhältnisse im Bundesrat machen koordinierte Politik schwierig und verhindern notwendige Gesetzgebung, wenn die Initiativen der Bundesregierung und des Bundestages am Widerstand des Bundesrates scheitern. Der Bundesrat agiert oft als „Gegenparlament zum Bundestag“. Außerdem wird notwendige Gesetzgebung durch Anpassungsdruck an die Zusammensetzung des Bundesrats entweder unsachlich beschleunigt oder durch die Debatten des Bundesrats und der Länder verlangsamt.",
+   "pool": [
+    "Blockade und Verlangsamung politischer Entscheidungen",
+    "Föderalismusreform II",
+    "Exekutivföderalismus",
+    "Machtverteilung",
+    "Nachkriegszeit 1945–1949"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp16_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Exekutivföderalismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp16_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nachkriegszeit 1945–1949“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp16_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Machtverteilung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp16_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Blockade und Verlangsamung politischer Entscheidungen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Föderalismus in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&action=history",
+    "revisionId": 270822173,
+    "revisionTimestamp": "2026-09-27T08:28:30Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Föderalismus in Deutschland“, Wikipedia (de), Version 270822173 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp17",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Gedächtnis",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Beteiligt, insbesondere beim Vorgang der Speicherung, sind jedoch auch subkortikale Regionen, wie das limbische System, vor allem das mediale Temporallappensystem, der Hippocampus und angrenzende Gebiete. Diese sind im sogenannten Papez-Neuronenkreis zusammengefasst. Oft zitiert wird der Fall des Patienten HM, dem zur Therapie schwerer Epilepsie beide Hippocampi entfernt wurden. Zwar wurde die Epilepsie geheilt, der Patient zeigte jedoch nach der Operation eine schwere anterograde Amnesie: Er konnte sich nichts Neues mehr merken. Der Zugriff auf vor der Operation erworbene Gedächtnisinhalte war hingegen nicht beeinträchtigt.\n\nText B: Für die Überführung von neuen Gedächtnisinhalten in das Langzeitgedächtnis und das Bewahren von Information ist Üben oft förderlich, zum Beispiel durch das bewusste Abrufen und Überdenken von Information im Arbeitsgedächtnis. Die Verankerung im Gedächtnis nimmt zu mit der Bedeutung, dem emotionalen Gewicht und der Anzahl der Assoziationen (Verknüpfung mit anderen Inhalten).\n\nText C: Es besteht die Annahme, dass der Schock die Art beeinflusst, wie Neurone in spezifischen Regionen des Gehirns auf den vorher neutralen Stimulus reagieren. Aus Ergebnissen verschiedener Läsionsstudien an Ratten konnten Joseph LeDoux u. a. ableiten, dass sensorische Signale nicht vom Cortex verarbeitet werden müssen, damit eine Konditionierung möglich ist. Es wurde vielmehr festgestellt, dass hier das maßgebliche Areal die Amygdala ist, die sowohl direkte Verbindungen zum Thalamus (sensorische Bahnen) wie zum Hirnstamm (lebenswichtige Grundprogramme) aufweist.\n\nText D: Grundsätzlich werden zwei Formen des Langzeitgedächtnisses unterschieden, die unterschiedliche Arten von Information speichern: das deklarative (explizite) und das prozedurale implizite Gedächtnis. Die unterschiedlichen Informationsformen sind unabhängig voneinander und werden in verschiedenen Gehirnarealen gespeichert, so dass zum Beispiel Patienten mit einer Amnesie (Gedächtnisstörung) des deklarativen Gedächtnisses ungestörte prozedurale Gedächtnisleistungen aufweisen können.",
+   "pool": [
+    "Sensorisches Gedächtnis (Ultrakurzzeitgedächtnis)",
+    "Langzeitgedächtnis",
+    "Formen und Inhalte des Langzeitgedächtnisses",
+    "Neuronale Grundlagen der Furchtkonditionierung",
+    "Deklaratives Gedächtnis"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp17_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deklaratives Gedächtnis“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp17_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Langzeitgedächtnis“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp17_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Neuronale Grundlagen der Furchtkonditionierung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp17_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Formen und Inhalte des Langzeitgedächtnisses“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gedächtnis",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gedächtnis&oldid=265063370",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gedächtnis&action=history",
+    "revisionId": 265063370,
+    "revisionTimestamp": "2026-03-09T06:23:37Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Gedächtnis“, Wikipedia (de), Version 265063370 vom 2026-03-09, https://de.wikipedia.org/w/index.php?title=Gedächtnis&oldid=265063370 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp18",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Genossenschaft",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Genossenschaften sind Vereinigungen von einer nicht eingeschränkten Mitgliederzahl und verändern sich durch Beitritt oder Ausscheiden ohne rechtliche Auswirkung auf den Bestand der Genossenschaft. Die Mitglieder sind natürliche oder juristische Personen sowie unternehmerisch tätige, eingetragene Personengesellschaften, die zumeist einem bestimmten Berufs- oder Geschäftszweig angehören. Von den Genossenschaftsgründern wird die Mitgliedschaft bereits durch Unterfertigung der Genossenschaftssatzung erworben; nach der Gründung entsteht sie durch schriftliche Beitrittserklärung und Aufnahmebeschluss des in der Satzung hierfür vorgesehenen Organs. Die Aufnahme in die Genossenschaft ist nicht erzwingbar.\n\nText B: Die Egas Moniz School of Health & Science als Teil der Cooperativa de Ensino Superior Politécnico e Universitário (CESPU) ist eine genossenschaftliche Technische Universität in Portugal mit Fokus auf Ingenieurwesen und Gesundheitswissenschaften. Sie hat ihren Sitz in Caprarica mit weiterhin Campus in Gandra, Famalicão und Penafiel.\n\nText C: Genossenschaften zeichnen sich durch basisdemokratische Entscheidungsstrukturen und wirtschaftliche Partizipation bzw. Förderung ihrer Mitglieder aus. Im Gegensatz zum Prinzip der Profitmaximierung anderer Wirtschaftsunternehmen, ist das zentrale Leitmotiv die Nutzenmaximierung bei der Bereitstellung von wirtschaftlichen Erzeugnissen oder öffentlicher Daseinsvorsorge. In der Regel verfolgen Genossenschaften Ziele, die über jene reiner Wirtschaftsbetriebe hinausgehen und Werte sozialer und gesellschaftlicher Verantwortung umfassen.\n\nText D: Die pflichtgemäß oder freiwillig mehr gezeichneten Geschäftsanteile der Mitglieder bilden den Gesamtnennbetrag der Geschäftsanteile der Genossenschaft. Das Nominale eines Geschäftsanteils sowie die Anzahl der pflichtgemäßen Geschäftsanteile werden in der Satzung bestimmt. Sie sind nach Art und Umfang der geschäftlichen Tätigkeit der Genossenschaft und der daraus resultierenden Risiken festzusetzen. Es ist dabei auf die notwendige Kapitalausstattung sowie die voraussichtliche Mitgliederanzahl der Genossenschaft Bedacht zu nehmen.",
+   "pool": [
+    "Grundprinzipien und Aufbau",
+    "= Eigenkapital und Haftsumme =",
+    "Lehre und internationale Kooperationen",
+    "= Mitgliedschaft in einer Genossenschaft =",
+    "Mittelalter"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp18_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „= Mitgliedschaft in einer Genossenschaft =“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp18_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Lehre und internationale Kooperationen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp18_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grundprinzipien und Aufbau“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp18_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „= Eigenkapital und Haftsumme =“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Genossenschaft",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Genossenschaft&oldid=272606165",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Genossenschaft&action=history",
+    "revisionId": 272606165,
+    "revisionTimestamp": "2026-11-29T19:40:59Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Genossenschaft“, Wikipedia (de), Version 272606165 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Genossenschaft&oldid=272606165 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp19",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Gentrifizierung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Der Münchener Stadtteil Schwabing wurde bereits im 19. Jahrhundert durch die Anlage von Universität und Kunstakademie erheblich aufgewertet, nachdem zuvor die ehemalige Münchner Umlandgemeinde zunächst in eine ärmliche Vorstadt und schließlich nach der Eingemeindung in ein angesagtes Viertel des Jugendstils und in eine bevorzugte Künstlerwohnlage Wahnmoching umgewandelt wurde. Diese von der Urbanisierung nicht zu trennende Gentrifizierung wurde in einer Vielzahl von literarischen Zeugnissen begleitet und verarbeitet. Es kam dennoch im 20. Jahrhundert zu erheblichen Konflikten.\n\nText B: Die US-amerikanische Soziologin Min Zhou unterscheidet Chinatowns von anderen klassischen „Einwanderervierteln“. Chinatowns seien länger stabil und böten über eine Übergangsstation Möglichkeiten für unterschiedliche Gruppierungen und Schichten, sie seien als eigene Wirtschaftszonen anzusehen. Das in dem Sinne erfolgreiche Gentrifizieren, das Etablieren als Touristenattraktion wie das Kommen und die dauerhafte Ansiedlung von Menschen und Aktivitäten mit asiatischem Bezug jenseits von China wird dabei als positives Zeichen gesehen.\n\nText C: Verschiedentlich wurde untersucht, ob bestimmte Bevölkerungsgruppen mehr von Verdrängung bedroht sind als andere. Die Kriterien Alter, alleinerziehend, sozioökonomischer Status, und Migrationshintergrund ergaben aber widersprüchliche Ergebnisse. Es muss davon ausgegangen werden, dass alle Gruppen in gleichem Maße von Verdrängung betroffen sein können.\n\nText D: Nach der Theorie vom „doppelten“ Invasions-Sukzessions-Zyklus stellen bereits die Studenten und Künstler die ersten „Invasoren“ dar. Sie verdrängen andere soziale Gruppen und schaffen ein neuartiges soziales Milieu, das besser in Wert gesetzt werden kann (Sanierungen) und damit das Umfeld zur zweiten „Invasorenwelle“, den sogenannten „Gentrifiers“, schafft. Die vorherigen Gruppen werden immer stärker verdrängt, und es erfolgt eine Aufwertung von innenstadtnahen, ehemals marginalen Wohnvierteln (ein Prozess von Reurbanisierung).",
+   "pool": [
+    "Akteure in Verdrängungsprozessen",
+    "Einwandererviertel und Chinatowns",
+    "Moderierte Stadtentwicklung in München",
+    "Rolle der Schwulenszene",
+    "Doppelter Invasions-Sukzessions-Zyklus"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp19_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Moderierte Stadtentwicklung in München“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp19_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Einwandererviertel und Chinatowns“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp19_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Akteure in Verdrängungsprozessen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp19_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Doppelter Invasions-Sukzessions-Zyklus“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gentrifizierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gentrifizierung&oldid=272610102",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gentrifizierung&action=history",
+    "revisionId": 272610102,
+    "revisionTimestamp": "2026-11-29T22:54:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Gentrifizierung“, Wikipedia (de), Version 272610102 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Gentrifizierung&oldid=272610102 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp20",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Gewaltenteilung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Erste Formen von Gewaltenteilung tauchen sehr früh in der Geschichte der Zivilisation auf. Das Kastenwesen übertrug die Führung der Gesellschaft den Priestern und Fürsten. In einigen islamischen Ländern kann das Amt des Qādīs als frühe Form der Abtrennung der Judikative von der Exekutive angesehen werden. Im europäischen Raum finden sich Ansätze zu einer Gewaltenteilung in der von Polybios, Cicero, Thomas von Aquin und James Harrington vertretenen Theorie der Mischverfassung. Aristoteles’ Schriften, sofern vorauszusetzen, präsentieren die Empfehlung zur Gewaltenteilung bereits als ausgebildet. Er geht allen genannten Autoren voran.\n\nText B: Eine weitere Brechung des Gewaltenteilungsprinzips ergibt sich durch die sehr starke Stellung des Bundesverfassungsgerichts. Dieses gehört eindeutig der Judikative an, kann aber Entscheidungen mit Gesetzeskraft erlassen, vgl. Art. 94 Abs. 2 GG. Damit greift ein Teil der Judikative in den Bereich der Legislative ein.\n\nText C: In der öffentlichen Wahrnehmung wird die Bedeutung einer unabhängigen Presse oft ebenso wichtig wie die Funktionen der Staatsorgane eingeschätzt, weshalb diese gelegentlich informell auch als Vierte Gewalt bezeichnet wird. Die Bezeichnung der Medien als „vierte Gewalt“ kann jedoch staatstheoretisch nicht wörtlich genommen werden, denn „Gewalten“ sind Staatsfunktionen. Die freien Medien sind nicht als solche aufzufassen. Sie unterliegen keiner staatlichen Kontrolle der Inhalte (Zensur), aber den wirtschaftlichen und politischen Interessen der Verleger bzw. Eigentümer. Die gesellschaftliche Bedeutung der Medien wird in den Artikeln Funktionen der Massenmedien und Propagandamodell näher erläutert.\n\nText D: Soziale Gewaltenteilung bedeutet, dass allen Bürgern ermöglicht wird, politische Positionen im Staat zu erreichen. Die Auswahl dafür erfolgt allein anhand der Qualifikation der Person für ein Amt, also in fairer Konkurrenz mit Rechtsgleichen. Dies ermöglicht die Existenz einer offenen Gesellschaft, in der nicht eine einzelne Schicht die politischen Ämter bekleidet.",
+   "pool": [
+    "Situation in der EU",
+    "Geschichte",
+    "Gewaltenverschränkung des Grundgesetzes",
+    "„Vierte Gewalt“",
+    "Soziale Ebene"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp20_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschichte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp20_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gewaltenverschränkung des Grundgesetzes“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp20_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „„Vierte Gewalt““."
+    },
+    {
+     "id": "lesen_t4_zuord_wp20_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Soziale Ebene“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gewaltenteilung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&oldid=272738655",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&action=history",
+    "revisionId": 272738655,
+    "revisionTimestamp": "2026-12-03T21:22:20Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Gewaltenteilung“, Wikipedia (de), Version 272738655 vom 2026-12-03, https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&oldid=272738655 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  }
+ ]
+}

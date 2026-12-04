@@ -1,0 +1,1067 @@
+{
+ "format": "Goethe C1 Lesen Teil 2 – Wikipedia-Satzergänzung (Prototyp)",
+ "noticeDe": "Übungsbank aus echten, von Menschen geschriebenen Wikipedia-Texten (CC BY-SA 4.0). Automatisch zu Aufgaben verarbeitet. Kein Original-Prüfungsmaterial.",
+ "reviewStatus": "automatically assembled from human-written text; no machine-written German content; quality screening by script only",
+ "tasks": [
+  {
+   "id": "lesen_t2_satz_wp01",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität: Versicherungshypothese und Versicherungswert",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach der ökologischen Versicherungshypothese (Ecological Insurance Hypothesis) kann erwartet werden, dass eine Erhöhung der Artenzahl (und/oder der genetischen Variabilität innerhalb der Populationen einer Art) eine stabilisierende Wirkung auf verschiedene Prozessparameter ökologischer Systeme hat. Mit Erhöhung der Artenzahl steigt die Wahrscheinlichkeit, dass mehrere Arten vorkommen, die eine sehr ähnliche ökologische Funktion ausüben können (funktionale Redundanz), sich jedoch in ihren Umwelttoleranzen unterscheiden. [1] Eine hohe Artenzahl ist auch eine Bedingung dafür, dass in einem Ökosystem eine große Anzahl verschiedener ökologischer Funktionen übernommen werden kann (funktionale Diversität). Verändern sich die Umweltbedingungen, so kann eine zuvor wenig bedeutsame Funktion relevant werden. Wird beispielsweise ein zuvor extern reichlich mit reaktiven Stickstoffverbindungen versorgtes Ökosystem von der Stickstoffquelle abgeschnitten, steigt die Bedeutung Stickstoff-fixierender Organismen. In einem artenreichen Ökosystem ist die Wahrscheinlichkeit höher, dass bereits Arten vorhanden sind, die diese Funktion ausüben können. [2] Wenn durch biologische Vielfalt – entsprechend der ökologischen Versicherungshypothese oder ähnlichen Mechanismen – eine Stabilisierung von Prozessen und Zuständen ökologischer Systeme erfolgt, kann der Biodiversität ein Versicherungswert zugeordnet werden. [3] Durch eine hohe Biodiversität werden also Ökosystemdienstleistungen der Tendenz nach zuverlässiger nutzbar. Umweltökonomisch betrachtet ist der Versicherungswert ein Optionswert angesichts einer ungewissen Zukunft, da das Ausmaß künftiger Störungen, die eine Stabilisierung erfordern, nicht bekannt ist.",
+   "pool": [
+    "Es konnte etwa bei Wirbeltierarten gezeigt werden, dass die genetische Vielfalt von bedrohten Arten tatsächlich niedriger ist als diejenige von ungefährdeten und dass sie im Zuge der dramatischen Bestandsrückgänge der vergangenen Jahrzehnte aktuell weiter abfällt.",
+    "Diese Abstufungen beschreiben Diversitätsmuster in Abhängigkeit von den beobachteten Flächen in verschiedenen Maßstäben: punktuell, lokal und regional.",
+    "Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.",
+    "Dies ist zumindest immer dann der Fall, wenn von den Prozessen und Zuständen Ökosystemdienstleistungen abhängen.",
+    "Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp01_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp01_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp01_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist zumindest immer dann der Fall, wenn von den Prozessen und Zuständen Ökosystemdienstleistungen abhängen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biodiversität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&action=history",
+    "revisionId": 270842972,
+    "revisionTimestamp": "2026-09-28T06:24:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Biodiversität“, Wikipedia (de), Version 270842972 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp02",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Bürgerbeteiligung: Geregelte Bürgerbeteiligung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die wesentliche Eigenschaft der formellen Bürgerbeteiligung besteht darin, dass sie gesetzlich vorgeschrieben ist und nicht einer Ermessensentscheidung der Verwaltung unterliegt. Die entsprechenden Behörden sind zu ihrer Durchführung verpflichtet. Das bedeutet jedoch nicht zwangsläufig, dass auch die Ergebnisse der Beteiligung verbindlich sind. [1] Konkret muss die Verwaltung hierzu den Bebauungsplan öffentlich auslegen und interessierten Personen die Möglichkeit geben, Einwendungen gegen diesen vorzubringen. [2] Am Ende dieser gesetzlichen Beteiligung kann also ein unveränderter Bebauungsplanentwurf stehen, der dann in die politische Beschlussfassung geht. Die formelle Bürgerbeteiligung ist ganz generell am häufigsten im Bau- und Planungsrecht anzutreffen. In Deutschland werden die mit Abstand meisten formellen Beteiligungsverfahren in der Bauleitplanung, dem wichtigsten kommunalen Planungswerkzeug, durchgeführt. Doch auch bei Raumordnungsverfahren, der Landes- und Regionalplanung, bei der Umweltverträglichkeitsprüfung und in verschiedenen gesetzlichen Genehmigungsverfahren ist formelle Bürgerbeteiligung ein fester Bestandteil. In Österreich findet sich ein Großteil der formellen Bürgerbeteiligung ebenfalls in vergleichbaren Rechtsnormen. [3] Zudem sind bei Bundesbeschlüssen formelle Vernehmlassungen, in denen sich jedermann äußern kann, mit wenigen Ausnahmen vorgeschrieben. Diese Verfahren verhindern in der Schweiz die Ausarbeitung von Beschlussentwürfen, die aufgrund der starken Stellung der Kantone und der vorhandenen direkten Demokratie in einer Abstimmung keine Akzeptanz finden würden.",
+   "pool": [
+    "Hierzu gehört auch die Frage, inwieweit sich Methoden der Bürgerbeteiligung mit Instrumenten der Direkten Demokratie verbinden lassen.",
+    "Sie ist jedoch nicht verpflichtet die eingegangenen Hinweise auch zu übernehmen, sie muss diese lediglich prüfen und abwägen.",
+    "So schreibt beispielsweise in Deutschland das Baugesetzbuch bei der Erarbeitung eines Bebauungsplans eine Bürgerbeteiligung vor.",
+    "Auch in der gängigen Politikwissenschaft gibt es unterschiedliche Theoriemodelle zur Klärung und Abgrenzung von Bürgerbeteiligung.",
+    "Auch in der Schweiz sind Mitwirkungsverfahren im Bau- und Planungsrecht weit verbreitet."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp02_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So schreibt beispielsweise in Deutschland das Baugesetzbuch bei der Erarbeitung eines Bebauungsplans eine Bürgerbeteiligung vor.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp02_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist jedoch nicht verpflichtet die eingegangenen Hinweise auch zu übernehmen, sie muss diese lediglich prüfen und abwägen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp02_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch in der Schweiz sind Mitwirkungsverfahren im Bau- und Planungsrecht weit verbreitet.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bürgerbeteiligung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&oldid=272473626",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&action=history",
+    "revisionId": 272473626,
+    "revisionTimestamp": "2026-11-25T19:17:21Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Bürgerbeteiligung“, Wikipedia (de), Version 272473626 vom 2026-11-25, https://de.wikipedia.org/w/index.php?title=Bürgerbeteiligung&oldid=272473626 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp03",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Denkmalschutz: Interessenkonflikte",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach Angaben der Vereinigung der Landesdenkmalpfleger gibt es in Deutschland rund eine Million Immobilien, die unter Denkmalschutz stehen. Die Denkmaleigenschaft belastet in der Regel die Denkmaleigentümer, weil sie aufgrund des entsprechenden Denkmalschutzgesetzes zum Erhalt ihres Denkmals verpflichtet sind. Das kann eine erhebliche finanzielle Belastung darstellen und Eigentümer in ihrem Eigentumsrecht beschränken. [1] Die Sonderbelastung des Denkmaleigentümers beruht auf Art. 14 Abs. 2 Satz 2 Grundgesetz, der Sozialbindung des Eigentums. Häufig kollidiert der Denkmalschutz aber auch mit den Interessen einer wirtschaftlichen Nutzung, insbesondere auch unter dem Gesichtspunkt der Heizkosten. [2] Dafür ist die Sanierung oft wesentlich günstiger, da viele Regelungen zum Beispiel zu erreichenden Energiestandards nicht eingehalten werden müssen: So muss ein Denkmal kein Niedrigenergiehaus werden. Denkmalschutz kann auch mit allen anderen gesellschaftlichen und privaten Interessen in Konflikt geraten. So wurde zum Beispiel der Lehrter Stadtbahnhof zugunsten des Neubaus des Berliner Hauptbahnhofs abgerissen. Andernorts gelten unter Denkmalschutz gestellte Kopfsteinpflasterstraßen als Ärgernis oder Hürde für Radfahrer sowie Rollstuhlfahrer. [3] Als ein „Öffentliches Interesse“ ist es in einer entsprechenden Entscheidung (denkmalpflegerischen Genehmigung, Baugenehmigung, Planfeststellung) mit den anderen Interessen abzuwägen. Auf die Zumutbarkeit der Entscheidung für den Eigentümer ist auch in diesem Fall zu achten. Nicht immer gelingt eine befriedigende Konfliktlösung. So kommt es bisweilen zu grotesken Kompromissen wie etwa dem Straßendurchbruch an der Oberburg in Gondorf zugunsten einer Bundesstraße (siehe Abbildung).",
+   "pool": [
+    "Diese Kulturgüter werden als Bien de Interés Cultural bezeichnet.",
+    "Ferner ist hier eine Quelle für zusätzlichen Straßenverkehrslärm.",
+    "Dies ist aber nur im Rahmen des Zumutbaren rechtlich zulässig.",
+    "So sind unter Denkmalschutz stehende Wohnhäuser im Unterhalt wesentlich teurer, was oft dazu führt, dass überhaupt keine Erhaltungsmaßnahmen mehr durchgeführt werden, um darauf zu warten, bis zum Beispiel Holzwürmer das „Problem der alten Fenster“ lösen.",
+    "Diese ist in der Regel bei den kreisfreien Städten sowie Landkreisen angesiedelt (Ausnahme: Nordrhein-Westfalen, dort ist es die Gemeinde)."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp03_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist aber nur im Rahmen des Zumutbaren rechtlich zulässig.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp03_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So sind unter Denkmalschutz stehende Wohnhäuser im Unterhalt wesentlich teurer, was oft dazu führt, dass überhaupt keine Erhaltungsmaßnahmen mehr durchgeführt werden, um darauf zu warten, bis zum Beispiel Holzwürmer das „Problem der alten Fenster“ lösen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp03_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ferner ist hier eine Quelle für zusätzlichen Straßenverkehrslärm.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Denkmalschutz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&action=history",
+    "revisionId": 271963766,
+    "revisionTimestamp": "2026-11-07T16:15:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Denkmalschutz“, Wikipedia (de), Version 271963766 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp04",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Digitalisierung: Digitalisierungsprozess",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Technisch wird die Umwandlung als Teil der Signaltheorie und Digitaltechnik behandelt. Dabei wird eine Information von einem Analogsignal in ein digitales Signal umgewandelt, das nur aus diskreten, also nicht kontinuierlichen, Werten besteht. [1] Die moderne Digitaltechnik verarbeitet in der Regel ausschließlich binäre Signale. [2] Elektronisch geschieht dies durch einen Analog-Digital-Umsetzer (ADU). Dieser misst das analoge Eingangssignal in festgelegten Intervallen – seien es Zeitintervalle bei linearen Aufzeichnungen wie in der Messtechnik (digitale Messtechnik) oder der Abstand der Fotozellen beim Scannen (Abtastrate) – und codiert diese Werte mit einer bestimmten Genauigkeit (Quantisierung). Je nachdem, um welches analoge Ausgangsmaterial es sich handelt und welchen Zweck die Digitalisierung hat, werden verschiedene Verfahren eingesetzt. Der Sensor misst die physikalische Größe und gibt sie in Form einer – noch analogen – elektrischen Spannung oder einem elektrischen Strom wieder. [3] Dieser Vorgang kann einmalig oder in regelmäßigen zeitlichen Abständen erfolgen. Von hier an sind die Messgrößen digitalisiert und können von einem computerbasierten System (für gewöhnlich ein PC) weiterverarbeitet oder gespeichert werden, zum Beispiel auch auf Datenspeichern hinterlegt werden.",
+   "pool": [
+    "Es entsteht eine digitale Information, deren Maßeinheit das Bit (0 oder 1) ist.",
+    "Hierbei handelt es sich meistens um die digitale Erfassung archäologischer Objekte in Schrift und Bild.",
+    "Dabei wird nur zwischen zwei Signalzuständen unterschieden („0“ oder „1“ beziehungsweise die „low“ oder „high“).",
+    "Dieser Messwert wird anschließend mit einem ADU in einen digitalen Wert, in Form eines (meist elektrischen) Digitalsignals, umgesetzt.",
+    "Es zeigt sich beispielsweise, dass das Lernen unterstützt durch Computer, Internet und digitale Lernspiele Vorteile bringt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp04_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es entsteht eine digitale Information, deren Maßeinheit das Bit (0 oder 1) ist.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp04_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird nur zwischen zwei Signalzuständen unterschieden („0“ oder „1“ beziehungsweise die „low“ oder „high“).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp04_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieser Messwert wird anschließend mit einem ADU in einen digitalen Wert, in Form eines (meist elektrischen) Digitalsignals, umgesetzt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Digitalisierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&action=history",
+    "revisionId": 271818935,
+    "revisionTimestamp": "2026-11-02T00:07:47Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Digitalisierung“, Wikipedia (de), Version 271818935 vom 2026-11-02, https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp05",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Inflation: Wirtschaftliche Aspekte",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Aus Sicht des Monetarismus entsteht die Inflation dadurch, dass die Zunahme der Geldmenge das Wirtschaftswachstum übersteigt. Bei gegebenem Wirtschaftswachstum muss die Geldmenge durch die Geldpolitik der Zentralbank so reduziert werden, dass sie sich unterhalb des Wirtschaftswachstums bewegt. Das kann durch eine restriktive Geldpolitik wie etwa Erhöhung der Mindestreserven oder des Leitzinses erreicht werden. Längere Zeit andauernde Inflation führt zur Flucht in die Sachwerte. Die Bezieher fester Einkommen (Arbeitnehmer, Pensionäre) sind bei einer Inflation ebenso benachteiligt wie Sparer und sonstige Gläubiger von Nominalwerten. [1] Kapitalertrag übersteigt. Dann besteht ein negativer Realzins und eine negative Realrendite. Schuldner haben dagegen Vorteile, weil der Realwert ihrer Verbindlichkeiten abnimmt. Langfristig kann die Inflation die soziale Sicherheit und den Wohlstand gefährden. [2] Bei konstantem Konsum erhöhen sich durch Preissteigerungen bei Inflation die Konsum- und Investitionsausgaben, so dass Wirtschaftssubjekte bei gegebenem Einkommen an eine Konsum- und Investitionsgrenze stoßen, die sie zum Sparen durch Senkung ihrer Güternachfrage zwingt. [3] Die geringere Güternachfrage bewirkt bei konstantem Güterangebot wiederum einen Rückgang der Inflation.",
+   "pool": [
+    "Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw.",
+    "Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.",
+    "So müssen Preisschilder und Verträge neu gedruckt, oder ganze Preiskalkulationen neu berechnet werden, was Ressourcen bindet.",
+    "Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.",
+    "Dies signalisiert den Käufern und Verkäufern, dass sie als Reaktion auf die neuen Preise Ressourcen neu zuteilen sollten."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp05_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp05_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp05_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Inflation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&action=history",
+    "revisionId": 271861334,
+    "revisionTimestamp": "2026-11-03T16:26:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Inflation“, Wikipedia (de), Version 271861334 vom 2026-11-03, https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp06",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Klimawandel: Paläozoikum (Erdaltertum)",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Vor 541 Millionen Jahren begann mit dem Phanerozoikum das jüngste Äon der Erdgeschichte. Zugleich markiert dieser Zeitpunkt den Beginn des Paläozoikums mit dem geologischen System des Kambriums. [1] Unter klimatischen Aspekten war das Kambrium eine Periode mit zum Teil extrem erhöhtem Vulkanismus, mit globalen Temperaturwerten um 20 °C oder zum Teil darüber und einer atmosphärischen CO2-Konzentration über 5.000 ppm (bei gleichzeitig verminderter Strahlungsleistung der Sonne um etwa 5 Prozent). [2] Daraus resultierten signifikante Störungen des Kohlenstoffkreislaufs, verbunden mit mehreren biologischen Krisen beziehungsweise Massensterben. Das im Kambrium herrschende Warmklima setzte sich im anschließenden Ordovizium (485,4 bis 443,4 mya) zunächst fort. Vor etwa 460 Millionen Jahren begann jedoch ein allmählicher, in das Ordovizische Eiszeitalter mündender Abkühlungsprozess. [3] Die dichter werdende Pflanzendecke entwickelte sich dabei zu einem elementaren Klimafaktor, da sie erheblich zur beschleunigten chemischen Verwitterung der Erdoberfläche und damit zu einer deutlichen Reduzierung der CO2-Konzentration beitrug. Während der letzten ordovizischen Stufe des Hirnantiums (445,2 bis 443,4 mya) kam es zu einer Intensivierung der Kaltzeitbedingungen mit einer raschen Ausdehnung von Meereisflächen und kontinentalen Eisschilden, wobei die Oberflächentemperatur äquatorialer Ozeane um 8 °C abnahm und die weltweiten Durchschnittstemperaturen auf etwa 11 bis 13 °C sanken. Parallel dazu geschah eines der folgenschwersten Massenaussterben der Erdgeschichte, mit einem geschätzten Artenschwund ozeanischer Lebensformen bis 85 Prozent, eventuell mitverursacht von länger andauernden ozeanischen anoxischen Ereignissen und einer Schwermetallbelastung der Meere.",
+   "pool": [
+    "Während der Kambrischen Explosion entstanden innerhalb von nur 5 bis 10 Millionen Jahren die damaligen Vertreter aller heute existierenden Tierstämme.",
+    "Es gilt als sehr wahrscheinlich, dass die 300 Millionen Jahre dauernde Paläoproterozoische Vereisung (auch Huronische Eiszeit genannt) die unmittelbare Folge aus Methanverknappung und Sauerstoffzunahme war.",
+    "Diese Entwicklung hing vor allem mit der Vegetationsausbreitung auf dem Festland zusammen, die wahrscheinlich in Form moosartiger Pflanzen und früher Pilzformen bereits ab dem Mittleren Kambrium erfolgte und sich im Ordovizium verstärkt fortsetzte.",
+    "Allerdings kann die Sonne auch jahrzehntelang eine verringerte Aktivität verzeichnen und gewissermaßen in einer „Stillstandsphase“ verharren.",
+    "Diese Umweltbedingungen beeinflussten die chemische Beschaffenheit der Ozeane, sodass die marinen Biotope durch Schwefeldioxid- und Kohlenstoffdioxid-Eintrag, Sauerstoffverknappung (Hypoxie) sowie durch die bakterielle Erzeugung und Freisetzung von Schwefelwasserstoff häufig an ihre Grenzen gelangten."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp06_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während der Kambrischen Explosion entstanden innerhalb von nur 5 bis 10 Millionen Jahren die damaligen Vertreter aller heute existierenden Tierstämme.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp06_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Umweltbedingungen beeinflussten die chemische Beschaffenheit der Ozeane, sodass die marinen Biotope durch Schwefeldioxid- und Kohlenstoffdioxid-Eintrag, Sauerstoffverknappung (Hypoxie) sowie durch die bakterielle Erzeugung und Freisetzung von Schwefelwasserstoff häufig an ihre Grenzen gelangten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp06_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Entwicklung hing vor allem mit der Vegetationsausbreitung auf dem Festland zusammen, die wahrscheinlich in Form moosartiger Pflanzen und früher Pilzformen bereits ab dem Mittleren Kambrium erfolgte und sich im Ordovizium verstärkt fortsetzte.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Klimawandel",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&action=history",
+    "revisionId": 272288193,
+    "revisionTimestamp": "2026-11-19T08:57:44Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Klimawandel“, Wikipedia (de), Version 272288193 vom 2026-11-19, https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp07",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Klimawandel: Plattentektonik",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Charakteristisch für Groß- und Superkontinente sind ein ausgeprägtes Kontinentalklima mit einer Jahres-Temperaturamplitude bis 50 °C, großflächige Trocken- und Wüstengebiete im Landesinneren sowie eine relativ geringe Artenvielfalt im Faunenbereich. Auf dem Höhepunkt ihrer Ausdehnung erstreckte sich Pangaea von der Nordpolarregion bis in die Antarktis und besaß einschließlich aller Schelfmeere eine Fläche von 138 Millionen km², wovon 73 Millionen km² auf das südkontinentale Gondwana entfielen. Der lange Zeit die südliche Hemisphäre dominierende Großkontinent Gondwana entstand bereits vor etwa 600 Millionen Jahren und umfasste die Kerngebiete (Kratone) von Südamerika, Afrika, Antarktika, Australien, Arabien, Madagaskar, Neuguinea und Indien. Im Laufe seiner geologischen Geschichte wurden weite Gebiete Gondwanas mehrmals von Gletschern und Eisschilden bedeckt, zuerst während des Ordovizischen Eiszeitalters (auch Hirnantische Eiszeit oder Anden-Sahara-Eiszeit). [1] Während des Permokarbonen Eiszeitalters (Karoo-Eiszeit) wurde Gondwana erneut zum Zentrum umfangreicher Vereisungen. [2] In einer zweiten Vereisungsphase im Pennsylvanium vor 318 bis 299 Millionen Jahren verlagerten sich die Eisschilde auf die Kratone von Indien und Australien, ehe während des Dwyka-Glazials (bis vor 280 Millionen Jahren) das südliche Afrika abermals vergletscherte. Die Permokarbone Eiszeit war das zweitlängste Eiszeitalter der Erdgeschichte. [3] Die über Jahrmillionen kaum veränderte Position Gondwanas im Umkreis der Antarktis trug wesentlich zur Entstehung der beiden paläozoischen Glazialperioden bei, da polarnahes Festland aufgrund der relativ hohen Albedo schneller und effektiver vereist als offene Meereszonen und dieser Prozess durch die Eis-Albedo-Rückkopplung an Eigendynamik gewinnt.",
+   "pool": [
+    "So konnte der Großzyklus mit 405.000 Jahren nach neuen Analysen bis in die Obertrias vor rund 215 Millionen Jahren zurückverfolgt und chronologisch eingeordnet werden.",
+    "Es begann vor rund 460 Millionen Jahren im Oberen Ordovizium, erreichte seinen Höhepunkt auf der letzten ordovizischen Stufe des Hirnantiums und endete im Unteren Silur vor 430 Millionen Jahren.",
+    "Es umfasste einen großen Teil des Karbons und endete im Verlauf des Perms vor etwa 265 Millionen Jahren.",
+    "Auch während einer erdgeschichtlich ereignisarmen Periode war das Klima nie wirklich stabil und auch abseits der großen Umweltkrisen deutlichen Schwankungen über Zeiträume von mehreren 10.000 oder 100.000 Jahren unterworfen.",
+    "Dies betraf vor 359 bis 318 Millionen Jahren das heutige südliche Afrika sowie große Teile Südamerikas."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp07_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es begann vor rund 460 Millionen Jahren im Oberen Ordovizium, erreichte seinen Höhepunkt auf der letzten ordovizischen Stufe des Hirnantiums und endete im Unteren Silur vor 430 Millionen Jahren.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp07_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies betraf vor 359 bis 318 Millionen Jahren das heutige südliche Afrika sowie große Teile Südamerikas.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp07_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es umfasste einen großen Teil des Karbons und endete im Verlauf des Perms vor etwa 265 Millionen Jahren.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Klimawandel",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&action=history",
+    "revisionId": 272288193,
+    "revisionTimestamp": "2026-11-19T08:57:44Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Klimawandel“, Wikipedia (de), Version 272288193 vom 2026-11-19, https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp08",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Kreislaufwirtschaft: Kritik",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "In der wissenschaftlichen Diskussion wird häufig angenommen, dass die Umsetzung von Kreislaufstrategien zu wirtschaftlichen Vorteilen für Unternehmen führt. Es besteht ein starker Fokus auf Geschäftsmodelle, die Nachhaltigkeit und Profitabilität vereinen sollen. [1] Nicht alle Kreislaufstrategien sind wirtschaftlich rentabel, und es können Trade-offs zwischen ökonomischen, ökologischen und sozialen Zielen auftreten. Die Kreislaufwirtschaft wird häufig im Kontext neoliberaler und ökologisch modernisierender Ideologien diskutiert. [2] Kritiker argumentieren, dass diese Sichtweise die Grenzen des Wachstums ignoriert und notwendige tiefgreifende Veränderungen im Konsumverhalten und in der Ressourcenpolitik verhindert. Ein weiterer Kritikpunkt ist, dass die Kreislaufwirtschaft alleine nicht zur Lösung der Umweltprobleme ausreicht, wenn weiterhin ein hoher Konsum und Wirtschaftswachstum angestrebt werden. [3] Intuitiv erscheint die Kreislaufwirtschaft nachhaltiger als die Linearwirtschaft. Die Minimierung der Ressourceneinbringung in das System und des Ressourcenverlusts durch Abfall und Energieverluste schonen Rohstofflagerstätten und reduzieren Umweltverschmutzung. Diese Betrachtung wird jedoch Schwachstellen des Konzepts Kreislaufwirtschaft nicht gerecht. So werden beispielsweise soziale Aspekte in vielen Quellen eher nachrangig behandelt, und es gibt Fälle, in denen andere Strategien, wie die Beschaffung energieeffizienterer Technik, vorteilhafter für die Umwelt sind. In einer Untersuchung konnten Forscher aus Cambridge und Delft darlegen, dass es deshalb neben Autoren, die die Kreislaufwirtschaft für eine Voraussetzung für ein nachhaltiges Wirtschaftssystem sehen, auch Wissenschaftler gibt, die die kreislaufwirtschaftliche Überlegungen als eine von vielen Strategien sehen oder das Konzept sogar als nachteilig beschreiben.",
+   "pool": [
+    "Dadurch wird der Hersteller zum Eigentümer der Produkte und ist für deren gesamte Lebensdauer verantwortlich.",
+    "Dies schafft Anreize für langlebiges Design und effiziente Nutzung von Ressourcen.",
+    "Es bedarf zur Erreichung der Ziele der Nachhaltigkeit eines grundlegenden Wandels im Verbraucherverhalten und der Ressourcenpolitik.",
+    "Allerdings wird kritisiert, dass diese Annahmen mögliche Zielkonflikte übersehen und die Komplexität der Umsetzung unterschätzen.",
+    "Sie setzt auf marktorientierte Lösungen und technologische Innovationen, um Umweltprobleme zu lösen, ohne das Wirtschaftswachstum zu beeinträchtigen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp08_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Allerdings wird kritisiert, dass diese Annahmen mögliche Zielkonflikte übersehen und die Komplexität der Umsetzung unterschätzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp08_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie setzt auf marktorientierte Lösungen und technologische Innovationen, um Umweltprobleme zu lösen, ohne das Wirtschaftswachstum zu beeinträchtigen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp08_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es bedarf zur Erreichung der Ziele der Nachhaltigkeit eines grundlegenden Wandels im Verbraucherverhalten und der Ressourcenpolitik.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Kreislaufwirtschaft",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Kreislaufwirtschaft&oldid=271571541",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Kreislaufwirtschaft&action=history",
+    "revisionId": 271571541,
+    "revisionTimestamp": "2026-10-24T07:01:23Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Kreislaufwirtschaft“, Wikipedia (de), Version 271571541 vom 2026-10-24, https://de.wikipedia.org/w/index.php?title=Kreislaufwirtschaft&oldid=271571541 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp09",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Luftverschmutzung: Medizinische Erkenntnisse",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Schadstoffe in der Luft können je nach Art des Stoffes und der vorherrschenden Konzentration(en) die menschliche Gesundheit beeinträchtigen (hauptsächlich Erkrankungen der Atemwege und des Kreislaufsystems) oder im schlimmsten Fall zum Tode führen. Wegen Luftverschmutzung sterben laut WHO jährlich etwa acht Millionen Menschen. Global ist die Nutzung fossiler Energieträger mit einem Anteil von ca. 65 % die Hauptursache für vorzeitige Todesfälle durch Luftverschmutzung. 133 von 100.000 Einwohnern sterben jedes Jahr vorzeitig an deren Folgen von Luftverschmutzung. [1] Weltweit sterben mehr Menschen an den Folgen der Luftverschmutzung (8,8 Millionen pro Jahr) als am Rauchen (7,2 Millionen pro Jahr). Luftverschmutzung kann Auswirkungen auf nahezu alle Organe, Systeme und Funktionen des menschlichen Körpers haben (u. a. auf Lunge, Herz, Gehirn, Blutkreislauf, Verdauungssystem und Fortpflanzung) und eine Vielzahl akuter wie chronischer Krankheiten verursachen. [2] Sie trägt zu Herzkrankheiten und Herzinfarkt bei, zu Schlaganfall, Krebs, Asthma, COPD, Diabetes mellitus, Allergien, Ekzemen und der Hautalterung. [3] Sogar ein deutlicher Zusammenhang mit der Gefährlichkeit der COVID-19-Erkrankung wurde gefunden. Viele dieser Zusammenhänge konnten bislang nur als sogenannte Korrelationen beschrieben werden, da in der Umweltmedizin Studiendesigns, die eine Kausation aufzeigen, schwer bis unmöglich zu gestalten sind. Notwendig dafür wäre eine sogenannte randomisierte-kontrollierte Studie. Wissenschaftler des BIPS in Bremen konnten durch ein spezielles Studiendesign zumindest für einige Gesundheitsprobleme (Diabetes, Bluthochdruck) einen kausalen Zusammenhang aufzeigen.",
+   "pool": [
+    "Allerdings müsse im Einzelfall etwa durch ein medizinisches Gutachten nachgewiesen werden, dass gesundheitliche Probleme durch die Luftverschmutzung ausgelöst worden seien.",
+    "Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).",
+    "Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt.",
+    "Es gibt verschiedene Methoden, um zu beschreiben, wie schwer die Auswirkungen sind, die eine Umweltverschmutzung auf die Menschheit hat.",
+    "Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp09_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp09_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp09_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Luftverschmutzung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&oldid=271942362",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&action=history",
+    "revisionId": 271942362,
+    "revisionTimestamp": "2026-11-06T19:55:27Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Luftverschmutzung“, Wikipedia (de), Version 271942362 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&oldid=271942362 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp10",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Mediation: Phasen der Mediation",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Im Laufe der Jahrzehnte haben sich verschiedene Phasenmodelle der Mediation entwickelt. Obwohl die Phasen von Modell zu Modell verschieden ausdifferenziert sind, finden sich bei den meisten Modellen irgendwo die folgenden fünf Phasen als Handlungsstrategie wieder: Zunächst wird geprüft, ob der Konflikt für eine Mediation geeignet ist und festgelegt, welche Parteien und sonstige Beteiligten mit welchen neutralen Personen nach welcher Mediationsordnung die Mediation durchführen werden. Sodann werden die Parteien über das Mediationsverfahren, die Rolle und Haltung des Mediators informiert. [1] Zu Beginn der zweiten Phase stellen die Parteien ihre Streitpunkte und Anliegen im Zusammenhang dar, sodass die Themen und Konfliktfelder gesammelt und für die weitere Bearbeitung strukturiert werden können. In der dritten Phase beginnt die eigentliche Problembearbeitung mit der Entscheidung über das erste zu behandelnde Thema. [2] Informationen, Daten und Wahrnehmungen werden ausgetauscht, bevor auf die unterschiedlichen und gemeinsamen Wünsche, Bedürfnisse und Interessen der Parteien vertieft eingegangen und damit der Konflikt umfassend erhellt werden kann. Wichtig ist in dieser Phase vor allem der Übergang von Positionen zu dahinter liegenden Interessen. [3] Dabei kommen neben den Positionen der Konfliktparteien deren Hintergründe, Ziele, Interessen und – je nach Ausrichtung und Ausbildung des Mediators – Emotionen, Identitätsaspekte (Rollen, Selbstbild) und Erkenntnisse über tiefere Ursachen des Konflikts zum Vorschein.",
+   "pool": [
+    "Hier sollte der fachlich kompetenteste Mediator eingesetzt werden.",
+    "Danach erhalten die Beteiligten Gelegenheit, ihre Sicht des jeweiligen Aspekts des Konflikts zu jedem Themenpunkt umfassend darzustellen.",
+    "Außerdem werden üblicherweise Maßstäbe für eine aus Sicht der Beteiligten gerechte bzw. sinnvolle Lösung entwickelt.",
+    "Dabei hat der Mediator nach Ed Watzke zu vermitteln, ohne über Plausibilität oder Berechtigung der verschiedenen Perspektiven zu urteilen.",
+    "Es wird eine Mediationsvereinbarung abgeschlossen und das weitere Vorgehen miteinander abgestimmt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp10_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird eine Mediationsvereinbarung abgeschlossen und das weitere Vorgehen miteinander abgestimmt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp10_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Danach erhalten die Beteiligten Gelegenheit, ihre Sicht des jeweiligen Aspekts des Konflikts zu jedem Themenpunkt umfassend darzustellen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp10_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem werden üblicherweise Maßstäbe für eine aus Sicht der Beteiligten gerechte bzw. sinnvolle Lösung entwickelt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Mediation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Mediation&oldid=267711017",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Mediation&action=history",
+    "revisionId": 267711017,
+    "revisionTimestamp": "2026-06-05T17:00:31Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Mediation“, Wikipedia (de), Version 267711017 vom 2026-06-05, https://de.wikipedia.org/w/index.php?title=Mediation&oldid=267711017 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp11",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Mediation: Mediation und Anwaltstätigkeit",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Für Rechtsanwälte, die als Mediatoren tätig sind, verweist § 7a der Berufsordnung der Rechtsanwälte (BORA) auf § 5 Abs. 1 MediationsG. Demnach müssen anwaltliche und nicht-anwaltliche Mediatoren eine geeignete Ausbildung und eine regelmäßige Fortbildung absolvieren. Unabhängig von der Berechtigung zum Führen einer entsprechenden Bezeichnung ist die Mediation jedoch auch als Teilbereich der anwaltlichen Tätigkeit anerkannt. Der zunehmenden Bedeutung der Mediation im Anwaltsberuf entspricht deren explizite Aufnahme in die Berufsordnung, deren § 18 nunmehr lautet: Wird der Rechtsanwalt als Vermittler, Schlichter oder Mediator tätig, so unterliegt er den Regeln des Berufsrechts. [1] Das Vorbefassungsverbot (§ 3 Abs. 2 Mediationsgesetz) verbietet es, dass ein Rechtsanwalt in einem Fall mediiert, mit dem er zuvor als Anwalt befasst war. [2] Schwieriger ist die Antwort darauf, ob ein Rechtsanwalt als Mediator tätig werden darf, wenn er eine der an der Mediation beteiligten Parteien zuvor in anderer Sache anwaltlich vertreten hat. Das berufsrechtliche Problem der Vertretung widerstreitender Interessen stellt sich hier nicht; gleichwohl dürfte die Allparteilichkeit des Mediators auch in diesem Fall in Frage gestellt sein. Die Verletzung der Neutralitätspflicht zieht jedoch keine berufsrechtlichen Konsequenzen nach sich. [3] Umgekehrt liegt eine Pflichtverletzung nicht vor, wenn der Rechtsanwalt auf seine frühere Tätigkeit vor Abschluss des Mediationsvertrages hinweist.",
+   "pool": [
+    "Ebenso ist das Verfahren mit der Tätigkeit einer Einigungsstelle nicht vergleichbar.",
+    "Damit ist klargestellt, dass der Rechtsanwalt auch als Mediator der anwaltlichen Verschwiegenheitspflicht unterliegt.",
+    "Sie ist lediglich die Verletzung einer vertraglichen Pflicht des Mediationsvertrages, für welche der Anwalt schadensersatzpflichtig sein kann.",
+    "Ebenso ist eine anwaltliche Tätigkeit nach der Mediation unter dem Gesichtspunkt der Verschwiegenheitspflicht und des Verbots der Wahrnehmung widerstreitender Interessen ausgeschlossen, es sei denn, der Anwalt wird im gemeinsamen Interesse und Auftrag aller an der Mediation beteiligten Parteien tätig.",
+    "Dabei steht die Person im Vordergrund, nicht das mehr oder weniger informelle Verfahren, das damals kaum dokumentiert wurde und daher nur selten überliefert ist."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp11_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit ist klargestellt, dass der Rechtsanwalt auch als Mediator der anwaltlichen Verschwiegenheitspflicht unterliegt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp11_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso ist eine anwaltliche Tätigkeit nach der Mediation unter dem Gesichtspunkt der Verschwiegenheitspflicht und des Verbots der Wahrnehmung widerstreitender Interessen ausgeschlossen, es sei denn, der Anwalt wird im gemeinsamen Interesse und Auftrag aller an der Mediation beteiligten Parteien tätig.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp11_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist lediglich die Verletzung einer vertraglichen Pflicht des Mediationsvertrages, für welche der Anwalt schadensersatzpflichtig sein kann.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Mediation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Mediation&oldid=267711017",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Mediation&action=history",
+    "revisionId": 267711017,
+    "revisionTimestamp": "2026-06-05T17:00:31Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Mediation“, Wikipedia (de), Version 267711017 vom 2026-06-05, https://de.wikipedia.org/w/index.php?title=Mediation&oldid=267711017 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp12",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Motivation: Definition",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Bezeichnung Motivation ist auf das lateinische Verb movere (bewegen, antreiben) zurückzuführen. Motivation wird allgemein definiert als das, was erklärt, warum Menschen oder Tiere zu einem bestimmten Zeitpunkt ein bestimmtes Verhalten einleiten, fortsetzen oder beenden. In der Motivationspsychologie versteht man unter Motivation die aktivierende „Ausrichtung des momentanen Lebensvollzugs auf einen positiv bewerteten Zielzustand“. Motivationszustände treten in verschiedenen Stärkegraden auf. Je höher der Grad, desto wahrscheinlicher ist es, dass der Zustand einen Einfluss auf das Verhalten nimmt. [1] Ein Problem bei der Definition von Motivation über innere Kräfte besteht darin, dass es sehr schwierig ist, diese zu messen, weshalb empirisch orientierte Theoretiker oft Definitionen bevorzugen, die stärker mit beobachtbarem Verhalten verbunden sind. Ein Ansatz besteht darin, Motivation im Hinblick auf die Flexibilität des Verhaltens des Tieres zu definieren. [2] Ratten zum Beispiel können lernen, komplizierte Labyrinthe zu durchqueren, um ihren Hunger zu stillen. Das Fressverhalten von Fliegen hingegen ist nicht flexibel in diesem Sinne. Aus dieser Sicht ist es berechtigt, Ratten Motivationszustände zuzuschreiben, Fliegen jedoch nicht. [3] Eine völlig gelähmte Person könnte zum Beispiel immer noch eine Motivation haben, obwohl sie nicht in der Lage ist, ein Verhalten auszuführen. Das bedeutet, dass Flexibilität zwar ein hinreichendes, aber kein notwendiges Merkmal von Motivation sein kann. Einige Definitionen betonen die Kontinuität zwischen menschlicher und tierischer Motivation, während andere eine klare Unterscheidung zwischen den beiden treffen. Letzteres rührt oft von der Auffassung, dass menschliche Akteure aus Gründen handeln und sich auf die von ihnen gebildeten Absichten festlegen, während Tiere einfach nur ihrer stärksten Begierde folgen. Kausalistische Definitionen betonen den kausalen Zusammenhang zwischen der Motivation und dem daraus resultierenden Verhalten. Nicht-kausalistische Definitionen hingegen gehen davon aus, dass die Motivation das Verhalten auf eine nicht-kausale Weise erklärt.",
+   "pool": [
+    "Diese Definition entstammt der Selbstbestimmungstheorie nach Deci und Ryan, der zufolge intrinsische Motivation auf Kompetenz und Selbstbestimmung basiert, wobei Deci und Ryan intrinsische Motivation in verschiedenen Phasen unterschiedlich verwendeten.",
+    "Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.",
+    "Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.",
+    "Beispielsweise möchte der Musiker Geld verdienen, der Verkäufer sieht seine derzeitige Tätigkeit (bzw. die Umsatzsteigerung) als Zwischenschritt auf der Karriereleiter in die Geschäftsführung und der Autor hofft darauf, einen Bestseller zu schreiben oder berühmt zu werden.",
+    "Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp12_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp12_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp12_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Motivation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+    "revisionId": 269456652,
+    "revisionTimestamp": "2026-08-07T18:51:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp13",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Motivation: Stärke des Begehrens und Handlung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Einige Theoretiker, oft solche aus einer humeanischen Tradition, bestreiten, dass andere Zustände als Begierden motivieren können. Wenn eine solche Ansicht mit der Idee kombiniert wird, dass Begierden in Graden auftreten, kann dies zu der These führen, dass man immer seiner stärksten Begierde folgt. [1] Daraus lassen sich Fälle erklären, in denen mehrere schwächere Begierden alle denselben Handlungsverlauf empfehlen und zusammen die stärkste Begierde übertrumpfen. Gegen diese These wurden verschiedene Arten von Einwänden erhoben. Einige stützen ihre Argumente auf die Annahme eines freien Willens, was bedeutet, dass es dem Handelnden überlassen ist, was er tut. Aus dieser Sichtweise ist es natürlich, einen Standpunkt abzulehnen, bei dem das Verhalten durch Begierden und nicht durch den Handelnden selbst bestimmt wird. Andere verweisen auf Gegenbeispiele, etwa wenn der Handelnde aus Pflichtgefühl heraus handelt, obwohl er eine viel stärkere Begierde hat, etwas anderes zu tun. Eine Argumentationslinie besagt, dass es einen wichtigen Unterschied zwischen der Motivation auf der Grundlage einer Begierde und einer Handlungsabsicht gibt: Eine Absicht beinhaltet eine Art Verpflichtung oder Identifikation mit dem beabsichtigten Handlungsverlauf. [2] Dieser Ansatz kann mit der Ansicht kombiniert werden, dass Begierden aufgrund ihrer Stärke irgendwie zur Bildung von Absichten beitragen. [3] Nach dieser Ansicht folgen Tiere automatisch ihrer stärksten Begierde, während menschliche Akteure gemäß ihrer Absicht handeln, die mit ihrer stärksten Begierde übereinstimmen kann oder auch nicht.",
+   "pool": [
+    "Demnach erlernen Menschen durch Prozesse der positiven und negativen Verstärkung im sozialen Umfeld sowohl bestimmte Motive als auch Verhaltensweisen, die zur Befriedigung dieser Motive beitragen.",
+    "Sie beinhaltet hierbei „die wahrgenommene Chance, dass sich aus einer Situation ein bestimmter Zielzustand ergibt.“ Diese Erwartung wird in der Forschung jedoch stark diskutiert, da einige Forscher davon ausgehen, dass sie von außen nicht beobachtbar ist und dadurch erschlossen werden muss.",
+    "Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.",
+    "Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.",
+    "Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp13_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp13_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp13_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Motivation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+    "revisionId": 269456652,
+    "revisionTimestamp": "2026-08-07T18:51:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp14",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Motivation: Extrinsische Quellen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Instrumentelle Motivation (instrumental motivation): Das Verhalten dieser Menschen ist im Wesentlichen geleitet von der Aussicht auf konkrete Vorteile oder Belohnungen von außen (extrinsisch). Beispielsweise möchte der Musiker Geld verdienen, der Verkäufer sieht seine derzeitige Tätigkeit (bzw. die Umsatzsteigerung) als Zwischenschritt auf der Karriereleiter in die Geschäftsführung und der Autor hofft darauf, einen Bestseller zu schreiben oder berühmt zu werden. [1] Externes Selbstverständnis (external self concept): Die Quelle des Selbstverständnisses und die Idealvorstellung kommen in diesem Falle primär aus der Rolle und den Erwartungen des Umfeldes. [2] Das Gleiche gilt für den Konzertpianisten als Orchestermitglied oder den idealen Manager im Rahmen einer gegebenen Unternehmenskultur. Zu dieser Quelle der Motivation gehört das Zugehörigkeitsmotiv. Internalisierung von Zielen (goal internalization): Die Personen dieser Gruppe machen sich die Ziele der Organisation oder des Unternehmens zu eigen. Der Manager möchte einen Beitrag zur Verwirklichung der Mission des Unternehmens leisten, der Personalleiter möchte einen Beitrag dazu leisten, dass es im Unternehmen gerechter zugeht und der Verkäufer strengt sich an, weil er der Überzeugung ist, dass der Vertrieb die wichtigste Funktion im Unternehmen ist, ohne die das Unternehmen am Markt nicht überleben kann. [3] Die nebenstehende Grafik soll das Gesagte zusammenfassend veranschaulichen.",
+   "pool": [
+    "Es wurde argumentiert, dass eine Begierde, eine Handlung auszuführen, eine sogenannte Handlungsbegierde (action-desire), immer Motivation liefert.",
+    "Diese verfestigen sich als Schemata oder Gewohnheiten und machen das Verhalten erklärbar und voraussagbar.",
+    "Hier ist eine Kombination aus Zugehörigkeits- und Leistungsmotiven im Spiel.",
+    "Beispielsweise übernimmt der Stürmer in einer Mannschaft bestimmte Aufgaben oder Rollen, die er so gut wie möglich bewältigen möchte.",
+    "Diese Quelle der Motivation hat einen starken Bezug zum Machtmotiv."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp14_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Quelle der Motivation hat einen starken Bezug zum Machtmotiv.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp14_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Beispielsweise übernimmt der Stürmer in einer Mannschaft bestimmte Aufgaben oder Rollen, die er so gut wie möglich bewältigen möchte.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp14_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hier ist eine Kombination aus Zugehörigkeits- und Leistungsmotiven im Spiel.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Motivation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+    "revisionId": 269456652,
+    "revisionTimestamp": "2026-08-07T18:51:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp15",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Plagiat: Abgrenzung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Plagiat ist nicht zu verwechseln mit dem Zitat. Vor allem für die Wissenschaft gilt ein großzügiges Zitierprivileg (§ 51 UrhG). [1] In der Wissenschaft wird, anders als in der Literatur, bereits die Paraphrasierung eines nach § 2 Abs. 2 UrhG geschützten Textes oder die nicht gekennzeichnete Übernahme einer Argumentation ohne Herkunftsangabe als Plagiat verstanden. Man unterscheidet zwischen Totalplagiat, bei dem ein kompletter Text übernommen wird, und Teilplagiat, sowie zwischen dem Verbalplagiat, das Formulierungen exakt übernimmt, und dem schwieriger aufzudeckenden Ideenplagiat, das lediglich Gedanken übernimmt, ohne deren Urheber zu zitieren. [2] Um sich zu rechtfertigen, geben des Plagiats Beschuldigte oft zu, den zugrundeliegenden Text zwar „irgendwann“ gelesen, die Vorlage dann aber vergessen zu haben. Besonders schwierig ist das Erkennen von Plagiaten oder von Urheberrechtsverletzungen, wenn bei erfolgreichen Werken belletristischer Bestsellerautoren Dritte die Urheberschaft auf gewisse Grundideen und -themen, nicht jedoch deren fiktiv-literarische Umsetzung, beanspruchen und mit früher von ihnen verfassten Sachbüchern begründen. [3] Zudem habe der Romanautor das Werk des anderen in solchen Fällen nicht im eigentlichen Sinne verwendet, sondern dort geäußerte Ideen und Themen inspirierten nur für seine fiktive Geschichte. Dennoch erörtern Gerichte derartige Vorwürfe häufig, da es meist um viel Geld geht.",
+   "pool": [
+    "Es wird argumentiert, dass es sich nicht um Plagiate handelt, weil die Bücher ganz verschiedene Zielsetzungen haben.",
+    "Es wird aber in der Wissenschaft auch die pragmatischere Auffassung vertreten, dass Selbstplagiate zulässig oder unter Einschränkungen zulässig sind.",
+    "Es spielt keine Rolle, woher diese Bestandteile stammen.",
+    "Es gestattet die Nachveröffentlichung fremder Texte im eigenen wissenschaftlichen Werk, verlangt jedoch stets die Quellenangabe (Zitierlast, § 63 UrhG).",
+    "Außerdem gibt es Sonderformen wie das Autoplagiat (Selbstplagiat), bei dem eigene Arbeiten mehrfach verwertet werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp15_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es gestattet die Nachveröffentlichung fremder Texte im eigenen wissenschaftlichen Werk, verlangt jedoch stets die Quellenangabe (Zitierlast, § 63 UrhG).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp15_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem gibt es Sonderformen wie das Autoplagiat (Selbstplagiat), bei dem eigene Arbeiten mehrfach verwertet werden.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp15_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird argumentiert, dass es sich nicht um Plagiate handelt, weil die Bücher ganz verschiedene Zielsetzungen haben.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Plagiat",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&action=history",
+    "revisionId": 272590898,
+    "revisionTimestamp": "2026-11-29T09:16:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Plagiat“, Wikipedia (de), Version 272590898 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp16",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Pressefreiheit: Situation in Deutschland",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Deutsche Journalisten beurteilen die Vorratsdatenspeicherung und Vorstöße bezüglich staatlicher Online-Durchsuchungen derzeit sehr kritisch. Man befürchtet, solche Neuerungen könnten insbesondere das Vertrauensverhältnis von Informanten zu Journalisten stark beeinträchtigen. [1] Eine derartige Entwicklung sei als Angriff auf die Pressefreiheit zu bewerten. [2] So mussten sich beim Prozess zum Mord am Regierungspräsidenten Walter Lübcke die Journalisten jeden Tag erneut in der Schlange anstellen, um in den Gerichtssaal zu kommen. Das Landgericht Kleve verhandelte im Mai 2020 den größten Kindesmissbrauchsskandal der Republik in einem Saal mit nur vier Plätzen für Journalisten. In einem G20-Prozess am Amtsgericht Altona waren wegen Corona nur vier Plätze für Vertreter der Öffentlichkeit übrig; nachdem der Richter drei zu spät gekommene Besucher statt wartender Gerichtsreporter einließ, wurde der Prozess abgesetzt und eine Woche später in einem größeren Saal neu begonnen. Andere Richter wie im Wulff-Prozess und Lübcke-Prozess haben die Nutzung von Laptops verboten. [3] Während Geistliche, Strafverteidiger und Abgeordnete in keinem Fall abgehört werden dürfen, ist der Zugriff auf den Gesprächsinhalt bei Journalisten, Ärzten und Anwälten nach richterlicher Genehmigung gestattet.",
+   "pool": [
+    "Auch das Zweiklassensystem bezüglich der neuen Abhörrichtlinien stößt auf Kritik.",
+    "Sie berichtet jährlich die Zahl der getöteten, inhaftierten, als Geiseln genommenen und verschwundenen Journalisten weltweit.",
+    "Ebenso kritisch wird die Behinderung einer sachgerechten Berichterstattung durch Verknappung der Berichtsmöglickeiten durch Richter gesehen.",
+    "Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen.",
+    "So wandte sie sich auch gegen den „Eingriff in die Verlegerfreiheit“, und machte damit laut Berliner Tagesspiegel „gemeinsame Sache mit den Größen der Branche“."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp16_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp16_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso kritisch wird die Behinderung einer sachgerechten Berichterstattung durch Verknappung der Berichtsmöglickeiten durch Richter gesehen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp16_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch das Zweiklassensystem bezüglich der neuen Abhörrichtlinien stößt auf Kritik.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Pressefreiheit",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Pressefreiheit&oldid=271902630",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Pressefreiheit&action=history",
+    "revisionId": 271902630,
+    "revisionTimestamp": "2026-11-05T07:55:23Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Pressefreiheit“, Wikipedia (de), Version 271902630 vom 2026-11-05, https://de.wikipedia.org/w/index.php?title=Pressefreiheit&oldid=271902630 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp17",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Resilienz (Psychologie): Vietnamesen (Boat People) in den USA",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Von älteren Geschwistern wird erwartet, dass sie ihren jüngeren Geschwistern bei den Hausaufgaben helfen. Davon profitieren die Kinder gewaltig. [1] Oft waren auch jüngere, noch nicht schulpflichtige Kinder anwesend. [2] Die Hausaufgaben wurden meist in der Küche am Küchentisch gemacht; ein eigenes Kinderzimmer oder einen eigenen Schreibtisch gab es nur in den wenigsten Fällen. Doch nicht die materiellen Bedingungen, sondern die Liebe zum Lernen scheinen wichtig für die Schullaufbahn zu sein. Es konnte nachgewiesen werden, dass die Kinder der Boat People pro Tag durchschnittlich drei Stunden und zehn Minuten mit Lernen und Hausaufgaben verbrachten. Im Durchschnitt verbrachten amerikanische Schüler dagegen nur eine Stunde und 30 Minuten pro Tag mit diesen Tätigkeiten. [3] In Vietnam galt Bildung früher als Privileg; nur wenige reiche Familien konnten es sich leisten, ihren Kindern eine gute Ausbildung zu ermöglichen. Laut Caplan, Choy und Whitmore ist dies einer der Gründe für den Erfolg der vietnamesischen Kinder. Obwohl man nicht davon sprechen kann, dass in Amerika die Herkunft bei der Bildung keine Rolle spielen würde, sahen sie hier ihre Chancen. Sie bemerkten, dass sie mehr Chancen hatten als ihre Eltern in Vietnam, und diese wollten sie nutzen. Auch die Eltern, welche in vielen Fällen nicht die Möglichkeit einer guten Bildung gehabt hatten, wünschten, dass es ihre Kinder einmal besser haben würden, so dass sie diese motivierten, da sie die Wichtigkeit guter Bildung erkannt hatten.",
+   "pool": [
+    "Es konnte nachgewiesen werden, dass für die Kinder der Boat People Bildung ein wichtigerer Wert war als für die Kinder der weißen Amerikaner.",
+    "Auch sie lernten anscheinend spielerisch, indem sie ihre Geschwister beobachteten.",
+    "Sie waren sowohl auf akademischen Gebieten erfolgreich als auch sozial gut integriert.",
+    "Sie lernten von ihren Geschwistern nicht nur Fakten, sondern auch akademische Strategien und Werthaltungen.",
+    "Es gibt Anzeichen dafür, dass die Wahrscheinlichkeit, nach Misshandlungen antisoziale Symptome zu entwickeln, nicht nur durch das Trauma, sondern auch durch genetische Veranlagung beeinflusst werden kann."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp17_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie lernten von ihren Geschwistern nicht nur Fakten, sondern auch akademische Strategien und Werthaltungen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp17_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch sie lernten anscheinend spielerisch, indem sie ihre Geschwister beobachteten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp17_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es konnte nachgewiesen werden, dass für die Kinder der Boat People Bildung ein wichtigerer Wert war als für die Kinder der weißen Amerikaner.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Resilienz (Psychologie)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Resilienz_(Psychologie)&oldid=270138960",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Resilienz_(Psychologie)&action=history",
+    "revisionId": 270138960,
+    "revisionTimestamp": "2026-09-01T06:44:12Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Resilienz (Psychologie)“, Wikipedia (de), Version 270138960 vom 2026-09-01, https://de.wikipedia.org/w/index.php?title=Resilienz_(Psychologie)&oldid=270138960 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp18",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Schlaf: Einleitung des Schlafs",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "An der Schlafeinleitung sind im Wesentlichen drei Hirnregionen beteiligt: die Formatio reticularis im Hirnstamm und zwei Zwischenhirngebiete: der Thalamus und der Hypothalamus. Die Formatio reticularis ist bekannt für ihre Funktion als Signalgeber für Wachheit und gehört zum sogenannten aufsteigenden retikulären Aktivierungssystem. [1] Diese Neurotransmitter sind Noradrenalin und Acetylcholin. Innerhalb der Formatio reticularis gibt es weitere komplexe Verschaltungen u. a. mit den Raphe-Kernen. [2] Beim Einschlafen können Kerngebiete im Hirnstamm über verschiedene Wege hemmend auf die Aktivität des Thalamus einwirken. [3] Es gibt also zwei Hauptwege, über die das aufsteigende retikuläre Aktivierungssystem den Thalamus erreicht: direkt zur Aktivierung oder Erhöhung der Aufmerksamkeit und indirekt über hemmende Nervenzellen zur Abnahme der Aufmerksamkeit bis hin zur Schlafeinleitung. Daneben wirken dieselben Kerngebiete im Hirnstamm hemmend auf Nervenzellgruppen im Rückenmark, was eine Erschlaffung der Skelettmuskeln (Atonie) zur Folge hat. Der Mensch wird nicht nur schläfrig, sondern auch der Tonus der Muskulatur nimmt ab. Beim Einschlafen im Sitzen fällt beispielsweise der Kopf nach vorn. Häufig kommt es beim Einschlafen auch zu speziellen Einschlafzuckungen.",
+   "pool": [
+    "Dabei wird auch ein weiterer Transmitterstoff benutzt, nämlich γ-Aminobuttersäure (GABA).",
+    "Diese haben mit ihrem Transmitter Serotonin vor allem beim Einschlafen einen hemmenden Einfluss auf die noradrenergen Systeme.",
+    "Ihre Aufmerksamkeits- und Weck-Funktionen übt die Formatio reticularis über Botenstoffe aus, mit denen sie den Thalamus, gleichsam das „Tor zum Bewusstsein“, erregt.",
+    "Es wird von einem beengenden Gefühl völliger Machtlosigkeit berichtet.",
+    "Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp18_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihre Aufmerksamkeits- und Weck-Funktionen übt die Formatio reticularis über Botenstoffe aus, mit denen sie den Thalamus, gleichsam das „Tor zum Bewusstsein“, erregt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp18_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese haben mit ihrem Transmitter Serotonin vor allem beim Einschlafen einen hemmenden Einfluss auf die noradrenergen Systeme.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp18_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird auch ein weiterer Transmitterstoff benutzt, nämlich γ-Aminobuttersäure (GABA).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Schlaf",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&action=history",
+    "revisionId": 272417979,
+    "revisionTimestamp": "2026-11-23T21:56:13Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Schlaf“, Wikipedia (de), Version 272417979 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp19",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Schlaf: Ordnung, Aussortierung und Festigung von Erinnerungen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach dieser Hypothese werden im Schlaf Erlebnisse der Wachphasen verarbeitet. Das Gehirn werde dabei von überflüssigen Informationen „gereinigt“. [1] Eine zentrale Funktion des Schlafs besteht in der Gedächtniskonsolidierung. Nach dem Modell der aktiven Systemkonsolidierung schützt Schlaf neu gebildete Erinnerungen nicht nur vor störenden Einflüssen, sondern trägt aktiv zu ihrer Stabilisierung und Reorganisation bei. [2] Dadurch werden die zugehörigen, über verschiedene Bereiche des Neokortex verteilten Gedächtnisinhalte erneut aktiviert und schrittweise in bestehende Wissensstrukturen integriert. Wissenschaftler haben mehrere Zusammenhänge zwischen Schlaf und Gedächtnis entdeckt. Die Forscher erlaubten 18 Frauen und 22 Männern, während vier Tagen nur 26 Minuten pro Nacht zu schlafen. [3] Beim letzten Test war der Umfang des Arbeitsgedächtnisses um 38 Prozent geringer als bei einer Vergleichsgruppe, die normal geschlafen hatte. So konnte gezeigt werden, dass die Leistung des Arbeitsgedächtnisses unter Schlafmangel leidet. Das Arbeitsgedächtnis ist wichtig, weil es Informationen kurzfristig für die weitere Nutzung in einer aktuellen Situation bereithält und damit einen wichtigen Beitrag zur Entscheidungsfindung leistet.",
+   "pool": [
+    "Auch erhöhte Umgebungstemperaturen während des Schlafs können die kognitive Leistungsfähigkeit beeinträchtigen.",
+    "Während der Testphase wurden dauernd Kognitions- und Gedächtnistests mit den Probanden durchgeführt.",
+    "Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.",
+    "Es handelt sich bei dieser Erkrankung um eine äußerst seltene familiär vererbte Erkrankung.",
+    "Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp19_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp19_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp19_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während der Testphase wurden dauernd Kognitions- und Gedächtnistests mit den Probanden durchgeführt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Schlaf",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&action=history",
+    "revisionId": 272417979,
+    "revisionTimestamp": "2026-11-23T21:56:13Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Schlaf“, Wikipedia (de), Version 272417979 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp20",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Smart City: Zivilgesellschaft",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Fundamentaler Bestandteil der Smart City ist eine besondere Form der Zivilgesellschaft. Die Bürger, die „Smart People“, werden als besonders kreativ, flexibel, sozial heterogen und vernetzt charakterisiert. Die Smart City und ihre Bevölkerung sind interdependent, das heißt, dass das Leben der Bewohner durch technische Innovationen einfacher und besser gestaltet wird, während die Bewohner die Stadt ihrerseits durch Eigeninitiative prägen. [1] Seinen Ursprung findet diese Form des politischen Denkens in den städteplanerischen Bewegungen des New Urbanism und Smart Growth. Eine breite Koalitionsbereitschaft sowie das Einbinden von vielen verschiedenen Akteuren sollen zu einer breit gestreuten Vielfalt von Themen führen. Grundsätzlich soll eine Entwicklung „von unten“ stattfinden. Obwohl die Öffentlichkeit in die informelle netzwerkartige Organisation vieler Steuerungsprozesse eingebunden wird, ist sie dennoch kein Entscheidungsträger. [2] Diese kann kommerziell oder auch nicht-kommerziell geprägt sein. Bei der Sharing-Kultur geht es um die gemeinsame Benutzung oder die Mitbenutzung von Geräten und Infrastruktur zum Zweck ökologischer und ökonomischer Vorteile. Beispiele dafür sind Car-Sharing oder Mitfahrgelegenheiten sowie Initiativen, die zum Teilen von Tickets des öffentlichen Nahverkehrs oder Haushaltsgeräten und Werkzeugen aufrufen. [3] Dabei werden Lebensmittel auf Balkonen und an öffentlichen Orten nachhaltig dezentral angebaut. Neben finanziellen und ökologischen Aspekten spielen hier auch soziale und integrative Aspekte eine Rolle.",
+   "pool": [
+    "Zudem kann durch die genaue Standortbestimmung via App die exakte Fahrzeit bestimmt werden.",
+    "Weiterhin können urbane Gartenbauprojekte zu den privaten bzw. zivilgesellschaftlichen Initiativen gezählt werden (Integrationsgärten).",
+    "Diese besondere Form der städtischen Zivilgesellschaft zeigt sich in der Praxis beispielsweise an Phänomenen wie der Sharing-Kultur.",
+    "Dies kann durch Anreize wie den Strompreis, durch Drittanbieter oder direkt durch den Netzverwalter geschehen.",
+    "Hierzu gehören zivilgesellschaftliche Initiativen, die sich sozial oder kreativ mit städtischem Raum auseinandersetzen, und politische Entscheidungsprozesse, an denen alle gesellschaftlichen Gruppen teilhaben und so Einfluss auf die Entwicklung ihrer Stadt nehmen können."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp20_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hierzu gehören zivilgesellschaftliche Initiativen, die sich sozial oder kreativ mit städtischem Raum auseinandersetzen, und politische Entscheidungsprozesse, an denen alle gesellschaftlichen Gruppen teilhaben und so Einfluss auf die Entwicklung ihrer Stadt nehmen können.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp20_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese besondere Form der städtischen Zivilgesellschaft zeigt sich in der Praxis beispielsweise an Phänomenen wie der Sharing-Kultur.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp20_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Weiterhin können urbane Gartenbauprojekte zu den privaten bzw. zivilgesellschaftlichen Initiativen gezählt werden (Integrationsgärten).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Smart City",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Smart_City&oldid=270315265",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Smart_City&action=history",
+    "revisionId": 270315265,
+    "revisionTimestamp": "2026-09-08T08:14:17Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Smart City“, Wikipedia (de), Version 270315265 vom 2026-09-08, https://de.wikipedia.org/w/index.php?title=Smart_City&oldid=270315265 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  }
+ ]
+}

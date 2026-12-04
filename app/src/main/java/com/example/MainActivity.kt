@@ -1006,6 +1006,10 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_DIKTAT_BANK) {
+                        com.example.ui.screens.DiktatBankScreen(onBack = { popOrGoHome() })
+                    }
+
                     composable(ROUTE_DIKTAT) {
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val reference = remember(savedWords) {

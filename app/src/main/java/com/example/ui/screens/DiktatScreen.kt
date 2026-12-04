@@ -51,6 +51,9 @@ fun DiktatScreen(
     modifier: Modifier = Modifier,
     onPlayAudio: () -> Unit = {},
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
+    /** Credit line of the human sentence and recording (Diktat bank), shown with the result. */
+    attributionDe: String? = null,
+    onNext: (() -> Unit)? = null,
 ) {
     var answer by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<DictationResult?>(null) }
@@ -201,6 +204,22 @@ fun DiktatScreen(
                 },
                 testTag = "diktat-retry",
             )
+            if (onNext != null) {
+                DaylightPrimaryButton(
+                    text = "Nächster Satz",
+                    onClick = onNext,
+                    mood = com.example.ui.ds.DsMood.SECONDARY,
+                    testTag = "diktat-next",
+                )
+            }
+            attributionDe?.let {
+                Text(
+                    text = "Quelle: $it",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = DaylightColors.Ivory.copy(alpha = 0.6f),
+                    modifier = Modifier.testTag("diktat-attribution"),
+                )
+            }
         }
     }
 }
