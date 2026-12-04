@@ -77,10 +77,10 @@ fun PlacementSkillFlowScreen(
     }
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("placement_skill_flow")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
-            Text("Frage ${step + 1} von $total", style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("placement_skill_progress"))
-            Spacer(Modifier.height(10.dp))
+            com.example.ui.ds.ExamHero(com.example.ui.ds.SkillAccent.Lesen, androidx.compose.material.icons.Icons.Rounded.Quiz, "Einstufung", "Frage ${step + 1} von $total", com.example.ui.ds.HeroDecor.Dots, "placement_skill_progress", height = 170)
+            Spacer(Modifier.height(16.dp))
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface)) {
-                Box(Modifier.fillMaxWidth((step + 1f) / total.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(PaletteB.PrimaryFill))
+                Box(Modifier.fillMaxWidth((step + 1f) / total.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.SkillAccent.Lesen.deep, com.example.ui.ds.SkillAccent.Lesen.bright))))
             }
             Spacer(Modifier.height(24.dp))
             if (step < nQ) {
@@ -96,18 +96,18 @@ fun PlacementSkillFlowScreen(
                     DsButton("Anhören oder pausieren", { playAudio(q.item) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
                     Spacer(Modifier.height(16.dp))
                 }
-                Text(q.item.promptDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary)
+                Text(q.item.promptDe, style = daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
                 Spacer(Modifier.height(20.dp))
                 q.shuffledOptions.forEachIndexed { i, text ->
-                    com.example.ui.ds.ExamOptionTile(('A' + i).toString(), text, if (chosen == i) com.example.ui.ds.ExamTileState.Selected else com.example.ui.ds.ExamTileState.Idle, { chosen = i }, "placement_skill_option_$i")
+                    com.example.ui.ds.ExamOptionTile(('A' + i).toString(), text, if (chosen == i) com.example.ui.ds.ExamTileState.Selected else com.example.ui.ds.ExamTileState.Idle, { chosen = i }, "placement_skill_option_$i", accent = com.example.ui.ds.SkillAccent.Lesen)
                     Spacer(Modifier.height(12.dp))
                 }
                 Spacer(Modifier.height(12.dp))
-                DsButton("Weiter", {
-                    val c = chosen ?: return@DsButton
+                com.example.ui.ds.AccentButton("Weiter", com.example.ui.ds.SkillAccent.Lesen, {
+                    val c = chosen ?: return@AccentButton
                     objective += ObjectiveAnswer(q.item.skill, q.item.difficultyTier, c == q.correctShuffledIndex)
                     step++
-                }, tag = "placement_skill_next")
+                }, "placement_skill_next")
             } else {
                 val s = activePlan.canDo[step - nQ]
                 Text(s.skill.labelDe, style = DaylightLabel, color = PaletteB.TextSecondary.copy(alpha = 0.7f))
