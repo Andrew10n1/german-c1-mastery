@@ -23,3 +23,4 @@
 - 14:46: Immersive design system (ui-components ds/Immersive.kt): full-bleed skill backdrop with glows, glass tiles, segmented progress, pressed-scale, bottom sheets, score ring, confetti. Hören üben and Schreibaufgaben rebuilt on it. ui-components compiles locally; app module UNCOMPILED until CI.
 - 14:50: fixed ArrowForward (AutoMirrored) in Hören üben.
 - 15:05: Schreiben sheets moved out of the content column (they swallowed its height), Hören replay label shortened.
+- 15:22: Goethe Modelltest and Prüfungstraining screens sit on the immersive backdrop (Goethe top bar is the segmented ImmersiveTopBar; task list tiles are glass; skill chips filled, no outline). UNCOMPILED at app level until CI.

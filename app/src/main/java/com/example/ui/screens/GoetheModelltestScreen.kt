@@ -94,12 +94,13 @@ fun GoetheModelltestScreen(
     var mockId by remember { mutableStateOf(initialMockId) }
     var section by remember { mutableStateOf(initialSection) }
     val mock = mockId?.let { id -> loaded.firstOrNull { it.id == id } }
-    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("goethe_mock")) {
+    val gAccent = when (section) { "lesen" -> SkillAccent.Lesen; "hoeren" -> SkillAccent.Hoeren; "sprechen" -> SkillAccent.Sprechen; else -> SkillAccent.Schreiben }
+    Box(modifier.fillMaxSize().testTag("goethe_mock")) {
+      com.example.ui.ds.ImmersiveBackdrop(gAccent, decor = com.example.ui.ds.HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
             val label = when { mock == null -> "Modelltests"; section == null -> "Modelltest"; else -> section!!.replaceFirstChar { it.uppercase() } }
-            ExamTopBar(label, if (mock == null) 0.2f else if (section == null) 0.55f else 0.9f,
-                { if (section != null) section = null else if (mock != null) mockId = null else onBack() }, "goethe",
-                accent = when (section) { "lesen" -> SkillAccent.Lesen; "hoeren" -> SkillAccent.Hoeren; "sprechen" -> SkillAccent.Sprechen; else -> SkillAccent.Schreiben })
+            com.example.ui.ds.ImmersiveTopBar(label, if (mock == null) 1 else if (section == null) 2 else 3, 3,
+                { if (section != null) section = null else if (mock != null) mockId = null else onBack() }, "goethe", accent = gAccent)
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 24.dp)) {
                 when {
                     mock == null -> GList(loaded, { mockId = it }, onBack)
@@ -109,6 +110,7 @@ fun GoetheModelltestScreen(
                 Spacer(Modifier.height(24.dp))
             }
         }
+      }
     }
 }
 
