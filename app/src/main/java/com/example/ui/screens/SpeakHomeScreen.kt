@@ -92,6 +92,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun SpeakHomeScreen(
     controlState: MasterControlState,
@@ -193,7 +194,7 @@ fun SpeakHomeScreen(
         com.example.ui.ds.SkillScene(
             com.example.ui.ds.SceneKind.Sprechen,
             com.example.ui.ds.SkillAccent.Sprechen,
-            Modifier.fillMaxWidth().height(168.dp)
+            Modifier.fillMaxWidth().height(116.dp)
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -210,11 +211,11 @@ fun SpeakHomeScreen(
         }
         SpeakCard(modifier = Modifier.testTag("speak_persona_panel")) {
             Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            // Chips wrap into rows instead of scrolling sideways, so none is cut at the edge.
+            androidx.compose.foundation.layout.FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 LiveRoleplayPersona.entries.forEach { persona ->
                     val on = persona == voiceController.activePersona
@@ -255,7 +256,7 @@ fun SpeakHomeScreen(
             }
         }
         Surface(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 340.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             // Lane N: no card around the deck; it sits on the canvas (no box in a box).
             color = androidx.compose.ui.graphics.Color.Transparent,
