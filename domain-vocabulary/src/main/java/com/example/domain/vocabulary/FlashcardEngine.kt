@@ -184,6 +184,8 @@ object FlashcardEngine {
         val start = ((today % cloze.size) + cloze.size).toInt() % cloze.size
         val rotated = cloze.drop(start) + cloze.take(start)
         return (natural + rotated.take(missing)).map { it.id }.toSet()
+    }
+
     /** Meetings a polysemous word needs before the example rotation has shown every variant at least once. */
     const val TARGET_MEETINGS = 8
 
