@@ -40,7 +40,13 @@ data class ExamTask(
     val passageDe: String?,
     /** Hören: the text the app speaks (self-written, fictional). */
     val transcriptDe: String?,
-    val questions: List<ExamQuestion>
+    val questions: List<ExamQuestion>,
+    /** Hören in Prüfungsmodus: how often the text may be played (null = unlimited). Modelltest only. */
+    val maxPlays: Int? = null,
+    /** Attribution for human free-licence sources (4 Dec 2026, owner directive); null while texts are unreplaced. */
+    val licence: String? = null,
+    /** Attribution: where the human source text lives. */
+    val sourceUrl: String? = null
 )
 
 object ExamTaskBankLoader {
@@ -119,7 +125,9 @@ object ExamTaskBankLoader {
         else shuffleQuestions(questions, format, random)
         return ExamTask(
             id, skill, e.getInt("teil"), format, e.getString("domain"), e.getString("titleDe"),
-            e.getString("instructionDe"), passage, transcript, shuffled
+            e.getString("instructionDe"), passage, transcript, shuffled,
+            licence = e.optString("licence").ifBlank { null },
+            sourceUrl = e.optString("sourceUrl").ifBlank { null }
         )
     }
 

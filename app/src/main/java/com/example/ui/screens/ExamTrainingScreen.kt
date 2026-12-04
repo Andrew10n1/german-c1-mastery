@@ -16,8 +16,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -37,12 +40,15 @@ import com.example.data.curriculum.ExamTask
 import com.example.data.curriculum.ExamTaskBankLoader
 import com.example.data.curriculum.ExamTaskFormat
 import com.example.data.curriculum.ExamTaskScoring
+import com.example.data.curriculum.ExamTaskResult
 import com.example.data.curriculum.ExamTaskSkill
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
+import com.example.ui.components.ToolTile
+import com.example.ui.components.ToolTileGrid
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -60,6 +66,7 @@ fun ExamTrainingScreen(
     hoerenTasks: List<ExamTask>? = null,
     initialSkill: ExamTaskSkill = ExamTaskSkill.LESEN,
     initialTaskId: String? = null,
+    onOpenModelltest: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -84,6 +91,14 @@ fun ExamTrainingScreen(
                     style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
                 )
                 Spacer(Modifier.height(20.dp))
+                if (onOpenModelltest != null) {
+                    ToolTileGrid(
+                        tiles = listOf(ToolTile("exam_open_modelltest", "Modelltest", Icons.Rounded.Assignment, "Ganze Prüfung, 4 Fertigkeiten")),
+                        onClick = { onOpenModelltest() },
+                        columns = 1
+                    )
+                    Spacer(Modifier.height(20.dp))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     SkillChip("Lesen", skill == ExamTaskSkill.LESEN, "exam_skill_lesen") { skill = ExamTaskSkill.LESEN }
                     SkillChip("Hören", skill == ExamTaskSkill.HOEREN, "exam_skill_hoeren") { skill = ExamTaskSkill.HOEREN }
@@ -135,9 +150,23 @@ private fun SkillChip(label: String, selected: Boolean, tag: String, onClick: ()
 }
 
 @Composable
-private fun ExamTaskPlayer(task: ExamTask, onSpeak: ((String, String) -> Unit)?, onClose: () -> Unit) {
+internal fun ExamTaskPlayer(
+    task: ExamTask,
+    onSpeak: ((String, String) -> Unit)?,
+    onClose: () -> Unit,
+    /** Prüfungsmodus: the text may be played this often (null = as often as you like). */
+    maxPlays: Int? = null,
+    /** Prüfungsmodus: the time is up, so the task is checked now. */
+    forceCheck: Boolean = false,
+    allowRetry: Boolean = true,
+    closeLabel: String = "Zur Liste",
+    onChecked: ((ExamTaskResult) -> Unit)? = null
+) {
     val answers = remember(task.id) { mutableStateMapOf<String, Int>() }
     var checked by remember(task.id) { mutableStateOf(false) }
+    var plays by remember(task.id) { mutableStateOf(0) }
+    LaunchedEffect(forceCheck) { if (forceCheck) checked = true }
+    LaunchedEffect(checked) { if (checked) onChecked?.invoke(ExamTaskScoring.score(task, answers.toMap())) }
     val result = if (checked) ExamTaskScoring.score(task, answers.toMap()) else null
 
     Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
@@ -152,7 +181,19 @@ private fun ExamTaskPlayer(task: ExamTask, onSpeak: ((String, String) -> Unit)?,
         Spacer(Modifier.height(18.dp))
     }
     task.transcriptDe?.let { script ->
-        if (onSpeak != null) {
+        if (onSpeak != null && maxPlays != null) {
+            DsButton(
+                if (plays >= maxPlays) "Gehört" else "Anhören ($plays von $maxPlays)",
+                { if (plays < maxPlays) { plays++; onSpeak(script, task.id) } },
+                tone = DsButtonTone.Secondary, tag = "exam_play"
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "Prüfungsmodus: Du hörst den Text ${if (maxPlays == 1) "einmal" else "zweimal"}.",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f),
+                modifier = Modifier.testTag("exam_play_rule")
+            )
+        } else if (onSpeak != null) {
             DsButton("Anhören oder pausieren", { onSpeak(script, task.id) }, tone = DsButtonTone.Secondary, tag = "exam_play")
             Spacer(Modifier.height(6.dp))
             Text("KI-Stimme, braucht Internet. Du kannst den Text beliebig oft anhören.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f))
@@ -209,13 +250,15 @@ private fun ExamTaskPlayer(task: ExamTask, onSpeak: ((String, String) -> Unit)?,
             Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_transcript"))
         }
         Spacer(Modifier.height(16.dp))
-        DsButton("Nochmal versuchen", { answers.clear(); checked = false }, tone = DsButtonTone.Secondary, tag = "exam_retry")
-        Spacer(Modifier.height(8.dp))
-        DsButton("Zur Liste", onClose, tone = DsButtonTone.Text, tag = "exam_close")
+        if (allowRetry) {
+            DsButton("Nochmal versuchen", { answers.clear(); checked = false; plays = 0 }, tone = DsButtonTone.Secondary, tag = "exam_retry")
+            Spacer(Modifier.height(8.dp))
+        }
+        DsButton(closeLabel, onClose, tone = DsButtonTone.Text, tag = "exam_close")
     }
     if (result == null) {
         Spacer(Modifier.height(8.dp))
-        DsButton("Zur Liste", onClose, tone = DsButtonTone.Text, tag = "exam_close")
+        DsButton(closeLabel, onClose, tone = DsButtonTone.Text, tag = "exam_close")
     }
 }
 
