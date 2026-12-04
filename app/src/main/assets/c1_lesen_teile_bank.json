@@ -1074,6 +1074,213 @@
      "explanationDe": "Text D verweist auf Studien zur späteren Beteiligung. Die Aussage über Ablehnung wegen Beeinflussung gehört zu Text C."
     }
    ]
+  },
+  {
+   "id": "lesen_t2_satz_06",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Stadtbäume unter Druck",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Stadtbäume erfüllen viele Aufgaben zugleich: Sie spenden Schatten, binden Staub und senken an heißen Tagen die Temperatur in den Straßen. Gerade in dicht bebauten Vierteln sind sie deshalb mehr als bloßer Schmuck. [1] Trockene Sommer, verdichtete Böden und Streusalz setzen vielen Arten zu. Mehrere Städte haben darum begonnen, bei Neupflanzungen auf robustere Sorten zu setzen. [2] Eine Stadtverwaltung berichtet, dass Patenschaften von Anwohnern die Pflege spürbar entlasten. Dafür gießen Freiwillige junge Bäume in den ersten Jahren regelmäßig, und die Stadt stellt Wassersäcke bereit. [3] Fachleute weisen darauf hin, dass ein Baum erst nach Jahrzehnten seine volle Wirkung entfaltet, weshalb Fehler bei der Auswahl lange nachwirken. Auch deshalb fordern Naturschutzverbände, vorhandene Bäume bei Bauprojekten konsequenter zu schützen und nicht nur neue zu pflanzen. Die Kosten dafür seien gering im Vergleich zu dem, was eine ausgewachsene Linde dem Stadtklima über viele Jahre leistet. Wie viel Geld dafür bereitsteht, entscheiden die Städte meist erst im Herbst bei den Haushaltsberatungen, und oft stehen dann andere Aufgaben wie Schulsanierungen und Straßenbau im Vordergrund.",
+   "pool": [
+    "Das Gießen übernehmen zunehmend Privatpersonen, was die Stadtkasse schont.",
+    "Ihr Alltag ist allerdings hart, denn die Bedingungen an den Straßen sind für sie alles andere als ideal.",
+    "Hinzu kommt, dass es nicht allein um die Auswahl der Art geht, sondern auch um die Pflege nach der Pflanzung.",
+    "Die meisten Anwohner wünschen sich mehr Parkplätze.",
+    "Linden sind in Deutschland seit Jahrhunderten beliebt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_06_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz verbindet die Aufgaben der Bäume mit den harten Bedingungen im nächsten Satz. Der Satz über Linden passt nicht, weil er kein Problem der Bäume nennt."
+    },
+    {
+     "id": "lesen_t2_satz_06_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz leitet von der Sortenwahl zur Pflege über. Der Satz über die Parkplätze gehört nicht zum Thema Pflege."
+    },
+    {
+     "id": "lesen_t2_satz_06_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz greift Wassersäcke und Gießen der Freiwilligen auf. Der Satz über die Pflege nach der Pflanzung steht schon in Lücke 2."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_07",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Replikation in der Forschung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Eine Studie gilt erst dann als gesichert, wenn andere Forscher ihre Ergebnisse wiederholen können. Lange wurde diese Wiederholung kaum belohnt, weil Zeitschriften vor allem neue Entdeckungen veröffentlichen wollten. [1] In der Psychologie führte das vor einigen Jahren zu einer Debatte, als viele bekannte Effekte bei Wiederholungen schwächer ausfielen. [2] Seitdem gibt es Förderprogramme, die ausdrücklich Replikationsstudien unterstützen. Auch die Zeitschriften haben reagiert und nehmen vermehrt Arbeiten an, die schon vor der Datenerhebung geplant und registriert wurden. [3] Skeptiker geben zu bedenken, dass eine gescheiterte Wiederholung nicht automatisch den Ursprungsbefund widerlegt, weil Bedingungen und Stichproben abweichen können. Entscheidend sei deshalb, die Methoden so genau zu beschreiben, dass andere sie nachvollziehen können. Mehrere Hochschulen schulen ihren Nachwuchs inzwischen gezielt darin und prüfen, ob sich offene Daten und Analyseprogramme in Qualifikationsarbeiten verbindlich verlangen lassen. Ob diese Maßnahmen langfristig ausreichen, wird sich frühestens in einigen Jahren zeigen, wenn genügend Wiederholungen vorliegen und die neuen Regeln im Alltag der Labore erprobt worden sind.",
+   "pool": [
+    "Die Psychologie ist ein junges Fach.",
+    "Dadurch fehlte der Anreiz, Ergebnisse noch einmal zu überprüfen.",
+    "Dieses Vorgehen verhindert, dass Hypothesen nachträglich an die Daten angepasst werden.",
+    "Viele Forscher arbeiten an mehreren Universitäten.",
+    "Die Folge war ein Vertrauensverlust, der weit über das Fach hinausreichte."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_07_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz erklärt, warum Wiederholungen selten waren. Der Satz über mehrere Universitäten nennt keinen Grund dafür."
+    },
+    {
+     "id": "lesen_t2_satz_07_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz nennt die Folge der schwächeren Effekte. Der Satz über das junge Fach erklärt weder Folge noch Ursache."
+    },
+    {
+     "id": "lesen_t2_satz_07_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "„Dieses Vorgehen“ meint das Registrieren vor der Datenerhebung. Der Satz über fehlenden Anreiz gehört zur Zeit vor den Programmen."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_08",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Lokaljournalismus in der Krise",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "In vielen Regionen gibt es nur noch eine Tageszeitung, und manche Landkreise haben gar keine eigene Redaktion mehr. Das hat Folgen für die Demokratie, denn wer über Gemeinderat und Schulbau berichtet, macht Entscheidungen überhaupt erst sichtbar. [1] Studien aus anderen Ländern zeigen, dass die Wahlbeteiligung dort sinkt, wo lokale Berichte wegfallen. [2] Als Antwort probieren Verlage neue Modelle aus, zum Beispiel Bezahlschranken für Online-Artikel und Newsletter für einzelne Stadtteile. Leser sind aber nur begrenzt bereit, für Nachrichten zu zahlen, die sie anderswo kostenlos finden. [3] Stiftungen und öffentliche Fördermittel gelten als Möglichkeit, doch sie bergen die Gefahr, dass Medien von ihren Geldgebern abhängig werden. Journalistenverbände fordern deshalb klare Regeln, die Unabhängigkeit sichern und zugleich Vielfalt fördern. Einige Fachleute raten außerdem, lokale Berichte stärker mit anderen Angeboten wie Bürgerportalen oder Bibliotheken zu verbinden, um mehr Menschen zu erreichen. Bis solche Regeln beschlossen sind, bleibt die Lage in vielen Regionen angespannt, und es hängt stark vom Engagement einzelner Redaktionen ab, ob lokale Themen überhaupt noch aufgegriffen werden.",
+   "pool": [
+    "Wirtschaftlich tragen sich solche Angebote bislang nur in wenigen Fällen.",
+    "Die meisten Leser wollen nur noch Fernsehen.",
+    "Auch das Vertrauen in Institutionen scheint darunter zu leiden.",
+    "Große Zeitungen haben ihre Auflage verdoppelt.",
+    "Fehlt diese Beobachtung, bleiben viele Vorgänge im Rathaus unbemerkt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_08_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz erklärt, warum Berichte Entscheidungen sichtbar machen. Der Satz über die verdoppelte Auflage widerspricht dem Krisenbild des Textes."
+    },
+    {
+     "id": "lesen_t2_satz_08_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz ergänzt die sinkende Wahlbeteiligung um das Vertrauen. Der Satz über das Fernsehen wird im Text nirgends gestützt."
+    },
+    {
+     "id": "lesen_t2_satz_08_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz schließt an die geringe Zahlungsbereitschaft an. Der Satz über das Rathaus gehört in Lücke 1."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_13",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Homeoffice und Steuer",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Seit die Arbeit im Homeoffice für viele zum Alltag gehört, beschäftigt die Frage, was sich steuerlich absetzen lässt, immer mehr Beschäftigte. Wer zu Hause arbeitet, kann pro Tag einen Pauschalbetrag geltend machen, allerdings nur für eine begrenzte Zahl von Tagen im Jahr. Ein eigenes Arbeitszimmer ist dafür nicht nötig, doch wer es tatsächlich als Mittelpunkt seiner Tätigkeit nutzt, kann unter bestimmten Bedingungen höhere Kosten ansetzen. Steuerberater warnen, dass viele Menschen die Belege nicht aufbewahren und deshalb Geld verschenken. Kritisch sehen manche Fachleute, dass die Regeln für Selbstständige und Angestellte unterschiedlich ausgelegt werden und selbst Finanzämter nicht immer einheitlich entscheiden. Ein Verband von Beschäftigten verlangt deshalb eine einfachere und einheitliche Lösung, die auch bei wechselnden Arbeitsorten gilt. Das Finanzministerium kündigte an, die Regeln im kommenden Jahr zu überprüfen, nannte aber keinen Zeitplan für Änderungen. Beschäftigte, die unsicher sind, sollten sich frühzeitig beraten lassen und alle Unterlagen sorgfältig sammeln, damit sie im Zweifel nachweisen können, an welchen Tagen sie tatsächlich zu Hause gearbeitet haben.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_13_q1",
+     "stemDe": "Was gilt für die Homeoffice-Pauschale?",
+     "options": [
+      "Sie gilt unbegrenzt für das ganze Jahr.",
+      "Sie gilt nur für Selbstständige.",
+      "Sie setzt ein eigenes Arbeitszimmer voraus.",
+      "Sie gilt pro Tag, aber nur für eine begrenzte Zahl von Tagen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Die Pauschale gilt pro Tag und ist zeitlich begrenzt. Dass sie unbegrenzt wäre, widerspricht dem Text."
+    },
+    {
+     "id": "lesen_t3_mc_13_q2",
+     "stemDe": "Wovor warnen die Steuerberater?",
+     "options": [
+      "Viele melden ihr Arbeitszimmer nicht an.",
+      "Viele bewahren die Belege nicht auf und verschenken Geld.",
+      "Viele zahlen zu viel Steuern wegen falscher Pauschalen.",
+      "Viele Finanzämter lehnen alle Anträge ab."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Steuerberater kritisieren fehlende Belege. Von abgelehnten Anträgen ist im Text keine Rede."
+    },
+    {
+     "id": "lesen_t3_mc_13_q3",
+     "stemDe": "Was kündigt das Finanzministerium an?",
+     "options": [
+      "Eine sofortige Vereinfachung der Regeln.",
+      "Einheitliche Regeln im nächsten Monat.",
+      "Die Abschaffung der Pauschale.",
+      "Eine Überprüfung der Regeln ohne festen Zeitplan."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Das Ministerium will die Regeln prüfen, nennt aber keinen Zeitplan. Eine sofortige Vereinfachung wird nicht angekündigt."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_14",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Museen und ihre Besucher",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Viele Museen stehen vor der Frage, wie sie ein Publikum erreichen, das sich seine Freizeit zunehmend digital gestaltet. Einige Häuser setzen darauf, Sammlungen online zu zeigen, und verzeichnen tatsächlich mehr Zugriffe, ohne dass die Besucherzahlen vor Ort wesentlich steigen. Andere versuchen, mit Veranstaltungen am Abend oder mit Mitmachangeboten für Familien neue Gruppen anzusprechen. Eine Direktorin berichtet, dass die Resonanz bei Führungen von Jugendlichen für Jugendliche am größten war. Sie räumt allerdings ein, dass solche Formate viel Personal binden und sich nur schwer verstetigen lassen. Kulturpolitiker fordern, den Eintritt für Kinder und Jugendliche generell zu erlassen, doch Museumsleiter befürchten Einnahmeausfälle, die sie nicht ausgleichen können. Ob der Wandel gelingt, hängt nach Ansicht der Direktorin davon ab, ob Politik und Häuser gemeinsam langfristig planen und die Kosten teilen. Bis dahin wollen mehrere Häuser ihre Angebote weiter testen, die Ergebnisse offenlegen und voneinander lernen, damit erfolgreiche Ideen nicht in jedem Museum neu erfunden werden müssen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_14_q1",
+     "stemDe": "Was zeigt die Erfahrung mit Online-Sammlungen?",
+     "options": [
+      "Die Besucherzahlen vor Ort verdoppeln sich.",
+      "Die Zugriffe bleiben gleich.",
+      "Die Häuser verlieren Einnahmen.",
+      "Die Zugriffe steigen, die Besucherzahlen vor Ort kaum."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Online gibt es mehr Zugriffe, vor Ort aber kaum mehr Besucher. Ein Verdoppeln der Besucherzahlen wird nicht berichtet."
+    },
+    {
+     "id": "lesen_t3_mc_14_q2",
+     "stemDe": "Was war bei der Direktorin besonders erfolgreich?",
+     "options": [
+      "Gratiseintritt für alle.",
+      "Führungen von Jugendlichen für Jugendliche.",
+      "Digitale Rundgänge.",
+      "Abendveranstaltungen für Senioren."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Am meisten Resonanz fanden Führungen von Jugendlichen für Jugendliche. Digitale Rundgänge nennt sie nicht als Erfolg."
+    },
+    {
+     "id": "lesen_t3_mc_14_q3",
+     "stemDe": "Was befürchten Museumsleiter beim Gratiseintritt?",
+     "options": [
+      "Einnahmeausfälle, die sie nicht ausgleichen können.",
+      "Weniger Interesse an Führungen.",
+      "Zu viele Kinder in den Ausstellungen.",
+      "Streit mit den Kulturpolitikern."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Gefürchtet werden Einnahmeausfälle. Zu volle Ausstellungen werden nicht erwähnt."
+    }
+   ]
   }
  ]
 }

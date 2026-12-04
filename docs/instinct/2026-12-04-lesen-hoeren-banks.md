@@ -11,3 +11,4 @@ New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoe
 - Hören batch 003 (8 tasks) merged; 28 Hören tasks.
 - ExamTrainingShotTest: scroll with a running clock (frozen clock deadlocks performScrollTo, OOM in run 47298706204). UNCOMPILED.
 - Fortschritt > Werkzeuge Prüfungstraining entry: wiring test (FortschrittExamTrainingEntryTest) and hub render test added. UNCOMPILED.
+- Lesen batch 004 (5 tasks) merged; 27 Lesen tasks.
