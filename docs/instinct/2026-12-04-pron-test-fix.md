@@ -1,0 +1,1 @@
+- Pronunciation loader test uses a truly unknown category (Z_TS becomes valid in the enum extension).

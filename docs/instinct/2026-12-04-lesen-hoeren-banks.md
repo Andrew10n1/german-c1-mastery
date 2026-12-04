@@ -4,3 +4,8 @@ New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoe
 - Prüfungstraining screen (4 Dec 2026): ExamTrainingScreen lists the Lesen and Hören tasks, plays Hören transcripts with the KI-Stimme, scores with ExamTaskScoring and explains each answer. Route ROUTE_EXAM_TRAINING, opened from Fortschritt > Werkzeuge > "Prüfungstraining" (new visible row). Nothing is saved. Gemini TTS needs network and is not testable in CI. App code UNCOMPILED until CI. Lesen batch 002 (6 tasks) and Hören batch 001 v2 (pre-shuffled options, same ids) merged; three thin explanations in lesen_t3_mc_12 were rewritten from its passage.
 - Lesen batch 003 (5 ZUORDNUNG, first real ones) and Hören batch 002 (8 tasks) merged 4 Dec 2026: 22 Lesen and 20 Hören tasks. Script-checked against all loader rules before merge.
 - Hören batches 001 and 002 v3 (expanded richtig/falsch explanations) replaced the earlier versions by id, 4 Dec 2026.
+- Hören batches 001 and 002 v4 (MC explanations expanded) replaced v3 by id.
+- Two seed Lesen tasks (lesen_t3_mc_01, lesen_t2_satz_01) rewritten to 150+ words, same ids and answers.
+- Lesen batches 001 and 002 v2 (expanded explanations) replaced earlier versions by id. Zuordnung 003 and my two seeds unchanged.
+- Lesen batch 003 v2 (one explanation fixed) replaced v1 by id.
+- Hören batch 003 (8 tasks) merged; 28 Hören tasks.

@@ -54,6 +54,13 @@ class ExamTaskBankIntegrityTest {
         }
     }
 
+    @Test fun lesenPassagesAreAtLeast150Words() {
+        lesen.forEach {
+            val words = it.passageDe.orEmpty().split(Regex("\\s+")).count { w -> w.isNotBlank() }
+            assertTrue("${it.id} has only $words words", words >= 150)
+        }
+    }
+
     @Test fun explanationsAreNeverBlank() {
         (lesen + hoeren).forEach { t -> t.questions.forEach { assertTrue(it.id, it.explanationDe.length > 20) } }
     }
