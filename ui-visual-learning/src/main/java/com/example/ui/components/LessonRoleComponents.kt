@@ -194,7 +194,7 @@ fun GrammarRoleLegend(
             Surface(
                 shape = DsShape.pill,
                 color = roleColor.copy(alpha = 0.14f),
-                border = BorderStroke(1.dp, roleColor.copy(alpha = 0.55f))
+                border = null
             ) {
                 Text(
                     text = role.labelDe,
@@ -259,15 +259,11 @@ fun InteractiveExercise(
         options.forEachIndexed { index, option ->
             val picked = selectedIndex == index
             val isCorrect = index == correctIndex
-            val borderColor = when {
-                answered && isCorrect -> palette.tertiaryAccent
-                picked -> palette.warningRed
-                else -> palette.borderStroke
-            }
+            // Immersive pass (4 Dec 2026, worker 1): no outlines. State shows through a flat fill only.
             val bgColor = when {
-                answered && isCorrect -> palette.tertiaryAccent.copy(alpha = 0.12f)
-                picked && !isCorrect -> palette.warningRed.copy(alpha = 0.12f)
-                else -> palette.elevatedSurface
+                answered && isCorrect -> Color(0xFF22C58B).copy(alpha = 0.34f)
+                picked && !isCorrect -> Color(0xFFE5446D).copy(alpha = 0.34f)
+                else -> Color.White.copy(alpha = 0.10f)
             }
             val itemModifier = Modifier
                 .fillMaxWidth()
@@ -281,7 +277,7 @@ fun InteractiveExercise(
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = bgColor,
-                border = BorderStroke(if (answered && (isCorrect || picked)) 1.5.dp else 1.dp, borderColor),
+                border = null,
                 modifier = itemModifier
             ) {
                 if (showLetterPrefixes) {
@@ -392,7 +388,7 @@ fun ReadingContext(
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             color = palette.imprintStageBg,
-            border = BorderStroke(1.5.dp, palette.borderStroke)
+            border = null
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),

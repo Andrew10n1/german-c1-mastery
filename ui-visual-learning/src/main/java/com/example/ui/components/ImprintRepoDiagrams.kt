@@ -121,7 +121,7 @@ fun ImprintMentalModelCanvas(
                     shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                     // Only the focused node is boxed; the others are plain rows (no nested boxes).
                     color = if (highlighted) palette.imprintStageSurface else androidx.compose.ui.graphics.Color.Transparent,
-                    border = if (highlighted) BorderStroke(2.dp, accent) else null
+                    border = null
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -177,7 +177,7 @@ private fun ClauseSnapTiles(
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
                 color = androidx.compose.ui.graphics.Color.Transparent,
-                border = BorderStroke(1.dp, palette.textSecondary.copy(alpha = 0.35f)),
+                border = null,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 if (selectedIndices.isEmpty()) {
@@ -365,7 +365,7 @@ fun InteractiveClauseSnapCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = androidx.compose.ui.graphics.Color.Transparent,
-        border = if (isSolved) BorderStroke(1.5.dp, palette.tertiaryAccent) else null
+        border = null
     ) {
         Column(
             modifier = Modifier.padding(vertical = 8.dp),
@@ -448,7 +448,7 @@ fun SentenceSurgeryVisualCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
         color = palette.cardSurface,
-        border = BorderStroke(1.dp, palette.borderStroke)
+        border = null
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -477,7 +477,7 @@ fun SentenceSurgeryVisualCard(
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.warningRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.28f))
+                border = null
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
@@ -528,7 +528,7 @@ fun SentenceSurgeryVisualCard(
             Surface(
                 shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                 color = palette.tertiaryAccent.copy(alpha = 0.10f),
-                border = BorderStroke(1.dp, palette.tertiaryAccent.copy(alpha = 0.4f))
+                border = null
             ) {
                 Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)

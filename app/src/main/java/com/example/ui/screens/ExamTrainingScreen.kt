@@ -263,19 +263,24 @@ internal fun ExamTaskPlayer(
             Text("Noch ${task.questions.size - answers.size} offen. Unbeantwortete zählen als falsch.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f), modifier = Modifier.padding(top = 8.dp))
         }
     } else {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("exam_result")) {
-            Text("${result.correctCount} von ${result.total} richtig", style = daylightSerif(24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_score"))
-            Spacer(Modifier.height(4.dp))
+        // Flat result band: accent wash, big score, no nested card.
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(ac.bright.copy(alpha = 0.55f), ac.deep.copy(alpha = 0.25f))))
+                .padding(horizontal = 20.dp, vertical = 22.dp).testTag("exam_result")
+        ) {
+            Text("${result.correctCount} von ${result.total} richtig", style = daylightSerif(32.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.testTag("exam_score"))
+            Spacer(Modifier.height(6.dp))
             Text(
                 if (result.allCorrect) "Alles richtig. Weiter so." else "Lies die Erklärungen und probier die Aufgabe noch einmal.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.85f)
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 17.sp, lineHeight = 24.sp), color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f)
             )
         }
         task.transcriptDe?.let {
             Spacer(Modifier.height(14.dp))
             Text("Text zum Nachlesen", style = DaylightLabel, color = PaletteB.AccentVioletLight)
             Spacer(Modifier.height(6.dp))
-            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("exam_transcript"))
+            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(com.example.ui.ds.Immersive.Glass).padding(16.dp).testTag("exam_transcript"))
         }
         Spacer(Modifier.height(16.dp))
         if (allowRetry) {
