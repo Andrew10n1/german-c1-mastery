@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
@@ -92,7 +93,7 @@ private val Ember = PaletteB.AccentVioletLight
 private val OnEmber = PaletteB.TextPrimary
 private val Soft = PaletteB.TextSecondary.copy(alpha = 0.65f)
 
-private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
+private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>, val newCardsAllowed: Boolean = true)
 
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
@@ -120,7 +121,16 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 val ranker = runCatching {
                     VocabularyFrequencyRanker.fromAssetJson(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() })
                 }.getOrNull()
-                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id })
+                // Comeback mode (4 Dec 2026, Instinct): no new cards for the first days after a
+                // break (3 days; 4 weeks after a long one). Any failure keeps new cards allowed.
+                val newAllowed = runCatching {
+                    val days = com.example.data.local.AppDatabase.getInstance(context).diagnosticDao()
+                        .observeDailyActivity().first().map { it.epochDay }
+                    val now = System.currentTimeMillis()
+                    val localDay = (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+                    com.example.domain.engine.ComebackPolicy.analyze(days, localDay).newCardsAllowed
+                }.getOrDefault(true)
+                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id }, newAllowed)
             }.getOrDefault(FlashData(emptyList(), null, emptyList(), emptyMap()))
         }
     }
@@ -137,7 +147,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 Spacer(Modifier.height(16.dp))
                 DsButton("Zurück", onBack, tag = "flashcards_back")
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
         }
     }
@@ -268,7 +278,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
     val states = remember { store.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
     val trainedBefore = remember { states.size }
-    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
+    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, maxNew = if (d.newCardsAllowed) 6 else 0, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
     var position by remember { mutableStateOf(0) }
     var knew by remember { mutableStateOf(0) }
     var requeued by remember { mutableStateOf(setOf<String>()) }

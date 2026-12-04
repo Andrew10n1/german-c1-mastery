@@ -13,3 +13,5 @@ Branch feat/comeback-mode, step 1: pure ComebackPolicy in domain-engine plus Com
 NOT yet wired: LearningReminderWorker copy, FlashcardEngine maxNew gate, catch-up UI. Floor logic duplicates the feat/fsrs-scheduler one; unify at integration.
 
 Step 2 (4 Dec 2026, Instinct): LearningReminderWorker now shows the day-3 and day-7 copy on exactly those days of silence (ComebackPolicy.nudgeTierOnDay), falls back to the normal reminder on any error. Quiet hours and POST_NOTIFICATIONS gate unchanged. Worker change is UNCOMPILED until the CI/local run below says otherwise.
+
+Step 3 (4 Dec 2026, Instinct): flashcard session gate. FlashcardScreen asks ComebackPolicy.analyze (daily_activity, local day) and passes maxNew = 0 to FlashcardEngine.buildSession while new cards are blocked (3 days after a short break, 4 weeks after a long one). Reviews are unaffected. No visible UI change. Compile status recorded in the report that accompanies this commit.
