@@ -37,6 +37,7 @@ const val ROUTE_EXAM = "exam"
 const val ROUTE_FORTSCHRITT = "fortschritt" // sub-screen: progress detail
 const val ROUTE_AI_TRAINING = "ai_training" // sub-screen: AI drills + Socratic coach
 const val ROUTE_PERSONALISATION = "personalisation" // sub-screen: Dein Deutsch (field dial, mix, reveal)
+const val ROUTE_PLACEMENT_SKILLS = "placement_skills" // sub-screen: per-skill placement after the grammar quiz
 const val ROUTE_PLACEMENT = "placement"   // sub-screen: pre-course placement quiz
 const val ROUTE_ROADMAP = "roadmap"
 const val ROUTE_STORY = "story/{scenarioId}"

@@ -1,0 +1,344 @@
+{
+ "provenance": "Selbst verfasst (Instinct, 4 Dec 2026), pending human German review. Tiers sind Schätzungen, nicht empirisch kalibriert. HOEREN-Transkripte sind selbst geschrieben und für TTS gedacht.",
+ "items": [
+  {
+   "id": "pl_les_x_01",
+   "skill": "LESEN",
+   "difficultyTier": 1,
+   "passageDe": "Die Stadtverwaltung hat angekündigt, die Parkgebühren in der Innenstadt zum Jahresbeginn um 20 Prozent zu erhöhen. Als Begründung nennt sie die gestiegenen Kosten für Instandhaltung und Kontrollen. Der Einzelhandelsverband kritisiert den Schritt: Gerade kleine Geschäfte seien auf Kunden angewiesen, die mit dem Auto anreisen. Die Verwaltung verweist dagegen auf den Ausbau des Busnetzes, der in den kommenden zwei Jahren abgeschlossen sein soll. Ob die Erhöhung tatsächlich zu weniger Verkehr führt, bleibt unter Fachleuten umstritten.",
+   "promptDe": "Worin besteht die Kritik des Einzelhandelsverbands?",
+   "options": [
+    "Die Gebühren seien im Vergleich zu anderen Städten zu niedrig.",
+    "Kunden, die mit dem Auto kommen, könnten ausbleiben.",
+    "Der Busverkehr werde zu schnell ausgebaut.",
+    "Die Kontrollen seien zu teuer."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Der Verband sagt, kleine Geschäfte seien auf Kunden mit Auto angewiesen."
+  },
+  {
+   "id": "pl_les_x_02",
+   "skill": "LESEN",
+   "difficultyTier": 1,
+   "passageDe": "Das Stadtmuseum öffnet ab März auch donnerstags bis 21 Uhr. Damit reagiert es auf den Wunsch vieler Berufstätiger, die Ausstellungen nach der Arbeit zu besuchen. Während der verlängerten Öffnungszeit ist der Eintritt für Besucher unter 26 Jahren frei. Das Café im Erdgeschoss bleibt allerdings weiterhin um 18 Uhr geschlossen, weil sich der Betrieb am Abend nach Angaben der Betreiber nicht rechnet.",
+   "promptDe": "Was gilt ab März donnerstagabends?",
+   "options": [
+    "Das Café hat länger geöffnet.",
+    "Alle Besucher zahlen weniger Eintritt.",
+    "Das Museum hat bis 21 Uhr geöffnet, junge Besucher zahlen nichts.",
+    "Das Museum schließt früher als bisher."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Nur das Museum öffnet länger; das Café bleibt bei 18 Uhr."
+  },
+  {
+   "id": "pl_les_x_03",
+   "skill": "LESEN",
+   "difficultyTier": 2,
+   "passageDe": "Immer mehr Unternehmen setzen auf hybride Arbeitsmodelle, doch die Erfahrungen fallen unterschiedlich aus. Eine aktuelle Befragung unter 800 Beschäftigten zeigt, dass zwei Drittel die Flexibilität schätzen, während rund ein Viertel über schwächeren Zusammenhalt im Team klagt. Führungskräfte berichten, dass spontane Abstimmungen schwerer fallen, wenn nicht alle gleichzeitig im Büro sind. Die Autoren der Studie empfehlen daher feste Präsenztage für Teams, ohne den Beschäftigten die Wahl der übrigen Tage zu nehmen.",
+   "promptDe": "Was empfehlen die Autoren der Studie?",
+   "options": [
+    "Alle Beschäftigten sollen vollständig ins Büro zurückkehren.",
+    "Homeoffice soll ganz abgeschafft werden.",
+    "Teams sollen gemeinsame Präsenztage haben, die übrigen Tage bleiben frei wählbar.",
+    "Führungskräfte sollen häufiger spontan Treffen ansetzen."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Empfohlen werden feste Präsenztage, aber Wahlfreiheit an den übrigen Tagen."
+  },
+  {
+   "id": "pl_les_x_04",
+   "skill": "LESEN",
+   "difficultyTier": 2,
+   "passageDe": "Der Verein „Stadtgrün“ will auf einer brachliegenden Fläche am Stadtrand einen Gemeinschaftsgarten anlegen. Das Grundstück gehört der Stadt, die einer Nutzung auf Zeit zugestimmt hat, allerdings nur unter der Bedingung, dass das Gelände nicht dauerhaft bebaut wird. Die Anwohner sind gespalten: Einige begrüßen das Projekt als Treffpunkt, andere befürchten Lärm und Parkplatzprobleme. Der Verein will deshalb im Herbst eine Informationsveranstaltung abhalten und die Pläne gemeinsam mit Interessierten überarbeiten.",
+   "promptDe": "Unter welcher Bedingung hat die Stadt zugestimmt?",
+   "options": [
+    "Der Verein muss die Fläche kaufen.",
+    "Auf dem Gelände darf nichts dauerhaft gebaut werden.",
+    "Die Anwohner müssen einstimmig zustimmen.",
+    "Der Garten muss bis zum Herbst fertig sein."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Stadt erlaubt eine Nutzung auf Zeit, aber keine dauerhafte Bebauung."
+  },
+  {
+   "id": "pl_les_x_05",
+   "skill": "LESEN",
+   "difficultyTier": 3,
+   "passageDe": "Die Debatte um künstliche Intelligenz in der Medizin wird häufig auf eine Frage verkürzt: Ersetzen Algorithmen bald den Arzt? Dabei geht es in der Praxis meist um etwas anderes. Systeme, die Röntgenbilder vorsortieren, entlasten Radiologen, entscheiden aber nicht über die Diagnose. Problematisch wird es dort, wo Trainingsdaten einseitig sind. Ein Programm, das überwiegend mit Aufnahmen hellhäutiger Patienten trainiert wurde, erkennt Hautveränderungen bei anderen Patientengruppen schlechter. Fachleute fordern daher nicht ein Verbot, sondern verbindliche Prüfverfahren, bevor solche Systeme zugelassen werden.",
+   "promptDe": "Was fordern die Fachleute laut Text?",
+   "options": [
+    "Ein generelles Verbot von KI in der Medizin.",
+    "Dass Ärzte Diagnosen vollständig an Programme abgeben.",
+    "Verbindliche Prüfverfahren vor der Zulassung.",
+    "Mehr Röntgenaufnahmen für das Training."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Gefordert werden Prüfverfahren statt Verbot."
+  },
+  {
+   "id": "pl_les_x_06",
+   "skill": "LESEN",
+   "difficultyTier": 3,
+   "passageDe": "Wer in Deutschland ein Unternehmen gründet, steht nicht nur vor der Frage nach dem Kapital. Oft kostet die Auseinandersetzung mit Formularen mehr Zeit als die Geschäftsidee selbst. Zwar wurden in den letzten Jahren einzelne Verfahren digitalisiert, doch Gründerinnen und Gründer berichten, dass sie weiterhin mehrere Ämter getrennt aufsuchen müssen. Ein Branchenverband fordert deshalb eine zentrale Anlaufstelle, die alle Anmeldungen bündelt. Das zuständige Ministerium räumt Verbesserungsbedarf ein, verweist aber auf die Zuständigkeit der Länder und lehnt eine bundesweite Lösung vorerst ab.",
+   "promptDe": "Wie reagiert das Ministerium auf die Forderung?",
+   "options": [
+    "Es sagt sofort eine zentrale Anlaufstelle zu.",
+    "Es sieht Verbesserungsbedarf, lehnt eine bundesweite Lösung aber ab.",
+    "Es bestreitet jedes Problem.",
+    "Es überträgt die Zuständigkeit auf den Branchenverband."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Das Ministerium räumt Bedarf ein, verweist aber auf die Länder."
+  },
+  {
+   "id": "pl_les_x_07",
+   "skill": "LESEN",
+   "difficultyTier": 4,
+   "passageDe": "Dass sich Sprache wandelt, gilt als unstrittig; strittig ist, ob jeder Wandel hinzunehmen ist. Puristen beklagen den Verfall des Genitivs und die Flut englischer Wörter, während Sprachwissenschaftler zu Gelassenheit raten: Wandel sei kein Verfall, sondern Ausdruck lebendigen Gebrauchs. Interessanter als die Frage nach richtig oder falsch sei, wer über Normen entscheidet. Während Wörterbücher einst als Autorität galten, bilden sie heute eher ab, was gesagt wird. Dennoch bleibt die Norm im Beruf relevant: In Bewerbungsschreiben oder Verträgen wird abweichender Sprachgebrauch häufig als Mangel an Sorgfalt gedeutet.",
+   "promptDe": "Welche Position vertreten die Sprachwissenschaftler?",
+   "options": [
+    "Sprachwandel ist ein Zeichen von Verfall.",
+    "Wörterbücher sollen strenger vorschreiben.",
+    "Sprachwandel ist normal, Gelassenheit ist angebracht.",
+    "Der Genitiv muss gesetzlich geschützt werden."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Sie raten zu Gelassenheit und sehen Wandel als lebendigen Gebrauch."
+  },
+  {
+   "id": "pl_les_x_08",
+   "skill": "LESEN",
+   "difficultyTier": 4,
+   "passageDe": "Die Annahme, eine höhere Zahl von Studienabschlüssen sichere automatisch Wohlstand, greift zu kurz. Zwar korreliert der Anteil Hochqualifizierter mit der Wirtschaftsleistung, doch Korrelation ist kein Beleg für Kausalität. Länder mit hohem Akademikeranteil verfügen häufig auch über stabile Institutionen und Forschungsinfrastruktur, die ihrerseits Wachstum begünstigen. Kritiker weisen zudem darauf hin, dass ein Überangebot an Abschlüssen zu Entwertung führen kann, wenn Stellen fehlen, die den Qualifikationen entsprechen. Plausibler erscheint daher ein Zusammenspiel aus Bildung, Investitionen und Arbeitsmarktstruktur.",
+   "promptDe": "Warum hält der Text die Annahme für zu kurz gegriffen?",
+   "options": [
+    "Weil Abschlüsse grundsätzlich wertlos sind.",
+    "Weil ein Zusammenhang allein noch keinen Ursache-Wirkung-Beleg darstellt.",
+    "Weil Länder mit vielen Akademikern wirtschaftlich schwach sind.",
+    "Weil Forschung kein Wachstum bewirkt."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Der Text betont, Korrelation sei kein Beleg für Kausalität."
+  },
+  {
+   "id": "pl_hoe_x_01",
+   "skill": "HOEREN",
+   "difficultyTier": 1,
+   "transcriptDe": "Guten Morgen, hier spricht die Hausverwaltung Wagner. Ich rufe an, weil am Donnerstag das Wasser im ganzen Haus abgestellt wird. Die Arbeiten an den Leitungen beginnen um acht Uhr und dauern voraussichtlich bis zum frühen Nachmittag. Bitte füllen Sie sich rechtzeitig Wasser ab. Falls Sie am Donnerstag nicht zu Hause sind, hinterlassen Sie bitte Ihren Schlüssel im Büro. Vielen Dank für Ihr Verständnis.",
+   "promptDe": "Warum ruft die Hausverwaltung an?",
+   "options": [
+    "Die Miete wird erhöht.",
+    "Das Wasser wird am Donnerstag abgestellt.",
+    "Die Heizung wird repariert.",
+    "Es gibt einen neuen Hausmeister."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Hausverwaltung kündigt an, dass das Wasser am Donnerstag abgestellt wird."
+  },
+  {
+   "id": "pl_hoe_x_02",
+   "skill": "HOEREN",
+   "difficultyTier": 1,
+   "transcriptDe": "Liebe Fahrgäste, wegen eines Polizeieinsatzes am Hauptbahnhof fällt die Linie 5 heute in beiden Richtungen aus. Bitte nutzen Sie die Linien 2 und 7, die zusätzlich im Fünf-Minuten-Takt fahren. Am Hauptbahnhof selbst halten die Busse heute an der Nordseite. Fahrkarten behalten ihre Gültigkeit. Wir bitten um Entschuldigung für die Unannehmlichkeiten.",
+   "promptDe": "Was sollen Fahrgäste tun?",
+   "options": [
+    "Auf die Linie 5 warten.",
+    "Ein Taxi nehmen.",
+    "Die Linien 2 und 7 benutzen.",
+    "Neue Fahrkarten kaufen."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Die Linien 2 und 7 fahren zusätzlich im Fünf-Minuten-Takt."
+  },
+  {
+   "id": "pl_hoe_x_03",
+   "skill": "HOEREN",
+   "difficultyTier": 2,
+   "transcriptDe": "In unserem Team haben wir lange diskutiert, ob wir die Projektbesprechung auf den Freitagnachmittag legen. Mehrere Kollegen haben dagegen gestimmt, weil dann viele schon im Wochenende sind. Wir haben uns deshalb auf Donnerstagvormittag geeinigt. Außerdem soll die Besprechung nicht länger als eine halbe Stunde dauern, und wer nichts beizutragen hat, muss nicht kommen.",
+   "promptDe": "Worauf hat sich das Team geeinigt?",
+   "options": [
+    "Auf Freitagnachmittag für eine lange Sitzung.",
+    "Auf Donnerstagvormittag für höchstens eine halbe Stunde.",
+    "Auf eine tägliche Besprechung.",
+    "Auf eine Besprechung nur für Führungskräfte."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Besprechung findet donnerstags vormittags statt und dauert höchstens 30 Minuten."
+  },
+  {
+   "id": "pl_hoe_x_04",
+   "skill": "HOEREN",
+   "difficultyTier": 2,
+   "transcriptDe": "Ich habe mich lange gegen ein Elektroauto gesträubt, vor allem wegen der Reichweite. Mittlerweile fahre ich aber seit einem Jahr eines und bin überrascht, wie wenig mich das stört. Zu Hause lade ich über Nacht, und auf längeren Strecken plane ich einen Ladestopp ein. Teurer ist der Wagen in der Anschaffung, dafür spare ich bei den Betriebskosten.",
+   "promptDe": "Was sagt die Sprecherin über die Betriebskosten?",
+   "options": [
+    "Sie sind höher als beim Verbrenner.",
+    "Sie sind niedriger, obwohl die Anschaffung teurer war.",
+    "Sie sind gleich hoch.",
+    "Sie hat sie nie verglichen."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Sie spart bei den Betriebskosten, die Anschaffung war teurer."
+  },
+  {
+   "id": "pl_hoe_x_05",
+   "skill": "HOEREN",
+   "difficultyTier": 3,
+   "transcriptDe": "Die Debatte um das Homeoffice wird oft zugespitzt geführt, als gäbe es nur Präsenz oder nur Heimarbeit. Die Wirklichkeit ist differenzierter. Viele Unternehmen merken, dass kreative Phasen vom persönlichen Austausch leben, konzentrierte Einzelarbeit dagegen zu Hause besser gelingt. Entscheidend ist daher weniger das Modell als die Frage, wie Teams ihre Zusammenarbeit bewusst gestalten. Wer das dem Zufall überlässt, riskiert Frust auf beiden Seiten.",
+   "promptDe": "Welche Position vertritt der Sprecher?",
+   "options": [
+    "Homeoffice sollte generell verboten werden.",
+    "Alle sollten dauerhaft von zu Hause arbeiten.",
+    "Entscheidend ist, wie Teams ihre Zusammenarbeit bewusst gestalten.",
+    "Die Debatte ist überflüssig."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Der Sprecher betont, dass es auf die bewusste Gestaltung der Zusammenarbeit ankommt."
+  },
+  {
+   "id": "pl_hoe_x_06",
+   "skill": "HOEREN",
+   "difficultyTier": 3,
+   "transcriptDe": "Bei der Bewertung von Studien sollte man nicht nur auf die Schlagzeile achten. Ein Ergebnis, das in einer kleinen Gruppe gefunden wurde, lässt sich nicht ohne Weiteres verallgemeinern. Auch wer eine Studie bezahlt hat, spielt eine Rolle, ohne dass das Ergebnis deshalb automatisch falsch wäre. Hilfreich ist es, nach unabhängigen Wiederholungen zu suchen, bevor man eine Behauptung weiterverbreitet.",
+   "promptDe": "Wozu rät die Sprecherin?",
+   "options": [
+    "Studien grundsätzlich zu ignorieren.",
+    "Nach unabhängigen Wiederholungen zu suchen.",
+    "Nur große Konzerne als Quelle zu nutzen.",
+    "Schlagzeilen vollständig zu vertrauen."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Sie rät, unabhängige Wiederholungen zu suchen, bevor man etwas weiterverbreitet."
+  },
+  {
+   "id": "pl_hoe_x_07",
+   "skill": "HOEREN",
+   "difficultyTier": 4,
+   "transcriptDe": "Es ist verführerisch, Effizienz zum obersten Maßstab politischer Entscheidungen zu erklären. Doch wer jede Verwaltungsleistung nach Kosten und Tempo misst, übersieht, dass manche Verfahren gerade deshalb langsam sind, weil sie Rechte schützen. Eine Genehmigung, die in Minuten erteilt wird, mag effizient sein, ersetzt aber keine sorgfältige Prüfung. Das heißt nicht, dass Bürokratie sakrosankt wäre; es heißt nur, dass Geschwindigkeit allein kein Qualitätsmerkmal ist.",
+   "promptDe": "Was kritisiert der Sprecher?",
+   "options": [
+    "Dass Bürokratie immer zu langsam sei.",
+    "Dass Effizienz als einziger Maßstab für Verwaltung gelten soll.",
+    "Dass Genehmigungen zu sorgfältig geprüft werden.",
+    "Dass Verwaltung zu viel kostet."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Er warnt davor, Tempo und Kosten zum alleinigen Maßstab zu machen."
+  },
+  {
+   "id": "pl_hoe_x_08",
+   "skill": "HOEREN",
+   "difficultyTier": 4,
+   "transcriptDe": "Wenn wir von Fachkräftemangel sprechen, meinen wir selten dasselbe. Für den einen heißt es, dass Stellen unbesetzt bleiben, für die andere, dass Bewerber nicht zu den Anforderungen passen. Beides stimmt in Teilen. Ein Teil des Problems ließe sich allerdings durch bessere Arbeitsbedingungen und flexiblere Einstiege lösen, ohne dass Zuwanderung als alleinige Antwort herhalten müsste. Gleichzeitig wäre es naiv zu glauben, Zuwanderung sei verzichtbar.",
+   "promptDe": "Was ist die Haltung der Sprecherin zur Zuwanderung?",
+   "options": [
+    "Sie lehnt Zuwanderung ab.",
+    "Sie hält Zuwanderung für die einzige Lösung.",
+    "Sie hält sie für nicht allein ausreichend, aber auch nicht für verzichtbar.",
+    "Sie hält sie für unwichtig."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Sie sagt, Zuwanderung sei nicht die alleinige Antwort, aber auch nicht verzichtbar."
+  }
+ ],
+ "canDo": [
+  {
+   "id": "pl_cd_s_x_01",
+   "skill": "SPRECHEN",
+   "tier": 1,
+   "statementDe": "Ich kann in einem vertrauten Alltagsgespräch meine Meinung kurz begründen."
+  },
+  {
+   "id": "pl_cd_s_x_02",
+   "skill": "SPRECHEN",
+   "tier": 1,
+   "statementDe": "Ich kann am Telefon eine einfache Auskunft einholen und bei Unklarheiten nachfragen."
+  },
+  {
+   "id": "pl_cd_s_x_03",
+   "skill": "SPRECHEN",
+   "tier": 2,
+   "statementDe": "Ich kann in einem Arbeitsgespräch Vorschläge machen und Einwände höflich aufgreifen."
+  },
+  {
+   "id": "pl_cd_s_x_04",
+   "skill": "SPRECHEN",
+   "tier": 2,
+   "statementDe": "Ich kann einen kurzen Sachverhalt zusammenhängend und ohne lange Pausen erklären."
+  },
+  {
+   "id": "pl_cd_s_x_05",
+   "skill": "SPRECHEN",
+   "tier": 3,
+   "statementDe": "Ich kann in einer Diskussion meine Position verteidigen und auf Gegenargumente flexibel eingehen."
+  },
+  {
+   "id": "pl_cd_s_x_06",
+   "skill": "SPRECHEN",
+   "tier": 3,
+   "statementDe": "Ich kann einen Fachbeitrag von etwa drei Minuten mit klarer Gliederung vortragen."
+  },
+  {
+   "id": "pl_cd_s_x_07",
+   "skill": "SPRECHEN",
+   "tier": 4,
+   "statementDe": "Ich kann auch bei komplexen Themen spontan und präzise formulieren und Nuancen der Formalität bewusst einsetzen."
+  },
+  {
+   "id": "pl_cd_s_x_08",
+   "skill": "SPRECHEN",
+   "tier": 4,
+   "statementDe": "Ich kann in schwierigen Gesprächen wie Verhandlungen vermitteln und Spannungen sprachlich auflösen."
+  },
+  {
+   "id": "pl_cd_w_x_01",
+   "skill": "SCHREIBEN",
+   "tier": 1,
+   "statementDe": "Ich kann eine kurze formelle E-Mail mit einem klaren Anliegen verfassen."
+  },
+  {
+   "id": "pl_cd_w_x_02",
+   "skill": "SCHREIBEN",
+   "tier": 1,
+   "statementDe": "Ich kann eine einfache Beschreibung eines Ablaufs oder Ereignisses schreiben."
+  },
+  {
+   "id": "pl_cd_w_x_03",
+   "skill": "SCHREIBEN",
+   "tier": 2,
+   "statementDe": "Ich kann einen strukturierten Bericht von etwa 150 Wörtern mit passenden Verbindungswörtern schreiben."
+  },
+  {
+   "id": "pl_cd_w_x_04",
+   "skill": "SCHREIBEN",
+   "tier": 2,
+   "statementDe": "Ich kann in einem Forum meine Meinung begründen und auf andere Beiträge eingehen."
+  },
+  {
+   "id": "pl_cd_w_x_05",
+   "skill": "SCHREIBEN",
+   "tier": 3,
+   "statementDe": "Ich kann eine Stellungnahme schreiben, in der ich Argumente abwäge und ein Fazit ziehe."
+  },
+  {
+   "id": "pl_cd_w_x_06",
+   "skill": "SCHREIBEN",
+   "tier": 3,
+   "statementDe": "Ich kann Grafiken oder Daten sachlich beschreiben und Schlussfolgerungen ziehen."
+  },
+  {
+   "id": "pl_cd_w_x_07",
+   "skill": "SCHREIBEN",
+   "tier": 4,
+   "statementDe": "Ich kann einen argumentativen Text von mehr als 250 Wörtern mit Nominalstil und Konjunktiv I stilsicher verfassen."
+  },
+  {
+   "id": "pl_cd_w_x_08",
+   "skill": "SCHREIBEN",
+   "tier": 4,
+   "statementDe": "Ich kann Texte sprachlich überarbeiten und Register und Stil gezielt an Leser anpassen."
+  }
+ ],
+ "version": 3
+}

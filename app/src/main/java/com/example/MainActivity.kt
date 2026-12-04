@@ -1480,7 +1480,45 @@ fun GermanC1AppRoot(
                     composable(ROUTE_PLACEMENT) {
                         com.example.ui.screens.PlacementScreen(
                             viewModel = viewModel,
-                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) }
+                            onFinished = {
+                                navController.navigate(ROUTE_PLACEMENT_SKILLS) {
+                                    popUpTo(ROUTE_PLACEMENT) { inclusive = true }
+                                }
+                            }
+                        )
+                    }
+
+                    composable(ROUTE_PLACEMENT_SKILLS) {
+                        // Hören plays the curated episode of the unit through the same controller as the session
+                        // listening step; only units with a real audioUrl are asked.
+                        val skillCtx = androidx.compose.ui.platform.LocalContext.current
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        val episodes = remember {
+                            com.example.data.curriculum.RepoBundleLoader.load(skillCtx).units
+                                .mapNotNull { u -> u.listeningEpisode?.takeIf { !it.audioUrl.isNullOrBlank() } }
+                                .associateBy { it.unitId }
+                        }
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
+                        com.example.ui.screens.PlacementSkillFlowScreen(
+                            grammarMastery = viewModel.placementResult.value?.overallGrammarMastery,
+                            onFinished = { audioController.stop(); navController.popBackStack(ROUTE_HUB, inclusive = false) },
+                            playAudio = { item ->
+                                val script = item.transcriptDe
+                                if (script != null) {
+                                    // Self-written transcript, spoken by the app's German TTS (KI-Stimme).
+                                    audioController.speakMissionTranscript(script, "placement_${item.id}")
+                                } else {
+                                    episodes[item.audioUnitId]?.let { ep ->
+                                        audioController.togglePodcastStream(
+                                            com.example.audio.PodcastEpisodeItem(
+                                                feedId = "placement", sourceName = ep.sourceLabel ?: "", title = ep.title,
+                                                audioUrl = ep.audioUrl.orEmpty(), pubDate = "", durationLabel = "", summaryDe = ep.task, sourceUrl = ep.url
+                                            )
+                                        )
+                                    }
+                                }
+                            },
+                            playableAudioIds = episodes.keys
                         )
                     }
 
@@ -1611,6 +1649,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
     articleReaderActive || route?.startsWith("session") == true ||
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
+        route == ROUTE_PLACEMENT_SKILLS ||
         route == ROUTE_PERSONALISATION ||
         route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||

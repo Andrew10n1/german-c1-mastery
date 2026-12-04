@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithTag
 import com.example.domain.engine.CanDoRating
 import com.example.domain.engine.ObjectiveAnswer

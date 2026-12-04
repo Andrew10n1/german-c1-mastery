@@ -1,0 +1,134 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.curriculum.PlacementSkillBankLoader
+import com.example.data.curriculum.PlacementSkillFlowPlan
+import com.example.domain.engine.CanDoRating
+import com.example.domain.engine.ObjectiveAnswer
+import com.example.domain.engine.PlacementSkillProfile
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
+import com.example.ui.ds.PaletteB
+import com.example.ui.ds.daylightSerif
+
+/**
+ * Per-skill placement flow (4 Dec 2026, Instinct): Lesen (and Hören when [playAudio] is given) as
+ * multiple choice, then Sprechen and Schreiben as can-do self-ratings, then the five-row result.
+ * Nothing is saved; [onFinished] hands the profile to the caller. PaletteB only, du-form, flat.
+ */
+@Composable
+fun PlacementSkillFlowScreen(
+    grammarMastery: Float?,
+    onFinished: () -> Unit,
+    playAudio: ((PlacementSkillBankLoader.SkillItem) -> Unit)? = null,
+    playableAudioIds: Set<String> = emptySet(),
+    plan: PlacementSkillFlowPlan.Plan? = null,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val activePlan = remember(plan) {
+        plan ?: PlacementSkillFlowPlan.build(PlacementSkillBankLoader.load(context), System.currentTimeMillis(), audioPlayable = { playAudio != null && it in playableAudioIds }, ttsAvailable = playAudio != null)
+    }
+    val objective = remember { mutableStateListOf<ObjectiveAnswer>() }
+    val ratings = remember { mutableStateListOf<CanDoRating>() }
+    var step by remember { mutableStateOf(0) }
+    val nQ = activePlan.questions.size
+    val total = nQ + activePlan.canDo.size
+
+    if (step >= total) {
+        val profile = remember(step) { PlacementSkillProfile.build(objective.toList(), ratings.toList(), grammarMastery, null) }
+        androidx.compose.runtime.LaunchedEffect(profile) {
+            runCatching { com.example.data.curriculum.PlacementSkillResultStore.save(context.applicationContext, profile) }
+        }
+        PlacementSkillResultScreen(profile, onContinue = onFinished, modifier = modifier)
+        return
+    }
+    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("placement_skill_flow")) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
+            Text("Frage ${step + 1} von $total", style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("placement_skill_progress"))
+            Spacer(Modifier.height(16.dp))
+            if (step < nQ) {
+                val q = activePlan.questions[step]
+                var chosen by remember(step) { mutableStateOf<Int?>(null) }
+                q.item.passageDe?.let {
+                    Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("placement_skill_passage"))
+                    Spacer(Modifier.height(16.dp))
+                }
+                if ((q.item.transcriptDe != null || q.item.audioUnitId != null) && playAudio != null) {
+                    DsButton("Anhören oder pausieren", { playAudio(q.item) }, tone = DsButtonTone.Secondary, tag = "placement_skill_play")
+                    Spacer(Modifier.height(16.dp))
+                }
+                Text(q.item.promptDe, style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
+                Spacer(Modifier.height(16.dp))
+                q.shuffledOptions.forEachIndexed { i, text ->
+                    ChoiceRow(text, selected = chosen == i, tag = "placement_skill_option_$i") { chosen = i }
+                    Spacer(Modifier.height(10.dp))
+                }
+                Spacer(Modifier.height(12.dp))
+                DsButton("Weiter", {
+                    val c = chosen ?: return@DsButton
+                    objective += ObjectiveAnswer(q.item.skill, q.item.difficultyTier, c == q.correctShuffledIndex)
+                    step++
+                }, tag = "placement_skill_next")
+                if (chosen == null) Text("Wähle eine Antwort.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp))
+            } else {
+                val s = activePlan.canDo[step - nQ]
+                Text(s.skill.labelDe, style = DaylightLabel, color = PaletteB.TextSecondary.copy(alpha = 0.7f))
+                Spacer(Modifier.height(8.dp))
+                Text(s.statementDe, style = daylightSerif(24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("placement_skill_statement"))
+                Spacer(Modifier.height(20.dp))
+                listOf("Noch nicht" to 0, "Teilweise" to 1, "Sicher" to 2).forEach { (label, value) ->
+                    ChoiceRow(label, selected = false, tag = "placement_skill_rate_$value") {
+                        ratings += CanDoRating(s.skill, s.tier, value)
+                        step++
+                    }
+                    Spacer(Modifier.height(10.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChoiceRow(text: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            .background(if (selected) PaletteB.ElevatedSurface else PaletteB.CardSurface)
+            .clickable(onClick = onClick).semantics { role = Role.Button }
+            .padding(horizontal = 16.dp, vertical = 14.dp).testTag(tag),
+        horizontalArrangement = Arrangement.Start
+    ) {
+        Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 20.sp), color = if (selected) PaletteB.AccentVioletLight else PaletteB.TextPrimary)
+    }
+}
