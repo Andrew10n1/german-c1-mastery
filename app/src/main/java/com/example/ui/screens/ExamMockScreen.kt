@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
@@ -21,6 +25,7 @@ import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Newspaper
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -32,11 +37,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.ExamMock
@@ -44,25 +54,34 @@ import com.example.data.curriculum.ExamMockLoader
 import com.example.data.curriculum.ExamSpeakingTask
 import com.example.data.curriculum.ExamTask
 import com.example.data.curriculum.ExamTaskResult
+import com.example.data.curriculum.ExamTaskSkill
 import com.example.data.curriculum.ExamWritingTask
-import com.example.ui.components.ToolTile
-import com.example.ui.components.ToolTileGrid
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DsButton
-import com.example.ui.ds.DsButtonTone
-import com.example.ui.ds.PaletteB
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveTopBar
+import com.example.ui.ds.SceneKind
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SkillScene
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.pressScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * Modelltest (4 Dec 2026, Instinct; UNCOMPILED until CI). Four fixed tests in the Goethe C1 layout:
- * Lesen, Hören, Schreiben, Sprechen. One switch, "Prüfungsmodus" (default off). Off: replay Hören as
- * often as you like, no clock. On: real rules (Hören einmal or zweimal, the clock runs, time up checks
- * the open part). Lesen and Hören reuse the Prüfungstraining player. Schreiben and Sprechen show the
- * task, then a model answer; no automatic grading. Nothing is saved. PaletteB only, du-form UI, Sie only
- * inside exam task instructions. Texts are machine-written, pending human German review.
+ * Modelltest, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
+ * UNCOMPILED until CI). Signature scene: the target. List, hub and sections sit on the Pruefung
+ * backdrop; inside a skill section the backdrop takes that skill's accent (like the Goethe
+ * Modelltest). Four fixed tests in the Goethe C1 layout: Lesen, Hören, Schreiben, Sprechen. One
+ * switch, "Prüfungsmodus" (default off). Off: replay Hören as often as you like, no clock. On:
+ * real rules (Hören einmal or zweimal, the clock runs, time up checks the open part). Lesen and
+ * Hören reuse the Prüfungstraining player. Schreiben and Sprechen show the task, then a model
+ * answer; no automatic grading. Nothing is saved. Du-form UI, Sie only inside exam task
+ * instructions. Texts are machine-written, pending human German review. All test tags and texts
+ * are kept.
  */
 @Composable
 fun ExamMockScreen(
@@ -98,16 +117,49 @@ fun ExamMockScreen(
     }
     val secondsLeft = clockKey?.let { remaining[it] ?: budgetSeconds(mock!!, section!!) }
 
-    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("exam_mock")) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
-            when {
-                mock == null -> MockList(loaded, results, examMode, { examMode = it }, { mockId = it }, onBack)
-                section == null -> MockHub(mock, results, examMode, { examMode = it }, { section = it }, { mockId = null })
-                else -> MockSection(
-                    mock = mock, section = section!!, results = results, examMode = examMode, secondsLeft = secondsLeft,
-                    openPartId = openPartId, onOpenPart = { openPartId = it }, onSpeak = onSpeak,
-                    onBack = { openPartId = null; section = null }
+    val ac = when (section) {
+        "lesen" -> SkillAccent.Lesen
+        "hoeren" -> SkillAccent.Hoeren
+        "sprechen" -> SkillAccent.Sprechen
+        "schreiben" -> SkillAccent.Schreiben
+        else -> SkillAccent.Pruefung
+    }
+    val label = when {
+        mock == null -> "Modelltest"
+        section == null -> "Modelltest"
+        else -> section!!.replaceFirstChar { it.uppercase() }
+    }
+
+    Box(modifier.fillMaxSize().testTag("exam_mock")) {
+        ImmersiveBackdrop(ac, decor = HeroDecor.Pages) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+                ImmersiveTopBar(
+                    label = label,
+                    current = if (mock == null) 1 else if (section == null) 2 else 3,
+                    total = 3,
+                    onBack = {
+                        when {
+                            openPartId != null -> openPartId = null
+                            section != null -> section = null
+                            mock != null -> mockId = null
+                            else -> onBack()
+                        }
+                    },
+                    tag = "mock",
+                    accent = ac
                 )
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 20.dp)) {
+                    when {
+                        mock == null -> MockList(loaded, results, examMode, { examMode = it }, { mockId = it })
+                        section == null -> MockHub(mock, results, examMode, { examMode = it }, { section = it })
+                        else -> MockSection(
+                            mock = mock, section = section!!, results = results, examMode = examMode, secondsLeft = secondsLeft,
+                            openPartId = openPartId, onOpenPart = { openPartId = it }, onSpeak = onSpeak,
+                            onBack = { openPartId = null; section = null }, ac = ac
+                        )
+                    }
+                    Spacer(Modifier.height(28.dp))
+                }
             }
         }
     }
@@ -122,26 +174,35 @@ private fun budgetSeconds(mock: ExamMock, section: String): Int = when (section)
 
 private fun clockText(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
 
+private val MockBody = androidx.compose.ui.text.TextStyle(
+    fontFamily = com.example.ui.ds.InterDaylightFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 16.sp,
+    lineHeight = 22.sp
+)
+
 @Composable
-private fun ExamModeSwitch(examMode: Boolean, onChange: (Boolean) -> Unit) {
+private fun ExamModeSwitch(examMode: Boolean, onChange: (Boolean) -> Unit, ac: SkillAccent) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface).padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Prüfungsmodus", style = daylightSerif(19.sp), color = PaletteB.TextPrimary)
+            Text("Prüfungsmodus", style = daylightSerif(20.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Spacer(Modifier.height(2.dp))
             Text(
                 if (examMode) "An: Hören einmal oder zweimal, die Zeit läuft." else "Aus: beliebig oft hören, ohne Zeitdruck.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 18.sp),
+                color = Color.White.copy(alpha = 0.7f),
                 modifier = Modifier.testTag("mock_mode_label")
             )
         }
         Switch(
             checked = examMode, onCheckedChange = onChange, modifier = Modifier.testTag("mock_exam_mode"),
             colors = SwitchDefaults.colors(
-                checkedThumbColor = PaletteB.TextPrimary, checkedTrackColor = PaletteB.PrimaryFill,
-                uncheckedThumbColor = PaletteB.TextSecondary, uncheckedTrackColor = PaletteB.ElevatedSurface,
-                uncheckedBorderColor = PaletteB.BorderStroke
+                checkedThumbColor = Color.White, checkedTrackColor = ac.bright,
+                uncheckedThumbColor = Color.White.copy(alpha = 0.8f), uncheckedTrackColor = Immersive.Glass,
+                uncheckedBorderColor = Color.Transparent
             )
         )
     }
@@ -154,103 +215,121 @@ private fun scoreText(results: Map<String, ExamTaskResult>, tasks: List<ExamTask
     return "${done.sumOf { it.correctCount }} von $total richtig"
 }
 
+/** Big glass row: icon disc in the accent hue, serif title, quiet subtitle. */
+@Composable
+private fun MockRow(title: String, sub: String, icon: ImageVector, tag: String, accent: SkillAccent, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp))
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.07f))))
+            .pressScale(onClick).heightIn(min = 88.dp).padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(54.dp).clip(CircleShape).background(Brush.linearGradient(listOf(accent.deep, accent.bright))), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+        }
+        Spacer(Modifier.width(16.dp))
+        Column {
+            Text(title, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Spacer(Modifier.height(2.dp))
+            Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+        }
+    }
+}
+
 @Composable
 private fun MockList(
     mocks: List<ExamMock>, results: Map<String, ExamTaskResult>, examMode: Boolean,
-    onExamMode: (Boolean) -> Unit, onOpen: (String) -> Unit, onBack: () -> Unit
+    onExamMode: (Boolean) -> Unit, onOpen: (String) -> Unit
 ) {
-    Text("Modelltest", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
-    Spacer(Modifier.height(6.dp))
+    val ac = SkillAccent.Pruefung
+    SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(150.dp))
+    Spacer(Modifier.height(10.dp))
+    Text("Modelltest", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 42.sp), color = Color.White)
+    Spacer(Modifier.height(8.dp))
     Text(
         "Vier Tests im Format von Goethe C1. Eigene Texte, keine Original-Prüfung, kürzer als in der echten Prüfung.",
-        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f)
+        style = MockBody, color = Color.White.copy(alpha = 0.8f)
     )
     Spacer(Modifier.height(18.dp))
-    ExamModeSwitch(examMode, onExamMode)
+    ExamModeSwitch(examMode, onExamMode, ac)
     Spacer(Modifier.height(18.dp))
     if (mocks.isEmpty()) {
-        Text("Gerade sind keine Modelltests geladen.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("mock_empty"))
+        Text("Gerade sind keine Modelltests geladen.", style = MockBody, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("mock_empty"))
     } else {
-        val byTag = mocks.associateBy { "mock_tile_${it.id}" }
-        ToolTileGrid(
-            tiles = mocks.map { m ->
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            mocks.forEach { m ->
                 val parts = listOfNotNull(scoreText(results, m.lesen)?.let { "Lesen" }, scoreText(results, m.hoeren)?.let { "Hören" })
-                ToolTile("mock_tile_${m.id}", m.titleDe, Icons.Rounded.Assignment, if (parts.isEmpty()) null else parts.joinToString(" · ") + " gemacht")
-            },
-            onClick = { t -> byTag[t.tag]?.let { onOpen(it.id) } }
-        )
+                MockRow(m.titleDe, if (parts.isEmpty()) "Lesen, Hören, Schreiben, Sprechen" else parts.joinToString(" · ") + " gemacht",
+                    Icons.Rounded.Assignment, "mock_tile_${m.id}", ac) { onOpen(m.id) }
+            }
+        }
     }
-    Spacer(Modifier.height(18.dp))
-    DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "mock_back")
 }
 
 @Composable
 private fun MockHub(
     mock: ExamMock, results: Map<String, ExamTaskResult>, examMode: Boolean,
-    onExamMode: (Boolean) -> Unit, onSection: (String) -> Unit, onBack: () -> Unit
+    onExamMode: (Boolean) -> Unit, onSection: (String) -> Unit
 ) {
-    Text(mock.titleDe, style = daylightSerif(30.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("mock_title"))
+    Text(mock.titleDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White, modifier = Modifier.testTag("mock_title"))
     Spacer(Modifier.height(18.dp))
-    ExamModeSwitch(examMode, onExamMode)
+    ExamModeSwitch(examMode, onExamMode, SkillAccent.Pruefung)
     Spacer(Modifier.height(18.dp))
-    ToolTileGrid(
-        tiles = listOf(
-            ToolTile("mock_skill_lesen", "Lesen", Icons.Rounded.Newspaper, scoreText(results, mock.lesen) ?: "${mock.lesenItemCount} Aufgaben"),
-            ToolTile("mock_skill_hoeren", "Hören", Icons.Rounded.Hearing, scoreText(results, mock.hoeren) ?: "${mock.hoerenItemCount} Aufgaben"),
-            ToolTile("mock_skill_schreiben", "Schreiben", Icons.Rounded.EditNote, "${mock.schreiben.size} Texte"),
-            ToolTile("mock_skill_sprechen", "Sprechen", Icons.Rounded.Mic, "${mock.sprechen.size} Teile"),
-        ),
-        onClick = { onSection(it.tag.removePrefix("mock_skill_")) }
-    )
-    Spacer(Modifier.height(18.dp))
-    DsButton("Zu den Modelltests", onBack, tone = DsButtonTone.Text, tag = "mock_hub_back")
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        MockRow("Lesen", scoreText(results, mock.lesen) ?: "${mock.lesenItemCount} Aufgaben", Icons.Rounded.Newspaper, "mock_skill_lesen", SkillAccent.Lesen) { onSection("lesen") }
+        MockRow("Hören", scoreText(results, mock.hoeren) ?: "${mock.hoerenItemCount} Aufgaben", Icons.Rounded.Hearing, "mock_skill_hoeren", SkillAccent.Hoeren) { onSection("hoeren") }
+        MockRow("Schreiben", "${mock.schreiben.size} Texte", Icons.Rounded.EditNote, "mock_skill_schreiben", SkillAccent.Schreiben) { onSection("schreiben") }
+        MockRow("Sprechen", "${mock.sprechen.size} Teile", Icons.Rounded.Mic, "mock_skill_sprechen", SkillAccent.Sprechen) { onSection("sprechen") }
+    }
 }
 
 @Composable
-private fun ClockChip(secondsLeft: Int?) {
+private fun ClockChip(secondsLeft: Int?, ac: SkillAccent) {
     if (secondsLeft == null) return
     Text(
         if (secondsLeft > 0) "Noch ${clockText(secondsLeft)}" else "Die Zeit ist um.",
-        style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("mock_timer")
+        style = DaylightLabel, color = if (secondsLeft > 0) ac.glow else Immersive.Bad,
+        modifier = Modifier
+            .clip(RoundedCornerShape(16.dp)).background(Immersive.Glass)
+            .padding(horizontal = 14.dp, vertical = 8.dp).testTag("mock_timer")
     )
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(12.dp))
 }
 
 @Composable
 private fun MockSection(
     mock: ExamMock, section: String, results: MutableMap<String, ExamTaskResult>, examMode: Boolean, secondsLeft: Int?,
-    openPartId: String?, onOpenPart: (String?) -> Unit, onSpeak: ((String, String) -> Unit)?, onBack: () -> Unit
+    openPartId: String?, onOpenPart: (String?) -> Unit, onSpeak: ((String, String) -> Unit)?, onBack: () -> Unit, ac: SkillAccent
 ) {
     val tasks = if (section == "lesen") mock.lesen else mock.hoeren
     when (section) {
         "lesen", "hoeren" -> {
             val open = openPartId?.let { id -> tasks.firstOrNull { it.id == id } }
-            ClockChip(secondsLeft)
+            ClockChip(secondsLeft, ac)
             if (open == null) {
-                Text(if (section == "lesen") "Lesen" else "Hören", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+                Text(if (section == "lesen") "Lesen" else "Hören", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
                 Spacer(Modifier.height(16.dp))
-                val byTag = tasks.associateBy { "mock_part_${it.id}" }
-                ToolTileGrid(
-                    tiles = tasks.map { t ->
-                        val label = if (section == "hoeren" && t.teil == 3) t.titleDe.removePrefix("Teil 3: ") .let { "Teil 3, $it" } else "Teil ${t.teil}"
-                        ToolTile(
-                            "mock_part_${t.id}", label,
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    tasks.forEach { t ->
+                        val label = if (section == "hoeren" && t.teil == 3) t.titleDe.removePrefix("Teil 3: ").let { "Teil 3, $it" } else "Teil ${t.teil}"
+                        MockRow(
+                            label,
+                            results[t.id]?.let { "${it.correctCount} von ${it.total} richtig" } ?: "${t.questions.size} Aufgaben",
                             if (section == "lesen") Icons.Rounded.Newspaper else Icons.Rounded.Hearing,
-                            results[t.id]?.let { "${it.correctCount} von ${it.total} richtig" } ?: "${t.questions.size} Aufgaben"
-                        )
-                    },
-                    onClick = { tile -> byTag[tile.tag]?.let { onOpenPart(it.id) } }
-                )
+                            "mock_part_${t.id}", ac
+                        ) { onOpenPart(t.id) }
+                    }
+                }
                 scoreText(results, tasks)?.let {
                     Spacer(Modifier.height(16.dp))
-                    Text(it, style = daylightSerif(22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("mock_skill_score"))
+                    Text(it, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, modifier = Modifier.testTag("mock_skill_score"))
                 }
                 Spacer(Modifier.height(18.dp))
-                DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "mock_section_back")
+                ImmersiveButton("Zurück", onBack, "mock_section_back", primary = false, accent = ac)
             } else {
                 ExamTaskPlayer(
                     task = open, onSpeak = onSpeak, onClose = { onOpenPart(null) },
-                    maxPlays = if (examMode && open.skill == com.example.data.curriculum.ExamTaskSkill.HOEREN) open.maxPlays else null,
+                    maxPlays = if (examMode && open.skill == ExamTaskSkill.HOEREN) open.maxPlays else null,
                     forceCheck = examMode && secondsLeft == 0,
                     allowRetry = !examMode, closeLabel = "Zur Übersicht",
                     onChecked = { results[open.id] = it }
@@ -258,83 +337,85 @@ private fun MockSection(
             }
         }
         "schreiben" -> {
-            ClockChip(secondsLeft)
-            WritingSection(mock.schreiben, onBack)
+            ClockChip(secondsLeft, ac)
+            WritingSection(mock.schreiben, onBack, ac)
         }
-        else -> SpeakingSection(mock.sprechen, examMode, onBack)
+        else -> {
+            ClockChip(secondsLeft, ac)
+            SpeakingSection(mock.sprechen, examMode, onBack, ac)
+        }
     }
 }
 
 @Composable
-private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit) {
-    Text("Schreiben", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac: SkillAccent) {
+    Text("Schreiben", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
     Spacer(Modifier.height(16.dp))
     tasks.forEach { t ->
         var text by remember(t.teil) { mutableStateOf("") }
         var showModel by remember(t.teil) { mutableStateOf(false) }
         val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
-        Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+        Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(8.dp))
-        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_write_task_${t.teil}"))
+        Text(t.taskDe, style = MockBody, color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("mock_write_task_${t.teil}"))
         Spacer(Modifier.height(12.dp))
         BasicTextField(
             value = text, onValueChange = { text = it },
-            textStyle = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp, color = PaletteB.TextPrimary),
-            cursorBrush = SolidColor(PaletteB.AccentVioletLight),
-            modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface).padding(14.dp)
+            textStyle = MockBody.copy(color = Color.White), cursorBrush = SolidColor(ac.glow),
+            modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(16.dp)
                 .testTag("mock_write_input_${t.teil}")
         )
         Spacer(Modifier.height(6.dp))
-        Text("$words von etwa ${t.words} Wörtern · ${t.minutes} Min.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("mock_write_count_${t.teil}"))
+        Text("$words von etwa ${t.words} Wörtern · ${t.minutes} Min.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f), modifier = Modifier.testTag("mock_write_count_${t.teil}"))
         Spacer(Modifier.height(10.dp))
         if (!showModel) {
-            DsButton("Mustertext zeigen", { showModel = true }, tone = DsButtonTone.Secondary, tag = "mock_write_model_${t.teil}")
+            ImmersiveButton("Mustertext zeigen", { showModel = true }, "mock_write_model_${t.teil}", primary = false, accent = ac)
         } else {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("mock_write_model_text_${t.teil}")) {
-                Text("Mustertext", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp).testTag("mock_write_model_text_${t.teil}")) {
+                Text("Mustertext", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
-                Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
+                Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = MockBody, color = Color.White.copy(alpha = 0.9f))
                 Spacer(Modifier.height(10.dp))
-                Text("Darauf achtest du: ${t.criteriaDe}", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
+                Text("Darauf achtest du: ${t.criteriaDe}", style = MockBody.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.8f))
             }
         }
         Spacer(Modifier.height(24.dp))
     }
-    DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "mock_section_back")
+    ImmersiveButton("Zurück", onBack, "mock_section_back", primary = false, accent = ac)
 }
 
 @Composable
-private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, onBack: () -> Unit) {
-    Text("Sprechen", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, onBack: () -> Unit, ac: SkillAccent) {
+    Text("Sprechen", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
     Spacer(Modifier.height(16.dp))
     tasks.forEach { t ->
         var showModel by remember(t.teil) { mutableStateOf(false) }
-        Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+        Text("Teil ${t.teil} · ${t.typeDe}", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(8.dp))
-        Text(t.taskDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary, modifier = Modifier.testTag("mock_speak_task_${t.teil}"))
+        Text(t.taskDe, style = MockBody, color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("mock_speak_task_${t.teil}"))
         Spacer(Modifier.height(8.dp))
         Text(
             buildString {
                 append("${t.minutes} Min.")
                 if (examMode && t.prepMinutes != null) append(" · ${t.prepMinutes} Min. Vorbereitung")
             },
-            style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f)
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f)
         )
         if (t.noteDe.isNotBlank()) {
             Spacer(Modifier.height(6.dp))
-            Text(t.noteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 20.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
+            Text(t.noteDe, style = MockBody.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.75f))
         }
         Spacer(Modifier.height(10.dp))
         if (!showModel) {
-            DsButton("Musterskizze zeigen", { showModel = true }, tone = DsButtonTone.Secondary, tag = "mock_speak_model_${t.teil}")
+            ImmersiveButton("Musterskizze zeigen", { showModel = true }, "mock_speak_model_${t.teil}", primary = false, accent = ac)
         } else {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("mock_speak_model_text_${t.teil}")) {
-                Text("Musterskizze", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp).testTag("mock_speak_model_text_${t.teil}")) {
+                Text("Musterskizze", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
-                Text(t.modelDe ?: "Für diesen Teil gibt es noch keine Musterskizze.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary)
+                Text(t.modelDe ?: "Für diesen Teil gibt es noch keine Musterskizze.", style = MockBody, color = Color.White.copy(alpha = 0.9f))
             }
         }
         Spacer(Modifier.height(24.dp))
     }
-    DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "mock_section_back")
+    ImmersiveButton("Zurück", onBack, "mock_section_back", primary = false, accent = ac)
 }

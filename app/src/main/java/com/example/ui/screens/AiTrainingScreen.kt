@@ -1,27 +1,45 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.audio.DialogueTtsController
+import com.example.audio.speedLabel
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
@@ -29,73 +47,34 @@ import com.example.ui.ArenaMode
 import com.example.ui.ArenaUiState
 import com.example.ui.DrillGenUiState
 import com.example.ui.TutorStreamUiState
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsIconAction
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsScreen
-import com.example.ui.ds.DsScreenHeader
-import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.ExamInfoRow
+import com.example.ui.ds.GlassState
+import com.example.ui.ds.GlassTile
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.SceneKind
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.pressScale
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.SpectralReadingFamily
-import com.example.ui.theme.VibePalette
-import com.example.audio.speedLabel
 
 /**
- * KI-Training (wired 25 Nov 2026): surfaces the previously unreachable
- * ViewModel capabilities — AI custom drills (`generateAdaptiveAiDrills` +
- * the arena answer flow), the Socratic tutor stream (`askSocraticCoach`),
- * and visible recording errors — behind one learner-facing panel.
+ * KI-Training, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
+ * UNCOMPILED until CI). Signature scene: the spark network — the coach connects your errors. The
+ * surface keeps everything the interaction tests assert (kicker "KI-TRAINING", every button text,
+ * the tally, the option tags, the tutor placeholder) and every behaviour: one drill at a time with
+ * instant right/wrong tile states, the explanation as a lesson (why it works + the trap note), the
+ * Socratic coach asking one question and waiting. Ghost/outline actions became glass pills, the
+ * drill options became glass tiles, errors read in the Bad hue.
  *
- * 29 Nov 2026 (lane D): the visual-pass DsScreen change passed
- * `modifier = modifier` to [DsScreen] without declaring a `modifier`
- * parameter, so the file did not compile at HEAD `a7ac5317` (unresolved
- * reference `:50`). The parameter is now declared (defaulted, so the
- * existing call site is unaffected).
- *
- * Redesign 29 Nov 2026 (W6a, directive §3.5): Üben rules — one task, one
- * focus; feedback as a lesson, not a verdict (correct → WHY it works;
- * wrong → the linguistic difference). Sprechen rules where the coach is
- * conversational: the Socratic coach asks ONE question at a time and
- * waits; it does not lecture in a bubble. [TutorStreamUiState] holds a
- * single current turn (no turn history exists), so there is no chat wall
- * to delete — the change is presentational: one focused coach turn as
- * the centrepiece, the answer field beneath it, waiting.
- *
- * Visual-first de-text (29 Nov 2026): the two glass cards are gone — the
- * drills and the tutor are open sections separated by one quiet rule, the
- * way the Dweller/NatGeo references compose (imagery and one focal element
- * lead, no card dashboard). Cut: the header subtitle (it restated the
- * section header), the idle drills intro paragraph, and the "Frag den
- * Coach" paragraph (the header + input + button already say what to do).
- * Kept verbatim: the German prompt, the options, the "WARUM DAS STIMMT"
- * explanation, the coach's question, every button. Error strings are
- * capped at two lines (presentational only — the message itself, and the
- * underlying English-AI-error bug, belong to another lane).
- *
- * Entdecken resources lane (29 Nov 2026): the back control moved from a
- * bare centred word at the bottom to a chevron + "Zurück" at the top
- * (study-card pattern), fixing the device-reported GAP-1 rendering.
- *
- * TRAIN (experience direction §05, move 7, 29 Nov 2026): one template no
- * longer governs all drills. The arena item now renders through a
- * per-type switch on [C1QuizItem.pillar] — grammar shows the linguistic
- * transformation (archetype kicker + gap sentence, context as a quiet
- * source line), vocabulary shows retrieval in context (the context leads
- * large, the prompt follows as the retrieval question), speaking/
- * pragmatics shows the conversation (the turn leads, the situation
- * follows), rhetoric shows the document (the passage in body text, the
- * prompt as the argument decision). Only the shared shell is common
- * chrome: the tally, the options, check/advance, and the feedback block.
- * The feedback block now also renders the item's `trapNote` — the
- * "why the others don't work" note the banks already author per item
- * (bank + AI drills both carry it; `GeminiC1Service` requires it) and
- * that no screen rendered before. No new exercise types, no new data,
- * no new German strings: kickers are `archetype.labelDe` /
- * `pillar.shortLabel`, both repo strings.
+ * Earlier notes that still hold: drillGenState is only rendered when no arena session is running
+ * (A-09, 29 Nov 2026); the tutor question survives rotation (A-08); per-pillar task bodies
+ * (TRAIN §05, move 7) decide which field leads; listening items play the on-device TTS and reveal
+ * the transcript only after the first listen.
  */
 @Composable
 private fun AiTrainingDrillSection(
@@ -105,212 +84,172 @@ private fun AiTrainingDrillSection(
     onSelectArenaOption: (Int) -> Unit,
     onSubmitArenaAnswer: () -> Unit,
     onAdvanceArena: () -> Unit,
-    palette: VibePalette
+    ac: SkillAccent
 ) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            DsSectionHeader(title = "KI-DRILLS ZU DEINEN FEHLERN")
-            // Generation status drives the section; the quiz itself comes from arenaState
-            // (generateAdaptiveAiDrills hands its items to startArenaSession).
-            val arena = arenaState
-            when {
-                // (Bug scan A-09, 29 Nov 2026.) The live quiz is checked
-                // FIRST: drillGenState used to be checked before the arena,
-                // so a (re-)generation while a quiz was in progress hid the
-                // live quiz behind a loading line. Error/Loading/Idle only
-                // render when no session is running.
-                arena.mode == ArenaMode.AI_CUSTOM_DRILLS && !arena.sessionFinished -> {
-                    val item = arena.currentItem
-                    if (item == null) {
-                        DsGhostAction(text = "Neue Drills generieren", onClick = onGenerateDrills)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("KI-DRILLS ZU DEINEN FEHLERN", style = DaylightLabel, color = ac.glow)
+        val arena = arenaState
+        when {
+            // (Bug scan A-09, 29 Nov 2026.) The live quiz is checked FIRST.
+            arena.mode == ArenaMode.AI_CUSTOM_DRILLS && !arena.sessionFinished -> {
+                val item = arena.currentItem
+                if (item == null) {
+                    ImmersiveButton("Neue Drills generieren", onGenerateDrills, "ai_training_regen_empty", primary = false, accent = ac)
+                } else {
+                    Text(
+                        "Aufgabe ${arena.questionNumber}/${arena.totalQuestions} · ${arena.correctInSession} richtig",
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+                        color = Color.White.copy(alpha = 0.8f)
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    // TRAIN (29 Nov 2026, §05 / move 7): the exercise type decides the layout.
+                    if (item.spokenAudioText != null) {
+                        ListeningTaskBody(item, ac)
                     } else {
-                        Text(
-                            "Aufgabe ${arena.questionNumber}/${arena.totalQuestions} · ${arena.correctInSession} richtig",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.accentFor(DsMood.PRIMARY)
-                        )
-                        // TRAIN (29 Nov 2026, §05 / move 7): the exercise
-                        // type decides the layout — one template must not
-                        // govern all of them. The switch reads the item's
-                        // own pillar; the options, the check/advance
-                        // buttons and the feedback block below are the
-                        // shared shell, identical for every type.
-                        // TRAIN (29 Nov 2026, lane 3a): audio first when the
-                        // item carries spoken text — Hörverstehen diagnostic
-                        // items bring `spokenAudioText` from the bundle
-                        // (RepoBundleLoader); the layout plays it with the
-                        // on-device TTS and reveals the transcript only
-                        // after the first listen. No invented audio: the
-                        // text is authored bundle data, the voice is the
-                        // device's own TTS.
-                        if (item.spokenAudioText != null) {
-                            ListeningTaskBody(item)
-                        } else {
-                            when (item.pillar) {
-                                C1Pillar.NOMINALISIERUNG,
-                                C1Pillar.KONJUNKTIV,
-                                C1Pillar.SATZGEFUEGE -> GrammarTaskBody(item)
-                                // D7 (29 Nov 2026): the two collocation
-                                // pillars fell through the switch and
-                                // rendered no task body at all — they are
-                                // vocabulary, same retrieval-in-context
-                                // layout as NOMEN_VERB.
-                                C1Pillar.NOMEN_VERB,
-                                C1Pillar.ADJEKTIV_NOMEN,
-                                C1Pillar.VERB_ADVERB -> VocabularyTaskBody(item)
-                                C1Pillar.MODALPARTIKELN -> ConversationTaskBody(item)
-                                C1Pillar.RHETORIK -> ArgumentTaskBody(item)
-                            }
+                        when (item.pillar) {
+                            C1Pillar.NOMINALISIERUNG,
+                            C1Pillar.KONJUNKTIV,
+                            C1Pillar.SATZGEFUEGE -> GrammarTaskBody(item, ac)
+                            C1Pillar.NOMEN_VERB,
+                            C1Pillar.ADJEKTIV_NOMEN,
+                            C1Pillar.VERB_ADVERB -> VocabularyTaskBody(item, ac)
+                            C1Pillar.MODALPARTIKELN -> ConversationTaskBody(item, ac)
+                            C1Pillar.RHETORIK -> ArgumentTaskBody(item, ac)
                         }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         item.options.forEachIndexed { index, option ->
                             val selected = arena.selectedOptionIndex == index
                             val revealed = arena.isSubmitted
                             val st = when {
-                                revealed && index == item.correctIndex -> com.example.ui.ds.ExamTileState.Right
-                                revealed && selected -> com.example.ui.ds.ExamTileState.Wrong
-                                revealed -> com.example.ui.ds.ExamTileState.Dim
-                                selected -> com.example.ui.ds.ExamTileState.Selected
-                                else -> com.example.ui.ds.ExamTileState.Idle
+                                revealed && index == item.correctIndex -> GlassState.Right
+                                revealed && selected -> GlassState.Wrong
+                                revealed -> GlassState.Dim
+                                selected -> GlassState.Selected
+                                else -> GlassState.Idle
                             }
-                            com.example.ui.ds.ExamOptionTile(
-                                ('A' + index).toString(), option, st,
+                            GlassTile(
+                                ('A' + index).toString(), option, st, ac,
                                 { if (!revealed && !arena.isRecording && !arena.isAdvancing) onSelectArenaOption(index) },
                                 "ai_training_option_$index"
                             )
                         }
-                        if (arena.isSubmitted) {
-                            arena.submissionError?.let {
-                                Text(
-                                    it,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = palette.warningRed
-                                )
-                            }
-                            // Feedback is a lesson, not a verdict (§3.5): the
-                            // explanation says WHY the correct form works, in
-                            // the sentence's own terms — the ✓/✗ marking above
-                            // already shows the learner's form against the
-                            // correct one. The trap note says why the other
-                            // options fail here (§05: "warum die anderen
-                            // Möglichkeiten hier nicht funktionieren") — it
-                            // is authored per item in the banks and required
-                            // of AI drills, and was never rendered before.
-                            com.example.ui.ds.ExamInfoRow(
-                                "Warum das stimmt",
-                                listOfNotNull(item.explanationDe, item.trapNote.takeIf { it.isNotBlank() }),
-                                "ai_training_explanation", initiallyOpen = true
-                            )
-                            DsGlowButton(
-                                text = if (arena.isAdvancing) "Nächste Aufgabe wird geladen …" else "Weiter",
-                                onClick = onAdvanceArena,
-                                mood = DsMood.PRIMARY,
-                                enabled = !arena.isAdvancing
-                            )
-                        } else if (arena.isRecording) {
-                            Text("Antwort wird gespeichert …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        } else if (arena.selectedOptionIndex != null) {
-                            DsGlowButton(text = "Antwort prüfen", onClick = onSubmitArenaAnswer, mood = DsMood.PRIMARY, enabled = !arena.isRecording)
+                    }
+                    if (arena.isSubmitted) {
+                        arena.submissionError?.let {
+                            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Immersive.Bad)
                         }
+                        // Feedback is a lesson, not a verdict (§3.5): WHY the correct form works,
+                        // plus the trap note — why the others fail here.
+                        ExamInfoRow(
+                            "Warum das stimmt",
+                            listOfNotNull(item.explanationDe, item.trapNote.takeIf { it.isNotBlank() }),
+                            "ai_training_explanation", initiallyOpen = true
+                        )
+                        ImmersiveButton(
+                            text = if (arena.isAdvancing) "Nächste Aufgabe wird geladen …" else "Weiter",
+                            onClick = onAdvanceArena,
+                            tag = "ai_training_advance",
+                            accent = ac,
+                            enabled = !arena.isAdvancing
+                        )
+                    } else if (arena.isRecording) {
+                        Text("Antwort wird gespeichert …", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+                    } else if (arena.selectedOptionIndex != null) {
+                        ImmersiveButton("Antwort prüfen", onSubmitArenaAnswer, "ai_training_check", accent = ac, enabled = !arena.isRecording)
                     }
                 }
-                drillGenState is DrillGenUiState.Error -> {
-                    Text(
-                        drillGenState.message,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.warningRed,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    DsGhostAction(text = "Erneut versuchen", onClick = onGenerateDrills)
-                }
-                drillGenState is DrillGenUiState.Loading -> Text(
-                    "Der Coach stellt deine Übungen zusammen …",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
+            }
+            drillGenState is DrillGenUiState.Error -> {
+                Text(
+                    drillGenState.message,
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                    color = Immersive.Bad,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
-                drillGenState is DrillGenUiState.Idle -> {
-                    DsGlowButton(text = "Drills generieren", onClick = onGenerateDrills, mood = DsMood.PRIMARY)
-                }
-                else -> {
-                    Text("Drills abgeschlossen.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    DsGhostAction(text = "Neue Drills generieren", onClick = onGenerateDrills)
-                }
+                ImmersiveButton("Erneut versuchen", onGenerateDrills, "ai_training_retry", primary = false, accent = ac)
+            }
+            drillGenState is DrillGenUiState.Loading -> Text(
+                "Der Coach stellt deine Übungen zusammen …",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                color = Color.White.copy(alpha = 0.75f)
+            )
+            drillGenState is DrillGenUiState.Idle -> {
+                ImmersiveButton("Drills generieren", onGenerateDrills, "ai_training_generate", accent = ac)
+            }
+            else -> {
+                Text("Drills abgeschlossen.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp), color = Color.White)
+                ImmersiveButton("Neue Drills generieren", onGenerateDrills, "ai_training_regen_done", primary = false, accent = ac)
             }
         }
-
-        // One quiet rule between the two sections — no second box.
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.15f))
-
-        // ---- Socratic tutor ----
-        // §3.5 (29 Nov 2026, W6a): one question at a time, and the coach
-        // waits. The coach's current turn is the centrepiece — a single
-        // question to answer, not a lecture in a bubble — and the input
-        // beneath it is the learner's answer, not a chat box. The state
-        // holds one turn only, so nothing scrolls away into a history.
+    }
 }
 
 @Composable
 private fun AiTrainingTutorSection(
     tutorState: TutorStreamUiState,
     onAskCoach: (String) -> Unit,
-    palette: VibePalette
+    ac: SkillAccent
 ) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            DsSectionHeader(title = "FRAG DEN COACH")
-            when (val t = tutorState) {
-                // No intro paragraph: the header, the input and the button
-                // already say what to do. (Visual-first de-text, 29 Nov 2026.)
-                is TutorStreamUiState.Idle -> Unit
-                is TutorStreamUiState.Loading -> Text("Der Coach denkt …", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                is TutorStreamUiState.Streaming -> {
-                    Text(
-                        "DIE FRAGE DES COACHS",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.PRIMARY)
-                    )
-                    Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
-                }
-                is TutorStreamUiState.Success -> {
-                    Text(
-                        "DIE FRAGE DES COACHS",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.PRIMARY)
-                    )
-                    Text(t.text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily), color = palette.textPrimary)
-                }
-                is TutorStreamUiState.Error -> Text(
-                    t.message,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.warningRed,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("FRAG DEN COACH", style = DaylightLabel, color = ac.glow)
+        when (val t = tutorState) {
+            is TutorStreamUiState.Idle -> Unit
+            is TutorStreamUiState.Loading -> Text("Der Coach denkt …", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+            is TutorStreamUiState.Streaming -> {
+                Text("DIE FRAGE DES COACHS", style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
+                Text(t.text, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
             }
-            // (Bug scan A-08, 29 Nov 2026.) The question was plain
-            // remember, so rotation discarded a half-typed question.
-            var question by rememberSaveable { mutableStateOf("") }
-            OutlinedTextField(
-                value = question,
-                onValueChange = { question = it },
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Deine Antwort …") },
-                textStyle = MaterialTheme.typography.bodyMedium
-            )
-            // (Bug scan A-08, 29 Nov 2026.) The button was always enabled
-            // and fired a coach request with a blank question. It is
-            // disabled while the question is blank (the guard in onClick
-            // is belt-and-braces).
-            DsGlowButton(
-                text = "Antworten",
-                onClick = {
-                    if (question.isNotBlank()) {
-                        onAskCoach(question.trim())
-                        question = ""
-                    }
-                },
-                mood = DsMood.PRIMARY,
-                enabled = question.isNotBlank()
+            is TutorStreamUiState.Success -> {
+                Text("DIE FRAGE DES COACHS", style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
+                Text(t.text, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+            }
+            is TutorStreamUiState.Error -> Text(
+                t.message,
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                color = Immersive.Bad,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         }
+        // (Bug scan A-08, 29 Nov 2026.) The question survives rotation; the button is disabled
+        // while the question is blank. The field stays an OutlinedTextField so the interaction
+        // tests keep a single editable node with the placeholder as its hint.
+        var question by rememberSaveable { mutableStateOf("") }
+        OutlinedTextField(
+            value = question,
+            onValueChange = { question = it },
+            modifier = Modifier.fillMaxWidth().testTag("ai_training_question"),
+            placeholder = { Text("Deine Antwort …") },
+            textStyle = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp),
+            shape = RoundedCornerShape(22.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = Immersive.Glass,
+                unfocusedContainerColor = Immersive.Glass,
+                focusedBorderColor = Color.White.copy(alpha = 0.35f),
+                unfocusedBorderColor = Color.White.copy(alpha = 0.16f),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                cursorColor = ac.glow,
+                focusedPlaceholderColor = Color.White.copy(alpha = 0.55f),
+                unfocusedPlaceholderColor = Color.White.copy(alpha = 0.55f)
+            )
+        )
+        ImmersiveButton(
+            text = "Antworten",
+            onClick = {
+                if (question.isNotBlank()) {
+                    onAskCoach(question.trim())
+                    question = ""
+                }
+            },
+            tag = "ai_training_answer",
+            accent = ac,
+            enabled = question.isNotBlank()
+        )
+    }
 }
 
 @Composable
@@ -326,199 +265,109 @@ fun AiTrainingScreen(
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val palette = LocalVibePalette.current
-    // 29 Nov 2026 (visual pass, worker E): DsScreen scaffold — capped measure,
-    // section rhythm and ambient backdrop like the other hub screens. The
-    // kicker keeps the "KI-TRAINING" label the interaction tests assert.
-    DsScreen(modifier = modifier) {
-        // (KI-Training, 29 Nov 2026 — device feedback.) The back control
-        // was a bare centred word at the bottom of the screen
-        // (DsGhostAction is text-only). Proper back control: arrow +
-        // label, top-left, same pattern as the study card; the bottom
-        // ghost is deleted. (Entdecken resources lane; kept by TRAIN.)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            DsIconAction(
-                icon = AppIcon.CHEVRON_LEFT,
-                contentDescription = "Zurück",
-                onClick = onExit,
-                size = 44.dp
-            )
-            Text(
-                text = "Zurück",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textPrimary
-            )
+    val ac = SkillAccent.Schreiben
+    Box(modifier.fillMaxSize().testTag("ai_training")) {
+        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onExit).testTag("ai_training_back"), contentAlignment = Alignment.Center) {
+                        Icon(AppIcon.CHEVRON_LEFT, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Text("Zurück", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
+                }
+                Spacer(Modifier.height(18.dp))
+                Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
+                Spacer(Modifier.height(6.dp))
+                Text("Trainiere deine Fehler.", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 42.sp), color = Color.White)
+                Spacer(Modifier.height(10.dp))
+                SkillScene(SceneKind.Ki, ac, Modifier.fillMaxWidth().height(110.dp))
+                Spacer(Modifier.height(16.dp))
+                AiTrainingDrillSection(
+                    drillGenState = drillGenState,
+                    arenaState = arenaState,
+                    onGenerateDrills = onGenerateDrills,
+                    onSelectArenaOption = onSelectArenaOption,
+                    onSubmitArenaAnswer = onSubmitArenaAnswer,
+                    onAdvanceArena = onAdvanceArena,
+                    ac = ac
+                )
+                Spacer(Modifier.height(20.dp))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.15f)))
+                Spacer(Modifier.height(20.dp))
+                AiTrainingTutorSection(
+                    tutorState = tutorState,
+                    onAskCoach = onAskCoach,
+                    ac = ac
+                )
+                Spacer(Modifier.height(28.dp))
+            }
         }
-
-        DsScreenHeader(
-            kicker = "KI-Training",
-            title = "Trainiere deine Fehler."
-        )
-
-        // ---- AI drills ----
-        // No card: one open section, the German prompt as the focal element.
-        AiTrainingDrillSection(
-            drillGenState = drillGenState,
-            arenaState = arenaState,
-            onGenerateDrills = onGenerateDrills,
-            onSelectArenaOption = onSelectArenaOption,
-            onSubmitArenaAnswer = onSubmitArenaAnswer,
-            onAdvanceArena = onAdvanceArena,
-            palette = palette
-        )
-        AiTrainingTutorSection(
-            tutorState = tutorState,
-            onAskCoach = onAskCoach,
-            palette = palette
-        )
     }
 }
 
 /**
- * TRAIN per-type task bodies (29 Nov 2026, experience direction §05,
- * move 7). Each renders the SAME item fields in a different composition —
- * the field that leads, and the role the context plays, is what makes the
- * type. No new data, no new strings: kickers are the item's own
- * `archetype.labelDe` / `pillar.shortLabel`.
- *
- * The discriminator is [C1QuizItem.pillar], the exercise-type data the
- * engine already carries (bank items and AI drills alike — AI drills are
- * generated per target pillar + archetype). Listening is the exception:
- * items that carry [C1QuizItem.spokenAudioText] (Hörverstehen diagnostic
- * items, from the bundle) render the audio-first [ListeningTaskBody]
- * instead of their pillar layout — the spoken text is played with the
- * on-device TTS and shown as a transcript only after the first listen.
- * 29 Nov 2026 (lane 3a) SUPERSEDES the earlier "no listening layout"
- * note: the field did exist in the bundle (`spokenAudioText`) and the
- * loader flattened it into the context snippet; it is now preserved as
- * its own field. The shared shell (tally, options, check/advance,
- * feedback) stays in [AiTrainingScreen] and is identical for every type.
+ * TRAIN per-type task bodies (29 Nov 2026, experience direction §05, move 7), restyled on the
+ * Immersive palette (4 Dec 2026): kickers in the skill glow, focal text in white serif.
  */
 @Composable
-private fun GrammarTaskBody(item: C1QuizItem) {
-    val palette = LocalVibePalette.current
-    // The linguistic transformation: the archetype names what is trained
-    // ("Kasus & Rektion"), the gap sentence is the focal element, the
-    // context is only a quiet source line above it.
-    Text(
-        item.archetype.labelDe,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.accentFor(DsMood.PRIMARY)
-    )
+private fun GrammarTaskBody(item: C1QuizItem, ac: SkillAccent) {
+    Text(item.archetype.labelDe, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
     if (item.contextSnippet.isNotBlank()) {
-        Text(item.contextSnippet, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+        Text(item.contextSnippet, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
     }
-    // One task, one focus (§3.5): the German prompt is the centrepiece.
-    Text(
-        item.promptDe,
-        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-        color = palette.textPrimary
-    )
+    Text(item.promptDe, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
 }
 
 @Composable
-private fun VocabularyTaskBody(item: C1QuizItem) {
-    val palette = LocalVibePalette.current
-    // Retrieval in context: the context is the cue and leads large — the
-    // learner retrieves the expression FROM it — and the prompt follows
-    // as the retrieval question. If an item carries no context, the
-    // prompt itself leads at the same scale.
-    Text(
-        item.pillar.shortLabel,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.accentFor(DsMood.PRIMARY)
-    )
+private fun VocabularyTaskBody(item: C1QuizItem, ac: SkillAccent) {
+    Text(item.pillar.shortLabel, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
     if (item.contextSnippet.isNotBlank()) {
-        Text(
-            item.contextSnippet,
-            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-            color = palette.textPrimary
-        )
-        Text(item.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+        Text(item.contextSnippet, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
+        Text(item.promptDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.8f))
     } else {
-        Text(
-            item.promptDe,
-            style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-            color = palette.textPrimary
-        )
+        Text(item.promptDe, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
     }
 }
 
 @Composable
-private fun ConversationTaskBody(item: C1QuizItem) {
-    val palette = LocalVibePalette.current
-    // Expression and conversation: the turn to say leads, and the
-    // situation it lands in follows as a full line beneath it — the
-    // screen reads as an exchange, turn first, situation second.
-    Text(
-        item.pillar.shortLabel,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.accentFor(DsMood.PRIMARY)
-    )
-    Text(
-        item.promptDe,
-        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-        color = palette.textPrimary
-    )
+private fun ConversationTaskBody(item: C1QuizItem, ac: SkillAccent) {
+    Text(item.pillar.shortLabel, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
+    Text(item.promptDe, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
     if (item.contextSnippet.isNotBlank()) {
-        Text(
-            item.contextSnippet,
-            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = SpectralReadingFamily),
-            color = palette.textSecondary
-        )
+        Text(item.contextSnippet, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White.copy(alpha = 0.8f))
     }
 }
 
 @Composable
-private fun ArgumentTaskBody(item: C1QuizItem) {
-    val palette = LocalVibePalette.current
-    // The document: the passage reads in body text (a document is read,
-    // not displayed), and the prompt follows as the argument decision in
-    // a bold line beneath it.
-    Text(
-        item.pillar.shortLabel,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.accentFor(DsMood.PRIMARY)
-    )
+private fun ArgumentTaskBody(item: C1QuizItem, ac: SkillAccent) {
+    Text(item.pillar.shortLabel, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
     if (item.contextSnippet.isNotBlank()) {
-        Text(item.contextSnippet, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        Text(item.contextSnippet, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White)
     }
-    Text(
-        item.promptDe,
-        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.textPrimary
-    )
+    Text(item.promptDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White)
 }
 
 @Composable
-private fun ListeningTaskBody(item: C1QuizItem) {
-    val palette = LocalVibePalette.current
-    // Same on-device TTS pattern as the session's unit dialogue
-    // (VisualSessionBeat): local German voice, labelled as synthetic,
-    // replay + three speed steps, released on dispose.
+private fun ListeningTaskBody(item: C1QuizItem, ac: SkillAccent) {
+    // Same on-device TTS pattern as the session's unit dialogue: local German voice, labelled as
+    // synthetic, replay + speed steps, released on dispose.
     val context = LocalContext.current
     val dialogueTts = remember(context) { DialogueTtsController(context) }
     DisposableEffect(dialogueTts) {
         onDispose { dialogueTts.release() }
     }
-    // The transcript stays hidden until the learner has listened once —
-    // the exercise is comprehension from audio, not reading.
+    // The transcript stays hidden until the learner has listened once.
     var heard by rememberSaveable { mutableStateOf(false) }
     val spoken = item.spokenAudioText.orEmpty()
-    Text(
-        C1SkillDomain.LISTENING.labelDe,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-        color = palette.accentFor(DsMood.PRIMARY)
-    )
+    Text(C1SkillDomain.LISTENING.labelDe, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
     Text(
         "Synthetische Stimme · lokale Sprachausgabe, offline und kostenlos",
-        style = MaterialTheme.typography.labelSmall,
-        color = palette.textSecondary
+        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp),
+        color = Color.White.copy(alpha = 0.7f)
     )
-    DsGhostAction(
+    Spacer(Modifier.height(4.dp))
+    ImmersiveButton(
         text = if (dialogueTts.isSpeaking) "Vorlesen … (Stoppen)" else "Anhören",
         onClick = {
             if (dialogueTts.isSpeaking) dialogueTts.stop()
@@ -527,40 +376,22 @@ private fun ListeningTaskBody(item: C1QuizItem) {
                 heard = true
             }
         },
-        testTag = "listening_play"
+        tag = "listening_play",
+        primary = false,
+        accent = ac
     )
-    DsGhostAction(
-        text = "Wiederholen",
-        onClick = { dialogueTts.replay() },
-        testTag = "listening_replay"
-    )
-    DsGhostAction(
-        text = "Tempo: ${speedLabel(dialogueTts.speed)}",
-        onClick = { dialogueTts.cycleSpeed() },
-        testTag = "listening_speed"
-    )
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        ImmersiveButton("Wiederholen", { dialogueTts.replay() }, "listening_replay", Modifier.weight(1f), primary = false, accent = ac)
+        ImmersiveButton("Tempo: ${speedLabel(dialogueTts.speed)}", { dialogueTts.cycleSpeed() }, "listening_speed", Modifier.weight(1f), primary = false, accent = ac)
+    }
     dialogueTts.errorMessage?.let { message ->
-        Text(
-            message,
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
-        )
+        Text(message, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.8f))
     }
     if (heard) {
-        Text(
-            spoken,
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textPrimary
-        )
+        Text(spoken, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White)
     }
     if (item.contextSnippet.isNotBlank()) {
-        Text(item.contextSnippet, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+        Text(item.contextSnippet, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f))
     }
-    // One task, one focus (§3.5): the prompt is the question to answer
-    // from what was heard.
-    Text(
-        item.promptDe,
-        style = MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily),
-        color = palette.textPrimary
-    )
+    Text(item.promptDe, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
 }

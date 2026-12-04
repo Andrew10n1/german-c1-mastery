@@ -173,6 +173,9 @@ class SkillAccent(val deep: Color, val bright: Color, val glow: Color) {
         val Schreiben = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
         val Lesen = SkillAccent(Color(0xFF0B6B52), Color(0xFF19B58A), Color(0xFF86EFCB))
         val Sprechen = SkillAccent(Color(0xFFA11C5A), Color(0xFFE0488F), Color(0xFFF9A8D4))
+        // 4 Dec 2026 (redesign worker 1): exam-group accent for Placement, Modelltest and the
+        // exam simulation. Deep indigo, no gold/amber/orange.
+        val Pruefung = SkillAccent(Color(0xFF1B2F6E), Color(0xFF4C7DF0), Color(0xFF9DB9FF))
     }
 }
 

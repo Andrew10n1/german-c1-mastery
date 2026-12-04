@@ -188,13 +188,14 @@ fun GlassTile(letter: String, text: String, state: GlassState, accent: SkillAcce
 
 private val ExamBodyStyle = androidx.compose.ui.text.TextStyle(fontFamily = InterDaylightFamily, fontWeight = FontWeight.Medium, fontSize = 17.sp, lineHeight = 24.sp)
 
-/** Main action: white pill with dark text (primary) or glass pill (secondary). */
+/** Main action: white pill with dark text (primary) or glass pill (secondary). Disabled = dimmed, no tap. */
 @Composable
-fun ImmersiveButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, primary: Boolean = true, accent: SkillAccent = SkillAccent.Hoeren, icon: ImageVector? = null) {
+fun ImmersiveButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, primary: Boolean = true, accent: SkillAccent = SkillAccent.Hoeren, icon: ImageVector? = null, enabled: Boolean = true) {
     Row(
         modifier.fillMaxWidth().testTag(tag).heightIn(min = 62.dp).clip(RoundedCornerShape(31.dp))
             .background(if (primary) Brush.horizontalGradient(listOf(Color.White, Color(0xFFEAF0FF))) else Brush.horizontalGradient(listOf(Immersive.Glass, Immersive.Glass)))
-            .pressScale(onClick).padding(horizontal = 24.dp),
+            .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
+            .then(if (enabled) Modifier.pressScale(onClick) else Modifier).padding(horizontal = 24.dp),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) { Icon(icon, contentDescription = null, tint = if (primary) accent.deep else Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.width(10.dp)) }
@@ -271,7 +272,7 @@ fun ConfettiLayer(accent: SkillAccent, modifier: Modifier = Modifier) {
     }
 }
 
-enum class SceneKind { Hoeren, Schreiben, Lesen, Sprechen }
+enum class SceneKind { Hoeren, Schreiben, Lesen, Sprechen, Pruefung, Kompass, Ki }
 
 /** Custom vector scene per skill, drawn on a canvas (no images). Layered flat shapes with soft glow. */
 @Composable
@@ -325,6 +326,42 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
                 drawRoundRect(white, Offset(c.x - h * 0.10f, c.y + mh * 0.30f + h * 0.11f), Size(h * 0.20f, h * 0.03f), CornerRadius(h * 0.015f))
                 drawRoundRect(soft, Offset(c.x + h * 0.20f, c.y - h * 0.32f), Size(h * 0.30f, h * 0.18f), CornerRadius(h * 0.07f))
                 drawRoundRect(accent.glow.copy(alpha = 0.7f), Offset(c.x - h * 0.50f, c.y - h * 0.10f), Size(h * 0.20f, h * 0.13f), CornerRadius(h * 0.06f))
+            }
+            // 4 Dec 2026 (redesign worker 1): scenes for the exam/practice group.
+            SceneKind.Pruefung -> {
+                // Target with a check stroke: the exam is a goal you hit.
+                for (i in 1..3) drawCircle(white.copy(alpha = 0.85f - i * 0.22f), radius = h * (0.13f + i * 0.10f), center = c, style = Stroke(h * 0.028f, cap = StrokeCap.Round))
+                drawCircle(white, radius = h * 0.062f, center = c)
+                val tick = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(c.x - h * 0.17f, c.y + h * 0.005f)
+                    lineTo(c.x - h * 0.045f, c.y + h * 0.125f)
+                    lineTo(c.x + h * 0.21f, c.y - h * 0.15f)
+                }
+                drawPath(tick, accent.glow, style = Stroke(h * 0.055f, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            }
+            SceneKind.Kompass -> {
+                // Compass: the placement shows where you start, not a grade.
+                drawCircle(white, radius = h * 0.36f, center = c, style = Stroke(h * 0.032f))
+                for (k in 0..3) rotate(k * 90f, c) {
+                    drawRoundRect(soft, Offset(c.x - h * 0.012f, c.y - h * 0.42f), Size(h * 0.024f, h * 0.075f), CornerRadius(h * 0.012f))
+                }
+                val needle = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(c.x, c.y - h * 0.26f); lineTo(c.x + h * 0.065f, c.y + h * 0.02f); lineTo(c.x, c.y + h * 0.10f); lineTo(c.x - h * 0.065f, c.y + h * 0.02f); close()
+                }
+                rotate(38f, c) { drawPath(needle, accent.glow) }
+                drawCircle(white, h * 0.04f, c)
+            }
+            SceneKind.Ki -> {
+                // Spark network: the coach connects your errors.
+                val rr = h * 0.34f
+                val pts = (0 until 6).map { i ->
+                    val a = Math.toRadians((i * 60 - 90).toDouble())
+                    Offset(c.x + (rr * kotlin.math.cos(a)).toFloat(), c.y + (rr * kotlin.math.sin(a)).toFloat())
+                }
+                pts.forEach { p -> drawLine(soft.copy(alpha = 0.4f), c, p, h * 0.016f) }
+                drawCircle(accent.glow.copy(alpha = 0.45f), radius = h * 0.17f, center = c)
+                drawCircle(white, radius = h * 0.095f, center = c)
+                pts.forEachIndexed { i, p -> drawCircle(if (i % 2 == 0) accent.glow else white.copy(alpha = 0.85f), radius = h * 0.042f, center = p) }
             }
         }
     }
