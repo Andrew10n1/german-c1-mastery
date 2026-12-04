@@ -380,6 +380,8 @@ class MainViewModel internal constructor(
                 _voiceRecordingConsent.value = prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
                 _remindersEnabled.value = prefs[ContentPrefs.REMINDERS_ENABLED] ?: true
                 _reminderHour.value = prefs[ContentPrefs.REMINDER_HOUR] ?: 19
+                _eveningLightReviewEnabled.value = prefs[ContentPrefs.EVENING_LIGHT_REVIEW_ENABLED] ?: true
+                _eveningLightReviewHour.value = prefs[ContentPrefs.EVENING_LIGHT_REVIEW_HOUR] ?: 21
                 _quietHoursStart.value = prefs[ContentPrefs.QUIET_HOURS_START] ?: 22
                 _quietHoursEnd.value = prefs[ContentPrefs.QUIET_HOURS_END] ?: 7
                 val saved = prefs[ContentPrefs.SAVED_RESOURCES]
@@ -657,6 +659,12 @@ class MainViewModel internal constructor(
     private val _reminderHour = MutableStateFlow(19)
     val reminderHour: StateFlow<Int> = _reminderHour.asStateFlow()
 
+    private val _eveningLightReviewEnabled = MutableStateFlow(true)
+    val eveningLightReviewEnabled: StateFlow<Boolean> = _eveningLightReviewEnabled.asStateFlow()
+
+    private val _eveningLightReviewHour = MutableStateFlow(21)
+    val eveningLightReviewHour: StateFlow<Int> = _eveningLightReviewHour.asStateFlow()
+
     private val _quietHoursStart = MutableStateFlow(22)
     val quietHoursStart: StateFlow<Int> = _quietHoursStart.asStateFlow()
 
@@ -704,7 +712,9 @@ class MainViewModel internal constructor(
             remindersEnabled = _remindersEnabled.value,
             reminderHour = _reminderHour.value,
             quietHoursStartHour = _quietHoursStart.value,
-            quietHoursEndHour = _quietHoursEnd.value
+            quietHoursEndHour = _quietHoursEnd.value,
+            eveningLightReviewEnabled = _eveningLightReviewEnabled.value,
+            eveningLightReviewHour = _eveningLightReviewHour.value
         )
         try {
             com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)

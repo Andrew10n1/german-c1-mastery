@@ -67,6 +67,19 @@ class LearningReminderWorker(
             com.example.domain.engine.ComebackPolicy.nudgeTierOnDay(state.absenceDays)
         }.getOrDefault(com.example.domain.engine.ComebackPolicy.ReminderTier.NORMAL)
 
+        // Skip the nudge when the learner already studied today, and thin it out the longer
+        // they have been away (ReminderPolicy). Integration s2: the comeback day-3 and day-7
+        // nudges are exact-day messages and bypass the thinning, otherwise day 7 would be
+        // dropped on most days. A missing config sends as before.
+        if (nudgeTier == com.example.domain.engine.ComebackPolicy.ReminderTier.NORMAL) {
+            val lastActive = runCatching { db.diagnosticDao().getControllerConfigOnce()?.lastActiveEpochDay }.getOrNull()
+            if (lastActive != null) {
+                val now = System.currentTimeMillis()
+                val today = (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+                if (!ReminderPolicy.shouldSend(today, lastActive)) return Result.success()
+            }
+        }
+
         sendLearningReminderNotification(dueCount, nudgeTier)
         return Result.success()
     }
@@ -150,6 +163,7 @@ object LearningReminderScheduler {
         val workManager = WorkManager.getInstance(context)
         if (!preferences.remindersEnabled) {
             workManager.cancelUniqueWork(LearningReminderWorker.WORK_NAME)
+            workManager.cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
             return
         }
 
@@ -164,9 +178,26 @@ object LearningReminderScheduler {
             ExistingPeriodicWorkPolicy.UPDATE,
             workRequest
         )
+
+        // Evening light review (4 Dec 2026, Instinct): separate periodic work so
+        // either reminder can be cancelled without touching the other.
+        if (preferences.eveningLightReviewEnabled) {
+            val eveningRequest = PeriodicWorkRequestBuilder<EveningLightReviewWorker>(24, TimeUnit.HOURS)
+                .setInitialDelay(preferences.calculateEveningInitialDelayMillis(), TimeUnit.MILLISECONDS)
+                .addTag("c1_evening_light_review")
+                .build()
+            workManager.enqueueUniquePeriodicWork(
+                EveningLightReviewWorker.WORK_NAME,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                eveningRequest
+            )
+        } else {
+            workManager.cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
+        }
     }
 
     fun cancel(context: Context) {
         WorkManager.getInstance(context).cancelUniqueWork(LearningReminderWorker.WORK_NAME)
+        WorkManager.getInstance(context).cancelUniqueWork(EveningLightReviewWorker.WORK_NAME)
     }
 }

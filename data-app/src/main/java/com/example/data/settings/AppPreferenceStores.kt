@@ -110,6 +110,8 @@ object ContentPrefs {
     val VOICE_RECORDING_CONSENT = booleanPreferencesKey("voice_recording_consent")
     val REMINDERS_ENABLED = booleanPreferencesKey("reminders_enabled")
     val REMINDER_HOUR = intPreferencesKey("reminder_hour")
+    val EVENING_LIGHT_REVIEW_ENABLED = booleanPreferencesKey("evening_light_review_enabled")
+    val EVENING_LIGHT_REVIEW_HOUR = intPreferencesKey("evening_light_review_hour")
     val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
     val QUIET_HOURS_START = intPreferencesKey("quiet_hours_start")
     val QUIET_HOURS_END = intPreferencesKey("quiet_hours_end")

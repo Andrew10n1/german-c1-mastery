@@ -1270,7 +1270,7 @@ class DiagnosticController(
             newSrsCount = newCardsCount,
             dailyGoalMinutes = config.dailyGoalMinutes,
             minutesToday = config.minutesToday,
-            streakDays = config.streakDays,
+            streakDays = if (config.lastActiveEpochDay >= currentEpochDay() - 1L) config.streakDays else 0,
             totalXp = config.totalXp,
             aiDiagnosticBriefing = briefing,
             commanderConfig = commanderOverride,
