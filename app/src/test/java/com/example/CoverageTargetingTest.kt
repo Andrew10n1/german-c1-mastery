@@ -91,7 +91,7 @@ class CoverageTargetingTest {
     }
 
     @Test fun shippedAssetParsesAndCoversEverydayGerman() {
-        val f = File("src/main/assets/de_coverage_lexicon.tsv")
+        val f = listOf("src/main/assets/de_coverage_lexicon.tsv", "app/src/main/assets/de_coverage_lexicon.tsv").map(::File).firstOrNull { it.exists() } ?: File("src/main/assets/de_coverage_lexicon.tsv")
         assertTrue("asset missing at ${f.absolutePath}", f.exists())
         val lex = f.inputStream().use { CoverageLexicon.parse(it) }
         assertTrue(lex.lemmaCount > 20_000)
