@@ -159,7 +159,13 @@ object YearExpansionLoader {
             }
             val writingPrompts = baseWritingPrompts + assessmentWritingPrompts
 
-            val extraVocab = parseVocabCards(chunksRoot.optJSONArray("vocabCards")).distinctBy { it.id }
+            val vocabExtBatches = listOf("c1_vocab_ext_001.json").flatMap { name ->
+                runCatching { parseVocabCards(readJsonObject(context, name).optJSONArray("vocabCards")) }
+                    .getOrDefault(emptyList())
+            }
+            // Dedupe on lowercased expression, first wins (deck cards before extension batches).
+            val extraVocab = (parseVocabCards(chunksRoot.optJSONArray("vocabCards")) + vocabExtBatches)
+                .distinctBy { it.id }
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
             val scenarioDerivedProbes = deriveIrtProbesFromScenarios(extraExercises)
             val missionDerivedProbes = deriveIrtProbesFromAuthenticMissions(authenticMissions)
