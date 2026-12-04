@@ -993,6 +993,16 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.ExamTrainingScreen(
                             onBack = { audioController.stop(); popOrGoHome() },
                             onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_$taskId") },
+                            onOpenModelltest = { openSubScreen(ROUTE_EXAM_MOCK) },
+                        )
+                    }
+
+                    composable(ROUTE_EXAM_MOCK) {
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
+                        com.example.ui.screens.ExamMockScreen(
+                            onBack = { audioController.stop(); popOrGoHome() },
+                            onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_mock_$taskId") },
                         )
                     }
 
