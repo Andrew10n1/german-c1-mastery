@@ -80,7 +80,7 @@ class LaneJPlayerShotTest {
                             audioController = controller,
                             onWordTapped = { _, _, _, _ -> },
                             episodeOverride = episode,
-                            scrollableContent = false
+                            scrollableContent = true
                         )
                       }
                     }

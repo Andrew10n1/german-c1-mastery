@@ -173,7 +173,7 @@ fun ReadingLibraryScreen(
     // progress hairline needs this screen's own scroll state, which DsScreen
     // does not expose.
     DaylightNightScope {
-    Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+    Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -360,95 +360,62 @@ private fun DomainRail(
 /** One passage as a page: serif title, annotation rail on the leading edge. */
 @Composable
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
-    val palette = LocalVibePalette.current
-    // Lane N: filled charcoal DsCard (no glass), photo desaturated so no warm architecture tone.
+    // One panel: photo flush to the top edge, text below it. No nested card, no ghost text.
     val hero = variedDomainHero(passage.domain, passage.id)
-    val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
+    val licensed = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
+    val photoRes: Int? = licensed?.resId ?: hero?.resId
+    val credit: String? = licensed?.credit ?: hero?.credit
     com.example.ui.ds.GlassPanel(
         onClick = onOpen,
-        modifier = Modifier.testTag("passage_card_${passage.id}")
+        modifier = Modifier.testTag("passage_card_${passage.id}"),
+        contentPadding = 0.dp
     ) {
-        // Content images first (Andrew, 3 Dec 2026): the passage's own licensed photo, then
-        // the domain photo with its credit. Drawn glow field only when neither exists.
-        if (licensedPhoto != null) {
-            com.example.ui.components.ScenePhotoHero(
-                contentId = passage.id,
-                accent = com.example.ui.ds.HubAccent.Wortschatz.glow,
-                ground = palette.cardSurface
-            )
-        } else if (hero != null) {
-            Image(
-                painter = painterResource(hero.resId),
-                contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 7f)
-                    .clip(MaterialTheme.shapes.medium)
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+            if (photoRes != null) {
+                Image(
+                    painter = painterResource(photoRes),
+                    contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+            } else {
+                com.example.ui.ds.HubScene(
+                    com.example.ui.ds.HubSceneKind.Journal,
+                    com.example.ui.ds.HubAccent.Wortschatz,
+                    Modifier.matchParentSize()
+                )
+            }
+        }
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "DOMÄNE ${domainLabel(passage.domain).uppercase()}",
+                style = DsKickerStyle,
+                color = com.example.ui.ds.HubAccent.Wortschatz.glow,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = hero.credit,
-                style = MaterialTheme.typography.labelSmall,
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
+                text = passage.title,
+                style = DsArticleTitle,
+                color = androidx.compose.ui.graphics.Color.White,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
-        } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 7f)
-                    .clip(MaterialTheme.shapes.medium)
-                    .background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)
-                        )
-                    )
-                    .background(
-                        androidx.compose.ui.graphics.Brush.radialGradient(
-                            colors = listOf(
-                                com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
-                                androidx.compose.ui.graphics.Color.Transparent
-                            ),
-                            center = androidx.compose.ui.geometry.Offset(
-                                x = 160f + (passage.id.hashCode().and(0x7fffffff) % 5) * 150f,
-                                y = 90f
-                            ),
-                            radius = 520f
-                        )
-                    )
+            Text(
+                text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
+                style = MaterialTheme.typography.labelMedium,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f)
             )
-        }
-        Spacer(Modifier.height(DsSpace.md))
-        Row(verticalAlignment = Alignment.Top) {
-            // Margin annotation rail — the spine the composition is built on.
-            // Static accent rail: the spine the composition is built on. The
-            // old draw-in animation was decorative entrance motion
-            // (directive §1.2) and is gone.
-            Box(
-                modifier = Modifier
-                    .width(4.dp)
-                    .height(72.dp)
-                    .background(com.example.ui.ds.HubAccent.Wortschatz.glow, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-            )
-            Spacer(Modifier.width(DsSpace.md))
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            if (credit != null) {
                 Text(
-                    text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
-                    style = DsKickerStyle,
-                    color = com.example.ui.ds.HubAccent.Wortschatz.glow,
+                    text = credit,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = passage.title,
-                    style = DsArticleTitle,
-                    color = androidx.compose.ui.graphics.Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
                 )
             }
         }

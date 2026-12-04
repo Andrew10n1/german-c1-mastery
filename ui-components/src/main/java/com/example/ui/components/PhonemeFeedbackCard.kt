@@ -134,8 +134,7 @@ private fun PhonemeScoreHeader(
 
                 Surface(
                     shape = DsShape.pill,
-                    color = scoreColor.copy(alpha = 0.16f),
-                    border = BorderStroke(1.dp, scoreColor.copy(alpha = 0.55f))
+                    color = scoreColor.copy(alpha = 0.16f)
                 ) {
                     Text(
                         text = report.overallAccuracyPercent?.let { "$it% Klarheit" }
@@ -165,7 +164,7 @@ private fun PhonemeWordHeatmapChips(
                     report.wordBreakdown.forEach { wf ->
                         val chipColor = when (wf.status) {
                             PhonemeStatus.CLEAR -> palette.tertiaryAccent
-                            PhonemeStatus.BORDERLINE -> palette.goldAccent
+                            PhonemeStatus.BORDERLINE -> androidx.compose.ui.graphics.Color(0xFFC9B8FF)
                             PhonemeStatus.FOCUS -> palette.warningRed
                             PhonemeStatus.UNASSESSED -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         }
@@ -178,8 +177,7 @@ private fun PhonemeWordHeatmapChips(
                                     onSpeakWord(wf.word)
                                 },
                             shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                            color = chipColor.copy(alpha = if (isSelected) 0.24f else 0.12f),
-                            border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, chipColor.copy(alpha = if (isSelected) 0.95f else 0.45f))
+                            color = chipColor.copy(alpha = if (isSelected) 0.42f else 0.26f)
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
@@ -210,14 +208,13 @@ private fun PhonemeWordHeatmapChips(
                 selectedWord?.let { wf ->
                     val chipColor = when (wf.status) {
                         PhonemeStatus.CLEAR -> palette.tertiaryAccent
-                        PhonemeStatus.BORDERLINE -> palette.goldAccent
+                        PhonemeStatus.BORDERLINE -> androidx.compose.ui.graphics.Color(0xFFC9B8FF)
                         PhonemeStatus.FOCUS -> palette.warningRed
                         PhonemeStatus.UNASSESSED -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                     }
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        color = palette.imprintStageBg,
-                        border = BorderStroke(1.dp, chipColor.copy(alpha = 0.5f)),
+                        color = androidx.compose.ui.graphics.Color(0xFF0B1020).copy(alpha = 0.74f),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onSpeakWord(wf.word) }
@@ -249,7 +246,7 @@ private fun PhonemeWordHeatmapChips(
                                 Text(
                                     text = wf.tipDe,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = palette.imprintStageText
+                                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f)
                                 )
                             }
                         }
@@ -289,7 +286,7 @@ private fun PhonemeCategoryStrip(
                     val col = when {
                         scorePercent == null -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
                         scorePercent >= 84 -> palette.tertiaryAccent
-                        scorePercent >= 70 -> palette.goldAccent
+                        scorePercent >= 70 -> androidx.compose.ui.graphics.Color(0xFFC9B8FF)
                         else -> palette.warningRed
                     }
                     Column(
@@ -347,7 +344,7 @@ fun PhonemeFeedbackVisualCard(
 
     val scoreColor = when {
         overallAccuracyPercent != null && overallAccuracyPercent >= 84 -> palette.tertiaryAccent
-        overallAccuracyPercent != null && overallAccuracyPercent >= 70 -> palette.goldAccent
+        overallAccuracyPercent != null && overallAccuracyPercent >= 70 -> androidx.compose.ui.graphics.Color(0xFFC9B8FF)
         overallAccuracyPercent == null -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
         else -> palette.warningRed
     }
@@ -357,8 +354,7 @@ fun PhonemeFeedbackVisualCard(
             .fillMaxWidth()
             .testTag("phoneme_feedback_card"),
         shape = RoundedCornerShape(28.dp),
-        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.08f),
-        border = BorderStroke(1.dp, com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.16f))
+        color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.08f)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

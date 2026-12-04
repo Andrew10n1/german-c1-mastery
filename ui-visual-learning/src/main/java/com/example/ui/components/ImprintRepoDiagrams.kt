@@ -444,26 +444,24 @@ fun SentenceSurgeryVisualCard(
     val palette = LocalVibePalette.current
     var selectedStep by remember(surgery.label) { mutableStateOf(-1) }
     val stepLink = surgery.stepSpanLinks.getOrNull(selectedStep)
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(palette.visualStyle.cardRadiusDp.dp),
-        color = palette.cardSurface,
-        border = null
-    ) {
+    // 4 Dec 2026 (worker 4, UNCOMPILED): flat layout. The outer card and its
+    // border are gone; before and after are tinted bands with a rail, no
+    // nested bordered surfaces.
+    run {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Rounded.AutoFixHigh, contentDescription = null, tint = palette.goldAccent)
+                Icon(Icons.Rounded.AutoFixHigh, contentDescription = null, tint = palette.primaryAccent)
                 Column {
                     Text(
                         text = "SATZ-CHIRURGIE · ${surgery.label.uppercase()}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.goldAccent
+                        color = palette.primaryAccent
                     )
                     Text(
                         text = "Ausgangssatz → präzisere Formulierung",
@@ -474,12 +472,13 @@ fun SentenceSurgeryVisualCard(
             }
 
             // Before
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.warningRed.copy(alpha = 0.08f),
-                border = null
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+                    .background(palette.warningRed.copy(alpha = 0.14f))
             ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+                Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("AUSGANGSSATZ", style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.before,
@@ -504,7 +503,7 @@ fun SentenceSurgeryVisualCard(
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
                         .clickable(enabled = surgery.stepSpanLinks.size == surgery.steps.size, role = Role.Button) { selectedStep = if (isSelected) -1 else i }
-                        .background(if (isSelected) palette.goldAccent.copy(alpha = 0.12f) else Color.Transparent)
+                        .background(if (isSelected) palette.primaryAccent.copy(alpha = 0.12f) else Color.Transparent)
                         .padding(vertical = 8.dp, horizontal = 6.dp)
                         .testTag("surgery_step_$i")
                 ) {
@@ -512,10 +511,10 @@ fun SentenceSurgeryVisualCard(
                         modifier = Modifier
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(palette.goldAccent.copy(alpha = if (isSelected) 0.5f else 0.18f)),
+                            .background(palette.primaryAccent.copy(alpha = if (isSelected) 0.5f else 0.18f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("${i + 1}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.goldAccent)
+                        Text("${i + 1}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
                     }
                     Text(step, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                 }
@@ -525,12 +524,13 @@ fun SentenceSurgeryVisualCard(
             }
 
             // After
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                color = palette.tertiaryAccent.copy(alpha = 0.10f),
-                border = null
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+                    .background(palette.tertiaryAccent.copy(alpha = 0.16f))
             ) {
-                Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+                Column(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("MÖGLICHE FORMULIERUNG", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
                     GrammarHighlight(
                         text = surgery.after,
