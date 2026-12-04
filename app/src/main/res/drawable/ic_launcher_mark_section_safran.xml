@@ -8,14 +8,14 @@
     android:viewportHeight="1024">
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#EFC93D"
+        android:strokeColor="#1AA6C4"
         android:strokeWidth="48"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M 214,420 C 294,294 430,242 554,274 C 654,300 714,371 687,448 C 664,513 591,534 516,498 C 445,463 374,454 311,500" />
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#EFC93D"
+        android:strokeColor="#1AA6C4"
         android:strokeWidth="48"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

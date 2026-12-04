@@ -720,7 +720,7 @@ private fun FortschrittHero(
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(790.dp)
+            .height(734.dp)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
@@ -730,24 +730,18 @@ private fun FortschrittHero(
             transparentTop = true
         )
         Text(
-            text = "FORTSCHRITT",
-            style = com.example.ui.ds.DaylightLabel,
-            color = ivory,
-            modifier = Modifier.padding(start = 24.dp, top = 54.dp)
-        )
-        Text(
             text = streakDays.toString(),
             style = com.example.ui.ds.daylightHero(heroSize),
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.padding(start = 20.dp, top = 80.dp)
+            modifier = Modifier.padding(start = 20.dp, top = 24.dp)
         )
         Text(
             text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
             style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = ivory,
-            modifier = Modifier.padding(start = 26.dp, top = 248.dp)
+            modifier = Modifier.padding(start = 26.dp, top = 192.dp)
         )
         // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
         // and clipped the last day; shrink the dots on narrow screens.
@@ -756,7 +750,7 @@ private fun FortschrittHero(
             ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
         )
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(start = 24.dp, top = 306.dp),
+            modifier = Modifier.padding(start = 24.dp, top = 250.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (offset in 6 downTo 0) {
@@ -794,7 +788,7 @@ private fun FortschrittHero(
             }
         }
         GlassPanel(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 305.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -833,7 +827,7 @@ private fun FortschrittHero(
             }
         }
         GlassPanel(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 457.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -884,3 +878,4 @@ private fun FortschrittHero(
     }
     }
 }
+

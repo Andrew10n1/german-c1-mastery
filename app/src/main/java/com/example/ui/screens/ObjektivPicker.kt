@@ -266,15 +266,15 @@ fun ObjektivPicker(
         if (!listMode && onDone != null && selected.isNotEmpty()) {
             Text(
                 doneLabel.uppercase(),
-                style = DaylightLabel,
-                color = b.TextSecondary,
+                style = DaylightLabel.copy(fontWeight = FontWeight.Bold),
+                color = com.example.ui.ds.Immersive.Ink,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 12.dp)
                     .heightIn(min = 52.dp)
                     .clip(RoundedCornerShape(26.dp))
-                    .background(com.example.ui.ds.Immersive.Glass)
+                    .background(b.AccentVioletLight)
                     .pressScale { onDone() }
                     .padding(vertical = 15.dp)
                     .testTag("objektiv_done")
@@ -398,8 +398,13 @@ private fun Dial(
                     Text(
                         (if (on) "✓  " else "") + "$unitLabel ${idx + 1} von $n".uppercase(),
                         style = DaylightLabel,
-                        color = if (on) b.AccentVioletLight else b.TextSecondary,
-                        textAlign = TextAlign.Center
+                        // Render 4 Dec: the label sat on the photo at low contrast; now white on a dark chip.
+                        color = androidx.compose.ui.graphics.Color.White,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = if (on) 0.70f else 0.55f))
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }
             }

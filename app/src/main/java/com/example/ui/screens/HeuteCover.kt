@@ -228,9 +228,11 @@ internal fun HeuteCover(
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
         DawnArcScene(
-            modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(280.dp),
+            modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(if (coverHeight < 700.dp) 200.dp else 280.dp),
             litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
-            backdrop = false
+            backdrop = false,
+            // Compact phones: the sun disc sat on the HAMBURG label (render 320dp), so it is hidden there.
+            showSun = coverHeight >= 700.dp
         )
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
