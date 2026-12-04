@@ -22,3 +22,6 @@ Press scale 0.96 on every tap target, animated progress segments, bottom sheets 
 
 ## States and access
 Empty states use the same backdrop with one line. Result screens show a big score ring. Text on glass is white on at least 4.5:1 against the backdrop; paper cards use ink on near white.
+
+## ToolTileGrid (4 Dec 2026, Instinct, compiled in ui-components only)
+Tiles are now gradient glass tiles, one skill hue each (rotating), glow circles, a frosted icon disc, press scale. Tags unchanged.
