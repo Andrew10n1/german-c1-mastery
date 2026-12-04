@@ -1,0 +1,287 @@
+{
+ "id": "c1_lesen_mock_06",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "time_min": 25,
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "source_text": {
+    "title": "Ehrenamt (Abschnitt „Motive ehrenamtlich Engagierter“, Anfang)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271855260",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Ehrenamtliches Engagement ist die am weitesten verbreitete und alltägliche Form prosozialen Handelns, obschon es als solches von der Sozialpsychologie erst relativ spät entdeckt wurde (Penner, 2002). Doch ist ehrenamtliches Engagement, dem meist ein langfristiger und Planungsprozess zuvor geht, selten ausschließlich prosozial oder altruistisch motiviert. Ein funktionaler Ansatz nimmt an, dass ehrenamtliches Engagement für verschiedene Menschen diverse Funktionen erfüllt (Fitch, 1987; Snyder, 1993) und dass sich die Motivation zum Hilfeverhalten über die Zeit ändern kann. Clary und Snyder (Clary und Snyder, 1990/1991; Clary u. a., 1992) haben die klassischen Theorien der Einstellungsforschung zum Ausgangspunkt genommen, um aus explizit funktionaler Perspektive die empirische Forschung zum ehrenamtlichen Engagement zu überblicken, und ein Set von sechs Funktionen, die ehrenamtliches Engagement erfüllen kann, abgeleitet:\nsoziale Verantwortung (values): Ehrenamt als Möglichkeit, altruistischen oder humanistischen Motiven Ausdruck zu verleihen (z. B. „ich kann etwas zu einer Sache beitragen, die mir wichtig ist“),\nSelbsterfahrung (understanding): Ehrenamt als Ermöglichung neuer Lernerfahrungen (z. B. „durch das Ehrenamt lerne ich viel und kann praktische Erfahrung sammeln“),\nsoziale Bindung (social): Ehrenamt als Anpassung an das soziale Umfeld und die Möglichkeit, neue soziale Kontakte zu knüpfen (z. B. „Menschen, die mir nahestehen, fordern mich zu ehrenamtlichem Helfen auf“),\nKarriere (career): Volunteering als Möglichkeit zur Aneignung karrierebezogener Fertigkeiten und die Möglichkeit, Arbeitskontakte zu knüpfen (z. B. „das Ehrenamt ermöglicht es mir, verschiedene berufliche Tätigkeitsfelder auszuprobieren“),\nSchutzfunktion (protective): Ehrenamt als Möglichkeit zum Abbau von Schuldgefühlen oder eigenen Problemen (z. B. „das Ehrenamt bietet die Möglichkeit, meinen eigenen Problemen zu entkommen“),\nSelbstwert (enhancement): Ehrenamt zur Verbesserung des Selbstwertgefühls und zum persönlichen Wachstum (z. B. „durch das Ehrenamt fühle ich mich wertvoll“).\nEine Ergänzung dieser Zusammenstellung ist von Bierhoff et al. (2007) vorgestellt worden:\npolitische Verantwortung (z. B. die Hoffnung, politische Veränderungen herbeizuführen).\npersönlicher Erlebnisbereich (z. B. eigene Inanspruchnahme einer solchen Organisation in der Vergangenheit).\nDas in Umfragen am häufigsten genannte Motiv freiwilligen Engagements ist das Bedürfnis der Bürger zur gesellschaftlichen Mitgestaltung, wenigstens oder gerade im Kleinen. Dazu kommt der Wunsch nach sozialen Kontakten und sozialer Einbindung. Altruistische Motive, Spaß zu haben und mit sympathischen Menschen in Kontakt zu kommen, stehen im Vordergrund der konkreten Erwartungen an die freiwillige Tätigkeit. „Für drei Viertel […] ist es darüber hinaus wichtig, Kenntnisse und Erfahrungen zu erweitern. Ein möglicher beruflicher Nutzen ist dagegen nur für eine Teilgruppe von rd. 20 % von Bedeutung“ (Rosenbladt/Picot 1999). An der Situation hat sich 2004 nicht viel verändert. Allerdings nimmt bei jungen Leuten und Arbeitslosen die sogenannte „Interessensorientierung“ (eigene Interessen und Probleme sowie der berufliche Nutzen als Hintergrund des Engagements) deutlich zu (übernommen aus dem Artikel Freiwilligensurvey).\nViele Ehrenamtliche gleichen mit ihrem Engagement die Anforderungen bezahlter Berufstätigkeit aus: Wer beispielsweise in der Buchhaltung arbeitet, will ehrenamtlich mit Menschen zu tun haben. Auch werden Tätigkeiten gewählt, in denen man im „normalen Leben“ nicht gebrauchte fachliche Fähigkeiten und Kenntnisse anwenden kann oder um im Falle von Arbeitslosigkeit überhaupt eine sinnvolle Beschäftigung zu haben. Das CEV (siehe Weblinks) fand als zusätzliche Gründe das Streben nach „lebenslangem Lernen“ (a Lifelong Learning Policy) und die Hoffnung auf einen Weg (zurück) in (Voll-)Beschäftigung (Volunteering as a route (back) to employment). Oftmals verfolgen Ehrenamtliche zu Beginn spezifische Entwicklungsziele (z. B. Kompetenzerwerb, Persönlichkeitsentfaltung). Langfristig binden jedoch eher die Erfüllung allgemeiner, sozialer Bedürfnisse (z. B. Zugehörigkeitsgefühl, Anerkennung) und die Verwirklichung persönlicher Werte (z. B. Sinnerleben, Hilfsbedürfnis). Ein zufriedenstellendes und erfüllendes ehrenamtliches Engagement benötigt Raum und Möglichkeiten zur Realisierung einer Vielzahl von Motiven (Wenzel/Beerlage/Springer 2012).",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Ehrenamtliches Engagement wurde von der ____ erst relativ spät entdeckt.",
+     "answer": "Sozialpsychologie",
+     "evidence": "Sozialpsychologie",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Clary und Snyder leiteten ein Set von ____ Funktionen ab.",
+     "answer": "sechs",
+     "evidence": "sechs",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Die Funktion „____“ beschreibt den Abbau von Schuldgefühlen oder eigenen Problemen.",
+     "answer": "Schutzfunktion",
+     "evidence": "Schutzfunktion",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Die Verbesserung des Selbstwertgefühls heißt „____“.",
+     "answer": "Selbstwert",
+     "evidence": "Selbstwert",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "Die Ergänzung der Funktionen stammt von ____ et al. (2007).",
+     "answer": "Bierhoff",
+     "evidence": "Bierhoff",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Das am häufigsten genannte Motiv ist das Bedürfnis zur gesellschaftlichen ____.",
+     "answer": "Mitgestaltung",
+     "evidence": "Mitgestaltung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Für ____ der Engagierten ist es wichtig, Kenntnisse und Erfahrungen zu erweitern.",
+     "answer": "drei Viertel",
+     "evidence": "drei Viertel",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Ein beruflicher Nutzen ist nur für rund ____ von Bedeutung.",
+     "answer": "20 %",
+     "evidence": "20 %",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Wer in der ____ arbeitet, will ehrenamtlich mit Menschen zu tun haben.",
+     "answer": "Buchhaltung",
+     "evidence": "Buchhaltung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Das CEV fand als zusätzlichen Grund das Streben nach „____ Lernen“.",
+     "answer": "lebenslangem",
+     "evidence": "lebenslangem",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung, 8 Themen, 9 richtige Zuordnungen, je 1 Punkt",
+   "time_min": 30,
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–8? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "source_text": {
+    "title": "Mehrsprachigkeit (Abschnitte „Chancen der Mehrsprachigkeit“: Kognitive Vorteile, Kreativität, Verständnis, Gesellschaft)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271854940",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt"
+   },
+   "texts": {
+    "A": "Wie Studien belegen, haben mehrsprachige Individuen gegenüber einsprachigen Individuen kognitive Vorteile. Kinder, die mehrsprachig aufwachsen, haben unter anderem eine größere kommunikative Kompetenz, was sich unter anderem dadurch zeigt, dass sie sorgfältig auswählen, welche Sprache sie mit welchem Gesprächspartner verwenden. Außerdem verfügen mehrsprachige Kinder über eine größere Aufmerksamkeitskontrolle. Forscher führen dies darauf zurück, dass diese Kinder es gewohnt sind, ihre Aufmerksamkeit darauf zu verwenden, eine Sprache zu verwenden und gleichzeitig die zweite zu blockieren, und diese erhöhte Aufmerksamkeit auch für andere kognitive Aufgaben verwenden können.",
+    "B": "Kinder sowie Jugendliche, die mit mehreren Sprachen aufwachsen, bauen auch schneller ein metasprachliches Bewusstsein auf. Mehrsprachige Kinder haben hier einen Vorteil, weil ihnen durch ihre zwei oder mehr Sprachen bewusster ist, dass zum Beispiel Wörter Symbole sind, die auf Dinge in der Außenwelt verweisen. Auch nützt zweisprachigen Kindern hier ihre erhöhte Aufmerksamkeitskontrolle: Sie können so besser Wortgrenzen feststellen und grammatische Regeln verstehen, da sie eher auf diese Aspekte aufmerksam werden als Einsprachige. Dies führt dazu, dass sie in einigen Sprachtests besser abschneiden als Einsprachige: So gelingt es ihnen schneller als einsprachigen Kindern, im Rahmen eines Sprachtests ungrammatische Formen in Sätzen zu identifizieren. Erkennung von Wortgrenzen läuft bei mehrsprachigen Kindern auch schneller, so dass sie einsprachigen Kindern beim Lesenlernen um einige Monate voraus sind, wie eine australische Studie gezeigt hat.",
+    "C": "Tests haben gezeigt, dass mehrsprachige Individuen, die beide Sprachen flüssig beherrschen, auch kreativer im Vergleich zu einsprachigen Personen sind. So zeigen auf Biografien gestützte Studien, dass man zum Beispiel in Japan besonders viele Kreative findet, die sich im Ausland aufgehalten oder bei ausländischen Lehrern studiert haben. Ferner konnte in Tests gezeigt werden, dass zweisprachige Testpersonen einsprachige Personen bei sprachlicher Originalität übertreffen und auch besser bei Tests zu figurativer Originalität abschneiden, bei denen vorgegebene Bilder ergänzt, neu kombiniert oder neu erstellt werden müssen.",
+    "D": "Die Mehrsprachigkeit bringt des Weiteren sprachpragmatische Aspekte mit sich. Zwei- und Mehrsprachigkeit erweitert den Horizont des Einzelnen. Dies bezieht sich zum einen auf die interkulturelle Verständigung, aber zum anderen ebenfalls auf die individuellen Bildungsmöglichkeiten. Mehrere Sprachen sprechen und verstehen zu können, bringt im schulischen und im beruflichen Feld viele Vorteile mit sich.\nMehrsprachige Gesellschaften haben Vorteile beim Aufbau internationaler Beziehungen. Für Wirtschaftsunternehmen sind Angestellte mit Sprachkenntnissen in der heutigen globalen Welt ebenfalls von Vorteil. Außerdem können mehrsprachige Angestellte aufgrund ihrer interkulturellen Kenntnisse auch zwischen Kulturen vermitteln. Eine Gesellschaft profitiert außerdem auch vom kreativen Potential mehrsprachiger Sprecher."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Kinder wählen die Sprache passend zum Gesprächspartner",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "Gesprächspartner"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Eine Sprache wird unterdrückt, während die andere gesprochen wird",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "blockieren"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Ungrammatische Sätze werden in Tests schneller erkannt",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "ungrammatische"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Studien über Kreative in einem asiatischen Land",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C0": "Japan"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Aufgabe, vorgegebene Bilder zu ergänzen oder neu zu kombinieren",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C0": "Bilder"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Vorteil beim Aufbau internationaler Beziehungen",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "internationaler Beziehungen"
+     }
+    },
+    {
+     "n": 7,
+     "theme": "Angestellte können zwischen Kulturen vermitteln",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "vermitteln"
+     }
+    },
+    {
+     "n": 8,
+     "theme": "Erhöhte Aufmerksamkeitskontrolle bringt Vorteile",
+     "answer": [
+      "A",
+      "B"
+     ],
+     "evidence": {
+      "A0": "Aufmerksamkeitskontrolle",
+      "B1": "Aufmerksamkeitskontrolle"
+     }
+    }
+   ],
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "time_min": 15,
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "source_text": {
+    "title": "Bedingungsloses Grundeinkommen (Abschnitt „Konzept“, erste sieben Absätze)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272067654",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Das Konzept des BGE sieht eine Zuwendung für alle vor. Es würde weder eine sozialadministrative Bedürftigkeitsprüfung erfolgen noch eine Bereitschaft zur Erwerbstätigkeit gefordert. Auf der anderen Seite entfallen bestimmte allgemeine steuer- und abgabenfinanzierten Sozialleistungen wie Arbeitslosengeld, Sozialhilfe oder Kindergeld.\nObwohl eine Vielzahl an Modellen zur Einführung eines BGE existieren, gelten die folgenden Kriterien gemeinhin als verbindlich:\nBedingungslos: Das Grundeinkommen ist nicht bedürftigkeitsabhängig und es darf bei der Verteilung, im Unterschied zu einem bedingten Grundeinkommen, keine Bedürftigkeitsprüfung erfolgen und muss ohne Zwang zur Arbeit oder zu anderen Gegenleistungen ausgezahlt werden. Jede Person, die legal Bürger in einem Staat ist, in dem ein BGE ausgezahlt wird, würde das gleiche Grundeinkommen erhalten, unabhängig von Geschlecht, Beschäftigungsstatus, Familienstruktur, Beitrag zur Gesellschaft, Wohnkosten und anderen Faktoren. Unabhängig davon, ob das Gesamteinkommen einer Person steigt, sinkt oder konstant bleibt, ändert sich ihr Grundeinkommen nicht. Die Höhe des Grundeinkommens könnte jedoch je nach Modell abhängig vom Alter variieren, sodass beispielsweise Kinder weniger als Erwachsene erhalten. Seltener wird vorgeschlagen, dass Kinder noch kein Grundeinkommen bekommen sollten.\nExistenzsichernd: Die Höhe des Grundeinkommens muss bei einem BGE, anders als bei einem partiellen Grundeinkommen, existenz- und teilhabesichernd sein, d. h. es muss über dem soziokulturellen Existenzminimum liegen und Menschen soziale Teilhabe ermöglichen.\nIndividueller Rechtsanspruch: Die Auszahlung des Grundeinkommens muss auf individueller Basis erfolgen und es darf nicht auf Basis eines Paares oder Haushalts ausgezahlt werden.\nEin spezielles Modell ist die negative Einkommensteuer, die es in den Vereinigten Staaten als Earned Income Tax Credit und in Großbritannien (Working Families Tax Credit) gibt und auf einen Vorschlag von Milton Friedman aus dem Jahre 1962 zurückgeht. Die negative Einkommensteuer kann genau wie das BGE so gestaltet werden, dass die Bereitschaft zur Annahme einer angebotenen Arbeit mit höherem Sozialtransfer nicht leidet. Das BGE unterscheidet sich von einer staatlich organisierten Grundsicherung, die nur gezahlt wird, wenn kein anderes ausreichendes Einkommen zur Verfügung steht, und die mit einer Bedürftigkeitsprüfung verbunden ist.\nIn Deutschland wird je nach Modell eine Zahlung in Höhe des Sozialhilfesatzes oder des Arbeitslosengeldes II bis hin zu einer Zahlung von 1500 Euro pro Monat vorgeschlagen. Ein Grundeinkommen, das unterhalb des Existenzsicherungsniveaus liegt, ist ein sogenanntes partielles Grundeinkommen.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "Das Konzept des BGE sieht eine ____ für alle vor.",
+     "options": {
+      "a": "Zuwendung",
+      "b": "Zuwanderung",
+      "c": "Zuneigung",
+      "d": "Zuordnung"
+     },
+     "answer": "a",
+     "original_word": "Zuwendung",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "Sozialleistungen wie Arbeitslosengeld, Sozialhilfe oder ____",
+     "options": {
+      "a": "Kindergeld",
+      "b": "Kindergarten",
+      "c": "Kinderarzt",
+      "d": "Kinderwunsch"
+     },
+     "answer": "a",
+     "original_word": "Kindergeld",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "gelten die folgenden Kriterien gemeinhin als ____",
+     "options": {
+      "a": "verbindlich",
+      "b": "verbindend",
+      "c": "verbunden",
+      "d": "verbittert"
+     },
+     "answer": "a",
+     "original_word": "verbindlich",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "und muss ohne ____ zur Arbeit",
+     "options": {
+      "a": "Zwang",
+      "b": "Zweck",
+      "c": "Zweifel",
+      "d": "Zweig"
+     },
+     "answer": "a",
+     "original_word": "Zwang",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "würde das gleiche Grundeinkommen ____, unabhängig",
+     "options": {
+      "a": "erhalten",
+      "b": "enthalten",
+      "c": "behalten",
+      "d": "gehalten"
+     },
+     "answer": "a",
+     "original_word": "erhalten",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

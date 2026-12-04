@@ -37,8 +37,19 @@ class GoetheMockLoaderTest {
         }
     }
 
+    @Test fun lesenOnlyMocks04To06Load() {
+        GoetheMockLoader.LESEN_ONLY_FILES.forEach { f ->
+            val m = GoetheMockLoader.parse(text(f), null)!!
+            assertEquals(f, 10, m.lesen1!!.items.size)
+            assertEquals(f, 6, m.lesen2!!.items.size)
+            assertEquals(f, 5, m.lesen3!!.items.size)
+            assertNull(f, m.schreiben1)
+            assertTrue(f, m.lesen1!!.source.url.startsWith("https://de.wikipedia.org/"))
+        }
+    }
+
     @Test fun mockIdsAreUnique() {
-        val ids = listOf(GoetheMockLoader.LESEN_FILE, GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3)
+        val ids = (listOf(GoetheMockLoader.LESEN_FILE, GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3) + GoetheMockLoader.LESEN_ONLY_FILES)
             .map { GoetheMockLoader.parse(text(it), null)!!.id }
         assertEquals(ids.size, ids.toSet().size)
     }
