@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -1296,6 +1297,28 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
     // column on the page: headline + week pill as the focal element, plain
     // divider-separated skill rows with counts (NatGeo-board style).
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        // Redesign worker 3 (4 Dec 2026, UNCOMPILED): four nested rings, one per skill, from the
+        // report's real currentLevelPercent. Skills without evidence stay at 0 (empty ring), nothing
+        // is invented. Only shown once at least one skill is assessed. Rings are decoration; the
+        // rows below stay the readable source, so the rings carry no semantics of their own.
+        if (report.assessedSkillCount > 0) {
+            fun levelOf(d: com.example.domain.model.C1SkillDomain): Float =
+                (report.skills.firstOrNull { it.skill == d }?.currentLevelPercent ?: 0) / 100f
+            SkillRingsScene(
+                fractions = listOf(
+                    levelOf(com.example.domain.model.C1SkillDomain.READING),
+                    levelOf(com.example.domain.model.C1SkillDomain.LISTENING),
+                    levelOf(com.example.domain.model.C1SkillDomain.SPEAKING),
+                    levelOf(com.example.domain.model.C1SkillDomain.WRITING)
+                ),
+                modifier = Modifier.fillMaxWidth().height(200.dp).clearAndSetSemantics { }
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
+                listOf("Lesen", "Hören", "Sprechen", "Schreiben").forEach { lbl ->
+                    Text(text = lbl, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f))
+                }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = report.narrative.headlineDe,
