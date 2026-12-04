@@ -1,0 +1,1 @@
+- Phoneme strip fixes: vowel-length IPA now carries the vowel, short strip labels, shorter score pill text.
