@@ -18,6 +18,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -53,6 +56,7 @@ internal fun BeatPrimary(
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(RoundedCornerShape(29.dp))
             .background(Color.White.copy(alpha = if (enabled) 1f else 0.38f))
+            .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .pressScale { if (enabled) onClick() },
         contentAlignment = Alignment.Center,
     ) {
