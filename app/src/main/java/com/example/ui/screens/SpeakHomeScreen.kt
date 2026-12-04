@@ -79,11 +79,8 @@ import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.discussionMapFromTopic
 import com.example.ui.ds.DsBackAction
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.accentFor
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
@@ -218,7 +215,7 @@ fun SpeakHomeScreen(
         ) {
             LiveRoleplayPersona.entries.forEach { persona ->
                 val on = persona == voiceController.activePersona
-                com.example.ui.ds.DsChip(
+                SpeakChip(
                     text = persona.badgeDe,
                     selected = on,
                     onClick = { voiceController.selectPersona(persona) },
@@ -327,7 +324,7 @@ fun SpeakHomeScreen(
                                 Icon(
                                     imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                                     contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
-                                    tint = com.example.ui.ds.PaletteB.AccentVioletLight
+                                    tint = com.example.ui.ds.SkillAccent.Sprechen.glow
                                 )
                             }
                         }
@@ -353,9 +350,12 @@ fun SpeakHomeScreen(
         Row(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clickable(role = androidx.compose.ui.semantics.Role.Button) { showMoreSpeak = !showMoreSpeak }
-                .testTag("speak_more_btn"),
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(com.example.ui.ds.Immersive.Glass)
+                .pressScale { showMoreSpeak = !showMoreSpeak }
+                .testTag("speak_more_btn")
+                .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -366,8 +366,8 @@ fun SpeakHomeScreen(
             )
             Text(
                 text = if (showMoreSpeak) "Weniger" else "Mehr Übungen",
-                style = MaterialTheme.typography.titleMedium,
-                color = com.example.ui.ds.PaletteB.AccentVioletLight
+                style = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                color = androidx.compose.ui.graphics.Color.White
             )
         }
         if (showMoreSpeak) {
@@ -442,10 +442,9 @@ fun SpeakHomeScreen(
                         )
                         Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
-                    com.example.ui.ds.DsButton(
+                    SpeakSecondary(
                         text = if (expandedScenarioId == scenario.id) "Weniger" else "Musterantwort",
-                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id },
-                        tone = com.example.ui.ds.DsButtonTone.Secondary
+                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
                     )
                     }
                 }
@@ -511,14 +510,13 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_mediation_spoken_${med.id}")
                             )
-                            com.example.ui.ds.DsButton(
+                            SpeakSecondary(
                                 text = "Bewerten",
                                 onClick = {
                                     mediationFeedbacks = mediationFeedbacks + (med.id to
                                         com.example.domain.engine.MediationPracticeEngine.evaluate(med, draft))
                                     mediationEvaluated = mediationEvaluated + (med.id to draft)
-                                },
-                                tone = com.example.ui.ds.DsButtonTone.Secondary
+                                }
                             )
                         }
                         mediationFeedback?.let { fb ->
@@ -576,14 +574,13 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_quickreply_spoken_${drill.id}")
                             )
-                            com.example.ui.ds.DsButton(
+                            SpeakSecondary(
                                 text = "Antwort prüfen",
                                 onClick = {
                                     drillCoverages = drillCoverages + (drill.id to
                                         com.example.domain.engine.SimulationEngine.checkQuickReply(drill, draft))
                                     drillEvaluated = drillEvaluated + (drill.id to draft)
-                                },
-                                tone = com.example.ui.ds.DsButtonTone.Secondary
+                                }
                             )
                         }
                         drillCoverage?.let { cov ->
@@ -663,7 +660,7 @@ private fun RepairDrillCard() {
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         if (drill.targetObjectiveDe.isNotBlank()) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalAlignment = Alignment.CenterVertically) {
-                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                 Text(drill.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             }
         }
@@ -763,7 +760,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "NATÜRLICHERE FASSUNG" + (chosenOption?.let { " · ${it.labelDe}" } ?: ""),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
                 Text(
                     chosenOption?.textDe ?: "Wähle unten eine Fassung.",
@@ -780,7 +777,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "VIER BLICKWINKEL — KEINE NOTE",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
                 listOf(
                     "1 · Grammatisch richtig" to
@@ -814,7 +811,7 @@ private fun NaturalnessCoachCard(
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                             Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
                     }
@@ -823,14 +820,14 @@ private fun NaturalnessCoachCard(
                     Text(
                         "DEINE NÄCHSTE AUFGABE",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.PaletteB.AccentVioletLight
+                        color = com.example.ui.ds.SkillAccent.Sprechen.glow
                     )
                     Text(challenge, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
                 when (stage) {
                     SpeakingReformulationLoop.Stage.DRAFT,
                     SpeakingReformulationLoop.Stage.FEEDBACK -> {
-                        DsGlowButton(
+                        SpeakPrimary(
                             text = "Jetzt selbst neu formulieren",
                             onClick = { stage = SpeakingReformulationLoop.Stage.REFORMULATE },
                             modifier = Modifier.testTag("speak_begin_reformulation")
@@ -860,7 +857,7 @@ private fun NaturalnessCoachCard(
                                 Text("Bitte verändere deinen Satz wirklich – eine Kopie zählt nicht.", color = palette.warningRed)
                             }
                         }
-                        DsGlowButton(
+                        SpeakPrimary(
                             text = "Reformulierung abschicken",
                             onClick = { consumedReformulation = draft; stage = SpeakingReformulationLoop.Stage.TRANSFER },
                             enabled = draft != null && SpeakingReformulationLoop.canSubmit(state.utterance, draft),
@@ -868,7 +865,7 @@ private fun NaturalnessCoachCard(
                         )
                     }
                     SpeakingReformulationLoop.Stage.TRANSFER -> {
-                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         // Spoken transfer: a fresh turn for the new situation
                         // — not the coached sentence, not the reformulation,
@@ -895,7 +892,7 @@ private fun NaturalnessCoachCard(
                             state.saveError?.let {
                                 Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                             }
-                            DsGlowButton(
+                            SpeakPrimary(
                                 text = if (state.saving) "Wird gespeichert …" else "Zum Wiederholen speichern",
                                 onClick = {
                                     val source = draft
@@ -914,7 +911,7 @@ private fun NaturalnessCoachCard(
                     }
                     SpeakingReformulationLoop.Stage.DONE -> Unit
                 }
-                DsGhostAction(
+                SpeakSecondary(
                     text = "Neuer Satz",
                     onClick = {
                         onReset()
@@ -950,7 +947,7 @@ private fun NaturalnessCoachCard(
                     Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                 }
                 if (spokenUtterance.isNotBlank()) {
-                    DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })
+                    SpeakPrimary(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })
                 }
             }
         }
@@ -1014,14 +1011,14 @@ private fun DiscussionCard(
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
-                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
-        DsGhostAction(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
+        SpeakSecondary(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
         if (aiTopic != null) {
-            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+            SpeakPill("KI-generiert")
         }
         // Discussion visual, progression and feedback (28 Nov 2026,
         // completion run): the multi-perspective argument map for the
@@ -1112,7 +1109,7 @@ private fun DiscussionCard(
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("speak_discussion_spoken")
                 )
-                DsGlowButton(
+                SpeakPrimary(
                     text = "Beitrag hinzufügen",
                     onClick = {
                         val updated = progress.recordTurn(
@@ -1183,26 +1180,26 @@ private fun SimulationCard(
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
-                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
         scenario?.let { s ->
             Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.PaletteB.AccentVioletLight)
+            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.SkillAccent.Sprechen.glow)
             turn?.let { t ->
-                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = com.example.ui.ds.Immersive.Glass, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = androidx.compose.ui.graphics.Color.Transparent, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
                         t.unexpectedDevelopmentDe?.let {
-                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         }
                     }
                 }
-                if (aiTurn != null) DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+                if (aiTurn != null) SpeakPill("KI-generiert")
             }
             draft?.let { spoken ->
                 Text(
@@ -1216,7 +1213,7 @@ private fun SimulationCard(
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("speak_simulation_spoken")
                 )
-                DsGhostAction(
+                SpeakSecondary(
                     text = "KI antwortet als ${s.character.name}",
                     onClick = {
                         consumedSpoken = spoken
@@ -1225,7 +1222,7 @@ private fun SimulationCard(
                     testTag = "speak_simulation_ai"
                 )
             }
-            DsGhostAction(
+            SpeakSecondary(
                 text = "Skript-Zug weiter",
                 onClick = {
                     turnIndex = if (turnIndex < scripted.lastIndex) turnIndex + 1 else 0
@@ -1278,7 +1275,7 @@ private fun ListeningCard(
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
-                        color = if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
@@ -1310,12 +1307,12 @@ private fun ListeningCard(
                 Text(
                     "Textabdeckung $coverage% · keine Aussprachebewertung",
                     style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
             }
         } else {
             gaps.firstOrNull()?.let { gap ->
-                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                 // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                 Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
                 // §06: the reconstruction is spoken aloud, not typed —
@@ -1334,7 +1331,7 @@ private fun ListeningCard(
                         modifier = Modifier.testTag("speak_reconstruction_spoken")
                     )
                 }
-                DsGlowButton(
+                SpeakPrimary(
                     text = "Prüfen",
                     onClick = {
                         draft?.let {
@@ -1386,4 +1383,75 @@ private fun SpeakCard(
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
         content = content
     )
+}
+
+private val SpeakAccent get() = com.example.ui.ds.SkillAccent.Sprechen
+
+/** Solid white pill, accent-deep label. Tag comes in through [modifier] like the old DsGlowButton. */
+@Composable
+private fun SpeakPrimary(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    mood: DsMood = DsMood.PRIMARY,
+    icon: com.example.ui.icons.AppIcon? = null,
+    enabled: Boolean = true,
+    testTag: String? = null
+) {
+    Box(
+        modifier.fillMaxWidth().heightIn(min = 58.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(29.dp))
+            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = if (enabled) 1f else 0.38f))
+            .pressScale { if (enabled) onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold), color = SpeakAccent.deep, modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** Glass pill for secondary actions. No outline. */
+@Composable
+private fun SpeakSecondary(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String? = null
+) {
+    Box(
+        modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(26.dp))
+            .background(com.example.ui.ds.Immersive.Glass)
+            .pressScale(onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text.trim(), style = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** Small status chip, replaces the old gold pill. */
+@Composable
+private fun SpeakPill(text: String) {
+    Text(
+        text,
+        style = com.example.ui.ds.DaylightLabel,
+        color = SpeakAccent.glow,
+        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Glass).padding(horizontal = 12.dp, vertical = 6.dp)
+    )
+}
+
+/** Glass selection chip: white fill with rose-deep label when selected. 48dp target. */
+@Composable
+private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tag: String? = null) {
+    Box(
+        modifier.heightIn(min = 48.dp)
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
+            .clip(RoundedCornerShape(24.dp))
+            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Glass)
+            .pressScale(onClick).padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = if (selected) SpeakAccent.deep else androidx.compose.ui.graphics.Color.White)
+    }
 }
