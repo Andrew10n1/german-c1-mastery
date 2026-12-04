@@ -49,14 +49,22 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp)
             .clip(RoundedCornerShape(26.dp))
             .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
-            .padding(horizontal = 20.dp, vertical = 18.dp)
+            .padding(horizontal = 22.dp, vertical = 26.dp)
             .testTag("heute_personalisation_strip"),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Text("DEIN MIX", style = DaylightLabel, color = Color.White.copy(alpha = 0.85f))
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("DEIN MIX", style = DaylightLabel, color = Color.White.copy(alpha = 0.85f))
+            Text("Deine Felder", style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text(
+                "Gewichtung deiner Felder",
+                style = daylightSerif(15.sp, italic = true),
+                color = Color.White.copy(alpha = 0.78f)
+            )
+        }
         parts.forEachIndexed { i, (name, weight) ->
             val acc = accents[i % accents.size]
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         name,
@@ -69,7 +77,7 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
                     if (weight != null) Text("$weight", style = DaylightLabel, color = acc.glow)
                 }
                 if (weight != null) {
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.12f))) {
+                    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f))) {
                         Box(
                             Modifier.fillMaxWidth(weight.coerceIn(0, 100) / 100f).fillMaxHeight()
                                 .background(Brush.horizontalGradient(listOf(acc.bright, acc.glow)))
