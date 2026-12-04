@@ -57,4 +57,43 @@ class PlacementSimTest {
         File(out, "placement_accuracy.csv").writeText(sb.toString()); println(sb)
         assertTrue(sb.lines().size > 20)
     }
+
+    /** Prototype only (not production code): grid posterior mean with a normal prior. */
+    private fun eap(ans: List<Pair<Int, Boolean>>, scale: Double): Double {
+        var num = 0.0; var den = 0.0
+        var m = 15.0
+        while (m <= 98.0) {
+            var lp = -0.5 * ((m - 50.0) / 22.0) * ((m - 50.0) / 22.0)
+            for ((t, ok) in ans) { val p = 0.25 + 0.75 / (1.0 + exp(-(m - 20.0 * t) / scale)); lp += Math.log(if (ok) p else 1 - p) }
+            val w = exp(lp); num += w * m; den += w; m += 1.0
+        }
+        return num / den
+    }
+
+    @Test fun placementPrototypeEap() {
+        val sb = StringBuilder("design,estimator_scale_assumed,true_band,n,bias,rmse,rank_corr\n")
+        val rnd = Random(77)
+        val designs = mapOf("bank_like_tiers2to4_x2.4items" to listOf(2, 3, 4, 3), "widened_tiers1to5_x4" to listOf(1, 2, 3, 4, 5).let { listOf(2, 3, 4, 5) }, "widened_tiers1to5_x6" to listOf(1, 2, 3, 4, 5, 3))
+        for ((name, tiers) in designs) for (scale in listOf(12.0, 20.0)) {
+            val rows = ArrayList<Pair<Double, Double>>()
+            repeat(1500) {
+                val truth = 20.0 + 75.0 * rnd.nextDouble(); var sum = 0.0
+                for (pillar in C1Pillar.entries) {
+                    val pm = (truth + 8 * (rnd.nextDouble() * 2 - 1)).coerceIn(15.0, 98.0)
+                    val ans = tiers.map { t -> t to (rnd.nextDouble() < 0.25 + 0.75 / (1.0 + exp(-(pm - 20.0 * t) / 12.0))) }
+                    sum += eap(ans, scale)
+                }
+                rows.add(truth to sum / C1Pillar.entries.size)
+            }
+            fun rep(label: String, sel: List<Pair<Double, Double>>) {
+                val bias = sel.map { it.second - it.first }.average(); val rmse = sqrt(sel.map { (it.second - it.first) * (it.second - it.first) }.average())
+                val mt = sel.map { it.first }.average(); val me = sel.map { it.second }.average()
+                val corr = sel.sumOf { (it.first - mt) * (it.second - me) } / sqrt(sel.sumOf { (it.first - mt) * (it.first - mt) } * sel.sumOf { (it.second - me) * (it.second - me) })
+                sb.append("$name,$scale,$label,${sel.size},%.1f,%.1f,%.3f\n".format(loc, bias, rmse, corr))
+            }
+            rep("ALL", rows); rep("low(20-45)", rows.filter { it.first < 45 }); rep("mid(45-70)", rows.filter { it.first in 45.0..70.0 }); rep("high(70-95)", rows.filter { it.first > 70 })
+        }
+        File(out, "placement_prototype_eap.csv").writeText(sb.toString()); println(sb)
+        assertTrue(sb.lines().size > 10)
+    }
 }
