@@ -50,6 +50,10 @@ import com.example.data.curriculum.SchreibenTaskLoader
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
+import com.example.ui.ds.AccentButton
+import com.example.ui.ds.ExamHero
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.ExamBadge
 import com.example.ui.ds.ExamInfoRow
 import com.example.ui.ds.ExamTopBar
@@ -90,11 +94,11 @@ fun SchreibenAufgabenScreen(
 
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("schreiben_aufgaben")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            ExamTopBar(stepLabel, (step + 1) / 3f, { if (step == 0) onBack() else step -= 1 }, "schreiben")
-            Spacer(Modifier.height(24.dp))
+            ExamTopBar(stepLabel, (step + 1) / 3f, { if (step == 0) onBack() else step -= 1 }, "schreiben", accent = SkillAccent.Schreiben)
+            Spacer(Modifier.height(20.dp))
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
-                    Text("Was möchtest du schreiben?", style = daylightSerif(30.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("schreiben_title"))
+                    ExamHero(SkillAccent.Schreiben, Icons.Rounded.Edit, "Was möchtest du schreiben?", null, HeroDecor.Pages, "schreiben_title", height = 230)
                     Spacer(Modifier.height(20.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         listOf(
@@ -119,9 +123,7 @@ fun SchreibenAufgabenScreen(
                     val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
                     val target = Regex("\\d+").findAll(task.targetWords).lastOrNull()?.value?.toIntOrNull() ?: task.minWords
                     if (step == 1) {
-                        Text("${task.formatDe} · ${task.register}", style = DaylightLabel, color = PaletteB.AccentVioletLight, modifier = Modifier.testTag("schreiben_head"))
-                        Spacer(Modifier.height(10.dp))
-                        Text(task.topicDe, style = daylightSerif(34.sp), color = PaletteB.TextPrimary)
+                        ExamHero(SkillAccent.Schreiben, Icons.Rounded.Edit, task.topicDe, "${task.formatDe} · ${task.register}", HeroDecor.Pages, "schreiben_head", height = 270)
                         Spacer(Modifier.height(12.dp))
                         Text(task.situationDe, style = body, color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("schreiben_situation"))
                         task.inputDe?.let {
@@ -133,7 +135,7 @@ fun SchreibenAufgabenScreen(
                             task.leitpunkteDe.forEachIndexed { i, p -> PointRow(i + 1, p) }
                         }
                         Spacer(Modifier.height(24.dp))
-                        DsButton("Schreiben", { step = 2 }, tag = "schreiben_start")
+                        AccentButton("Schreiben", SkillAccent.Schreiben, { step = 2 }, "schreiben_start")
                     } else {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
@@ -141,7 +143,7 @@ fun SchreibenAufgabenScreen(
                                 Spacer(Modifier.height(4.dp))
                                 Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("schreiben_count"))
                             }
-                            ExamWordRing(words, task.minWords, target, "schreiben_ring")
+                            ExamWordRing(words, task.minWords, target, "schreiben_ring", accent = SkillAccent.Schreiben)
                         }
                         Spacer(Modifier.height(16.dp))
                         Fold("Aufgabe ansehen", "schreiben_fold_task") {
@@ -152,7 +154,7 @@ fun SchreibenAufgabenScreen(
                         Spacer(Modifier.height(12.dp))
                         BasicTextField(
                             value = text, onValueChange = { text = it },
-                            textStyle = body.copy(color = PaletteB.TextPrimary), cursorBrush = SolidColor(PaletteB.AccentVioletLight),
+                            textStyle = body.copy(color = PaletteB.TextPrimary, lineHeight = 24.sp), cursorBrush = SolidColor(SkillAccent.Schreiben.glow),
                             modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp).clip(RoundedCornerShape(18.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("schreiben_input")
                         )
                         Spacer(Modifier.height(12.dp))
@@ -196,17 +198,19 @@ internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: 
             .clickable(onClick = onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ExamBadge(icon, size = 48)
+        Box(Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(SkillAccent.Schreiben.deep, SkillAccent.Schreiben.bright))), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(26.dp))
+        }
         Spacer(Modifier.width(16.dp))
-        Text(label, style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
+        Text(label, style = daylightSerif(22.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
     }
 }
 
 @Composable
 internal fun PointRow(n: Int, text: String) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PaletteB.CardSurface).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface), contentAlignment = Alignment.Center) {
-            Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.AccentVioletLight)
+        Box(Modifier.size(30.dp).clip(RoundedCornerShape(15.dp)).background(SkillAccent.Schreiben.deep), contentAlignment = Alignment.Center) {
+            Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp), color = androidx.compose.ui.graphics.Color.White)
         }
         Spacer(Modifier.width(12.dp))
         Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 21.sp), color = PaletteB.TextPrimary)

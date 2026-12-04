@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,6 +41,11 @@ import com.example.data.curriculum.HoerenPracticeSet
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
+import com.example.ui.ds.AccentButton
+import com.example.ui.ds.AccentDisc
+import com.example.ui.ds.ExamHero
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.ExamBadge
 import com.example.ui.ds.ExamInfoRow
 import com.example.ui.ds.ExamOptionTile
@@ -107,22 +113,23 @@ fun HoerenUebungScreen(
                 else -> "Ergebnis"
             }
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-                ExamTopBar(label, step.toFloat() / (n + 1), onBack, "hoeren_uebung")
+                ExamTopBar(label, step.toFloat() / (n + 1), onBack, "hoeren_uebung", accent = SkillAccent.Hoeren)
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     when {
                         step == 0 -> {
-                            ExamBadge(Icons.Rounded.PlayArrow, size = 120, onClick = { play(set) }, tag = "hoeren_uebung_play")
-                            Spacer(Modifier.height(24.dp))
-                            Text(set.article, style = daylightSerif(32.sp), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 3)
-                            Spacer(Modifier.height(10.dp))
-                            Text("Tippe auf Play und hör zu. Dann beantwortest du $n Fragen.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"))
-                            Spacer(Modifier.height(28.dp))
-                            DsButton("Zu den Fragen", { step = 1 }, tag = "hoeren_uebung_start")
+                            ExamHero(SkillAccent.Hoeren, Icons.Rounded.Hearing, set.article, "$n Fragen", HeroDecor.Waves, "hoeren_uebung_hero")
+                            Spacer(Modifier.height(20.dp))
+                            AccentDisc(Icons.Rounded.PlayArrow, SkillAccent.Hoeren, { play(set) }, "hoeren_uebung_play")
+                            Spacer(Modifier.height(4.dp))
+                            Text("Tippe zum Anhören", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("hoeren_uebung_head"))
+                            Spacer(Modifier.height(20.dp))
+                            AccentButton("Zu den Fragen", SkillAccent.Hoeren, { step = 1 }, "hoeren_uebung_start")
                         }
                         step <= n -> {
                             val item = set.items[step - 1]
                             val chosen = picked[item.n]
-                            Text(item.questionDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
+                            Text("${step}", style = daylightSerif(72.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = SkillAccent.Hoeren.bright.copy(alpha = 0.45f), modifier = Modifier.fillMaxWidth())
+                            Text(item.questionDe, style = daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
                             Spacer(Modifier.height(22.dp))
                             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 item.options.forEach { (k, v) ->
@@ -132,18 +139,20 @@ fun HoerenUebungScreen(
                                         k == chosen -> ExamTileState.Wrong
                                         else -> ExamTileState.Dim
                                     }
-                                    ExamOptionTile(k, v, st, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k")
+                                    ExamOptionTile(k, v, st, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k", accent = SkillAccent.Hoeren)
                                 }
                             }
                             Spacer(Modifier.height(20.dp))
                             Row2(
                                 left = { DsButton("Nochmal hören", { play(set) }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_replay") },
-                                right = if (chosen != null) ({ DsButton(if (step == n) "Ergebnis" else "Weiter", { step += 1 }, tag = "hoeren_uebung_next_q") }) else null
+                                right = if (chosen != null) ({ AccentButton(if (step == n) "Ergebnis" else "Weiter", SkillAccent.Hoeren, { step += 1 }, "hoeren_uebung_next_q", Modifier.width(160.dp)) }) else null
                             )
                         }
                         else -> {
                             val right = set.items.count { picked[it.n] == it.answer }
-                            Text("$right / $n", style = daylightSerif(64.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_score"))
+                            ExamHero(SkillAccent.Hoeren, Icons.Rounded.Hearing, if (right * 2 >= n) "Stark gehört" else "Weiter üben", "Ergebnis", HeroDecor.Waves, "hoeren_uebung_hero", height = 210)
+                            Spacer(Modifier.height(18.dp))
+                            Text("$right / $n", style = daylightSerif(72.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = SkillAccent.Hoeren.glow, modifier = Modifier.testTag("hoeren_uebung_score"))
                             Text("richtig", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
                             Spacer(Modifier.height(24.dp))
                             if (transcript != null) {
@@ -159,7 +168,7 @@ fun HoerenUebungScreen(
                             DsButton("Nochmal", { picked.clear(); showText = false; step = 0 }, modifier = Modifier.fillMaxWidth(), tone = DsButtonTone.Secondary, tag = "hoeren_uebung_again")
                             if (loadedSets.size > 1) {
                                 Spacer(Modifier.height(12.dp))
-                                DsButton("Nächste Aufnahme", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, modifier = Modifier.fillMaxWidth(), tag = "hoeren_uebung_next")
+                                AccentButton("Nächste Aufnahme", SkillAccent.Hoeren, { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, "hoeren_uebung_next")
                             }
                         }
                     }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -36,6 +37,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -57,7 +62,7 @@ private val ExamSmall = TextStyle(fontFamily = InterDaylightFamily, fontWeight =
 
 /** Top row: round back button, step label, and a progress bar under it. */
 @Composable
-fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, modifier: Modifier = Modifier) {
+fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, modifier: Modifier = Modifier, accent: SkillAccent? = null) {
     val f by animateFloatAsState(fraction.coerceIn(0f, 1f), label = "exam_progress")
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -71,7 +76,7 @@ fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, 
         }
         Spacer(Modifier.height(14.dp))
         Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface).testTag("${tag}_progress")) {
-            Box(Modifier.fillMaxWidth(f).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(PaletteB.PrimaryFill))
+            Box(Modifier.fillMaxWidth(f).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(if (accent != null) Brush.horizontalGradient(listOf(accent.deep, accent.bright)) else Brush.horizontalGradient(listOf(PaletteB.PrimaryFill, PaletteB.PrimaryFill))))
         }
     }
 }
@@ -80,21 +85,21 @@ enum class ExamTileState { Idle, Selected, Right, Wrong, Dim }
 
 /** Big answer tile: letter badge, text, state icon. Right/Wrong never rely on red or outlines. */
 @Composable
-fun ExamOptionTile(letter: String, text: String, state: ExamTileState, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
+fun ExamOptionTile(letter: String, text: String, state: ExamTileState, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, accent: SkillAccent? = null) {
     val fill = when (state) {
-        ExamTileState.Selected -> PaletteB.TextPrimary
+        ExamTileState.Selected -> accent?.deep ?: PaletteB.TextPrimary
         ExamTileState.Right -> PaletteB.PrimaryFill
         else -> PaletteB.ElevatedSurface
     }
-    val ink = if (state == ExamTileState.Selected) PaletteB.InkOnLight else PaletteB.TextPrimary
+    val ink = if (state == ExamTileState.Selected) (if (accent != null) Color.White else PaletteB.InkOnLight) else PaletteB.TextPrimary
     val alpha = if (state == ExamTileState.Dim || state == ExamTileState.Wrong) 0.55f else 1f
     Row(
-        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(20.dp)).background(fill)
+        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(fill)
             .clickable(role = Role.Button, onClick = onClick).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(32.dp).clip(CircleShape).background(ink.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = ink.copy(alpha = alpha))
+        Box(Modifier.size(34.dp).clip(CircleShape).background(if (accent != null && state == ExamTileState.Idle) accent.deep.copy(alpha = 0.35f) else ink.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (accent != null && state == ExamTileState.Idle) accent.glow else ink.copy(alpha = alpha))
         }
         Spacer(Modifier.width(14.dp))
         Text(text, style = ExamBody, color = ink.copy(alpha = alpha), modifier = Modifier.weight(1f))
@@ -142,7 +147,7 @@ fun ExamInfoRow(title: String, lines: List<String>, tag: String, modifier: Modif
 
 /** Word-count ring: fills toward [target], turns solid once [min] is reached. */
 @Composable
-fun ExamWordRing(words: Int, min: Int, target: Int, tag: String, modifier: Modifier = Modifier, diameter: Int = 72) {
+fun ExamWordRing(words: Int, min: Int, target: Int, tag: String, modifier: Modifier = Modifier, diameter: Int = 72, accent: SkillAccent? = null) {
     val f by animateFloatAsState((words.toFloat() / target.coerceAtLeast(1)).coerceIn(0f, 1f), label = "exam_ring")
     val reached = words >= min
     Box(modifier.size(diameter.dp).testTag(tag), contentAlignment = Alignment.Center) {
@@ -151,10 +156,93 @@ fun ExamWordRing(words: Int, min: Int, target: Int, tag: String, modifier: Modif
             val tl = Offset(w / 2, w / 2)
             val sz = Size(size.width - w, size.height - w)
             drawArc(PaletteB.ElevatedSurface, -90f, 360f, false, tl, sz, style = Stroke(w))
-            if (f > 0f) drawArc(if (reached) PaletteB.PrimaryFill else PaletteB.AccentVioletLight, -90f, 360f * f, false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
+            if (f > 0f) drawArc(if (accent != null) (if (reached) accent.glow else accent.bright) else if (reached) PaletteB.PrimaryFill else PaletteB.AccentVioletLight, -90f, 360f * f, false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("$words", style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
         }
+    }
+}
+
+
+/** Per-skill colour set (4 Dec 2026, Instinct; UNCOMPILED until CI). Andrew allowed new hues here; no gold, amber or orange. */
+class SkillAccent(val deep: Color, val bright: Color, val glow: Color) {
+    companion object {
+        val Hoeren = SkillAccent(Color(0xFF0B5E70), Color(0xFF1AA6C4), Color(0xFF7DE3F4))
+        val Schreiben = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
+        val Lesen = SkillAccent(Color(0xFF0B6B52), Color(0xFF19B58A), Color(0xFF86EFCB))
+        val Sprechen = SkillAccent(Color(0xFFA11C5A), Color(0xFFE0488F), Color(0xFFF9A8D4))
+    }
+}
+
+enum class HeroDecor { Waves, Pages, Dots }
+
+/** Gradient header with layered shapes, a frosted icon disc and a big title. Pure canvas, no images. */
+@Composable
+fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: String?, decor: HeroDecor, tag: String, modifier: Modifier = Modifier, height: Int = 250, content: (@Composable () -> Unit)? = null) {
+    Box(modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(34.dp)).background(Brush.linearGradient(listOf(accent.deep, accent.bright))).testTag(tag)) {
+        Canvas(Modifier.fillMaxWidth().height(height.dp)) {
+            drawCircle(Color.White.copy(alpha = 0.10f), radius = size.height * 0.85f, center = Offset(size.width * 0.95f, -size.height * 0.1f))
+            drawCircle(Color.White.copy(alpha = 0.08f), radius = size.height * 0.5f, center = Offset(size.width * 0.05f, size.height * 1.05f))
+            when (decor) {
+                HeroDecor.Waves -> {
+                    val n = 22; val gap = size.width / (n + 1)
+                    for (i in 1..n) {
+                        val h = size.height * (0.10f + 0.34f * kotlin.math.abs(kotlin.math.sin(i * 0.62f)) * (0.5f + 0.5f * kotlin.math.cos(i * 0.21f)))
+                        drawRoundRect(Color.White.copy(alpha = 0.18f), topLeft = Offset(gap * i, size.height * 0.78f - h / 2), size = Size(gap * 0.45f, h), cornerRadius = CornerRadius(gap * 0.22f))
+                    }
+                }
+                HeroDecor.Pages -> {
+                    for (k in 0..2) {
+                        val w = size.width * (0.34f - k * 0.04f)
+                        drawRoundRect(Color.White.copy(alpha = 0.10f + 0.04f * k), topLeft = Offset(size.width * 0.60f + k * 22.dp.toPx(), size.height * 0.30f - k * 12.dp.toPx()), size = Size(w, size.height * 0.62f), cornerRadius = CornerRadius(18.dp.toPx()))
+                    }
+                    for (l in 0..3) drawRoundRect(Color.White.copy(alpha = 0.22f), topLeft = Offset(size.width * 0.66f, size.height * (0.46f + l * 0.09f)), size = Size(size.width * (0.22f - l * 0.02f), 5.dp.toPx()), cornerRadius = CornerRadius(3.dp.toPx()))
+                }
+                HeroDecor.Dots -> {
+                    for (r in 0..4) for (c in 0..9) drawCircle(Color.White.copy(alpha = 0.14f), radius = 3.dp.toPx(), center = Offset(size.width * 0.5f + c * 18.dp.toPx(), 28.dp.toPx() + r * 18.dp.toPx()))
+                }
+            }
+        }
+        Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Bottom) {
+            Box(Modifier.size(56.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(title, style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 40.sp), color = Color.White, maxLines = 2)
+            if (subtitle != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(subtitle, style = ExamBody.copy(fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.88f))
+            }
+            content?.invoke()
+        }
+    }
+}
+
+/** Filled gradient pill button in the skill colour. */
+@Composable
+fun AccentButton(text: String, accent: SkillAccent, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    Row(
+        modifier.fillMaxWidth().testTag(tag).heightIn(min = 60.dp).clip(RoundedCornerShape(30.dp))
+            .background(Brush.horizontalGradient(listOf(accent.deep, accent.bright)))
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) { Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.width(10.dp)) }
+        Text(text, style = ExamBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+    }
+}
+
+/** Big round gradient play/action disc with a soft halo. */
+@Composable
+fun AccentDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: String, size: Int = 112) {
+    Box(Modifier.size((size + 36).dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size((size + 36).dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.16f)))
+        Box(Modifier.size((size + 14).dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.22f)))
+        Box(
+            Modifier.size(size.dp).clip(CircleShape).background(Brush.linearGradient(listOf(accent.deep, accent.bright)))
+                .clickable(role = Role.Button, onClick = onClick).testTag(tag),
+            contentAlignment = Alignment.Center
+        ) { Icon(icon, contentDescription = "Abspielen", tint = Color.White, modifier = Modifier.size((size * 0.5f).dp)) }
     }
 }
