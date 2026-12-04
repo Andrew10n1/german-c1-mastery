@@ -270,3 +270,62 @@ fun ConfettiLayer(accent: SkillAccent, modifier: Modifier = Modifier) {
         }
     }
 }
+
+enum class SceneKind { Hoeren, Schreiben, Lesen, Sprechen }
+
+/** Custom vector scene per skill, drawn on a canvas (no images). Layered flat shapes with soft glow. */
+@Composable
+fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val c = Offset(w / 2, h / 2)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.55f), Color.Transparent), center = c, radius = h * 0.75f), radius = h * 0.75f, center = c)
+        drawCircle(Color.White.copy(alpha = 0.08f), radius = h * 0.46f, center = c)
+        val white = Color.White; val soft = Color.White.copy(alpha = 0.55f)
+        when (kind) {
+            SceneKind.Hoeren -> {
+                val r = h * 0.30f
+                drawArc(white, 180f, 180f, false, Offset(c.x - r, c.y - r * 1.15f), Size(r * 2, r * 2), style = Stroke(h * 0.07f, cap = StrokeCap.Round))
+                drawRoundRect(white, Offset(c.x - r - h * 0.06f, c.y - r * 0.12f), Size(h * 0.15f, h * 0.30f), CornerRadius(h * 0.07f))
+                drawRoundRect(white, Offset(c.x + r - h * 0.09f, c.y - r * 0.12f), Size(h * 0.15f, h * 0.30f), CornerRadius(h * 0.07f))
+                for (i in 1..3) { drawArc(soft, -35f, 70f, false, Offset(c.x + r + h * 0.04f, c.y - h * 0.03f - i * h * 0.05f), Size(i * h * 0.10f, i * h * 0.10f), style = Stroke(h * 0.022f, cap = StrokeCap.Round)) }
+            }
+            SceneKind.Schreiben -> {
+                val pw = h * 0.50f; val ph = h * 0.62f
+                rotate(-8f, c) {
+                    drawRoundRect(white, Offset(c.x - pw / 2, c.y - ph / 2), Size(pw, ph), CornerRadius(h * 0.05f))
+                    for (i in 0..4) drawRoundRect(accent.deep.copy(alpha = 0.35f), Offset(c.x - pw * 0.36f, c.y - ph * 0.30f + i * ph * 0.14f), Size(pw * (if (i == 4) 0.4f else 0.72f), h * 0.022f), CornerRadius(h * 0.01f))
+                    for (i in 0..4) drawCircle(accent.deep, h * 0.018f, Offset(c.x - pw / 2, c.y - ph * 0.36f + i * ph * 0.18f))
+                }
+                rotate(38f, Offset(c.x + pw * 0.45f, c.y + ph * 0.15f)) {
+                    drawRoundRect(accent.glow, Offset(c.x + pw * 0.40f, c.y - ph * 0.30f), Size(h * 0.075f, h * 0.52f), CornerRadius(h * 0.035f))
+                    drawRoundRect(white, Offset(c.x + pw * 0.40f, c.y + ph * 0.18f), Size(h * 0.075f, h * 0.07f), CornerRadius(h * 0.02f))
+                }
+            }
+            SceneKind.Lesen -> {
+                val bw = h * 0.46f; val bh = h * 0.56f
+                val left = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(c.x, c.y - bh / 2); lineTo(c.x - bw, c.y - bh / 2 + h * 0.06f); lineTo(c.x - bw, c.y + bh / 2); lineTo(c.x, c.y + bh / 2 - h * 0.06f); close()
+                }
+                val right = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(c.x, c.y - bh / 2); lineTo(c.x + bw, c.y - bh / 2 + h * 0.06f); lineTo(c.x + bw, c.y + bh / 2); lineTo(c.x, c.y + bh / 2 - h * 0.06f); close()
+                }
+                drawPath(left, white.copy(alpha = 0.92f)); drawPath(right, white)
+                for (i in 0..3) {
+                    drawRoundRect(accent.deep.copy(alpha = 0.30f), Offset(c.x - bw * 0.85f, c.y - bh * 0.28f + i * bh * 0.17f), Size(bw * 0.68f, h * 0.02f), CornerRadius(h * 0.01f))
+                    drawRoundRect(accent.deep.copy(alpha = 0.30f), Offset(c.x + bw * 0.17f, c.y - bh * 0.28f + i * bh * 0.17f), Size(bw * 0.68f, h * 0.02f), CornerRadius(h * 0.01f))
+                }
+                drawRoundRect(accent.glow, Offset(c.x + bw * 0.55f, c.y - bh / 2 + h * 0.05f), Size(h * 0.05f, h * 0.16f), CornerRadius(h * 0.012f))
+            }
+            SceneKind.Sprechen -> {
+                val mw = h * 0.22f; val mh = h * 0.40f
+                drawRoundRect(white, Offset(c.x - mw / 2, c.y - mh * 0.75f), Size(mw, mh), CornerRadius(mw / 2))
+                drawArc(white, 0f, 180f, false, Offset(c.x - mw * 0.85f, c.y - mh * 0.78f), Size(mw * 1.7f, mh * 1.1f), style = Stroke(h * 0.035f, cap = StrokeCap.Round))
+                drawRoundRect(white, Offset(c.x - h * 0.017f, c.y + mh * 0.30f), Size(h * 0.034f, h * 0.12f), CornerRadius(h * 0.01f))
+                drawRoundRect(white, Offset(c.x - h * 0.10f, c.y + mh * 0.30f + h * 0.11f), Size(h * 0.20f, h * 0.03f), CornerRadius(h * 0.015f))
+                drawRoundRect(soft, Offset(c.x + h * 0.20f, c.y - h * 0.32f), Size(h * 0.30f, h * 0.18f), CornerRadius(h * 0.07f))
+                drawRoundRect(accent.glow.copy(alpha = 0.7f), Offset(c.x - h * 0.50f, c.y - h * 0.10f), Size(h * 0.20f, h * 0.13f), CornerRadius(h * 0.06f))
+            }
+        }
+    }
+}

@@ -152,7 +152,7 @@ private fun accentFor(tag: String): SkillAccent = when {
     Spacer(Modifier.height(10.dp))
 }
 @Composable private fun GPanel(content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface).padding(16.dp)) { content() }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(com.example.ui.ds.Immersive.Glass).padding(18.dp)) { content() }
     Spacer(Modifier.height(12.dp))
 }
 @Composable private fun GCredit(attribution: String, authorship: String, tag: String) {
@@ -162,9 +162,9 @@ private fun accentFor(tag: String): SkillAccent = when {
 @Composable private fun GInput(value: String, tag: String, minHeight: Int = 44, onChange: (String) -> Unit) {
     BasicTextField(
         value = value, onValueChange = onChange, singleLine = minHeight <= 44,
-        textStyle = Body.copy(color = PaletteB.TextPrimary), cursorBrush = SolidColor(PaletteB.AccentVioletLight),
-        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(12.dp))
-            .background(PaletteB.ElevatedSurface).padding(12.dp).testTag(tag)
+        textStyle = Body.copy(color = androidx.compose.ui.graphics.Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(androidx.compose.ui.graphics.Color.White),
+        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(20.dp))
+            .background(com.example.ui.ds.Immersive.Glass).padding(16.dp).testTag(tag)
     )
     Spacer(Modifier.height(8.dp))
 }

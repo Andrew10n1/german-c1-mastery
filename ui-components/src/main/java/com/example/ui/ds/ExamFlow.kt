@@ -67,7 +67,7 @@ fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, 
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(46.dp).clip(CircleShape).background(PaletteB.ElevatedSurface)
+                Modifier.size(46.dp).clip(CircleShape).background(Immersive.Glass)
                     .clickable(role = Role.Button, onClick = onBack).testTag("${tag}_back"),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = PaletteB.TextPrimary, modifier = Modifier.size(22.dp)) }
@@ -86,20 +86,21 @@ enum class ExamTileState { Idle, Selected, Right, Wrong, Dim }
 /** Big answer tile: letter badge, text, state icon. Right/Wrong never rely on red or outlines. */
 @Composable
 fun ExamOptionTile(letter: String, text: String, state: ExamTileState, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, accent: SkillAccent? = null) {
-    val fill = when (state) {
-        ExamTileState.Selected -> accent?.deep ?: PaletteB.TextPrimary
-        ExamTileState.Right -> PaletteB.PrimaryFill
-        else -> PaletteB.ElevatedSurface
+    val fill: Brush = when (state) {
+        ExamTileState.Selected -> Brush.horizontalGradient(listOf(Color.White, Color(0xFFE8ECFF)))
+        ExamTileState.Right -> Brush.horizontalGradient(listOf(Immersive.GoodDeep, Immersive.Good))
+        ExamTileState.Wrong -> Brush.horizontalGradient(listOf(Immersive.Bad.copy(alpha = 0.55f), Immersive.Bad.copy(alpha = 0.35f)))
+        else -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.07f)))
     }
-    val ink = if (state == ExamTileState.Selected) (if (accent != null) Color.White else PaletteB.InkOnLight) else PaletteB.TextPrimary
+    val ink = if (state == ExamTileState.Selected) Immersive.Ink else Color.White
     val alpha = if (state == ExamTileState.Dim || state == ExamTileState.Wrong) 0.55f else 1f
     Row(
-        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(fill)
-            .clickable(role = Role.Button, onClick = onClick).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp)).background(fill)
+            .pressScale(onClick).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(34.dp).clip(CircleShape).background(if (accent != null && state == ExamTileState.Idle) accent.deep.copy(alpha = 0.35f) else ink.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (accent != null && state == ExamTileState.Idle) accent.glow else ink.copy(alpha = alpha))
+        Box(Modifier.size(34.dp).clip(CircleShape).background(if (state == ExamTileState.Selected) (accent?.deep ?: Immersive.Ink) else Color.White.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (state == ExamTileState.Selected) Color.White else ink.copy(alpha = alpha))
         }
         Spacer(Modifier.width(14.dp))
         Text(text, style = ExamBody, color = ink.copy(alpha = alpha), modifier = Modifier.weight(1f))
@@ -127,7 +128,7 @@ fun ExamBadge(icon: ImageVector, modifier: Modifier = Modifier, size: Int = 84, 
 fun ExamInfoRow(title: String, lines: List<String>, tag: String, modifier: Modifier = Modifier, initiallyOpen: Boolean = false) {
     var open by remember { mutableStateOf(initiallyOpen) }
     val turn by animateFloatAsState(if (open) 180f else 0f, label = "exam_info_turn")
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).testTag(tag)) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).testTag(tag)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically

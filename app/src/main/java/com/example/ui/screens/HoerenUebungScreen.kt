@@ -163,7 +163,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(16.dp))
                         }
                         else -> {
-                            Spacer(Modifier.height(10.dp))
+                            com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Hoeren, ac, Modifier.fillMaxWidth().height(150.dp))
                             Text(if (rightCount * 2 >= n) "Stark gehört!" else "Weiter üben", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
                             Spacer(Modifier.height(18.dp))
                             BigScore(rightCount, n, ac, "hoeren_uebung_score")
