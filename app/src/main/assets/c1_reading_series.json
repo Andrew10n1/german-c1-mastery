@@ -45,6 +45,18 @@
           ],
           "correctIndex": 1,
           "explanation": "Die rhetorische Schlussfrage stellt die Dichte alltäglicher Beziehungen über die Gestalt."
+        },
+        {
+          "type": "VOCAB_IN_CONTEXT",
+          "question": "Was bedeutet 'Provisorium' im Kontext des Textes?",
+          "options": [
+            "Eine dauerhaft geplante Einrichtung",
+            "Eine vorläufige, behelfsmäßige Lösung",
+            "Eine behördlich verordnete Maßnahme",
+            "Ein architektonisches Prestigeobjekt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Markt, Werkstatt und Bibliothek wirkten zunächst nur vorläufig, erwiesen sich aber als tragfähiges Modell."
         }
       ],
       "seriesId": "series_stadt_zukunft",
@@ -97,6 +109,18 @@
           ],
           "correctIndex": 1,
           "explanation": "Parkplätze, die zeitweise Märkten weichen; Straßen, die zeitweise Fußgängern gehören."
+        },
+        {
+          "type": "INFERENCE",
+          "question": "Warum plädiert Feldmann für Übergangsräume statt für endgültige Festlegungen?",
+          "options": [
+            "Weil sie den Konflikt zwischen Auto und Viertel schrittweise vermitteln, statt eine Seite zu verdrängen",
+            "Weil sie billiger sind als jede Planung",
+            "Weil sie den Einzelhandel ersetzen",
+            "Weil sie Flächennutzungspläne überflüssig machen"
+          ],
+          "correctIndex": 0,
+          "explanation": "Die zeitweilige Nutzung vermittelt zwischen dem Auto (Reichweite, Unabhängigkeit) und dem Viertel (Nähe, Verbindlichkeit), statt den emotionalen Kern des Konflikts zu ignorieren."
         }
       ],
       "seriesId": "series_stadt_zukunft",
@@ -149,6 +173,18 @@
           ],
           "correctIndex": 1,
           "explanation": "Die Stadt von übermorgen beginne mit einem Ort zufälliger Begegnungen, nicht mit einer Vision."
+        },
+        {
+          "type": "DETAIL",
+          "question": "Was übernahm die zweite Stadt aus Rosenhöhe?",
+          "options": [
+            "Das gesamte Konzept eins zu eins",
+            "Nur die Reihenfolge der Planung",
+            "Die leer stehende Druckerei",
+            "Den Markt und die Werkstatt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sie übernahm nur die Reihenfolge - zuerst Alltagsorte, dann Repräsentation - und übersetzte alles Übrige in die eigene Lage."
         }
       ],
       "seriesId": "series_stadt_zukunft",
