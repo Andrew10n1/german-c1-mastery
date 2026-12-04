@@ -223,6 +223,8 @@ fun ReadingLibraryScreen(
                         label = "passage_entry"
                     ) { targetPassage ->
                         if (targetPassage == null) {
+                        // AnimatedContent stacks its children in a Box, so the list needs its own Column.
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
                         DaylightProfileHeader(
                             kicker = "Lesen",
                             title = "Lesesaal",
@@ -278,6 +280,7 @@ fun ReadingLibraryScreen(
                                     )
                                 }
                             }
+                        }
                         }
                     } else {
                         PassageReader(

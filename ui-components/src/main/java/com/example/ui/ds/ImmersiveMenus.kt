@@ -63,7 +63,9 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
     androidx.compose.foundation.layout.BoxWithConstraints(
         modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Immersive.Glass).padding(4.dp),
     ) {
-        val scrolling = maxWidth / options.size.coerceAtLeast(1) < 80.dp
+        val perTab = maxWidth / options.size.coerceAtLeast(1)
+        val scrolling = perTab < 62.dp
+        val labelSize = if (perTab < 80.dp) 12.sp else 14.sp
         Row(
             (if (scrolling) Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier.fillMaxWidth()).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -79,11 +81,11 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
                 ) {
                     Text(
                         label,
-                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = labelSize, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
                         color = if (on) Immersive.Ink else Color.White,
                         maxLines = 1,
                         softWrap = false,
-                        modifier = Modifier.padding(horizontal = if (scrolling) 18.dp else 4.dp),
+                        modifier = Modifier.padding(horizontal = if (scrolling) 18.dp else 2.dp),
                     )
                 }
             }
