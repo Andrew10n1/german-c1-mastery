@@ -323,7 +323,10 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, s
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     var hint by remember(position) { mutableStateOf(false) }
-    val hasCloze = card.clozeAnswer != null
+    // Production share (4 Dec 2026, Instinct): a guaranteed share of the session is reviewed
+    // with the meaning as cue and the learner types the German word.
+    val productionIds = remember(queue.size) { FlashcardEngine.productionIds(queue.toList(), today) }
+    val hasCloze = card.clozeAnswer != null && card.id !in productionIds
     val answer = if (hasCloze) card.clozeAnswer!! else card.expression
 
     fun finish(grade: CardGrade) {
