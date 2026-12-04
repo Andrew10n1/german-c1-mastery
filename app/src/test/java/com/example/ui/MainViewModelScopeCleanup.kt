@@ -32,7 +32,10 @@ fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 60_
     while (!job.isCompleted) {
         mainLooper.idle()
         check(System.nanoTime() < deadline) {
-            "MainViewModel jobs did not finish within ${timeoutMs}ms after cancel"
+            val stacks = Thread.getAllStackTraces().entries
+                .filter { (_, st) -> st.any { it.className.startsWith("com.example") || it.className.startsWith("kotlinx.coroutines") } }
+                .joinToString(" || ") { (th, st) -> th.name + ": " + st.take(8).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName + ":" + it.lineNumber } }
+            "MainViewModel jobs did not finish within ${timeoutMs}ms after cancel. STACKS(measure 4 Dec 2026, Instinct): $stacks"
         }
         Thread.yield()
     }

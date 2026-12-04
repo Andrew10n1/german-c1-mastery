@@ -255,7 +255,14 @@ data class C1VocabCard(
     val isAiGenerated: Boolean = false,
     /** Origin retained when this card comes from learner-saved vocabulary. */
     val sourceTitle: String? = null,
-    val sourceUrl: String? = null
+    val sourceUrl: String? = null,
+    /** Attribution for the human example sentence (4 Dec 2026, owner directive): Tatoeba or Wiktionary. */
+    val exampleSource: String? = null,
+    val exampleUrl: String? = null,
+    val exampleAuthor: String? = null,
+    val exampleLicence: String? = null,
+    /** How the sentence was chosen, e.g. "auto-selected from Tatoeba, not reviewed". */
+    val exampleSelection: String? = null
 )
 
 data class WritingTransformation(

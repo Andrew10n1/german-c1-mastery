@@ -159,13 +159,22 @@ object YearExpansionLoader {
             }
             val writingPrompts = baseWritingPrompts + assessmentWritingPrompts
 
-            val vocabExtBatches = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json", "c1_vocab_ext_003.json", "c1_vocab_ext_004.json", "c1_vocab_ext_005.json", "c1_vocab_ext_006.json", "c1_vocab_ext_B001.json", "c1_vocab_ext_C001.json", "c1_vocab_ext_C002.json", "c1_vocab_ext_C003.json").flatMap { name ->
+            val vocabExtBatches = listOf(
+                "c1_vocab_ext_001.json", "c1_vocab_ext_002.json", "c1_vocab_ext_003.json", "c1_vocab_ext_004.json",
+                "c1_vocab_ext_005.json", "c1_vocab_ext_006.json", "c1_vocab_ext_007.json", "c1_vocab_ext_008.json",
+                "c1_vocab_ext_009.json", "c1_vocab_ext_B001.json", "c1_vocab_ext_B002.json", "c1_vocab_ext_B003.json",
+                "c1_vocab_ext_C001.json", "c1_vocab_ext_C002.json", "c1_vocab_ext_C003.json", "c1_vocab_ext_C004.json",
+                "c1_vocab_ext_C005.json", "c1_vocab_ext_C006.json", "c1_vocab_ext_C007.json", "c1_vocab_ext_C008.json",
+                "c1_vocab_ext_C009.json", "c1_vocab_ext_C010.json", "c1_vocab_ext_C011.json"
+            ).flatMap { name ->
                 runCatching { parseVocabCards(readJsonObject(context, name).optJSONArray("vocabCards")) }
                     .getOrDefault(emptyList())
             }
             // Dedupe on lowercased expression, first wins (deck cards before extension batches).
+            // 4 Dec 2026 (owner pick via Main): the human-sentence rebuilds repeat expressions across
+            // batches; the first occurrence wins so no word appears twice in the app.
             val extraVocab = (parseVocabCards(chunksRoot.optJSONArray("vocabCards")) + vocabExtBatches)
-                .distinctBy { it.id }
+                .distinctBy { it.expression.trim().lowercase() }
             val explicitProbes = parseQuizProbes(chunksRoot.optJSONArray("quizProbes"))
             val scenarioDerivedProbes = deriveIrtProbesFromScenarios(extraExercises)
             val missionDerivedProbes = deriveIrtProbesFromAuthenticMissions(authenticMissions)
@@ -465,7 +474,13 @@ object YearExpansionLoader {
                     exampleDe = v.optString("exampleDe"),
                     trapWarning = v.optString("trapWarning"),
                     visualHint = v.optString("visualHint"),
-                    diagramType = diag
+                    diagramType = diag,
+                    // Human-sentence attribution (4 Dec 2026, owner directive); null on cards without it.
+                    exampleSource = v.optString("exampleSource").ifBlank { null },
+                    exampleUrl = v.optString("exampleUrl").ifBlank { null },
+                    exampleAuthor = v.optString("exampleAuthor").ifBlank { null },
+                    exampleLicence = v.optString("exampleLicence").ifBlank { null },
+                    exampleSelection = v.optString("exampleSelection").ifBlank { null }
                 )
             }.onFailure { Log.w(TAG, "Skipping vocab card ${v.optString("id", "?")}: ${it.message}") }.getOrNull()
         }
