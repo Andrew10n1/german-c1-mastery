@@ -1,0 +1,29 @@
+# Coverage-targeted input (4 Dec 2026, Instinct)
+
+Goal (learning-lane rec 1): choose reading texts with 95-98% known-word coverage and listening
+texts with 90-95%, so input is understandable but still teaches. Basis: Hu and Nation 2000,
+van Zeeland and Schmitt 2013. The research found the app had no such selection (VocabCoverage had
+no production caller).
+
+## Code
+- `domain-engine/.../coverage/CoverageLexicon.kt`: form -> lemma -> rank lookup, suffix fallback.
+- `CoverageScorer.kt`: per-text coverage, verdict (TOO_HARD / IN_BAND / TOO_EASY / TOO_SHORT), unknown lemmas by frequency.
+- `CoverageTargetSelector.kt`: ranks candidate texts, in-band first. `assumedRankCeilingForLevel` is ASSUMED (CEFR size estimates), replace with learner evidence.
+- Tests: `app/src/test/java/com/example/CoverageTargetingTest.kt`.
+- Asset: `app/src/main/assets/de_coverage_lexicon.tsv`, built by `tools/coverage/build_lexicon.py`.
+
+## Data sources and licences (free licences only)
+| Source | Use | Licence |
+|---|---|---|
+| hermitdave/FrequencyWords, de 2018 50k (OpenSubtitles) | surface-form counts | content CC-BY-SA-4.0, code MIT |
+| michmech/lemmatization-lists, German | form -> lemma pairs | ODbL-1.0 (upstream: Hunspell dictionaries, Naber's Morphologie-Lexikon; their own licences are NOT yet checked) |
+
+Requested but NOT used:
+- DeReWo (IDS Mannheim): its page says commercial use is not allowed. Fails the free-licence rule if the app is ever sold.
+- SUBTLEX-DE (OSF): licence set to "Other", terms not confirmed free.
+- Leipzig Wortschatz lists: typically CC BY-NC.
+
+Open items: attribution screen text for CC-BY-SA and ODbL (share-alike applies to the derived asset); confirm Hunspell/Naber upstream terms; OpenSubtitles is spoken-register, so formal C1 vocabulary ranks low and coverage is underestimated for written texts (conservative direction).
+
+## Status
+Engine + asset + tests only. Not yet wired into the daily mission/article choice. Not verified until CI is green.
