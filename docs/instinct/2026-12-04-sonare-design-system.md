@@ -83,3 +83,5 @@ Worker 1 cumulative 5 delta (4 Dec 2026, Instinct, UNCOMPILED): SpeakHome person
 Worker 2 v9 delta (4 Dec 2026, Instinct, UNCOMPILED app code): Coach header without scene, tool tiles word-wrap at 14sp, Diktat disabled Prüfen as dark glass.
 
 Worker 4 cumulative 2 delta (4 Dec 2026, Instinct): consent dialog in LiveVoiceRoleplayDeck, PodcastTranscriptPlayer and NativeShadowingCard dialogs, SessionCover. ui-components and ui-media compile locally; app call sites UNCOMPILED.
+
+AiTraining ArrowBack import added after worker 1 cumulative 5 (4 Dec 2026, Instinct).
