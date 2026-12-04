@@ -24,3 +24,4 @@
 - 14:50: fixed ArrowForward (AutoMirrored) in Hören üben.
 - 15:05: Schreiben sheets moved out of the content column (they swallowed its height), Hören replay label shortened.
 - 15:22: Goethe Modelltest and Prüfungstraining screens sit on the immersive backdrop (Goethe top bar is the segmented ImmersiveTopBar; task list tiles are glass; skill chips filled, no outline). UNCOMPILED at app level until CI.
+- 15:33: glass option tiles and info rows everywhere ExamFlow is used, vector skill scenes (SkillScene), paper reading card in Prüfungstraining, glass inputs. Design spec: docs/instinct/2026-12-04-sonare-design-system.md. UNCOMPILED at app level until CI.

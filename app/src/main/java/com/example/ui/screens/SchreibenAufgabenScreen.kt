@@ -104,13 +104,14 @@ fun SchreibenAufgabenScreen(
     var sheetKind by remember { mutableStateOf(if (infoOpen) "info" else "") }
     val ticked = remember { mutableStateMapOf<String, Boolean>() }
     Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
-      ImmersiveBackdrop(ac, decor = HeroDecor.Pages) {
+      ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
             ImmersiveTopBar(stepLabel, step + 1, 3, { if (step == 0) onBack() else step -= 1 }, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
             Spacer(Modifier.height(18.dp))
             var text by remember(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
+                    com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(200.dp))
                     Text("Was schreibst du heute?", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
                     Spacer(Modifier.height(8.dp))
                     Text("Wähle eine Textsorte.", style = body.copy(fontSize = 17.sp), color = Color.White.copy(alpha = 0.8f))

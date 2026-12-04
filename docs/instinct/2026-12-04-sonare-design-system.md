@@ -1,0 +1,24 @@
+# Sonare design system, 4 Dec 2026 (Instinct)
+
+Status: partly built. Applied so far to Hören üben, Schreibaufgaben, Goethe Modelltest, Prüfungstraining. Not yet applied to the other tabs. Not verified by anyone but Instinct.
+
+## Concept and mood
+"Night studio": a calm dark stage where each skill gets its own colour and its own vector scene. One idea per screen, big type, one clear action at the bottom.
+
+## Colour
+- Base 0xFF080B18, ink 0xFF0B1020, sheet 0xFF151A33, glass = white 10 percent.
+- Skill accents (deep, bright, glow): Hören teal, Schreiben violet, Lesen green, Sprechen rose. Good 0xFF22C58B, bad 0xFFE5446D. No gold, amber, orange.
+- Reading text sits on a light paper card (0xFFF3F5FB) with ink text, for contrast.
+
+## Type and spacing
+- Titles: serif, black weight, 40 to 44sp. Question 32sp bold. Body 17sp, line height 26 to 28. Labels 14 to 15sp.
+- Grid 4dp; screen padding 22dp; tile radius 24 to 28dp; tile gap 12dp; pill buttons 62dp high.
+
+## Illustration
+Flat layered vector scenes drawn on a canvas: headphones with waves (Hören), notebook and pen (Schreiben), open book (Lesen), microphone and bubbles (Sprechen). No mascot.
+
+## Motion
+Press scale 0.96 on every tap target, animated progress segments, bottom sheets for secondary content, confetti and a score ring on good results.
+
+## States and access
+Empty states use the same backdrop with one line. Result screens show a big score ring. Text on glass is white on at least 4.5:1 against the backdrop; paper cards use ink on near white.
