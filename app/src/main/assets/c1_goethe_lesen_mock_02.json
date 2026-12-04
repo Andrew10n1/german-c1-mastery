@@ -1,0 +1,267 @@
+{
+ "id": "c1_lesen_mock_02",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "time_min": 25,
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "source_text": {
+    "title": "Fachkräftemangel (Abschnitt „Diskussionen von Ökonomen, Sozialwissenschaftlern und Politikern in Deutschland“, ohne den Unterabschnitt Niedriglohnsektor)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271184491",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Empirisch belegt ist der Trend, dass in Deutschland über Jahrzehnte hinweg mehr Arbeitskräfte in den Ruhestand treten werden, als Abgänger von deutschen Schulen in das Berufsleben eintreten werden. Belegt ist ferner, dass die Arbeitslosenquote umso niedriger ist, je besser die Schul- und Berufsbildung einer Gruppe von Erwerbspersonen sind, dass also selbst eine Zunahme der Zahl gering qualifizierter Arbeitsloser nicht notwendigerweise zu einer Entspannung des Arbeitsmarkts für Fachkräfte führt.\nEinige Autoren sagen voraus, dass es in Deutschland in naher Zukunft sogar wieder einen allgemeinen Mangel an Arbeitskräften geben könnte, dessen Intensität bei Arbeitskräften mit hohen Qualifikationen besonders hoch wäre.\nDas Institut für Arbeitsmarkt- und Berufsforschung (IAB) rechnete 2021 für Deutschland aus, dass die Gesamtmenge der potenziell zur Verfügung stehenden Erwerbspersonen in Deutschland von 47,4 Millionen Personen (2020) bis 2035 voraussichtlich um 7,2 Millionen, bis 2060 noch einmal um 8,9 Millionen Arbeitskräfte sinken werde. Ein gleich groß bleibendes Erwerbspersonenpotenzial lasse sich bis 2035 nur erreichen, wenn die Netto-Zuwanderung 400.000 Personen pro Jahr betrage, d. h. wenn 400.000 Personen mehr nach Deutschland zuwanderten als von dort abwanderten.\nDer Vorstand Regionen der Bundesagentur für Arbeit Daniel Terzenbach betonte Ende 2021, dass dem Arbeitsmarkt in den kommenden Jahren hoch qualifizierte deutsche und ausländische Fachkräfte durch Renteneintritte der geburtenstarken Jahrgänge der Babyboomer sowie durch Fortzüge verlorengehen würden, zumal mit Rückholaktionen osteuropäischer Länder für ihre Fachkräfte zu rechnen sei. Angesichts der weltweiten Konkurrenz um Fachkräfte und des demografischen Wandels seien eine gezielte Einwanderungspolitik und eine „echte Willkommenskultur“ erforderlich, nicht nur eine „Akzeptanzkultur“.\nThomas Straubhaar sprach sich 2016 gegen die Annahme aus, dass es nach den 2020er Jahren wieder einen allgemeinen Arbeitskräftemangel geben werde. Die Arbeitsmarktlage müsse auch langfristig nach Branchen und Regionen differenziert werden. Aufgrund der Digitalisierung weiter Bereiche der Wirtschaft werde es eine Zunahme der Arbeitsproduktivität geben, deren Ausmaß nicht verlässlich abgeschätzt werden könne. „Wenn zwischen 2016 und 2060 pro Jahr eine Effizienzsteigerung von etwa einem Dreiviertelprozent erreicht wird, werden 2060 genau die 34 Millionen Erwerbspersonen gebraucht werden, die bei einer erwarteten Nettozuwanderung von jährlich 100.000 Personen in Deutschland verfügbar sein werden. Sollte die jährliche Nettozuwanderung sogar 200.000 Personen betragen, genügt bereits eine arbeitssparende Effizienzsteigerung von einem halben Prozent, damit sich die Effekte von Demografie und Digitalisierung gerade die Waage halten“, meint Straubhaar. Im Hinblick auf die Zuwanderung müsste ergänzt werden, dass sich unter den Zuwandernden und deren Abkömmlingen eine hinreichend große Zahl von Menschen mit nachgefragten Qualifikationen befinden muss, damit Straubhaars Rechnung aufgehen kann.\n2019 kamen die Berechnungen einer Studie der Boston Consulting Group zu dem Ergebnis, dass in Deutschland bis 2025 ein Wegfall von bis zu 300.000 Arbeitsplätzen durch Robotik „drohe“, was aber laut dem BCG-Geschäftsführer Daniel Küpper angesichts „des weiter zunehmenden Fachkräftemangels“, von vielen der zum Zwecke der Studie befragten Unternehmen, „als Entlastung wahrgenommen“ werde.",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Das IAB rechnete 2021 vor, dass die Zahl der möglichen Erwerbspersonen von 47,4 Millionen im Jahr 2020 bis 2035 um ____ Millionen sinken wird.",
+     "answer": "7,2",
+     "evidence": "7,2",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Bis 2060 sinkt sie noch einmal um ____ Millionen.",
+     "answer": "8,9",
+     "evidence": "8,9",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Die Zahl bliebe bis 2035 nur dann gleich, wenn jedes Jahr netto ____ Personen mehr zuwandern als abwandern.",
+     "answer": "400.000",
+     "evidence": "400.000",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Daniel Terzenbach erwartet, dass dem Arbeitsmarkt wegen der ____ hoch qualifizierte Kräfte verlorengehen.",
+     "answer": "Babyboomer",
+     "evidence": "Babyboomer",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "Er fordert nicht nur eine „Akzeptanzkultur“, sondern eine „echte ____“.",
+     "answer": "Willkommenskultur",
+     "evidence": "Willkommenskultur",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Thomas Straubhaar erwartet durch die Digitalisierung eine Zunahme der ____.",
+     "answer": "Arbeitsproduktivität",
+     "evidence": "Arbeitsproduktivität",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Bei 100.000 Zuwandernden pro Jahr würde nach Straubhaar eine Effizienzsteigerung von etwa einem ____ pro Jahr genügen.",
+     "answer": "Dreiviertelprozent",
+     "evidence": "Dreiviertelprozent",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Bei 200.000 Zuwandernden genügt eine Steigerung von einem ____ Prozent.",
+     "answer": "halben",
+     "evidence": "halben",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Dann würden sich die Effekte von Demografie und ____ gerade die Waage halten.",
+     "answer": "Digitalisierung",
+     "evidence": "Digitalisierung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Eine Studie der Boston Consulting Group sah bis 2025 den Wegfall von bis zu ____ Arbeitsplätzen durch Robotik.",
+     "answer": "300.000",
+     "evidence": "300.000",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung, 6 Themen, 7 richtige Zuordnungen, je 1 Punkt",
+   "time_min": 30,
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–6? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "source_text": {
+    "title": "Mehrsprachigkeit (Abschnitt „Probleme der Mehrsprachigkeit“, vier Abschnitte bzw. Teile)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271854940",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt; Text C ist der erste Absatz von „Debatte um Halbsprachigkeit“"
+   },
+   "texts": {
+    "A": "Die Romantik des 18. und 19. Jahrhunderts sah einen engen Zusammenhang zwischen Sprache, Identität und nationalem Zusammenhalt. Diese Ansicht hatte langfristige Konsequenzen für die Bewertung der Mehrsprachigkeit. So sprachen sich etwa prominente Erzieher wie Turnvater Jahn strikt gegen eine zweisprachige Erziehung aus, weil aus ihrer Sicht dies die Entwicklung des Kindes verzögern würde. Außerdem, so die Ansicht Jahns, wenn das Kind mit zwei Sprachen und damit zwei speziellen Sichten der Welt konfrontiert sei, sei es zwischen zwei Weltanschauungen hin- und hergerissen.\nAuch im 20. Jahrhundert verfolgten viele europäische Nationalstaaten eine Politik, Minderheitensprachen zu unterdrücken. Mehrsprachigkeit wird in diesem Zusammenhang als ein Zwischenstadium betrachtet zwischen Monolingualismus der Herkunftssprache und Monolingualismus in der Sprache des Landes sowie ein Mangel an Akkulturation und Integration in die Mehrheitsgesellschaft. Neuere Forschungsergebnisse zeigen, dass die Sprachkompetenzen Mehrsprachiger nicht zwangsläufig einen Einfluss auf das eigene Identitätsverständnis haben müssen und die nationale Zugehörigkeit stärker durch andere Faktoren bedingt ist.",
+    "B": "Roth und Eichinger nennen Mehrsprachigkeit eine Sprachbarriere für die Menschen. Da, so ihre Ansicht, ein Mehrsprachiger keine seiner Sprachen mit fester Sicherheit sprechen könne (da alle Sprachen sich gegenseitig beeinflussten), könne dies dazu führen, dass sich niemand in einer mehrsprachigen Gesellschaft richtig miteinander verständigen könne. In Bezug auf Migrantenfamilien verhindere dies ebenfalls ihre Integration in die und ihre Partizipation an der Gesellschaft.\n\n\nEine der Schwierigkeiten bei der Mehrsprachigkeit ist der Weg, der dahin führt. Eine zweite oder dritte Sprache zu erlernen, kostet den Lernenden einen großen persönlichen Aufwand. Wenn die gelernte Sprache länger nicht eingesetzt wird, gehen Sprachfähigkeiten auch wieder verloren. Abhängig vom Kontext, in dem man lernt, muss man von unterschiedlich hohen Kosten ausgehen, unter anderem durch Sprachkurse oder durch Bücher zur Unterstützung des Lernprozesses.",
+    "C": "Eine Debatte in der Sprachwissenschaft dreht sich um den Begriff der sogenannten Halbsprachigkeit (semilingualism). Dahinter steckt die These, dass Individuen, die zwei- oder mehrsprachig aufwachsen, Gefahr laufen, keine der Sprachen vollständig und korrekt zu lernen. Dies führe letztlich zur Unsicherheit des Ausdruckes und Armut des lebendigen Wortschatzes. Ausgangspunkt der Debatte war Forschung in den 1970er Jahren zu Kindern finnischer Immigranten in Schweden. Tests zeigten, dass diese schlechte Sprachkenntnisse in ihrer Familiensprache Finnisch vorwiesen, als sie eingeschult wurden, und auch in Schwedisch schlechter abschnitten als ihre einsprachigen schwedischen Schulkameraden. Linguisten, die sich mit dem Konzept Semilingualismus befassen, vertreten unter anderem die These, dass die schlechten Ergebnisse auf die Tatsache zurückzuführen seien, dass die Schüler ihre Erstsprache noch nicht vollständig erworben haben, als sie im schulischen Umfeld gezwungen waren, schon eine Zweitsprache zu erwerben. Diese Linguisten warben für einen sukzessiven Spracherwerb, d. h. einen Erwerb der Zweitsprache erst nach dem vollständigen Erwerb der Erstsprache.",
+    "D": "Ältere Ansichten zur Mehrsprachigkeit, die bis ins 19. Jahrhundert zurückgehen, sahen in einem bilingualen Spracherwerb eine Gefahr für die sprachliche und psychologische Entwicklung des Kindes. So argumentierten Kritiker der bilingualen Erziehung bis ins 20. Jahrhundert, dass Mehrsprachigkeit intellektuelle Zurückgebliebenheit, Sprachstörungen wie Stottern und soziale Marginalisierung auslöse.\nDiese Ansichten gelten heute als überholt. Studien zu Stottern haben gezeigt, dass es keinen direkten Zusammenhang zwischen Bilingualismus und Stottern gibt. Studien zur Persönlichkeitsentwicklung von Zweisprachigen haben ergeben, dass der Erwerb von zwei Sprachen keine Tendenz zu psychologischen Problemen verursacht, aber zweisprachige Individuen müssen angesichts der Konfrontation mit zwei Kulturen unter Umständen mehr Aufwand investieren, um ihre persönliche Identität zu entwickeln.\nObwohl diese Ansichten aus wissenschaftlicher Sicht als überholt gelten, halten sich Vorbehalte gegen eine zweisprachige Erziehung noch bis ins 20. Jahrhundert. So gibt es Studien aus den 1970er und 1980er Jahren, die zeigen, dass Ärzte, Schulpsychologen und Lehrer immer noch Eltern von einer zweisprachigen Erziehung abraten und auf angebliche psychologische und sprachliche Nachteile für das Kind verweisen."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Bedenken, zweisprachige Erziehung schade der Entwicklung des Kindes",
+     "answer": [
+      "A",
+      "D"
+     ],
+     "evidence": {
+      "A0": "Entwicklung des Kindes",
+      "D1": "Entwicklung des Kindes"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Enger Zusammenhang zwischen Sprache und nationalem Zusammenhalt",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "nationalem Zusammenhalt"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Mehrsprachigkeit behindert die gegenseitige Verständigung",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Sprachbarriere"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Kosten durch Sprachkurse und Lernmaterial",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Sprachkurse"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Untersuchung zu Kindern von Einwanderern in Schweden",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C0": "Schweden"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Hinweis, dass ältere Ansichten heute als überholt gelten",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "überholt"
+     }
+    }
+   ],
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "time_min": 15,
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "source_text": {
+    "title": "Ehrenamt (Abschnitt „Kritik“, erster Absatz und erster Satz des zweiten)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271855260",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Kritisch ist der Stellenwert ehrenamtlicher Arbeit in der gesellschaftlichen Gegenwartssituation zu betrachten, da diese durch steigende Verschuldung der öffentlichen Haushalte und steigende Kosten im sozialen und Gesundheitsbereich gekennzeichnet ist. Es liegt nahe zu vermuten, dass unbezahlte Arbeit einige der nicht mehr vom Staat bezahlten Aufgaben übernehmen soll, die in den letzten Jahrzehnten in den Bereich staatlicher Fürsorge fielen.\n\nZieht sich hingegen ein Staat aus seiner sozialen Verantwortung zurück, wie dies etwa in den USA und in Deutschland zu beobachten ist, sinkt die Bereitschaft, sich ehrenamtlich zu betätigen.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "Kritisch ist der Stellenwert ehrenamtlicher Arbeit in der gesellschaftlichen Gegenwartssituation ____ betrachten",
+     "options": {
+      "a": "zu",
+      "b": "an",
+      "c": "von",
+      "d": "um"
+     },
+     "answer": "a",
+     "original_word": "zu",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "da diese durch steigende Verschuldung der öffentlichen Haushalte und steigende Kosten im sozialen und Gesundheitsbereich ____ ist",
+     "options": {
+      "a": "gekennzeichnet",
+      "b": "gekostet",
+      "c": "gekürzt",
+      "d": "gekannt"
+     },
+     "answer": "a",
+     "original_word": "gekennzeichnet",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "Es liegt nahe zu ____, dass unbezahlte Arbeit einige der nicht mehr vom Staat bezahlten Aufgaben übernehmen soll",
+     "options": {
+      "a": "vermuten",
+      "b": "vermeiden",
+      "c": "vermieten",
+      "d": "verbinden"
+     },
+     "answer": "a",
+     "original_word": "vermuten",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "die in den letzten Jahrzehnten in den Bereich staatlicher ____ fielen",
+     "options": {
+      "a": "Fürsorge",
+      "b": "Fürsprache",
+      "c": "Fürbitte",
+      "d": "Furcht"
+     },
+     "answer": "a",
+     "original_word": "Fürsorge",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "sinkt die Bereitschaft, sich ehrenamtlich zu ____",
+     "options": {
+      "a": "betätigen",
+      "b": "betätigt",
+      "c": "tätigen",
+      "d": "bestätigen"
+     },
+     "answer": "a",
+     "original_word": "betätigen",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

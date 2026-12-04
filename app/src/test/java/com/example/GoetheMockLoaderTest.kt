@@ -1,0 +1,55 @@
+package com.example
+
+import com.example.data.curriculum.GoetheMockLoader
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+/** Goethe-Struktur Modelltest loader (4 Dec 2026, Instinct): the real asset files and the scoring helper. */
+class GoetheMockLoaderTest {
+    private val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+    private fun text(name: String) = File(dir, name).readText()
+
+    @Test fun mock01HasAllSevenParts() {
+        val m = GoetheMockLoader.parse(text(GoetheMockLoader.LESEN_FILE), text(GoetheMockLoader.SCHREIBEN_SPRECHEN_FILE))!!
+        assertEquals(10, m.lesen1!!.items.size)
+        assertEquals(6, m.lesen2!!.items.size)
+        assertEquals(5, m.lesen3!!.items.size)
+        assertEquals(2, m.schreiben1!!.topics.size)
+        assertEquals(10, m.schreiben2!!.items.size)
+        assertEquals(2, m.sprechen1!!.prompts.size)
+        assertNotNull(m.sprechen2)
+    }
+
+    @Test fun lesenOnlyMocksLoadWithSourceAttribution() {
+        listOf(GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3).forEach { f ->
+            val m = GoetheMockLoader.parse(text(f), null)!!
+            assertNotNull(f, m.lesen1); assertNotNull(f, m.lesen2); assertNotNull(f, m.lesen3)
+            assertNull(f, m.schreiben1)
+            assertTrue(f, m.lesen1!!.source.url.startsWith("https://de.wikipedia.org/"))
+            assertTrue(f, m.lesen3!!.source.licence.contains("CC BY-SA"))
+            assertTrue(f, m.lesen3!!.authorship.contains("nicht von Menschen"))
+        }
+    }
+
+    @Test fun mockIdsAreUnique() {
+        val ids = listOf(GoetheMockLoader.LESEN_FILE, GoetheMockLoader.LESEN_FILE_2, GoetheMockLoader.LESEN_FILE_3)
+            .map { GoetheMockLoader.parse(text(it), null)!!.id }
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
+    @Test fun scoringCountsSpellingButIgnoresSpacing() {
+        assertTrue(GoetheMockLoader.isCorrect("  Ruth   Glass ", listOf("Ruth Glass")))
+        assertFalse(GoetheMockLoader.isCorrect("ruth glass", listOf("Ruth Glass")))
+        assertFalse(GoetheMockLoader.isCorrect("", listOf("")))
+        assertTrue(GoetheMockLoader.isCorrect("wende", listOf("wende", "richte")))
+    }
+
+    @Test fun missingFilesGiveNull() {
+        assertNull(GoetheMockLoader.parse(null, null))
+    }
+}

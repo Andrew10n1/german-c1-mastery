@@ -1,0 +1,267 @@
+{
+ "id": "c1_lesen_mock_03",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "time_min": 25,
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "source_text": {
+    "title": "Kreislaufwirtschaft (Abschnitt „Rechtliche Verankerung“, vollständig)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271571541",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Die Richtlinie des Rates der Europäischen Gemeinschaft vom 15. Juli 1975 über Abfälle formuliert bereits die Notwendigkeit die Abfallbildung einzuschränken, Abfälle wiederzuverwenden und zu verwerten.\nIm September 1994 wurde in Deutschland das Gesetz zur Förderung der Kreislaufwirtschaft und Sicherung der umweltverträglichen Beseitigung von Abfällen, abgekürzt Kreislaufwirtschafts- und Abfallgesetz (KrW-/AbfG, später Kreislaufwirtschaftsgesetz, KrWG) verabschiedet, das die Grundsätze der ausdrücklich angestrebten Kreislaufwirtschaft formulierte: „Abfälle sind in erster Linie zu vermeiden, insbesondere durch die Verminderung ihrer Menge und Schädlichkeit, in zweiter Linie stofflich zu verwerten oder zur Gewinnung von Energie zu nutzen (energetische Verwertung)“. Zweck der Kreislaufwirtschaft ist demnach die Schonung natürlicher Ressourcen, aber auch der Schutz von Mensch und Umwelt (§ 1 KrWG).\nInzwischen formuliert die EU-Abfallrahmenrichtlinie den Übergang zur Kreislaufwirtschaft als Ziel. Sie verlangt von den Mitgliedstaaten ausdrücklich etwa die Förderung nachhaltiger Produktions- und Konsummodelle und einer langlebigen Gestaltung und Reparierbarkeit von Elektrogeräten, Maßnahmen gegen Lebensmittelverschwendung und geplante Obsoleszenz und Informationskampagnen. Zugleich kann die Betonung solcher Aspekte in den bis 5. Juli 2020 umzusetzenden Änderungen durch die Richtlinie (EU) 2018/851 als Abbild einer politischen Einsicht erkannt werden, dass in der Realität der Trend zu Einwegware, kurzen Lebenszyklen, extremen Beförderungswegen globaler Stoffströme und zur Wegwerfmentalität entgegen den Lippenbekenntnissen der Marktteilnehmer ungebrochen scheint.\nRechtsgutachten merken gegenwärtige Zielkonflikte zwischen geistigem Eigentum und Kreislaufwirtschaften an, weil beispielsweise Reparaturen oder auf Produkten aufbauende Innovationen erschwert würden (Stand: Anfang 2024).",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Schon die Richtlinie des Rates vom ____ über Abfälle verlangte, die Abfallbildung einzuschränken.",
+     "answer": "15. Juli 1975",
+     "evidence": "15. Juli 1975",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Im ____ 1994 wurde in Deutschland das Gesetz zur Förderung der Kreislaufwirtschaft verabschiedet.",
+     "answer": "September",
+     "evidence": "September",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Das Gesetz hieß später ____.",
+     "answer": "Kreislaufwirtschaftsgesetz",
+     "evidence": "Kreislaufwirtschaftsgesetz",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Abfälle sind in erster Linie zu ____.",
+     "answer": "vermeiden",
+     "evidence": "vermeiden",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "In zweiter Linie sind Abfälle stofflich zu ____ oder zur Energiegewinnung zu nutzen.",
+     "answer": "verwerten",
+     "evidence": "verwerten",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Zweck der Kreislaufwirtschaft ist die Schonung natürlicher ____.",
+     "answer": "Ressourcen",
+     "evidence": "Ressourcen",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Die EU-Abfallrahmenrichtlinie nennt den Übergang zur Kreislaufwirtschaft als ____.",
+     "answer": "Ziel",
+     "evidence": "Ziel",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Sie verlangt unter anderem Maßnahmen gegen Lebensmittelverschwendung und geplante ____.",
+     "answer": "Obsoleszenz",
+     "evidence": "Obsoleszenz",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Die Änderungen durch die Richtlinie (EU) 2018/851 sind bis zum 5. ____ 2020 umzusetzen.",
+     "answer": "Juli",
+     "evidence": "Juli",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Der Trend zu Einwegware und kurzen Lebenszyklen scheint wie die ____ ungebrochen.",
+     "answer": "Wegwerfmentalität",
+     "evidence": "Wegwerfmentalität",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung, 6 Themen, 7 richtige Zuordnungen, je 1 Punkt",
+   "time_min": 30,
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–6? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "source_text": {
+    "title": "Windkraftanlage (Abschnitte „Schattenwurf“, „Immobilienpreise“, „Landschaftsbild“, „Tourismus“, jeweils der Anfang)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272625626",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt; Texte A, B und D enthalten nur die ersten Absätze des Abschnitts (Kürzung an Absatzgrenzen)"
+   },
+   "texts": {
+    "A": "Der Schattenwurf wird als unangenehm empfunden, weil der Schatten einer Windkraftanlage im Gegensatz zum Schatten von unbewegten Gegenständen periodische Helligkeitsschwankungen am Immissionsort hervorruft. Die Ursache ist der drehende Rotor. Der Schatten einer stehenden Windkraftanlage ist hingegen nicht anders zu bewerten als der Schatten eines normalen Gebäudes. Das Auftreten des Schattenwurfes hängt von der Lage und Größe der Windkraftanlage, der Lage des Immissionspunktes, der Gondelausrichtung und vom Anteil der Direktstrahlung an der Globalstrahlung ab.\nNach dem Bundes-Immissionsschutzgesetz darf der Schattenwurf (auch Schlagschatten genannt) durch Windkraftanlagen in Deutschland auf (bestehende) Wohnhäuser jeweils nicht mehr als 30 Stunden pro Jahr und 30 Minuten pro Tag betragen. Diese Grenzwerte gelten unabhängig von Anlagenzahl und -größe. Bei dem Jahresgrenzwert handelt es sich um eine theoretische Größe, die sich unter Annahme von stetigem Wind, Betrieb, Sonnenschein und maximaler Schattenprojektion ergibt. In Deutschland liegt das Verhältnis von realem zu geometrischem Schattenwurf bei ca. 1 zu 4, sodass sich reale Belastungen von etwa acht Stunden im Jahr pro Immissionspunkt ergeben. Diese müssen über Mess- und Steuerungseinrichtungen in den Anlagen (Schattenwurfabschaltmodul) eingehalten werden.\nInsbesondere der flackernde Schatten des drehenden Rotors wird oft als belästigend empfunden. Anlagen, bei denen Gutachten zur Genehmigung eine Überschreitung der Grenzwerte zeigen, werden heute mit einer sonnenstands- und wetterabhängigen Schattenwurfregelung ausgerüstet, die durch die automatische zeitweise Abschaltung der Anlagen für die Einhaltung der Grenzwerte sorgen.",
+    "B": "Von Bürgerinitiativen wird häufig eine dauerhafte Wertminderung von Immobilien durch den Bau von Windkraftanlagen befürchtet. 2003 wurde z. B. durch den Verband Deutscher Makler von langjährigen Wertverlusten berichtet: „Zahlreiche Immobilien in der Nähe von WKA sind quasi unverkäuflich.“ Ferner wird in Niedersachsen und Schleswig-Holstein beklagt, „dass einige Häuser seit Jahren mit Preisabschlägen von bis 40 Prozent angeboten würden.“ Es gebe noch nicht einmal Interessenten für diese Objekte. Dieser Darstellung widersprechen aber die Immobilienökonomen Philippe Thalmann von der Hochschule Lausanne und Günter Vornholz von der EBZ Business School in Bochum. Laut Thalmann löst jedoch häufig diese Befürchtung eines Preisrückgangs den tatsächlichen Preisrückgang in Form einer selbsterfüllenden Prophezeiung erst aus. So kam es insbesondere dort zu einem temporären Einbruch der Immobilienpreise, wo vor Ort großer Widerstand gegen Windkraftanlagen geleistet wurde. Allerdings ist Vornholz zufolge dieser Preisrückgang nur von kurzer Dauer, da durch die Debatte zunächst potentielle Investoren abgeschreckt würden. Nach Errichtung der Windkraftanlagen, wenn sich die Menschen an sie gewöhnt hätten, stabilisiere sich der Wert der Immobilien jedoch wieder auf dem vorhergehenden Niveau.",
+    "C": "Bei der ästhetischen Bewertung von Windkraftanlagen spielen subjektives Empfinden, Gewöhnung und gesellschaftliche Einstellungen, insbesondere Landschaftsideale, eine wichtige Rolle. Die landschaftsästhetische Bewertung von Windenergieanlagen ist äußerst kontrovers: Manche sehen in ihnen eine Bereicherung des Landschaftsbildes, andere eine Beeinträchtigung, insbesondere der Eigenart und Natürlichkeit von Landschaften. Kritisiert wird u. a. eine Technisierung/Industrialisierung der Landschaft. Wegen der zumeist schlank aufragenden Türme der Windkraftanlagen wird in diesem Zusammenhang abwertend von einer Verspargelung der Landschaft gesprochen.",
+    "D": "Vor allem in touristisch bedeutsamen Regionen werden häufig ein stark negativer Einfluss auf den Fremdenverkehr sowie fallende Übernachtungszahlen befürchtet. Derartige Auswirkungen konnten bisher jedoch wissenschaftlich nicht nachgewiesen werden.\nIn 2005 befragte die Hochschule Bremerhaven unter Projektleitung von Michael Vogel im Auftrag des WAB 840 zufällig ausgewählte Menschen in elf touristisch relevanten Nordsee-Gemeinden mit Windkraftanlagen in der näheren Umgebung. Dabei sollten 20 Hypothesen verifiziert bzw. falsifiziert werden, die zuvor von der WAB vorgegeben wurden. Die Studie kam zu dem Ergebnis, dass Windkraftanlagen zwar nicht unumstritten waren, im Durchschnitt jedoch nicht als störend empfunden und z. T. als charakteristisch für die Nordseeküste gesehen würden. Windkraftanlagen wurden eher als nützlich für die zukünftige Energieversorgung betrachtet, zudem äußerten sich Menschen umso positiver über Windkraftanlagen, je jünger sie waren bzw. je weiter sie von den Anlagen entfernt wohnten. Hauptablehnungsgrund war eine befürchtete Lärmbelästigung vor optischen Gründen, zudem würden wenige große Anlagen stärker akzeptiert als viele Kleinanlagen. Beschäftigte in der Tourismusbranche, bzw. Menschen mit Bekannten in dieser Branche sahen Windparks positiver als der Durchschnitt der Befragten. Auch befürchten diese keine Ablehnung durch Touristen und damit sinkende Übernachtungen."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Gesetzlich festgelegte Grenzwerte",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "Grenzwert"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Befürchteter Wertverlust von Häusern in der Nähe von Anlagen",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Wertminderung"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Negative Folgen für den Fremdenverkehr, die wissenschaftlich nicht belegt sind",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "wissenschaftlich nicht nachgewiesen"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Bewertung hängt von persönlichem Empfinden und Gewöhnung ab",
+     "answer": [
+      "B",
+      "C"
+     ],
+     "evidence": {
+      "B0": "gewöhnt",
+      "C1": "Gewöhnung"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Technische Maßnahme, um die Belastung der Anwohner zu verringern",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "Abschaltung"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Befragung von Menschen vor Ort",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "befragte"
+     }
+    }
+   ],
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "time_min": 15,
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "source_text": {
+    "title": "Digitale Kluft (erster Absatz und ein Satz aus der Einleitung; […] = Auslassung)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272531477",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt, eine Auslassung markiert"
+   },
+   "text": "Der Begriff digitale Kluft (englisch digital gap), auch digitale Spaltung (englisch digital divide, italienisch divario digitale, französisch fracture numérique, spanisch brecha digital), beschreibt Unterschiede im Zugang zu und der Nutzung von Informations- und Kommunikationstechnologie, insbesondere dem Internet, zwischen Volkswirtschaften bzw. verschiedenen Bevölkerungsgruppen aufgrund von technischen und sozioökonomischen Faktoren. Er bezieht sich sowohl auf regionale, nationale als auch internationale Unterschiede. Der Begriff taucht seit Mitte der 1990er Jahre in der öffentlichen Diskussion auf und hat als ein Forum das „Digital Divide Network“. Aus der Forschung des mit diesem Begriff umgrenzten Gebietes im Bereich der Medien- und Kommunikationswissenschaften liegt in deutscher Sprache ein Lehrbuch vor (Zillien & Haufs-Brusberg 2014).\n\n[…]\n\nVereinfacht lässt sich sagen: Wer Zugang zu modernen Kommunikationstechniken hat, hat bessere soziale und wirtschaftliche Entwicklungschancen.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "beschreibt Unterschiede im Zugang zu und der Nutzung von Informations- und Kommunikationstechnologie, insbesondere dem Internet, zwischen ____",
+     "options": {
+      "a": "Volkswirtschaften",
+      "b": "Volksmusiken",
+      "c": "Volksschulen",
+      "d": "Volkszählungen"
+     },
+     "answer": "a",
+     "original_word": "Volkswirtschaften",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "aufgrund von technischen und sozioökonomischen ____",
+     "options": {
+      "a": "Faktoren",
+      "b": "Fakten",
+      "c": "Fakultäten",
+      "d": "Fabriken"
+     },
+     "answer": "a",
+     "original_word": "Faktoren",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "Der Begriff taucht seit Mitte der 1990er Jahre in der öffentlichen Diskussion ____",
+     "options": {
+      "a": "auf",
+      "b": "an",
+      "c": "aus",
+      "d": "zu"
+     },
+     "answer": "a",
+     "original_word": "auf",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "liegt in deutscher Sprache ein ____ vor",
+     "options": {
+      "a": "Lehrbuch",
+      "b": "Lehrstuhl",
+      "c": "Lehrling",
+      "d": "Lehrplan"
+     },
+     "answer": "a",
+     "original_word": "Lehrbuch",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "hat bessere soziale und wirtschaftliche ____",
+     "options": {
+      "a": "Entwicklungschancen",
+      "b": "Entwicklungshilfen",
+      "c": "Entwicklungsländer",
+      "d": "Entwicklungsstufen"
+     },
+     "answer": "a",
+     "original_word": "Entwicklungschancen",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

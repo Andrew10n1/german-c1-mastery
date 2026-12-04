@@ -57,6 +57,7 @@ const val ROUTE_WOCHEN_BRIEF = "wochen_brief"
 const val ROUTE_EXAM_TRAINING = "exam_training"
 // Modelltest (4 Dec 2026, Instinct): fixed Goethe-C1-format mock exams, opened from Prüfungstraining.
 const val ROUTE_EXAM_MOCK = "exam_mock"
+const val ROUTE_EXAM_MOCK_GOETHE = "exam_mock_goethe"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
@@ -107,7 +108,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
-    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK -> ROUTE_HUB
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route

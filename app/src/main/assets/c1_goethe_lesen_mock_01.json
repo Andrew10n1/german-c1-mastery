@@ -1,0 +1,268 @@
+{
+ "id": "c1_lesen_mock_01",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz (Version Vs13_241014): Lesen = 3 Aufgaben (Lückentext 10, Zuordnung 10, MC-Lückentext 5). Mein früherer Aufbau 8/7/8/7 war falsch.",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Wörter aus dem Text.",
+   "time_min": 25,
+   "source_text": {
+    "title": "Gentrifizierung (Abschnitt „Entstehung und Umfeld des Begriffs“, vollständig)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272610102",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Der bereits für das Jahr 1888 nachweisbare Begriff gentrification wurde 1964 von der britischen Stadtsoziologin Ruth Glass aufgenommen. Sie nutzte ihn für das Phänomen des Zuzugs von Mittelschichtfamilien in den ursprünglich vor allem von Arbeitern bewohnten Londoner Stadtteil Islington. Dies hatte den Stadtteil in seiner sozialen Struktur signifikant verändert. Glass sah dabei eine Analogie zu Vorgängen im 18. Jahrhundert, als Teile des niederen Adels (Gentry) vom Rand der Städte zurück in die Zentren zogen.\n\nDer Begriff und die Erscheinung umfassen vielfältige, multidimensionale Aspekte der Stadtentwicklung und der Stadtökonomik. Häufig stehen sie im Zusammenhang mit der Metropolisierung und der Reurbanisierung von Städten. Daher ist die Gentrifizierung seit Jahrzehnten ein zentrales Konfliktfeld der Stadtgeographie und der Stadtsoziologie. Nach dem Soziologen Chris Hamnett können einzelne der gängigen Theorien zur Gentrifizierung nicht schlüssig erklären, wieso ein Viertel gentrifiziert wird und das andere nicht. Auch bleibt laut Hamnett im Dunkeln, warum – global betrachtet – die Gentrifizierung sich im Wesentlichen auf einige wenige Großstädte konzentriert, die bereits zu Zeiten der Industrialisierung Bedeutung hatten.\n\nEine Gentrifizierung im engeren Sinne zeichnet sich nach Jürgen Friedrichs durch den Austausch einer statusniedrigeren durch eine statushöhere Bevölkerung aus. Nach Andrej Holm gehören dazu wesentliche Änderungen des Nachbarschaftsmilieus und der nachbarschaftlichen Beziehungen. Dabei geht es um die soziokulturellen und immobilienwirtschaftlichen Veränderungen in ursprünglich preisgünstigen Stadtvierteln, in denen Immobilien zunehmend von wohlhabenderen Eigentümern und Mietern belegt und baulich aufgewertet werden. Bewohner mit einem niedrigeren Sozialstatus werden ersetzt oder verdrängt. Zumeist sind innenstadtnahe Stadtteile von Metropolen von derartigen Vorgängen betroffen. Weiter sind Gebiete betroffen, in denen Industrieanlagen des 19. Jahrhunderts zu Loftwohnungen umgebaut werden können.\n\nAls wichtig gelten ebenso die Unterschiede im Habitus, im Geschmack, in den sozialen und kulturellen Ausdrucksweisen und symbolhaft inszenierten Konsumgewohnheiten von Neuankömmlingen und der bestehenden Einwohnerschaft im öffentlichen Raum.\n\nDie Gentrifizierung wirkt unter anderem der in den 1950er und 1960er Jahren konstatierten Landflucht und dem Ausbau der Vorstädte entgegen und ist Ausdruck der seitdem höheren Attraktivität von einigen Innenstadtbereichen insbesondere für neue Mittelschichten. Sie ist besonders stark in Städten mit bereits im 19. Jahrhundert (vgl. Gründerzeit) erstellter Wohnbebauung in Innenstadtlagen. Ein zentraler Aspekt der neueren Forschung bezieht über den Wohnungsmarkt hinaus die Konsumgewohnheiten und den Wandel des lokalen Handels mit ein. Die vorigen empirischen Untersuchungen hatten die kommerzielle Gentrifizierung, die Rolle von Handel, Boutiquen und Gastronomie, gegenüber der residenziellen Gentrifizierung, dem Wandel der Wohnbevölkerung, vernachlässigt.\n\nAls Gegenmaßnahme wird das Stadtrecht im Sinne des Zugangs zur Stadt, des Rechts auf Stadt als Lebensraum auch für Gruppen eingefordert, die entsprechenden Anforderungen (etwa der neuen Mittelschichten) nicht genügen. Ebenso wird angestrebt, mit Planungsvorgaben und Regulierung wie mit regionalen Initiativen Gentrifizierungsprozessen und deren Auswüchsen entgegenzutreten.",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Der Begriff „gentrification“ wurde 1964 von der britischen Stadtsoziologin ____ aufgenommen.",
+     "answer": "Ruth Glass",
+     "evidence": "Ruth Glass",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Sie nutzte ihn für den Zuzug von ____ in den Londoner Stadtteil Islington.",
+     "answer": "Mittelschichtfamilien",
+     "evidence": "Mittelschichtfamilien",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Glass sah eine Analogie zu Vorgängen im 18. Jahrhundert, als Teile des ____ vom Rand der Städte zurück in die Zentren zogen.",
+     "answer": "niederen Adels",
+     "evidence": "niederen Adels",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Gentrifizierung hängt häufig mit der Metropolisierung und der ____ von Städten zusammen.",
+     "answer": "Reurbanisierung",
+     "evidence": "Reurbanisierung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "Hamnett wundert sich, dass sich die Gentrifizierung weltweit auf wenige ____ konzentriert, die schon in der Industrialisierung wichtig waren.",
+     "answer": "Großstädte",
+     "evidence": "Großstädte",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Nach Friedrichs bedeutet Gentrifizierung im engeren Sinne, dass eine statusniedrigere Bevölkerung durch eine ____ ersetzt wird.",
+     "answer": "statushöhere",
+     "evidence": "statushöhere",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Nach Holm verändern sich außerdem das Nachbarschaftsmilieu und die ____ Beziehungen.",
+     "answer": "nachbarschaftlichen",
+     "evidence": "nachbarschaftlichen",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Meist betroffen sind ____ Stadtteile von Metropolen.",
+     "answer": "innenstadtnahe",
+     "evidence": "innenstadtnahe",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Neuere Forschung bezieht auch den Wandel des lokalen ____ ein, nicht nur den Wohnungsmarkt.",
+     "answer": "Handels",
+     "evidence": "Handels",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Als Gegenmaßnahme wird das ____ eingefordert, also der Zugang zur Stadt auch für Gruppen, die den Anforderungen der neuen Mittelschichten nicht genügen.",
+     "answer": "Stadtrecht",
+     "evidence": "Stadtrecht",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Aufgabentext (Lücken) geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung: Welche Texte (A–D) äußern sich zu den Themen 1–6? 8 richtige Zuordnungen, je 1 Punkt",
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–6? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "time_min": 30,
+   "source_text": {
+    "title": "Bedingungsloses Grundeinkommen (Abschnitt „Kritische Auseinandersetzung in Wirtschaft und Gesellschaft“, vier Absätze)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272067654",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt"
+   },
+   "texts": {
+    "A": "Der Philosoph Richard David Precht sieht ein bedingungsloses Grundeinkommen von 1500 Euro als ein Mittel, um die im Fortgang der Digitalen Revolution zu erwartende höhere Arbeitslosigkeit aufzufangen und kollektive Armut vor allem im Alter zu verhindern. Dadurch werde ein allein auf Erwerbsarbeit gegründeter Leistungsbegriff überwunden, der ohnehin blind sei für die sozialen Lebensleistungen vieler Menschen. Damit entfalle zudem der Zwang, monotone und demoralisierende Arbeit auszuüben. Es gelte auch in dieser weiteren Revolution der Wirtschafts- und Arbeitswelt, eine neue Ordnung und Balance herzustellen. „Wir werden wieder mehr Sozialismus in den Kapitalismus implementieren müssen […] – oder aber wir riskieren gewaltige ökonomische und gesellschaftliche Crashs.“",
+    "B": "Gegner befürchten, ein bedingungsloses Grundeinkommen werde Bürger häufiger zur Untätigkeit verleiten, da der materielle Anreiz zur Aufnahme einer Arbeit sinke. Wenn sich insbesondere für Menschen mit bisher geringem Einkommen Arbeit materiell kaum lohne, würden sich unter anderem nicht mehr genug Menschen finden, um niedrig entlohnte und besonders unangenehme Arbeiten auszuführen. Kritiker verweisen darauf, dass ein bedingungsloses Grundeinkommen ein Anreiz zu verstärkter Einwanderung sein könne, es wird kritisiert, dass durch ein bedingungsloses Grundeinkommen ein hoher Anteil des Volkseinkommens umverteilt würde.",
+    "C": "Der Wirtschaftswissenschaftler und ehemalige Staatssekretär im Bundesministerium der Finanzen Heiner Flassbeck meint, mit dem BGE werde „eine sinnlose Umverteilungsmaschine in Gang gesetzt“. Die eigentlichen Profiteure seien Gutverdiener, die es nicht bräuchten. Christoph Butterwegge äußert sich: „Was soll daran fair sein, wenn der Milliardär dieselbe Summe ausgezahlt bekommt wie der Müllwerker? […] Ein ‚schlanker Staat‘ ist das Wunschbild der Neoliberalen, die in der sozialen Gerechtigkeit nur eine Fata Morgana sehen. Wer mehr soziale Gerechtigkeit verwirklichen möchte, benötigt dafür einen starken Sozialstaat, der Hilfebedürftige, aber nicht Wohlhabende und Reiche finanziell unterstützt. Um zwischen beiden Gruppen differenzieren zu können, braucht man eine staatliche Bürokratie, die nach Bedarfsgerechtigkeit strebt. Würde ein Grundeinkommen verwirklicht, hätten die Neoliberalen ihr Hauptziel erreicht: Den Sozialstaat zerschlagen und freie Bahn für den Markt geschaffen.“ Der Wirtschaftswissenschaftler Heinz-Josef Bontrup bezeichnet das BGE als „ökonomisch skurrile Forderung“.",
+    "D": "Bundespräsident Steinmeier sprach sich 2018 auf einem Bundeskongress des DGB zusammen mit Reiner Hoffmann gegen ein BGE als „Abstellprämie“ für die Stilllegung von Arbeitskraft aus; der Verweis auf das bedingungslose Grundeinkommen sei zu defensiv und käme einer Kapitulation gleich, Arbeit sei mehr als Einkommen, bedeute Lebensgestaltung und Selbstbestimmung durch Arbeit."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Erwartete höhere Arbeitslosigkeit durch die Digitalisierung",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A": "höhere Arbeitslosigkeit"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Sorge, dass Menschen weniger arbeiten könnten",
+     "answer": [
+      "B",
+      "D"
+     ],
+     "evidence": {
+      "B": "zur Untätigkeit verleiten",
+      "D": "Stilllegung von Arbeitskraft"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Einwand, dass auch Gutverdiener ohne Bedarf profitieren",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C": "Gutverdiener"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Notwendigkeit staatlicher Prüfung der Bedürftigkeit",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C": "Bedarfsgerechtigkeit"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Möglicher Anreiz zu mehr Zuwanderung",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B": "verstärkter Einwanderung"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Arbeit als Mittel zur Selbstbestimmung",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D": "Selbstbestimmung durch Arbeit"
+     }
+    }
+   ],
+   "note": "Weniger Items als beim Goethe-Modellsatz (dort 10); Themen von Instinct formuliert, nicht von Menschen geprüft. Ob Text A die Gegenposition (Zwang zu Arbeit entfällt) zu Thema 2 vertritt, wurde bewusst nicht als Treffer gewertet.",
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "time_min": 15,
+   "source_text": {
+    "title": "Gentrifizierung (Abschnitt „Verwendung als Schlagwort“)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272610102",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt; die Lücken stehen in den Items"
+   },
+   "text": "Der Soziologe Andrej Holm kritisiert, dass der Begriff in öffentlichen Auseinandersetzungen als inflationäre Universalmetapher gebraucht werde. Laut dem Soziologen Hartmut Häußermann ist der Begriff zu einem „politische[n] Kampfbegriff“ geworden, der ohne fundierte Belege eingesetzt werde. Gerhard Hard ordnet den Begriff unter den neuen Urbanisierungsdiskurs der 1970er Jahre ein. Dabei werde der Begriff erheblich überhöht. Die tatsächliche Gentrifizierung sei oft auf nur wenige Häuserblöcke und symbolträchtige Plätze begrenzt. Genauso bleibt Hard zufolge das Wohnungsangebot im Umfeld der Kernstädte nach wie vor sehr gering, die wesentlichen Wanderungsbewegungen gingen ins Umland. Wichtiger sei die Bedeutung in einer von wenigen eloquenten Trendsettern geführten Diskussion zur Stadtentwicklung.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "ist der Begriff zu einem „politische[n] Kampfbegriff“ ____",
+     "options": {
+      "a": "geworden",
+      "b": "geblieben",
+      "c": "gewesen",
+      "d": "gegangen"
+     },
+     "answer": "a",
+     "original_word": "geworden",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "Gerhard Hard ____ den Begriff unter den neuen Urbanisierungsdiskurs der 1970er Jahre ein.",
+     "options": {
+      "a": "ordnet",
+      "b": "stellt",
+      "c": "setzt",
+      "d": "legt"
+     },
+     "answer": "a",
+     "original_word": "ordnet",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "Dabei werde der Begriff erheblich ____.",
+     "options": {
+      "a": "überhöht",
+      "b": "überholt",
+      "c": "überboten",
+      "d": "überhört"
+     },
+     "answer": "a",
+     "original_word": "überhöht",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "Die tatsächliche Gentrifizierung sei oft auf nur wenige Häuserblöcke und symbolträchtige Plätze ____.",
+     "options": {
+      "a": "begrenzt",
+      "b": "begehrt",
+      "c": "begeistert",
+      "d": "begonnen"
+     },
+     "answer": "a",
+     "original_word": "begrenzt",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "bleibt Hard zufolge das Wohnungsangebot im Umfeld der Kernstädte nach wie ____ sehr gering",
+     "options": {
+      "a": "vor",
+      "b": "für",
+      "c": "an",
+      "d": "zu"
+     },
+     "answer": "a",
+     "original_word": "vor",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

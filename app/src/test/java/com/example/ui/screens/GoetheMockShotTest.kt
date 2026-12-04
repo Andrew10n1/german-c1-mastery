@@ -1,0 +1,55 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onNodeWithTag
+import com.example.data.curriculum.GoetheMock
+import com.example.data.curriculum.GoetheMockLoader
+import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.LocalVibePalette
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * Render proof for the Goethe-Struktur Modelltest (4 Dec 2026, Instinct). Uses the real asset files
+ * (Wikipedia texts, Instinct-written questions, labelled). Gated behind BEAT_SCREENSHOTS like the
+ * other shot suites; PNGs land in app/build/screenshots/.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class GoetheMockShotTest : BeatShotTestBase() {
+    private fun mock(): GoetheMock {
+        val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+        return GoetheMockLoader.parse(
+            File(dir, GoetheMockLoader.LESEN_FILE).readText(),
+            File(dir, GoetheMockLoader.SCHREIBEN_SPRECHEN_FILE).readText()
+        )!!
+    }
+
+    private fun render(section: String?, tag: String, name: String) {
+        val m = mock()
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
+                    GoetheModelltestScreen(onBack = {}, mocks = listOf(m), initialMockId = if (section == null && tag == "goethe_tile_${m.id}") null else m.id, initialSection = section)
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag(tag).assertExists()
+        shot(name)
+    }
+
+    @Test fun goetheListPhone() = render(null, "goethe_tile_c1_lesen_mock_01", "goethe_modelltest_list_phone")
+    @Test fun goetheHubPhone() = render(null, "goethe_skill_lesen", "goethe_modelltest_hub_phone")
+    @Test fun goetheLesenPhone() = render("lesen", "goethe_l1_text", "goethe_modelltest_lesen_phone")
+    @Test fun goetheSchreibenPhone() = render("schreiben", "goethe_s1_context", "goethe_modelltest_schreiben_phone")
+    @Test fun goetheSprechenPhone() = render("sprechen", "goethe_sp1_stimulus", "goethe_modelltest_sprechen_phone")
+}
