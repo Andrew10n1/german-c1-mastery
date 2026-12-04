@@ -1366,6 +1366,358 @@
      "explanationDe": "Sie sagt, sie sehe das gelassen. Angst um den Beruf äußert sie nicht."
     }
    ]
+  },
+  {
+   "id": "hoeren_t1_rf_15",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Hinweis zur Abschlussarbeit",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Studierende, bitte beachten Sie die neuen Regeln für Abschlussarbeiten. Die Anmeldung muss künftig mindestens vier Wochen vor Beginn der Bearbeitung erfolgen. Die Bearbeitungszeit beträgt für Bachelorarbeiten drei Monate und für Masterarbeiten sechs Monate. Eine Verlängerung ist nur mit ärztlichem Attest möglich und kann höchstens vier Wochen betragen. Abgegeben wird die Arbeit sowohl gedruckt als auch als PDF. Außerdem bitten wir darum, die Betreuer frühzeitig in die Themenwahl einzubeziehen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_15_q1",
+     "stemDe": "Die Anmeldung muss mindestens vier Wochen vor Beginn erfolgen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Genannt werden mindestens vier Wochen vor Beginn. Eine Anmeldung am Starttag reicht nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q2",
+     "stemDe": "Eine Masterarbeit darf drei Monate dauern.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Drei Monate gelten für die Bachelorarbeit, die Masterarbeit hat sechs Monate."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q3",
+     "stemDe": "Eine Verlängerung ist ohne besonderen Grund möglich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Es braucht ein ärztliches Attest, und die Verlängerung beträgt höchstens vier Wochen."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q4",
+     "stemDe": "Die Arbeit wird gedruckt und als PDF abgegeben.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Verlangt werden beide Formen. Nur ein PDF genügt nicht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_16",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Meldung zum Müllsystem",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Ab dem ersten März führt die Stadt eine neue Biotonne für Küchenabfälle ein. Haushalte erhalten die Tonne kostenlos, müssen sie aber selbst bei der Abfallberatung anfordern. Die Leerung findet alle zwei Wochen statt, im Sommer wöchentlich. Plastiktüten sind in der Tonne nicht erlaubt, erlaubt sind nur Papiertüten oder spezielle Beutel aus Pflanzenstärke. Wer die Tonne falsch befüllt, bekommt zunächst eine Verwarnung, erst beim dritten Mal wird ein Bußgeld fällig.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_16_q1",
+     "stemDe": "Die Biotonne kostet die Haushalte eine Gebühr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Tonne ist kostenlos. Nur die Anforderung muss man selbst erledigen."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q2",
+     "stemDe": "Die Tonne muss bei der Abfallberatung angefordert werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie wird nicht automatisch geliefert. Haushalte müssen sie selbst anfordern."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q3",
+     "stemDe": "Im Sommer wird die Tonne wöchentlich geleert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Im Sommer wird wöchentlich geleert, sonst alle zwei Wochen."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q4",
+     "stemDe": "Bei falscher Befüllung folgt sofort ein Bußgeld.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Zuerst gibt es eine Verwarnung, das Bußgeld kommt erst beim dritten Mal."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_17",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Bericht über ein Forschungsprojekt",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "In einem Forschungsprojekt der Universität testen Wissenschaftler eine App, die Pollenflug vorhersagt. Die Daten stammen von zwölf Messstationen und werden mit Wetterdaten verknüpft. Nutzer können ihre Beschwerden eintragen, wodurch die Vorhersage genauer wird. Nach den ersten Monaten liegt die Trefferquote bei etwa achtzig Prozent. Ein Problem ist die Datenmenge, denn bisher nutzen nur wenige tausend Menschen die App. Das Team hofft, dass mit mehr Nutzern auch regionale Unterschiede besser erkennbar werden.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_17_q1",
+     "stemDe": "Die Daten kommen von zwölf Messstationen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Zwölf Stationen liefern die Daten. Von Satellitendaten ist keine Rede."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q2",
+     "stemDe": "Nutzer können ihre Beschwerden eintragen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Eintragungen verbessern die Vorhersage. Sie ersetzen aber nicht die Messstationen."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q3",
+     "stemDe": "Die Trefferquote liegt bei etwa fünfzig Prozent.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Genannt werden etwa achtzig Prozent, nicht fünfzig."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q4",
+     "stemDe": "Die App hat bereits Millionen von Nutzern.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Bisher nutzen nur wenige tausend Menschen die App. Millionen werden nicht genannt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_18",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Ansage im Theater",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Meine Damen und Herren, herzlich willkommen zur heutigen Vorstellung. Aus technischen Gründen beginnt das Stück mit zwanzig Minuten Verspätung. Die Pause nach dem zweiten Akt dauert fünfzehn Minuten, und im Foyer können Sie Getränke bestellen, die Ihnen dann in der Pause bereitstehen. Fotografieren und Filmen sind während der gesamten Vorstellung untersagt. Wer sein Handy nicht ausschaltet, wird gebeten, den Saal zu verlassen. Der Hauptdarsteller ist heute Abend erkrankt, die Rolle übernimmt sein Kollege.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_18_q1",
+     "stemDe": "Das Stück beginnt später als geplant.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Es gibt zwanzig Minuten Verspätung. Ein Ausfall wird nicht angekündigt."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q2",
+     "stemDe": "Die Pause findet nach dem ersten Akt statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Pause folgt nach dem zweiten Akt, nicht nach dem ersten."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q3",
+     "stemDe": "Getränke kann man vorbestellen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie werden in der Pause bereitgestellt. Ein Verkauf im Saal wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q4",
+     "stemDe": "Der Hauptdarsteller spielt wie geplant.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Er ist erkrankt, und sein Kollege übernimmt die Rolle."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_15",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Vortrag: Homeoffice und Führung",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Seit viele Teams hybrid arbeiten, verändert sich die Rolle von Führungskräften. Früher bedeutete Führung vor allem Anwesenheit und Kontrolle, heute geht es stärker um Vertrauen und klare Ziele. Eine Untersuchung zeigt, dass Teams produktiver sind, wenn Führungskräfte weniger fragen, wie lange jemand arbeitet, und mehr, was erreicht wurde. Problematisch ist jedoch, dass Neulinge im Team weniger vom Wissen der Kollegen mitbekommen. Deshalb empfehlen die Autoren feste Präsenztage, an denen das ganze Team zusammenkommt. Wichtig ist dabei, dass diese Tage nicht mit Besprechungen überladen werden.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_15_q1",
+     "stemDe": "Was ist heute laut Vortrag wichtiger für Führung?",
+     "options": [
+      "Vertrauen und klare Ziele.",
+      "Möglichst viele Besprechungen.",
+      "Strenge Arbeitszeiten.",
+      "Anwesenheit und Kontrolle."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Heute zählen Vertrauen und klare Ziele. Anwesenheit und Kontrolle waren das frühere Modell."
+    },
+    {
+     "id": "hoeren_t2_mc_15_q2",
+     "stemDe": "Welches Problem nennt der Vortrag?",
+     "options": [
+      "Die Büros sind zu teuer.",
+      "Neulinge bekommen weniger Wissen der Kollegen mit.",
+      "Erfahrene Mitarbeiter kündigen häufiger.",
+      "Die Produktivität sinkt grundsätzlich."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Als Problem werden Neulinge genannt. Eine generell sinkende Produktivität wird gerade nicht berichtet."
+    },
+    {
+     "id": "hoeren_t2_mc_15_q3",
+     "stemDe": "Was empfehlen die Autoren für Präsenztage?",
+     "options": [
+      "Täglich Anwesenheit für alle.",
+      "Das ganze Team kommt zusammen, ohne Überfrachtung durch Besprechungen.",
+      "Nur Besprechungen an diesen Tagen.",
+      "Präsenz nur für Neulinge."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Empfohlen sind gemeinsame Tage ohne zu viele Besprechungen. Reine Besprechungstage wären das Gegenteil."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_16",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Vortrag: Stress und Gedächtnis",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Kurzfristiger Stress kann die Konzentration steigern, dauerhafter Stress schadet dagegen dem Gedächtnis. Das zeigen Untersuchungen, bei denen Probanden unter Zeitdruck Aufgaben lösen sollten. Wer häufig unter Druck stand, konnte sich später schlechter an Details erinnern. Die Forscher vermuten, dass das Stresshormon Cortisol bestimmte Bereiche des Gehirns beeinträchtigt. Entlastend wirkten bereits kurze Pausen im Freien und regelmäßige Bewegung. Die Autoren betonen aber, dass es große individuelle Unterschiede gibt und die Studien noch keine klaren Empfehlungen für jeden zulassen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_16_q1",
+     "stemDe": "Wie wirkt kurzfristiger Stress?",
+     "options": [
+      "Er verbessert die Erinnerung langfristig.",
+      "Er hat keine Wirkung.",
+      "Er kann die Konzentration steigern.",
+      "Er schadet immer dem Gedächtnis."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Kurzfristiger Stress kann die Konzentration steigern. Dass er immer schadet, gilt nur für dauerhaften Stress."
+    },
+    {
+     "id": "hoeren_t2_mc_16_q2",
+     "stemDe": "Was vermuten die Forscher?",
+     "options": [
+      "Cortisol beeinträchtigt bestimmte Bereiche des Gehirns.",
+      "Zeitdruck verbessert die Erinnerung.",
+      "Alle Menschen reagieren gleich.",
+      "Bewegung schadet dem Gedächtnis."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Als Ursache nennen sie das Hormon Cortisol. Gleiche Reaktionen bei allen verneinen die Autoren."
+    },
+    {
+     "id": "hoeren_t2_mc_16_q3",
+     "stemDe": "Was gilt laut den Autoren für Empfehlungen?",
+     "options": [
+      "Sie gelten für jeden gleich.",
+      "Sie sind bereits abgeschlossen.",
+      "Sie betreffen nur Pausen im Freien.",
+      "Sie sind wegen individueller Unterschiede noch nicht für jeden möglich."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Die Autoren betonen individuelle Unterschiede. Allgemeingültige Empfehlungen geben sie noch nicht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_17",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Vortrag: Wohnen in der Stadt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In vielen Großstädten steigen die Mieten schneller als die Einkommen. Dadurch ziehen viele Familien ins Umland, obwohl sie dort längere Wege zur Arbeit in Kauf nehmen müssen. Die Stadtverwaltung plant deshalb, mehr Sozialwohnungen zu bauen und leerstehende Büros umzunutzen. Kritiker bemängeln, dass das Tempo zu langsam sei und private Investoren zu wenig in die Pflicht genommen würden. Ein Experte hält eine Obergrenze für Mieten nur für eine kurzfristige Lösung, weil sie langfristig den Neubau bremsen könne. Er rät stattdessen, Bauland schneller freizugeben und Genehmigungen zu beschleunigen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_17_q1",
+     "stemDe": "Warum ziehen viele Familien ins Umland?",
+     "options": [
+      "Weil Sozialwohnungen fehlen.",
+      "Weil die Mieten schneller steigen als die Einkommen.",
+      "Weil die Wege zur Arbeit kürzer sind.",
+      "Weil es dort mehr Büros gibt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Grund sind steigende Mieten. Kürzere Wege sind laut Text gerade nicht der Fall."
+    },
+    {
+     "id": "hoeren_t2_mc_17_q2",
+     "stemDe": "Was kritisieren die Kritiker?",
+     "options": [
+      "Das Tempo sei zu langsam, private Investoren zu wenig gefordert.",
+      "Es werden zu viele Büros umgenutzt.",
+      "Die Stadt baut zu viele Sozialwohnungen.",
+      "Die Mieten seien zu niedrig."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Kritisiert werden Tempo und fehlende Pflichten für Investoren. Zu viele Sozialwohnungen beklagt niemand."
+    },
+    {
+     "id": "hoeren_t2_mc_17_q3",
+     "stemDe": "Was rät der Experte?",
+     "options": [
+      "Weniger Neubau.",
+      "Eine dauerhafte Mietobergrenze.",
+      "Bauland schneller freigeben und Genehmigungen beschleunigen.",
+      "Mehr Büros bauen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Er will schnelleren Neubau. Die Obergrenze hält er nur für kurzfristig sinnvoll."
+    }
+   ]
   }
  ]
 }
