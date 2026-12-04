@@ -165,7 +165,9 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
         }
         Spacer(Modifier.height(8.dp))
-        Box(Modifier.fillMaxWidth().height(96.dp)) {
+        Box(Modifier.fillMaxWidth().height(150.dp)) {
+            // 4 Dec 2026 redesign worker 2: Wortschatz scene (card fan + drifting words) behind the numeral.
+            com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(170.dp))
             // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
             Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
             Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))

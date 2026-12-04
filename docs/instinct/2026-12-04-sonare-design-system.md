@@ -31,3 +31,6 @@ Empty/error/loading screens on the immersive system.
 
 ## HomeScenes (4 Dec 2026, Instinct, from worker 3, UNCOMPILED until CI)
 Dawn arc, studio orbit, constellation and shelf scenes for Heute, Studio, Entdecken, Bibliothek; new SonareWelcome. SkillRingsScene written but not wired.
+
+## ImmersiveHubs (4 Dec 2026, Instinct, from worker 2)
+HubScene vector scenes, hub frame and header; LaneHChrome, Üben, Coach, SpeakHome and Flashcard headers moved onto it. ui-components compiled; app screens UNCOMPILED until CI.

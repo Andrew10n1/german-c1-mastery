@@ -87,12 +87,16 @@ fun UebenHubScreen(
 ) {
     val palette = LocalVibePalette.current
     var checkModule by remember { mutableStateOf<com.example.domain.model.VisualLessonModule?>(null) }
-    DsScreen(modifier = modifier) {
-        // Redesign 26 Nov 2026 (Instinct): compact header instead of an art hero, so the
-        // practice choices start in the first viewport.
-        com.example.ui.ds.DsGlowCover(
+    // 4 Dec 2026 redesign worker 2: skill backdrop + target scene header.
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Ueben, modifier = modifier) {
+        com.example.ui.ds.ImmersiveHubHeader(
             kicker = "Trainieren",
-            title = "Wähle deinen Fokus"
+            title = "Wähle deinen Fokus",
+            scene = com.example.ui.ds.HubSceneKind.Ueben,
+            accent = com.example.ui.ds.HubAccent.Ueben,
+            onBack = onBack,
+            backTag = "uben_back_header",
+            height = 240
         )
 
         // Upgrade point 4: collocations and active vocabulary come back in review,

@@ -89,35 +89,16 @@ fun CoachHubScreen(
     var showDecisionEvidence by remember { mutableStateOf(false) }
     var showLearnerEvidence by remember { mutableStateOf(false) }
 
-    DaylightProfilePage(modifier = modifier, topPadding = DsSpace.xl) {
-        // (Coach, 29 Nov 2026 — device feedback.) The back control was a
-        // bare centred word at the bottom of the screen (DsGhostAction is
-        // text-only). Proper back control: arrow + label, top-left, same
-        // pattern as the study card; the bottom ghost is deleted.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            DsIconAction(
-                icon = AppIcon.CHEVRON_LEFT,
-                contentDescription = "Zurück zu Heute",
-                onClick = onBack,
-                size = 48.dp
-            )
-            Text(
-                text = "Zurück zu Heute",
-                style = MaterialTheme.typography.labelLarge,
-                color = palette.textPrimary
-            )
-        }
-
-        // Redesign 26 Nov 2026 (Instinct): compact header replaces the art hero.
-        DaylightProfileHeader(
+    // 4 Dec 2026 redesign worker 2: indigo skill backdrop, compass-path scene, glass back button.
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
+        com.example.ui.ds.ImmersiveHubHeader(
             kicker = "Dein Coach",
             title = "Coach",
             subtitle = "Dein nächster Schritt.",
-            subtitleCaps = false,
-            subtitleSize = 30.sp
+            scene = com.example.ui.ds.HubSceneKind.Coach,
+            accent = com.example.ui.ds.HubAccent.Coach,
+            onBack = onBack,
+            backTag = "coach_back",
         )
 
         SegmentedPillMenu(

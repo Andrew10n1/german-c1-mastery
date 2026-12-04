@@ -1,27 +1,20 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DsBackAction
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.HubAccent
+import com.example.ui.ds.HubSceneKind
+import com.example.ui.ds.ImmersiveHubFrame
+import com.example.ui.ds.ImmersiveHubHeader
+import com.example.ui.ds.SkillAccent
 
 /**
- * Shared chrome for the Lane H feature screens (2 Dec 2026, Instinct):
- * Tageslicht night page, caps kicker, serif title, back row (48dp target).
- * UNCOMPILED locally; CI-verified.
+ * Shared chrome for the Lane H feature screens (Diktat, Fehler-Journal, Register-Leiter,
+ * Wiederhol-Prognose, Wochenbrief). 4 Dec 2026 redesign worker 2: full-bleed skill backdrop,
+ * one signature vector scene per screen, glass back button, serif title. UNCOMPILED.
+ * Test tag "laneh-back" is kept; the old "laneh-hero" art box is replaced by the scene.
  */
 @Composable
 internal fun LaneHDaylightScreen(
@@ -33,33 +26,26 @@ internal fun LaneHDaylightScreen(
     hero: LaneHHero? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    DaylightProfilePage(modifier = modifier, topPadding = 56.dp) {
-        DsBackAction(text = "Zurück", onClick = onBack, testTag = "laneh-back")
-        Spacer(Modifier.height(DsSpace.xs))
-        if (hero != null) LaneHHeroArt(hero)
-        Text(
-            text = kicker.uppercase(),
-            style = DaylightLabel,
-            color = DaylightColors.Cream.copy(alpha = 0.85f),
+    val (scene, accent) = laneHScene(hero)
+    ImmersiveHubFrame(accent = accent, decor = if (hero == LaneHHero.LADDER) HeroDecor.Pages else HeroDecor.Dots, modifier = modifier) {
+        ImmersiveHubHeader(
+            kicker = kicker,
+            title = title,
+            subtitle = subtitle,
+            scene = scene,
+            accent = accent,
+            onBack = onBack,
+            backTag = "laneh-back",
         )
-        Text(
-            text = title,
-            style = daylightSerif(46.sp),
-            color = DaylightColors.Ivory,
-            maxLines = 4,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (subtitle != null) {
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Spacer(Modifier.height(DsSpace.xs))
         content()
     }
+}
+
+private fun laneHScene(hero: LaneHHero?): Pair<HubSceneKind, SkillAccent> = when (hero) {
+    LaneHHero.DIKTAT -> HubSceneKind.Diktat to com.example.ui.ds.SkillAccent.Hoeren
+    LaneHHero.JOURNAL -> HubSceneKind.Journal to HubAccent.Journal
+    LaneHHero.LADDER -> HubSceneKind.Ladder to HubAccent.Grammatik
+    LaneHHero.FORECAST -> HubSceneKind.Forecast to HubAccent.Ueben
+    LaneHHero.BRIEF -> HubSceneKind.Brief to HubAccent.Coach
+    null -> HubSceneKind.Werkzeuge to HubAccent.Werkzeuge
 }
