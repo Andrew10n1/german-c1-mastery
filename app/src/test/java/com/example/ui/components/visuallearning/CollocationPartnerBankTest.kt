@@ -14,9 +14,10 @@ import org.robolectric.annotation.Config
 /**
  * Bank-shape test for Partnerwahl (29 Nov 2026, innovation run): runs
  * `collocationPartnerTaskFor` over the REAL collocation-bank asset
- * (750 entries) and pins the counts verified by simulation against the
- * live bank JSON (blob deb0a683): 750 entries, 602 tasks (478
- * VERB_FINAL + 124 ADJECTIVE_INITIAL), `trapWarning` on 24 entries.
+ * (691 entries after the 4 Dec 2026 cleanup, was 750) and pins the counts verified by simulation against the
+ * live bank JSON: 691 entries, 553 tasks (434
+ * VERB_FINAL + 119 ADJECTIVE_INITIAL), `trapWarning` on 19 entries
+ * (counts reproduced by a port of the task rules, which gave 750/602/478/124/24 on the old bank).
  * If the bank changes, this test fails and forces a recount — the
  * counts are never carried forward unchecked.
  *
@@ -53,17 +54,17 @@ class CollocationPartnerBankTest {
                 diagramType = VisualDiagramType.COLLOCATION_NETWORK
             )
         }
-        assertEquals(750, cards.size)
+        assertEquals(691, cards.size)
         val tasks = cards.mapNotNull { collocationPartnerTaskFor(it, cards) }
-        assertEquals(602, tasks.size)
+        assertEquals(553, tasks.size)
         assertEquals(
-            478,
+            434,
             cards.count { collocationPartnerOf(it)?.second == PartnerForm.VERB_FINAL }
         )
         assertEquals(
-            124,
+            119,
             cards.count { collocationPartnerOf(it)?.second == PartnerForm.ADJECTIVE_INITIAL }
         )
-        assertEquals(24, cards.count { it.trapWarning.isNotBlank() })
+        assertEquals(19, cards.count { it.trapWarning.isNotBlank() })
     }
 }

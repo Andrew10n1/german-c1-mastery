@@ -134,7 +134,7 @@
     },
     {
       "id": "col_bild_017",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "zur Verfügung stehen",
       "meaningEn": "to be available",
       "exampleDe": "Den Studierenden stehen umfangreiche digitale Medien zur Verfügung.",
@@ -142,7 +142,7 @@
     },
     {
       "id": "col_bild_018",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Frage stellen",
       "meaningEn": "to call into question",
       "exampleDe": "Die neuen Befunde stellen das bisherige Modell in Frage.",
@@ -198,7 +198,7 @@
     },
     {
       "id": "col_bild_025",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "zum Abschluss bringen",
       "meaningEn": "to bring to a close",
       "exampleDe": "Nach drei Jahren brachte das Team das Projekt zum Abschluss.",
@@ -238,7 +238,7 @@
     },
     {
       "id": "col_bild_030",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "ausschlaggebend für etw. sein",
       "meaningEn": "to be decisive for sth.",
       "exampleDe": "Die Leseflüssigkeit ist ausschlaggebend für den Lernerfolg.",
@@ -545,7 +545,7 @@
     },
     {
       "id": "col_arb_018",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Kraft treten",
       "meaningEn": "to come into force",
       "exampleDe": "Die neue Betriebsvereinbarung tritt im Januar in Kraft.",
@@ -953,14 +953,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_019",
-      "pillar": "NOMEN_VERB",
-      "expression": "den Beitrag leisten",
-      "meaningEn": "to make the contribution",
-      "exampleDe": "Prävention leistet den größten Beitrag zur Gesundheit.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_020",
       "pillar": "NOMEN_VERB",
       "expression": "eine Verordnung ausstellen",
@@ -1094,22 +1086,6 @@
       "expression": "unter Beobachtung",
       "meaningEn": "under observation",
       "exampleDe": "Der Patient bleibt 24 Stunden unter Beobachtung.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
-      "id": "col_ges_037",
-      "pillar": "VERB_ADVERB",
-      "expression": "zur Sprache bringen",
-      "meaningEn": "to bring up (a topic)",
-      "exampleDe": "Der Patient brachte seine Schlafprobleme zur Sprache.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
-      "id": "col_ges_038",
-      "pillar": "VERB_ADVERB",
-      "expression": "in Kauf nehmen",
-      "meaningEn": "to accept (a downside)",
-      "exampleDe": "Viele nehmen Nebenwirkungen in Kauf.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -1298,14 +1274,6 @@
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
-      "id": "col_ges2_002",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Entscheidung treffen",
-      "meaningEn": "to take a decision (institutional)",
-      "exampleDe": "Das Parlament traf eine Grundsatzentscheidung.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
       "id": "col_ges2_003",
       "pillar": "NOMEN_VERB",
       "expression": "Widerstand leisten",
@@ -1403,14 +1371,6 @@
       "trapWarning": "Beifall spenden (nicht ‚sprißen‘ oder ‚machen‘)."
     },
     {
-      "id": "col_kul_005",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Beitrag leisten",
-      "meaningEn": "to make a contribution (cultural)",
-      "exampleDe": "Das Festival leistet einen wichtigen Beitrag zur Stadtkultur.",
-      "register": "Goethe C1 / Kultur & Medien"
-    },
-    {
       "id": "col_kul_006",
       "pillar": "ADJEKTIV_NOMEN",
       "expression": "leitende Idee",
@@ -1472,14 +1432,6 @@
       "expression": "Ummeldungen erledigen",
       "meaningEn": "to handle registrations",
       "exampleDe": "Innerhalb von zwei Wochen sind Ummeldungen zu erledigen.",
-      "register": "Goethe C1 / Alltag & Umzug"
-    },
-    {
-      "id": "col_umz_004",
-      "pillar": "NOMEN_VERB",
-      "expression": "Eine Kaution hinterlegen",
-      "meaningEn": "to deposit a security",
-      "exampleDe": "Die Kaution wird beim Amt hinterlegt.",
       "register": "Goethe C1 / Alltag & Umzug"
     },
     {
@@ -1620,7 +1572,7 @@
     },
     {
       "id": "col_umz_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Auskunft über etwas geben",
       "meaningEn": "to give information about something",
       "exampleDe": "Die Hausverwaltung gibt Auskunft über die Betriebskosten.",
@@ -1636,7 +1588,7 @@
     },
     {
       "id": "col_umz_014",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Antrag stellen",
       "meaningEn": "to submit an application",
       "exampleDe": "Sie stellte einen Antrag auf Wohngeld.",
@@ -1652,7 +1604,7 @@
     },
     {
       "id": "col_umz_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Besichtigung vereinbaren",
       "meaningEn": "to arrange a viewing",
       "exampleDe": "Der Makler vereinbarte eine Besichtigung für Dienstag.",
@@ -1668,7 +1620,7 @@
     },
     {
       "id": "col_umz_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "den Eindruck gewinnen, dass …",
       "meaningEn": "to get the impression that …",
       "exampleDe": "Ich gewinne den Eindruck, dass die Wohnung kleiner ist als angegeben.",
@@ -1676,7 +1628,7 @@
     },
     {
       "id": "col_umz_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "unter Druck stehen",
       "meaningEn": "to be under pressure",
       "exampleDe": "Wegen der Frist steht sie zeitlich unter Druck.",
@@ -1700,7 +1652,7 @@
     },
     {
       "id": "col_umz_023",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "sich mit jemandem einigen",
       "meaningEn": "to reach an agreement with someone",
       "exampleDe": "Die Nachbarn einigten sich auf ruhige Stunden nach 22 Uhr.",
@@ -1716,7 +1668,7 @@
     },
     {
       "id": "col_umz_027",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf etwas achten",
       "meaningEn": "to pay attention to something",
       "exampleDe": "Beim Vertragsabschluss sollte man auf die Nebenkosten achten.",
@@ -1724,7 +1676,7 @@
     },
     {
       "id": "col_umz_029",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "sich an etwas gewöhnen",
       "meaningEn": "to get used to something",
       "exampleDe": "Sie gewöhnte sich schnell an das Stadtleben.",
@@ -1732,7 +1684,7 @@
     },
     {
       "id": "col_umz_030",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Antrag zurückziehen",
       "meaningEn": "to withdraw an application",
       "exampleDe": "Er zog den Antrag auf Umzugszuschuss zurück.",
@@ -1748,18 +1700,10 @@
     },
     {
       "id": "col_umz_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Anspruch auf etwas haben",
       "meaningEn": "to be entitled to something",
       "exampleDe": "Familien haben Anspruch auf staatliche Unterstützung.",
-      "register": "Goethe C1 / Alltag & Umzug"
-    },
-    {
-      "id": "col_umz_033",
-      "pillar": "NOMEN_VERB",
-      "expression": "etwas beantragen",
-      "meaningEn": "to apply for something",
-      "exampleDe": "Sie beantragte eine Meldebescheinigung.",
       "register": "Goethe C1 / Alltag & Umzug"
     },
     {
@@ -1780,7 +1724,7 @@
     },
     {
       "id": "col_umz_036",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Vor- und Nachteile abwägen",
       "meaningEn": "to weigh pros and cons",
       "exampleDe": "Beim Hauskauf mussten Vor- und Nachteile abgewogen werden.",
@@ -1812,7 +1756,7 @@
     },
     {
       "id": "col_umz_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Frage kommen",
       "meaningEn": "to be an option",
       "exampleDe": "Ein Eigenheim kommt derzeit nicht in Frage.",
@@ -1835,16 +1779,8 @@
       "register": "Goethe C1 / Alltag & Umzug"
     },
     {
-      "id": "col_umz_043",
-      "pillar": "NOMEN_VERB",
-      "expression": "etwas erledigen",
-      "meaningEn": "to get something done",
-      "exampleDe": "Die Ummeldung musste noch erledigt werden.",
-      "register": "Goethe C1 / Alltag & Umzug"
-    },
-    {
       "id": "col_umz_044",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "keinen Zweifel daran haben",
       "meaningEn": "to have no doubt",
       "exampleDe": "Es besteht kein Zweifel daran, dass der Vertrag gültig ist.",
@@ -1852,7 +1788,7 @@
     },
     {
       "id": "col_umz_045",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf etwas angewiesen sein",
       "meaningEn": "to depend on something",
       "exampleDe": "Ohne Auto sind wir auf den Nahverkehr angewiesen.",
@@ -1860,7 +1796,7 @@
     },
     {
       "id": "col_umz_046",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "etwas zur Folge haben",
       "meaningEn": "to have as a consequence",
       "exampleDe": "Der Jobwechsel hatte einen Ortswechsel zur Folge.",
@@ -1876,7 +1812,7 @@
     },
     {
       "id": "col_umz_048",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "sich um etwas bemühen",
       "meaningEn": "to make efforts to get something",
       "exampleDe": "Er bemühte sich um eine geförderte Mietwohnung.",
@@ -1892,7 +1828,7 @@
     },
     {
       "id": "col_umz_050",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Zusage erhalten",
       "meaningEn": "to receive confirmation",
       "exampleDe": "Wir erhielten eine Zusage für die neue Wohnung.",
@@ -1900,7 +1836,7 @@
     },
     {
       "id": "col_ges2_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Einfluss auf etwas nehmen",
       "meaningEn": "to influence something",
       "exampleDe": "Verbände nehmen Einfluss auf die Gesetzgebung.",
@@ -1916,7 +1852,7 @@
     },
     {
       "id": "col_ges2_014",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Kritik an etwas üben",
       "meaningEn": "to criticize something",
       "exampleDe": "Die Opposition übte scharfe Kritik am Entwurf.",
@@ -1932,7 +1868,7 @@
     },
     {
       "id": "col_ges2_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "etwas zur Sprache bringen",
       "meaningEn": "to bring something up",
       "exampleDe": "Sie brachte das Thema Mietdeckel zur Sprache.",
@@ -1940,7 +1876,7 @@
     },
     {
       "id": "col_ges2_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Rolle spielen",
       "meaningEn": "to play a role",
       "exampleDe": "Die Wahlbeteiligung spielt eine entscheidende Rolle.",
@@ -1948,7 +1884,7 @@
     },
     {
       "id": "col_ges2_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Beschluss fassen",
       "meaningEn": "to pass a resolution",
       "exampleDe": "Der Rat fasste einen Beschluss über die Abgaben.",
@@ -1956,7 +1892,7 @@
     },
     {
       "id": "col_ges2_021",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "sich für etwas einsetzen",
       "meaningEn": "to advocate for something",
       "exampleDe": "Sie setzt sich für mehr Chancengleichheit ein.",
@@ -1964,7 +1900,7 @@
     },
     {
       "id": "col_ges2_022",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Befragung durchführen",
       "meaningEn": "to conduct a survey",
       "exampleDe": "Das Institut führte eine repräsentative Befragung durch.",
@@ -1972,7 +1908,7 @@
     },
     {
       "id": "col_ges2_023",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf etwas reagieren",
       "meaningEn": "to react to something",
       "exampleDe": "Die Partei reagierte umgehend auf die Umfrageergebnisse.",
@@ -1980,7 +1916,7 @@
     },
     {
       "id": "col_ges2_025",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "im Auftrag von jemandem handeln",
       "meaningEn": "to act on behalf of someone",
       "exampleDe": "Die Kommission handelt im Auftrag der Mitgliedsstaaten.",
@@ -1988,7 +1924,7 @@
     },
     {
       "id": "col_ges2_026",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Konsens erzielen",
       "meaningEn": "to reach consensus",
       "exampleDe": "Nach langen Verhandlungen wurde ein Konsens erzielt.",
@@ -2004,7 +1940,7 @@
     },
     {
       "id": "col_ges2_028",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "etwas in Frage stellen",
       "meaningEn": "to question something",
       "exampleDe": "Die Ergebnisse stellten die alte Praxis in Frage.",
@@ -2012,23 +1948,15 @@
     },
     {
       "id": "col_ges2_029",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Zusammenhang stehen mit",
       "meaningEn": "to be related to",
       "exampleDe": "Armut steht oft in Zusammenhang mit Bildungschancen.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
-      "id": "col_ges2_031",
-      "pillar": "NOMEN_VERB",
-      "expression": "etwas beanstanden",
-      "meaningEn": "to object to something",
-      "exampleDe": "Der Rechnungshof beanstandete die Kostensteigerung.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
       "id": "col_ges2_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "ein Bewusstsein schaffen",
       "meaningEn": "to create awareness",
       "exampleDe": "Kampagnen schaffen ein Bewusstsein für Klimaschutz.",
@@ -2052,7 +1980,7 @@
     },
     {
       "id": "col_ges2_036",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "sich von etwas distanzieren",
       "meaningEn": "to distance oneself from something",
       "exampleDe": "Die Partei distanzierte sich von den Aussagen.",
@@ -2060,7 +1988,7 @@
     },
     {
       "id": "col_ges2_037",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Gange sein",
       "meaningEn": "to be underway",
       "exampleDe": "Die Untersuchung ist bereits in Gange.",
@@ -2068,7 +1996,7 @@
     },
     {
       "id": "col_ges2_038",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "etwas aufs Spiel setzen",
       "meaningEn": "to put something at risk",
       "exampleDe": "Damit setzt er seine Wiederwahl aufs Spiel.",
@@ -2084,7 +2012,7 @@
     },
     {
       "id": "col_ges2_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "an etwas mitwirken",
       "meaningEn": "to participate in something",
       "exampleDe": "Wissenschaftler wirken an dem Gutachten mit.",
@@ -2100,7 +2028,7 @@
     },
     {
       "id": "col_ges2_043",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "unter Beobachtung stehen",
       "meaningEn": "to be under observation",
       "exampleDe": "Die Behörde steht wegen der Vorfälle unter Beobachtung.",
@@ -2108,7 +2036,7 @@
     },
     {
       "id": "col_ges2_044",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Einigkeit erzielen",
       "meaningEn": "to reach agreement",
       "exampleDe": "Man erzielte Einigkeit über die nächste Wahlperiode.",
@@ -2132,7 +2060,7 @@
     },
     {
       "id": "col_ges2_047",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Zustimmung stoßen",
       "meaningEn": "to meet approval",
       "exampleDe": "Der Kompromiss stieß auf breite Zustimmung.",
@@ -2140,7 +2068,7 @@
     },
     {
       "id": "col_ges2_048",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "etwas an den Tag legen",
       "meaningEn": "to display something",
       "exampleDe": "Der Ausschuss legte großen Eifer an den Tag.",
@@ -2148,7 +2076,7 @@
     },
     {
       "id": "col_ges2_049",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Vergessenheit geraten",
       "meaningEn": "to be forgotten",
       "exampleDe": "Das Versprechen geriet schnell in Vergessenheit.",
@@ -2164,7 +2092,7 @@
     },
     {
       "id": "col_kul_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Aufmerksamkeit erregen",
       "meaningEn": "to attract attention",
       "exampleDe": "Der Debütroman erregte große Aufmerksamkeit.",
@@ -2196,7 +2124,7 @@
     },
     {
       "id": "col_kul_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Rezension verfassen",
       "meaningEn": "to write a review",
       "exampleDe": "Sie verfasste eine ausführliche Rezension zum Band.",
@@ -2212,7 +2140,7 @@
     },
     {
       "id": "col_kul_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Beitrag leisten zu",
       "meaningEn": "to contribute to",
       "exampleDe": "Das Festival leistet einen Beitrag zur Stadtkultur.",
@@ -2228,7 +2156,7 @@
     },
     {
       "id": "col_kul_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Mode kommen",
       "meaningEn": "to come into fashion",
       "exampleDe": "Vinyl ist wieder in Mode gekommen.",
@@ -2268,7 +2196,7 @@
     },
     {
       "id": "col_kul_026",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "großen Anklang finden",
       "meaningEn": "to meet with great approval",
       "exampleDe": "Die Reihe fand bei den Zuschauern großen Anklang.",
@@ -2284,7 +2212,7 @@
     },
     {
       "id": "col_kul_028",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Eindruck machen auf",
       "meaningEn": "to make an impression on",
       "exampleDe": "Der Roman machte auf mich einen bleibenden Eindruck.",
@@ -2316,7 +2244,7 @@
     },
     {
       "id": "col_kul_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Mittel bereitstellen",
       "meaningEn": "to provide funds",
       "exampleDe": "Die Stadt stellte Mittel für das Festival bereit.",
@@ -2324,7 +2252,7 @@
     },
     {
       "id": "col_kul_033",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Zusammenarbeit mit entstehen",
       "meaningEn": "to be created in cooperation with",
       "exampleDe": "Das Stück entstand in Zusammenarbeit mit Laienchören.",
@@ -2332,18 +2260,10 @@
     },
     {
       "id": "col_kul_034",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Preis erhalten",
       "meaningEn": "to receive a prize",
       "exampleDe": "Die Autorin erhielt den Förderpreis für Literatur.",
-      "register": "Goethe C1 / Kultur & Medien"
-    },
-    {
-      "id": "col_kul_036",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "etwas wiederbeleben",
-      "meaningEn": "to revive something",
-      "exampleDe": "Der Kulturverein belebte die alte Tradition wieder.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -2356,7 +2276,7 @@
     },
     {
       "id": "col_kul_038",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Wertschätzung erfahren",
       "meaningEn": "to experience appreciation",
       "exampleDe": "Junge Künstler erfahren dort besondere Wertschätzung.",
@@ -2364,7 +2284,7 @@
     },
     {
       "id": "col_kul_039",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in der Kritik stehen",
       "meaningEn": "to be under criticism",
       "exampleDe": "Der Sender steht wegen der Sendung in der Kritik.",
@@ -2372,7 +2292,7 @@
     },
     {
       "id": "col_kul_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Karriere beginnen",
       "meaningEn": "to begin a career",
       "exampleDe": "Sie begann ihre Karriere am Stadttheater.",
@@ -2380,7 +2300,7 @@
     },
     {
       "id": "col_kul_041",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf sich aufmerksam machen",
       "meaningEn": "to draw attention to oneself",
       "exampleDe": "Der Kurzfilm machte international auf sich aufmerksam.",
@@ -2388,7 +2308,7 @@
     },
     {
       "id": "col_kul_042",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "ein Thema aufgreifen",
       "meaningEn": "to pick up a topic",
       "exampleDe": "Mehrere Serien griffen das Thema Migration auf.",
@@ -2396,7 +2316,7 @@
     },
     {
       "id": "col_kul_043",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in den Mittelpunkt rücken",
       "meaningEn": "to move into the spotlight",
       "exampleDe": "Das Thema rückte in den Mittelpunkt des Festivals.",
@@ -2404,7 +2324,7 @@
     },
     {
       "id": "col_kul_044",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf großes Interesse stoßen",
       "meaningEn": "to arouse great interest",
       "exampleDe": "Die Lesung stieß auf großes Interesse.",
@@ -2420,7 +2340,7 @@
     },
     {
       "id": "col_kul_046",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Untersuchungen zufolge",
       "meaningEn": "according to studies",
       "exampleDe": "Untersuchungen zufolge nimmt die Leserate ab.",
@@ -2428,7 +2348,7 @@
     },
     {
       "id": "col_kul_048",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Konkurrenz stehen zu",
       "meaningEn": "to be in competition with",
       "exampleDe": "Streaming steht in Konkurrenz zum klassischen Kino.",
@@ -2436,7 +2356,7 @@
     },
     {
       "id": "col_kul_049",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Traditionen zurückgreifen",
       "meaningEn": "to draw on traditions",
       "exampleDe": "Der Regisseur griff auf alte Stilmittel zurück.",
@@ -2452,7 +2372,7 @@
     },
     {
       "id": "col_med_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Anwendung entwickeln",
       "meaningEn": "to develop an application",
       "exampleDe": "Das Team entwickelte eine Anwendung für den Support.",
@@ -2460,7 +2380,7 @@
     },
     {
       "id": "col_med_013",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf etwas zugreifen",
       "meaningEn": "to access something",
       "exampleDe": "Nutzer können jederzeit auf die Cloud zugreifen.",
@@ -2468,7 +2388,7 @@
     },
     {
       "id": "col_med_014",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Störung beheben",
       "meaningEn": "to fix a malfunction",
       "exampleDe": "Der Techniker behob die Störung innerhalb einer Stunde.",
@@ -2476,7 +2396,7 @@
     },
     {
       "id": "col_med_015",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Betrieb nehmen",
       "meaningEn": "to put into operation",
       "exampleDe": "Der neue Server wurde gestern in Betrieb genommen.",
@@ -2484,7 +2404,7 @@
     },
     {
       "id": "col_med_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Anforderungen erfüllen",
       "meaningEn": "to meet requirements",
       "exampleDe": "Die Software erfüllt alle Sicherheitsanforderungen.",
@@ -2500,7 +2420,7 @@
     },
     {
       "id": "col_med_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Aktualisierungen durchführen",
       "meaningEn": "to carry out updates",
       "exampleDe": "Das System führt Aktualisierungen automatisch durch.",
@@ -2516,7 +2436,7 @@
     },
     {
       "id": "col_med_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf dem neuesten Stand sein",
       "meaningEn": "to be up to date",
       "exampleDe": "Die Firmware ist auf dem neuesten Stand.",
@@ -2540,7 +2460,7 @@
     },
     {
       "id": "col_med_024",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "im Internet recherchieren",
       "meaningEn": "to research on the internet",
       "exampleDe": "Studierende recherchieren zunehmend im Internet.",
@@ -2556,7 +2476,7 @@
     },
     {
       "id": "col_med_026",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Probleme beheben",
       "meaningEn": "to solve problems",
       "exampleDe": "Das Update behebt bekannte Probleme mit der Batterie.",
@@ -2588,7 +2508,7 @@
     },
     {
       "id": "col_med_036",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Warnung aussprechen",
       "meaningEn": "to issue a warning",
       "exampleDe": "Die Behörde sprach eine Warnung vor Phishing-Mails aus.",
@@ -2596,7 +2516,7 @@
     },
     {
       "id": "col_med_037",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "im Umlauf sein",
       "meaningEn": "to be in circulation",
       "exampleDe": "Eine betrügerische E-Mail ist derzeit im Umlauf.",
@@ -2604,7 +2524,7 @@
     },
     {
       "id": "col_med_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "mit etwas zusammenhängen",
       "meaningEn": "to be connected with",
       "exampleDe": "Die Verzögerung hängt mit der Wartung zusammen.",
@@ -2612,7 +2532,7 @@
     },
     {
       "id": "col_med_041",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf den Markt kommen",
       "meaningEn": "to come onto the market",
       "exampleDe": "Das Modell kommt nächstes Jahr auf den Markt.",
@@ -2620,23 +2540,15 @@
     },
     {
       "id": "col_med_042",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Nachfrage bestehen",
       "meaningEn": "to exist as demand",
       "exampleDe": "Nach tragbaren Geräten besteht große Nachfrage.",
       "register": "Goethe C1 / Medien & Technik"
     },
     {
-      "id": "col_med_044",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "sich durchsetzen",
-      "meaningEn": "to prevail",
-      "exampleDe": "Der neue Standard setzte sich international durch.",
-      "register": "Goethe C1 / Medien & Technik"
-    },
-    {
       "id": "col_med_045",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Betrieb sein",
       "meaningEn": "to be in operation",
       "exampleDe": "Das Rechenzentrum ist seit 2022 in Betrieb.",
@@ -2644,7 +2556,7 @@
     },
     {
       "id": "col_med_046",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Schwachstelle beheben",
       "meaningEn": "to fix a vulnerability",
       "exampleDe": "Der Patch behebt eine kritische Schwachstelle.",
@@ -2660,7 +2572,7 @@
     },
     {
       "id": "col_med_048",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Kosten senken",
       "meaningEn": "to reduce costs",
       "exampleDe": "Automatisierung senkt die Betriebskosten erheblich.",
@@ -2676,7 +2588,7 @@
     },
     {
       "id": "col_med_050",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Schritt halten mit",
       "meaningEn": "to keep pace with",
       "exampleDe": "Schulen müssen mit der technischen Entwicklung Schritt halten.",
@@ -2691,14 +2603,6 @@
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
-      "id": "col_rec_012",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "einen Beschluss fassen",
-      "meaningEn": "to adopt a resolution",
-      "exampleDe": "Das Gericht fasste einen Beschluss über die Zulässigkeit.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
       "id": "col_rec_015",
       "pillar": "NOMEN_VERB",
       "expression": "Verantwortung tragen für",
@@ -2708,7 +2612,7 @@
     },
     {
       "id": "col_rec_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Strafe verhängen",
       "meaningEn": "to impose a penalty",
       "exampleDe": "Das Gericht verhängte eine Geldstrafe.",
@@ -2724,7 +2628,7 @@
     },
     {
       "id": "col_rec_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "ein Urteil fällen",
       "meaningEn": "to render a judgment",
       "exampleDe": "Das Gericht fällte ein einstimmiges Urteil.",
@@ -2732,18 +2636,10 @@
     },
     {
       "id": "col_rec_019",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Kraft bleiben",
       "meaningEn": "to remain in force",
       "exampleDe": "Die Vorschrift bleibt bis 2028 in Kraft.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
-      "id": "col_rec_020",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "etwas aufheben",
-      "meaningEn": "to overturn something",
-      "exampleDe": "In zweiter Instanz wurde das Urteil aufgehoben.",
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
@@ -2756,7 +2652,7 @@
     },
     {
       "id": "col_rec_022",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Nachweise erbringen",
       "meaningEn": "to provide evidence",
       "exampleDe": "Die Partei musste ihre Unschuld nachweisen.",
@@ -2771,16 +2667,8 @@
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
-      "id": "col_rec_024",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "etwas untersagen",
-      "meaningEn": "to prohibit something",
-      "exampleDe": "Die Versammlung wurde aus Sicherheitsgründen untersagt.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
       "id": "col_rec_025",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "im Amt sein",
       "meaningEn": "to hold office",
       "exampleDe": "Der Direktor ist seit fünf Jahren im Amt.",
@@ -2788,7 +2676,7 @@
     },
     {
       "id": "col_rec_026",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Auskunft erteilen",
       "meaningEn": "to provide information",
       "exampleDe": "Die Behörde erteilte schriftlich Auskunft.",
@@ -2796,7 +2684,7 @@
     },
     {
       "id": "col_rec_027",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Wiedereinsetzung antragen",
       "meaningEn": "to apply for reinstatement",
       "exampleDe": "Der Anwalt trug auf Wiedereinsetzung in den vorigen Stand an.",
@@ -2804,7 +2692,7 @@
     },
     {
       "id": "col_rec_028",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Gültigkeit besitzen",
       "meaningEn": "to possess validity",
       "exampleDe": "Nur die unterzeichnete Version besitzt Gültigkeit.",
@@ -2820,7 +2708,7 @@
     },
     {
       "id": "col_rec_030",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Vertraulichkeit gewährleisten",
       "meaningEn": "to guarantee confidentiality",
       "exampleDe": "Die Kanzlei gewährleistet Vertraulichkeit.",
@@ -2828,7 +2716,7 @@
     },
     {
       "id": "col_rec_031",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Kraft setzen",
       "meaningEn": "to bring into force",
       "exampleDe": "Die Verordnung wurde zum Monatsanfang in Kraft gesetzt.",
@@ -2836,7 +2724,7 @@
     },
     {
       "id": "col_rec_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Entscheidung aufrechterhalten",
       "meaningEn": "to uphold a decision",
       "exampleDe": "Das Obergericht hielt die Entscheidung aufrecht.",
@@ -2852,7 +2740,7 @@
     },
     {
       "id": "col_rec_034",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Zustimmung erteilen",
       "meaningEn": "to give consent",
       "exampleDe": "Die Eltern erteilten ihre Zustimmung zur Bearbeitung.",
@@ -2868,7 +2756,7 @@
     },
     {
       "id": "col_rec_036",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "zur Kenntnis nehmen",
       "meaningEn": "to take note of",
       "exampleDe": "Zur Kenntnis genommen wird der Eingang Ihrer Beschwerde.",
@@ -2884,7 +2772,7 @@
     },
     {
       "id": "col_rec_038",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Vergleich abschließen",
       "meaningEn": "to reach a settlement",
       "exampleDe": "Die Parteien schlossen einen gerichtlichen Vergleich ab.",
@@ -2900,7 +2788,7 @@
     },
     {
       "id": "col_rec_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "unter Vorbehalt zustimmen",
       "meaningEn": "to agree with reservations",
       "exampleDe": "Sie stimmte dem Vorschlag nur unter Vorbehalt zu.",
@@ -2924,7 +2812,7 @@
     },
     {
       "id": "col_rec_044",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Schweigepflicht bestehen",
       "meaningEn": "a duty of confidentiality exists",
       "exampleDe": "Für Ärzte besteht eine Schweigepflicht.",
@@ -2940,7 +2828,7 @@
     },
     {
       "id": "col_rec_046",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Sanktion verhängen",
       "meaningEn": "to impose a sanction",
       "exampleDe": "Die EU verhängte Sanktionen gegen das Land.",
@@ -2956,7 +2844,7 @@
     },
     {
       "id": "col_rec_048",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in der Schwebe halten",
       "meaningEn": "to keep in suspense",
       "exampleDe": "Die Verhandlung hielt alle Beteiligten in der Schwebe.",
@@ -2972,7 +2860,7 @@
     },
     {
       "id": "col_rec_050",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "keine Bedenken haben",
       "meaningEn": "to have no reservations",
       "exampleDe": "Die Kommission hat keine Bedenken gegen den Plan.",
@@ -2980,7 +2868,7 @@
     },
     {
       "id": "col_umw_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf erneuerbare Energien setzen",
       "meaningEn": "to rely on renewable energy",
       "exampleDe": "Der Kreis setzt voll auf erneuerbare Energien.",
@@ -3020,7 +2908,7 @@
     },
     {
       "id": "col_umw_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Wende einleiten",
       "meaningEn": "to initiate a turnaround",
       "exampleDe": "Die Energiewende muss konsequent eingeleitet werden.",
@@ -3036,7 +2924,7 @@
     },
     {
       "id": "col_umw_023",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf längere Sicht",
       "meaningEn": "in the long run",
       "exampleDe": "Auf längere Sicht sinken die Betriebskosten der Wärmepumpe.",
@@ -3052,7 +2940,7 @@
     },
     {
       "id": "col_umw_026",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Verkehr entlasten",
       "meaningEn": "to relieve traffic",
       "exampleDe": "Die Umgehungsstraße entlastet den Stadtkern.",
@@ -3060,7 +2948,7 @@
     },
     {
       "id": "col_umw_027",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in zweifacher Hinsicht",
       "meaningEn": "in two respects",
       "exampleDe": "Das Projekt lohnt sich in zweifacher Hinsicht.",
@@ -3068,7 +2956,7 @@
     },
     {
       "id": "col_umw_028",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Klimabilanz erstellen",
       "meaningEn": "to draw up a carbon balance",
       "exampleDe": "Der Betrieb erstellt jährlich eine Klimabilanz.",
@@ -3092,7 +2980,7 @@
     },
     {
       "id": "col_umw_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Aussicht stehen",
       "meaningEn": "to be in prospect",
       "exampleDe": "Für die Region stehen Fördermittel in Aussicht.",
@@ -3100,7 +2988,7 @@
     },
     {
       "id": "col_umw_033",
-      "pillar": "NOMEN_VERB",
+      "pillar": "ADJEKTIV_NOMEN",
       "expression": "eine abnehmende Tendenz",
       "meaningEn": "a declining tendency",
       "exampleDe": "Die Schadstoffbelastung zeigt eine abnehmende Tendenz.",
@@ -3124,7 +3012,7 @@
     },
     {
       "id": "col_umw_036",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Umweltbelastungen verursachen",
       "meaningEn": "to cause environmental impact",
       "exampleDe": "Der Betrieb verursachte erhebliche Umweltbelastungen.",
@@ -3132,7 +3020,7 @@
     },
     {
       "id": "col_umw_037",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf den Klimawandel reagieren",
       "meaningEn": "to respond to climate change",
       "exampleDe": "Die Landwirtschaft muss auf den Klimawandel reagieren.",
@@ -3140,7 +3028,7 @@
     },
     {
       "id": "col_umw_038",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Richtlinien verschärfen",
       "meaningEn": "to tighten guidelines",
       "exampleDe": "Die EU verschärft die Richtlinien für Abgase.",
@@ -3156,7 +3044,7 @@
     },
     {
       "id": "col_umw_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Welle auslösen",
       "meaningEn": "to trigger a wave",
       "exampleDe": "Der Bericht löste eine Welle der Entrüstung aus.",
@@ -3188,7 +3076,7 @@
     },
     {
       "id": "col_umw_044",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Abnahme verzeichnen",
       "meaningEn": "to record a decrease",
       "exampleDe": "Die Stadt verzeichnete eine Abnahme des Autoverkehrs.",
@@ -3212,7 +3100,7 @@
     },
     {
       "id": "col_umw_047",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Gefahr geraten",
       "meaningEn": "to fall into danger",
       "exampleDe": "Artenvielfalt gerät zunehmend in Gefahr.",
@@ -3220,8 +3108,8 @@
     },
     {
       "id": "col_umw_048",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "Vorbeugende Maßnahmen treffen",
+      "pillar": "NOMEN_VERB",
+      "expression": "vorbeugende Maßnahmen treffen",
       "meaningEn": "to take preventive measures",
       "exampleDe": "Die Gemeinde traf vorbeugende Maßnahmen gegen Hochwasser.",
       "register": "Goethe C1 / Umwelt & Verkehr"
@@ -3236,7 +3124,7 @@
     },
     {
       "id": "col_ges_052",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Symptome lindern",
       "meaningEn": "to alleviate symptoms",
       "exampleDe": "Das Medikament lindert die Symptome rasch.",
@@ -3244,7 +3132,7 @@
     },
     {
       "id": "col_ges_053",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Behandlung sein",
       "meaningEn": "to be under treatment",
       "exampleDe": "Sie ist seit Monaten in Behandlung.",
@@ -3260,7 +3148,7 @@
     },
     {
       "id": "col_ges_056",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "zur Genesung beitragen",
       "meaningEn": "to contribute to recovery",
       "exampleDe": "Ruhe trägt wesentlich zur Genesung bei.",
@@ -3284,7 +3172,7 @@
     },
     {
       "id": "col_ges_062",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Vorbeugung betreiben",
       "meaningEn": "to practise prevention",
       "exampleDe": "Mit Bewegung betreibt man wirksame Vorbeugung.",
@@ -3300,7 +3188,7 @@
     },
     {
       "id": "col_ges_066",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Vorkehrungen treffen",
       "meaningEn": "to make arrangements",
       "exampleDe": "Das Klinikum traf Vorkehrungen für den Notfall.",
@@ -3316,7 +3204,7 @@
     },
     {
       "id": "col_ges_068",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Abständen wiederholen",
       "meaningEn": "to repeat at intervals",
       "exampleDe": "Die Kontrolle wird in Abständen wiederholt.",
@@ -3324,7 +3212,7 @@
     },
     {
       "id": "col_ges_072",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Empfehlungen aussprechen",
       "meaningEn": "to issue recommendations",
       "exampleDe": "Die Kommission sprach Empfehlungen zur Impfung aus.",
@@ -3332,7 +3220,7 @@
     },
     {
       "id": "col_ges_073",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Risiken hinweisen",
       "meaningEn": "to point out risks",
       "exampleDe": "Der Beipackzettel weist auf mögliche Risiken hin.",
@@ -3364,7 +3252,7 @@
     },
     {
       "id": "col_ges_080",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Verdacht hegen",
       "meaningEn": "to have a suspicion",
       "exampleDe": "Der Arzt hegte den Verdacht einer Infektion.",
@@ -3380,7 +3268,7 @@
     },
     {
       "id": "col_ges_083",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Anspruch nehmen",
       "meaningEn": "to make use of",
       "exampleDe": "Viele Patienten nehmen Vorsorgeuntersuchungen in Anspruch.",
@@ -3388,7 +3276,7 @@
     },
     {
       "id": "col_ges_084",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Unterlagen vorlegen",
       "meaningEn": "to present documents",
       "exampleDe": "Für die Kostenerstattung müssen Unterlagen vorgelegt werden.",
@@ -3403,16 +3291,8 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_087",
-      "pillar": "NOMEN_VERB",
-      "expression": "sich erholen von",
-      "meaningEn": "to recover from",
-      "exampleDe": "Der Patient erholte sich rasch von der OP.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_088",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "im Bedarfsfall",
       "meaningEn": "if required",
       "exampleDe": "Im Bedarfsfall wird ein Spezialist hinzugezogen.",
@@ -3428,7 +3308,7 @@
     },
     {
       "id": "col_arb_052",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Stelle ausschreiben",
       "meaningEn": "to advertise a position",
       "exampleDe": "Die Firma schrieb eine Stelle für Projektmanagement aus.",
@@ -3436,7 +3316,7 @@
     },
     {
       "id": "col_arb_054",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Kosten einsparen",
       "meaningEn": "to save costs",
       "exampleDe": "Durch Homeoffice lassen sich Kosten einsparen.",
@@ -3452,7 +3332,7 @@
     },
     {
       "id": "col_arb_057",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Konflikt geraten mit",
       "meaningEn": "to come into conflict with",
       "exampleDe": "Die Abteilung geriet mit dem Controlling in Konflikt.",
@@ -3460,7 +3340,7 @@
     },
     {
       "id": "col_arb_058",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Maßnahmen beschließen",
       "meaningEn": "to decide on measures",
       "exampleDe": "Der Vorstand beschloss Maßnahmen zur Restrukturierung.",
@@ -3468,7 +3348,7 @@
     },
     {
       "id": "col_arb_060",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Anforderungen stellen an",
       "meaningEn": "to place demands on",
       "exampleDe": "Der Beruf stellt hohe Anforderungen an die Belastbarkeit.",
@@ -3476,7 +3356,7 @@
     },
     {
       "id": "col_arb_061",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Interessenausgleich achten",
       "meaningEn": "to seek balance of interests",
       "exampleDe": "Die Geschäftsführung achtete auf einen Interessenausgleich.",
@@ -3484,7 +3364,7 @@
     },
     {
       "id": "col_arb_062",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Kritik üben an",
       "meaningEn": "to criticize",
       "exampleDe": "Die Belegschaft übte Kritik an der neuen Schichtregel.",
@@ -3492,7 +3372,7 @@
     },
     {
       "id": "col_arb_067",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Bedürfnisse eingehen",
       "meaningEn": "to respond to needs",
       "exampleDe": "Flexible Zeiten gehen auf betriebliche Bedürfnisse ein.",
@@ -3500,7 +3380,7 @@
     },
     {
       "id": "col_arb_068",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "im Vorfeld abstimmen",
       "meaningEn": "to coordinate in advance",
       "exampleDe": "Die Termine wurden im Vorfeld abgestimmt.",
@@ -3516,7 +3396,7 @@
     },
     {
       "id": "col_arb_070",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Rücksprache führen",
       "meaningEn": "to hold a consultation",
       "exampleDe": "Zur Sache führte er eine Rücksprache mit dem Juristen.",
@@ -3556,7 +3436,7 @@
     },
     {
       "id": "col_arb_076",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in Verbindung bringen mit",
       "meaningEn": "to associate with",
       "exampleDe": "Man bringt das Feature mit höheren Kosten in Verbindung.",
@@ -3564,7 +3444,7 @@
     },
     {
       "id": "col_arb_077",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "zur Verfügung stellen",
       "meaningEn": "to provide",
       "exampleDe": "Die Firma stellt Fahrräder für den Arbeitsweg zur Verfügung.",
@@ -3588,7 +3468,7 @@
     },
     {
       "id": "col_arb_080",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Absatzwege erschließen",
       "meaningEn": "to open up sales channels",
       "exampleDe": "Der Hersteller erschloss neue Absatzwege in Osteuropa.",
@@ -3604,7 +3484,7 @@
     },
     {
       "id": "col_bild_052",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine These aufstellen",
       "meaningEn": "to put forward a thesis",
       "exampleDe": "Die Autorin stellte eine gewagte These auf.",
@@ -3612,7 +3492,7 @@
     },
     {
       "id": "col_bild_053",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Erkenntnissen aufbauen",
       "meaningEn": "to build on findings",
       "exampleDe": "Die Studie baut auf früheren Erkenntnissen auf.",
@@ -3620,7 +3500,7 @@
     },
     {
       "id": "col_bild_054",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Beiträge verfassen",
       "meaningEn": "to write articles",
       "exampleDe": "Für das Journal verfasste er mehrere Beiträge.",
@@ -3628,7 +3508,7 @@
     },
     {
       "id": "col_bild_055",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in der Forschung etabliert sein",
       "meaningEn": "to be established in research",
       "exampleDe": "Das Verfahren ist längst in der Forschung etabliert.",
@@ -3636,7 +3516,7 @@
     },
     {
       "id": "col_bild_056",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Ergebnisse auswerten",
       "meaningEn": "to evaluate results",
       "exampleDe": "Das Team wertete die Ergebnisse statistisch aus.",
@@ -3660,7 +3540,7 @@
     },
     {
       "id": "col_bild_061",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Zusammenhang bringen mit",
       "meaningEn": "to link to",
       "exampleDe": "Forscher bringen den Effekt mit Schlafmangel in Zusammenhang.",
@@ -3668,23 +3548,15 @@
     },
     {
       "id": "col_bild_062",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Stichprobe ziehen",
       "meaningEn": "to draw a sample",
       "exampleDe": "Für die Erhebung wurde eine Stichprobe von 500 gezogen.",
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
-      "id": "col_bild_063",
-      "pillar": "NOMEN_VERB",
-      "expression": "den Anforderungen genügen",
-      "meaningEn": "to meet the requirements",
-      "exampleDe": "Die Arbeit genügt den wissenschaftlichen Anforderungen.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
       "id": "col_bild_064",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Vertrautheit schaffen",
       "meaningEn": "to create familiarity",
       "exampleDe": "Wiederholungen schaffen Vertrautheit mit dem Stoff.",
@@ -3692,7 +3564,7 @@
     },
     {
       "id": "col_bild_066",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Beitrag zur Debatte leisten",
       "meaningEn": "to contribute to a debate",
       "exampleDe": "Der Essay leistet einen Beitrag zur Debatte um KI.",
@@ -3700,7 +3572,7 @@
     },
     {
       "id": "col_bild_068",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Schwächen hinweisen",
       "meaningEn": "to point out weaknesses",
       "exampleDe": "Die Gutachter wiesen auf methodische Schwächen hin.",
@@ -3724,7 +3596,7 @@
     },
     {
       "id": "col_bild_072",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "im Auftrag durchführen",
       "meaningEn": "to carry out on commission",
       "exampleDe": "Die Evaluation wurde im Auftrag des Ministeriums durchgeführt.",
@@ -3740,7 +3612,7 @@
     },
     {
       "id": "col_bild_075",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Gebrauch sein",
       "meaningEn": "to be in use",
       "exampleDe": "Das Klassifikationssystem ist noch in Gebrauch.",
@@ -3748,7 +3620,7 @@
     },
     {
       "id": "col_bild_076",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Vorbehalte äußern",
       "meaningEn": "to voice reservations",
       "exampleDe": "Die Kommission äußerte Vorbehalte gegen die Methode.",
@@ -3756,7 +3628,7 @@
     },
     {
       "id": "col_bild_078",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Forschung betreiben",
       "meaningEn": "to conduct research",
       "exampleDe": "Am Institut wird Grundlagenforschung betrieben.",
@@ -3780,7 +3652,7 @@
     },
     {
       "id": "col_mig_002",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Aufenthaltstitel erhalten",
       "meaningEn": "to receive a residence permit",
       "exampleDe": "Nach dem Nachweis erhielt sie den Aufenthaltstitel.",
@@ -3788,7 +3660,7 @@
     },
     {
       "id": "col_mig_003",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Kontakt treten mit",
       "meaningEn": "to come into contact with",
       "exampleDe": "Neuzugewanderte treten mit Beratungsstellen in Kontakt.",
@@ -3796,7 +3668,7 @@
     },
     {
       "id": "col_mig_004",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Integrationskurse besuchen",
       "meaningEn": "to attend integration courses",
       "exampleDe": "Viele Neuankömmlinge besuchen Integrationskurse.",
@@ -3804,7 +3676,7 @@
     },
     {
       "id": "col_mig_005",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Barrieren stoßen",
       "meaningEn": "to encounter barriers",
       "exampleDe": "Bei der Anerkennung stieß er auf bürokratische Barrieren.",
@@ -3812,7 +3684,7 @@
     },
     {
       "id": "col_mig_006",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "einen Beitrag zur Gesellschaft leisten",
       "meaningEn": "to contribute to society",
       "exampleDe": "Migrantinnen leisten einen erheblichen Beitrag zur Gesellschaft.",
@@ -3828,7 +3700,7 @@
     },
     {
       "id": "col_mig_008",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Vorurteile abbauen",
       "meaningEn": "to reduce prejudices",
       "exampleDe": "Gemeinsame Projekte bauen Vorurteile ab.",
@@ -3836,7 +3708,7 @@
     },
     {
       "id": "col_mig_009",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Kontakt bleiben mit",
       "meaningEn": "to stay in touch with",
       "exampleDe": "Die Familie blieb in Kontakt mit der Heimat.",
@@ -3844,7 +3716,7 @@
     },
     {
       "id": "col_mig_010",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Unterstützung erfahren",
       "meaningEn": "to receive support",
       "exampleDe": "Neuzugewanderte erfahren im Verein Unterstützung.",
@@ -3860,7 +3732,7 @@
     },
     {
       "id": "col_mig_012",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Anpassungen vornehmen",
       "meaningEn": "to make adjustments",
       "exampleDe": "Die Behörde nahm Anpassungen bei den Fristen vor.",
@@ -3876,7 +3748,7 @@
     },
     {
       "id": "col_mig_016",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "eine Aufenthaltserlaubnis beantragen",
       "meaningEn": "to apply for a residence permit",
       "exampleDe": "Sie beantragte die Aufenthaltserlaubnis nach dem Studium.",
@@ -3884,7 +3756,7 @@
     },
     {
       "id": "col_mig_018",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Zugang zu etwas erhalten",
       "meaningEn": "to gain access to something",
       "exampleDe": "Erst nach drei Monaten erhielt sie Zugang zu Sprachkursen.",
@@ -3900,7 +3772,7 @@
     },
     {
       "id": "col_mig_020",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "NOMEN_VERB",
       "expression": "Aufzeichnungen führen",
       "meaningEn": "to keep records",
       "exampleDe": "Der Kursanbieter führt Aufzeichnungen über die Teilnahme.",
@@ -3924,7 +3796,7 @@
     },
     {
       "id": "col_mig_024",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Ausgleich achten",
       "meaningEn": "to seek balance",
       "exampleDe": "Die Kommune achtet auf sozialen Ausgleich.",
@@ -3940,7 +3812,7 @@
     },
     {
       "id": "col_mig_030",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Hürden nehmen",
       "meaningEn": "to remove hurdles",
       "exampleDe": "Digitale Formulare nehmen Hürden bei der Antragstellung.",
@@ -3948,7 +3820,7 @@
     },
     {
       "id": "col_mig_032",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "auf Verständnis stoßen",
       "meaningEn": "to find understanding",
       "exampleDe": "Der Vorschlag stieß auf breites Verständnis.",
@@ -3964,7 +3836,7 @@
     },
     {
       "id": "col_mig_034",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Interessen vertreten",
       "meaningEn": "to represent interests",
       "exampleDe": "Der Migrantenrat vertritt Interessen der Neubürger.",
@@ -3980,7 +3852,7 @@
     },
     {
       "id": "col_mig_038",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Voraussetzungen erfüllen",
       "meaningEn": "to meet conditions",
       "exampleDe": "Für das Bleiben müssen Voraussetzungen erfüllt sein.",
@@ -3996,7 +3868,7 @@
     },
     {
       "id": "col_mig_040",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "in den Arbeitsmarkt einmünden",
       "meaningEn": "to enter the labour market",
       "exampleDe": "Viele Absolventen münden direkt in den Arbeitsmarkt ein.",
@@ -4020,44 +3892,11 @@
       "trapWarning": "nicht: eine These beweisen (Beweis ist stärker als Begründung)"
     },
     {
-      "id": "col_bild_081",
-      "pillar": "NOMEN_VERB",
-      "expression": "Erkenntnisse gewinnen",
-      "meaningEn": "to gain insights",
-      "exampleDe": "Aus der Langzeitstudie lassen sich neue Erkenntnisse über Lernverhalten gewinnen.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
-      "id": "col_bild_082",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Hypothese prüfen",
-      "meaningEn": "to test a hypothesis",
-      "exampleDe": "Die Studie wurde entworfen, um die Hypothese empirisch zu prüfen.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
-      "id": "col_bild_083",
-      "pillar": "NOMEN_VERB",
-      "expression": "Kritik üben",
-      "meaningEn": "to voice criticism",
-      "exampleDe": "Der Rezensent übte scharfe Kritik an der Methodik der Untersuchung.",
-      "register": "Goethe C1 / Bildung & Wissenschaft",
-      "trapWarning": "nicht: Kritik machen"
-    },
-    {
       "id": "col_bild_084",
       "pillar": "NOMEN_VERB",
       "expression": "eine Forschungslücke schließen",
       "meaningEn": "to close a research gap",
       "exampleDe": "Mit dieser Arbeit wird eine zentrale Forschungslücke der Migrationsforschung geschlossen.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
-      "id": "col_bild_085",
-      "pillar": "NOMEN_VERB",
-      "expression": "Einblick gewähren",
-      "meaningEn": "to grant an insight",
-      "exampleDe": "Der Projektbericht gewährt Einblick in die praktische Umsetzung.",
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
@@ -4118,14 +3957,6 @@
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
-      "id": "col_bild_093",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "vertiefte Kenntnisse",
-      "meaningEn": "in-depth knowledge",
-      "exampleDe": "Der Kurs vermittelt vertiefte Kenntnisse der Fachsprache.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
       "id": "col_bild_094",
       "pillar": "ADJEKTIV_NOMEN",
       "expression": "ein weites Feld",
@@ -4134,16 +3965,8 @@
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
-      "id": "col_bild_095",
-      "pillar": "VERB_ADVERB",
-      "expression": "nachdrücklich darauf hinweisen",
-      "meaningEn": "to point out emphatically",
-      "exampleDe": "Die Autoren weisen nachdrücklich auf die Grenzen ihrer Studie hin.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
       "id": "col_bild_096",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "kritisch Stellung nehmen",
       "meaningEn": "to take a critical stance",
       "exampleDe": "Der Fachbeirat nahm kritisch Stellung zum neuen Curricula-Entwurf.",
@@ -4155,14 +3978,6 @@
       "expression": "maßgeblich beteiligt sein",
       "meaningEn": "to be substantially involved",
       "exampleDe": "Zwei Institute waren maßgeblich an der Erhebung beteiligt.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
-      "id": "col_bild_098",
-      "pillar": "NOMEN_VERB",
-      "expression": "den Vorsitz führen",
-      "meaningEn": "to chair a meeting/body",
-      "exampleDe": "Professorin Haas führte den Vorsitz der Prüfungskommission.",
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
@@ -4214,36 +4029,11 @@
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
-      "id": "col_arb_081",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Vereinbarung treffen",
-      "meaningEn": "to reach an agreement",
-      "exampleDe": "Beide Seiten trafen eine schriftliche Vereinbarung über die Gleitzeit.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft"
-    },
-    {
-      "id": "col_arb_082",
-      "pillar": "NOMEN_VERB",
-      "expression": "Verantwortung übernehmen",
-      "meaningEn": "to take on responsibility",
-      "exampleDe": "Führungskräfte müssen Verantwortung für ihr Team übernehmen.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft",
-      "trapWarning": "nicht: Verantwortung nehmen"
-    },
-    {
       "id": "col_arb_083",
       "pillar": "NOMEN_VERB",
       "expression": "Verluste ausweisen",
       "meaningEn": "to report losses",
       "exampleDe": "Im zweiten Quartal wies der Konzern erneut Verluste aus.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft"
-    },
-    {
-      "id": "col_arb_084",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Vertrag kündigen",
-      "meaningEn": "to terminate a contract",
-      "exampleDe": "Der Lieferant kündigte den Vertrag zum Jahresende ordentlich.",
       "register": "Goethe C1 / Arbeit & Wirtschaft"
     },
     {
@@ -4305,7 +4095,7 @@
     },
     {
       "id": "col_arb_092",
-      "pillar": "ADJEKTIV_NOMEN",
+      "pillar": "VERB_ADVERB",
       "expression": "ausschlaggebend für etwas",
       "meaningEn": "decisive for something",
       "exampleDe": "Die Referenzprojekte waren ausschlaggebend für die Auftragsvergabe.",
@@ -4370,7 +4160,7 @@
     },
     {
       "id": "col_arb_100",
-      "pillar": "VERB_ADVERB",
+      "pillar": "NOMEN_VERB",
       "expression": "Kosten deutlich senken",
       "meaningEn": "to reduce costs significantly",
       "exampleDe": "Durch Automatisierung ließen sich die Stückkosten deutlich senken.",
@@ -4425,15 +4215,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_090",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Diagnose stellen",
-      "meaningEn": "to make a diagnosis",
-      "exampleDe": "Erst nach der Biopsie konnte eine sichere Diagnose gestellt werden.",
-      "register": "Goethe C1 / Gesundheit & Medizin",
-      "trapWarning": "nicht: eine Diagnose machen"
-    },
-    {
       "id": "col_ges_091",
       "pillar": "NOMEN_VERB",
       "expression": "Vorsorge leisten",
@@ -4450,14 +4231,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_093",
-      "pillar": "NOMEN_VERB",
-      "expression": "Impfschutz aufbauen",
-      "meaningEn": "to build up vaccination protection",
-      "exampleDe": "Nach der Grundimmunisierung ist ein vollständiger Impfschutz aufgebaut.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_094",
       "pillar": "NOMEN_VERB",
       "expression": "eine Therapie ausschöpfen",
@@ -4471,14 +4244,6 @@
       "expression": "eine gründliche Untersuchung",
       "meaningEn": "a thorough examination",
       "exampleDe": "Nach einer gründlichen Untersuchung war der Verdacht ausgeräumt.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
-      "id": "col_ges_096",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "chronische Beschwerden",
-      "meaningEn": "chronic complaints",
-      "exampleDe": "Chronische Beschwerden erfordern ein langfristiges Therapiekonzept.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -4514,27 +4279,11 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_101",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Termin wahrnehmen",
-      "meaningEn": "to keep an appointment",
-      "exampleDe": "Rund 8 % der Patienten nehmen ihren Termin nicht wahr.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_102",
       "pillar": "NOMEN_VERB",
       "expression": "Gesundheitsschäden verursachen",
       "meaningEn": "to cause damage to health",
       "exampleDe": "Lärmbelastung kann bleibende Gesundheitsschäden verursachen.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
-      "id": "col_ges_103",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "spürbare Besserung",
-      "meaningEn": "noticeable improvement",
-      "exampleDe": "Nach zwei Wochen zeigte sich eine spürbare Besserung.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -4567,14 +4316,6 @@
       "expression": "Krankheitssymptome lindern",
       "meaningEn": "to relieve symptoms of illness",
       "exampleDe": "Die Pflanze kann Krankheitssymptome lindern, nicht heilen.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
-      "id": "col_ges_108",
-      "pillar": "NOMEN_VERB",
-      "expression": "Beratung in Anspruch nehmen",
-      "meaningEn": "to make use of counselling",
-      "exampleDe": "Schwangere sollten die kostenlose Hebammenberatung in Anspruch nehmen.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -4618,31 +4359,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_rec_051",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Strafe verhängen",
-      "meaningEn": "to impose a penalty",
-      "exampleDe": "Das Gericht verhängte eine Geldstrafe von 90 Tagessätzen.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
-      "id": "col_rec_052",
-      "pillar": "NOMEN_VERB",
-      "expression": "Anzeige erstatten",
-      "meaningEn": "to file a criminal complaint",
-      "exampleDe": "Der Geschädigte erstattete Anzeige gegen Unbekannt.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
-      "id": "col_rec_053",
-      "pillar": "NOMEN_VERB",
-      "expression": "Einspruch erheben",
-      "meaningEn": "to lodge an objection",
-      "exampleDe": "Gegen den Bescheid kann binnen eines Monats Einspruch erhoben werden.",
-      "register": "Goethe C1 / Recht & Verwaltung",
-      "trapWarning": "nicht: Einspruch machen"
-    },
-    {
       "id": "col_rec_054",
       "pillar": "NOMEN_VERB",
       "expression": "eine Urkunde fälschen",
@@ -4651,27 +4367,11 @@
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
-      "id": "col_rec_055",
-      "pillar": "NOMEN_VERB",
-      "expression": "Rechtsmittel einlegen",
-      "meaningEn": "to file an appeal",
-      "exampleDe": "Die Verteidigung kündigte an, Rechtsmittel einzulegen.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
       "id": "col_rec_056",
       "pillar": "NOMEN_VERB",
       "expression": "einen Bescheid zustellen",
       "meaningEn": "to serve an official notice",
       "exampleDe": "Der Bescheid gilt drei Tage nach Zustellung als bekannt gegeben.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
-      "id": "col_rec_057",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "ein rechtskräftiges Urteil",
-      "meaningEn": "a final, legally binding judgment",
-      "exampleDe": "Das rechtskräftige Urteil wurde im Januar verkündet.",
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
@@ -4729,14 +4429,6 @@
       "expression": "Nachweise vorlegen",
       "meaningEn": "to submit supporting documents",
       "exampleDe": "Zur Verlängerung sind aktuelle Nachweise vorzulegen.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
-      "id": "col_rec_065",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "erhebliche Zweifel",
-      "meaningEn": "serious doubts",
-      "exampleDe": "An der Glaubwürdigkeit des Zeugen bestehen erhebliche Zweifel.",
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
@@ -4820,14 +4512,6 @@
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
-      "id": "col_kul_050",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Aufführung besuchen",
-      "meaningEn": "to attend a performance",
-      "exampleDe": "Die Uraufführung wurde von 2.000 Gästen besucht.",
-      "register": "Goethe C1 / Kultur & Medien"
-    },
-    {
       "id": "col_kul_051",
       "pillar": "NOMEN_VERB",
       "expression": "Kritik spalten",
@@ -4844,14 +4528,6 @@
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
-      "id": "col_kul_053",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Preis verleihen",
-      "meaningEn": "to award a prize",
-      "exampleDe": "Die Jury verleiht den Preis alle zwei Jahre.",
-      "register": "Goethe C1 / Kultur & Medien"
-    },
-    {
       "id": "col_kul_054",
       "pillar": "NOMEN_VERB",
       "expression": "Traditionen pflegen",
@@ -4861,7 +4537,7 @@
     },
     {
       "id": "col_kul_055",
-      "pillar": "NOMEN_VERB",
+      "pillar": "VERB_ADVERB",
       "expression": "in Zugzwang geraten",
       "meaningEn": "to come under pressure to act",
       "exampleDe": "Durch den Skandal geriet die Intendanz in Zugzwang.",
@@ -4963,14 +4639,6 @@
       "expression": "hochkarätig besetzt sein",
       "meaningEn": "to have a star-studded cast",
       "exampleDe": "Die Inszenierung ist hochkarätig besetzt.",
-      "register": "Goethe C1 / Kultur & Medien"
-    },
-    {
-      "id": "col_kul_068",
-      "pillar": "NOMEN_VERB",
-      "expression": "Begeisterung auslösen",
-      "meaningEn": "to spark enthusiasm",
-      "exampleDe": "Die Restaurierung löste bei Fachleuten Begeisterung aus.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -5103,14 +4771,6 @@
       "register": "Goethe C1 / Alltag & Umzug"
     },
     {
-      "id": "col_umz_061",
-      "pillar": "NOMEN_VERB",
-      "expression": "Besichtigung vereinbaren",
-      "meaningEn": "to arrange a viewing",
-      "exampleDe": "Über das Portal lassen sich Besichtigungen vereinbaren.",
-      "register": "Goethe C1 / Alltag & Umzug"
-    },
-    {
       "id": "col_umz_062",
       "pillar": "NOMEN_VERB",
       "expression": "eine Auskunft einholen",
@@ -5231,27 +4891,11 @@
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
-      "id": "col_umw_051",
-      "pillar": "NOMEN_VERB",
-      "expression": "Ressourcen schonen",
-      "meaningEn": "to conserve resources",
-      "exampleDe": "Kreislaufwirtschaft hilft, Ressourcen zu schonen.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
       "id": "col_umw_052",
       "pillar": "NOMEN_VERB",
       "expression": "einen Beitrag leisten zum Klimaschutz",
       "meaningEn": "to contribute to climate protection",
       "exampleDe": "Jeder Betrieb kann einen Beitrag zum Klimaschutz leisten.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
-      "id": "col_umw_053",
-      "pillar": "NOMEN_VERB",
-      "expression": "Verkehr vermeiden",
-      "meaningEn": "to avoid traffic/travel",
-      "exampleDe": "Homeoffice hilft, Pendelverkehr zu vermeiden.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -5276,14 +4920,6 @@
       "expression": "erhebliche Umweltschäden",
       "meaningEn": "considerable environmental damage",
       "exampleDe": "Der Unfall richtete erhebliche Umweltschäden im Fluss an.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
-      "id": "col_umw_057",
-      "pillar": "ADJEKTIV_NOMEN",
-      "expression": "erneuerbare Energien",
-      "meaningEn": "renewable energies",
-      "exampleDe": "Bis 2030 sollen erneuerbare Energien 80 % des Stroms liefern.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -5415,22 +5051,6 @@
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
-      "id": "col_umw_074",
-      "pillar": "NOMEN_VERB",
-      "expression": "Maßnahmen ergreifen",
-      "meaningEn": "to take measures",
-      "exampleDe": "Die EU ergreift härtere Maßnahmen gegen Plastikmüll.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
-      "id": "col_ges2_068",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Entscheidung treffen",
-      "meaningEn": "to make a decision",
-      "exampleDe": "Das Parlament trifft eine Grundsatzentscheidung über die Reform.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
       "id": "col_ges2_069",
       "pillar": "NOMEN_VERB",
       "expression": "Protest anmelden",
@@ -5468,14 +5088,6 @@
       "expression": "Druck ausüben",
       "meaningEn": "to exert pressure",
       "exampleDe": "Lobbyverbände übten Druck auf die Ministerien aus.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
-      "id": "col_ges2_074",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Debatte führen",
-      "meaningEn": "to conduct a debate",
-      "exampleDe": "Im Bundestag wird über die Wehrpflicht debattiert.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
@@ -5544,14 +5156,6 @@
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
-      "id": "col_ges2_083",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Beitrag leisten",
-      "meaningEn": "to make a contribution",
-      "exampleDe": "Zivilgesellschaft leistet einen wichtigen Beitrag zur Integration.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
       "id": "col_ges2_084",
       "pillar": "ADJEKTIV_NOMEN",
       "expression": "tiefgreifende Reform",
@@ -5581,22 +5185,6 @@
       "expression": "loyal sein",
       "meaningEn": "to be loyal",
       "exampleDe": "Gegenüber Koalitionsbeschlüssen erwies sich die Fraktion als loyal.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
-      "id": "col_ges2_088",
-      "pillar": "NOMEN_VERB",
-      "expression": "Widerstand leisten",
-      "meaningEn": "to offer resistance",
-      "exampleDe": "Den Plänen leisteten die Kommunen erbitterten Widerstand.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
-      "id": "col_ges2_089",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Abstimmung verlieren",
-      "meaningEn": "to lose a vote",
-      "exampleDe": "Die Regierung verlor die Abstimmung knapp.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
@@ -5648,27 +5236,11 @@
       "register": "Goethe C1 / Medien & Technik"
     },
     {
-      "id": "col_med_054",
-      "pillar": "NOMEN_VERB",
-      "expression": "Nachrichten verbreiten",
-      "meaningEn": "to spread news",
-      "exampleDe": "Über soziale Medien verbreiten sich Nachrichten in Sekunden.",
-      "register": "Goethe C1 / Medien & Technik"
-    },
-    {
       "id": "col_med_055",
       "pillar": "NOMEN_VERB",
       "expression": "eine Plattform nutzen",
       "meaningEn": "to use a platform",
       "exampleDe": "Rund 30 Millionen Deutsche nutzen die Plattform täglich.",
-      "register": "Goethe C1 / Medien & Technik"
-    },
-    {
-      "id": "col_med_056",
-      "pillar": "NOMEN_VERB",
-      "expression": "Datenschutz gewährleisten",
-      "meaningEn": "to ensure data protection",
-      "exampleDe": "Der Anbieter muss Datenschutz technisch gewährleisten.",
       "register": "Goethe C1 / Medien & Technik"
     },
     {
@@ -5841,35 +5413,11 @@
       "register": "Goethe C1 / Migration & Integration"
     },
     {
-      "id": "col_mig_044",
-      "pillar": "NOMEN_VERB",
-      "expression": "Anerkennung beantragen",
-      "meaningEn": "to apply for recognition",
-      "exampleDe": "Ausländische Abschlüsse müssen Anerkennung beantragen.",
-      "register": "Goethe C1 / Migration & Integration"
-    },
-    {
       "id": "col_mig_045",
       "pillar": "NOMEN_VERB",
       "expression": "Kontakt knüpfen",
       "meaningEn": "to make contacts",
       "exampleDe": "Über Vereine lässt sich leicht Kontakt knüpfen.",
-      "register": "Goethe C1 / Migration & Integration"
-    },
-    {
-      "id": "col_mig_046",
-      "pillar": "NOMEN_VERB",
-      "expression": "Vorurteile abbauen",
-      "meaningEn": "to reduce prejudices",
-      "exampleDe": "Gemeinsame Projekte helfen, Vorurteile abzubauen.",
-      "register": "Goethe C1 / Migration & Integration"
-    },
-    {
-      "id": "col_mig_047",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Prüfung ablegen",
-      "meaningEn": "to take an exam",
-      "exampleDe": "Im Juni legt sie die B2-Prüfung ab.",
       "register": "Goethe C1 / Migration & Integration"
     },
     {
@@ -5962,23 +5510,6 @@
       "register": "Goethe C1 / Migration & Integration"
     },
     {
-      "id": "col_mig_059",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Prüfung ablegen",
-      "meaningEn": "to sit an exam",
-      "exampleDe": "Im Herbst legt er zwei Prüfungen ab.",
-      "register": "Goethe C1 / Migration & Integration",
-      "trapWarning": "Singular: eine Prüfung ablegen; Plural: Prüfungen ablegen"
-    },
-    {
-      "id": "col_mig_060",
-      "pillar": "NOMEN_VERB",
-      "expression": "Verständnis zeigen",
-      "meaningEn": "to show understanding",
-      "exampleDe": "Die Lehrkraft zeigte Verständnis für die Situation.",
-      "register": "Goethe C1 / Migration & Integration"
-    },
-    {
       "id": "col_mig_061",
       "pillar": "ADJEKTIV_NOMEN",
       "expression": "wirtschaftliche Unabhängigkeit",
@@ -6011,14 +5542,6 @@
       "register": "Goethe C1 / Migration & Integration"
     },
     {
-      "id": "col_mig_065",
-      "pillar": "NOMEN_VERB",
-      "expression": "Verantwortung übernehmen",
-      "meaningEn": "to take on responsibility",
-      "exampleDe": "Auch Zugewanderte übernehmen Verantwortung in Kommunen.",
-      "register": "Goethe C1 / Migration & Integration"
-    },
-    {
       "id": "col_mig_066",
       "pillar": "ADJEKTIV_NOMEN",
       "expression": "lebendige Nachbarschaft",
@@ -6026,5 +5549,6 @@
       "exampleDe": "Der Stadtteil profitiert von einer lebendigen Nachbarschaft.",
       "register": "Goethe C1 / Migration & Integration"
     }
-  ]
+  ],
+  "cleanup": "4 Dec 2026, Instinct: type tags corrected by rule, leading articles lowercased, duplicates and weak bare-pronoun entries dropped; German naturalness still pending human review"
 }
