@@ -396,7 +396,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         IconAction("flashcards_hint", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
-                        Box(Modifier.weight(1f).padding(horizontal = 16.dp)) { com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", accent = com.example.ui.ds.HubAccent.Wortschatz) }
+                        Box(Modifier.weight(1f).padding(horizontal = 16.dp)) { com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", Modifier.height(52.dp), accent = com.example.ui.ds.HubAccent.Wortschatz) }
                         IconAction("flashcards_reveal", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
                     }
                 } else {
