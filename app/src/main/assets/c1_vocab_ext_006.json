@@ -1,6 +1,6 @@
 {
- "provenance": "Headwords selected from FrequencyWords German (hermitdave/FrequencyWords, OpenSubtitles-derived, content CC BY-SA 4.0, verified on repo page) ranks 10900-11900, cross-checked against Wiktionary German edition via kaikki.org (CC BY-SA 4.0 per Wikimedia Terms of Use, verified). Glosses curated by hand from Wiktionary translations. Example sentences are self-authored (machine-written), not copied from any source. Credit: Wiktionary contributors, FrequencyWords (Hermit Dave).",
- "review": "pending human German review",
+ "provenance": "Headwords selected from FrequencyWords German (hermitdave/FrequencyWords, OpenSubtitles-derived, content CC BY-SA 4.0, verified on repo page) ranks 10900-11900, cross-checked against Wiktionary German edition via kaikki.org (CC BY-SA 4.0 per Wikimedia Terms of Use, verified). Glosses curated by hand from Wiktionary translations. Example sentences are human-written, taken verbatim from Tatoeba (CC BY 2.0 FR / CC0 1.0, sentence id and author per card) or from unreferenced de.wiktionary examples (CC BY-SA 4.0), auto-selected by script, not reviewed. Credit: Wiktionary contributors, FrequencyWords (Hermit Dave).",
+ "review": "headwords/glosses/register: pending human German review; example sentences: auto-selected, not reviewed",
  "licenceStatus": "verified",
  "vocabCards": [
   {
@@ -10,10 +10,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "confident; optimistic",
-   "exampleDe": "Ich bin zuversichtlich, dass wir die Frist schaffen.",
+   "exampleDe": "Logik ist die Kunst, zuversichtlich in die Irre zu gehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10927756",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10927756",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_002",
@@ -22,10 +27,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to get drunk",
-   "exampleDe": "Er wollte sich nicht betrinken.",
+   "exampleDe": "Heute habe ich Lust, mich zu betrinken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12459667",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12459667",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_003",
@@ -34,10 +44,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wohnen",
    "meaningEn": "floor",
-   "exampleDe": "Der Fußboden ist aus Eichenholz.",
+   "exampleDe": "Sonnenlicht fiel durch die Fensterscheiben auf den Fußboden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10039767",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10039767",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_004",
@@ -46,10 +61,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Umwelt",
    "meaningEn": "to harvest",
-   "exampleDe": "Im Herbst können wir die Äpfel ernten.",
+   "exampleDe": "Wer hoffnungsvoll ausstreut, in Liebe pflegt, wird dankbar ernten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10006533",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10006533",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_005",
@@ -58,10 +78,15 @@
    "grammarTag": "Adverb",
    "register": "formell / Alltag",
    "meaningEn": "capable; able to",
-   "exampleDe": "Er war nicht imstande, die Wahrheit zu sagen.",
+   "exampleDe": "Bist du imstande, ihre Frage zu beantworten?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10472832",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10472832",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_006",
@@ -70,10 +95,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesellschaft",
    "meaningEn": "obsession",
-   "exampleDe": "Seine Besessenheit von Zahlen ist bekannt.",
+   "exampleDe": "Ich verstehe seine Besessenheit für Fußball nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10178005",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10178005",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_007",
@@ -82,10 +112,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesellschaft",
    "meaningEn": "club; association",
-   "exampleDe": "Sie ist Mitglied in einem Verein für Naturschutz.",
+   "exampleDe": "Die Fans hoffen alle, dass der Verein den Trainer wechselt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10101958",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10101958",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_008",
@@ -94,10 +129,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Kultur",
    "meaningEn": "metaphor",
-   "exampleDe": "Die Metapher des Hauses zieht sich durch das Gedicht.",
+   "exampleDe": "Das kann als Metapher verstanden werden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13814511",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13814511",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_009",
@@ -106,10 +146,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Arbeit",
    "meaningEn": "maximum",
-   "exampleDe": "Die maximale Teilnehmerzahl beträgt zwanzig.",
+   "exampleDe": "Einen Tag oder zwei, maximal drei: länger kann ich nicht warten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12614741",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12614741",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_010",
@@ -118,10 +163,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to tear open",
-   "exampleDe": "Sie wollte den Umschlag hastig aufreißen.",
+   "exampleDe": "Wenn ich das erzähle, werden sie erstaunt die Augen aufreißen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1613772",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1613772",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_011",
@@ -130,10 +180,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "cleaner",
-   "exampleDe": "Die Putzfrau kommt zweimal in der Woche.",
+   "exampleDe": "Die Putzfrau fand unter dem Kissen eine Pistole.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10769034",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10769034",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_012",
@@ -142,10 +197,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesellschaft",
    "meaningEn": "prosperity",
-   "exampleDe": "Der Wohlstand der Region wächst.",
+   "exampleDe": "An Wohlstand waren ihm nur wenige ebenbürtig und an Tugenden keiner.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10290259",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10290259",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_013",
@@ -154,10 +214,15 @@
    "grammarTag": "Verb",
    "register": "gehoben / Alltag",
    "meaningEn": "to please",
-   "exampleDe": "Das Geschenk wird sie sicher erfreuen.",
+   "exampleDe": "Eichhörnchen erfreuen sich bei allen großer Beliebtheit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10262023",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10262023",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_014",
@@ -166,10 +231,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Politik",
    "meaningEn": "to suppress; to oppress",
-   "exampleDe": "Das Regime wollte jede Kritik unterdrücken.",
+   "exampleDe": "Schmerzen sind Gefühle und Gefühle kann man unterdrücken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11224466",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11224466",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_015",
@@ -178,10 +248,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Recht",
    "meaningEn": "criminal offence",
-   "exampleDe": "Diese Straftat wird mit Geldstrafe geahndet.",
+   "exampleDe": "Sie protestierte, dass sie keine Straftat begangen habe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #441759",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/441759",
+   "exampleAuthor": "xtofu80",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_016",
@@ -190,10 +265,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "delighted",
-   "exampleDe": "Die Kinder waren von dem Geschenk entzückt.",
+   "exampleDe": "Wir sind entzückt, dass sie hier ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2173016",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2173016",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_017",
@@ -202,10 +282,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "interruption",
-   "exampleDe": "Nach einer kurzen Unterbrechung ging die Sitzung weiter.",
+   "exampleDe": "Russland unterdrückt die Ukraine seit Langem durch Unterbrechung der Erdgaszufuhr.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10810519",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10810519",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_018",
@@ -214,10 +299,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Alltag",
    "meaningEn": "use",
-   "exampleDe": "Vor dem Gebrauch bitte gut schütteln.",
+   "exampleDe": "Ich möchte von meinem Schweigerecht Gebrauch machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10127615",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10127615",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_019",
@@ -226,10 +316,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "brains",
-   "exampleDe": "Mit etwas Köpfchen lässt sich das Problem lösen.",
+   "exampleDe": "Jeder hat einen Kopf, aber nicht jeder hat Köpfchen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #8049566",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8049566",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_020",
@@ -238,10 +333,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Gesellschaft",
    "meaningEn": "to live together",
-   "exampleDe": "Wir wollen nächstes Jahr zusammenleben.",
+   "exampleDe": "Warum können wir nicht in Frieden zusammenleben?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1297544",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1297544",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_021",
@@ -250,10 +350,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "horror",
-   "exampleDe": "Die Prüfung war der reine Horror.",
+   "exampleDe": "Ich bin ein großer Freund von Texterklärungen, habe aber Horror vor Dissertationen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10125673",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10125673",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_022",
@@ -262,10 +367,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "without a trace",
-   "exampleDe": "Er ist spurlos verschwunden.",
+   "exampleDe": "Es war völlig klar, dass fünf Leute nicht spurlos verschwinden können.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2212309",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2212309",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_023",
@@ -274,10 +384,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Finanzen",
    "meaningEn": "reserve",
-   "exampleDe": "Wir haben noch eine kleine Reserve.",
+   "exampleDe": "Manchmal muss man ihn erst aus der Reserve locken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1628927",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1628927",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_024",
@@ -286,10 +401,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to get one's share",
-   "exampleDe": "Ich will auch noch etwas vom Kuchen abbekommen.",
+   "exampleDe": "Deck alles mit Zeitungen ab, was keine Farbe abbekommen soll.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12823224",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12823224",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_025",
@@ -298,10 +418,15 @@
    "grammarTag": "Verb",
    "register": "formell / Alltag",
    "meaningEn": "to break through",
-   "exampleDe": "Die Sonne kann bald durchbrechen.",
+   "exampleDe": "Wir versuchten, die feindlichen Verteidigungsstellungen zu durchbrechen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10453470",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10453470",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_026",
@@ -310,10 +435,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Arbeit",
    "meaningEn": "dissatisfied",
-   "exampleDe": "Viele Kunden sind mit dem Service unzufrieden.",
+   "exampleDe": "Ich bin unzufrieden mit der Leistung der Politiker.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11021123",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11021123",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_027",
@@ -322,10 +452,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "ashamed",
-   "exampleDe": "Er fühlte sich beschämt.",
+   "exampleDe": "Sie ist beschämt, weil sie ihn gedemütigt hat.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13087907",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13087907",
+   "exampleAuthor": "Stuhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_028",
@@ -334,10 +469,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "annoying",
-   "exampleDe": "Die Fliegen sind wirklich lästig.",
+   "exampleDe": "Aber wenn es mir lästig wird, höre ich bestimmt gleich wieder auf.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1734538",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1734538",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_029",
@@ -346,10 +486,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wissenschaft",
    "meaningEn": "definition",
-   "exampleDe": "Die Definition ist nicht eindeutig.",
+   "exampleDe": "Die Verschwommenheit der Definition ist noch ein Grund zur Besorgnis.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12412629",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12412629",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_030",
@@ -358,10 +503,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wohnen",
    "meaningEn": "mess; disorder",
-   "exampleDe": "In seinem Zimmer herrschte Unordnung.",
+   "exampleDe": "Hier müßte mal ein bißchen aufgeräumt werden. Eine Unordnung ist das!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12694043",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12694043",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_031",
@@ -370,10 +520,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "optimistic",
-   "exampleDe": "Sie blickt optimistisch in die Zukunft.",
+   "exampleDe": "Ich bin optimistisch, dass ich den Job bekomme.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10706916",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10706916",
+   "exampleAuthor": "MrOhno",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_032",
@@ -382,10 +537,15 @@
    "grammarTag": "Nomen",
    "register": "gehoben / Gesellschaft",
    "meaningEn": "bravery",
-   "exampleDe": "Seine Tapferkeit wurde ausgezeichnet.",
+   "exampleDe": "Wahre Tapferkeit ist etwas völlig anderes als Imponiergehabe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1004388",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1004388",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_033",
@@ -394,10 +554,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "client (female)",
-   "exampleDe": "Die Klientin wurde ausführlich beraten.",
+   "exampleDe": "Sie war die letzte Klientin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #744013",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/744013",
+   "exampleAuthor": "samueldora",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_034",
@@ -406,10 +571,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "likeable",
-   "exampleDe": "Ich finde ihn sehr sympathisch.",
+   "exampleDe": "Ich denke schon, daß ich sympathisch bin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12651111",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12651111",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_035",
@@ -418,10 +588,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "spoiled",
-   "exampleDe": "Das Kind ist ziemlich verwöhnt.",
+   "exampleDe": "Nach grausamen Prüfungen werde ich vom Schicksal verwöhnt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2130069",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2130069",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_036",
@@ -430,10 +605,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Alltag",
    "meaningEn": "acquaintance",
-   "exampleDe": "Ich habe seine Bekanntschaft im Urlaub gemacht.",
+   "exampleDe": "Ich freue mich, Ihre Bekanntschaft zu machen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1203994",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1203994",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_037",
@@ -442,10 +622,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Gesundheit",
    "meaningEn": "to jog",
-   "exampleDe": "Ich möchte jeden Morgen joggen.",
+   "exampleDe": "Wann hast du denn angefangen, morgens zu joggen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12193257",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12193257",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_038",
@@ -454,10 +639,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Finanzen",
    "meaningEn": "financial",
-   "exampleDe": "Sie ist finanziell unabhängig.",
+   "exampleDe": "Die Heirat hob ihren Status gesellschaftlich wie finanziell enorm.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10959461",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10959461",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_039",
@@ -466,22 +656,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Arbeit",
    "meaningEn": "to pass on",
-   "exampleDe": "Können Sie die Nachricht bitte weitergeben?",
+   "exampleDe": "Wir müssen unsere Kultur an die nächste Generation weitergeben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
-  },
-  {
-   "id": "xv_006_040",
-   "pillar": "NOMEN_VERB",
-   "expression": "der Haarschnitt",
-   "grammarTag": "Nomen",
-   "register": "neutral / Alltag",
-   "meaningEn": "haircut",
-   "exampleDe": "Der neue Haarschnitt steht dir gut.",
-   "trapWarning": "",
-   "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12187922",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12187922",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_041",
@@ -490,10 +673,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "unique; one-off",
-   "exampleDe": "Das ist ein einmaliges Angebot.",
+   "exampleDe": "Ihre Zeugnisse beglaubigen wir Ihnen gerne einmalig kostenfrei.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10673202",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10673202",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_042",
@@ -502,10 +690,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Gesundheit",
    "meaningEn": "depressive",
-   "exampleDe": "Er wurde nach dem Verlust depressiv.",
+   "exampleDe": "Die Chefin war, solange sie anwesend war, depressiv aufgrund ihrer Kinderlosigkeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #4603575",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4603575",
+   "exampleAuthor": "kroko",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_043",
@@ -514,10 +707,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "typewriter",
-   "exampleDe": "Mein Großvater schrieb noch auf der Schreibmaschine.",
+   "exampleDe": "Mit dieser Schreibmaschine bin ich sehr vertraut.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10644015",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10644015",
+   "exampleAuthor": "Zephyr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_044",
@@ -526,10 +724,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "notebook",
-   "exampleDe": "Ich schreibe alles in mein Notizbuch.",
+   "exampleDe": "Ich werde mir Ihre neue Nummer ins Notizbuch schreiben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1103588",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1103588",
+   "exampleAuthor": "kitab",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_045",
@@ -538,10 +741,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Finanzen",
    "meaningEn": "change",
-   "exampleDe": "Behalten Sie das Wechselgeld.",
+   "exampleDe": "Es tut mir leid, ich habe kein Wechselgeld.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1634475",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1634475",
+   "exampleAuthor": "Espi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_046",
@@ -550,10 +758,15 @@
    "grammarTag": "Verb",
    "register": "formell / Recht",
    "meaningEn": "to withdraw; to revoke",
-   "exampleDe": "Das Gericht wollte ihm den Führerschein entziehen.",
+   "exampleDe": "Schlechten Fahrern sollte man den Führerschein entziehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1867655",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1867655",
+   "exampleAuthor": "Manfredo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_047",
@@ -562,10 +775,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Umwelt",
    "meaningEn": "mainland",
-   "exampleDe": "Die Insel ist mit dem Festland durch eine Brücke verbunden.",
+   "exampleDe": "Portugal besteht aus dem Festland sowie den Archipelen der Azoren und Madeiras.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10027935",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10027935",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_048",
@@ -574,10 +792,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesellschaft",
    "meaningEn": "backbone",
-   "exampleDe": "Er hat kein Rückgrat.",
+   "exampleDe": "Wirbellose haben kein Rückgrat oder eine Wirbelsäule.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11704371",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11704371",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_049",
@@ -586,10 +809,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Recht",
    "meaningEn": "to smuggle",
-   "exampleDe": "Sie wollten Zigaretten schmuggeln.",
+   "exampleDe": "Drogenkuriere sind meist Bürger der Länder, in die sie Drogen schmuggeln, weil Nichtbürger strenger kontrolliert werden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13493279",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13493279",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_050",
@@ -598,10 +826,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "garlic",
-   "exampleDe": "Ich brauche noch eine Zehe Knoblauch.",
+   "exampleDe": "Kochen mit Knoblauch wäre ein Scheidungsgrund für mich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1053125",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1053125",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_051",
@@ -610,10 +843,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wohnen",
    "meaningEn": "corridor",
-   "exampleDe": "Im Korridor stehen mehrere Schränke.",
+   "exampleDe": "Die Toilette ist weiter den Korridor entlang.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13050766",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13050766",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_052",
@@ -622,10 +860,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesellschaft",
    "meaningEn": "beggar",
-   "exampleDe": "Der Bettler saß vor dem Bahnhof.",
+   "exampleDe": "Er ist nicht besser als ein Bettler.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10082164",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10082164",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_053",
@@ -634,10 +877,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to be cancelled; to fail",
-   "exampleDe": "Der Unterricht wird heute ausfallen.",
+   "exampleDe": "Therese and Stefan lassen Weihnachten dieses Jahr ausfallen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11402240",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11402240",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_054",
@@ -646,10 +894,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Reisen",
    "meaningEn": "reception desk",
-   "exampleDe": "Der Schlüssel liegt an der Rezeption.",
+   "exampleDe": "Gehen Sie zur Rezeption, um Informationen zu erhalten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10093540",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10093540",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_055",
@@ -658,10 +911,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Bildung",
    "meaningEn": "admission; licence",
-   "exampleDe": "Die Zulassung zum Studium ist beschränkt.",
+   "exampleDe": "Wir produzieren momentan auf Halde, bis die Zulassung in trockenen Tüchern ist.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10715700",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10715700",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_056",
@@ -670,10 +928,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "planning",
-   "exampleDe": "Die Planung des Projekts dauerte Monate.",
+   "exampleDe": "Planung bedeutet, den Zufall durch den Irrtum ersetzen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11829438",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11829438",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_057",
@@ -682,10 +945,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "territory",
-   "exampleDe": "Das Territorium wurde 1920 abgetreten.",
+   "exampleDe": "Sie markieren ihr Territorium mit Kot und Urin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10914844",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10914844",
+   "exampleAuthor": "Sprakify",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_058",
@@ -694,10 +962,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "wallet",
-   "exampleDe": "Ich habe mein Portemonnaie vergessen.",
+   "exampleDe": "Hilfst du mir, nach meinem Portemonnaie zu suchen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1000660",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1000660",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_059",
@@ -706,10 +979,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to improvise",
-   "exampleDe": "Wir mussten spontan improvisieren.",
+   "exampleDe": "Falls der Plan nicht funktioniert, improvisieren wir.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11990735",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11990735",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_060",
@@ -718,10 +996,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Verkehr",
    "meaningEn": "to refuel",
-   "exampleDe": "Ich muss noch tanken.",
+   "exampleDe": "Wenn ich Kraft tanken will, gehe ich in einem Wald spazieren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10540427",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10540427",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_061",
@@ -730,10 +1013,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Gesellschaft",
    "meaningEn": "to intimidate",
-   "exampleDe": "Er wollte uns einschüchtern.",
+   "exampleDe": "Ich lasse mich nicht von Erpressern einschüchtern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13379088",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13379088",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_062",
@@ -742,10 +1030,15 @@
    "grammarTag": "Verb",
    "register": "formell / Wissenschaft",
    "meaningEn": "to calculate",
-   "exampleDe": "Wir können den Betrag leicht berechnen.",
+   "exampleDe": "Ich weiß nicht, warum die soviel berechnen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11691162",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11691162",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_063",
@@ -754,10 +1047,15 @@
    "grammarTag": "Verb",
    "register": "formell / Arbeit",
    "meaningEn": "to transport; to promote",
-   "exampleDe": "Die Firma will sie zur Leiterin befördern.",
+   "exampleDe": "Was hältst du davon, mich vom einfachen Freund zum Verlobten zu befördern?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1833286",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1833286",
+   "exampleAuthor": "Zaghawa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_064",
@@ -766,10 +1064,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to stroke",
-   "exampleDe": "Das Kind wollte den Hund streicheln.",
+   "exampleDe": "Meine Katze lässt sich nicht gern streicheln.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10138694",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10138694",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_065",
@@ -778,10 +1081,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "procedure; course",
-   "exampleDe": "Der Ablauf der Veranstaltung ist klar geregelt.",
+   "exampleDe": "Zeit ist in wessen Ablauf ich angele.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1340221",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1340221",
+   "exampleAuthor": "boscowitch",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_066",
@@ -790,10 +1098,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "microphone",
-   "exampleDe": "Das Mikrofon funktioniert nicht.",
+   "exampleDe": "Mein Mikrofon hat eine dunkle, pinke Farbe.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13191164",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13191164",
+   "exampleAuthor": "octobaguette",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_067",
@@ -802,10 +1115,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesundheit",
    "meaningEn": "intensive care unit",
-   "exampleDe": "Er liegt auf der Intensivstation.",
+   "exampleDe": "Er wurde auf die Intensivstation verlegt, da sich sein Zustand verschlechterte.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10358736",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10358736",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_068",
@@ -814,10 +1132,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "handful",
-   "exampleDe": "Nur eine Handvoll Leute kam.",
+   "exampleDe": "Nur eine Handvoll Leute sind auf dem Laufenden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1019587",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1019587",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_069",
@@ -826,10 +1149,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Recht",
    "meaningEn": "piece of evidence",
-   "exampleDe": "Das Beweisstück wurde sichergestellt.",
+   "exampleDe": "Die Kriminalpolizisten fanden ein Beweisstück im Keller Ihres Hauses.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2693768",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2693768",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_070",
@@ -838,10 +1166,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to give in",
-   "exampleDe": "Er wollte keinesfalls nachgeben.",
+   "exampleDe": "Unternehmen dürfen den gewalttätigen faschistischen Drohungen der Rechten nicht nachgeben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11790304",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11790304",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_071",
@@ -850,10 +1183,15 @@
    "grammarTag": "Nomen",
    "register": "gehoben / Gesellschaft",
    "meaningEn": "immortality",
-   "exampleDe": "Er strebte nach Unsterblichkeit.",
+   "exampleDe": "Ich glaube an die Unsterblichkeit der Seele.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1557243",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1557243",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_072",
@@ -862,10 +1200,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wissenschaft",
    "meaningEn": "insight; finding",
-   "exampleDe": "Die Erkenntnis kam spät.",
+   "exampleDe": "Denn der radikalste Zweifel ist der Vater der Erkenntnis.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10294086",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10294086",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_073",
@@ -874,10 +1217,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wissenschaft",
    "meaningEn": "category",
-   "exampleDe": "Die Produkte sind in drei Kategorien eingeteilt.",
+   "exampleDe": "Jede Kategorie hat ihre Vor- und Nachteile.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10714245",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10714245",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_074",
@@ -886,10 +1234,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "overwhelming",
-   "exampleDe": "Die Aussicht war überwältigend.",
+   "exampleDe": "Meine negativen Gedanken sind nicht mehr so überwältigend wie zuvor.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #4919430",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4919430",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_075",
@@ -898,10 +1251,15 @@
    "grammarTag": "Verb",
    "register": "formell / Alltag",
    "meaningEn": "to lock; to close",
-   "exampleDe": "Bitte verschließen Sie die Tür.",
+   "exampleDe": "Manche Wunden verschließen sich nur sehr langsam.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10451075",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10451075",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_076",
@@ -910,10 +1268,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "trendy; in",
-   "exampleDe": "Das Lokal ist gerade total angesagt.",
+   "exampleDe": "Parteipolitik braucht kein Mensch. Jetzt ist Pragmatismus angesagt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11163628",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11163628",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_077",
@@ -922,10 +1285,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wirtschaft",
    "meaningEn": "sales; paragraph",
-   "exampleDe": "Der Absatz stieg im letzten Quartal.",
+   "exampleDe": "Verfasse einen Absatz, worin du mit Adjektiven jemandes Äußeres beschreibst.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10192486",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10192486",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_078",
@@ -934,10 +1302,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Gesundheit",
    "meaningEn": "poisonous",
-   "exampleDe": "Manche Pilze sind giftig.",
+   "exampleDe": "Für die meisten Säugetiere sind Eukalyptusblätter giftig.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10071888",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10071888",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_079",
@@ -946,10 +1319,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Recht",
    "meaningEn": "release",
-   "exampleDe": "Die Freilassung der Geisel wurde bestätigt.",
+   "exampleDe": "Die Polizei führte eine Geiselverhandlung, um die Freilassung der Geiseln zu erreichen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13635583",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13635583",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_080",
@@ -958,10 +1336,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "peculiar",
-   "exampleDe": "Es ist sonderbar, wie still es heute ist.",
+   "exampleDe": "Wie sonderbar: der Himmel ist dunkelblau und das Gras hellgrün.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12091666",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12091666",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_081",
@@ -970,10 +1353,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wohnen",
    "meaningEn": "facade",
-   "exampleDe": "Die Fassade wird derzeit renoviert.",
+   "exampleDe": "Die Fassade des Königspalastes ist der Kirche zugewandt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13065640",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13065640",
+   "exampleAuthor": "Stuhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_082",
@@ -982,10 +1370,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "enquiry",
-   "exampleDe": "Wir haben Ihre Anfrage erhalten.",
+   "exampleDe": "Wir hoffen, Ihre Anfrage damit beantwortet zu haben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11241011",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11241011",
+   "exampleAuthor": "kotik",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_083",
@@ -994,10 +1387,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Arbeit",
    "meaningEn": "solid; sound",
-   "exampleDe": "Das ist eine solide Arbeit.",
+   "exampleDe": "Das hat für die Belebung des ländlichen Raums eine solide Grundlage gelegt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10828348",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10828348",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_084",
@@ -1006,10 +1404,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "persistent",
-   "exampleDe": "Er bleibt hartnäckig bei seiner Meinung.",
+   "exampleDe": "Bleibe hartnäckig aber respektvoll im Lauf deines Studium.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10703796",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10703796",
+   "exampleAuthor": "MrOhno",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_085",
@@ -1018,10 +1421,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "unnoticed",
-   "exampleDe": "Er konnte unbemerkt verschwinden.",
+   "exampleDe": "Dass so etwas unbemerkt bleibt, kann vorkommen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1403087",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1403087",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_086",
@@ -1030,10 +1438,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "depressing",
-   "exampleDe": "Das Wetter ist wirklich deprimierend.",
+   "exampleDe": "Aus irgendeinem Grund wirkt es so, als würde diese Woche deprimierend.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10678396",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10678396",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_087",
@@ -1042,10 +1455,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Kultur",
    "meaningEn": "harmony",
-   "exampleDe": "Das Orchester spielte in perfekter Harmonie.",
+   "exampleDe": "Verbinde dich mit deinem inneren Licht und du wirst deine Harmonie finden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11167406",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11167406",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_088",
@@ -1054,10 +1472,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Reisen",
    "meaningEn": "to book",
-   "exampleDe": "Wir wollen den Flug online buchen.",
+   "exampleDe": "Wir möchten eine Reise nach Weißrussland buchen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10079437",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10079437",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_089",
@@ -1066,10 +1489,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "foreign ministry",
-   "exampleDe": "Das Außenministerium gab eine Erklärung ab.",
+   "exampleDe": "Das Außenministerium rät von Reisen nach Ägypten ab.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2681029",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2681029",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_090",
@@ -1078,10 +1506,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Kultur",
    "meaningEn": "cast; occupation",
-   "exampleDe": "Die Besetzung des Films ist hochkarätig.",
+   "exampleDe": "Wir werden eine Headhunting-Agentur benötigen, um die richtige Besetzung für diese Führungsposition zu finden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2830650",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2830650",
+   "exampleAuthor": "Tamy",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_091",
@@ -1090,10 +1523,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Recht",
    "meaningEn": "criminal",
-   "exampleDe": "Er wurde in kriminelle Geschäfte verwickelt.",
+   "exampleDe": "Narzisstische Top-Manager haben gute Chancen, kriminell zu werden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1818809",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1818809",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_092",
@@ -1102,10 +1540,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "internship",
-   "exampleDe": "Sie macht ein Praktikum bei einer Zeitung.",
+   "exampleDe": "Ich bewarb mich um ein Praktikum für den Sommer.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #718380",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/718380",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_093",
@@ -1114,10 +1557,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "night shift",
-   "exampleDe": "Er arbeitet gerade Nachtschicht.",
+   "exampleDe": "Der Fall ereignete sich während der Nachtschicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13340553",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13340553",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_094",
@@ -1126,10 +1574,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "adhesive tape",
-   "exampleDe": "Ich brauche Klebeband für das Paket.",
+   "exampleDe": "Ich habe Isolierband, Gewebeband und Klebeband. Welches magst du lieber?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12432495",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12432495",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_095",
@@ -1138,10 +1591,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "wedding ring",
-   "exampleDe": "Er trägt noch seinen Ehering.",
+   "exampleDe": "Der Ehering ist eine Tapferkeitsauszeichnung, die man am Finger trägt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #6214777",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6214777",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_096",
@@ -1150,10 +1608,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesellschaft",
    "meaningEn": "sensation; stir",
-   "exampleDe": "Der Fall erregte großes Aufsehen.",
+   "exampleDe": "Selbst wenn ich nichts sage, wird das Aufsehen erregen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10603712",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10603712",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_097",
@@ -1162,10 +1625,15 @@
    "grammarTag": "Nomen",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "crush; swarm",
-   "exampleDe": "Er ist ihr heimlicher Schwarm.",
+   "exampleDe": "Ich habe einen Schwarm Vögel hoch am Himmel fliegen gesehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10323976",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10323976",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_098",
@@ -1174,10 +1642,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "notice; message",
-   "exampleDe": "Die Mitteilung wurde per Post verschickt.",
+   "exampleDe": "Jemand hat vorhin diese Mitteilung für Sie hinterlegt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11663573",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11663573",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_099",
@@ -1186,10 +1659,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "consideration",
-   "exampleDe": "Wir ziehen diese Möglichkeit in Erwägung.",
+   "exampleDe": "Hast du schon einmal in Erwägung gezogen, die Wahrheit zu sagen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10060360",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10060360",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_100",
@@ -1198,10 +1676,15 @@
    "grammarTag": "Verb",
    "register": "formell / Politik",
    "meaningEn": "to resist",
-   "exampleDe": "Er wollte sich der Anordnung widersetzen.",
+   "exampleDe": "Er traute sich nicht, sich ihr zu widersetzen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12598252",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12598252",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_101",
@@ -1210,10 +1693,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesundheit",
    "meaningEn": "therapist",
-   "exampleDe": "Der Therapeut hört aufmerksam zu.",
+   "exampleDe": "Ich denke, Sie sind schon zu lange Therapeut.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12410973",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12410973",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_102",
@@ -1222,10 +1710,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "dialogue",
-   "exampleDe": "Der Dialog zwischen den Parteien ist wichtig.",
+   "exampleDe": "Die Dominanz des Englischen tötet den europäischen Dialog.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10693884",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10693884",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_103",
@@ -1234,10 +1727,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "bakery",
-   "exampleDe": "Die Bäckerei öffnet um sechs Uhr.",
+   "exampleDe": "Um wie viel Uhr schließt die Bäckerei?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1005012",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1005012",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_104",
@@ -1246,10 +1744,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "original; creative",
-   "exampleDe": "Das ist eine originelle Idee.",
+   "exampleDe": "Seine Ideen sind oft überspannt, aber immer originell.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1239019",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1239019",
+   "exampleAuthor": "PeterR",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_105",
@@ -1258,10 +1761,15 @@
    "grammarTag": "Adverb",
    "register": "formell / Alltag",
    "meaningEn": "almost",
-   "exampleDe": "Das ist nahezu unmöglich.",
+   "exampleDe": "Es ist nahezu Zeit für mich zu gehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10101170",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10101170",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_106",
@@ -1270,10 +1778,15 @@
    "grammarTag": "Verb",
    "register": "gehoben / Recht",
    "meaningEn": "to punish",
-   "exampleDe": "Gott soll die Sünder strafen.",
+   "exampleDe": "Ihre Taten strafen ihre eigenen Worte Lügen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13782025",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13782025",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_107",
@@ -1282,10 +1795,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Sport",
    "meaningEn": "athlete",
-   "exampleDe": "Der Sportler trainiert täglich.",
+   "exampleDe": "Die Aktion hat viele Unterstützer, unter anderem auch prominente Schauspieler und Sportler.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11069392",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11069392",
+   "exampleAuthor": "p0wcr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_108",
@@ -1294,10 +1812,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Recht",
    "meaningEn": "clarification; enlightenment",
-   "exampleDe": "Die Aufklärung des Falls dauerte Jahre.",
+   "exampleDe": "Aufklärung ist die Maxime, jederzeit selbst zu denken.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10359526",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10359526",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_109",
@@ -1306,10 +1829,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "application",
-   "exampleDe": "Ich schicke meine Bewerbung morgen ab.",
+   "exampleDe": "Beim Schreiben einer Bewerbung benötigt man meist einen Lebenslauf und ein Motivationsschreiben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13193625",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13193625",
+   "exampleAuthor": "octobaguette",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_110",
@@ -1318,10 +1846,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "clever; sophisticated",
-   "exampleDe": "Das ist ein raffinierter Plan.",
+   "exampleDe": "Raffiniert ist der Herrgott, aber boshaft ist er nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2053969",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2053969",
+   "exampleAuthor": "halfb1t",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_111",
@@ -1330,10 +1863,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Politik",
    "meaningEn": "protest",
-   "exampleDe": "Der Protest gegen die Reform wächst.",
+   "exampleDe": "Die Bürger demonstrierten aus Protest gegen das neue Projekt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11321322",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11321322",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_112",
@@ -1342,10 +1880,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Verkehr",
    "meaningEn": "to turn off",
-   "exampleDe": "Sie müssen an der Ampel links abbiegen.",
+   "exampleDe": "In welche Richtung soll ich abbiegen: nach rechts oder links?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10635740",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10635740",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_113",
@@ -1354,10 +1897,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Verkehr",
    "meaningEn": "delay",
-   "exampleDe": "Wegen der Verzögerung entschuldigen wir uns.",
+   "exampleDe": "Der Tagesplan wurde durch diese Verzögerung nur leicht beeinträchtigt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10327299",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10327299",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_114",
@@ -1366,10 +1914,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "speech; address",
-   "exampleDe": "Der Präsident hielt eine kurze Ansprache.",
+   "exampleDe": "In seiner Ansprache war viel von Freiheit die Rede.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1226047",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1226047",
+   "exampleAuthor": "PeterR",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_115",
@@ -1378,10 +1931,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Kultur",
    "meaningEn": "mysterious",
-   "exampleDe": "Das Haus wirkte geheimnisvoll.",
+   "exampleDe": "Jeder, der geheimnisvoll von seinem Vorhaben spricht, stimmt seine Mitmenschen ironisch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2715467",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2715467",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_116",
@@ -1390,10 +1948,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Gesellschaft",
    "meaningEn": "inappropriate",
-   "exampleDe": "Seine Bemerkung war unangebracht.",
+   "exampleDe": "Ihre Übergriffigkeit in persönlichen Angelegenheiten war unangebracht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12619476",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12619476",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_117",
@@ -1402,10 +1965,15 @@
    "grammarTag": "Verb",
    "register": "formell / Gesellschaft",
    "meaningEn": "to deceive; to betray",
-   "exampleDe": "Er wollte sie nicht hintergehen.",
+   "exampleDe": "Ich hoffe, mein bester Freund wird mich nicht hintergehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13458610",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13458610",
+   "exampleAuthor": "Vortarulo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_118",
@@ -1414,10 +1982,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "reactor",
-   "exampleDe": "Der Reaktor wurde abgeschaltet.",
+   "exampleDe": "Morgenrot – Erderwärmung droht. Abendrot – Reaktor in Not.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #3207214",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3207214",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_119",
@@ -1426,10 +1999,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Verkehr",
    "meaningEn": "announcement",
-   "exampleDe": "Die Ansage im Zug war schwer zu verstehen.",
+   "exampleDe": "Nach der Ansage wählen Sie bitte die Zwei.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #4925135",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4925135",
+   "exampleAuthor": "Martka",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_120",
@@ -1438,10 +2016,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Politik",
    "meaningEn": "compromise",
-   "exampleDe": "Wir müssen einen Kompromiss finden.",
+   "exampleDe": "Wir konnten uns auf einen Kompromiss einigen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10059654",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10059654",
+   "exampleAuthor": "rmateo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_121",
@@ -1450,10 +2033,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Alltag",
    "meaningEn": "several times",
-   "exampleDe": "Ich habe mehrfach angerufen.",
+   "exampleDe": "Um das Projekt reibungslos voranzubringen, haben wir den Plan bereits mehrfach überarbeitet.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10797277",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10797277",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_122",
@@ -1462,10 +2050,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Bildung",
    "meaningEn": "lecture",
-   "exampleDe": "Die Vorlesung beginnt um neun.",
+   "exampleDe": "Der Professor hielt eine Vorlesung über den Mittleren Osten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1060611",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1060611",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_123",
@@ -1474,10 +2067,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "conspicuous",
-   "exampleDe": "Sein Verhalten war auffällig.",
+   "exampleDe": "Er unterrichtet in einer Klasse mit auffällig vielen aufsässigen und widerborstigen Schülern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1240662",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1240662",
+   "exampleAuthor": "PeterR",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_124",
@@ -1486,10 +2084,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Verkehr",
    "meaningEn": "steering wheel",
-   "exampleDe": "Er hielt das Lenkrad fest.",
+   "exampleDe": "Hideo riss das Lenkrad abrupt herum, um dem Fahrradfahrer auszuweichen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2264809",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2264809",
+   "exampleAuthor": "Guust",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_125",
@@ -1498,10 +2101,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesellschaft",
    "meaningEn": "commitment",
-   "exampleDe": "Ihr Engagement ist beeindruckend.",
+   "exampleDe": "Jorge hob sein unerschütterliches Engagement für die Ideen der Freiheit hervor.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12992924",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12992924",
+   "exampleAuthor": "Stuhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_126",
@@ -1510,10 +2118,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "founder",
-   "exampleDe": "Der Gründer der Firma ist 80 Jahre alt.",
+   "exampleDe": "Jan Koum ist der Gründer von WhatsApp Inc.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10784117",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10784117",
+   "exampleAuthor": "megamanenm",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_127",
@@ -1522,10 +2135,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wirtschaft",
    "meaningEn": "industry",
-   "exampleDe": "Die Industrie braucht mehr Fachkräfte.",
+   "exampleDe": "Dieser neue Markt dürfte der gesamten Industrie Auftrieb geben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1047528",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1047528",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_128",
@@ -1534,10 +2152,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "spring",
-   "exampleDe": "Im Frühjahr blühen die Obstbäume.",
+   "exampleDe": "Dieser Illustrierten zufolge wird meine Lieblingsschauspielerin nächstes Frühjahr eine Jazzmusikerin heiraten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1070455",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1070455",
+   "exampleAuthor": "qweruiop",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_129",
@@ -1546,10 +2169,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "deputy",
-   "exampleDe": "Der Stellvertreter übernimmt die Leitung.",
+   "exampleDe": "Er wird mein Stellvertreter sein, während ich weg bin.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1521381",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1521381",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_130",
@@ -1558,10 +2186,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "unimaginable",
-   "exampleDe": "Das Ausmaß ist unvorstellbar.",
+   "exampleDe": "Die Schmerzen, die sie erlitt, als sie gefoltert wurde, sind unvorstellbar.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1985452",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1985452",
+   "exampleAuthor": "Alois",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_131",
@@ -1570,10 +2203,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Arbeit",
    "meaningEn": "ambitious",
-   "exampleDe": "Sie ist ein sehr ehrgeiziger Mensch.",
+   "exampleDe": "Sie ist sehr ehrgeizig und sehr empfindsam.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1216872",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1216872",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_132",
@@ -1582,10 +2220,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Arbeit",
    "meaningEn": "to register",
-   "exampleDe": "Sie müssen sich vorher anmelden.",
+   "exampleDe": "Wir müssen uns vor zwölf Uhr anmelden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11691158",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11691158",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_133",
@@ -1594,10 +2237,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesundheit",
    "meaningEn": "breathing",
-   "exampleDe": "Die Atmung des Patienten ist stabil.",
+   "exampleDe": "Wenn wir schlafen, wird unsere Atmung ruhiger.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1812206",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1812206",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_134",
@@ -1606,10 +2254,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "craftsman; tradesman",
-   "exampleDe": "Der Handwerker kommt morgen.",
+   "exampleDe": "Gute Handwerker sind stolz auf ihr Werk.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10131279",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10131279",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_135",
@@ -1618,10 +2271,15 @@
    "grammarTag": "Verb",
    "register": "formell / Kultur",
    "meaningEn": "to exhibit; to issue",
-   "exampleDe": "Das Museum will seine neuen Werke ausstellen.",
+   "exampleDe": "Könnten Sie ein Zeugnis meiner Deutschkenntnisse ausstellen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13738744",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13738744",
+   "exampleAuthor": "apzzd",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_136",
@@ -1630,10 +2288,15 @@
    "grammarTag": "Adverb",
    "register": "formell / Arbeit",
    "meaningEn": "otherwise",
-   "exampleDe": "Bitte kommen Sie pünktlich, andernfalls verfällt der Termin.",
+   "exampleDe": "Er hat die Wahrheit gesagt, andernfalls wäre er bestraft worden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1044132",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1044132",
+   "exampleAuthor": "MUIRIEL",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_137",
@@ -1642,10 +2305,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "control system",
-   "exampleDe": "Die Steuerung ist ausgefallen.",
+   "exampleDe": "Die Steuerung des Roboters ist durcheinander gekommen. Er läuft ständig gegen Wände.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1247441",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1247441",
+   "exampleAuthor": "samueldora",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_138",
@@ -1654,10 +2322,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesundheit",
    "meaningEn": "recovery",
-   "exampleDe": "Wir wünschen Ihnen gute Genesung.",
+   "exampleDe": "Ich wünsche Ihrem Vater eine baldige Genesung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10177078",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10177078",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_139",
@@ -1666,10 +2339,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "client; commissioner",
-   "exampleDe": "Der Auftraggeber ist mit dem Ergebnis zufrieden.",
+   "exampleDe": "Der Auftraggeber erwartet von uns genaues Arbeiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #4820590",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/4820590",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_140",
@@ -1678,10 +2356,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "collapse",
-   "exampleDe": "Der Zusammenbruch der Bank war unerwartet.",
+   "exampleDe": "Wird es bald zu einem Zusammenbruch des gesamten Finanzsystems kommen?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #3457200",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3457200",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_141",
@@ -1690,10 +2373,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Arbeit",
    "meaningEn": "relevant",
-   "exampleDe": "Diese Daten sind für uns relevant.",
+   "exampleDe": "Die Werke Schewtschenkos bleiben bis heute relevant.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11003051",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11003051",
+   "exampleAuthor": "toivo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_142",
@@ -1702,10 +2390,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Technik",
    "meaningEn": "unstable",
-   "exampleDe": "Die Lage bleibt instabil.",
+   "exampleDe": "Wegen einiger hingeschluderter Funktionen läuft das System meistens instabil.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10097759",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10097759",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_143",
@@ -1714,10 +2407,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "shelling",
-   "exampleDe": "Die Stadt stand unter Beschuss.",
+   "exampleDe": "Am Morgen begann der Beschuss der Vororte.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #3253526",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3253526",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_144",
@@ -1726,10 +2424,15 @@
    "grammarTag": "Verb",
    "register": "gehoben / Kultur",
    "meaningEn": "to bless",
-   "exampleDe": "Der Pfarrer wird das Paar segnen.",
+   "exampleDe": "Möge Gott weiterhin die Vereinigten Staaten von Amerika segnen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11185299",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11185299",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_145",
@@ -1738,10 +2441,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Gesundheit",
    "meaningEn": "bloody",
-   "exampleDe": "Die Wunde war blutig.",
+   "exampleDe": "Wäre sie nicht gegangen, hätte er sie wahrscheinlich blutig geschlagen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #994003",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/994003",
+   "exampleAuthor": "hundo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_146",
@@ -1750,10 +2458,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "superficial",
-   "exampleDe": "Das war nur eine oberflächliche Prüfung.",
+   "exampleDe": "Ich fand die Darstellung des Buches oberflächlich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12537052",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12537052",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_147",
@@ -1762,10 +2475,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "orange juice",
-   "exampleDe": "Zum Frühstück trinke ich Orangensaft.",
+   "exampleDe": "Isst du Nudeln oder Reis? Zum Trinken Orangensaft oder Kaffee?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10086448",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10086448",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_148",
@@ -1774,10 +2492,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Umwelt",
    "meaningEn": "to melt",
-   "exampleDe": "Die Gletscher schmelzen immer schneller.",
+   "exampleDe": "Der Raureif hat noch nicht zu schmelzen begonnen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10266202",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10266202",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_149",
@@ -1786,10 +2509,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesellschaft",
    "meaningEn": "generosity",
-   "exampleDe": "Ihre Großzügigkeit ist bekannt.",
+   "exampleDe": "Diese Großzügigkeit verbindet Menschen und fördert den guten Willen und die Zusammenarbeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12983916",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12983916",
+   "exampleAuthor": "Stuhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_150",
@@ -1798,10 +2526,15 @@
    "grammarTag": "Verb",
    "register": "formell / Arbeit",
    "meaningEn": "to submit",
-   "exampleDe": "Sie müssen den Antrag bis Freitag einreichen.",
+   "exampleDe": "Sollte ich herausbekommen, dass sie mich betrügt, würde ich die Scheidung einreichen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11089233",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11089233",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_151",
@@ -1810,10 +2543,15 @@
    "grammarTag": "Adverb",
    "register": "neutral / Alltag",
    "meaningEn": "elsewhere",
-   "exampleDe": "Das gibt es nirgends sonst, anderswo ist es teurer.",
+   "exampleDe": "Ich habe mir vorgestellt, anderswo zu sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12845788",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12845788",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_152",
@@ -1822,10 +2560,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "twin",
-   "exampleDe": "Sie hat einen Zwilling.",
+   "exampleDe": "Die USA sind der böse Zwilling Kanadas.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11043422",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11043422",
+   "exampleAuthor": "toivo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_153",
@@ -1834,10 +2577,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Sport",
    "meaningEn": "trophy",
-   "exampleDe": "Die Mannschaft stemmte die Trophäe in die Höhe.",
+   "exampleDe": "Was für ein Moment das ist, wo sie die Trophäe hochhält!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11526511",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11526511",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_154",
@@ -1846,10 +2594,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "pan",
-   "exampleDe": "Die Pfanne ist zu heiß.",
+   "exampleDe": "Mit Ihrer Euregio haben Sie uns ganz schön in die Pfanne gehauen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10206530",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10206530",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_155",
@@ -1858,10 +2611,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "friendliness",
-   "exampleDe": "Die Freundlichkeit der Mitarbeiter ist hoch.",
+   "exampleDe": "Ich weiß nicht, wie ich mich für diese Freundlichkeit bedanken kann.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11057335",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11057335",
+   "exampleAuthor": "carlosalberto",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_156",
@@ -1870,10 +2628,15 @@
    "grammarTag": "Adjektiv",
    "register": "gehoben / Gesellschaft",
    "meaningEn": "outrageous",
-   "exampleDe": "Das ist ein unerhörter Vorgang.",
+   "exampleDe": "Ich weiß, dass das unerhört klingt, aber es ist wirklich passiert.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12059964",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12059964",
+   "exampleAuthor": "brauchinet",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_157",
@@ -1882,10 +2645,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Politik",
    "meaningEn": "unofficial",
-   "exampleDe": "Das ist nur eine inoffizielle Zahl.",
+   "exampleDe": "Heldengedenktag ist in den Vereinigten Staaten der inoffizielle Beginn der Sommerurlaubszeit.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10491085",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10491085",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_158",
@@ -1894,10 +2662,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "alarming",
-   "exampleDe": "Die Zahlen sind erschreckend.",
+   "exampleDe": "Es nähert sich erschreckend schnell der Tag X.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10306071",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10306071",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_159",
@@ -1906,10 +2679,15 @@
    "grammarTag": "Verb",
    "register": "formell / Technik",
    "meaningEn": "to isolate; to insulate",
-   "exampleDe": "Wir müssen das Haus besser isolieren.",
+   "exampleDe": "Doppelglasscheiben isolieren noch besser, wenn sie mit Argon oder Krypton gefüllt werden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10706465",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10706465",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_160",
@@ -1918,10 +2696,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wissenschaft",
    "meaningEn": "anomaly",
-   "exampleDe": "Die Anomalie wurde im Experiment entdeckt.",
+   "exampleDe": "Bei genauerem Hinsehen lässt sich eine leichte Anomalie erkennen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13636526",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13636526",
+   "exampleAuthor": "felix63",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_161",
@@ -1930,10 +2713,15 @@
    "grammarTag": "Verb",
    "register": "formell / Alltag",
    "meaningEn": "to store; to keep",
-   "exampleDe": "Bitte kühl aufbewahren.",
+   "exampleDe": "Tradition pflegen heißt nicht, Asche aufbewahren, sondern Glut am Glühen halten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10262078",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10262078",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_162",
@@ -1942,10 +2730,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to come out",
-   "exampleDe": "Die Wahrheit wird früher oder später herauskommen.",
+   "exampleDe": "Frag deine Mutter, ob du herauskommen kannst, um mit uns zu spielen!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12564043",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12564043",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_163",
@@ -1954,10 +2747,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "poster",
-   "exampleDe": "Das Poster hängt über meinem Bett.",
+   "exampleDe": "Hast du schon einmal ein Poster an eine Wand geklebt?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1729529",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1729529",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_164",
@@ -1966,10 +2764,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Arbeit",
    "meaningEn": "adapted",
-   "exampleDe": "Die Preise wurden angepasst.",
+   "exampleDe": "Wir haben uns an die neue Situation angepasst.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12762552",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12762552",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_165",
@@ -1978,10 +2781,15 @@
    "grammarTag": "Verb",
    "register": "formell / Arbeit",
    "meaningEn": "to cope with",
-   "exampleDe": "Wir müssen diese Aufgabe bewältigen.",
+   "exampleDe": "Selbstständigkeit ist der leichteste Weg, die schwersten Aufgaben zu bewältigen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10215708",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10215708",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_166",
@@ -1990,10 +2798,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to run away",
-   "exampleDe": "Der Hund wird davonlaufen.",
+   "exampleDe": "Man kann nicht vor seiner Vergangenheit davonlaufen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11769911",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11769911",
+   "exampleAuthor": "mayabe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_167",
@@ -2002,10 +2815,15 @@
    "grammarTag": "Verb",
    "register": "formell / Alltag",
    "meaningEn": "to satisfy",
-   "exampleDe": "Das Ergebnis kann niemanden befriedigen.",
+   "exampleDe": "Wir haben nicht genug Lagerbestände, um die Nachfrage unserer Kunden zu befriedigen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13735850",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13735850",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_168",
@@ -2014,10 +2832,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to oversleep",
-   "exampleDe": "Ich möchte morgen nicht verschlafen.",
+   "exampleDe": "Ich habe verschlafen und meinen Bus verpasst.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11916794",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11916794",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_169",
@@ -2026,10 +2849,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Gesellschaft",
    "meaningEn": "unacceptable",
-   "exampleDe": "Dieses Verhalten ist inakzeptabel.",
+   "exampleDe": "Viele konservative Frauen finden Netzstrümpfe immer noch inakzeptabel.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10251905",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10251905",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_170",
@@ -2038,10 +2866,15 @@
    "grammarTag": "Verb",
    "register": "gehoben / Gesellschaft",
    "meaningEn": "to acknowledge; to honour",
-   "exampleDe": "Wir wollen ihre Verdienste würdigen.",
+   "exampleDe": "Dein Vortrag war einfach brillant. Dass das aber keiner zu würdigen wusste!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10720447",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10720447",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_171",
@@ -2050,10 +2883,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "stock; supply",
-   "exampleDe": "Wir haben genug Vorrat für den Winter.",
+   "exampleDe": "Eintrittskarten sind am Abend der Aufführung gratis erhältlich, solange der Vorrat reicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11434295",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11434295",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_172",
@@ -2062,10 +2900,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to dry",
-   "exampleDe": "Die Wäsche kann draußen trocknen.",
+   "exampleDe": "Die Mainstream-Medien verdummen die Menschen und trocknen ihre Seelen aus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10582918",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10582918",
+   "exampleAuthor": "maaster",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_173",
@@ -2074,10 +2917,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Bildung",
    "meaningEn": "library",
-   "exampleDe": "Die Bücherei hat ein großes Angebot.",
+   "exampleDe": "Gibt es in der Bücherei dieses Buch?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10055682",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10055682",
+   "exampleAuthor": "sakslane",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_174",
@@ -2086,10 +2934,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Sport",
    "meaningEn": "parachute",
-   "exampleDe": "Der Fallschirm öffnete sich nicht sofort.",
+   "exampleDe": "Die Hoffnung ist ein Mittelding zwischen Flügel und Fallschirm.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2223828",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2223828",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_175",
@@ -2098,10 +2951,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Wirtschaft",
    "meaningEn": "merger",
-   "exampleDe": "Die Fusion der beiden Banken ist beschlossen.",
+   "exampleDe": "Fusion ist eine Mischung aus Rock und Jazz.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10883584",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10883584",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_176",
@@ -2110,10 +2968,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Sport",
    "meaningEn": "referee",
-   "exampleDe": "Der Schiedsrichter pfiff das Spiel ab.",
+   "exampleDe": "Der Schiedsrichter zeigte ihm die gelbe Karte.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10660353",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10660353",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_177",
@@ -2122,10 +2985,15 @@
    "grammarTag": "Adjektiv",
    "register": "formell / Arbeit",
    "meaningEn": "specialised",
-   "exampleDe": "Die Firma ist auf Software spezialisiert.",
+   "exampleDe": "Gaviale sind Krokodile, die sich auf den Fischfang spezialisiert haben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12372996",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12372996",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_178",
@@ -2134,10 +3002,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Technik",
    "meaningEn": "encrypted",
-   "exampleDe": "Die Nachricht ist verschlüsselt.",
+   "exampleDe": "Die Nachricht ist verschlüsselt. Ich verstehe nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #8300841",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/8300841",
+   "exampleAuthor": "GuidoW",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_179",
@@ -2146,10 +3019,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to hop",
-   "exampleDe": "Die Kinder hüpfen vor Freude.",
+   "exampleDe": "Komm, mein Häschen! Es ist schon Zeit, ins Bettchen zu hüpfen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #3507079",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3507079",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_180",
@@ -2158,10 +3036,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "check; review",
-   "exampleDe": "Die Überprüfung dauert eine Woche.",
+   "exampleDe": "Eine Wahl ist eine Veranstaltung zur Überprüfung der demoskopischen Vorhersagen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11099375",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11099375",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_181",
@@ -2170,10 +3053,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wirtschaft",
    "meaningEn": "resupply",
-   "exampleDe": "Der Nachschub kommt morgen.",
+   "exampleDe": "Grant machte sich um den Nachschub keine Sorgen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #6376455",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/6376455",
+   "exampleAuthor": "raggione",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_182",
@@ -2182,10 +3070,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "fragile",
-   "exampleDe": "Das Paket ist zerbrechlich.",
+   "exampleDe": "Vorsicht! Lass das nicht fallen, es ist zerbrechlich.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2467888",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2467888",
+   "exampleAuthor": "Manfredo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_183",
@@ -2194,10 +3087,15 @@
    "grammarTag": "Verb",
    "register": "formell / Alltag",
    "meaningEn": "to stay behind",
-   "exampleDe": "Bitte nicht zurückbleiben.",
+   "exampleDe": "Mit offenem Mund zurückbleiben bedeutet, vom Anteil ausgeschlossen zu sein.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13589474",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13589474",
+   "exampleAuthor": "TATAR1",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_184",
@@ -2206,10 +3104,15 @@
    "grammarTag": "Adjektiv",
    "register": "gehoben / Alltag",
    "meaningEn": "kind; charming",
-   "exampleDe": "Sie ist eine liebenswürdige Person.",
+   "exampleDe": "Würden Sie so liebenswürdig sein und hier nicht rauchen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1019644",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1019644",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_185",
@@ -2218,10 +3121,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "chaotic",
-   "exampleDe": "Die Lage war chaotisch.",
+   "exampleDe": "Er fuchtelt rum und macht das Gespräch chaotisch.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12655962",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12655962",
+   "exampleAuthor": "Fabe86",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_186",
@@ -2230,10 +3138,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesellschaft",
    "meaningEn": "concern",
-   "exampleDe": "Die Besorgnis in der Bevölkerung wächst.",
+   "exampleDe": "Sonst gibt es keinen Grund zur Besorgnis.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11453538",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11453538",
+   "exampleAuthor": "Vortarulo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_187",
@@ -2242,10 +3155,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Bildung",
    "meaningEn": "primary school",
-   "exampleDe": "Meine Tochter geht in die Grundschule.",
+   "exampleDe": "Warst du in der Grundschule je in deinen Lehrer verliebt?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10056399",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10056399",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_188",
@@ -2254,10 +3172,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Gesellschaft",
    "meaningEn": "appeal",
-   "exampleDe": "Der Aufruf zur Spende hatte Erfolg.",
+   "exampleDe": "In ihrem Blick lag ein Aufruf.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1836923",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1836923",
+   "exampleAuthor": "Tamy",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_189",
@@ -2266,10 +3189,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "threshold",
-   "exampleDe": "Sie stand auf der Schwelle.",
+   "exampleDe": "Der Sieg steht schon auf der Schwelle.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1013836",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1013836",
+   "exampleAuthor": "Espi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_190",
@@ -2278,10 +3206,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to cool",
-   "exampleDe": "Bitte kühlen Sie das Getränk.",
+   "exampleDe": "Die Chemikalien, die den Kühlschrank kühlen, erwärmen den Planeten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10553262",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10553262",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_191",
@@ -2290,10 +3223,15 @@
    "grammarTag": "Verb",
    "register": "formell / Arbeit",
    "meaningEn": "to occupy; to fill",
-   "exampleDe": "Die Stelle ist noch zu besetzen.",
+   "exampleDe": "China wird Taiwan besetzen und sich einverleiben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13044329",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13044329",
+   "exampleAuthor": "Vortarulo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_192",
@@ -2302,10 +3240,15 @@
    "grammarTag": "Adjektiv",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "fun",
-   "exampleDe": "Der Ausflug war ziemlich spaßig.",
+   "exampleDe": "Denen ist es dort schon weniger spaßig zumute.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10307167",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10307167",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_193",
@@ -2314,10 +3257,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "intuition",
-   "exampleDe": "Ich folge meiner Intuition.",
+   "exampleDe": "Intuition hat nichts mit Logik zu tun.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10672418",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10672418",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_194",
@@ -2326,10 +3274,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Politik",
    "meaningEn": "terrorism",
-   "exampleDe": "Der Terrorismus bedroht die Sicherheit.",
+   "exampleDe": "Wir verurteilen den Terrorismus in all seinen Formen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12391198",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12391198",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_195",
@@ -2338,10 +3291,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "satellite",
-   "exampleDe": "Der Satellit umkreist die Erde.",
+   "exampleDe": "Der Mond ist ein Satellit der Erde.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11718951",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11718951",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_196",
@@ -2350,10 +3308,15 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to go wrong",
-   "exampleDe": "Hoffentlich wird nichts schiefgehen.",
+   "exampleDe": "Es darf nicht schiefgehen, hört ihr? Sonst sind wir geliefert!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12486356",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12486356",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_197",
@@ -2362,10 +3325,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "pyjamas",
-   "exampleDe": "Er trug noch seinen Pyjama.",
+   "exampleDe": "Sie lief im Pyjama und barfuß durch das Haus.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13685069",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13685069",
+   "exampleAuthor": "Stuhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_198",
@@ -2374,10 +3342,15 @@
    "grammarTag": "Verb",
    "register": "formell / Gesundheit",
    "meaningEn": "to suffer",
-   "exampleDe": "Er musste große Verluste erleiden.",
+   "exampleDe": "Gerechtigkeitsliebe ist bei den meisten Menschen nur die Angst, Ungerechtigkeit zu erleiden.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2562526",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2562526",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_199",
@@ -2386,10 +3359,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wohnen",
    "meaningEn": "vacuum cleaner",
-   "exampleDe": "Der Staubsauger ist sehr laut.",
+   "exampleDe": "Dieser pfiffige Staubsauger schluckt alles: Staub und Flüssigkeiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10293600",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10293600",
+   "exampleAuthor": "manese",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_200",
@@ -2398,10 +3376,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Arbeit",
    "meaningEn": "to copy",
-   "exampleDe": "Ich muss diese Seiten kopieren.",
+   "exampleDe": "Die erste und zweite Seite bitte kopieren.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10361276",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10361276",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_201",
@@ -2410,10 +3393,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "tray",
-   "exampleDe": "Er trug das Tablett in die Küche.",
+   "exampleDe": "Ziri half Rima, das Tablett zu tragen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11695085",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11695085",
+   "exampleAuthor": "mhr",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_202",
@@ -2422,10 +3410,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Arbeit",
    "meaningEn": "consultation; advice",
-   "exampleDe": "Die Beratung ist kostenlos.",
+   "exampleDe": "Mit diesen Worten beendete sie die Beratung.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1220629",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1220629",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_203",
@@ -2434,10 +3427,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Wirtschaft",
    "meaningEn": "discount",
-   "exampleDe": "Wir bieten zehn Prozent Rabatt.",
+   "exampleDe": "Das Kino gibt jeden Montag und Mittwoch Rabatt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10256686",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10256686",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_204",
@@ -2446,10 +3444,15 @@
    "grammarTag": "Nomen",
    "register": "gehoben / Kultur",
    "meaningEn": "revelation",
-   "exampleDe": "Das Buch war eine Offenbarung.",
+   "exampleDe": "Dichtung ist Erkundung, Offenbarung und Einladung zum Dialog.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #3473429",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/3473429",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_205",
@@ -2458,10 +3461,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to arrange to meet",
-   "exampleDe": "Wir wollen uns für Samstag verabreden.",
+   "exampleDe": "Wenn Sie Hilfe brauchen, verabreden Sie mit Herrn Professor Wilson eine Privatkonsultation!",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1701943",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1701943",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_206",
@@ -2470,10 +3478,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "supper",
-   "exampleDe": "Das Abendbrot ist fertig.",
+   "exampleDe": "Bei uns gibt es zum Abendbrot oft Hagebuttentee.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10465156",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10465156",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_207",
@@ -2482,10 +3495,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "playground",
-   "exampleDe": "Auf dem Spielplatz spielen viele Kinder.",
+   "exampleDe": "Er ist mit den Kindern zum Spielplatz gegangen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10122776",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10122776",
+   "exampleAuthor": "rmateo",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_208",
@@ -2494,10 +3512,15 @@
    "grammarTag": "Nomen",
    "register": "formell / Recht",
    "meaningEn": "expert report",
-   "exampleDe": "Das Gutachten liegt dem Gericht vor.",
+   "exampleDe": "Das Gutachten bestätigt die Echtheit des Dokuments.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #13218475",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/13218475",
+   "exampleAuthor": "mraz",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_209",
@@ -2506,10 +3529,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Gesundheit",
    "meaningEn": "to cope with",
-   "exampleDe": "Er konnte den Verlust kaum verkraften.",
+   "exampleDe": "Wird unser Planet die Bevölkerungsexplosion und den Klimawandel verkraften?",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11567081",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11567081",
+   "exampleAuthor": "Adelpa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_210",
@@ -2518,10 +3546,15 @@
    "grammarTag": "Adjektiv",
    "register": "neutral / Alltag",
    "meaningEn": "endless",
-   "exampleDe": "Die Straße schien endlos.",
+   "exampleDe": "Die Zeit hat kein Ende. Sie ist endlos.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11185773",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11185773",
+   "exampleAuthor": "Boshnjanin",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_211",
@@ -2530,10 +3563,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Kultur",
    "meaningEn": "critic",
-   "exampleDe": "Der Kritiker lobte den Film.",
+   "exampleDe": "Kritiker sind wie Eunuchen: sie wissen wie's geht, aber sie können's nicht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11256220",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11256220",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_212",
@@ -2542,10 +3580,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesundheit",
    "meaningEn": "nurse; carer",
-   "exampleDe": "Der Pfleger kümmert sich um die Patienten.",
+   "exampleDe": "Der Pfleger griff der kranken Frau stützend unter die Arme.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1270023",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1270023",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_213",
@@ -2554,10 +3597,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to make clear",
-   "exampleDe": "Ich möchte meine Position klarmachen.",
+   "exampleDe": "Du musst ihm die Wichtigkeit der Angelegenheit klarmachen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10116392",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10116392",
+   "exampleAuthor": "wolfgangth",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_214",
@@ -2566,10 +3614,15 @@
    "grammarTag": "Adverb",
    "register": "formell / Alltag",
    "meaningEn": "to such an extent",
-   "exampleDe": "Er war dermaßen müde, dass er einschlief.",
+   "exampleDe": "Ich habe noch nie ein so zickiges und dermaßen unausstehliches Mädchen gesehen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1019694",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1019694",
+   "exampleAuthor": "Sudajaengi",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_215",
@@ -2578,10 +3631,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Kultur",
    "meaningEn": "romance",
-   "exampleDe": "Die Romanze endete nach einem Sommer.",
+   "exampleDe": "Eigenliebe kann der Beginn sein einer lebenslangen Romanze.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1297111",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1297111",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_216",
@@ -2590,10 +3648,15 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to swear",
-   "exampleDe": "Er musste laut fluchen.",
+   "exampleDe": "Ich mag keine Menschen, die fluchen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #12424793",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/12424793",
+   "exampleAuthor": "Waldelfe",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_217",
@@ -2602,10 +3665,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "inventor",
-   "exampleDe": "Der Erfinder meldete ein Patent an.",
+   "exampleDe": "Esperanto hat als einzige lebende Plansprache ihren Erfinder überlebt.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #1087401",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/1087401",
+   "exampleAuthor": "Esperantostern",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_218",
@@ -2614,10 +3682,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Technik",
    "meaningEn": "power cut",
-   "exampleDe": "Wegen des Stromausfalls war es dunkel.",
+   "exampleDe": "Kryptoschürfen kann einen Stromausfall führen, weil es viel zu viel Energie verbraucht.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10704995",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10704995",
+   "exampleAuthor": "MrOhno",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_219",
@@ -2626,10 +3699,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Alltag",
    "meaningEn": "target",
-   "exampleDe": "Er wurde zur Zielscheibe der Kritik.",
+   "exampleDe": "Ihr Erfolg machte sie zur Zielscheibe des Neids.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10218773",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10218773",
+   "exampleAuthor": "Yorwba",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_220",
@@ -2638,10 +3716,15 @@
    "grammarTag": "Verb",
    "register": "formell / Recht",
    "meaningEn": "to exceed",
-   "exampleDe": "Sie dürfen die Höchstgeschwindigkeit nicht überschreiten.",
+   "exampleDe": "Unsere Sprache hat geholfen, Grenzen zu überschreiten.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #2282837",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/2282837",
+   "exampleAuthor": "al_ex_an_der",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_221",
@@ -2650,10 +3733,15 @@
    "grammarTag": "Verb",
    "register": "formell / Politik",
    "meaningEn": "to promote; to support",
-   "exampleDe": "Der Staat will erneuerbare Energien fördern.",
+   "exampleDe": "Es wird auch die wirtschaftliche Entwicklung der Stadt fördern.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #10301418",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/10301418",
+   "exampleAuthor": "VOsakosa",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_222",
@@ -2662,10 +3750,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Arbeit",
    "meaningEn": "customer (female)",
-   "exampleDe": "Die Kundin wartet an der Kasse.",
+   "exampleDe": "Die Kundin da ist schon hier, seit wir geöffnet haben.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11779688",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11779688",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   },
   {
    "id": "xv_006_223",
@@ -2674,10 +3767,15 @@
    "grammarTag": "Nomen",
    "register": "neutral / Politik",
    "meaningEn": "observer",
-   "exampleDe": "Ein Beobachter berichtete vom Ort.",
+   "exampleDe": "Ausländische Beobachter waren zur Wahl nicht zugelassen.",
    "trapWarning": "",
    "visualHint": "",
-   "diagramType": "COLLOCATION_NETWORK"
+   "diagramType": "COLLOCATION_NETWORK",
+   "exampleSource": "Tatoeba sentence #11502896",
+   "exampleUrl": "https://tatoeba.org/en/sentences/show/11502896",
+   "exampleAuthor": "Pfirsichbaeumchen",
+   "exampleLicence": "CC BY 2.0 FR",
+   "exampleSelection": "auto-selected, not reviewed"
   }
  ]
 }
