@@ -177,7 +177,7 @@ fun HoerenUebungScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 when {
-                    step == 0 -> ImmersiveButton("Zu den Fragen", { step = 1 }, "hoeren_uebung_start", accent = ac, icon = Icons.Rounded.ArrowForward)
+                    step == 0 -> ImmersiveButton("Zu den Fragen", { step = 1 }, "hoeren_uebung_start", accent = ac, icon = Icons.AutoMirrored.Rounded.ArrowForward)
                     step <= n -> {
                         val item = set.items[step - 1]
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
