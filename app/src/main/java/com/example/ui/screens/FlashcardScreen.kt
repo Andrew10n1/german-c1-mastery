@@ -166,7 +166,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 26.dp, vertical = 14.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
-            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
+            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(46.dp), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(150.dp)) {
