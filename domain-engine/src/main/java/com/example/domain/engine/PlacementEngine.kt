@@ -55,8 +55,15 @@ object PlacementEngine {
         /** Average estimate across the eight assessed C1 pillars. */
         val overallGrammarMastery: Float,
         /** True when every assessed grammar pillar has the minimum evidence for a starting estimate. */
-        val calibrated: Boolean
+        val calibrated: Boolean,
+        /** Coverage level the first sessions should be pitched at (see [CoverageLevel]). */
+        val coverageLevel: CoverageLevel = CoverageLevel.NEAR_C1,
+        /** Pillars whose answers disagree or are too few to trust; a re-ask there adds the most evidence. */
+        val lowEvidencePillars: List<C1Pillar> = emptyList()
     )
+
+    /** Coarse starting band. Wording in the UI stays orientation, never a grade. */
+    enum class CoverageLevel { FAR_BELOW_C1, BELOW_C1, NEAR_C1 }
 
     /** Floor/ceiling on the mastery scale per band, used to clamp estimates. */
     private const val B1_FLOOR = 25f
@@ -80,6 +87,12 @@ object PlacementEngine {
 
     /** Items answered at a tier far from the pillar's current estimate move it more. */
     private const val TIER_WEIGHT = 4.0f
+
+    /** Extra pull toward the floor for a wrong answer on a tier 1-2 item. */
+    private const val EASY_MISS_PULL = 0.25f
+
+    private const val FAR_BELOW_MAX = 38f
+    private const val BELOW_MAX = 52f
 
     /**
      * Score the placement. Answers may cover any subset of items; unanswered pillars
@@ -109,6 +122,11 @@ object PlacementEngine {
                     } else {
                         val miss = (mastery - tierBand).coerceAtLeast(0f)
                         mastery -= (miss * 0.35f + TIER_WEIGHT * answer.difficultyTier * 0.25f)
+                        // A miss on an easy item (tier <= 2) is strong evidence of a learner far
+                        // below C1: pull toward the floor so the start is not pitched too high.
+                        if (answer.difficultyTier <= 2) {
+                            mastery -= (mastery - B1_FLOOR).coerceAtLeast(0f) * EASY_MISS_PULL
+                        }
                     }
                 }
                 val clamped = mastery.coerceIn(B1_FLOOR, C1_CEILING)
@@ -128,10 +146,24 @@ object PlacementEngine {
         val calibrated = C1Pillar.entries.all { pillar ->
             byPillar[pillar].orEmpty().size >= MIN_ITEMS_PER_PILLAR
         }
+        val lowEvidence = C1Pillar.entries.filter { pillar ->
+            val items = byPillar[pillar].orEmpty()
+            items.size < MIN_ITEMS_PER_PILLAR ||
+                (items.size >= 2 && items.any { it.correct } && items.any { !it.correct })
+        }
+        // Without any answers there is no measurement: stay at the neutral band.
+        val level = when {
+            answers.isEmpty() -> CoverageLevel.NEAR_C1
+            overallGrammar <= FAR_BELOW_MAX -> CoverageLevel.FAR_BELOW_C1
+            overallGrammar <= BELOW_MAX -> CoverageLevel.BELOW_C1
+            else -> CoverageLevel.NEAR_C1
+        }
         return PlacementResult(
             placedPillars = placed,
             overallGrammarMastery = overallGrammar,
-            calibrated = calibrated
+            calibrated = calibrated,
+            coverageLevel = level,
+            lowEvidencePillars = lowEvidence
         )
     }
 }
