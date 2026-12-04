@@ -82,7 +82,7 @@ class GrammarClozeLoaderTest {
 
     @Test
     fun missingPromptFallsBackToConstant() {
-        val noPrompt = tatoeba("noprompt").replace(""""prompt":"Welches Wort stand im Originalsatz?","""", "")
+        val noPrompt = tatoeba("noprompt").replace("\"prompt\":\"Welches Wort stand im Originalsatz?\",", "")
         assertEquals(GrammarClozeLoader.PROMPT_DE, GrammarClozeLoader.parse(arr(noPrompt))[0].promptDe)
     }
 }

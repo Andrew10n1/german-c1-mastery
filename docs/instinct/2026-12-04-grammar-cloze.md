@@ -16,3 +16,5 @@
   ClozeBatchIntegrityTest (real assets). Local pre-check of all batches passed (counts, options,
   prompts, URLs). App side UNCOMPILED until CI.
 - Wikipedia batches 007-009 wired (lane G, 1,200 items, CC BY-SA 4.0, ids offset, all unique across the 8 files): total cloze items 2,581. UNCOMPILED at app level until CI.
+
+- 13:17 (Instinct): fixed missingPromptFallsBackToConstant, the test fixture string replace was malformed (test bug, not loader). UNCOMPILED until CI.
