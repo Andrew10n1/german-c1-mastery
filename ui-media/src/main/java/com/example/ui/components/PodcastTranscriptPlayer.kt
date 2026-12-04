@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -724,7 +725,11 @@ fun PodcastPlayerCard(
                     durationLabel = episodeDurationLabel.orEmpty(),
                     artworkUrl = episodeArtworkUrl,
                     artworkPublisher = episodeSourceName ?: mission.sourceName,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .widthIn(max = 420.dp)
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
                 )
                 EpisodeMetaLine(
                     episode = episode,
@@ -2186,8 +2191,8 @@ fun EditorialCoverPanel(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        com.example.ui.ds.PaletteB.BgBase,
-                        com.example.ui.ds.PaletteB.BgBase,
+                        androidx.compose.ui.graphics.Color(0xFF3B2F8F),
+                        androidx.compose.ui.graphics.Color(0xFF1B2466),
                         com.example.ui.ds.PaletteB.BgBase
                     )
                 )
@@ -2241,28 +2246,25 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                val c = Offset(w * 0.78f, h * 0.30f)
+                val c = Offset(w * 0.5f, h * 0.34f)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        listOf(ember.copy(alpha = 0.38f), androidx.compose.ui.graphics.Color.Transparent),
+                        center = c,
+                        radius = w * 0.46f
+                    ),
+                    radius = w * 0.46f,
+                    center = c
+                )
                 for (i in 1..4) {
                     drawCircle(
-                        color = ember.copy(alpha = 0.9f - i * 0.18f),
-                        radius = w * 0.07f * i,
+                        color = ember.copy(alpha = 0.7f - i * 0.14f),
+                        radius = w * 0.075f * i,
                         center = c,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 2.dp.toPx())
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 1.5.dp.toPx())
                     )
                 }
-                drawCircle(color = ember, radius = 6.dp.toPx(), center = c)
-                val bars = 14
-                val bw = w * 0.5f / bars
-                for (i in 0 until bars) {
-                    val amp = 0.04f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.9f))
-                    drawLine(
-                        color = ember.copy(alpha = 0.8f),
-                        start = Offset(w * 0.08f + i * bw, h * 0.62f - h * amp),
-                        end = Offset(w * 0.08f + i * bw, h * 0.62f + h * amp),
-                        strokeWidth = 3.dp.toPx(),
-                        cap = androidx.compose.ui.graphics.StrokeCap.Round
-                    )
-                }
+                drawCircle(color = androidx.compose.ui.graphics.Color.White, radius = 9.dp.toPx(), center = c)
             }
         }
         Column(
@@ -2280,8 +2282,8 @@ fun EditorialCoverPanel(
             Text(
                 text = title,
                 style = DsArticleTitle,
-                color = palette.textPrimary,
-                maxLines = 5,
+                color = androidx.compose.ui.graphics.Color.White,
+                maxLines = 4,
                 overflow = TextOverflow.Ellipsis
             )
             val stamp = listOfNotNull(
