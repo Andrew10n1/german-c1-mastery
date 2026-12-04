@@ -34,7 +34,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import com.example.ui.ds.DialogText
+import com.example.ui.ds.ImmersiveDialog
+import com.example.ui.ds.ImmersiveMenuRow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -1516,67 +1518,54 @@ fun PodcastPlayerCard(
     }
 
     if (showSleepPicker) {
-        AlertDialog(
-            onDismissRequest = { showSleepPicker = false },
-            title = { Text("Einschläfer-Timer") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Text(
-                        text = "Die Wiedergabe wird nach der gewählten Zeit automatisch pausiert.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+        ImmersiveDialog(
+            title = "Einschläfer-Timer",
+            onDismiss = { showSleepPicker = false },
+            tag = "podcast_sleep_dialog",
+            dismissText = "Abbrechen"
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                DialogText("Die Wiedergabe wird nach der gewählten Zeit automatisch pausiert.")
+                enumValues<SleepTimerOption>().forEach { option ->
+                    ImmersiveMenuRow(
+                        label = option.labelDe,
+                        onClick = {
+                            val now = System.currentTimeMillis()
+                            sleepTimer = SleepTimerState(option, sleepTimerDeadline(now, option))
+                            sleepNowMs = now
+                            sleepNoticeDe = null
+                            showSleepPicker = false
+                        },
+                        tag = "podcast_sleep_option_${option.minutes}"
                     )
-                    enumValues<SleepTimerOption>().forEach { option ->
-                        TextButton(
-                            onClick = {
-                                val now = System.currentTimeMillis()
-                                sleepTimer = SleepTimerState(option, sleepTimerDeadline(now, option))
-                                sleepNowMs = now
-                                sleepNoticeDe = null
-                                showSleepPicker = false
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("podcast_sleep_option_${option.minutes}")
-                        ) { Text(option.labelDe) }
-                    }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = { showSleepPicker = false }) { Text("Abbrechen") }
             }
-        )
+        }
     }
 
     if (showModelDownloadConfirm) {
-        AlertDialog(
-            onDismissRequest = { showModelDownloadConfirm = false },
-            title = { Text("Sprachmodell herunterladen?") },
-            text = {
-                Text(
-                    "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, WLAN empfohlen. " +
-                        "Ohne Anbieter-Transkript erstellt Whisper nach dem Download eines."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showModelDownloadConfirm = false
-                        asrJob = scope.launch {
-                            try {
-                                asr.downloadModelExplicitly()
-                            } finally {
-                                asrJob = null
-                            }
-                        }
+        ImmersiveDialog(
+            title = "Sprachmodell herunterladen?",
+            onDismiss = { showModelDownloadConfirm = false },
+            tag = "podcast_model_download_dialog",
+            confirmText = "Herunterladen",
+            onConfirm = {
+                showModelDownloadConfirm = false
+                asrJob = scope.launch {
+                    try {
+                        asr.downloadModelExplicitly()
+                    } finally {
+                        asrJob = null
                     }
-                ) { Text("Herunterladen") }
+                }
             },
-            dismissButton = {
-                TextButton(onClick = { showModelDownloadConfirm = false }) { Text("Abbrechen") }
-            }
-        )
+            dismissText = "Abbrechen"
+        ) {
+            DialogText(
+                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, WLAN empfohlen. " +
+                    "Ohne Anbieter-Transkript erstellt Whisper nach dem Download eines."
+            )
+        }
     }
 }
 

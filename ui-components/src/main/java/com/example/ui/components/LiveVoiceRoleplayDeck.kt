@@ -49,7 +49,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.AlertDialog
+import com.example.ui.ds.DialogText
+import com.example.ui.ds.ImmersiveDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -96,30 +97,25 @@ private fun LiveVoiceConsentDialog(
     onDismiss: () -> Unit,
     onConsent: () -> Unit
 ) {
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text("Sprachaufnahme (§38)") },
-            text = {
-                // 29 Nov 2026 (privacy review, item 9): the dialog used to disclose only local
-                // retention. A Live conversation streams microphone audio to Google Gemini Live
-                // (GeminiLiveVoiceController.kt:774 sendAudioRealtime → GeminiApiClient.kt:365
-                // connectLive, generativelanguage.googleapis.com) for the whole session — the
-                // user must know before consenting. Local retention is a separate setting.
-                Text(
-                    "Für Sprechübungen nutzt die App das Mikrofon. Im Live-Gespräch wird deine Stimme " +
-                        "in Echtzeit an Google Gemini Live übertragen, damit die KI antworten kann — " +
-                        "nur während des Gesprächs. Aufnahmen werden nur nach deiner " +
-                        "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
-                        "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = onConsent) { Text("Zustimmen") }
-            },
-            dismissButton = {
-                TextButton(onClick = onDismiss) { Text("Nicht jetzt") }
-            }
-        )
+        // Immersive dialog (4 Dec 2026, worker 4, UNCOMPILED). Texts, buttons and callbacks unchanged.
+        ImmersiveDialog(
+            title = "Sprachaufnahme (§38)",
+            onDismiss = onDismiss,
+            tag = "live_voice_consent_dialog",
+            confirmText = "Zustimmen",
+            onConfirm = onConsent,
+            dismissText = "Nicht jetzt"
+        ) {
+            // 29 Nov 2026 (privacy review, item 9): the dialog discloses that Live streams microphone audio
+            // to Google Gemini Live for the whole session. Wording kept verbatim.
+            DialogText(
+                        "Für Sprechübungen nutzt die App das Mikrofon. Im Live-Gespräch wird deine Stimme " +
+                            "in Echtzeit an Google Gemini Live übertragen, damit die KI antworten kann — " +
+                            "nur während des Gesprächs. Aufnahmen werden nur nach deiner " +
+                            "Einstellung (Profil → „Sprachaufnahmen lokal speichern“) lokal behalten. " +
+                            "Du kannst die Zustimmung jederzeit in den Einstellungen widerrufen."
+            )
+        }
 }
 
 @Composable
@@ -565,7 +561,10 @@ fun LiveVoiceRoleplayDeck(
     }
 }
 
-/** Lane J (3 Dec 2026 Berlin, Instinct): flat Sprechen stage. Orb, caption, status, one big line. */
+/**
+ * Sprechen stage (4 Dec 2026, worker 4, UNCOMPILED; was Lane J flat stage). Orb with three level-reactive
+ * rings in the Sprechen rose hue (no gold/amber), glass status chip, 28sp serif line. Signature and tag live_orb unchanged.
+ */
 @Composable
 fun LiveOrbStage(
     caption: String,
@@ -575,53 +574,69 @@ fun LiveOrbStage(
     isLive: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val P = com.example.ui.ds.PaletteB
+    val accent = com.example.ui.ds.SkillAccent.Sprechen
     val lv = level.coerceIn(0f, 1f)
+    val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "orb").animateFloat(
+        initialValue = 0.94f, targetValue = 1.06f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(1600), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "orb_pulse"
+    )
+    val breathe = if (isLive) pulse else 1f
     Column(
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
             text = caption.uppercase(),
-            style = com.example.ui.ds.DaylightLabel,
-            color = P.TextSecondary.copy(alpha = 0.7f),
+            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 1.sp, fontSize = 13.sp),
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Box(
-            modifier = Modifier.size(200.dp).testTag("live_orb"),
+            modifier = Modifier.size(260.dp).testTag("live_orb"),
             contentAlignment = Alignment.Center
         ) {
             androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                val k = 1f + 0.18f * lv + if (isLive) 0.04f else 0f
-                val r = size.minDimension / 2f * k.coerceAtMost(1.2f)
+                val base = size.minDimension / 2f
+                val core = base * 0.46f * (1f + 0.22f * lv) * breathe
+                for (i in 3 downTo 1) {
+                    val rr = core * (1f + i * (0.30f + 0.16f * lv))
+                    drawCircle(
+                        color = accent.glow.copy(alpha = (0.20f - i * 0.04f).coerceAtLeast(0.04f)),
+                        radius = rr, center = center,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = (3.5f - i * 0.6f).dp.toPx())
+                    )
+                }
                 drawCircle(
                     brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                        0f to P.GlowLavender.copy(alpha = 0.95f),
-                        0.38f to P.AccentViolet.copy(alpha = 0.42f),
-                        0.70f to P.AccentBlue.copy(alpha = 0.14f),
-                        1f to androidx.compose.ui.graphics.Color.Transparent,
-                        center = center,
-                        radius = r
+                        0f to accent.bright.copy(alpha = 0.55f), 1f to androidx.compose.ui.graphics.Color.Transparent,
+                        center = center, radius = base
                     ),
-                    radius = r,
-                    center = center
+                    radius = base, center = center
+                )
+                drawCircle(
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color.White, accent.glow)),
+                    radius = core, center = center
                 )
             }
         }
         Text(
             text = status,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            style = com.example.ui.ds.DaylightLabel,
-            color = P.AccentVioletLight
+            modifier = Modifier
+                .semantics { liveRegion = LiveRegionMode.Polite }
+                .background(com.example.ui.ds.Immersive.Glass, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp),
+            color = androidx.compose.ui.graphics.Color.White
         )
         Text(
             text = bigLine,
-            style = com.example.ui.ds.daylightSerif(24.sp),
-            color = P.TextPrimary,
+            style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, lineHeight = 34.sp),
+            color = androidx.compose.ui.graphics.Color.White,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 4,
             overflow = TextOverflow.Ellipsis,
