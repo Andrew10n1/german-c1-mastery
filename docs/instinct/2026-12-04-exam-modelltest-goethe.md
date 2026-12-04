@@ -15,3 +15,4 @@
 - 14:10: Prüfungstraining / Modelltest task player (shared by both): option tiles with letter badges and instant colour states instead of outline rows, passage in a card, instruction in an info row, progress bar. All test tags kept. Werkzeuge subtitles shortened. UNCOMPILED at app level until CI.
 - 14:11: Coach hub action tiles (DsActionTile) now filled, no outline, 64dp. Placement question and ExamSimulation options use ExamOptionTile; ExamSimulation items no longer sit in a card. ArticleReader left as is (already editorial serif, drop cap, drawer). UNCOMPILED at app level until CI.
 - 14:16: body copy in the new exam screens set to regular weight, 16sp; result buttons full width. UNCOMPILED at app level until CI.
+- 14:19: KI-Training drill options are ExamOptionTile (was ghost rows with plain check marks and red text), explanation in an info row. UNCOMPILED at app level until CI.

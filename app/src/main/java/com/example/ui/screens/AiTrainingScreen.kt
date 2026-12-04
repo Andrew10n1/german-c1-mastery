@@ -164,23 +164,18 @@ private fun AiTrainingDrillSection(
                         item.options.forEachIndexed { index, option ->
                             val selected = arena.selectedOptionIndex == index
                             val revealed = arena.isSubmitted
-                            val mood = when {
-                                revealed && index == item.correctIndex -> DsMood.SUCCESS
-                                revealed && selected -> DsMood.DANGER
-                                else -> DsMood.NEUTRAL
+                            val st = when {
+                                revealed && index == item.correctIndex -> com.example.ui.ds.ExamTileState.Right
+                                revealed && selected -> com.example.ui.ds.ExamTileState.Wrong
+                                revealed -> com.example.ui.ds.ExamTileState.Dim
+                                selected -> com.example.ui.ds.ExamTileState.Selected
+                                else -> com.example.ui.ds.ExamTileState.Idle
                             }
-                            if (mood == DsMood.NEUTRAL) {
-                                DsGhostAction(
-                                    text = option,
-                                    onClick = { if (!revealed && !arena.isRecording && !arena.isAdvancing) onSelectArenaOption(index) }
-                                )
-                            } else {
-                                Text(
-                                    (if (mood == DsMood.SUCCESS) "✓ " else "✗ ") + option,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = if (mood == DsMood.SUCCESS) palette.tertiaryAccent else palette.warningRed
-                                )
-                            }
+                            com.example.ui.ds.ExamOptionTile(
+                                ('A' + index).toString(), option, st,
+                                { if (!revealed && !arena.isRecording && !arena.isAdvancing) onSelectArenaOption(index) },
+                                "ai_training_option_$index"
+                            )
                         }
                         if (arena.isSubmitted) {
                             arena.submissionError?.let {
@@ -199,15 +194,11 @@ private fun AiTrainingDrillSection(
                             // Möglichkeiten hier nicht funktionieren") — it
                             // is authored per item in the banks and required
                             // of AI drills, and was never rendered before.
-                            Text(
-                                "WARUM DAS STIMMT",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.accentFor(DsMood.PRIMARY)
+                            com.example.ui.ds.ExamInfoRow(
+                                "Warum das stimmt",
+                                listOfNotNull(item.explanationDe, item.trapNote.takeIf { it.isNotBlank() }),
+                                "ai_training_explanation", initiallyOpen = true
                             )
-                            Text(item.explanationDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                            if (item.trapNote.isNotBlank()) {
-                                Text(item.trapNote, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                            }
                             DsGlowButton(
                                 text = if (arena.isAdvancing) "Nächste Aufgabe wird geladen …" else "Weiter",
                                 onClick = onAdvanceArena,
