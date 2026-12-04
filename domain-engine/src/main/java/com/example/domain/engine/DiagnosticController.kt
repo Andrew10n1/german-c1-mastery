@@ -1168,8 +1168,7 @@ class DiagnosticController(
             // days, and finished anchors stay out until the pool is used up.
             recentSessionFormats = SessionVarietyLog.recentFormats(sessionContentLog, todayEpochDay),
             recentSessionTopics = SessionVarietyLog.recentTopics(sessionContentLog, todayEpochDay),
-            usedAnchorIds = SessionVarietyLog.usedAnchorIds(sessionContentLog),
-            todayEpochDay = todayEpochDay
+            usedAnchorIds = SessionVarietyLog.usedAnchorIds(sessionContentLog)
         )
 
         // Persist each beat's predicted EVPM so a later plan build can score the

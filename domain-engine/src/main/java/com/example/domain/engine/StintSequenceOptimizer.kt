@@ -142,8 +142,7 @@ object StintSequenceOptimizer {
         // session-content log (SessionVarietyLog). Empty sets keep legacy behavior.
         recentSessionFormats: Set<String> = emptySet(),
         recentSessionTopics: Set<String> = emptySet(),
-        usedAnchorIds: Set<String> = emptySet(),
-        todayEpochDay: Long = 0L
+        usedAnchorIds: Set<String> = emptySet()
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
