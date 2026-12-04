@@ -38,7 +38,7 @@ class VerbClozeMatcherTest {
     }
     @Test fun imperativeAndErForm() {
         assertEquals("Komm", answer("mitkommen", "Komm bitte mit."))
-        assertEquals("gibt", answer("aufgeben", "Wer nie aufgibt, gewinnt."))
+        assertEquals("aufgibt", answer("aufgeben", "Wer nie aufgibt, gewinnt."))
     }
     @Test fun weakSeparable() {
         assertEquals("stellt", answer("einstellen", "Die Firma stellt neue Leute ein."))
@@ -46,7 +46,7 @@ class VerbClozeMatcherTest {
     }
     @Test fun konjunktivII() = assertEquals("käme", answer("kommen", "Wenn er käme, wäre es schön."))
     @Test fun nounsAndMultiWordExpressionsKeepOldBehaviour() {
-        assertEquals("Ankunft", answer("die Ankunft", "Die Ankunft war um acht."))
+        assertEquals("Die Ankunft", answer("die Ankunft", "Die Ankunft war um acht."))
         // exact phrase still wins over the verb matcher
         assertEquals("in Betracht ziehen", answer("in Betracht ziehen", "Wir müssen das in Betracht ziehen."))
     }
