@@ -8,32 +8,191 @@
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
-   "domain": "ENVIRONMENT_URBAN",
-   "titleDe": "Biodiversität: Versicherungshypothese und Versicherungswert",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Aufmerksamkeits-Erholungs-Theorie: Aufmerksamkeitsermüdung",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "Nach der ökologischen Versicherungshypothese (Ecological Insurance Hypothesis) kann erwartet werden, dass eine Erhöhung der Artenzahl (und/oder der genetischen Variabilität innerhalb der Populationen einer Art) eine stabilisierende Wirkung auf verschiedene Prozessparameter ökologischer Systeme hat. Mit Erhöhung der Artenzahl steigt die Wahrscheinlichkeit, dass mehrere Arten vorkommen, die eine sehr ähnliche ökologische Funktion ausüben können (funktionale Redundanz), sich jedoch in ihren Umwelttoleranzen unterscheiden. [1] Eine hohe Artenzahl ist auch eine Bedingung dafür, dass in einem Ökosystem eine große Anzahl verschiedener ökologischer Funktionen übernommen werden kann (funktionale Diversität). Verändern sich die Umweltbedingungen, so kann eine zuvor wenig bedeutsame Funktion relevant werden. Wird beispielsweise ein zuvor extern reichlich mit reaktiven Stickstoffverbindungen versorgtes Ökosystem von der Stickstoffquelle abgeschnitten, steigt die Bedeutung Stickstoff-fixierender Organismen. In einem artenreichen Ökosystem ist die Wahrscheinlichkeit höher, dass bereits Arten vorhanden sind, die diese Funktion ausüben können. [2] Wenn durch biologische Vielfalt – entsprechend der ökologischen Versicherungshypothese oder ähnlichen Mechanismen – eine Stabilisierung von Prozessen und Zuständen ökologischer Systeme erfolgt, kann der Biodiversität ein Versicherungswert zugeordnet werden. [3] Durch eine hohe Biodiversität werden also Ökosystemdienstleistungen der Tendenz nach zuverlässiger nutzbar. Umweltökonomisch betrachtet ist der Versicherungswert ein Optionswert angesichts einer ungewissen Zukunft, da das Ausmaß künftiger Störungen, die eine Stabilisierung erfordern, nicht bekannt ist.",
+   "passageDe": "Die dauerhafte Nutzung der gerichteten Aufmerksamkeit bedarf einer willentlichen Anstrengung. Vor allem, wenn noch andere Dinge vorhanden sind, die ablenken oder stören könnten. [1] Die Fähigkeit, gerichtete Aufmerksamkeit zu verwenden, kann mit der Zeit, wie ein Muskel, ermüden und somit die Konzentration auf die Aufgabe erschweren oder sogar ganz zum Erliegen bringen. Klassische Faktoren, die die Aufmerksamkeitsermüdung fördern, sind Ablenkungen, Multitasking-Verhalten, laute Geräusche, geschäftige städtische Umgebungen oder schlechter Schlaf. Eine hohe Ausprägung an Aufmerksamkeitsermüdung kann es unmöglich machen, die Aufgabe durchzuführen. [2] Die Schwächung der gezielten Aufmerksamkeit führt dazu, dass man immer mehr abgelenkt wird. [3] Die Aufmerksamkeitsermüdung hat aber nicht nur Folgen auf unsere Leistung im Beruf, in der Schule oder Zuhause, sondern kann auch unsere persönlichen Beziehungen verschlechtern, in dem sie unsere Fähigkeit, anderen zuzuhören, heruntersetzt. Klare Anzeichen für eine Aufmerksamkeitsermüdung sind Konzentrationsverlust, ein Aufmerksamkeitsdefizit und mentale Ermüdungserscheinungen. Diese Symptome können zu einer heruntergesetzten Selbstkontrolle oder Entscheidungsfindung führen",
    "pool": [
-    "Es konnte etwa bei Wirbeltierarten gezeigt werden, dass die genetische Vielfalt von bedrohten Arten tatsächlich niedriger ist als diejenige von ungefährdeten und dass sie im Zuge der dramatischen Bestandsrückgänge der vergangenen Jahrzehnte aktuell weiter abfällt.",
-    "Diese Abstufungen beschreiben Diversitätsmuster in Abhängigkeit von den beobachteten Flächen in verschiedenen Maßstäben: punktuell, lokal und regional.",
-    "Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.",
-    "Dies ist zumindest immer dann der Fall, wenn von den Prozessen und Zuständen Ökosystemdienstleistungen abhängen.",
-    "Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind."
+    "Dabei werden nur bestimmte Reize verarbeitet und weitergeleitet.",
+    "Dieses weltweit verbreitete, alltägliche Phänomen ist als geistige Ermüdung bekannt, die die Schwierigkeit der Unterscheidung von Umweltreizen und der Priorisierung relevanter Informationen erhöht.",
+    "Diese störenden Faktoren müssen unterdrückt werden, was zu einer vermehrten mentalen Anstrengung führt.",
+    "Sie können ihre Aufgaben nicht mehr so effektiv erledigen.",
+    "Es gibt sechs Hauptbereiche, die bei geistiger Ermüdung betroffen sind: Input, Denken, Verhalten, exekutive Funktionen, Emotionen und soziale Interaktionen."
    ],
    "questions": [
     {
      "id": "lesen_t2_satz_wp01_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 2,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.“"
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese störenden Faktoren müssen unterdrückt werden, was zu einer vermehrten mentalen Anstrengung führt.“"
     },
     {
      "id": "lesen_t2_satz_wp01_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 4,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind.“"
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieses weltweit verbreitete, alltägliche Phänomen ist als geistige Ermüdung bekannt, die die Schwierigkeit der Unterscheidung von Umweltreizen und der Priorisierung relevanter Informationen erhöht.“"
     },
     {
      "id": "lesen_t2_satz_wp01_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es gibt sechs Hauptbereiche, die bei geistiger Ermüdung betroffen sind: Input, Denken, Verhalten, exekutive Funktionen, Emotionen und soziale Interaktionen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Aufmerksamkeits-Erholungs-Theorie",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeits-Erholungs-Theorie&oldid=264127651",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeits-Erholungs-Theorie&action=history",
+    "revisionId": 264127651,
+    "revisionTimestamp": "2026-02-09T16:33:27Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Aufmerksamkeits-Erholungs-Theorie“, Wikipedia (de), Version 264127651 vom 2026-02-09, https://de.wikipedia.org/w/index.php?title=Aufmerksamkeits-Erholungs-Theorie&oldid=264127651 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp02",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Aufmerksamkeitsverschiebung: Neuronale Überlappung für offene und verdeckte Aufmerksamkeit",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Obwohl es nach der Betrachtung von Posners Forschung logisch erscheint, zu dem Schluss zu kommen, dass verdeckte und offene Aufmerksamkeitsverschiebungen unterschiedliche neuronale Mechanismen nutzen, haben andere, neuere Studien mehr Überschneidungen als Unterschiede gezeigt. Mehrere Studien haben gezeigt, dass sowohl bei offenen als auch bei verdeckten Aufmerksamkeitsverschiebungen Aktivität im Frontallappen, im Parietallappen und im lateralen Occipitallappen auftritt. Dies unterstützt die prämotorische Aufmerksamkeitstheorie. [1] Unter Einsatz der funktionellen Magnetresonanztomographie (fMRI) haben Corbetta et al. herausgefunden, dass bei Aufgaben mit offener und verdeckter Aufmerksamkeitsverschiebung eine Aktivierung in denselben Bereichen auftrat, nämlich im Frontal-, Parietal- und Temporallappen. [2] Es ist jedoch wichtig zu beachten, dass für den verdeckten und den offenen Zustand unterschiedliche Aufgaben verwendet wurden. Bei einer Aufgabe wurde eine Sonde auf die Fovea des Probanden gerichtet, während bei einer anderen Aufgabe die Sonde im peripheren Sichtfeld des Teilnehmers gezeigt wurde, wodurch es fraglich ist, ob diese Ergebnisse direkt verglichen werden können. Nobre et al. versuchten auch festzustellen, ob verdeckte und offene Aufmerksamkeitsverschiebungen eine Aktivierung in denselben Gehirnbereichen zeigten. Auch hier wurde die fMRI-Technologie verwendet, sowie zwei separate Aufgaben, eine für verdeckte Aufmerksamkeit und eine für offene Aufmerksamkeit. Die Ergebnisse zeigten eine Überlappung der aktivierten Bereiche für offene und verdeckte Aufmerksamkeitsverschiebungen, hauptsächlich in den Parietal- und Frontallappen. [3] Man sollte sich fragen, ob diese zusätzliche Aktivierung mit der ausgewählten Aufgabe für den verdeckten Zustand zu tun hat oder ob sie eher spezifisch für eine verdeckte Aufmerksamkeitsverschiebung ist.",
+   "pool": [
+    "Es zeigte sich jedoch, dass ein Bereich spezifisch für verdeckte Aufmerksamkeit war, nämlich der rechte dorsolaterale Kortex; typischerweise verbunden mit willkürlichen Aufmerksamkeitsverschiebungen und dem Arbeitsgedächtnis.",
+    "Außerdem wurde in dieser Studie berichtet, dass bei verdeckten Aufmerksamkeitsverschiebungen höhere Aktivitätsgrade als unter Bedingungen offener Aufmerksamkeit auftraten.",
+    "Insbesondere zeigten beide Aktivierungen in der dorsalen prämotorischen Region, dem frontalen Augenfeldbereich und dem oberen parietalen Kortex (superior parietal cortex – SPC), obwohl der SPC unter endogenen Bedingungen eine stärkere Aktivierung aufwies.",
+    "Während diese Studien hinsichtlich der Bereiche übereinstimmen, sind sie sich nicht immer einig, ob eine offene oder verdeckte Aufmerksamkeitsverschiebung mehr Aktivierung verursacht.",
+    "Dieser Bericht versucht, die Forschung in Bezug auf die neuronalen Korrelate dieser physischen Aufmerksamkeitsverschiebungen zu untersuchen und konzentriert sich dabei besonders auf die Bereiche der offenen und verdeckten Aufmerksamkeit sowie der freiwilligen und automatischen Aufgabenverschiebungen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp02_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während diese Studien hinsichtlich der Bereiche übereinstimmen, sind sie sich nicht immer einig, ob eine offene oder verdeckte Aufmerksamkeitsverschiebung mehr Aktivierung verursacht.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp02_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem wurde in dieser Studie berichtet, dass bei verdeckten Aufmerksamkeitsverschiebungen höhere Aktivitätsgrade als unter Bedingungen offener Aufmerksamkeit auftraten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp02_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es zeigte sich jedoch, dass ein Bereich spezifisch für verdeckte Aufmerksamkeit war, nämlich der rechte dorsolaterale Kortex; typischerweise verbunden mit willkürlichen Aufmerksamkeitsverschiebungen und dem Arbeitsgedächtnis.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Aufmerksamkeitsverschiebung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&oldid=269908817",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&action=history",
+    "revisionId": 269908817,
+    "revisionTimestamp": "2026-08-23T12:02:08Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Aufmerksamkeitsverschiebung“, Wikipedia (de), Version 269908817 vom 2026-08-23, https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&oldid=269908817 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp03",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität: Ebenen, Maße und Indikatoren für die Biodiversität",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Funktionale Biodiversität – die Vielfalt realisierter ökologischer Funktionen und Prozesse im Ökosystem (zum Beispiel abgeschätzt anhand der Anzahl verschiedener Lebensformtypen oder ökologischer Gilden). In der Praxis lässt sich die taxonomische Diversität (in der Regel auf Artebene) quantitativ messen und vergleichen mit Diversitätsindices. Ein Ansatz, die Artenvielfalt in einem größeren Zusammenhang als dem der einzelnen Lebensgemeinschaft zu messen, stammt von Robert H. Whittaker. [1] Diese Abstufungen beschreiben Diversitätsmuster in Abhängigkeit von den beobachteten Flächen in verschiedenen Maßstäben: punktuell, lokal und regional. Die UN-Biodiversitätskonvention hat die Entwicklung von Indikatoren (englisch indicators) für die Ermittlung der globalen Biodiversität der Biodiversity Indicators Partnership (BIP) übertragen. [2] die Zahl der Träger von traditionellem Naturwissen unter indigenen Völkern und linguistische Diversität bei diesen. Nach einer Untersuchung von Biodiversitätsdaten von 24 verschiedenen Taxa im Jahr 2017 sind insbesondere Vögel überrepräsentiert, während Insekten und andere Gliederfüßer unterrepräsentiert sind. [3] Aus diesem Grunde sollte die Forschung mehr für weniger „charismatische“ Arten werben und Initiativen wie Citizen Science entwickeln.",
+   "pool": [
+    "Dabei handelt es sich aufgrund methodischer Schwierigkeiten oft nicht um Maßzahlen für die Biodiversität selbst, sondern um besser bekannte oder leichter messbare Ersatzgrößen (englisch proxies).",
+    "Er teilt die Artendiversität in Alpha-, Beta-, Gamma-, Delta- und Epsilon-Diversität ein.",
+    "Auch die OECD und die Europäische Umweltagentur weisen darauf hin, dass die bisherigen Maßnahmen zum Schutz der biologische Vielfalt längst nicht ausreichend seien.",
+    "Während sich interessierte Wissenschaftler und Firmen-Vertreter in der Vergangenheit frei an der Biodiversität fremder Länder bedienen konnten (Biopiraterie), führte die Biodiversitätskonvention Eigentumsrechte eines Staates an seinen genetischen Ressourcen ein.",
+    "Außerdem korrelierte nicht die Forschungsaktivität, sondern vielmehr die gesellschaftlichen Präferenzen mit diesem Bias."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp03_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er teilt die Artendiversität in Alpha-, Beta-, Gamma-, Delta- und Epsilon-Diversität ein.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp03_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei handelt es sich aufgrund methodischer Schwierigkeiten oft nicht um Maßzahlen für die Biodiversität selbst, sondern um besser bekannte oder leichter messbare Ersatzgrößen (englisch proxies).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp03_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem korrelierte nicht die Forschungsaktivität, sondern vielmehr die gesellschaftlichen Präferenzen mit diesem Bias.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biodiversität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&action=history",
+    "revisionId": 270842972,
+    "revisionTimestamp": "2026-09-28T06:24:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Biodiversität“, Wikipedia (de), Version 270842972 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp04",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität: Versicherungshypothese und Versicherungswert",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach der ökologischen Versicherungshypothese (Ecological Insurance Hypothesis) kann erwartet werden, dass eine Erhöhung der Artenzahl (und/oder der genetischen Variabilität innerhalb der Populationen einer Art) eine stabilisierende Wirkung auf verschiedene Prozessparameter ökologischer Systeme hat. Mit Erhöhung der Artenzahl steigt die Wahrscheinlichkeit, dass mehrere Arten vorkommen, die eine sehr ähnliche ökologische Funktion ausüben können (funktionale Redundanz), sich jedoch in ihren Umwelttoleranzen unterscheiden. [1] Eine hohe Artenzahl ist auch eine Bedingung dafür, dass in einem Ökosystem eine große Anzahl verschiedener ökologischer Funktionen übernommen werden kann (funktionale Diversität). Verändern sich die Umweltbedingungen, so kann eine zuvor wenig bedeutsame Funktion relevant werden. Wird beispielsweise ein zuvor extern reichlich mit reaktiven Stickstoffverbindungen versorgtes Ökosystem von der Stickstoffquelle abgeschnitten, steigt die Bedeutung Stickstoff-fixierender Organismen. In einem artenreichen Ökosystem ist die Wahrscheinlichkeit höher, dass bereits Arten vorhanden sind, die diese Funktion ausüben können. [2] Wenn durch biologische Vielfalt – entsprechend der ökologischen Versicherungshypothese oder ähnlichen Mechanismen – eine Stabilisierung von Prozessen und Zuständen ökologischer Systeme erfolgt, kann der Biodiversität ein Versicherungswert zugeordnet werden. [3] Durch eine hohe Biodiversität werden also Ökosystemdienstleistungen der Tendenz nach zuverlässiger nutzbar. Umweltökonomisch betrachtet ist der Versicherungswert ein Optionswert angesichts einer ungewissen Zukunft, da das Ausmaß künftiger Störungen, die eine Stabilisierung erfordern, nicht bekannt ist.",
+   "pool": [
+    "Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.",
+    "Damit ist sie ein wichtiges Kriterium für die Beurteilung der Schutzwürdigkeit eines Gebietes im Naturschutz, aber auch seiner nachhaltigen Bedeutung für den Menschen.",
+    "Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind.",
+    "Dies ist zumindest immer dann der Fall, wenn von den Prozessen und Zuständen Ökosystemdienstleistungen abhängen.",
+    "Insbesondere, da die Nahrungsmittelproduktion weltweit auf nur rund 30 Arten basiert, obwohl es ca. 30.000 essbare Pflanzen gibt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp04_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp04_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso wird bei artenreichen Ökosystemen angenommen, dass die Nahrungsnetzbeziehungen stabiler sind.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp04_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist zumindest immer dann der Fall, wenn von den Prozessen und Zuständen Ökosystemdienstleistungen abhängen.“"
@@ -57,7 +216,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp02",
+   "id": "lesen_t2_satz_wp05",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -66,29 +225,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Die wesentliche Eigenschaft der formellen Bürgerbeteiligung besteht darin, dass sie gesetzlich vorgeschrieben ist und nicht einer Ermessensentscheidung der Verwaltung unterliegt. Die entsprechenden Behörden sind zu ihrer Durchführung verpflichtet. Das bedeutet jedoch nicht zwangsläufig, dass auch die Ergebnisse der Beteiligung verbindlich sind. [1] Konkret muss die Verwaltung hierzu den Bebauungsplan öffentlich auslegen und interessierten Personen die Möglichkeit geben, Einwendungen gegen diesen vorzubringen. [2] Am Ende dieser gesetzlichen Beteiligung kann also ein unveränderter Bebauungsplanentwurf stehen, der dann in die politische Beschlussfassung geht. Die formelle Bürgerbeteiligung ist ganz generell am häufigsten im Bau- und Planungsrecht anzutreffen. In Deutschland werden die mit Abstand meisten formellen Beteiligungsverfahren in der Bauleitplanung, dem wichtigsten kommunalen Planungswerkzeug, durchgeführt. Doch auch bei Raumordnungsverfahren, der Landes- und Regionalplanung, bei der Umweltverträglichkeitsprüfung und in verschiedenen gesetzlichen Genehmigungsverfahren ist formelle Bürgerbeteiligung ein fester Bestandteil. In Österreich findet sich ein Großteil der formellen Bürgerbeteiligung ebenfalls in vergleichbaren Rechtsnormen. [3] Zudem sind bei Bundesbeschlüssen formelle Vernehmlassungen, in denen sich jedermann äußern kann, mit wenigen Ausnahmen vorgeschrieben. Diese Verfahren verhindern in der Schweiz die Ausarbeitung von Beschlussentwürfen, die aufgrund der starken Stellung der Kantone und der vorhandenen direkten Demokratie in einer Abstimmung keine Akzeptanz finden würden.",
    "pool": [
-    "Hierzu gehört auch die Frage, inwieweit sich Methoden der Bürgerbeteiligung mit Instrumenten der Direkten Demokratie verbinden lassen.",
-    "Sie ist jedoch nicht verpflichtet die eingegangenen Hinweise auch zu übernehmen, sie muss diese lediglich prüfen und abwägen.",
     "So schreibt beispielsweise in Deutschland das Baugesetzbuch bei der Erarbeitung eines Bebauungsplans eine Bürgerbeteiligung vor.",
-    "Auch in der gängigen Politikwissenschaft gibt es unterschiedliche Theoriemodelle zur Klärung und Abgrenzung von Bürgerbeteiligung.",
-    "Auch in der Schweiz sind Mitwirkungsverfahren im Bau- und Planungsrecht weit verbreitet."
+    "Es folgte eine abschließende europaweite Veranstaltung in Brüssel mit Teilnehmern aus allen Städten, die eine Debatte organisiert hatten, und unter Beteiligung des Präsidenten der Kommission, der Kommissionsmitglieder und Vertreter des Europäischen Parlaments sowie nationaler und lokaler Politiker.",
+    "Auch in der Schweiz sind Mitwirkungsverfahren im Bau- und Planungsrecht weit verbreitet.",
+    "Sie ist jedoch nicht verpflichtet die eingegangenen Hinweise auch zu übernehmen, sie muss diese lediglich prüfen und abwägen.",
+    "So können Formate die bspw. in einem Land regelmäßig und erfolgreich angewandt werden in einem anderen Umfeld scheitern."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp02_q1",
+     "id": "lesen_t2_satz_wp05_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 2,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „So schreibt beispielsweise in Deutschland das Baugesetzbuch bei der Erarbeitung eines Bebauungsplans eine Bürgerbeteiligung vor.“"
     },
     {
-     "id": "lesen_t2_satz_wp02_q2",
+     "id": "lesen_t2_satz_wp05_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist jedoch nicht verpflichtet die eingegangenen Hinweise auch zu übernehmen, sie muss diese lediglich prüfen und abwägen.“"
     },
     {
-     "id": "lesen_t2_satz_wp02_q3",
+     "id": "lesen_t2_satz_wp05_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 4,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch in der Schweiz sind Mitwirkungsverfahren im Bau- und Planungsrecht weit verbreitet.“"
     }
    ],
@@ -110,39 +269,39 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp03",
+   "id": "lesen_t2_satz_wp06",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
    "domain": "LEGAL_ADMINISTRATIVE",
    "titleDe": "Denkmalschutz: Interessenkonflikte",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "Nach Angaben der Vereinigung der Landesdenkmalpfleger gibt es in Deutschland rund eine Million Immobilien, die unter Denkmalschutz stehen. Die Denkmaleigenschaft belastet in der Regel die Denkmaleigentümer, weil sie aufgrund des entsprechenden Denkmalschutzgesetzes zum Erhalt ihres Denkmals verpflichtet sind. Das kann eine erhebliche finanzielle Belastung darstellen und Eigentümer in ihrem Eigentumsrecht beschränken. [1] Die Sonderbelastung des Denkmaleigentümers beruht auf Art. 14 Abs. 2 Satz 2 Grundgesetz, der Sozialbindung des Eigentums. Häufig kollidiert der Denkmalschutz aber auch mit den Interessen einer wirtschaftlichen Nutzung, insbesondere auch unter dem Gesichtspunkt der Heizkosten. [2] Dafür ist die Sanierung oft wesentlich günstiger, da viele Regelungen zum Beispiel zu erreichenden Energiestandards nicht eingehalten werden müssen: So muss ein Denkmal kein Niedrigenergiehaus werden. Denkmalschutz kann auch mit allen anderen gesellschaftlichen und privaten Interessen in Konflikt geraten. So wurde zum Beispiel der Lehrter Stadtbahnhof zugunsten des Neubaus des Berliner Hauptbahnhofs abgerissen. Andernorts gelten unter Denkmalschutz gestellte Kopfsteinpflasterstraßen als Ärgernis oder Hürde für Radfahrer sowie Rollstuhlfahrer. [3] Als ein „Öffentliches Interesse“ ist es in einer entsprechenden Entscheidung (denkmalpflegerischen Genehmigung, Baugenehmigung, Planfeststellung) mit den anderen Interessen abzuwägen. Auf die Zumutbarkeit der Entscheidung für den Eigentümer ist auch in diesem Fall zu achten. Nicht immer gelingt eine befriedigende Konfliktlösung. So kommt es bisweilen zu grotesken Kompromissen wie etwa dem Straßendurchbruch an der Oberburg in Gondorf zugunsten einer Bundesstraße (siehe Abbildung).",
+   "passageDe": "Nach Angaben der Vereinigung der Landesdenkmalpfleger gibt es in Deutschland rund eine Million Immobilien, die unter Denkmalschutz stehen. Die Denkmaleigenschaft belastet in der Regel die Denkmaleigentümer, weil sie aufgrund des entsprechenden Denkmalschutzgesetzes zum Erhalt ihres Denkmals verpflichtet sind. Das kann eine erhebliche finanzielle Belastung darstellen und Eigentümer in ihrem Eigentumsrecht beschränken. [1] Die Sonderbelastung des Denkmaleigentümers beruht auf Art. 14 Abs. 2 Satz 2 Grundgesetz, der Sozialbindung des Eigentums. Häufig kollidiert der Denkmalschutz aber auch mit den Interessen einer wirtschaftlichen Nutzung, insbesondere auch unter dem Gesichtspunkt der Heizkosten. [2] Dafür ist die Sanierung oft wesentlich günstiger, da viele Regelungen zum Beispiel zu erreichenden Energiestandards nicht eingehalten werden müssen: So muss ein Denkmal kein Niedrigenergiehaus werden. Denkmalschutz kann auch mit allen anderen gesellschaftlichen und privaten Interessen in Konflikt geraten. [3] Andernorts gelten unter Denkmalschutz gestellte Kopfsteinpflasterstraßen als Ärgernis oder Hürde für Radfahrer sowie Rollstuhlfahrer. Ferner ist hier eine Quelle für zusätzlichen Straßenverkehrslärm. Als ein „Öffentliches Interesse“ ist es in einer entsprechenden Entscheidung (denkmalpflegerischen Genehmigung, Baugenehmigung, Planfeststellung) mit den anderen Interessen abzuwägen. Auf die Zumutbarkeit der Entscheidung für den Eigentümer ist auch in diesem Fall zu achten. Nicht immer gelingt eine befriedigende Konfliktlösung. So kommt es bisweilen zu grotesken Kompromissen wie etwa dem Straßendurchbruch an der Oberburg in Gondorf zugunsten einer Bundesstraße (siehe Abbildung).",
    "pool": [
-    "Diese Kulturgüter werden als Bien de Interés Cultural bezeichnet.",
-    "Ferner ist hier eine Quelle für zusätzlichen Straßenverkehrslärm.",
+    "Auch die Bodendenkmäler sind je nach Land unterschiedlich definiert.",
+    "So wurde zum Beispiel der Lehrter Stadtbahnhof zugunsten des Neubaus des Berliner Hauptbahnhofs abgerissen.",
     "Dies ist aber nur im Rahmen des Zumutbaren rechtlich zulässig.",
-    "So sind unter Denkmalschutz stehende Wohnhäuser im Unterhalt wesentlich teurer, was oft dazu führt, dass überhaupt keine Erhaltungsmaßnahmen mehr durchgeführt werden, um darauf zu warten, bis zum Beispiel Holzwürmer das „Problem der alten Fenster“ lösen.",
-    "Diese ist in der Regel bei den kreisfreien Städten sowie Landkreisen angesiedelt (Ausnahme: Nordrhein-Westfalen, dort ist es die Gemeinde)."
+    "Dabei können die Geschichte des Ortes, der ästhetische, gefühlsmäßige oder botanische Wert von besonderer Bedeutung sein.",
+    "So sind unter Denkmalschutz stehende Wohnhäuser im Unterhalt wesentlich teurer, was oft dazu führt, dass überhaupt keine Erhaltungsmaßnahmen mehr durchgeführt werden, um darauf zu warten, bis zum Beispiel Holzwürmer das „Problem der alten Fenster“ lösen."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp03_q1",
+     "id": "lesen_t2_satz_wp06_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist aber nur im Rahmen des Zumutbaren rechtlich zulässig.“"
     },
     {
-     "id": "lesen_t2_satz_wp03_q2",
+     "id": "lesen_t2_satz_wp06_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 3,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „So sind unter Denkmalschutz stehende Wohnhäuser im Unterhalt wesentlich teurer, was oft dazu führt, dass überhaupt keine Erhaltungsmaßnahmen mehr durchgeführt werden, um darauf zu warten, bis zum Beispiel Holzwürmer das „Problem der alten Fenster“ lösen.“"
     },
     {
-     "id": "lesen_t2_satz_wp03_q3",
+     "id": "lesen_t2_satz_wp06_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 1,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ferner ist hier eine Quelle für zusätzlichen Straßenverkehrslärm.“"
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So wurde zum Beispiel der Lehrter Stadtbahnhof zugunsten des Neubaus des Berliner Hauptbahnhofs abgerissen.“"
     }
    ],
    "source": {
@@ -163,60 +322,537 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp04",
+   "id": "lesen_t2_satz_wp07",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
-   "domain": "SCIENCE_TECHNOLOGY",
-   "titleDe": "Digitalisierung: Digitalisierungsprozess",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Doxa (Soziologie): Doxa, Orthodoxie, Heterodoxie in Gesellschaften",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "Technisch wird die Umwandlung als Teil der Signaltheorie und Digitaltechnik behandelt. Dabei wird eine Information von einem Analogsignal in ein digitales Signal umgewandelt, das nur aus diskreten, also nicht kontinuierlichen, Werten besteht. [1] Die moderne Digitaltechnik verarbeitet in der Regel ausschließlich binäre Signale. [2] Elektronisch geschieht dies durch einen Analog-Digital-Umsetzer (ADU). Dieser misst das analoge Eingangssignal in festgelegten Intervallen – seien es Zeitintervalle bei linearen Aufzeichnungen wie in der Messtechnik (digitale Messtechnik) oder der Abstand der Fotozellen beim Scannen (Abtastrate) – und codiert diese Werte mit einer bestimmten Genauigkeit (Quantisierung). Je nachdem, um welches analoge Ausgangsmaterial es sich handelt und welchen Zweck die Digitalisierung hat, werden verschiedene Verfahren eingesetzt. Der Sensor misst die physikalische Größe und gibt sie in Form einer – noch analogen – elektrischen Spannung oder einem elektrischen Strom wieder. [3] Dieser Vorgang kann einmalig oder in regelmäßigen zeitlichen Abständen erfolgen. Von hier an sind die Messgrößen digitalisiert und können von einem computerbasierten System (für gewöhnlich ein PC) weiterverarbeitet oder gespeichert werden, zum Beispiel auch auf Datenspeichern hinterlegt werden.",
+   "passageDe": "Die Doxa wird bei Bourdieu häufig im Kontext mit den Begriffen der Orthodoxie und der Heterodoxie verwendet. Als Modell unterteilen die drei Konzepte alle gesellschaftlichen Überzeugungen und Wirklichkeitskonstruktionen in drei Kategorien: das Umstrittene (Heterodoxie), die Mehrheitsmeinung (Orthodoxie) und das Selbstverständliche (Doxa). Unter Heterodoxie versteht Bourdieu alle Meinungen, Vorstellungen und Behauptungen, die in einer Gesellschaft heftig debattiert werden und umstritten sind. Heterodoxe Inhalte werden regelmäßig ausdiskutiert, es gibt einen regen Diskurs über diese Inhalte. [1] Unter Orthodoxie versteht Bourdieu hingegen kollektive Überzeugungen und Wirklichkeitsannahmen, die die überwiegende Mehrheit der Gesellschaft teilt. Orthodoxe Inhalte werden nur ab und zu infrage gestellt oder angegriffen. Mehrheitsmeinungen, kollektive Wirklichkeiten und Konsensdenken fallen in den Bereich der Orthodoxie. Heterodoxie und Orthodoxie haben gemeinsam, dass sie regelmäßig sprachlich stabilisiert werden müssen. Durch Kommunikation werden die Inhalte immer wieder aufs Neue hervorgebracht und dadurch stabilisiert. Unter Doxa versteht Bourdieu hingegen alle als selbstverständlich wahrgenommenen Überzeugungen, Klassifikationen, und Annahmen. [2] Beide Punkte treffen jedoch nicht auf die Doxa zu: Doxische Wirklichkeitsüberzeugungen sind laut Bourdieu den Menschen weder bewusst noch werden sie über Sprache regelmäßig stabilisiert. [3] Doxische Überzeugungen werden somit in Gesellschaften fast nie kritisch hinterfragt und entziehen sich öffentlichen Diskursen und Debatten.„Paradoxerweise ist nichts dogmatischer als eine doxa, dies Ensemble grundlegender Glaubensinhalte, die nicht einmal in Form eines expliziten, seiner selbst bewußten Dogmas affirmiert werden müssen.“",
    "pool": [
-    "Es entsteht eine digitale Information, deren Maßeinheit das Bit (0 oder 1) ist.",
-    "Hierbei handelt es sich meistens um die digitale Erfassung archäologischer Objekte in Schrift und Bild.",
-    "Dabei wird nur zwischen zwei Signalzuständen unterschieden („0“ oder „1“ beziehungsweise die „low“ oder „high“).",
-    "Dieser Messwert wird anschließend mit einem ADU in einen digitalen Wert, in Form eines (meist elektrischen) Digitalsignals, umgesetzt.",
-    "Es zeigt sich beispielsweise, dass das Lernen unterstützt durch Computer, Internet und digitale Lernspiele Vorteile bringt."
+    "Außerdem sind sich die Menschen in einer Gesellschaft mehr oder weniger bewusst, was als kollektive Meinung oder Streitthema gilt.",
+    "Es fehlt eine allgemeine Meinung oder ein Konsens, weil die Meinungen und Überzeugungen sehr divers sind.",
+    "Sie werden von den Menschen als selbstevident, natürlich oder unanfechtbar wahrgenommen.",
+    "Diese Überzeugungen werden in einer Gesellschaft oder in einem Feld nicht infrage gestellt, sondern gelten als selbstverständlich oder offensichtlich.",
+    "Außerdem widmet er sich immer nur stückchenweise und über verschiedene Werke verstreut dem Konzept der Doxa."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp04_q1",
+     "id": "lesen_t2_satz_wp07_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 0,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es entsteht eine digitale Information, deren Maßeinheit das Bit (0 oder 1) ist.“"
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es fehlt eine allgemeine Meinung oder ein Konsens, weil die Meinungen und Überzeugungen sehr divers sind.“"
     },
     {
-     "id": "lesen_t2_satz_wp04_q2",
+     "id": "lesen_t2_satz_wp07_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 2,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird nur zwischen zwei Signalzuständen unterschieden („0“ oder „1“ beziehungsweise die „low“ oder „high“).“"
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem sind sich die Menschen in einer Gesellschaft mehr oder weniger bewusst, was als kollektive Meinung oder Streitthema gilt.“"
     },
     {
-     "id": "lesen_t2_satz_wp04_q3",
+     "id": "lesen_t2_satz_wp07_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 3,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieser Messwert wird anschließend mit einem ADU in einen digitalen Wert, in Form eines (meist elektrischen) Digitalsignals, umgesetzt.“"
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie werden von den Menschen als selbstevident, natürlich oder unanfechtbar wahrgenommen.“"
     }
    ],
    "source": {
     "sourceName": "Wikipedia (de)",
-    "sourceTitle": "Digitalisierung",
-    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935",
-    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&action=history",
-    "revisionId": 271818935,
-    "revisionTimestamp": "2026-11-02T00:07:47Z",
+    "sourceTitle": "Doxa (Soziologie)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&oldid=245914879",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&action=history",
+    "revisionId": 245914879,
+    "revisionTimestamp": "2024-06-14T21:05:33Z",
     "textLicense": "CC-BY-SA-4.0",
     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
     "retrievedAt": "2026-12-04",
     "shareAlike": true,
-    "attribution": "„Digitalisierung“, Wikipedia (de), Version 271818935 vom 2026-11-02, https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    "attribution": "„Doxa (Soziologie)“, Wikipedia (de), Version 245914879 vom 2024-06-14, https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&oldid=245914879 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
    },
    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp05",
+   "id": "lesen_t2_satz_wp08",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Dérive (Kulturtechnik): Geschichte und Hintergrund",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die städtische Dérive entwickelte sich im Laufe des 20. Jahrhunderts und wurde von mehreren intellektuellen und städtebaulichen Bewegungen übernommen und angepasst. Der Begriff hat seine Ursprünge im \"Flaneur\" des 19. Jahrhunderts in Paris und in der Poesie von Baudelaire. Ein Flaneur, der die Auswirkungen der städtischen Veränderungen auf das Individuum infolge der Industrialisierung in einer Zeit beschleunigter gesellschaftlicher Veränderungen feststellt. Die Figur des Flaneurs beobachtet die Einflüsse zwischen Städtebau, städtischem Leben und Industrialisierung. Flanieren ist keine reaktive Praxis im Gegensatz zur Dérive. [1] Eine Übergangsphase erfolgte mit avantgardistischen Bewegungen. Zunächst mit den italienischen Futuristen zwischen 1909 und 1920. Zu dieser Zeit verändern und modernisieren zahlreiche Innovationen das alltägliche Leben und verändern die Wahrnehmung von Zeit und Raum. Die Futuristen betrachten diese Entwicklung als positive Dynamik, die sie in den Lebensrhythmus integrieren wollen. [2] Die Dada-Bewegung in Paris steht für die Rückkehr der Figur des Flaneurs. Die Dadaisten organisieren eine Dérive, die sich als wenig überzeugend erweist, insbesondere weil die Praxis nicht gut zu ihren Ansätzen passt. [3] Diese verschiedenen Strömungen bleiben der Figur des baudelairischen Flaneurs näher als der Dérive des 20. Jahrhunderts, denn auch wenn sie in einer aktiven Praxis auf Emotionen zurückgreifen, bleiben diese Projekte im kulturellen Bereich verwurzelt.",
+   "pool": [
+    "Dies führt dazu, dass die Befürworter dieser Haltung behaupten, dass die meisten westlichen Städte unangenehm zu leben sind, weil sie ohne jegliche Beachtung ihres emotionalen Einflusses auf ihre Bewohner entworfen wurden oder sogar speziell zur psychologischen Kontrolle durch ihre Struktur gedacht waren.",
+    "Dies ist der Beginn des aktiven Charakters, der der einfachen Beobachtung der städtischen Umgebung folgt, beispielsweise indem Kunst in diesen Ansatz integriert wird.",
+    "Dies trägt jedoch zur Weiterentwicklung der Figur des Flaneurs bei, ebenso wie die Erfahrungen der Surrealisten, die darauf abzielen, das Unterbewusstsein zu erforschen.",
+    "Es handelt sich um einen philosophisch-kulturwissenschaftlichen und psychologischen Ansatz, bei dem man sich durch die verschiedenen Stimmungen eines Raums (einer Stadt, eines Viertels) führen lässt.",
+    "Es handelt sich um eine kulturelle Praxis und einen Lebensstil der Beobachtung, der zur Nostalgie des \"früher war alles besser\" führt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp08_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es handelt sich um eine kulturelle Praxis und einen Lebensstil der Beobachtung, der zur Nostalgie des \"früher war alles besser\" führt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp08_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist der Beginn des aktiven Charakters, der der einfachen Beobachtung der städtischen Umgebung folgt, beispielsweise indem Kunst in diesen Ansatz integriert wird.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp08_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies trägt jedoch zur Weiterentwicklung der Figur des Flaneurs bei, ebenso wie die Erfahrungen der Surrealisten, die darauf abzielen, das Unterbewusstsein zu erforschen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Dérive (Kulturtechnik)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Dérive_(Kulturtechnik)&oldid=266176207",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Dérive_(Kulturtechnik)&action=history",
+    "revisionId": 266176207,
+    "revisionTimestamp": "2026-04-15T05:35:30Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Dérive (Kulturtechnik)“, Wikipedia (de), Version 266176207 vom 2026-04-15, https://de.wikipedia.org/w/index.php?title=Dérive_(Kulturtechnik)&oldid=266176207 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp09",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Entscheidung: Kybernetische Betrachtung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Im weiten Sinn setzt ein Entscheid nicht notwendig ein Bewusstsein voraus, so wie die entscheidende Entität nicht notwendig ein Mensch sein muss. So kann ein Lebewesen oder auch eine Maschine, ein technisches Gerät bzw. eine Anlage Entscheidungen treffen. Software ist hier auch als programmierter Automat und virtuelle Maschine zu verstehen, die in hoher Frequenz Entscheidungen trifft. [1] In praktisch jeder Software bestehen bedingte Anweisungen, welche sich anhand eines logischen Ausdrucks für eine von zwei alternativen Folgeanweisungen entscheiden. [2] Ein Mensch trifft i. d. R. tausende von Entscheidungen täglich, ohne lange zu überlegen, die oft in Sekundenbruchteilen erledigt sind (Spontankauf). Dem Kybernetiker Heinz von Foerster zufolge hat der Mensch jedoch einen besonderen Entscheidungsbereich: „Nur die Fragen, die prinzipiell unentscheidbar sind, können wir entscheiden.“ Die meisten Computerprogramme dienen der Unterstützung von menschlichem Entscheiden. [3] Bewusstsein und Willensfähigkeit scheinen aber die Voraussetzung zu sein für komplexe Entscheidungen. In verschiedenen gesellschaftlichen Teilsystemen wie Politik, Unternehmen, Medien laufen unterschiedliche komplexe Entscheidungsprozesse, welche für diese Teilsysteme charakteristisch und deren Ziele oft nicht alle transparent sind.",
+   "pool": [
+    "So entscheidet sich eine Amöbe, ob sie sich auf eine Reizquelle hin oder von ihr weg bewegt und eine Heizungsregelung stellt den Brenner an, wenn der Thermostat eine Temperatur unterhalb des unteren Schwellwertes misst.",
+    "Es gibt aber durchaus auch Programme, die autonome Entscheidungen treffen, von denen unser Leben abhängen kann (Beispiel: ABS-Bremse).",
+    "Auch menschliche Entscheide sind oft unbewusst und instinktartig automatisiert.",
+    "Es handelt sich um eine entwicklungsgeschichtlich sehr alte Funktion, die jedem Tier mit hinreichender Gehirnkapazität entscheidende Überlebensvorteile bietet. (Gedächtnis und Mandelkerne sind nötig.) Der Mensch nutzt diese Bewertungsfunktion bevorzugt für unbewusste oder spontane Reaktionen „aus dem Bauch heraus“.",
+    "Dieses Phänomen ist auch der Grund dafür, weshalb Entscheidungen im Nachhinein oft aufgewertet werden – dadurch versucht der Entscheider sich aus diesem Spannungskonstrukt zu lösen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp09_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So entscheidet sich eine Amöbe, ob sie sich auf eine Reizquelle hin oder von ihr weg bewegt und eine Heizungsregelung stellt den Brenner an, wenn der Thermostat eine Temperatur unterhalb des unteren Schwellwertes misst.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp09_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch menschliche Entscheide sind oft unbewusst und instinktartig automatisiert.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp09_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es gibt aber durchaus auch Programme, die autonome Entscheidungen treffen, von denen unser Leben abhängen kann (Beispiel: ABS-Bremse).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Entscheidung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&action=history",
+    "revisionId": 272171688,
+    "revisionTimestamp": "2026-11-15T03:51:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Entscheidung“, Wikipedia (de), Version 272171688 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp10",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Entscheidung: Psychologische Betrachtung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Bei wichtigen Problemstellungen verläuft der Entscheidungsprozess nach heutiger Lehrmeinung zweistufig. In einem ersten Schritt wird das Ziel festgelegt (siehe nebenstehende Abbildung): Der den Prozess auslösenden Vorgaben (Ursache zum grundsätzlichen Handlungsplan) werden mittels der Intelligenzfunktion (Suchfunktion) Alternativen zur Seite gestellt. [1] Als Beispiel sei angenommen, dass jemand eine Einladung zu einer Bergwanderung erhält und nun entscheiden will, ob er teilnimmt. In den Speichern des Gehirns findet die Intelligenz sofort zustimmende Argumente wie Erinnerungen an frühere entsprechende Unternehmungen oder begeisterte Schilderungen anderer. [2] Alternativen für eine eventuell sinnvollere Nutzung des Tages dürfte die Erinnerung an den Terminkalender aufzeigen oder das schlechte Gewissen an nicht erledigte gesellschaftliche Verpflichtungen. Die Gedächtnisspeicher des Gehirns enthalten eine Unmenge positiver und negativer Argumente, deren eindrucksvollste einer Person „durch den Kopf schießen“, ihr also bewusst werden, von denen viele aber auch nur unbewusst einen gewissen (meist emotionalen) Akzent hinzufügen. Wichtige Komponenten des Abwägungsprozesses sind natürlich Erörterungen über das Risiko (der Zielerreichung) oder den persönlichen Wert, zu denen allein es eine Fülle wissenschaftlicher Arbeiten gibt (z. B. von John William Atkinson). [3] Unbewusste angeborene Motivationen wie Bewegungsdrang, Neugier oder starke Zuneigung zu einem Mitglied der wandernden Gruppe wirken immer mit ein, und andererseits haben immer auch aktuelle körperliche Befindlichkeiten (Müdigkeit, Kopfschmerzen) ihr Gewicht bei der Entscheidung. Das Resultat aller Abwägungen kann grundsätzliche Zustimmung sein. Das Individuum hat mit dieser „Rubikon-Entscheidung“ (eine „Intention“ nach Heinz Heckhausen) ein Ziel generiert. Viele Ursachen haben Einfluss genommen und das Ziel letztlich „determiniert“.",
+   "pool": [
+    "Dieser Vorgang hat eine, unser Leben stark vereinfachende, Wirkung und läuft größtenteils unterbewusst ab, da unser Gehirn auf diese bereits gespeicherten Daten zurückgreift.",
+    "Es ist jedoch anzunehmen, dass sich eines von mehreren antizipierten Ergebnissen einer Handlungsalternative einstellt.",
+    "Sie haben eine rational begründende Bedeutung (Gewicht) für die Entscheidung, sind aber auch mit wertenden emotionalen Markern verknüpft.",
+    "Ferner können ungezählte zeitlich zurückliegende Informationen wie die drastische Ermahnung der Großmutter oder ein Film über Gefahren der Berge in unkalkulierbarer Intensität Einfluss gewinnen.",
+    "Dagegen mag der aktuelle Wetterbericht und das Problem geeigneten Schuhwerks sprechen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp10_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie haben eine rational begründende Bedeutung (Gewicht) für die Entscheidung, sind aber auch mit wertenden emotionalen Markern verknüpft.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp10_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dagegen mag der aktuelle Wetterbericht und das Problem geeigneten Schuhwerks sprechen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp10_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ferner können ungezählte zeitlich zurückliegende Informationen wie die drastische Ermahnung der Großmutter oder ein Film über Gefahren der Berge in unkalkulierbarer Intensität Einfluss gewinnen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Entscheidung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&action=history",
+    "revisionId": 272171688,
+    "revisionTimestamp": "2026-11-15T03:51:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Entscheidung“, Wikipedia (de), Version 272171688 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp11",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Europäische Union: Sicherheits- und Verteidigungspolitik",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Auch die GSVP hat einige spezielle Institutionen: das Politische und Sicherheitspolitische Komitee, den Militärausschuss, den Militärstab, den Ausschuss für die zivilen Aspekte der Krisenbewältigung und die EU-Planungszelle für zivile und militärische Belange. Außerdem existiert eine Europäische Verteidigungsagentur mit der Aufgabe, „zur Ermittlung von Maßnahmen zur Stärkung der industriellen und technologischen Basis des Verteidigungssektors“ beizutragen. Entscheidungen können grundsätzlich nur einstimmig im Rat der EU getroffen werden. [1] Falls jedoch eine Gruppe von Mitgliedstaaten in der GSVP schneller voranschreiten möchte als andere, haben sie die Möglichkeit einer Ständigen Strukturierten Zusammenarbeit (Art. 46 EUV), die im Wesentlichen der Verstärkten Zusammenarbeit in anderen Politikfeldern entspricht. Ziel der GSVP ist die Erfüllung der sogenannten Petersberg-Aufgaben, nämlich humanitäre Aufgaben und Rettungseinsätze, friedenserhaltende Aufgaben und Kampfeinsätze bei der Krisenbewältigung inklusive Frieden schaffender Maßnahmen. Hierfür können die EU-Staaten gemeinsame militärische Missionen unternehmen, was erstmals 2003 in der Operation Artemis in Ost-Kongo geschah. Dem Vertragstext nach könnte die GSVP auch zu einer gemeinsamen europäischen Verteidigung, also einer Europaarmee, führen. [2] Die Mitgliedstaaten stellen Truppen für Missionen im Rahmen der GSVP, etwa die EU-Friedensmission EUFOR, jeweils auf freiwilliger Basis und nach nationalen Rechtsvorgaben (Deutschland etwa nur nach Zustimmung des Bundestags). Auf verstärktes praktisches Zusammenwirken im Rahmen der GSVP gerichtet sind die seit 2005 aufgestellten EU Battlegroups, bestehend aus zwei multinationalen Kampfverbänden mit einer Stärke von je 1500 Soldaten, die im Krisenfall kurzfristig einsatzbereit sein sollen. [3] Tatsächlich zum Einsatz gekommen sind diese supranationalen Verbände aber seit der Einführung wegen Streits über die Finanzierung bislang nicht.",
+   "pool": [
+    "Außerdem finanziert die EU die jährlich stattfindende Europäische Woche des Sports.",
+    "Hierfür wäre ein einstimmiger Beschluss des Europäischen Rates erforderlich.",
+    "Sie werden jeweils für ein halbes Jahr von einer Gruppe von Mitgliedstaaten gestellt und danach wieder aufgelöst.",
+    "Hierfür haben sich die nationalen Parteien mit ähnlicher Weltanschauung zu europäischen Parteien zusammengeschlossen.",
+    "Auch die sogenannte Passerelle-Regelung, durch die ansonsten Themen mit Einstimmigkeitserfordernis in den Bereich der Mehrheitsentscheidungen überführt werden können, ist auf die GSVP nicht anwendbar."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp11_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch die sogenannte Passerelle-Regelung, durch die ansonsten Themen mit Einstimmigkeitserfordernis in den Bereich der Mehrheitsentscheidungen überführt werden können, ist auf die GSVP nicht anwendbar.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp11_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hierfür wäre ein einstimmiger Beschluss des Europäischen Rates erforderlich.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp11_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie werden jeweils für ein halbes Jahr von einer Gruppe von Mitgliedstaaten gestellt und danach wieder aufgelöst.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Europäische Union",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&action=history",
+    "revisionId": 272491772,
+    "revisionTimestamp": "2026-11-26T09:21:18Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Europäische Union“, Wikipedia (de), Version 272491772 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp12",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Föderalismus in Deutschland: Kooperativer Föderalismus",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der deutsche Föderalismus beruht auf der Kooperation der Bundes- und Landesebene (Gegenmodell: Wettbewerbsföderalismus). Seit 1919 war der Bund im föderalen System Deutschlands in der Regel bestimmend. Dafür sorgte bereits der Umstand, dass die Kompetenzen im deutschen Bundesstaat nach Kompetenzarten verteilt sind und nicht nach Politikfeldern, wie es in den USA der Fall ist. Dies bedeutet konkret, dass der Bund den Großteil der Gesetze erlässt, es aber den Ländern zufällt, diese auszuführen. Die Länder dürfen zusätzliche Freiheitsrechte gewährleisten und es ist ihnen gestattet, dazu stärkere plebiszitäre Mitwirkungsmöglichkeiten einzuführen und über das Grundgesetz hinaus soziale Grundrechte zu verbürgen. [1] Dem Bund wurden nach 1949 immer mehr Kompetenzen übertragen, wofür im Gegenzug den Ländern eine größere Mitsprache im Bundesrat zugestanden wurde, zumal dieser nach Art. 84 Abs. 1 Grundgesetz (GG) ohnehin Mitspracherecht besitzt, wenn der Bund in die Verwaltungsstruktur der Länder eingreift, um Gesetze zu erlassen. Problematisch ist aber immer noch vor allem die Finanzverfassung, wodurch ärmere Länder de facto zu Kostgängern des Bundes geworden sind. [2] Damit besteht die Gefahr, dass die verschiedenen horizontalen Ebenen sich gegenseitig lähmen. [3] Eine mögliche Lösung für das letztere Problem bietet das Konnexitätsprinzip.",
+   "pool": [
+    "Auch ein Nebeneinander von Bundes- und Landesverfassungsgerichtsbarkeit entspricht dieser Selbstständigkeit der Verfassungsräume von Bund und Ländern.",
+    "Zudem kam es immer mehr zu einer Verflechtung der Kompetenzen, womit schnelle Entscheidungen erschwert wurden (siehe Politikverflechtung).",
+    "So wird klar, ob Koalitionen auf Länderebene funktionieren und diese gegebenenfalls auf Bundesebene ausgeweitet werden können.",
+    "Ebenfalls besteht die Gefahr, dass auf Bundesebene Gesetze beschlossen werden, deren Bezahlung Ländern und Kommunen obliegt, zumal den Ländern durch die Bundesgesetzgebung kaum eigener Handlungsspielraum geblieben ist (siehe oben; vgl. auch die Kritik, dass sich der Föderalismus zu einem reinen Exekutivföderalismus entwickle).",
+    "So hat jedes Land eine eigene Landesverfassung (Verfassungsautonomie) und dementsprechend eigenständige politische Institutionen für die Exekutive, die Judikative und die Legislative."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp12_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch ein Nebeneinander von Bundes- und Landesverfassungsgerichtsbarkeit entspricht dieser Selbstständigkeit der Verfassungsräume von Bund und Ländern.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp12_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zudem kam es immer mehr zu einer Verflechtung der Kompetenzen, womit schnelle Entscheidungen erschwert wurden (siehe Politikverflechtung).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp12_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenfalls besteht die Gefahr, dass auf Bundesebene Gesetze beschlossen werden, deren Bezahlung Ländern und Kommunen obliegt, zumal den Ländern durch die Bundesgesetzgebung kaum eigener Handlungsspielraum geblieben ist (siehe oben; vgl. auch die Kritik, dass sich der Föderalismus zu einem reinen Exekutivföderalismus entwickle).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Föderalismus in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&action=history",
+    "revisionId": 270822173,
+    "revisionTimestamp": "2026-09-27T08:28:30Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Föderalismus in Deutschland“, Wikipedia (de), Version 270822173 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp13",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Gentrifizierung: Entstehung und Umfeld des Begriffs",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der bereits für das Jahr 1888 nachweisbare Begriff gentrification wurde 1964 von der britischen Stadtsoziologin Ruth Glass aufgenommen. Sie nutzte ihn für das Phänomen des Zuzugs von Mittelschichtfamilien in den ursprünglich vor allem von Arbeitern bewohnten Londoner Stadtteil Islington. [1] Glass sah dabei eine Analogie zu Vorgängen im 18. Jahrhundert, als Teile des niederen Adels (Gentry) vom Rand der Städte zurück in die Zentren zogen. Der Begriff und die Erscheinung umfassen vielfältige, multidimensionale Aspekte der Stadtentwicklung und der Stadtökonomik. Häufig stehen sie im Zusammenhang mit der Metropolisierung und der Reurbanisierung von Städten. [2] Nach dem Soziologen Chris Hamnett können einzelne der gängigen Theorien zur Gentrifizierung nicht schlüssig erklären, wieso ein Viertel gentrifiziert wird und das andere nicht. [3] Eine Gentrifizierung im engeren Sinne zeichnet sich nach Jürgen Friedrichs durch den Austausch einer statusniedrigeren durch eine statushöhere Bevölkerung aus. Nach Andrej Holm gehören dazu wesentliche Änderungen des Nachbarschaftsmilieus und der nachbarschaftlichen Beziehungen. Dabei geht es um die soziokulturellen und immobilienwirtschaftlichen Veränderungen in ursprünglich preisgünstigen Stadtvierteln, in denen Immobilien zunehmend von wohlhabenderen Eigentümern und Mietern belegt und baulich aufgewertet werden. Bewohner mit einem niedrigeren Sozialstatus werden ersetzt oder verdrängt. Zumeist sind innenstadtnahe Stadtteile von Metropolen von derartigen Vorgängen betroffen. Weiter sind Gebiete betroffen, in denen Industrieanlagen des 19. Jahrhunderts zu Loftwohnungen umgebaut werden können.",
+   "pool": [
+    "Sie sind zwar wohlhabend, sind aber im Gegensatz zu klassischen Superreichen auf ein regelmäßiges Einkommen angewiesen und verdienen jährlich 150.000 £ und mehr vor allem in der benachbarten City of London.",
+    "Auch bleibt laut Hamnett im Dunkeln, warum – global betrachtet – die Gentrifizierung sich im Wesentlichen auf einige wenige Großstädte konzentriert, die bereits zu Zeiten der Industrialisierung Bedeutung hatten.",
+    "Dies hatte den Stadtteil in seiner sozialen Struktur signifikant verändert.",
+    "Daher ist die Gentrifizierung seit Jahrzehnten ein zentrales Konfliktfeld der Stadtgeographie und der Stadtsoziologie.",
+    "Danach suchen Immobilieneigentümer immer nach der maximalen Rendite aus ihrem Anwesen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp13_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies hatte den Stadtteil in seiner sozialen Struktur signifikant verändert.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp13_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Daher ist die Gentrifizierung seit Jahrzehnten ein zentrales Konfliktfeld der Stadtgeographie und der Stadtsoziologie.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp13_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch bleibt laut Hamnett im Dunkeln, warum – global betrachtet – die Gentrifizierung sich im Wesentlichen auf einige wenige Großstädte konzentriert, die bereits zu Zeiten der Industrialisierung Bedeutung hatten.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gentrifizierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gentrifizierung&oldid=272610102",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gentrifizierung&action=history",
+    "revisionId": 272610102,
+    "revisionTimestamp": "2026-11-29T22:54:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Gentrifizierung“, Wikipedia (de), Version 272610102 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Gentrifizierung&oldid=272610102 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp14",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Geschichte der Soziologie: Entwicklungslinien der Soziologie von Comte bis Parsons",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Wort Soziologie aber prägte erst Auguste Comte Mitte des 19. Jahrhunderts – zusammengesetzt aus dem lateinischen socius (gemeinsam) und dem griechischen λόγος (lógos, Wort). Ihm schwebte eine Art soziale Physik vor, eine auf einigen wenigen Universalgesetzen aufbauende („positive“) Naturwissenschaft des Sozialen. Comtes Ideen verwarf man recht schnell wieder – sein Begriff „Soziologie“ blieb. Pierre Guilleaume Fréderic Le Play begründete die moderne Sozialstatistik und erforschte sozial relevante Themen wie die Arbeitsbedingungen in den französischen Betrieben aus konservativ-paternalistischer Sicht. Gabriel Tarde führte das soziale Geschehen vor allem auf Nachahmung zurück. [1] Als Begründer der Soziologie werden im heutigen Fachdiskurs insbesondere Max Weber und Émile Durkheim herausgehoben. Durkheim ergänzte die Erklärung des Sozialen als interpsychisches Geschehen durch den Aspekt der normativen Regelung. Georg Simmel vertiefte die Einsicht in die Strukturiertheit des Sozialen, indem er die Theorie der sozialen Rolle vorwegnahm. Ferdinand Tönnies brachte mit der Unterscheidung zwischen Gemeinschaft und Gesellschaft erneut einen „substanzialistischen“ Ansatz in die Soziologie. [2] Talcott Parsons vereinheitlichte diese Theorieansätze unter Heranziehung von Konzepten von George Herbert Mead und Alfred Schütz zu einer allgemeinen Handlungstheorie. [3] Alternativ setzten sich seit den 1960er Jahren kommunikationstheoretische Ansätze und Theorien des symbolischen Handelns durch.",
+   "pool": [
+    "Demgegenüber entwickelte Weber mit der Kategorie des sozialen Handelns eine „prozessuale“ Theorie, die er im Vergleich zum normativ-strukturellen Ansatz Durkheims um den Aspekt der Orientierung der Handlung an Erwartungen und Chancen erweiterte.",
+    "Dabei untersuchte er die strukturellen Rahmenbedingungen des Handelns und entwickelte diesen strukturfunktionalistischen Ansatz zu einer Theorie des sozialen Systems weiter.",
+    "Dazu zählten für ihn u. a. naive Nachahmung, bewusste Imitation, Belehrung, Erziehung und Gehorsam.",
+    "Dabei verfuhren sie oft bewertend, indem sie sich an bestimmten normativen Ideen orientierten.",
+    "Dies zeigen die Existenz der International Sociological Association (ISA) und ihre Weltkongresse, sowie in ein zunehmender Blick über den Rand nationalstaatlicher 'Container' auf Weltgesellschaft und Globalisierungsprozesse."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp14_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dazu zählten für ihn u. a. naive Nachahmung, bewusste Imitation, Belehrung, Erziehung und Gehorsam.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp14_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Demgegenüber entwickelte Weber mit der Kategorie des sozialen Handelns eine „prozessuale“ Theorie, die er im Vergleich zum normativ-strukturellen Ansatz Durkheims um den Aspekt der Orientierung der Handlung an Erwartungen und Chancen erweiterte.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp14_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei untersuchte er die strukturellen Rahmenbedingungen des Handelns und entwickelte diesen strukturfunktionalistischen Ansatz zu einer Theorie des sozialen Systems weiter.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Geschichte der Soziologie",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Geschichte_der_Soziologie&oldid=270960259",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Geschichte_der_Soziologie&action=history",
+    "revisionId": 270960259,
+    "revisionTimestamp": "2026-10-02T03:52:25Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Geschichte der Soziologie“, Wikipedia (de), Version 270960259 vom 2026-10-02, https://de.wikipedia.org/w/index.php?title=Geschichte_der_Soziologie&oldid=270960259 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp15",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Gewaltenteilung: Abgrenzung von Gewaltenteilung, Gewaltentrennung, Gewaltengliederung und Gewaltenverschränkung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Teilweise wird Gewaltenteilung verstanden als die Forderung nach einer strikten Gewaltentrennung mit hoher Unabhängigkeit der Gewalten. Gewaltenteilung kann jedoch nur dann funktionieren, wenn die einzelnen Organe ein Eingriffsrecht in die anderen Zweige besitzen, um effektiv ihre Kontrollfunktion ausüben zu können (Checks and Balances). [1] Eine derartige Verzahnung wird auch als Gewaltenverschränkung oder Gewaltengliederung bezeichnet. In präsidialen Systemen wie den Vereinigten Staaten von Amerika sind die klassischen Gewalten üblicherweise stärker getrennt als in parlamentarischen Demokratien. [2] Dies birgt jedoch auch die Gefahr einer zu starken Dominanz von politischen Parteien (vgl. Parteiendemokratie). Ein typisches Beispiel für eine Gewaltenverschränkung ist das im deutschen Grundgesetz niedergelegte konstruktive Misstrauensvotum, mit dem eine Mehrheit des Deutschen Bundestages, also die Legislative, den Bundeskanzler auswechseln und somit den amtierenden Regierungschef (Exekutive) abberufen kann. [3] Es liegt also eine Kompatibilität von Parlamentsmandat und Regierungsamt vor. Der Bundestag wählt außerdem auch den Bundeskanzler, ist an der Wahl des Bundespräsidenten und der Richter des Bundesverfassungsgerichts beteiligt. Des Weiteren können die Gerichte Akte der Verwaltung überprüfen, das Verfassungsgericht auch Legislativakte; in wenigen Fällen erlangen dessen Urteile alsdann legislativen Rang, weswegen hier auch von Superlegislative gesprochen wird. Beispiel sind die so genannten Rundfunkurteile des Bundesverfassungsgerichts. Die Gewalten werden eher als sich ergänzend verstanden.",
+   "pool": [
+    "Dafür wirken in parlamentarischen Demokratien andere Mechanismen zur Machtbegrenzung, etwa die Fraktionsbildung.",
+    "Auch die EU-Kommission kritisierte Deutschland bezüglich der nicht vollumfänglich umgesetzten Gewaltenteilung.",
+    "So kann etwa die Bundesregierung in internationalen Verhandlungen, bei sicherheitsrelevanten Lagen oder in der Pandemiebekämpfung Entscheidungen treffen, die parlamentarisch kaum vorab legitimiert werden können.",
+    "Es existiert also ein Spektrum in der klassischen Gewaltenteilung: von einer hohen Unabhängigkeit der Gewalten, wie es noch zur Zeit der Aufklärung für Monarchien erdacht wurde, zu einer zunehmenden Verzahnung der (durch das Parlament demokratisch legitimierten) Staatsgewalten.",
+    "Darüber hinaus sind viele Regierungsmitglieder zugleich Abgeordnete im Parlament, was eine personelle Gewaltenverschränkung darstellt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp15_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es existiert also ein Spektrum in der klassischen Gewaltenteilung: von einer hohen Unabhängigkeit der Gewalten, wie es noch zur Zeit der Aufklärung für Monarchien erdacht wurde, zu einer zunehmenden Verzahnung der (durch das Parlament demokratisch legitimierten) Staatsgewalten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp15_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dafür wirken in parlamentarischen Demokratien andere Mechanismen zur Machtbegrenzung, etwa die Fraktionsbildung.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp15_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Darüber hinaus sind viele Regierungsmitglieder zugleich Abgeordnete im Parlament, was eine personelle Gewaltenverschränkung darstellt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gewaltenteilung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&oldid=272738655",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&action=history",
+    "revisionId": 272738655,
+    "revisionTimestamp": "2026-12-03T21:22:20Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Gewaltenteilung“, Wikipedia (de), Version 272738655 vom 2026-12-03, https://de.wikipedia.org/w/index.php?title=Gewaltenteilung&oldid=272738655 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp16",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Hierarchische Taxonomie der Psychopathologie: Organisation des HiTOP Modells",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Distanziertheits-Spektrum umfasst maladaptive Traits wie emotionale Distanziertheit, Anhedonie, sozialen Rückzug und romantisches Desinteresse sowie Symptomdimensionen wie Ausdruckslosigkeit und Avolition. Es beinhaltet einige Anzeichen und Symptome von Störungen wie schizoidem Persönlichkeitsstil, selbstunsicherer (vermeidender) Persönlichkeitsstörung, schizotypischer Persönlichkeitsstörung sowie Schizophrenie und verwandten Störungen. Das antagonistische externalisierende Spektrum umfasst maladaptive Traits wie Manipulativität, Täuschung, Gefühllosigkeit, Grandiosität, Aggression, Unhöflichkeit, Dominanz und Misstrauen sowie symptomatische Dimensionen antisozialen Verhaltens wie Diebstahl, Betrug, Zerstörung von Eigentum und Aggression. [1] Das disinhibierte externalisierende Spektrum umfasst maladaptive Traits wie Impulsivität, Verantwortungslosigkeit, Ablenkbarkeit, Desorganisation, Risikobereitschaft, geringe Perfektionismusausprägung und geringes Arbeitsverhalten sowie symptomatische Dimensionen antisozialen Verhaltens, Substanzgebrauch und -missbrauch, Unaufmerksamkeit und Hyperaktivität. [2] Das Internalisierungs-Spektrum umfasst maladaptive Traits wie emotionale Labilität, Ängstlichkeit, Unsicherheit bei Trennung, Unterwürfigkeit, Perseveration und Anhedonie sowie symptomatische Dimensionen von Belastung, Angst, Essstörungen und sexuellen Problemen. [3] Das Internaliserungs-Spektrum beinhaltet einige Anzeichen und Symptome von Störungen wie der Major Depression, Dysthymie, generalisierten Angststörung, posttraumatischen Belastungsstörung, Borderline-Persönlichkeitsstörung, Agoraphobie, Zwangsstörung, Panikstörung, sozialer Angststörung, spezifischen Phobien, Anorexia nervosa, Binge-Eating-Störung, Bulimie sowie sexuellen Funktionsstörungen wie Erregungsstörungen, geringem Verlangen, Orgasmusstörungen und Schmerzen beim Geschlechtsverkehr. Vorläufig sind zudem bipolare Störungen diesem Spektrum zugeordnet.",
+   "pool": [
+    "Dieses Spektrum beinhaltet einige Anzeichen und Symptome von Störungen wie Alkohol- und Substanzgebrauchsstörungen, ADHS, der dissozialen Persönlichkeitsstörung, der intermittierenden explosiven Störung, der oppositionellen Trotzstörung sowie vorläufig der Borderline-Persönlichkeitsstörung.",
+    "Es basiert auf strukturellen Studien, die sich über das gesamte Altersspektrum von 2 bis 90 Jahren erstrecken und Stichproben aus vielen nicht-westlichen Gesellschaften umfassen.",
+    "Zudem sind symptomatische Dimensionen der Manie vorläufig diesem Spektrum zugeordnet.",
+    "Es gruppiert zusammenhängende Symptome und ordnet nicht zusammenhängende Symptome unterschiedlichen Syndromen zu.",
+    "Es beinhaltet einige Anzeichen und Symptome von Störungen wie der dissozialen Persönlichkeitsstörung, der antisozialen Persönlichkeitsstörung, der intermittierenden explosiven Störung, der oppositionellen Trotzstörung, der histrionischen Persönlichkeitsstörung, der paranoiden Persönlichkeitsstörung, der narzisstischen Persönlichkeitsstörung sowie vorläufig der Borderline-Persönlichkeitsstörung."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp16_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es beinhaltet einige Anzeichen und Symptome von Störungen wie der dissozialen Persönlichkeitsstörung, der antisozialen Persönlichkeitsstörung, der intermittierenden explosiven Störung, der oppositionellen Trotzstörung, der histrionischen Persönlichkeitsstörung, der paranoiden Persönlichkeitsstörung, der narzisstischen Persönlichkeitsstörung sowie vorläufig der Borderline-Persönlichkeitsstörung.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp16_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieses Spektrum beinhaltet einige Anzeichen und Symptome von Störungen wie Alkohol- und Substanzgebrauchsstörungen, ADHS, der dissozialen Persönlichkeitsstörung, der intermittierenden explosiven Störung, der oppositionellen Trotzstörung sowie vorläufig der Borderline-Persönlichkeitsstörung.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp16_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zudem sind symptomatische Dimensionen der Manie vorläufig diesem Spektrum zugeordnet.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Hierarchische Taxonomie der Psychopathologie",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Hierarchische_Taxonomie_der_Psychopathologie&oldid=271630733",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Hierarchische_Taxonomie_der_Psychopathologie&action=history",
+    "revisionId": 271630733,
+    "revisionTimestamp": "2026-10-25T23:28:06Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Hierarchische Taxonomie der Psychopathologie“, Wikipedia (de), Version 271630733 vom 2026-10-25, https://de.wikipedia.org/w/index.php?title=Hierarchische_Taxonomie_der_Psychopathologie&oldid=271630733 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp17",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -225,27 +861,27 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Aus Sicht des Monetarismus entsteht die Inflation dadurch, dass die Zunahme der Geldmenge das Wirtschaftswachstum übersteigt. Bei gegebenem Wirtschaftswachstum muss die Geldmenge durch die Geldpolitik der Zentralbank so reduziert werden, dass sie sich unterhalb des Wirtschaftswachstums bewegt. Das kann durch eine restriktive Geldpolitik wie etwa Erhöhung der Mindestreserven oder des Leitzinses erreicht werden. Längere Zeit andauernde Inflation führt zur Flucht in die Sachwerte. Die Bezieher fester Einkommen (Arbeitnehmer, Pensionäre) sind bei einer Inflation ebenso benachteiligt wie Sparer und sonstige Gläubiger von Nominalwerten. [1] Kapitalertrag übersteigt. Dann besteht ein negativer Realzins und eine negative Realrendite. Schuldner haben dagegen Vorteile, weil der Realwert ihrer Verbindlichkeiten abnimmt. Langfristig kann die Inflation die soziale Sicherheit und den Wohlstand gefährden. [2] Bei konstantem Konsum erhöhen sich durch Preissteigerungen bei Inflation die Konsum- und Investitionsausgaben, so dass Wirtschaftssubjekte bei gegebenem Einkommen an eine Konsum- und Investitionsgrenze stoßen, die sie zum Sparen durch Senkung ihrer Güternachfrage zwingt. [3] Die geringere Güternachfrage bewirkt bei konstantem Güterangebot wiederum einen Rückgang der Inflation.",
    "pool": [
+    "Dies führt zu höheren Risikoprämien, da Investoren eine Absicherung gegen das eingegangene Inflationsrisiko fordern.",
     "Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw.",
     "Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.",
-    "So müssen Preisschilder und Verträge neu gedruckt, oder ganze Preiskalkulationen neu berechnet werden, was Ressourcen bindet.",
     "Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.",
-    "Dies signalisiert den Käufern und Verkäufern, dass sie als Reaktion auf die neuen Preise Ressourcen neu zuteilen sollten."
+    "Es konnte dabei gezeigt werden, dass die wahrgenommene Inflation (gemessen mit Hilfe des Indexes der wahrgenommenen Inflation) bei der Euro-Bargeldeinführung deutlich höher lag als die gemessene Inflationsrate."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp05_q1",
+     "id": "lesen_t2_satz_wp17_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 0,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw.“"
     },
     {
-     "id": "lesen_t2_satz_wp05_q2",
+     "id": "lesen_t2_satz_wp17_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.“"
     },
     {
-     "id": "lesen_t2_satz_wp05_q3",
+     "id": "lesen_t2_satz_wp17_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.“"
@@ -269,7 +905,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp06",
+   "id": "lesen_t2_satz_wp18",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -278,27 +914,27 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Vor 541 Millionen Jahren begann mit dem Phanerozoikum das jüngste Äon der Erdgeschichte. Zugleich markiert dieser Zeitpunkt den Beginn des Paläozoikums mit dem geologischen System des Kambriums. [1] Unter klimatischen Aspekten war das Kambrium eine Periode mit zum Teil extrem erhöhtem Vulkanismus, mit globalen Temperaturwerten um 20 °C oder zum Teil darüber und einer atmosphärischen CO2-Konzentration über 5.000 ppm (bei gleichzeitig verminderter Strahlungsleistung der Sonne um etwa 5 Prozent). [2] Daraus resultierten signifikante Störungen des Kohlenstoffkreislaufs, verbunden mit mehreren biologischen Krisen beziehungsweise Massensterben. Das im Kambrium herrschende Warmklima setzte sich im anschließenden Ordovizium (485,4 bis 443,4 mya) zunächst fort. Vor etwa 460 Millionen Jahren begann jedoch ein allmählicher, in das Ordovizische Eiszeitalter mündender Abkühlungsprozess. [3] Die dichter werdende Pflanzendecke entwickelte sich dabei zu einem elementaren Klimafaktor, da sie erheblich zur beschleunigten chemischen Verwitterung der Erdoberfläche und damit zu einer deutlichen Reduzierung der CO2-Konzentration beitrug. Während der letzten ordovizischen Stufe des Hirnantiums (445,2 bis 443,4 mya) kam es zu einer Intensivierung der Kaltzeitbedingungen mit einer raschen Ausdehnung von Meereisflächen und kontinentalen Eisschilden, wobei die Oberflächentemperatur äquatorialer Ozeane um 8 °C abnahm und die weltweiten Durchschnittstemperaturen auf etwa 11 bis 13 °C sanken. Parallel dazu geschah eines der folgenschwersten Massenaussterben der Erdgeschichte, mit einem geschätzten Artenschwund ozeanischer Lebensformen bis 85 Prozent, eventuell mitverursacht von länger andauernden ozeanischen anoxischen Ereignissen und einer Schwermetallbelastung der Meere.",
    "pool": [
-    "Während der Kambrischen Explosion entstanden innerhalb von nur 5 bis 10 Millionen Jahren die damaligen Vertreter aller heute existierenden Tierstämme.",
-    "Es gilt als sehr wahrscheinlich, dass die 300 Millionen Jahre dauernde Paläoproterozoische Vereisung (auch Huronische Eiszeit genannt) die unmittelbare Folge aus Methanverknappung und Sauerstoffzunahme war.",
+    "So konnte der Großzyklus mit 405.000 Jahren nach neuen Analysen bis in die Obertrias vor rund 215 Millionen Jahren zurückverfolgt und chronologisch eingeordnet werden.",
+    "Es wird angenommen, dass während dieser Kaltzeiten eine Serie von Schneeball-Erde-Ereignissen auftrat, mit einer fast vollständigen Vereisung der Landmassen und Ozeane über eine Dauer von jeweils mehreren Millionen Jahren.",
     "Diese Entwicklung hing vor allem mit der Vegetationsausbreitung auf dem Festland zusammen, die wahrscheinlich in Form moosartiger Pflanzen und früher Pilzformen bereits ab dem Mittleren Kambrium erfolgte und sich im Ordovizium verstärkt fortsetzte.",
-    "Allerdings kann die Sonne auch jahrzehntelang eine verringerte Aktivität verzeichnen und gewissermaßen in einer „Stillstandsphase“ verharren.",
-    "Diese Umweltbedingungen beeinflussten die chemische Beschaffenheit der Ozeane, sodass die marinen Biotope durch Schwefeldioxid- und Kohlenstoffdioxid-Eintrag, Sauerstoffverknappung (Hypoxie) sowie durch die bakterielle Erzeugung und Freisetzung von Schwefelwasserstoff häufig an ihre Grenzen gelangten."
+    "Diese Umweltbedingungen beeinflussten die chemische Beschaffenheit der Ozeane, sodass die marinen Biotope durch Schwefeldioxid- und Kohlenstoffdioxid-Eintrag, Sauerstoffverknappung (Hypoxie) sowie durch die bakterielle Erzeugung und Freisetzung von Schwefelwasserstoff häufig an ihre Grenzen gelangten.",
+    "Während der Kambrischen Explosion entstanden innerhalb von nur 5 bis 10 Millionen Jahren die damaligen Vertreter aller heute existierenden Tierstämme."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp06_q1",
+     "id": "lesen_t2_satz_wp18_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 0,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Während der Kambrischen Explosion entstanden innerhalb von nur 5 bis 10 Millionen Jahren die damaligen Vertreter aller heute existierenden Tierstämme.“"
     },
     {
-     "id": "lesen_t2_satz_wp06_q2",
+     "id": "lesen_t2_satz_wp18_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 4,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Umweltbedingungen beeinflussten die chemische Beschaffenheit der Ozeane, sodass die marinen Biotope durch Schwefeldioxid- und Kohlenstoffdioxid-Eintrag, Sauerstoffverknappung (Hypoxie) sowie durch die bakterielle Erzeugung und Freisetzung von Schwefelwasserstoff häufig an ihre Grenzen gelangten.“"
     },
     {
-     "id": "lesen_t2_satz_wp06_q3",
+     "id": "lesen_t2_satz_wp18_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Entwicklung hing vor allem mit der Vegetationsausbreitung auf dem Festland zusammen, die wahrscheinlich in Form moosartiger Pflanzen und früher Pilzformen bereits ab dem Mittleren Kambrium erfolgte und sich im Ordovizium verstärkt fortsetzte.“"
@@ -322,7 +958,60 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp07",
+   "id": "lesen_t2_satz_wp19",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Klimawandel: Erdumlaufbahn, Präzession und Achsneigung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Erdbahn um die Sonne, die Präzession der Erdrotationsachse sowie die Neigung der Erdachse und damit die wechselnden Einfallswinkel der Sonneneinstrahlung auf der Nord- und Südhemisphäre unterliegen verschiedenen Zyklen mit einer Dauer von 25.800 bis etwa 100.000 beziehungsweise 405.000 Jahren. Sie wurden zuerst von dem serbischen Astrophysiker und Mathematiker Milutin Milanković (1879–1958) im Hinblick auf geowissenschaftliche Fragestellungen untersucht und berechnet. Die durch die Milanković-Zyklen verursachten Schwankungen der Insolation auf die Erdoberfläche fallen relativ geringfügig aus, sind jedoch für einen sich ändernden Bestrahlungsanteil der Hemisphären mit ihrem unterschiedlichen Landmassenanteil verantwortlich und fungieren im Klimasystem somit als „Impulsgeber“. [1] Zum Beispiel bewirkte die von den Orbitalparametern eingeleitete leichte Temperaturerhöhung einen Anstieg der atmosphärischen CO2-Konzentration, was in der Folge zu einer weiteren Erwärmung und zu einem Übergang von einer Kalt- zu einer Warmzeit führte, wobei beide Anstiege nach neueren Untersuchungen in vielen Fällen fast synchron verliefen. Obwohl der Prozess einer sich allmählich verändernden Insolation erhebliche Zeiträume beansprucht, kann er über Jahrtausende messtechnisch nachgewiesen werden. [2] Jahrhundert wieder erreicht und inzwischen wahrscheinlich übertroffen wurden. Durch die Abnahme der Sonneneinstrahlung in nördlichen Breiten während des Sommermaximums, gekoppelt an die Periodizität der Milanković-Zyklen, fand seitdem ein leichter Temperaturrückgang von durchschnittlich 0,10 bis 0,12 °C pro Jahrtausend statt. [3] Ob dieses Ereignis wie prognostiziert eintritt oder ob die gegenwärtige Warmzeit von längerer Dauer sein wird, hängt zum größten Teil davon ab, in welchem Umfang anthropogene und natürliche Treibhausgase zukünftig in die Atmosphäre gelangen.",
+   "pool": [
+    "Dieser Abkühlungstrend würde normalerweise dazu führen, dass auf das Interglazial des Holozäns in 30.000 bis 50.000 Jahren eine neue Kaltzeit folgt.",
+    "So belegen Sedimentbohrkerne aus der Tiefsee ein holozänes Klimaoptimum vor etwa 8.000 bis 6.000 Jahren, dessen Temperaturwerte auf globaler Basis erst im 21.",
+    "So kann beispielsweise CO2 die solare Wärmeenergie bei Wellenlängen von 4,26 µm und 14,99 µm absorbieren und diese in Richtung Erdoberfläche re-emittieren.",
+    "Während des Permokarbonen Eiszeitalters (Karoo-Eiszeit) wurde Gondwana erneut zum Zentrum umfangreicher Vereisungen.",
+    "Sie gelten als Hauptursache für den Wechsel der Warm- und Kaltphasen innerhalb des gegenwärtigen Eiszeitalters."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp19_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie gelten als Hauptursache für den Wechsel der Warm- und Kaltphasen innerhalb des gegenwärtigen Eiszeitalters.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp19_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So belegen Sedimentbohrkerne aus der Tiefsee ein holozänes Klimaoptimum vor etwa 8.000 bis 6.000 Jahren, dessen Temperaturwerte auf globaler Basis erst im 21.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp19_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieser Abkühlungstrend würde normalerweise dazu führen, dass auf das Interglazial des Holozäns in 30.000 bis 50.000 Jahren eine neue Kaltzeit folgt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Klimawandel",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Klimawandel&action=history",
+    "revisionId": 272288193,
+    "revisionTimestamp": "2026-11-19T08:57:44Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Klimawandel“, Wikipedia (de), Version 272288193 vom 2026-11-19, https://de.wikipedia.org/w/index.php?title=Klimawandel&oldid=272288193 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp20",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -331,29 +1020,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Charakteristisch für Groß- und Superkontinente sind ein ausgeprägtes Kontinentalklima mit einer Jahres-Temperaturamplitude bis 50 °C, großflächige Trocken- und Wüstengebiete im Landesinneren sowie eine relativ geringe Artenvielfalt im Faunenbereich. Auf dem Höhepunkt ihrer Ausdehnung erstreckte sich Pangaea von der Nordpolarregion bis in die Antarktis und besaß einschließlich aller Schelfmeere eine Fläche von 138 Millionen km², wovon 73 Millionen km² auf das südkontinentale Gondwana entfielen. Der lange Zeit die südliche Hemisphäre dominierende Großkontinent Gondwana entstand bereits vor etwa 600 Millionen Jahren und umfasste die Kerngebiete (Kratone) von Südamerika, Afrika, Antarktika, Australien, Arabien, Madagaskar, Neuguinea und Indien. Im Laufe seiner geologischen Geschichte wurden weite Gebiete Gondwanas mehrmals von Gletschern und Eisschilden bedeckt, zuerst während des Ordovizischen Eiszeitalters (auch Hirnantische Eiszeit oder Anden-Sahara-Eiszeit). [1] Während des Permokarbonen Eiszeitalters (Karoo-Eiszeit) wurde Gondwana erneut zum Zentrum umfangreicher Vereisungen. [2] In einer zweiten Vereisungsphase im Pennsylvanium vor 318 bis 299 Millionen Jahren verlagerten sich die Eisschilde auf die Kratone von Indien und Australien, ehe während des Dwyka-Glazials (bis vor 280 Millionen Jahren) das südliche Afrika abermals vergletscherte. Die Permokarbone Eiszeit war das zweitlängste Eiszeitalter der Erdgeschichte. [3] Die über Jahrmillionen kaum veränderte Position Gondwanas im Umkreis der Antarktis trug wesentlich zur Entstehung der beiden paläozoischen Glazialperioden bei, da polarnahes Festland aufgrund der relativ hohen Albedo schneller und effektiver vereist als offene Meereszonen und dieser Prozess durch die Eis-Albedo-Rückkopplung an Eigendynamik gewinnt.",
    "pool": [
-    "So konnte der Großzyklus mit 405.000 Jahren nach neuen Analysen bis in die Obertrias vor rund 215 Millionen Jahren zurückverfolgt und chronologisch eingeordnet werden.",
-    "Es begann vor rund 460 Millionen Jahren im Oberen Ordovizium, erreichte seinen Höhepunkt auf der letzten ordovizischen Stufe des Hirnantiums und endete im Unteren Silur vor 430 Millionen Jahren.",
+    "Ihre heutige Masse soll sie der Kollisionstheorie zufolge durch einen seitlichen Zusammenstoß mit einem marsgroßen Himmelskörper namens Theia vor 4,52 Milliarden Jahren erhalten haben.",
     "Es umfasste einen großen Teil des Karbons und endete im Verlauf des Perms vor etwa 265 Millionen Jahren.",
-    "Auch während einer erdgeschichtlich ereignisarmen Periode war das Klima nie wirklich stabil und auch abseits der großen Umweltkrisen deutlichen Schwankungen über Zeiträume von mehreren 10.000 oder 100.000 Jahren unterworfen.",
+    "Diese Prozesse haben einen direkten Einfluss auf die Temperatur in allen Luftschichten.",
+    "Es begann vor rund 460 Millionen Jahren im Oberen Ordovizium, erreichte seinen Höhepunkt auf der letzten ordovizischen Stufe des Hirnantiums und endete im Unteren Silur vor 430 Millionen Jahren.",
     "Dies betraf vor 359 bis 318 Millionen Jahren das heutige südliche Afrika sowie große Teile Südamerikas."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp07_q1",
+     "id": "lesen_t2_satz_wp20_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 1,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es begann vor rund 460 Millionen Jahren im Oberen Ordovizium, erreichte seinen Höhepunkt auf der letzten ordovizischen Stufe des Hirnantiums und endete im Unteren Silur vor 430 Millionen Jahren.“"
     },
     {
-     "id": "lesen_t2_satz_wp07_q2",
+     "id": "lesen_t2_satz_wp20_q2",
      "stemDe": "Lücke 2",
      "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies betraf vor 359 bis 318 Millionen Jahren das heutige südliche Afrika sowie große Teile Südamerikas.“"
     },
     {
-     "id": "lesen_t2_satz_wp07_q3",
+     "id": "lesen_t2_satz_wp20_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es umfasste einen großen Teil des Karbons und endete im Verlauf des Perms vor etwa 265 Millionen Jahren.“"
     }
    ],
@@ -375,39 +1064,39 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp08",
+   "id": "lesen_t2_satz_wp21",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
    "domain": "ENVIRONMENT_URBAN",
    "titleDe": "Kreislaufwirtschaft: Kritik",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "In der wissenschaftlichen Diskussion wird häufig angenommen, dass die Umsetzung von Kreislaufstrategien zu wirtschaftlichen Vorteilen für Unternehmen führt. Es besteht ein starker Fokus auf Geschäftsmodelle, die Nachhaltigkeit und Profitabilität vereinen sollen. [1] Nicht alle Kreislaufstrategien sind wirtschaftlich rentabel, und es können Trade-offs zwischen ökonomischen, ökologischen und sozialen Zielen auftreten. Die Kreislaufwirtschaft wird häufig im Kontext neoliberaler und ökologisch modernisierender Ideologien diskutiert. [2] Kritiker argumentieren, dass diese Sichtweise die Grenzen des Wachstums ignoriert und notwendige tiefgreifende Veränderungen im Konsumverhalten und in der Ressourcenpolitik verhindert. Ein weiterer Kritikpunkt ist, dass die Kreislaufwirtschaft alleine nicht zur Lösung der Umweltprobleme ausreicht, wenn weiterhin ein hoher Konsum und Wirtschaftswachstum angestrebt werden. [3] Intuitiv erscheint die Kreislaufwirtschaft nachhaltiger als die Linearwirtschaft. Die Minimierung der Ressourceneinbringung in das System und des Ressourcenverlusts durch Abfall und Energieverluste schonen Rohstofflagerstätten und reduzieren Umweltverschmutzung. Diese Betrachtung wird jedoch Schwachstellen des Konzepts Kreislaufwirtschaft nicht gerecht. So werden beispielsweise soziale Aspekte in vielen Quellen eher nachrangig behandelt, und es gibt Fälle, in denen andere Strategien, wie die Beschaffung energieeffizienterer Technik, vorteilhafter für die Umwelt sind. In einer Untersuchung konnten Forscher aus Cambridge und Delft darlegen, dass es deshalb neben Autoren, die die Kreislaufwirtschaft für eine Voraussetzung für ein nachhaltiges Wirtschaftssystem sehen, auch Wissenschaftler gibt, die die kreislaufwirtschaftliche Überlegungen als eine von vielen Strategien sehen oder das Konzept sogar als nachteilig beschreiben.",
+   "passageDe": "In der wissenschaftlichen Diskussion wird häufig angenommen, dass die Umsetzung von Kreislaufstrategien zu wirtschaftlichen Vorteilen für Unternehmen führt. Es besteht ein starker Fokus auf Geschäftsmodelle, die Nachhaltigkeit und Profitabilität vereinen sollen. [1] Nicht alle Kreislaufstrategien sind wirtschaftlich rentabel, und es können Trade-offs zwischen ökonomischen, ökologischen und sozialen Zielen auftreten. Die Kreislaufwirtschaft wird häufig im Kontext neoliberaler und ökologisch modernisierender Ideologien diskutiert. [2] Kritiker argumentieren, dass diese Sichtweise die Grenzen des Wachstums ignoriert und notwendige tiefgreifende Veränderungen im Konsumverhalten und in der Ressourcenpolitik verhindert. Ein weiterer Kritikpunkt ist, dass die Kreislaufwirtschaft alleine nicht zur Lösung der Umweltprobleme ausreicht, wenn weiterhin ein hoher Konsum und Wirtschaftswachstum angestrebt werden. Es bedarf zur Erreichung der Ziele der Nachhaltigkeit eines grundlegenden Wandels im Verbraucherverhalten und der Ressourcenpolitik. Intuitiv erscheint die Kreislaufwirtschaft nachhaltiger als die Linearwirtschaft. Die Minimierung der Ressourceneinbringung in das System und des Ressourcenverlusts durch Abfall und Energieverluste schonen Rohstofflagerstätten und reduzieren Umweltverschmutzung. [3] So werden beispielsweise soziale Aspekte in vielen Quellen eher nachrangig behandelt, und es gibt Fälle, in denen andere Strategien, wie die Beschaffung energieeffizienterer Technik, vorteilhafter für die Umwelt sind. In einer Untersuchung konnten Forscher aus Cambridge und Delft darlegen, dass es deshalb neben Autoren, die die Kreislaufwirtschaft für eine Voraussetzung für ein nachhaltiges Wirtschaftssystem sehen, auch Wissenschaftler gibt, die die kreislaufwirtschaftliche Überlegungen als eine von vielen Strategien sehen oder das Konzept sogar als nachteilig beschreiben.",
    "pool": [
-    "Dadurch wird der Hersteller zum Eigentümer der Produkte und ist für deren gesamte Lebensdauer verantwortlich.",
-    "Dies schafft Anreize für langlebiges Design und effiziente Nutzung von Ressourcen.",
-    "Es bedarf zur Erreichung der Ziele der Nachhaltigkeit eines grundlegenden Wandels im Verbraucherverhalten und der Ressourcenpolitik.",
     "Allerdings wird kritisiert, dass diese Annahmen mögliche Zielkonflikte übersehen und die Komplexität der Umsetzung unterschätzen.",
-    "Sie setzt auf marktorientierte Lösungen und technologische Innovationen, um Umweltprobleme zu lösen, ohne das Wirtschaftswachstum zu beeinträchtigen."
+    "Dadurch wird der Hersteller zum Eigentümer der Produkte und ist für deren gesamte Lebensdauer verantwortlich.",
+    "Dieses lineare Wirtschaftsmodell der Massenproduktion und des Massenkonsums kann in Konflikt mit den planetaren Grenzen und dem Gedanken der Nachhaltigkeit geraten.",
+    "Sie setzt auf marktorientierte Lösungen und technologische Innovationen, um Umweltprobleme zu lösen, ohne das Wirtschaftswachstum zu beeinträchtigen.",
+    "Diese Betrachtung wird jedoch Schwachstellen des Konzepts Kreislaufwirtschaft nicht gerecht."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp08_q1",
+     "id": "lesen_t2_satz_wp21_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 3,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Allerdings wird kritisiert, dass diese Annahmen mögliche Zielkonflikte übersehen und die Komplexität der Umsetzung unterschätzen.“"
     },
     {
-     "id": "lesen_t2_satz_wp08_q2",
+     "id": "lesen_t2_satz_wp21_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 4,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie setzt auf marktorientierte Lösungen und technologische Innovationen, um Umweltprobleme zu lösen, ohne das Wirtschaftswachstum zu beeinträchtigen.“"
     },
     {
-     "id": "lesen_t2_satz_wp08_q3",
+     "id": "lesen_t2_satz_wp21_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es bedarf zur Erreichung der Ziele der Nachhaltigkeit eines grundlegenden Wandels im Verbraucherverhalten und der Ressourcenpolitik.“"
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Betrachtung wird jedoch Schwachstellen des Konzepts Kreislaufwirtschaft nicht gerecht.“"
     }
    ],
    "source": {
@@ -428,7 +1117,60 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp09",
+   "id": "lesen_t2_satz_wp22",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Künstliche Intelligenz: Wirtschaft, Arbeitswelt und Verteilungsgerechtigkeit",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Informatikerin Constanze Kurz erklärte in einem Interview, der technische Wandel habe sich in der Vergangenheit meist über Generationen vollzogen, so dass genug Zeit blieb, sich für neue Aufgaben auszubilden. Heute verlaufe er innerhalb von wenigen Jahren, so dass die Menschen nicht genug Zeit hätten, sich für neue Aufgaben weiterzubilden. Der Sprecher des Chaos Computer Clubs, Frank Rieger, warnte angesichts der fortschreitenden Automatisierung unter anderem vor der Gefahr einer Schwächung von Gewerkschaften, die an Mitgliedern verlieren könnten. [1] Jürgen Schmidhuber antwortete auf die Frage, ob KIs uns bald den Rang ablaufen werden bzw. ob wir uns Sorgen um unsere Jobs machen müssten: „Künstliche Intelligenzen werden fast alles erlernen, was Menschen können – und noch viel mehr. [2] Unsere formelle Theorie des Spaßes erlaubt sogar, Neugierde und Kreativität zu implementieren, um künstliche Wissenschaftler und Künstler zu bauen.“ Mark Zuckerberg äußerte bei einer Rede vor Harvard-Absolventen, dass die Einführung eines bedingungslosen Grundeinkommens notwendig sei. [3] Es brauche eine Basis, auf der jeder innovativ und kreativ sein könne.",
+   "pool": [
+    "Ihre neuronalen Netzwerke werden aus Erfahrung klüger und wegen der sich rasch verbilligenden Hardware alle zehn Jahre hundertmal mächtiger.",
+    "Es könne etwas nicht mehr in Ordnung sein, wenn er als Harvard-Abbrecher innerhalb weniger Jahre Milliarden machen könne, während Millionen von Uni-Absolventen ihre Schulden nicht abbezahlen könnten.",
+    "Dieses Phänomen wird auch als „AI effect“ bezeichnet.",
+    "Er plädierte für eine „Vergesellschaftung der Automatiserungsdividende“ zugunsten eines Grundeinkommens zwecks gerechterer Wohlstandsverteilung.",
+    "Dies geschieht in Karel Čapeks R.U.R., dem Film A.I."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp22_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er plädierte für eine „Vergesellschaftung der Automatiserungsdividende“ zugunsten eines Grundeinkommens zwecks gerechterer Wohlstandsverteilung.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp22_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihre neuronalen Netzwerke werden aus Erfahrung klüger und wegen der sich rasch verbilligenden Hardware alle zehn Jahre hundertmal mächtiger.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp22_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es könne etwas nicht mehr in Ordnung sein, wenn er als Harvard-Abbrecher innerhalb weniger Jahre Milliarden machen könne, während Millionen von Uni-Absolventen ihre Schulden nicht abbezahlen könnten.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Künstliche Intelligenz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&action=history",
+    "revisionId": 272705588,
+    "revisionTimestamp": "2026-12-02T22:58:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Künstliche Intelligenz“, Wikipedia (de), Version 272705588 vom 2026-12-02, https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp23",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -437,29 +1179,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Die Schadstoffe in der Luft können je nach Art des Stoffes und der vorherrschenden Konzentration(en) die menschliche Gesundheit beeinträchtigen (hauptsächlich Erkrankungen der Atemwege und des Kreislaufsystems) oder im schlimmsten Fall zum Tode führen. Wegen Luftverschmutzung sterben laut WHO jährlich etwa acht Millionen Menschen. Global ist die Nutzung fossiler Energieträger mit einem Anteil von ca. 65 % die Hauptursache für vorzeitige Todesfälle durch Luftverschmutzung. 133 von 100.000 Einwohnern sterben jedes Jahr vorzeitig an deren Folgen von Luftverschmutzung. [1] Weltweit sterben mehr Menschen an den Folgen der Luftverschmutzung (8,8 Millionen pro Jahr) als am Rauchen (7,2 Millionen pro Jahr). Luftverschmutzung kann Auswirkungen auf nahezu alle Organe, Systeme und Funktionen des menschlichen Körpers haben (u. a. auf Lunge, Herz, Gehirn, Blutkreislauf, Verdauungssystem und Fortpflanzung) und eine Vielzahl akuter wie chronischer Krankheiten verursachen. [2] Sie trägt zu Herzkrankheiten und Herzinfarkt bei, zu Schlaganfall, Krebs, Asthma, COPD, Diabetes mellitus, Allergien, Ekzemen und der Hautalterung. [3] Sogar ein deutlicher Zusammenhang mit der Gefährlichkeit der COVID-19-Erkrankung wurde gefunden. Viele dieser Zusammenhänge konnten bislang nur als sogenannte Korrelationen beschrieben werden, da in der Umweltmedizin Studiendesigns, die eine Kausation aufzeigen, schwer bis unmöglich zu gestalten sind. Notwendig dafür wäre eine sogenannte randomisierte-kontrollierte Studie. Wissenschaftler des BIPS in Bremen konnten durch ein spezielles Studiendesign zumindest für einige Gesundheitsprobleme (Diabetes, Bluthochdruck) einen kausalen Zusammenhang aufzeigen.",
    "pool": [
-    "Allerdings müsse im Einzelfall etwa durch ein medizinisches Gutachten nachgewiesen werden, dass gesundheitliche Probleme durch die Luftverschmutzung ausgelöst worden seien.",
-    "Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).",
     "Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt.",
-    "Es gibt verschiedene Methoden, um zu beschreiben, wie schwer die Auswirkungen sind, die eine Umweltverschmutzung auf die Menschheit hat.",
-    "Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen."
+    "Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen.",
+    "Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).",
+    "Daher wird dort unter anderem versucht, die Abhängigkeit vom PKW zu verringern.",
+    "Damit war die Zahl der vorzeitigen Todesfälle in der EU durch Luftverschmutzung höher als die der Unfalltoten durch den Straßenverkehr."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp09_q1",
+     "id": "lesen_t2_satz_wp23_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).“"
     },
     {
-     "id": "lesen_t2_satz_wp09_q2",
+     "id": "lesen_t2_satz_wp23_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 4,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen.“"
     },
     {
-     "id": "lesen_t2_satz_wp09_q3",
+     "id": "lesen_t2_satz_wp23_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt.“"
     }
    ],
@@ -481,7 +1223,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp10",
+   "id": "lesen_t2_satz_wp24",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -490,27 +1232,27 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Im Laufe der Jahrzehnte haben sich verschiedene Phasenmodelle der Mediation entwickelt. Obwohl die Phasen von Modell zu Modell verschieden ausdifferenziert sind, finden sich bei den meisten Modellen irgendwo die folgenden fünf Phasen als Handlungsstrategie wieder: Zunächst wird geprüft, ob der Konflikt für eine Mediation geeignet ist und festgelegt, welche Parteien und sonstige Beteiligten mit welchen neutralen Personen nach welcher Mediationsordnung die Mediation durchführen werden. Sodann werden die Parteien über das Mediationsverfahren, die Rolle und Haltung des Mediators informiert. [1] Zu Beginn der zweiten Phase stellen die Parteien ihre Streitpunkte und Anliegen im Zusammenhang dar, sodass die Themen und Konfliktfelder gesammelt und für die weitere Bearbeitung strukturiert werden können. In der dritten Phase beginnt die eigentliche Problembearbeitung mit der Entscheidung über das erste zu behandelnde Thema. [2] Informationen, Daten und Wahrnehmungen werden ausgetauscht, bevor auf die unterschiedlichen und gemeinsamen Wünsche, Bedürfnisse und Interessen der Parteien vertieft eingegangen und damit der Konflikt umfassend erhellt werden kann. Wichtig ist in dieser Phase vor allem der Übergang von Positionen zu dahinter liegenden Interessen. [3] Dabei kommen neben den Positionen der Konfliktparteien deren Hintergründe, Ziele, Interessen und – je nach Ausrichtung und Ausbildung des Mediators – Emotionen, Identitätsaspekte (Rollen, Selbstbild) und Erkenntnisse über tiefere Ursachen des Konflikts zum Vorschein.",
    "pool": [
-    "Hier sollte der fachlich kompetenteste Mediator eingesetzt werden.",
-    "Danach erhalten die Beteiligten Gelegenheit, ihre Sicht des jeweiligen Aspekts des Konflikts zu jedem Themenpunkt umfassend darzustellen.",
+    "So wird beispielsweise bei der Scheidungs- und Familienmediation üblicherweise ein Mediatoren-Team aus einem männlichen und einem weiblichen Mediator eingesetzt.",
+    "Damit einher geht die fortschreitende funktionale Differenzierung von Rechtssystem einerseits und Vermittlungsverfahren andererseits.",
     "Außerdem werden üblicherweise Maßstäbe für eine aus Sicht der Beteiligten gerechte bzw. sinnvolle Lösung entwickelt.",
-    "Dabei hat der Mediator nach Ed Watzke zu vermitteln, ohne über Plausibilität oder Berechtigung der verschiedenen Perspektiven zu urteilen.",
-    "Es wird eine Mediationsvereinbarung abgeschlossen und das weitere Vorgehen miteinander abgestimmt."
+    "Es wird eine Mediationsvereinbarung abgeschlossen und das weitere Vorgehen miteinander abgestimmt.",
+    "Danach erhalten die Beteiligten Gelegenheit, ihre Sicht des jeweiligen Aspekts des Konflikts zu jedem Themenpunkt umfassend darzustellen."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp10_q1",
+     "id": "lesen_t2_satz_wp24_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 4,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird eine Mediationsvereinbarung abgeschlossen und das weitere Vorgehen miteinander abgestimmt.“"
     },
     {
-     "id": "lesen_t2_satz_wp10_q2",
+     "id": "lesen_t2_satz_wp24_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Danach erhalten die Beteiligten Gelegenheit, ihre Sicht des jeweiligen Aspekts des Konflikts zu jedem Themenpunkt umfassend darzustellen.“"
     },
     {
-     "id": "lesen_t2_satz_wp10_q3",
+     "id": "lesen_t2_satz_wp24_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem werden üblicherweise Maßstäbe für eine aus Sicht der Beteiligten gerechte bzw. sinnvolle Lösung entwickelt.“"
@@ -534,7 +1276,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp11",
+   "id": "lesen_t2_satz_wp25",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -543,29 +1285,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Für Rechtsanwälte, die als Mediatoren tätig sind, verweist § 7a der Berufsordnung der Rechtsanwälte (BORA) auf § 5 Abs. 1 MediationsG. Demnach müssen anwaltliche und nicht-anwaltliche Mediatoren eine geeignete Ausbildung und eine regelmäßige Fortbildung absolvieren. Unabhängig von der Berechtigung zum Führen einer entsprechenden Bezeichnung ist die Mediation jedoch auch als Teilbereich der anwaltlichen Tätigkeit anerkannt. Der zunehmenden Bedeutung der Mediation im Anwaltsberuf entspricht deren explizite Aufnahme in die Berufsordnung, deren § 18 nunmehr lautet: Wird der Rechtsanwalt als Vermittler, Schlichter oder Mediator tätig, so unterliegt er den Regeln des Berufsrechts. [1] Das Vorbefassungsverbot (§ 3 Abs. 2 Mediationsgesetz) verbietet es, dass ein Rechtsanwalt in einem Fall mediiert, mit dem er zuvor als Anwalt befasst war. [2] Schwieriger ist die Antwort darauf, ob ein Rechtsanwalt als Mediator tätig werden darf, wenn er eine der an der Mediation beteiligten Parteien zuvor in anderer Sache anwaltlich vertreten hat. Das berufsrechtliche Problem der Vertretung widerstreitender Interessen stellt sich hier nicht; gleichwohl dürfte die Allparteilichkeit des Mediators auch in diesem Fall in Frage gestellt sein. Die Verletzung der Neutralitätspflicht zieht jedoch keine berufsrechtlichen Konsequenzen nach sich. [3] Umgekehrt liegt eine Pflichtverletzung nicht vor, wenn der Rechtsanwalt auf seine frühere Tätigkeit vor Abschluss des Mediationsvertrages hinweist.",
    "pool": [
-    "Ebenso ist das Verfahren mit der Tätigkeit einer Einigungsstelle nicht vergleichbar.",
-    "Damit ist klargestellt, dass der Rechtsanwalt auch als Mediator der anwaltlichen Verschwiegenheitspflicht unterliegt.",
     "Sie ist lediglich die Verletzung einer vertraglichen Pflicht des Mediationsvertrages, für welche der Anwalt schadensersatzpflichtig sein kann.",
+    "Diese Haltung geht deutlich über eine einfache Neutralität hinaus; die inhaltliche Neutralität des Mediators erstreckt sich nicht auf seine Stellung gegenüber den Konfliktparteien.",
     "Ebenso ist eine anwaltliche Tätigkeit nach der Mediation unter dem Gesichtspunkt der Verschwiegenheitspflicht und des Verbots der Wahrnehmung widerstreitender Interessen ausgeschlossen, es sei denn, der Anwalt wird im gemeinsamen Interesse und Auftrag aller an der Mediation beteiligten Parteien tätig.",
-    "Dabei steht die Person im Vordergrund, nicht das mehr oder weniger informelle Verfahren, das damals kaum dokumentiert wurde und daher nur selten überliefert ist."
+    "Hier verhandelt der Mediator mit den Parteien in vertraulicher Einzelsitzung, auch caucus genannt.",
+    "Damit ist klargestellt, dass der Rechtsanwalt auch als Mediator der anwaltlichen Verschwiegenheitspflicht unterliegt."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp11_q1",
+     "id": "lesen_t2_satz_wp25_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 1,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit ist klargestellt, dass der Rechtsanwalt auch als Mediator der anwaltlichen Verschwiegenheitspflicht unterliegt.“"
     },
     {
-     "id": "lesen_t2_satz_wp11_q2",
+     "id": "lesen_t2_satz_wp25_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 3,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso ist eine anwaltliche Tätigkeit nach der Mediation unter dem Gesichtspunkt der Verschwiegenheitspflicht und des Verbots der Wahrnehmung widerstreitender Interessen ausgeschlossen, es sei denn, der Anwalt wird im gemeinsamen Interesse und Auftrag aller an der Mediation beteiligten Parteien tätig.“"
     },
     {
-     "id": "lesen_t2_satz_wp11_q3",
+     "id": "lesen_t2_satz_wp25_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist lediglich die Verletzung einer vertraglichen Pflicht des Mediationsvertrages, für welche der Anwalt schadensersatzpflichtig sein kann.“"
     }
    ],
@@ -587,7 +1329,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp12",
+   "id": "lesen_t2_satz_wp26",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -596,29 +1338,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Die Bezeichnung Motivation ist auf das lateinische Verb movere (bewegen, antreiben) zurückzuführen. Motivation wird allgemein definiert als das, was erklärt, warum Menschen oder Tiere zu einem bestimmten Zeitpunkt ein bestimmtes Verhalten einleiten, fortsetzen oder beenden. In der Motivationspsychologie versteht man unter Motivation die aktivierende „Ausrichtung des momentanen Lebensvollzugs auf einen positiv bewerteten Zielzustand“. Motivationszustände treten in verschiedenen Stärkegraden auf. Je höher der Grad, desto wahrscheinlicher ist es, dass der Zustand einen Einfluss auf das Verhalten nimmt. [1] Ein Problem bei der Definition von Motivation über innere Kräfte besteht darin, dass es sehr schwierig ist, diese zu messen, weshalb empirisch orientierte Theoretiker oft Definitionen bevorzugen, die stärker mit beobachtbarem Verhalten verbunden sind. Ein Ansatz besteht darin, Motivation im Hinblick auf die Flexibilität des Verhaltens des Tieres zu definieren. [2] Ratten zum Beispiel können lernen, komplizierte Labyrinthe zu durchqueren, um ihren Hunger zu stillen. Das Fressverhalten von Fliegen hingegen ist nicht flexibel in diesem Sinne. Aus dieser Sicht ist es berechtigt, Ratten Motivationszustände zuzuschreiben, Fliegen jedoch nicht. [3] Eine völlig gelähmte Person könnte zum Beispiel immer noch eine Motivation haben, obwohl sie nicht in der Lage ist, ein Verhalten auszuführen. Das bedeutet, dass Flexibilität zwar ein hinreichendes, aber kein notwendiges Merkmal von Motivation sein kann. Einige Definitionen betonen die Kontinuität zwischen menschlicher und tierischer Motivation, während andere eine klare Unterscheidung zwischen den beiden treffen. Letzteres rührt oft von der Auffassung, dass menschliche Akteure aus Gründen handeln und sich auf die von ihnen gebildeten Absichten festlegen, während Tiere einfach nur ihrer stärksten Begierde folgen. Kausalistische Definitionen betonen den kausalen Zusammenhang zwischen der Motivation und dem daraus resultierenden Verhalten. Nicht-kausalistische Definitionen hingegen gehen davon aus, dass die Motivation das Verhalten auf eine nicht-kausale Weise erklärt.",
    "pool": [
-    "Diese Definition entstammt der Selbstbestimmungstheorie nach Deci und Ryan, der zufolge intrinsische Motivation auf Kompetenz und Selbstbestimmung basiert, wobei Deci und Ryan intrinsische Motivation in verschiedenen Phasen unterschiedlich verwendeten.",
-    "Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.",
+    "Diese Verknüpfung wird dann zusätzlich in verschiedenen Dimensionen gedacht.",
     "Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.",
-    "Beispielsweise möchte der Musiker Geld verdienen, der Verkäufer sieht seine derzeitige Tätigkeit (bzw. die Umsatzsteigerung) als Zwischenschritt auf der Karriereleiter in die Geschäftsführung und der Autor hofft darauf, einen Bestseller zu schreiben oder berühmt zu werden.",
-    "Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen."
+    "Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.",
+    "Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen.",
+    "Diese sind wiederum definiert als psychophysische Reaktionen, die mit der Aktivierung zentralnervöser Systeme einhergehen."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp12_q1",
+     "id": "lesen_t2_satz_wp26_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 4,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen.“"
     },
     {
-     "id": "lesen_t2_satz_wp12_q2",
+     "id": "lesen_t2_satz_wp26_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.“"
     },
     {
-     "id": "lesen_t2_satz_wp12_q3",
+     "id": "lesen_t2_satz_wp26_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.“"
     }
    ],
@@ -640,7 +1382,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp13",
+   "id": "lesen_t2_satz_wp27",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -649,29 +1391,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Einige Theoretiker, oft solche aus einer humeanischen Tradition, bestreiten, dass andere Zustände als Begierden motivieren können. Wenn eine solche Ansicht mit der Idee kombiniert wird, dass Begierden in Graden auftreten, kann dies zu der These führen, dass man immer seiner stärksten Begierde folgt. [1] Daraus lassen sich Fälle erklären, in denen mehrere schwächere Begierden alle denselben Handlungsverlauf empfehlen und zusammen die stärkste Begierde übertrumpfen. Gegen diese These wurden verschiedene Arten von Einwänden erhoben. Einige stützen ihre Argumente auf die Annahme eines freien Willens, was bedeutet, dass es dem Handelnden überlassen ist, was er tut. Aus dieser Sichtweise ist es natürlich, einen Standpunkt abzulehnen, bei dem das Verhalten durch Begierden und nicht durch den Handelnden selbst bestimmt wird. Andere verweisen auf Gegenbeispiele, etwa wenn der Handelnde aus Pflichtgefühl heraus handelt, obwohl er eine viel stärkere Begierde hat, etwas anderes zu tun. Eine Argumentationslinie besagt, dass es einen wichtigen Unterschied zwischen der Motivation auf der Grundlage einer Begierde und einer Handlungsabsicht gibt: Eine Absicht beinhaltet eine Art Verpflichtung oder Identifikation mit dem beabsichtigten Handlungsverlauf. [2] Dieser Ansatz kann mit der Ansicht kombiniert werden, dass Begierden aufgrund ihrer Stärke irgendwie zur Bildung von Absichten beitragen. [3] Nach dieser Ansicht folgen Tiere automatisch ihrer stärksten Begierde, während menschliche Akteure gemäß ihrer Absicht handeln, die mit ihrer stärksten Begierde übereinstimmen kann oder auch nicht.",
    "pool": [
-    "Demnach erlernen Menschen durch Prozesse der positiven und negativen Verstärkung im sozialen Umfeld sowohl bestimmte Motive als auch Verhaltensweisen, die zur Befriedigung dieser Motive beitragen.",
-    "Sie beinhaltet hierbei „die wahrgenommene Chance, dass sich aus einer Situation ein bestimmter Zielzustand ergibt.“ Diese Erwartung wird in der Forschung jedoch stark diskutiert, da einige Forscher davon ausgehen, dass sie von außen nicht beobachtbar ist und dadurch erschlossen werden muss.",
     "Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.",
     "Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.",
-    "Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt."
+    "Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt.",
+    "Sie haben, meistens aus nicht mehr nachvollziehbaren oder unbewussten Gründen, eine Idealvorstellung als Leitlinie ihres Handelns verinnerlicht.",
+    "Auch inhaltlich haben Emotionen viel mit motivationalen Zuständen gemeinsam."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp13_q1",
+     "id": "lesen_t2_satz_wp27_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 4,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt.“"
     },
     {
-     "id": "lesen_t2_satz_wp13_q2",
+     "id": "lesen_t2_satz_wp27_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 2,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.“"
     },
     {
-     "id": "lesen_t2_satz_wp13_q3",
+     "id": "lesen_t2_satz_wp27_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 3,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.“"
     }
    ],
@@ -693,7 +1435,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp14",
+   "id": "lesen_t2_satz_wp28",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -703,28 +1445,28 @@
    "passageDe": "Instrumentelle Motivation (instrumental motivation): Das Verhalten dieser Menschen ist im Wesentlichen geleitet von der Aussicht auf konkrete Vorteile oder Belohnungen von außen (extrinsisch). Beispielsweise möchte der Musiker Geld verdienen, der Verkäufer sieht seine derzeitige Tätigkeit (bzw. die Umsatzsteigerung) als Zwischenschritt auf der Karriereleiter in die Geschäftsführung und der Autor hofft darauf, einen Bestseller zu schreiben oder berühmt zu werden. [1] Externes Selbstverständnis (external self concept): Die Quelle des Selbstverständnisses und die Idealvorstellung kommen in diesem Falle primär aus der Rolle und den Erwartungen des Umfeldes. [2] Das Gleiche gilt für den Konzertpianisten als Orchestermitglied oder den idealen Manager im Rahmen einer gegebenen Unternehmenskultur. Zu dieser Quelle der Motivation gehört das Zugehörigkeitsmotiv. Internalisierung von Zielen (goal internalization): Die Personen dieser Gruppe machen sich die Ziele der Organisation oder des Unternehmens zu eigen. Der Manager möchte einen Beitrag zur Verwirklichung der Mission des Unternehmens leisten, der Personalleiter möchte einen Beitrag dazu leisten, dass es im Unternehmen gerechter zugeht und der Verkäufer strengt sich an, weil er der Überzeugung ist, dass der Vertrieb die wichtigste Funktion im Unternehmen ist, ohne die das Unternehmen am Markt nicht überleben kann. [3] Die nebenstehende Grafik soll das Gesagte zusammenfassend veranschaulichen.",
    "pool": [
     "Es wurde argumentiert, dass eine Begierde, eine Handlung auszuführen, eine sogenannte Handlungsbegierde (action-desire), immer Motivation liefert.",
-    "Diese verfestigen sich als Schemata oder Gewohnheiten und machen das Verhalten erklärbar und voraussagbar.",
-    "Hier ist eine Kombination aus Zugehörigkeits- und Leistungsmotiven im Spiel.",
     "Beispielsweise übernimmt der Stürmer in einer Mannschaft bestimmte Aufgaben oder Rollen, die er so gut wie möglich bewältigen möchte.",
-    "Diese Quelle der Motivation hat einen starken Bezug zum Machtmotiv."
+    "Diese Annahme erlangte er vor allem, in dem er davon ausging, dass die Bekräftigung nur klärt, ob das Gelernte ausgeführt wird und dies entsprechend der Vorhersehbarkeit der Aktion, in Bezug auf den gegebenen Anreiz, vorhanden ist.",
+    "Diese Quelle der Motivation hat einen starken Bezug zum Machtmotiv.",
+    "Hier ist eine Kombination aus Zugehörigkeits- und Leistungsmotiven im Spiel."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp14_q1",
+     "id": "lesen_t2_satz_wp28_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 4,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Quelle der Motivation hat einen starken Bezug zum Machtmotiv.“"
     },
     {
-     "id": "lesen_t2_satz_wp14_q2",
+     "id": "lesen_t2_satz_wp28_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 3,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Beispielsweise übernimmt der Stürmer in einer Mannschaft bestimmte Aufgaben oder Rollen, die er so gut wie möglich bewältigen möchte.“"
     },
     {
-     "id": "lesen_t2_satz_wp14_q3",
+     "id": "lesen_t2_satz_wp28_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 2,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Hier ist eine Kombination aus Zugehörigkeits- und Leistungsmotiven im Spiel.“"
     }
    ],
@@ -746,7 +1488,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp15",
+   "id": "lesen_t2_satz_wp29",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -755,29 +1497,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Das Plagiat ist nicht zu verwechseln mit dem Zitat. Vor allem für die Wissenschaft gilt ein großzügiges Zitierprivileg (§ 51 UrhG). [1] In der Wissenschaft wird, anders als in der Literatur, bereits die Paraphrasierung eines nach § 2 Abs. 2 UrhG geschützten Textes oder die nicht gekennzeichnete Übernahme einer Argumentation ohne Herkunftsangabe als Plagiat verstanden. Man unterscheidet zwischen Totalplagiat, bei dem ein kompletter Text übernommen wird, und Teilplagiat, sowie zwischen dem Verbalplagiat, das Formulierungen exakt übernimmt, und dem schwieriger aufzudeckenden Ideenplagiat, das lediglich Gedanken übernimmt, ohne deren Urheber zu zitieren. [2] Um sich zu rechtfertigen, geben des Plagiats Beschuldigte oft zu, den zugrundeliegenden Text zwar „irgendwann“ gelesen, die Vorlage dann aber vergessen zu haben. Besonders schwierig ist das Erkennen von Plagiaten oder von Urheberrechtsverletzungen, wenn bei erfolgreichen Werken belletristischer Bestsellerautoren Dritte die Urheberschaft auf gewisse Grundideen und -themen, nicht jedoch deren fiktiv-literarische Umsetzung, beanspruchen und mit früher von ihnen verfassten Sachbüchern begründen. [3] Zudem habe der Romanautor das Werk des anderen in solchen Fällen nicht im eigentlichen Sinne verwendet, sondern dort geäußerte Ideen und Themen inspirierten nur für seine fiktive Geschichte. Dennoch erörtern Gerichte derartige Vorwürfe häufig, da es meist um viel Geld geht.",
    "pool": [
-    "Es wird argumentiert, dass es sich nicht um Plagiate handelt, weil die Bücher ganz verschiedene Zielsetzungen haben.",
-    "Es wird aber in der Wissenschaft auch die pragmatischere Auffassung vertreten, dass Selbstplagiate zulässig oder unter Einschränkungen zulässig sind.",
+    "Außerdem gibt es Sonderformen wie das Autoplagiat (Selbstplagiat), bei dem eigene Arbeiten mehrfach verwertet werden.",
+    "Diesen aus der Gruppe der nahezu Gleichaltrigen zusammengestellten Entscheidungsgremien obliegt es, eine Bewertung und Bestrafung (bis hin zu einer möglichen Exmatrikulation) vorzunehmen.",
     "Es spielt keine Rolle, woher diese Bestandteile stammen.",
     "Es gestattet die Nachveröffentlichung fremder Texte im eigenen wissenschaftlichen Werk, verlangt jedoch stets die Quellenangabe (Zitierlast, § 63 UrhG).",
-    "Außerdem gibt es Sonderformen wie das Autoplagiat (Selbstplagiat), bei dem eigene Arbeiten mehrfach verwertet werden."
+    "Es wird argumentiert, dass es sich nicht um Plagiate handelt, weil die Bücher ganz verschiedene Zielsetzungen haben."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp15_q1",
+     "id": "lesen_t2_satz_wp29_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es gestattet die Nachveröffentlichung fremder Texte im eigenen wissenschaftlichen Werk, verlangt jedoch stets die Quellenangabe (Zitierlast, § 63 UrhG).“"
     },
     {
-     "id": "lesen_t2_satz_wp15_q2",
+     "id": "lesen_t2_satz_wp29_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 4,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem gibt es Sonderformen wie das Autoplagiat (Selbstplagiat), bei dem eigene Arbeiten mehrfach verwertet werden.“"
     },
     {
-     "id": "lesen_t2_satz_wp15_q3",
+     "id": "lesen_t2_satz_wp29_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 0,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird argumentiert, dass es sich nicht um Plagiate handelt, weil die Bücher ganz verschiedene Zielsetzungen haben.“"
     }
    ],
@@ -799,7 +1541,60 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp16",
+   "id": "lesen_t2_satz_wp30",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Plagiat: Hochschule und Schule",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Verdachtsmomente für das Vorliegen eines Plagiats sind beispielsweise, wenn der Stil eines Textes uneinheitlich ist oder ungewöhnliche Begriffe verwendet werden. Man kann Textpassagen in Suchmaschinen stichprobenartig überprüfen oder spezielle Prüf-Software zur Aufdeckung von Plagiaten verwenden. [1] Dazu zählen Plagiate aus Diplom- oder Magisterarbeiten, für die meist keine Veröffentlichungspflicht besteht, oder Übersetzungen aus fremdsprachigen Quellen (Übersetzungsplagiat). Um dem Problem Einhalt zu gebieten, verlangen mittlerweile viele Institute und Seminare zusätzlich zu möglichen Prüfverfahren von ihren Studenten zu den Hausarbeiten eine schriftliche Erklärung, dass sie ihre Seminararbeit selbstständig verfasst und alle verwendeten Quellen ohne Einschränkung angegeben haben. [2] Nicht nur Studierende plagiieren. [3] Da der eigentliche Autor oft in einem Abhängigkeitsverhältnis steht, ist Widerstand dagegen selten und hat in der Regel keine Konsequenzen für den Dozenten. Eine besonders perfide Methode des Plagiats ist es, im Rahmen des Peer-Review eine zur Veröffentlichung vorgesehene Arbeit abzulehnen oder deren Annahme zu verzögern, deren Ergebnisse aber für eigene Arbeiten zu nutzen.",
+   "pool": [
+    "Auch Dozenten bedienen sich gelegentlich aus Arbeiten ihrer Studenten oder Mitarbeiter.",
+    "Während einfaches Copy & Paste von Webseiten recht einfach aufzudecken ist (Copy&Paste-Plagiat), fallen Übernahmen aus entlegenen Quellen häufig nicht auf.",
+    "Er hatte wiederholt angegeben, er sei im „Institute of Management Science“ der Universität Maastricht angestellt; dieses Institut existiert nicht.",
+    "Insbesondere der hohe Aufwand hält Lehrende von der Nutzung von Plagiatssoftware ab.",
+    "Dies soll ein Problembewusstsein erzeugen und bewussten Täuschungsversuchen entgegenwirken."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp30_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während einfaches Copy & Paste von Webseiten recht einfach aufzudecken ist (Copy&Paste-Plagiat), fallen Übernahmen aus entlegenen Quellen häufig nicht auf.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp30_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies soll ein Problembewusstsein erzeugen und bewussten Täuschungsversuchen entgegenwirken.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp30_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch Dozenten bedienen sich gelegentlich aus Arbeiten ihrer Studenten oder Mitarbeiter.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Plagiat",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&action=history",
+    "revisionId": 272590898,
+    "revisionTimestamp": "2026-11-29T09:16:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Plagiat“, Wikipedia (de), Version 272590898 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp31",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -808,29 +1603,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Deutsche Journalisten beurteilen die Vorratsdatenspeicherung und Vorstöße bezüglich staatlicher Online-Durchsuchungen derzeit sehr kritisch. Man befürchtet, solche Neuerungen könnten insbesondere das Vertrauensverhältnis von Informanten zu Journalisten stark beeinträchtigen. [1] Eine derartige Entwicklung sei als Angriff auf die Pressefreiheit zu bewerten. [2] So mussten sich beim Prozess zum Mord am Regierungspräsidenten Walter Lübcke die Journalisten jeden Tag erneut in der Schlange anstellen, um in den Gerichtssaal zu kommen. Das Landgericht Kleve verhandelte im Mai 2020 den größten Kindesmissbrauchsskandal der Republik in einem Saal mit nur vier Plätzen für Journalisten. In einem G20-Prozess am Amtsgericht Altona waren wegen Corona nur vier Plätze für Vertreter der Öffentlichkeit übrig; nachdem der Richter drei zu spät gekommene Besucher statt wartender Gerichtsreporter einließ, wurde der Prozess abgesetzt und eine Woche später in einem größeren Saal neu begonnen. Andere Richter wie im Wulff-Prozess und Lübcke-Prozess haben die Nutzung von Laptops verboten. [3] Während Geistliche, Strafverteidiger und Abgeordnete in keinem Fall abgehört werden dürfen, ist der Zugriff auf den Gesprächsinhalt bei Journalisten, Ärzten und Anwälten nach richterlicher Genehmigung gestattet.",
    "pool": [
-    "Auch das Zweiklassensystem bezüglich der neuen Abhörrichtlinien stößt auf Kritik.",
-    "Sie berichtet jährlich die Zahl der getöteten, inhaftierten, als Geiseln genommenen und verschwundenen Journalisten weltweit.",
+    "Allerdings konnten die Industriellen ihre politischen Vorstellungen nur „begrenzt“ realisieren.",
     "Ebenso kritisch wird die Behinderung einer sachgerechten Berichterstattung durch Verknappung der Berichtsmöglickeiten durch Richter gesehen.",
-    "Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen.",
-    "So wandte sie sich auch gegen den „Eingriff in die Verlegerfreiheit“, und machte damit laut Berliner Tagesspiegel „gemeinsame Sache mit den Größen der Branche“."
+    "Gleichzeitig verpflichtet das Gesetz Medien dazu, Informationen über Eigentumsverhältnisse offenzulegen.",
+    "Auch das Zweiklassensystem bezüglich der neuen Abhörrichtlinien stößt auf Kritik.",
+    "Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp16_q1",
+     "id": "lesen_t2_satz_wp31_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 3,
+     "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit wäre die Möglichkeit zur kritischen Berichterstattung in Deutschland empfindlich getroffen.“"
     },
     {
-     "id": "lesen_t2_satz_wp16_q2",
+     "id": "lesen_t2_satz_wp31_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Ebenso kritisch wird die Behinderung einer sachgerechten Berichterstattung durch Verknappung der Berichtsmöglickeiten durch Richter gesehen.“"
     },
     {
-     "id": "lesen_t2_satz_wp16_q3",
+     "id": "lesen_t2_satz_wp31_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 0,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch das Zweiklassensystem bezüglich der neuen Abhörrichtlinien stößt auf Kritik.“"
     }
    ],
@@ -852,39 +1647,39 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp17",
+   "id": "lesen_t2_satz_wp32",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
    "domain": "PSYCHOLOGY_SOCIETY",
    "titleDe": "Resilienz (Psychologie): Vietnamesen (Boat People) in den USA",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "Von älteren Geschwistern wird erwartet, dass sie ihren jüngeren Geschwistern bei den Hausaufgaben helfen. Davon profitieren die Kinder gewaltig. [1] Oft waren auch jüngere, noch nicht schulpflichtige Kinder anwesend. [2] Die Hausaufgaben wurden meist in der Küche am Küchentisch gemacht; ein eigenes Kinderzimmer oder einen eigenen Schreibtisch gab es nur in den wenigsten Fällen. Doch nicht die materiellen Bedingungen, sondern die Liebe zum Lernen scheinen wichtig für die Schullaufbahn zu sein. Es konnte nachgewiesen werden, dass die Kinder der Boat People pro Tag durchschnittlich drei Stunden und zehn Minuten mit Lernen und Hausaufgaben verbrachten. Im Durchschnitt verbrachten amerikanische Schüler dagegen nur eine Stunde und 30 Minuten pro Tag mit diesen Tätigkeiten. [3] In Vietnam galt Bildung früher als Privileg; nur wenige reiche Familien konnten es sich leisten, ihren Kindern eine gute Ausbildung zu ermöglichen. Laut Caplan, Choy und Whitmore ist dies einer der Gründe für den Erfolg der vietnamesischen Kinder. Obwohl man nicht davon sprechen kann, dass in Amerika die Herkunft bei der Bildung keine Rolle spielen würde, sahen sie hier ihre Chancen. Sie bemerkten, dass sie mehr Chancen hatten als ihre Eltern in Vietnam, und diese wollten sie nutzen. Auch die Eltern, welche in vielen Fällen nicht die Möglichkeit einer guten Bildung gehabt hatten, wünschten, dass es ihre Kinder einmal besser haben würden, so dass sie diese motivierten, da sie die Wichtigkeit guter Bildung erkannt hatten.",
+   "passageDe": "Eines der auffälligsten Ergebnisse der Studie war, dass Kinder mit vielen Geschwistern sich als leistungsstärker erwiesen als Kinder mit wenigen Geschwistern oder gar Einzelkinder. Um das zu verstehen, muss man die Rolle verstehen, die die Familie in der vietnamesischen Kultur spielt. Die vietnamesische Kultur ist eher kollektivistisch orientiert geprägt: Die Wünsche des Individuums sind weniger wichtig als die Bedürfnisse der Familie als Gruppe. Von älteren Geschwistern wird erwartet, dass sie ihren jüngeren Geschwistern bei den Hausaufgaben helfen. Davon profitieren die Kinder gewaltig. [1] Oft waren auch jüngere, noch nicht schulpflichtige Kinder anwesend. [2] Die Hausaufgaben wurden meist in der Küche am Küchentisch gemacht; ein eigenes Kinderzimmer oder einen eigenen Schreibtisch gab es nur in den wenigsten Fällen. Doch nicht die materiellen Bedingungen, sondern die Liebe zum Lernen scheinen wichtig für die Schullaufbahn zu sein. [3] Im Durchschnitt verbrachten amerikanische Schüler dagegen nur eine Stunde und 30 Minuten pro Tag mit diesen Tätigkeiten.",
    "pool": [
-    "Es konnte nachgewiesen werden, dass für die Kinder der Boat People Bildung ein wichtigerer Wert war als für die Kinder der weißen Amerikaner.",
     "Auch sie lernten anscheinend spielerisch, indem sie ihre Geschwister beobachteten.",
-    "Sie waren sowohl auf akademischen Gebieten erfolgreich als auch sozial gut integriert.",
+    "Es konnte nachgewiesen werden, dass die Kinder der Boat People pro Tag durchschnittlich drei Stunden und zehn Minuten mit Lernen und Hausaufgaben verbrachten.",
     "Sie lernten von ihren Geschwistern nicht nur Fakten, sondern auch akademische Strategien und Werthaltungen.",
+    "So verringerte sich mit zunehmendem Alter dabei der Zusammenhang zwischen Resilienz und negativen Indikatoren für psychische Gesundheit wie z.",
     "Es gibt Anzeichen dafür, dass die Wahrscheinlichkeit, nach Misshandlungen antisoziale Symptome zu entwickeln, nicht nur durch das Trauma, sondern auch durch genetische Veranlagung beeinflusst werden kann."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp17_q1",
+     "id": "lesen_t2_satz_wp32_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 3,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie lernten von ihren Geschwistern nicht nur Fakten, sondern auch akademische Strategien und Werthaltungen.“"
     },
     {
-     "id": "lesen_t2_satz_wp17_q2",
+     "id": "lesen_t2_satz_wp32_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch sie lernten anscheinend spielerisch, indem sie ihre Geschwister beobachteten.“"
     },
     {
-     "id": "lesen_t2_satz_wp17_q3",
+     "id": "lesen_t2_satz_wp32_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 0,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es konnte nachgewiesen werden, dass für die Kinder der Boat People Bildung ein wichtigerer Wert war als für die Kinder der weißen Amerikaner.“"
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es konnte nachgewiesen werden, dass die Kinder der Boat People pro Tag durchschnittlich drei Stunden und zehn Minuten mit Lernen und Hausaufgaben verbrachten.“"
     }
    ],
    "source": {
@@ -905,7 +1700,7 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp18",
+   "id": "lesen_t2_satz_wp33",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -914,29 +1709,29 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "An der Schlafeinleitung sind im Wesentlichen drei Hirnregionen beteiligt: die Formatio reticularis im Hirnstamm und zwei Zwischenhirngebiete: der Thalamus und der Hypothalamus. Die Formatio reticularis ist bekannt für ihre Funktion als Signalgeber für Wachheit und gehört zum sogenannten aufsteigenden retikulären Aktivierungssystem. [1] Diese Neurotransmitter sind Noradrenalin und Acetylcholin. Innerhalb der Formatio reticularis gibt es weitere komplexe Verschaltungen u. a. mit den Raphe-Kernen. [2] Beim Einschlafen können Kerngebiete im Hirnstamm über verschiedene Wege hemmend auf die Aktivität des Thalamus einwirken. [3] Es gibt also zwei Hauptwege, über die das aufsteigende retikuläre Aktivierungssystem den Thalamus erreicht: direkt zur Aktivierung oder Erhöhung der Aufmerksamkeit und indirekt über hemmende Nervenzellen zur Abnahme der Aufmerksamkeit bis hin zur Schlafeinleitung. Daneben wirken dieselben Kerngebiete im Hirnstamm hemmend auf Nervenzellgruppen im Rückenmark, was eine Erschlaffung der Skelettmuskeln (Atonie) zur Folge hat. Der Mensch wird nicht nur schläfrig, sondern auch der Tonus der Muskulatur nimmt ab. Beim Einschlafen im Sitzen fällt beispielsweise der Kopf nach vorn. Häufig kommt es beim Einschlafen auch zu speziellen Einschlafzuckungen.",
    "pool": [
-    "Dabei wird auch ein weiterer Transmitterstoff benutzt, nämlich γ-Aminobuttersäure (GABA).",
     "Diese haben mit ihrem Transmitter Serotonin vor allem beim Einschlafen einen hemmenden Einfluss auf die noradrenergen Systeme.",
     "Ihre Aufmerksamkeits- und Weck-Funktionen übt die Formatio reticularis über Botenstoffe aus, mit denen sie den Thalamus, gleichsam das „Tor zum Bewusstsein“, erregt.",
-    "Es wird von einem beengenden Gefühl völliger Machtlosigkeit berichtet.",
-    "Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen."
+    "Dabei wird auch ein weiterer Transmitterstoff benutzt, nämlich γ-Aminobuttersäure (GABA).",
+    "Es kommt jedoch in regelmäßigen Abständen zu schnellen, richtungslosen Bewegungen des Augapfels mit einer Frequenz von 1 bis 4 Hz.",
+    "Während der REM-Phasen beschleunigen sich Puls sowie Atmung und der Schläfer durchlebt intensive Träume."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp18_q1",
+     "id": "lesen_t2_satz_wp33_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 2,
+     "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihre Aufmerksamkeits- und Weck-Funktionen übt die Formatio reticularis über Botenstoffe aus, mit denen sie den Thalamus, gleichsam das „Tor zum Bewusstsein“, erregt.“"
     },
     {
-     "id": "lesen_t2_satz_wp18_q2",
+     "id": "lesen_t2_satz_wp33_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 1,
+     "correctIndex": 0,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese haben mit ihrem Transmitter Serotonin vor allem beim Einschlafen einen hemmenden Einfluss auf die noradrenergen Systeme.“"
     },
     {
-     "id": "lesen_t2_satz_wp18_q3",
+     "id": "lesen_t2_satz_wp33_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 0,
+     "correctIndex": 2,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird auch ein weiterer Transmitterstoff benutzt, nämlich γ-Aminobuttersäure (GABA).“"
     }
    ],
@@ -958,39 +1753,39 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp19",
+   "id": "lesen_t2_satz_wp34",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
    "domain": "PSYCHOLOGY_SOCIETY",
-   "titleDe": "Schlaf: Ordnung, Aussortierung und Festigung von Erinnerungen",
+   "titleDe": "Schlaf: Aufrechterhaltung des Schlafs und Schlafphasen",
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
-   "passageDe": "Nach dieser Hypothese werden im Schlaf Erlebnisse der Wachphasen verarbeitet. Das Gehirn werde dabei von überflüssigen Informationen „gereinigt“. [1] Eine zentrale Funktion des Schlafs besteht in der Gedächtniskonsolidierung. Nach dem Modell der aktiven Systemkonsolidierung schützt Schlaf neu gebildete Erinnerungen nicht nur vor störenden Einflüssen, sondern trägt aktiv zu ihrer Stabilisierung und Reorganisation bei. [2] Dadurch werden die zugehörigen, über verschiedene Bereiche des Neokortex verteilten Gedächtnisinhalte erneut aktiviert und schrittweise in bestehende Wissensstrukturen integriert. Wissenschaftler haben mehrere Zusammenhänge zwischen Schlaf und Gedächtnis entdeckt. Die Forscher erlaubten 18 Frauen und 22 Männern, während vier Tagen nur 26 Minuten pro Nacht zu schlafen. [3] Beim letzten Test war der Umfang des Arbeitsgedächtnisses um 38 Prozent geringer als bei einer Vergleichsgruppe, die normal geschlafen hatte. So konnte gezeigt werden, dass die Leistung des Arbeitsgedächtnisses unter Schlafmangel leidet. Das Arbeitsgedächtnis ist wichtig, weil es Informationen kurzfristig für die weitere Nutzung in einer aktuellen Situation bereithält und damit einen wichtigen Beitrag zur Entscheidungsfindung leistet.",
+   "passageDe": "Stadium IV (Tiefschlaf): Deltawellen machen nun mehr als 50 Prozent der gemessenen Gehirnwellen aus. Es ist die tiefste Schlafphase, entsprechend desorientiert und verschlafen wirken Schläfer, die jetzt geweckt werden. In dieser Schlafphase treten jedoch Phänomene wie Schlafwandeln und Sprechen im Schlaf auf. REM-Schlaf: Der sogenannte REM-Schlaf (englisch: rapid eye movement. auch Traumschlaf oder paradoxer Schlaf) unterscheidet sich in vielen Punkten von den anderen Schlafphasen. Das EEG ähnelt Schlafstadium I (vorwiegend Theta-Wellen). [1] Traumberichte bei Weckungen in dieser Phase sind deutlich lebendiger, visueller und emotionaler als bei Weckungen in anderen Phasen. [2] Es kommt zu einer Aktivierung der meisten vegetativen Funktionen mit Erhöhung des Blutdrucks, der Atmungs- und Herzfrequenz, sowie zu einer erhöhten Durchblutung des Genitals. Letzteres manifestiert sich beim Mann als Erektion. Das Stresshormon Adrenalin wird in dieser Phase vermehrt ausgeschüttet (möglicherweise mehr Herzinfarkte in dieser Phase) und die Magen- und Zwölffingerdarmaktivität steigt. Die Dauer der einzelnen REM-Phasen liegt zu Beginn des Nachtschlafs bei durchschnittlich fünf bis zehn Minuten und wird in den folgenden Phasen länger. Die durchschnittliche Gesamtdauer pro Nacht liegt beim Erwachsenen bei ca. 104 Minuten. Foeten und Neugeborene dagegen verbringen fast die gesamte Schlafdauer im REM-Schlaf. [3] Die Funktion dieser Schlafphase ist Gegenstand intensiver Forschungen.",
    "pool": [
-    "Auch erhöhte Umgebungstemperaturen während des Schlafs können die kognitive Leistungsfähigkeit beeinträchtigen.",
-    "Während der Testphase wurden dauernd Kognitions- und Gedächtnistests mit den Probanden durchgeführt.",
-    "Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.",
-    "Es handelt sich bei dieser Erkrankung um eine äußerst seltene familiär vererbte Erkrankung.",
-    "Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert."
+    "Während des REM-Schlafs sind die Skelett-Muskeln maximal relaxiert, nicht jedoch die Augenmuskulatur.",
+    "Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert.",
+    "Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen.",
+    "Dieses Vorgehen wird häufig von Menschen unternommen, die mehr Klarträume erleben möchten.",
+    "Es kommt jedoch in regelmäßigen Abständen zu schnellen, richtungslosen Bewegungen des Augapfels mit einer Frequenz von 1 bis 4 Hz."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp19_q1",
+     "id": "lesen_t2_satz_wp34_q1",
      "stemDe": "Lücke 1",
-     "correctIndex": 2,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.“"
-    },
-    {
-     "id": "lesen_t2_satz_wp19_q2",
-     "stemDe": "Lücke 2",
      "correctIndex": 4,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert.“"
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kommt jedoch in regelmäßigen Abständen zu schnellen, richtungslosen Bewegungen des Augapfels mit einer Frequenz von 1 bis 4 Hz.“"
     },
     {
-     "id": "lesen_t2_satz_wp19_q3",
+     "id": "lesen_t2_satz_wp34_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während des REM-Schlafs sind die Skelett-Muskeln maximal relaxiert, nicht jedoch die Augenmuskulatur.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp34_q3",
      "stemDe": "Lücke 3",
-     "correctIndex": 1,
-     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während der Testphase wurden dauernd Kognitions- und Gedächtnistests mit den Probanden durchgeführt.“"
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen.“"
     }
    ],
    "source": {
@@ -1011,7 +1806,60 @@
    "modified": true
   },
   {
-   "id": "lesen_t2_satz_wp20",
+   "id": "lesen_t2_satz_wp35",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Schlaf: Ordnung, Aussortierung und Festigung von Erinnerungen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach dieser Hypothese werden im Schlaf Erlebnisse der Wachphasen verarbeitet. Das Gehirn werde dabei von überflüssigen Informationen „gereinigt“. [1] Eine zentrale Funktion des Schlafs besteht in der Gedächtniskonsolidierung. Nach dem Modell der aktiven Systemkonsolidierung schützt Schlaf neu gebildete Erinnerungen nicht nur vor störenden Einflüssen, sondern trägt aktiv zu ihrer Stabilisierung und Reorganisation bei. [2] Dadurch werden die zugehörigen, über verschiedene Bereiche des Neokortex verteilten Gedächtnisinhalte erneut aktiviert und schrittweise in bestehende Wissensstrukturen integriert. Wissenschaftler haben mehrere Zusammenhänge zwischen Schlaf und Gedächtnis entdeckt. Die Forscher erlaubten 18 Frauen und 22 Männern, während vier Tagen nur 26 Minuten pro Nacht zu schlafen. Während der Testphase wurden dauernd Kognitions- und Gedächtnistests mit den Probanden durchgeführt. Beim letzten Test war der Umfang des Arbeitsgedächtnisses um 38 Prozent geringer als bei einer Vergleichsgruppe, die normal geschlafen hatte. [3] Das Arbeitsgedächtnis ist wichtig, weil es Informationen kurzfristig für die weitere Nutzung in einer aktuellen Situation bereithält und damit einen wichtigen Beitrag zur Entscheidungsfindung leistet.",
+   "pool": [
+    "Danach gebe es eine direkte Beziehung zwischen dem Bedarf an Schlaf und der Leistungsfähigkeit des Gehirns, insbesondere was die Verarbeitung und Speicherung von Information betreffe.",
+    "Auch bei Vögeln wurde der zeitweilige Halbhirnschlaf inzwischen nachgewiesen, so halten sich Mauersegler außerhalb der Brutzeit für etwa zehn Monate nahezu ohne Unterbrechung in der Luft auf.",
+    "Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert.",
+    "Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.",
+    "So konnte gezeigt werden, dass die Leistung des Arbeitsgedächtnisses unter Schlafmangel leidet."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp35_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch helfe der Schlaf, positive wie negative Erfahrungen einzuordnen („das muss ich erst mal überschlafen“, siehe Militärische Nacht) u. a. auch in Form von Träumen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp35_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während insbesondere des Slow-Wave-Schlafs werden zuvor beim Lernen entstandene Aktivitätsmuster im Hippocampus reaktiviert.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp35_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So konnte gezeigt werden, dass die Leistung des Arbeitsgedächtnisses unter Schlafmangel leidet.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Schlaf",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&action=history",
+    "revisionId": 272417979,
+    "revisionTimestamp": "2026-11-23T21:56:13Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Schlaf“, Wikipedia (de), Version 272417979 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp36",
    "skill": "LESEN",
    "teil": 2,
    "format": "SATZERGAENZUNG",
@@ -1020,27 +1868,27 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Fundamentaler Bestandteil der Smart City ist eine besondere Form der Zivilgesellschaft. Die Bürger, die „Smart People“, werden als besonders kreativ, flexibel, sozial heterogen und vernetzt charakterisiert. Die Smart City und ihre Bevölkerung sind interdependent, das heißt, dass das Leben der Bewohner durch technische Innovationen einfacher und besser gestaltet wird, während die Bewohner die Stadt ihrerseits durch Eigeninitiative prägen. [1] Seinen Ursprung findet diese Form des politischen Denkens in den städteplanerischen Bewegungen des New Urbanism und Smart Growth. Eine breite Koalitionsbereitschaft sowie das Einbinden von vielen verschiedenen Akteuren sollen zu einer breit gestreuten Vielfalt von Themen führen. Grundsätzlich soll eine Entwicklung „von unten“ stattfinden. Obwohl die Öffentlichkeit in die informelle netzwerkartige Organisation vieler Steuerungsprozesse eingebunden wird, ist sie dennoch kein Entscheidungsträger. [2] Diese kann kommerziell oder auch nicht-kommerziell geprägt sein. Bei der Sharing-Kultur geht es um die gemeinsame Benutzung oder die Mitbenutzung von Geräten und Infrastruktur zum Zweck ökologischer und ökonomischer Vorteile. Beispiele dafür sind Car-Sharing oder Mitfahrgelegenheiten sowie Initiativen, die zum Teilen von Tickets des öffentlichen Nahverkehrs oder Haushaltsgeräten und Werkzeugen aufrufen. [3] Dabei werden Lebensmittel auf Balkonen und an öffentlichen Orten nachhaltig dezentral angebaut. Neben finanziellen und ökologischen Aspekten spielen hier auch soziale und integrative Aspekte eine Rolle.",
    "pool": [
-    "Zudem kann durch die genaue Standortbestimmung via App die exakte Fahrzeit bestimmt werden.",
-    "Weiterhin können urbane Gartenbauprojekte zu den privaten bzw. zivilgesellschaftlichen Initiativen gezählt werden (Integrationsgärten).",
-    "Diese besondere Form der städtischen Zivilgesellschaft zeigt sich in der Praxis beispielsweise an Phänomenen wie der Sharing-Kultur.",
     "Dies kann durch Anreize wie den Strompreis, durch Drittanbieter oder direkt durch den Netzverwalter geschehen.",
+    "Weiterhin können urbane Gartenbauprojekte zu den privaten bzw. zivilgesellschaftlichen Initiativen gezählt werden (Integrationsgärten).",
+    "Dazu zählen auch Systeme im Gebäudebereich, etwa Gebäudeautomation in der Technischen Gebäudeausrüstung (TGA), die in Quartieren unter anderem Energie- und Betriebsprozesse unterstützen kann.",
+    "Diese besondere Form der städtischen Zivilgesellschaft zeigt sich in der Praxis beispielsweise an Phänomenen wie der Sharing-Kultur.",
     "Hierzu gehören zivilgesellschaftliche Initiativen, die sich sozial oder kreativ mit städtischem Raum auseinandersetzen, und politische Entscheidungsprozesse, an denen alle gesellschaftlichen Gruppen teilhaben und so Einfluss auf die Entwicklung ihrer Stadt nehmen können."
    ],
    "questions": [
     {
-     "id": "lesen_t2_satz_wp20_q1",
+     "id": "lesen_t2_satz_wp36_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 4,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Hierzu gehören zivilgesellschaftliche Initiativen, die sich sozial oder kreativ mit städtischem Raum auseinandersetzen, und politische Entscheidungsprozesse, an denen alle gesellschaftlichen Gruppen teilhaben und so Einfluss auf die Entwicklung ihrer Stadt nehmen können.“"
     },
     {
-     "id": "lesen_t2_satz_wp20_q2",
+     "id": "lesen_t2_satz_wp36_q2",
      "stemDe": "Lücke 2",
-     "correctIndex": 2,
+     "correctIndex": 3,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese besondere Form der städtischen Zivilgesellschaft zeigt sich in der Praxis beispielsweise an Phänomenen wie der Sharing-Kultur.“"
     },
     {
-     "id": "lesen_t2_satz_wp20_q3",
+     "id": "lesen_t2_satz_wp36_q3",
      "stemDe": "Lücke 3",
      "correctIndex": 1,
      "explanationDe": "Im Originaltext steht an dieser Stelle: „Weiterhin können urbane Gartenbauprojekte zu den privaten bzw. zivilgesellschaftlichen Initiativen gezählt werden (Integrationsgärten).“"
@@ -1059,6 +1907,218 @@
     "retrievedAt": "2026-12-04",
     "shareAlike": true,
     "attribution": "„Smart City“, Wikipedia (de), Version 270315265 vom 2026-09-08, https://de.wikipedia.org/w/index.php?title=Smart_City&oldid=270315265 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp37",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Verkehrswende: Weiterentwicklung des öffentlichen Nahverkehrs",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Einige Städte haben vorrangig im Innenstadtbereich Mini-Elektrobusse eingeführt. Die Altstadt Aix-en-Provence ist sehr eng und für Autos, Taxis und den normalen Busverkehr gesperrt. Um mobilitätseingeschränkte Bürger dennoch zum Ziel zu bringen, frequentieren dort rollstuhlgerechte elektrische Minibusse ohne festen Fahrplan. [1] Weiterhin sind im Regensburger Gewerbegebiet zwei selbstfahrende E-Shuttle im Einsatz. [2] In einigen Städten wurden Luftseilbahnen als Bestandteil des öffentlichen Nahverkehrs gebaut, so z. B. in Medellín (siehe Metro de Medellín), La Paz (siehe Mi Teleférico), New York (siehe Roosevelt Island Tramway), Portland (siehe Portland Aerial Tram), Algier (siehe Seilbahnen von Algier), Brest (siehe Seilbahn Brest), Bozen, London (siehe London Cable Car) und Ankara. Seilbahnen werden elektrisch betrieben; und sie haben im Vergleich zu anderen Verkehrsträgern einen sehr geringen CO2-Ausstoß. Bei einer Auslastung von 50 % verursacht eine Seilbahn 27 g CO2 pro Person und Kilometer, ein Zug mit E-Lok 30 g, ein Bus mit  Dieselmotor 38,5 g und ein Pkw mit Verbrennungsmotor sogar 248 g. [3] In Deutschland sind anlässlich der Bundesgartenschau Seilbahnen in Berlin (siehe Seilbahn Gärten der Welt – Berlin), Koblenz (siehe Seilbahn Koblenz) und Köln (Kölner Seilbahn) entstanden. Im Vergleich zu U- oder S-Bahnen sind Seilbahnen verhältnismäßig günstig und baulich schnell realisierbar. Projekte zum Bau weiterer Seilbahnen zur Ergänzung des öffentlichen Nahverkehrs gibt es in Berlin, Bonn, Düsseldorf, Köln, München, Stuttgart und Wuppertal.",
+   "pool": [
+    "Auch Berlin und Göppingen wollen ihren öffentlichen Nahverkehr mit elektrischen hochautomatisierten Minibussen ergänzen.",
+    "Weiterhin verursachen Seilbahnen praktisch keine Lärmbelastung auf der Fahrstrecke, da die einzelnen Gondeln keinen eigenen Antrieb haben, sondern durch einen zentralen in der Station untergebrachten Motor bewegt werden.",
+    "Dazu gehören Antriebskonfigurationen wie das Vater-Sohn-Konzept, dieselelektrische Hybridantriebe, hydrodynamische Optimierungen, Kraftstoff-Wasser-Emulsionseinspritzung, SCR-Katalysatoren, Partikelfilter, Gas-to-Liquid-Kraftstoffe (GTL) oder Liquefied Natural Gas (LNG), die sich teils auch in Kombination anwenden lassen und zur Nachrüstung bestehender Systeme geeignet sind.",
+    "Auch in der mittelalterlichen Altstadt Regensburgs fahren nur noch Mini-E-Busse.",
+    "Damit ist unter anderem der Ausstoß an giftigem Schwefeloxid um ein Vielfaches höher."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp37_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch in der mittelalterlichen Altstadt Regensburgs fahren nur noch Mini-E-Busse.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp37_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch Berlin und Göppingen wollen ihren öffentlichen Nahverkehr mit elektrischen hochautomatisierten Minibussen ergänzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp37_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Weiterhin verursachen Seilbahnen praktisch keine Lärmbelastung auf der Fahrstrecke, da die einzelnen Gondeln keinen eigenen Antrieb haben, sondern durch einen zentralen in der Station untergebrachten Motor bewegt werden.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Verkehrswende",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Verkehrswende&oldid=272276196",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Verkehrswende&action=history",
+    "revisionId": 272276196,
+    "revisionTimestamp": "2026-11-18T19:08:02Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Verkehrswende“, Wikipedia (de), Version 272276196 vom 2026-11-18, https://de.wikipedia.org/w/index.php?title=Verkehrswende&oldid=272276196 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp38",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Wasserstoff: Bildung im Universum",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach ungefähr 380.000 Jahren war die Strahlungsdichte des Universums so gering geworden, dass sich Wasserstoff-Atome einfach durch Zusammenschluss der Kerne mit den Elektronen bilden konnten, ohne gleich wieder durch ein Photon auseinandergerissen zu werden. Mit der weitergehenden Abkühlung des Universums formten sich unter dem Einfluss der Gravitation und ausgehend von räumlichen Dichteschwankungen allmählich Wolken aus Wasserstoffgas, die sich zunächst großräumig zu Galaxien und darin zu Protosternen zusammenballten. Unter dem wachsenden Druck der Schwerkraft setzte schließlich die Kernfusion ein, bei der Wasserstoff zu Helium verschmilzt (siehe Abschnitt „Kernfusion in der Sonne und in Sternen“). [1] Der in unserer Sonne enthaltene Wasserstoff macht den größten Teil der gesamten Masse unseres Sonnensystems aus. [2] Unter den extremen Drücken, die in großen Tiefen in den großen Gasplaneten Jupiter und Saturn herrschen, kann er in metallischer Form existieren. [3] Außerhalb von Sternensystemen kommt Wasserstoff in Gaswolken vor. In den so genannten H-I-Gebieten liegt das Element atomar und nichtionisiert vor. Diese Gebiete emittieren Strahlung von etwa 1420 MHz, die sogenannte 21-cm-Linie, auch HI- oder Wasserstofflinie genannt, die von Übergängen des Gesamtdrehimpulses herrührt. Sie spielt eine wichtige Rolle in der Astronomie und dient dazu, Wasserstoffvorkommen im All zu lokalisieren und zu untersuchen.",
+   "pool": [
+    "Auch andere physikalische Eigenschaften von o- und p-Wasserstoff unterscheiden sich geringfügig voneinander.",
+    "So entstanden erste Sterne und später die Sonne.",
+    "Dagegen ist die Löslichkeit (genauer: maximale Volumenkonzentration) in Metallen deutlich höher.",
+    "Auch die Gasplaneten bestehen zu großen Teilen aus Wasserstoff.",
+    "Dieser „metallische“ Kern ist elektrisch leitfähig und erzeugt vermutlich das Magnetfeld der Gasplaneten."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp38_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So entstanden erste Sterne und später die Sonne.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp38_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch die Gasplaneten bestehen zu großen Teilen aus Wasserstoff.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp38_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieser „metallische“ Kern ist elektrisch leitfähig und erzeugt vermutlich das Magnetfeld der Gasplaneten.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Wasserstoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&action=history",
+    "revisionId": 272385289,
+    "revisionTimestamp": "2026-11-22T18:22:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Wasserstoff“, Wikipedia (de), Version 272385289 vom 2026-11-22, https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp39",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Wasserstoff: Ökologische Bedeutung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Treibhauspotential von Wasserstoff ist bisher nur wenig untersucht. Die Schätzungen reichen vom 1,9- bis zum 16-Fachen der Wirkung von Kohlenstoffdioxid bei einem Zeithorizont von 100 Jahren. Eine 2023 publizierte Studie ermittelte über den Zeithorizont von 100 Jahren ein Treibhauspotential von 11,6 ±2,8, womit es 11,6-mal stärker wirkt als Kohlenstoffdioxid. [1] Stattdessen beeinflusst es das Vorkommen anderer Treibhausgase, sodass es indirekt Einfluss auf den Treibhauseffekt nimmt. Wenn H2 in die Atmosphäre gelangt, reagiert es mit dem dort vorkommenden Hydroxylradikal und bildet Wasser. [2] Zum anderen entsteht dabei Wasserdampf, welcher in der Stratosphäre ebenfalls eine hohe Klimawirkung hat. Laut einer von der britischen Regierung in Auftrag gegebenen Studie aus dem Jahr 2022 soll eine Tonne Wasserstoff über einen Zeitraum von 100 Jahren die Atmosphäre der Erde etwa elf Mal so stark erwärmen wie eine Tonne CO2. [3] Trotz der klimaschädlichen Wirkung wird H2 nicht in der Liste der Treibhausgase des Pariser Klimaschutzabkommens und den Inventaren der Klimarahmenkonventionen §12 aufgeführt. Es kann deshalb nicht in nationalen Klimabilanzen verrechnet werden.",
+   "pool": [
+    "Allerdings kommen die Autoren ebenfalls zu dem Schluss, dass auch in den pessimistischsten Szenarien die schädlichen Effekte weit weniger gravierend sind als diejenigen, die das durch die Nutzung von klimaneutral hergestelltem Wasserstoff eingesparte CO2 haben würde.",
+    "Ferner sorgt der erhebliche Massenunterschied zwischen Wasserstoff und Deuterium für einen deutlichen Isotopeneffekt bei den massenabhängigen Eigenschaften.",
+    "Dadurch steht zum einen zunächst weniger Hydroxylradikal zur Verfügung, welches eine wichtige Reinigungsfunktion hat, um Methan und andere Treibhausgase mit noch höherer Klimawirkung als Wasserstoff abzubauen.",
+    "Ebenso steigt sie mit der Zahl der Element-Element-Bindungen bei Wasserstoffverbindungen eines bestimmten Elements.",
+    "Dabei ist Wasserstoff allerdings kein direktes Treibhausgas, denn es absorbiert keine Infrarotstrahlung."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp39_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei ist Wasserstoff allerdings kein direktes Treibhausgas, denn es absorbiert keine Infrarotstrahlung.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp39_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dadurch steht zum einen zunächst weniger Hydroxylradikal zur Verfügung, welches eine wichtige Reinigungsfunktion hat, um Methan und andere Treibhausgase mit noch höherer Klimawirkung als Wasserstoff abzubauen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp39_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Allerdings kommen die Autoren ebenfalls zu dem Schluss, dass auch in den pessimistischsten Szenarien die schädlichen Effekte weit weniger gravierend sind als diejenigen, die das durch die Nutzung von klimaneutral hergestelltem Wasserstoff eingesparte CO2 haben würde.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Wasserstoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&action=history",
+    "revisionId": 272385289,
+    "revisionTimestamp": "2026-11-22T18:22:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Wasserstoff“, Wikipedia (de), Version 272385289 vom 2026-11-22, https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp40",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Zivilgesellschaft: Definition",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Zum unmittelbaren persönlichen Bereich (M) gehört in diesem Sinn der einzelne Mensch in seiner unverwechselbaren Singularität und Würde, gehören aber auch die Familie, in die er hineingeboren oder hineingewachsen ist und sein enges Umfeld. Zur Arena Staat gehören die Nationalstaaten, regionale und lokale Gebietskörperschaften und transnationale Vertragssysteme sowie andere mit der Ausübung von staatlichen Ordnungsaufgaben beauftragte Institutionen und Organisationen. [1] Nur der Staat erhebt beispielsweise zwangsweise Steuern und kann andererseits aufgrund von Gesetzen Menschen zu bestimmten Handlungen oder Unterlassungen zwingen. Zur Arena Markt zählen die Unternehmen, die darauf gerichtet sind, Rohstoffe, Produkte und Dienstleistungen zu erzeugen. [2] Ihr gemeinsames Merkmal ist die Absicht, Gewinne zu erzielen. Zur Arena Zivilgesellschaft gehören organisierte Bewegungen, Organisationen und Einrichtungen sowie unorganisierte oder spontane kollektive Aktionen und Aktionen von Einzelpersonen, die ebenso im öffentlichen Raum agieren. [3] Die zur Zivilgesellschaft gehörenden Akteure sind sehr unterschiedlich – in Größe ebenso wie in Funktion und Ziel, haben aber gemeinsame Merkmale, die sie von staatlichen und gewinnorientierten Organisationen unterscheiden. Sie",
+   "pool": [
+    "Diese Akteure können von anderen oder von der Gesellschaft insgesamt Zustimmung oder auch scharfe Ablehnung erfahren.",
+    "Auch führt das Vorhandensein einer Zivilgesellschaft nicht unbedingt zur Herausbildung einer Demokratie.",
+    "Daher kann die Begriffsgeschichte der Zivilgesellschaft bis in die Polis der griechischen Antike zurückverfolgt werden.",
+    "Ihr gemeinsames Merkmal ist die Teilhabe an der Ausübung der hoheitlichen Gewalt.",
+    "Dazu gehören multinationale, globale Konzerne ebenso wie kleine und kleinste Produktions-, Handwerks- oder Handelsunternehmen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp40_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihr gemeinsames Merkmal ist die Teilhabe an der Ausübung der hoheitlichen Gewalt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp40_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dazu gehören multinationale, globale Konzerne ebenso wie kleine und kleinste Produktions-, Handwerks- oder Handelsunternehmen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp40_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Akteure können von anderen oder von der Gesellschaft insgesamt Zustimmung oder auch scharfe Ablehnung erfahren.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Zivilgesellschaft",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Zivilgesellschaft&oldid=270116336",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Zivilgesellschaft&action=history",
+    "revisionId": 270116336,
+    "revisionTimestamp": "2026-08-31T07:49:08Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": true,
+    "attribution": "„Zivilgesellschaft“, Wikipedia (de), Version 270116336 vom 2026-08-31, https://de.wikipedia.org/w/index.php?title=Zivilgesellschaft&oldid=270116336 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
    },
    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
    "modified": true

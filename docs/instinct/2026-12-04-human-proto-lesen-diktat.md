@@ -6,3 +6,5 @@
 - Template strings in the files (instructionDe, explanationDe) are fixed lane wording around the real text. Files are labelled script-screened only; a human listen-through of the audio is still advisable.
 - Tests: LesenHumanProtoTest, DiktatBankLoaderTest, ExamTaskBankIntegrityTest (count). App code UNCOMPILED until CI.
 - Werkzeuge tile "Diktat mit Aufnahmen" (tag fortschritt_tool_Diktat-Aufnahmen) opens diktat_bank. Modelltest tile already sits on Prüfungstraining (exam_open_modelltest, feat/exam-modelltest). UNCOMPILED until CI.
+
+- Lane S scaled Lesen files swapped in (13:15, Instinct): Satzergänzung 40, Zuordnung 114, replacing the 20+20 prototypes. Branch only. UNCOMPILED until CI.
