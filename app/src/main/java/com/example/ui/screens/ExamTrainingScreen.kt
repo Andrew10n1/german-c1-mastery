@@ -83,10 +83,11 @@ fun ExamTrainingScreen(
     val tasks = if (skill == ExamTaskSkill.LESEN) lesen else hoeren
     val open = openId?.let { id -> (lesen + hoeren).firstOrNull { it.id == id } }
 
-    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("exam_training")) {
+    Box(modifier.fillMaxSize().testTag("exam_training")) {
+      com.example.ui.ds.ImmersiveBackdrop(com.example.ui.ds.SkillAccent.Lesen) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
             if (open == null) {
-                Text("Prüfungstraining", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+                Text("Prüfungstraining", style = daylightSerif(44.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Black, lineHeight = 46.sp), color = androidx.compose.ui.graphics.Color.White)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Übungen im Format von Goethe C1. Eigens verfasste Texte, keine Original-Prüfung.",
@@ -127,17 +128,18 @@ fun ExamTrainingScreen(
                 ExamTaskPlayer(open, onSpeak, onClose = { openId = null })
             }
         }
+      }
     }
 }
 
 @Composable
 private fun TaskRow(t: ExamTask, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(PaletteB.CardSurface)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(com.example.ui.ds.Immersive.Glass)
             .clickable(onClick = onClick).semantics { role = Role.Button }
             .padding(horizontal = 16.dp, vertical = 14.dp).testTag("exam_task_${t.id}")
     ) {
-        Text(t.titleDe, style = daylightSerif(19.sp), color = PaletteB.TextPrimary)
+        Text(t.titleDe, style = daylightSerif(22.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = androidx.compose.ui.graphics.Color.White)
         Spacer(Modifier.height(4.dp))
         Text(
             "Teil ${t.teil} · ${ExamTaskScoring.formatLabelDe(t.format)} · ${t.questions.size} ${if (t.questions.size == 1) "Aufgabe" else "Aufgaben"}",
@@ -150,12 +152,11 @@ private fun TaskRow(t: ExamTask, onClick: () -> Unit) {
 private fun SkillChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     Box(
         Modifier.clip(RoundedCornerShape(20.dp))
-            .background(if (selected) PaletteB.ElevatedSurface else PaletteB.CardSurface)
-            .border(1.dp, if (selected) PaletteB.AccentVioletLight else PaletteB.BorderStroke, RoundedCornerShape(20.dp))
+            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Glass)
             .clickable(onClick = onClick).semantics { role = Role.Tab }
             .padding(horizontal = 18.dp, vertical = 10.dp).testTag(tag)
     ) {
-        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (selected) PaletteB.AccentVioletLight else PaletteB.TextPrimary)
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (selected) com.example.ui.ds.Immersive.Ink else androidx.compose.ui.graphics.Color.White)
     }
 }
 
