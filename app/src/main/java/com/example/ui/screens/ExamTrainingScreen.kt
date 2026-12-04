@@ -193,8 +193,15 @@ internal fun ExamTaskPlayer(
     Spacer(Modifier.height(20.dp))
 
     task.passageDe?.let {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
-            Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_passage"))
+        var passageOpen by remember(task.id) { mutableStateOf(true) }
+        // The text folds away once you start answering, so the answer tiles come first.
+        LaunchedEffect(answers.isNotEmpty()) { if (answers.isNotEmpty()) passageOpen = false }
+        if (passageOpen) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
+                Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_passage"))
+            }
+        } else {
+            DsButton("Text anzeigen", { passageOpen = true }, tone = DsButtonTone.Secondary, tag = "exam_passage_show")
         }
         Spacer(Modifier.height(24.dp))
     }

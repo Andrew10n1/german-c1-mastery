@@ -106,12 +106,12 @@ class GoetheMockShotTest : BeatShotTestBase() {
     @Test fun schreibenAufgabe() = schreibenState("schreiben_2_aufgabe", 1, "", false, "schreiben_situation")
     @Test fun schreibenSchreiben() = schreibenState("schreiben_3_schreiben", 2, "Sehr geehrte Damen und Herren, die Vier-Tage-Woche hat viele Vorteile für Beschäftigte, weil sie mehr Zeit für Familie und Erholung bietet. " .repeat(6), true, "schreiben_ring")
 
-    private fun render(section: String?, tag: String, name: String) {
+    private fun render(section: String?, tag: String, name: String, sub: String? = null) {
         val m = mock()
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
-                    GoetheModelltestScreen(onBack = {}, mocks = listOf(m), initialMockId = if (section == null && tag == "goethe_tile_${m.id}") null else m.id, initialSection = section)
+                    GoetheModelltestScreen(onBack = {}, mocks = listOf(m), initialMockId = if (section == null && tag == "goethe_tile_${m.id}") null else m.id, initialSection = section, initialSub = sub)
                 }
             }
         }
@@ -123,6 +123,8 @@ class GoetheMockShotTest : BeatShotTestBase() {
     @Test fun goetheListPhone() = render(null, "goethe_tile_c1_lesen_mock_01", "goethe_modelltest_list_phone")
     @Test fun goetheHubPhone() = render(null, "goethe_skill_lesen", "goethe_modelltest_hub_phone")
     @Test fun goetheLesenPhone() = render("lesen", "goethe_l1_text", "goethe_modelltest_lesen_phone")
-    @Test fun goetheSchreibenPhone() = render("schreiben", "goethe_s1_context", "goethe_modelltest_schreiben_phone")
+    @Test fun goetheSchreibenPhone() = render("schreiben", "goethe_s1_card", "goethe_modelltest_schreiben_phone")
+    @Test fun goetheSchreibenBrief() = render("schreiben", "goethe_s1_context", "goethe_modelltest_schreiben_2_brief_phone", "t1_brief")
+    @Test fun goetheSchreibenWrite() = render("schreiben", "goethe_s1_ring", "goethe_modelltest_schreiben_3_write_phone", "t1_write")
     @Test fun goetheSprechenPhone() = render("sprechen", "goethe_sp1_stimulus", "goethe_modelltest_sprechen_phone")
 }

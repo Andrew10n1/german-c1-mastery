@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -75,6 +77,7 @@ fun GoetheModelltestScreen(
     passages: List<HoerenPassage>? = null,
     initialMockId: String? = null,
     initialSection: String? = null,
+    initialSub: String? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -96,7 +99,7 @@ fun GoetheModelltestScreen(
                 when {
                     mock == null -> GList(loaded, { mockId = it }, onBack)
                     section == null -> GHub(mock, loadedPassages.isNotEmpty() || mock.hoerenNotes != null || mock.hoerenMc != null, { section = it }, { mockId = null })
-                    else -> GSection(mock, section!!, loadedPassages) { section = null }
+                    else -> GSection(mock, section!!, loadedPassages, initialSub) { section = null }
                 }
                 Spacer(Modifier.height(24.dp))
             }
@@ -106,6 +109,20 @@ fun GoetheModelltestScreen(
 
 private val Body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
 
+@Composable private fun GRow(title: String, sub: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, onClick: () -> Unit) {
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(PaletteB.ElevatedSurface)
+            .clickable(onClick = onClick).heightIn(min = 84.dp).padding(horizontal = 18.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        com.example.ui.ds.ExamBadge(icon, size = 52)
+        androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
+        Column {
+            Text(title, style = daylightSerif(24.sp), color = PaletteB.TextPrimary)
+            Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f))
+        }
+    }
+}
 @Composable private fun GTitle(t: String, tag: String? = null) {
     Text(t, style = daylightSerif(34.sp), color = PaletteB.TextPrimary, modifier = if (tag != null) Modifier.testTag(tag) else Modifier)
     Spacer(Modifier.height(10.dp))
@@ -147,36 +164,32 @@ private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () 
     if (mocks.isEmpty()) {
         GBody("Gerade sind keine Modelltests geladen.", tag = "goethe_empty")
     } else {
-        val byTag = mocks.associateBy { "goethe_tile_${it.id}" }
-        ToolTileGrid(
-            tiles = mocks.mapIndexed { i, m ->
-                ToolTile("goethe_tile_${m.id}", "Modelltest ${i + 1}", Icons.Rounded.Assignment,
-                    if (m.schreiben1 != null) "Lesen, Schreiben, Sprechen" else "Nur Lesen")
-            },
-            onClick = { t -> byTag[t.tag]?.let { onOpen(it.id) } }
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            mocks.forEachIndexed { i, m ->
+                GRow("Modelltest ${i + 1}", if (m.schreiben1 != null) "Lesen, Hören, Schreiben, Sprechen" else "Nur Lesen", Icons.Rounded.Assignment, "goethe_tile_${m.id}") { onOpen(m.id) }
+            }
+        }
     }
 }
 
 @Composable
 private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Unit, onBack: () -> Unit) {
     GTitle("Modelltest", "goethe_title")
-    GBody(if (mock.hoerenNotes != null) "Hören: Notizen und Multiple Choice zu echten Wikipedia-Aufnahmen." else "Hören: echte Aufnahmen sind da, die Fragen dazu fehlen noch.", tag = "goethe_hoeren_note", dim = true)
-    val tiles = buildList {
-        if (mock.lesen1 != null || mock.lesen2 != null || mock.lesen3 != null) add(ToolTile("goethe_skill_lesen", "Lesen", Icons.Rounded.Newspaper, "3 Aufgaben"))
-        if (hasHoeren) add(ToolTile("goethe_skill_hoeren", "Hören", Icons.Rounded.Hearing, if (mock.hoerenNotes != null) "2 Aufgaben" else "Aufnahmen, Fragen folgen"))
-        if (mock.schreiben1 != null || mock.schreiben2 != null) add(ToolTile("goethe_skill_schreiben", "Schreiben", Icons.Rounded.EditNote, "2 Aufgaben"))
-        if (mock.sprechen1 != null || mock.sprechen2 != null) add(ToolTile("goethe_skill_sprechen", "Sprechen", Icons.Rounded.Mic, "2 Teile"))
+    Spacer(Modifier.height(6.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (mock.lesen1 != null || mock.lesen2 != null || mock.lesen3 != null) GRow("Lesen", "3 Aufgaben", Icons.Rounded.Newspaper, "goethe_skill_lesen") { onSection("lesen") }
+        if (hasHoeren) GRow("Hören", if (mock.hoerenNotes != null) "2 Aufgaben" else "Echte Aufnahmen", Icons.Rounded.Hearing, "goethe_skill_hoeren") { onSection("hoeren") }
+        if (mock.schreiben1 != null || mock.schreiben2 != null) GRow("Schreiben", "2 Aufgaben", Icons.Rounded.EditNote, "goethe_skill_schreiben") { onSection("schreiben") }
+        if (mock.sprechen1 != null || mock.sprechen2 != null) GRow("Sprechen", "2 Teile", Icons.Rounded.Mic, "goethe_skill_sprechen") { onSection("sprechen") }
     }
-    ToolTileGrid(tiles = tiles, onClick = { onSection(it.tag.removePrefix("goethe_skill_")) })
 }
 
 @Composable
-private fun GSection(mock: GoetheMock, section: String, passages: List<HoerenPassage>, onBack: () -> Unit) {
+private fun GSection(mock: GoetheMock, section: String, passages: List<HoerenPassage>, initialSub: String?, onBack: () -> Unit) {
     when (section) {
         "hoeren" -> if (mock.hoerenNotes != null || mock.hoerenMc != null) GHoerenMock(mock) else GHoeren(passages)
         "lesen" -> GLesen(mock)
-        "schreiben" -> GSchreiben(mock)
+        "schreiben" -> GSchreiben(mock, initialSub)
         else -> GSprechen(mock)
     }
 }
@@ -268,43 +281,76 @@ private fun GLesen2(mockId: String, t: com.example.data.curriculum.GoetheLesen2)
 }
 
 @Composable
-private fun GSchreiben(mock: GoetheMock) {
-    GTitle("Schreiben")
-    mock.schreiben1?.let { t ->
+private fun GSchreiben(mock: GoetheMock, initialSub: String? = null) {
+    // sub: "" chooser, "t1_pick", "t1_brief", "t1_write", "t2"
+    var sub by remember(mock.id) { mutableStateOf(initialSub ?: if (mock.schreiben1 == null) "t2" else "") }
+    if (sub == "") {
+        GTitle("Welche Aufgabe?")
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            mock.schreiben1?.let { t -> GRow("Stellungnahme", "${t.minutes} Min. · mindestens ${t.minWords} Wörter", Icons.Rounded.EditNote, "goethe_s1_card") { sub = "t1_pick" } }
+            mock.schreiben2?.let { t -> GRow("Brief mit Lücken", "${t.minutes} Min. · ${t.items.size} Lücken", Icons.Rounded.Assignment, "goethe_s2_card") { sub = "t2" } }
+        }
+        return
+    }
+    if (sub != "t2") mock.schreiben1?.let { t ->
         var topicId by remember(mock.id) { mutableStateOf(t.topics.firstOrNull()?.id) }
-        var text by remember(mock.id) { mutableStateOf("") }
+        var text by remember(mock.id) { mutableStateOf(if (initialSub == "t1_write") "Ich finde, dass dieses Thema wichtig ist, weil viele Menschen davon betroffen sind. " .repeat(4) else "") }
         val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
         val topic = t.topics.firstOrNull { it.id == topicId }
-        GKicker("Aufgabe 1 · ${t.minutes} Min. · Stellungnahme")
-        GBody(t.instructionDe)
-        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            t.topics.forEach { tp ->
-                DsChip(text = tp.titleDe, selected = tp.id == topicId, onClick = { topicId = tp.id },
-                    modifier = Modifier.heightIn(min = 48.dp), tag = "goethe_s1_topic_${tp.id}")
+        when (sub) {
+            "t1_pick" -> {
+                GTitle("Wähle ein Thema")
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    t.topics.forEach { tp ->
+                        GRow(tp.titleDe, "Stellungnahme", Icons.Rounded.EditNote, "goethe_s1_topic_${tp.id}") { topicId = tp.id; sub = "t1_brief" }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                DsButton("Andere Aufgabe", { sub = "" }, tone = DsButtonTone.Text, tag = "goethe_s1_back")
             }
-        }
-        Spacer(Modifier.height(10.dp))
-        topic?.let { tp ->
-            GPanel {
-                Text(tp.contextDe, style = Body, color = PaletteB.TextSecondary, modifier = Modifier.testTag("goethe_s1_context"))
-                Spacer(Modifier.height(8.dp))
+            "t1_brief" -> topic?.let { tp ->
+                GKicker("Aufgabe 1 · ${t.minutes} Min.")
+                GTitle(tp.titleDe)
+                Text(tp.contextDe, style = Body, color = PaletteB.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.testTag("goethe_s1_context"))
+                Spacer(Modifier.height(10.dp))
                 Text(tp.taskDe, style = Body, color = PaletteB.TextPrimary)
-                tp.points.forEachIndexed { i, p -> Text("${i + 1}. $p", style = Body, color = PaletteB.TextPrimary) }
+                Spacer(Modifier.height(14.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { tp.points.forEachIndexed { i, p -> com.example.ui.screens.PointRow(i + 1, p) } }
+                Spacer(Modifier.height(20.dp))
+                DsButton("Schreiben", { sub = "t1_write" }, tag = "goethe_s1_start")
+                Spacer(Modifier.height(8.dp))
+                DsButton("Anderes Thema", { sub = "t1_pick" }, tone = DsButtonTone.Text, tag = "goethe_s1_other")
+            }
+            else -> topic?.let { tp ->
+                androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tp.titleDe, style = daylightSerif(24.sp), color = PaletteB.TextPrimary, maxLines = 2)
+                        Text("mindestens ${t.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("goethe_s1_count"))
+                    }
+                    com.example.ui.ds.ExamWordRing(words, t.minWords, t.minWords + 50, "goethe_s1_ring")
+                }
+                Spacer(Modifier.height(14.dp))
+                Fold("Aufgabe ansehen", "goethe_s1_fold_task") {
+                    Text(tp.taskDe, style = Body, color = PaletteB.TextSecondary)
+                    Spacer(Modifier.height(6.dp))
+                    tp.points.forEachIndexed { i, p -> Text("${i + 1}. $p", style = Body, color = PaletteB.TextPrimary) }
+                }
+                Spacer(Modifier.height(12.dp))
+                GInput(text, "goethe_s1_input", minHeight = 240) { text = it }
+                if (t.checklist.isNotEmpty()) {
+                    Fold("Checkliste für dich", "goethe_s1_fold_checklist") {
+                        t.checklist.forEach { Text(it, style = Body, color = PaletteB.TextSecondary) }
+                        Spacer(Modifier.height(6.dp))
+                        Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.65f))
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+                ExamInfoRow("Hinweis", listOf(t.authorship), "goethe_s1_info")
+                Spacer(Modifier.height(12.dp))
+                DsButton("Anderes Thema", { sub = "t1_pick" }, tone = DsButtonTone.Text, tag = "goethe_s1_other")
             }
         }
-        GInput(text, "goethe_s1_input", minHeight = 200) { text = it }
-        GBody("$words von mindestens ${t.minWords} Wörtern", tag = "goethe_s1_count", dim = true)
-        if (t.checklist.isNotEmpty()) {
-            GPanel {
-                Text("Checkliste für dich", style = DaylightLabel, color = PaletteB.AccentVioletLight)
-                Spacer(Modifier.height(6.dp))
-                t.checklist.forEach { Text(it, style = Body, color = PaletteB.TextSecondary) }
-                Spacer(Modifier.height(6.dp))
-                Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.65f))
-            }
-        }
-        GBody(t.authorship, tag = "goethe_s1_authorship", dim = true)
-        Spacer(Modifier.height(12.dp))
+        return
     }
     mock.schreiben2?.let { t ->
         val ans = remember(mock.id) { mutableStateMapOf<Int, String>() }

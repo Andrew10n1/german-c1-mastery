@@ -177,19 +177,20 @@ fun SchreibenAufgabenScreen(
                         if (pool.size > 1) DsButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, tone = DsButtonTone.Secondary, tag = "schreiben_next")
                     }
                 }
+                Spacer(Modifier.height(20.dp))
+                ExamInfoRow(
+                    "Wer hat die Aufgaben geschrieben?",
+                    listOf(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert."),
+                    "schreiben_info", initiallyOpen = infoOpen
+                )
+                Spacer(Modifier.height(16.dp))
             }
-            Spacer(Modifier.height(12.dp))
-            ExamInfoRow(
-                "Wer hat die Aufgaben geschrieben?",
-                listOf(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert."),
-                "schreiben_info", initiallyOpen = infoOpen
-            )
         }
     }
 }
 
 @Composable
-private fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
+internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(PaletteB.ElevatedSurface)
             .clickable(onClick = onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
@@ -202,7 +203,7 @@ private fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: (
 }
 
 @Composable
-private fun PointRow(n: Int, text: String) {
+internal fun PointRow(n: Int, text: String) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PaletteB.CardSurface).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(PaletteB.ElevatedSurface), contentAlignment = Alignment.Center) {
             Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.AccentVioletLight)
@@ -214,7 +215,7 @@ private fun PointRow(n: Int, text: String) {
 
 /** Collapsible row: a title line that opens a short body. */
 @Composable
-private fun Fold(title: String, tag: String, content: @Composable () -> Unit) {
+internal fun Fold(title: String, tag: String, content: @Composable () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).testTag(tag)) {
         Row(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {

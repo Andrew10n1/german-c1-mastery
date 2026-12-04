@@ -16,3 +16,5 @@
 - 14:11: Coach hub action tiles (DsActionTile) now filled, no outline, 64dp. Placement question and ExamSimulation options use ExamOptionTile; ExamSimulation items no longer sit in a card. ArticleReader left as is (already editorial serif, drop cap, drawer). UNCOMPILED at app level until CI.
 - 14:16: body copy in the new exam screens set to regular weight, 16sp; result buttons full width. UNCOMPILED at app level until CI.
 - 14:19: KI-Training drill options are ExamOptionTile (was ghost rows with plain check marks and red text), explanation in an info row. UNCOMPILED at app level until CI.
+- 14:30: Goethe hub and list are big icon rows; Goethe Schreiben 1 is now choose task, choose topic, briefing, write (ring, task and checklist folds). Prüfungstraining passage folds away after the first answer (Text anzeigen button). Schreibaufgaben info row moved into the scroll so the next button is never hidden. UNCOMPILED at app level until CI.
+- 14:31: ExamTrainingShotTest also renders the Lesen task after the first answer (passage folded).
