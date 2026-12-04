@@ -96,7 +96,7 @@ fun ExamMockScreen(
             remaining[key] = (remaining[key] ?: 0) - 1
         }
     }
-    val secondsLeft = clockKey?.let { remaining[it] }
+    val secondsLeft = clockKey?.let { remaining[it] ?: budgetSeconds(mock!!, section!!) }
 
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("exam_mock")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {

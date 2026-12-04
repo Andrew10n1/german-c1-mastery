@@ -13,3 +13,4 @@
   fields are parsed by `ExamTaskBankLoader` and `ExamMockLoader` and stay null until then.
 - Tests: `ExamMockLoaderTest` and `ExamTaskBankAttributionTest` (hand-written inline fixtures),
   `ExamMockShotTest` (hand-written placeholder fixture, render only).
+- CI fix 4 Dec 2026: clock chip reads the full budget before the first tick (secondsLeft falls back to budgetSeconds), so Prüfungsmodus shows the timer on the first frame; shot test advances the frozen clock 200 ms. UNCOMPILED until CI.

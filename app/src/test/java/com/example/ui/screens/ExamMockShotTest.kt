@@ -98,6 +98,7 @@ class ExamMockShotTest : BeatShotTestBase() {
                 }
             }
         }
+        compose.mainClock.advanceTimeBy(200)
         compose.waitForIdle()
         compose.onNodeWithTag("mock_timer").assertExists()
         shot("modelltest_lesen_exam_phone")
