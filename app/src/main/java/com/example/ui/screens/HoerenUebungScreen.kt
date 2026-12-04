@@ -181,7 +181,7 @@ fun HoerenUebungScreen(
                     step <= n -> {
                         val item = set.items[step - 1]
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            ImmersiveButton("Nochmal hören", { play(set) }, "hoeren_uebung_replay", Modifier.weight(1f), primary = false, accent = ac)
+                            ImmersiveButton("Nochmal", { play(set) }, "hoeren_uebung_replay", Modifier.weight(1f), primary = false, accent = ac)
                             if (picked[item.n] != null) ImmersiveButton(if (step == n) "Ergebnis" else "Weiter", { step += 1 }, "hoeren_uebung_next_q", Modifier.weight(1f), accent = ac)
                         }
                     }
