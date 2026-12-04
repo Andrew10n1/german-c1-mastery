@@ -528,7 +528,7 @@ private fun ReadingProbesTask(
         }
 
         task.items.forEachIndexed { itemIndex, item ->
-            DaylightCard {
+            androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
                 Text(
                     text = "Aufgabe ${itemIndex + 1}",
                     style = com.example.ui.ds.DaylightLabel,
@@ -541,32 +541,11 @@ private fun ReadingProbesTask(
                 )
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
-                    val optShape = RoundedCornerShape(20.dp)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(optShape)
-                            .background(
-                                if (selected) com.example.ui.ds.DaylightColors.Cream
-                                else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
-                            )
-                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
-                            .clickable { onChoice(item.id, optionIndex) }
-                            .padding(horizontal = 14.dp, vertical = DsSpace.md),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "${'A' + optionIndex}",
-                            style = com.example.ui.ds.DaylightLabel,
-                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
-                        )
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            text = option,
-                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
-                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory
-                        )
-                    }
+                    com.example.ui.ds.ExamOptionTile(
+                        "${'A' + optionIndex}", option,
+                        if (selected) com.example.ui.ds.ExamTileState.Selected else com.example.ui.ds.ExamTileState.Idle,
+                        { onChoice(item.id, optionIndex) }, "exam_sim_opt_${item.id}_$optionIndex"
+                    )
                 }
             }
         }

@@ -224,44 +224,15 @@ private fun PlacementQuestionContent(
             Text(
                 item.promptDe,
                 modifier = Modifier.testTag("placement_prompt"),
-                style = com.example.ui.ds.daylightSerif(22.sp),
+                style = com.example.ui.ds.daylightSerif(26.sp),
                 color = palette.textPrimary
-            )
-            Text(
-                "Wähle die sprachlich passende Antwort.",
-                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
-                color = palette.textSecondary
             )
 
             item.options.forEachIndexed { optionIndex, option ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 60.dp)
-                        .daylightGlassSurface(20.dp, 0.dp)
-                        .clickable(
-                            role = Role.Button,
-                            onClick = { onOptionChosen(optionIndex) }
-                        )
-                        .testTag("placement_option_$optionIndex")
-                        .padding(horizontal = DsSpace.md, vertical = DsSpace.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    Text(
-                        ('A'.code + optionIndex).toChar().toString(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = palette.primaryAccent
-                    )
-                    Text(
-                        option,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                        color = palette.textPrimary,
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                com.example.ui.ds.ExamOptionTile(
+                    ('A'.code + optionIndex).toChar().toString(), option,
+                    com.example.ui.ds.ExamTileState.Idle, { onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
+                )
             }
 
             Text(

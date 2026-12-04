@@ -203,8 +203,7 @@ fun DaylightRadar(
 
 /**
  * Lane N: a full-width action tile (icon chip, one label, arrow) for navigation rows
- * that used to be bare text links. Hairline outline, transparent fill, so it sits
- * directly on the dark canvas.
+ * that used to be bare text links. Filled elevated tile, no outline (4 Dec 2026).
  */
 @Composable
 fun DsActionTile(
@@ -220,10 +219,10 @@ fun DsActionTile(
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .clip(shape)
-            .border(1.dp, DaylightColors.Ivory.copy(alpha = 0.16f), shape)
+            .background(PaletteB.ElevatedSurface)
             .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
