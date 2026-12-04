@@ -2137,7 +2137,10 @@ class MainViewModel internal constructor(
      *  session, before any shadowing feedback has arrived. */
     private val _pronunciationDrills =
         kotlinx.coroutines.flow.MutableStateFlow<List<com.example.domain.engine.PronunciationDrillItem>>(
-            com.example.domain.engine.PronunciationDrillEngine.catalogDrills(nowMs = System.currentTimeMillis())
+            com.example.domain.engine.PronunciationDrillEngine.seedQueue(
+                nowMs = System.currentTimeMillis(),
+                extra = com.example.data.curriculum.PronunciationDrillBankLoader.load(application)
+            )
         )
     val pronunciationDrills: kotlinx.coroutines.flow.StateFlow<List<com.example.domain.engine.PronunciationDrillItem>> =
         _pronunciationDrills

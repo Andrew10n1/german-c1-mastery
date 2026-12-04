@@ -102,7 +102,8 @@ object PronunciationDrillEngine {
     )
 
     /** Catalog entries as starter drills so the drill queue is never empty on a fresh install. */
-    fun catalogDrills(nowMs: Long): List<PronunciationDrillItem> = phonemeCatalog.map {
+    fun catalogDrills(nowMs: Long, extra: List<CatalogDrill> = emptyList()): List<PronunciationDrillItem> =
+        (phonemeCatalog + extra.filterNot { e -> phonemeCatalog.any { it.word == e.word } }.distinctBy { it.word }).map {
         PronunciationDrillItem(
             word = it.word,
             ipaSymbol = it.ipaSymbol,
@@ -117,11 +118,22 @@ object PronunciationDrillEngine {
 
     /** Merges catalog seeds into an existing drill list without overwriting real evidence:
      *  a word that has already been practiced (attempts > 0) or was mastered keeps its state. */
-    fun mergeCatalog(active: List<PronunciationDrillItem>, nowMs: Long): List<PronunciationDrillItem> {
+    fun mergeCatalog(active: List<PronunciationDrillItem>, nowMs: Long, extra: List<CatalogDrill> = emptyList()): List<PronunciationDrillItem> {
         val existing = active.map { it.word }.toSet()
-        val seeds = catalogDrills(nowMs).filterNot { it.word in existing }
+        val seeds = catalogDrills(nowMs, extra).filterNot { it.word in existing }
         return (active + seeds)
             .sortedBy { it.weakestScorePercent }
             .take(MAX_ACTIVE_DRILLS)
+    }
+
+    /** Starter queue from catalog plus bank: round-robin across categories, capped at [MAX_ACTIVE_DRILLS],
+     *  so a fresh install practises every sound instead of the first 12 words alphabetically. */
+    fun seedQueue(nowMs: Long, extra: List<CatalogDrill> = emptyList()): List<PronunciationDrillItem> {
+        val groups = catalogDrills(nowMs, extra).groupBy { it.category }.values.map { it.toMutableList() }
+        val out = mutableListOf<PronunciationDrillItem>()
+        while (out.size < MAX_ACTIVE_DRILLS && groups.any { it.isNotEmpty() }) {
+            for (g in groups) if (g.isNotEmpty() && out.size < MAX_ACTIVE_DRILLS) out += g.removeAt(0)
+        }
+        return out
     }
 }

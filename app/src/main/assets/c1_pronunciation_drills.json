@@ -1,0 +1,698 @@
+{
+ "provenance": "Selbst verfasst (Instinct, 4 Dec 2026), pending human German review. IPA und Tipps maschinell geschrieben.",
+ "drills": [
+  {
+   "word": "Schüler",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lang und gerundet."
+  },
+  {
+   "word": "fünf",
+   "ipa": "[ʏ]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Kurzes ü."
+  },
+  {
+   "word": "Hüte",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Mütter",
+   "ipa": "[ʏ]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Kurzes ü."
+  },
+  {
+   "word": "lügen",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "küssen",
+   "ipa": "[ʏ]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Kühe",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Flügel",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Langes ü, dann leichtes [l]. Nicht Fliegel sagen."
+  },
+  {
+   "word": "Bücher",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Gefühl",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Betont wird -fühl, langes ü, Endung klar [l]."
+  },
+  {
+   "word": "schön",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Langes ö."
+  },
+  {
+   "word": "Löffel",
+   "ipa": "[œ]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Kurz und offen."
+  },
+  {
+   "word": "hören",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Töchter",
+   "ipa": "[œ]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Kurzes ö."
+  },
+  {
+   "word": "Könige",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Möbel",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Öl",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "mögen",
+   "ipa": "[øː]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Tür",
+   "ipa": "[yː]",
+   "targetSpan": "ü",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Hölle",
+   "ipa": "[œ]",
+   "targetSpan": "ö",
+   "category": "UMLAUT_ROUNDING",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "ich",
+   "ipa": "[ɪç]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Ich-Laut. Zunge weit vorn, kein sch."
+  },
+  {
+   "word": "Milch",
+   "ipa": "[mɪlç]",
+   "targetSpan": "lch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach l: ich-Laut. Nicht Milsch."
+  },
+  {
+   "word": "manche",
+   "ipa": "[ˈmançə]",
+   "targetSpan": "nch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach n: ich-Laut."
+  },
+  {
+   "word": "möchte",
+   "ipa": "[ˈmœçtə]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach ö: ich-Laut. Paar möchte – mochte."
+  },
+  {
+   "word": "Küche",
+   "ipa": "[ˈkʏçə]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach ü: ich-Laut."
+  },
+  {
+   "word": "Becher",
+   "ipa": "[ˈbɛçɐ]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach e: ich-Laut."
+  },
+  {
+   "word": "recht",
+   "ipa": "[ʁɛçt]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach e: ich-Laut."
+  },
+  {
+   "word": "Licht",
+   "ipa": "[lɪçt]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach i: ich-Laut."
+  },
+  {
+   "word": "Märchen",
+   "ipa": "[ˈmɛːɐ̯çən]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Endung -chen immer ich-Laut."
+  },
+  {
+   "word": "Mädchen",
+   "ipa": "[ˈmɛːtçən]",
+   "targetSpan": "chen",
+   "category": "ICH_ACH_CH",
+   "tipDe": "-chen: ich-Laut, Diminutiv."
+  },
+  {
+   "word": "Chemie",
+   "ipa": "[çeˈmiː]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Am Wortanfang vor e/i: ich-Laut."
+  },
+  {
+   "word": "China",
+   "ipa": "[ˈçiːna]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Am Wortanfang vor i: ich-Laut."
+  },
+  {
+   "word": "richtig",
+   "ipa": "[ˈʁɪçtɪç]",
+   "targetSpan": "ig",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Endung -ig als ich-Laut."
+  },
+  {
+   "word": "wichtig",
+   "ipa": "[ˈvɪçtɪç]",
+   "targetSpan": "ig",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Zweimal ich-Laut."
+  },
+  {
+   "word": "Buch",
+   "ipa": "[buːx]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach u: ach-Laut hinten im Rachen."
+  },
+  {
+   "word": "Nacht",
+   "ipa": "[naxt]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach a: ach-Laut."
+  },
+  {
+   "word": "auch",
+   "ipa": "[aʊ̯x]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach au: ach-Laut."
+  },
+  {
+   "word": "Woche",
+   "ipa": "[ˈvɔxə]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach o: ach-Laut."
+  },
+  {
+   "word": "Kuchen",
+   "ipa": "[ˈkuːxn̩]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach u: ach-Laut. Paar Kuchen – Küchen."
+  },
+  {
+   "word": "Sprache",
+   "ipa": "[ˈʃpʁaːxə]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach a: ach-Laut."
+  },
+  {
+   "word": "Bach",
+   "ipa": "[bax]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Nach a: ach-Laut. Paar Bach – Bäche."
+  },
+  {
+   "word": "Tücher",
+   "ipa": "[ˈtyːçɐ]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Paar Tuch – Tücher: ach wird ich."
+  },
+  {
+   "word": "Fach",
+   "ipa": "[fax]",
+   "targetSpan": "ch",
+   "category": "ICH_ACH_CH",
+   "tipDe": "Paar Fach – Fächer."
+  },
+  {
+   "word": "Rat",
+   "ipa": "[ʁaːt]",
+   "targetSpan": "R",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Anlaut-R hinten, nicht rollen."
+  },
+  {
+   "word": "rot",
+   "ipa": "[ʁoːt]",
+   "targetSpan": "R",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Hinten im Rachen, kein Zungenspitzen-R."
+  },
+  {
+   "word": "Regen",
+   "ipa": "[ˈʁeːɡn̩]",
+   "targetSpan": "R",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Anlaut-R weich."
+  },
+  {
+   "word": "Raum",
+   "ipa": "[ʁaʊ̯m]",
+   "targetSpan": "R",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Anlaut-R vor au."
+  },
+  {
+   "word": "Rente",
+   "ipa": "[ˈʁɛntə]",
+   "targetSpan": "R",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Anlaut-R vor e."
+  },
+  {
+   "word": "Brot",
+   "ipa": "[bʁoːt]",
+   "targetSpan": "br",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R nach b, hinten gebildet."
+  },
+  {
+   "word": "Preis",
+   "ipa": "[pʁaɪ̯s]",
+   "targetSpan": "pr",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R nach p, hinten gebildet."
+  },
+  {
+   "word": "Fremd",
+   "ipa": "[fʁɛmt]",
+   "targetSpan": "fr",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R nach f."
+  },
+  {
+   "word": "Grund",
+   "ipa": "[ɡʁʊnt]",
+   "targetSpan": "gr",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R nach g."
+  },
+  {
+   "word": "trinken",
+   "ipa": "[ˈtʁɪŋkn̩]",
+   "targetSpan": "tr",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R nach t."
+  },
+  {
+   "word": "Lehrer",
+   "ipa": "[ˈleːʁɐ]",
+   "targetSpan": "-er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "R und Endung -er als [ɐ]."
+  },
+  {
+   "word": "Mutter",
+   "ipa": "[ˈmʊtɐ]",
+   "targetSpan": "-er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Endung -er als kurzes a."
+  },
+  {
+   "word": "Vater",
+   "ipa": "[ˈfaːtɐ]",
+   "targetSpan": "-er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Endung -er als [ɐ], nicht als e."
+  },
+  {
+   "word": "besser",
+   "ipa": "[ˈbɛsɐ]",
+   "targetSpan": "-er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Endung -er: kurzes [ɐ]."
+  },
+  {
+   "word": "immer",
+   "ipa": "[ˈɪmɐ]",
+   "targetSpan": "-er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Endung -er: [ɐ]."
+  },
+  {
+   "word": "Uhr",
+   "ipa": "[uːɐ̯]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Nach langem Vokal wird r vokalisiert."
+  },
+  {
+   "word": "Bär",
+   "ipa": "[bɛːɐ̯]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Nach ä: r als [ɐ̯]."
+  },
+  {
+   "word": "Wort",
+   "ipa": "[vɔʁt]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Nach kurzem Vokal vor t: meist [ʁ] oder [ɐ̯]."
+  },
+  {
+   "word": "Jahr",
+   "ipa": "[jaːɐ̯]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Nach langem a: r als [ɐ̯]."
+  },
+  {
+   "word": "Verkehr",
+   "ipa": "[fɛɐ̯ˈkeːɐ̯]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "ver- als [fɛɐ̯], dann langes e und [ɐ̯]."
+  },
+  {
+   "word": "verstehen",
+   "ipa": "[fɛɐ̯ˈʃteːən]",
+   "targetSpan": "ver",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "ver- ohne rollendes r."
+  },
+  {
+   "word": "erklären",
+   "ipa": "[ɛɐ̯ˈklɛːʁən]",
+   "targetSpan": "er",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "er- als [ɛɐ̯], zweites r hinten."
+  },
+  {
+   "word": "Natur",
+   "ipa": "[naˈtuːɐ̯]",
+   "targetSpan": "r",
+   "category": "UVULAR_R_VOCALIC",
+   "tipDe": "Langes u, dann [ɐ̯]."
+  },
+  {
+   "word": "spielen",
+   "ipa": "[ˈʃpiːlən]",
+   "targetSpan": "Sp",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schp, nicht sp."
+  },
+  {
+   "word": "Stadt",
+   "ipa": "[ʃtat]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "scht am Anfang."
+  },
+  {
+   "word": "Stuhl",
+   "ipa": "[ʃtuːl]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Straße",
+   "ipa": "[ˈʃtʁaːsə]",
+   "targetSpan": "Str",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "scht-r, dann langes a."
+  },
+  {
+   "word": "Strom",
+   "ipa": "[ʃtʁoːm]",
+   "targetSpan": "Str",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "scht-r."
+  },
+  {
+   "word": "sprechen",
+   "ipa": "[ˈʃpʁɛçn̩]",
+   "targetSpan": "Spr",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schpr, dann ich-Laut."
+  },
+  {
+   "word": "Spaß",
+   "ipa": "[ʃpaːs]",
+   "targetSpan": "Sp",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schp, langes a."
+  },
+  {
+   "word": "Stern",
+   "ipa": "[ʃtɛʁn]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "Student",
+   "ipa": "[ʃtuˈdɛnt]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "scht am Anfang, Betonung auf -dent."
+  },
+  {
+   "word": "Studium",
+   "ipa": "[ˈʃtuːdi̯ʊm]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "scht-, Betonung auf Stu-."
+  },
+  {
+   "word": "Spiegel",
+   "ipa": "[ˈʃpiːɡl̩]",
+   "targetSpan": "Sp",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schp- und weiches g."
+  },
+  {
+   "word": "Sport",
+   "ipa": "[ʃpɔʁt]",
+   "targetSpan": "Sp",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schp, kurzes o."
+  },
+  {
+   "word": "Speise",
+   "ipa": "[ˈʃpaɪ̯zə]",
+   "targetSpan": "Sp",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "schp, Diphthong ai."
+  },
+  {
+   "word": "Stimme",
+   "ipa": "[ˈʃtɪmə]",
+   "targetSpan": "St",
+   "category": "INITIAL_SP_ST_CLUSTERS",
+   "tipDe": "Lippen eng runden, Zunge vorn wie bei i/e."
+  },
+  {
+   "word": "bekommen",
+   "ipa": "[bəˈkɔmən]",
+   "targetSpan": "be-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "be- unbetont als [bə]."
+  },
+  {
+   "word": "entscheiden",
+   "ipa": "[ɛntˈʃaɪ̯dn̩]",
+   "targetSpan": "ent-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "ent- unbetont, Betonung auf -scheiden."
+  },
+  {
+   "word": "gewinnen",
+   "ipa": "[ɡəˈvɪnən]",
+   "targetSpan": "ge-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "ge- als [ɡə]."
+  },
+  {
+   "word": "Verantwortung",
+   "ipa": "[fɛɐ̯ˈʔantvɔʁtʊŋ]",
+   "targetSpan": "Ver-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -ant-."
+  },
+  {
+   "word": "Möglichkeit",
+   "ipa": "[ˈmøːklɪçkaɪ̯t]",
+   "targetSpan": "Mög-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf Mög-."
+  },
+  {
+   "word": "Entwicklung",
+   "ipa": "[ɛntˈvɪklʊŋ]",
+   "targetSpan": "Ent-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -wick-."
+  },
+  {
+   "word": "Gesellschaft",
+   "ipa": "[ɡəˈzɛlʃaft]",
+   "targetSpan": "Ge-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -sell-."
+  },
+  {
+   "word": "Wirtschaft",
+   "ipa": "[ˈvɪʁtʃaft]",
+   "targetSpan": "Wirt-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf Wirt-."
+  },
+  {
+   "word": "Regierung",
+   "ipa": "[ʁeˈɡiːʁʊŋ]",
+   "targetSpan": "Re-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -gie-."
+  },
+  {
+   "word": "Information",
+   "ipa": "[ɪnfɔʁmaˈtsi̯oːn]",
+   "targetSpan": "-tion",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -tion."
+  },
+  {
+   "word": "Demokratie",
+   "ipa": "[demokʁaˈtiː]",
+   "targetSpan": "-tie",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -tie."
+  },
+  {
+   "word": "Wissenschaft",
+   "ipa": "[ˈvɪsn̩ʃaft]",
+   "targetSpan": "Wis-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf Wis-."
+  },
+  {
+   "word": "Universität",
+   "ipa": "[univɛʁziˈtɛːt]",
+   "targetSpan": "-tät",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -tät."
+  },
+  {
+   "word": "Technologie",
+   "ipa": "[tɛçnoloˈɡiː]",
+   "targetSpan": "-gie",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -gie."
+  },
+  {
+   "word": "Unternehmen",
+   "ipa": "[ʊntɐˈneːmən]",
+   "targetSpan": "-neh-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -neh-."
+  },
+  {
+   "word": "übersetzen",
+   "ipa": "[ˌyːbɐˈzɛtsn̩]",
+   "targetSpan": "über-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Als Verb: übersetzen mit Betonung auf -setz-."
+  },
+  {
+   "word": "umfahren",
+   "ipa": "[ʊmˈfaːʁən]",
+   "targetSpan": "um-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Unfest: um-FAHren (Bedeutung ändert sich)."
+  },
+  {
+   "word": "wiederholen",
+   "ipa": "[viːdɐˈhoːlən]",
+   "targetSpan": "wieder-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf -hol- (Bedeutung: repeat)."
+  },
+  {
+   "word": "Wortschatz",
+   "ipa": "[ˈvɔʁtʃats]",
+   "targetSpan": "Wort-",
+   "category": "C1_WORD_STRESS",
+   "tipDe": "Betonung auf Wort-."
+  }
+ ]
+}
