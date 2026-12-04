@@ -77,3 +77,7 @@ Integration 4 Dec 2026 19:05 (Instinct, app code UNCOMPILED): worker 2 v8 (glass
 AiTraining back icon switched back to ArrowBack (worker 1 cumulative 4 used a missing AppIcon overload) (4 Dec 2026, Instinct, UNCOMPILED).
 
 Tool tile labels 14sp (4 Dec 2026, Instinct): 18sp broke long German words mid-word in the 2-column grid.
+
+Worker 1 cumulative 5 delta (4 Dec 2026, Instinct, UNCOMPILED): SpeakHome persona chips in a FlowRow, scene 116dp, deck min height 240dp; AiTraining back icon qualified.
+
+Worker 2 v9 delta (4 Dec 2026, Instinct, UNCOMPILED app code): Coach header without scene, tool tiles word-wrap at 14sp, Diktat disabled Prüfen as dark glass.

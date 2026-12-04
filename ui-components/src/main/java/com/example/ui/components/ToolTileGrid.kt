@@ -82,6 +82,7 @@ fun ToolTileGrid(
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, lineHeight = 18.sp),
                                 color = Color.White,
                                 maxLines = 2,
+                                softWrap = true,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             if (tile.detail != null) {
