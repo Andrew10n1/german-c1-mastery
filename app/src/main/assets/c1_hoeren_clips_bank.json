@@ -1366,6 +1366,814 @@
      "explanationDe": "Sie sagt, sie sehe das gelassen. Angst um den Beruf äußert sie nicht."
     }
    ]
+  },
+  {
+   "id": "hoeren_t1_rf_15",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Hinweis zur Abschlussarbeit",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Studierende, bitte beachten Sie die neuen Regeln für Abschlussarbeiten. Die Anmeldung muss künftig mindestens vier Wochen vor Beginn der Bearbeitung erfolgen. Die Bearbeitungszeit beträgt für Bachelorarbeiten drei Monate und für Masterarbeiten sechs Monate. Eine Verlängerung ist nur mit ärztlichem Attest möglich und kann höchstens vier Wochen betragen. Abgegeben wird die Arbeit sowohl gedruckt als auch als PDF. Außerdem bitten wir darum, die Betreuer frühzeitig in die Themenwahl einzubeziehen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_15_q1",
+     "stemDe": "Die Anmeldung muss mindestens vier Wochen vor Beginn erfolgen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Genannt werden mindestens vier Wochen vor Beginn. Eine Anmeldung am Starttag reicht nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q2",
+     "stemDe": "Eine Masterarbeit darf drei Monate dauern.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Drei Monate gelten für die Bachelorarbeit, die Masterarbeit hat sechs Monate."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q3",
+     "stemDe": "Eine Verlängerung ist ohne besonderen Grund möglich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Es braucht ein ärztliches Attest, und die Verlängerung beträgt höchstens vier Wochen."
+    },
+    {
+     "id": "hoeren_t1_rf_15_q4",
+     "stemDe": "Die Arbeit wird gedruckt und als PDF abgegeben.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Verlangt werden beide Formen. Nur ein PDF genügt nicht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_16",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Meldung zum Müllsystem",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Ab dem ersten März führt die Stadt eine neue Biotonne für Küchenabfälle ein. Haushalte erhalten die Tonne kostenlos, müssen sie aber selbst bei der Abfallberatung anfordern. Die Leerung findet alle zwei Wochen statt, im Sommer wöchentlich. Plastiktüten sind in der Tonne nicht erlaubt, erlaubt sind nur Papiertüten oder spezielle Beutel aus Pflanzenstärke. Wer die Tonne falsch befüllt, bekommt zunächst eine Verwarnung, erst beim dritten Mal wird ein Bußgeld fällig.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_16_q1",
+     "stemDe": "Die Biotonne kostet die Haushalte eine Gebühr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Tonne ist kostenlos. Nur die Anforderung muss man selbst erledigen."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q2",
+     "stemDe": "Die Tonne muss bei der Abfallberatung angefordert werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie wird nicht automatisch geliefert. Haushalte müssen sie selbst anfordern."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q3",
+     "stemDe": "Im Sommer wird die Tonne wöchentlich geleert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Im Sommer wird wöchentlich geleert, sonst alle zwei Wochen."
+    },
+    {
+     "id": "hoeren_t1_rf_16_q4",
+     "stemDe": "Bei falscher Befüllung folgt sofort ein Bußgeld.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Zuerst gibt es eine Verwarnung, das Bußgeld kommt erst beim dritten Mal."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_17",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Bericht über ein Forschungsprojekt",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "In einem Forschungsprojekt der Universität testen Wissenschaftler eine App, die Pollenflug vorhersagt. Die Daten stammen von zwölf Messstationen und werden mit Wetterdaten verknüpft. Nutzer können ihre Beschwerden eintragen, wodurch die Vorhersage genauer wird. Nach den ersten Monaten liegt die Trefferquote bei etwa achtzig Prozent. Ein Problem ist die Datenmenge, denn bisher nutzen nur wenige tausend Menschen die App. Das Team hofft, dass mit mehr Nutzern auch regionale Unterschiede besser erkennbar werden.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_17_q1",
+     "stemDe": "Die Daten kommen von zwölf Messstationen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Zwölf Stationen liefern die Daten. Von Satellitendaten ist keine Rede."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q2",
+     "stemDe": "Nutzer können ihre Beschwerden eintragen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Eintragungen verbessern die Vorhersage. Sie ersetzen aber nicht die Messstationen."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q3",
+     "stemDe": "Die Trefferquote liegt bei etwa fünfzig Prozent.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Genannt werden etwa achtzig Prozent, nicht fünfzig."
+    },
+    {
+     "id": "hoeren_t1_rf_17_q4",
+     "stemDe": "Die App hat bereits Millionen von Nutzern.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Bisher nutzen nur wenige tausend Menschen die App. Millionen werden nicht genannt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_18",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Ansage im Theater",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Meine Damen und Herren, herzlich willkommen zur heutigen Vorstellung. Aus technischen Gründen beginnt das Stück mit zwanzig Minuten Verspätung. Die Pause nach dem zweiten Akt dauert fünfzehn Minuten, und im Foyer können Sie Getränke bestellen, die Ihnen dann in der Pause bereitstehen. Fotografieren und Filmen sind während der gesamten Vorstellung untersagt. Wer sein Handy nicht ausschaltet, wird gebeten, den Saal zu verlassen. Der Hauptdarsteller ist heute Abend erkrankt, die Rolle übernimmt sein Kollege.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_18_q1",
+     "stemDe": "Das Stück beginnt später als geplant.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Es gibt zwanzig Minuten Verspätung. Ein Ausfall wird nicht angekündigt."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q2",
+     "stemDe": "Die Pause findet nach dem ersten Akt statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Pause folgt nach dem zweiten Akt, nicht nach dem ersten."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q3",
+     "stemDe": "Getränke kann man vorbestellen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie werden in der Pause bereitgestellt. Ein Verkauf im Saal wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_18_q4",
+     "stemDe": "Der Hauptdarsteller spielt wie geplant.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Er ist erkrankt, und sein Kollege übernimmt die Rolle."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_15",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Vortrag: Homeoffice und Führung",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Seit viele Teams hybrid arbeiten, verändert sich die Rolle von Führungskräften. Früher bedeutete Führung vor allem Anwesenheit und Kontrolle, heute geht es stärker um Vertrauen und klare Ziele. Eine Untersuchung zeigt, dass Teams produktiver sind, wenn Führungskräfte weniger fragen, wie lange jemand arbeitet, und mehr, was erreicht wurde. Problematisch ist jedoch, dass Neulinge im Team weniger vom Wissen der Kollegen mitbekommen. Deshalb empfehlen die Autoren feste Präsenztage, an denen das ganze Team zusammenkommt. Wichtig ist dabei, dass diese Tage nicht mit Besprechungen überladen werden.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_15_q1",
+     "stemDe": "Was ist heute laut Vortrag wichtiger für Führung?",
+     "options": [
+      "Vertrauen und klare Ziele.",
+      "Möglichst viele Besprechungen.",
+      "Strenge Arbeitszeiten.",
+      "Anwesenheit und Kontrolle."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Heute zählen Vertrauen und klare Ziele. Anwesenheit und Kontrolle waren das frühere Modell."
+    },
+    {
+     "id": "hoeren_t2_mc_15_q2",
+     "stemDe": "Welches Problem nennt der Vortrag?",
+     "options": [
+      "Die Büros sind zu teuer.",
+      "Neulinge bekommen weniger Wissen der Kollegen mit.",
+      "Erfahrene Mitarbeiter kündigen häufiger.",
+      "Die Produktivität sinkt grundsätzlich."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Als Problem werden Neulinge genannt. Eine generell sinkende Produktivität wird gerade nicht berichtet."
+    },
+    {
+     "id": "hoeren_t2_mc_15_q3",
+     "stemDe": "Was empfehlen die Autoren für Präsenztage?",
+     "options": [
+      "Täglich Anwesenheit für alle.",
+      "Das ganze Team kommt zusammen, ohne Überfrachtung durch Besprechungen.",
+      "Nur Besprechungen an diesen Tagen.",
+      "Präsenz nur für Neulinge."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Empfohlen sind gemeinsame Tage ohne zu viele Besprechungen. Reine Besprechungstage wären das Gegenteil."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_16",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Vortrag: Stress und Gedächtnis",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Kurzfristiger Stress kann die Konzentration steigern, dauerhafter Stress schadet dagegen dem Gedächtnis. Das zeigen Untersuchungen, bei denen Probanden unter Zeitdruck Aufgaben lösen sollten. Wer häufig unter Druck stand, konnte sich später schlechter an Details erinnern. Die Forscher vermuten, dass das Stresshormon Cortisol bestimmte Bereiche des Gehirns beeinträchtigt. Entlastend wirkten bereits kurze Pausen im Freien und regelmäßige Bewegung. Die Autoren betonen aber, dass es große individuelle Unterschiede gibt und die Studien noch keine klaren Empfehlungen für jeden zulassen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_16_q1",
+     "stemDe": "Wie wirkt kurzfristiger Stress?",
+     "options": [
+      "Er verbessert die Erinnerung langfristig.",
+      "Er hat keine Wirkung.",
+      "Er kann die Konzentration steigern.",
+      "Er schadet immer dem Gedächtnis."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Kurzfristiger Stress kann die Konzentration steigern. Dass er immer schadet, gilt nur für dauerhaften Stress."
+    },
+    {
+     "id": "hoeren_t2_mc_16_q2",
+     "stemDe": "Was vermuten die Forscher?",
+     "options": [
+      "Cortisol beeinträchtigt bestimmte Bereiche des Gehirns.",
+      "Zeitdruck verbessert die Erinnerung.",
+      "Alle Menschen reagieren gleich.",
+      "Bewegung schadet dem Gedächtnis."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Als Ursache nennen sie das Hormon Cortisol. Gleiche Reaktionen bei allen verneinen die Autoren."
+    },
+    {
+     "id": "hoeren_t2_mc_16_q3",
+     "stemDe": "Was gilt laut den Autoren für Empfehlungen?",
+     "options": [
+      "Sie gelten für jeden gleich.",
+      "Sie sind bereits abgeschlossen.",
+      "Sie betreffen nur Pausen im Freien.",
+      "Sie sind wegen individueller Unterschiede noch nicht für jeden möglich."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Die Autoren betonen individuelle Unterschiede. Allgemeingültige Empfehlungen geben sie noch nicht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_17",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Vortrag: Wohnen in der Stadt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In vielen Großstädten steigen die Mieten schneller als die Einkommen. Dadurch ziehen viele Familien ins Umland, obwohl sie dort längere Wege zur Arbeit in Kauf nehmen müssen. Die Stadtverwaltung plant deshalb, mehr Sozialwohnungen zu bauen und leerstehende Büros umzunutzen. Kritiker bemängeln, dass das Tempo zu langsam sei und private Investoren zu wenig in die Pflicht genommen würden. Ein Experte hält eine Obergrenze für Mieten nur für eine kurzfristige Lösung, weil sie langfristig den Neubau bremsen könne. Er rät stattdessen, Bauland schneller freizugeben und Genehmigungen zu beschleunigen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_17_q1",
+     "stemDe": "Warum ziehen viele Familien ins Umland?",
+     "options": [
+      "Weil Sozialwohnungen fehlen.",
+      "Weil die Mieten schneller steigen als die Einkommen.",
+      "Weil die Wege zur Arbeit kürzer sind.",
+      "Weil es dort mehr Büros gibt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Grund sind steigende Mieten. Kürzere Wege sind laut Text gerade nicht der Fall."
+    },
+    {
+     "id": "hoeren_t2_mc_17_q2",
+     "stemDe": "Was kritisieren die Kritiker?",
+     "options": [
+      "Das Tempo sei zu langsam, private Investoren zu wenig gefordert.",
+      "Es werden zu viele Büros umgenutzt.",
+      "Die Stadt baut zu viele Sozialwohnungen.",
+      "Die Mieten seien zu niedrig."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Kritisiert werden Tempo und fehlende Pflichten für Investoren. Zu viele Sozialwohnungen beklagt niemand."
+    },
+    {
+     "id": "hoeren_t2_mc_17_q3",
+     "stemDe": "Was rät der Experte?",
+     "options": [
+      "Weniger Neubau.",
+      "Eine dauerhafte Mietobergrenze.",
+      "Bauland schneller freigeben und Genehmigungen beschleunigen.",
+      "Mehr Büros bauen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Er will schnelleren Neubau. Die Obergrenze hält er nur für kurzfristig sinnvoll."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_19",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Hinweis der Ausländerbehörde",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Tag, hier ist die Ausländerbehörde. Bitte beachten Sie, dass Verlängerungen von Aufenthaltstiteln nur noch mit Termin bearbeitet werden. Termine können ausschließlich online gebucht werden, eine telefonische Vergabe ist nicht möglich. Bitte bringen Sie einen gültigen Pass, ein aktuelles biometrisches Foto und den Nachweis einer Krankenversicherung mit. Wenn Ihr Titel in weniger als sechs Wochen abläuft, können Sie einen früheren Termin über das Kontaktformular anfragen. Anträge, die ohne Termin eingereicht werden, werden nicht angenommen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_19_q1",
+     "stemDe": "Termine werden nur noch online vergeben.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Eine telefonische Vergabe ist ausgeschlossen. Nur die Online-Buchung gilt."
+    },
+    {
+     "id": "hoeren_t1_rf_19_q2",
+     "stemDe": "Man braucht einen Nachweis über die Krankenversicherung.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Der Nachweis gehört zu den mitzubringenden Unterlagen, ebenso Pass und Foto."
+    },
+    {
+     "id": "hoeren_t1_rf_19_q3",
+     "stemDe": "Bei baldigem Ablauf des Titels gibt es keine Möglichkeit für einen früheren Termin.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Bei Ablauf in unter sechs Wochen kann ein früherer Termin über das Kontaktformular angefragt werden."
+    },
+    {
+     "id": "hoeren_t1_rf_19_q4",
+     "stemDe": "Anträge ohne Termin werden angenommen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Solche Anträge werden ausdrücklich nicht angenommen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_20",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Bericht über einen Stadtgarten",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "In unserer Stadt ist auf einer Brachfläche ein Gemeinschaftsgarten entstanden. Rund vierzig Familien bewirtschaften dort kleine Beete und teilen sich Werkzeuge und Kompost. Die Fläche gehört der Stadt, die sie für fünf Jahre kostenlos zur Verfügung stellt. Am Wochenende findet ein offenes Gartenfest statt, bei dem Besucher Gemüse probieren und Setzlinge tauschen können. Die Initiatoren wünschen sich, dass der Garten dauerhaft erhalten bleibt, wissen aber, dass die Stadt die Fläche nach fünf Jahren möglicherweise für Wohnungen nutzen will.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_20_q1",
+     "stemDe": "Die Fläche gehört der Stadt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Stadt stellt sie zur Verfügung. Ein privater Eigentümer wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_20_q2",
+     "stemDe": "Die Familien zahlen eine hohe Pacht.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Nutzung ist für fünf Jahre kostenlos, eine Pacht wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_20_q3",
+     "stemDe": "Beim Gartenfest kann man Setzlinge tauschen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das Tauschen von Setzlingen ist ausdrücklich genannt, ebenso das Probieren von Gemüse."
+    },
+    {
+     "id": "hoeren_t1_rf_20_q4",
+     "stemDe": "Der Garten ist auf Dauer gesichert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Nach fünf Jahren könnte die Stadt die Fläche für Wohnungen nutzen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_21",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Nachrichtenmeldung zur Wahl",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Bei der Kommunalwahl am Sonntag lag die Wahlbeteiligung bei sechsundfünfzig Prozent und damit leicht über dem Wert der letzten Wahl. Stärkste Kraft wurde erneut die Wählervereinigung, die jedoch Stimmen verlor. Zwei kleinere Parteien zogen erstmals in den Gemeinderat ein. Die Bürgermeisterin kündigte an, nun Gespräche über eine Koalition zu führen, wobei sie sich nicht auf bestimmte Partner festlegte. Eine Entscheidung soll in zwei Wochen fallen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_21_q1",
+     "stemDe": "Die Wahlbeteiligung war höher als bei der letzten Wahl.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie lag leicht über dem früheren Wert. Ein deutlicher Anstieg wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_21_q2",
+     "stemDe": "Die Wählervereinigung hat Stimmen gewonnen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie wurde zwar stärkste Kraft, verlor aber Stimmen."
+    },
+    {
+     "id": "hoeren_t1_rf_21_q3",
+     "stemDe": "Zwei kleine Parteien sind neu im Gemeinderat.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Zwei kleinere Parteien zogen erstmals ein. Größere Parteien werden nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_21_q4",
+     "stemDe": "Die Bürgermeisterin hat sich auf einen Koalitionspartner festgelegt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie legte sich ausdrücklich nicht auf bestimmte Partner fest."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_22",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Pressemitteilung eines Herstellers",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Der Fahrradhersteller Rollwerk hat im vergangenen Jahr seinen Umsatz um zwölf Prozent gesteigert. Besonders gefragt waren Lastenräder, deren Absatz sich verdoppelt hat. Der Gewinn blieb dennoch nahezu unverändert, da die Preise für Rohstoffe und Transport gestiegen sind. Das Unternehmen will deshalb die Produktion im nächsten Jahr teilweise nach Osteuropa verlagern, um Kosten zu sparen. Der Betriebsrat kündigte an, die Pläne genau zu prüfen und über Beschäftigungsgarantien zu verhandeln.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_22_q1",
+     "stemDe": "Der Umsatz stieg um zwölf Prozent.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Genannt werden zwölf Prozent, nicht mehr."
+    },
+    {
+     "id": "hoeren_t1_rf_22_q2",
+     "stemDe": "Der Absatz von Lastenrädern halbierte sich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Er hat sich verdoppelt, nicht halbiert."
+    },
+    {
+     "id": "hoeren_t1_rf_22_q3",
+     "stemDe": "Der Gewinn blieb nahezu unverändert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Gestiegene Kosten für Rohstoffe und Transport zehrten den Umsatzzuwachs auf."
+    },
+    {
+     "id": "hoeren_t1_rf_22_q4",
+     "stemDe": "Der Betriebsrat stimmt den Plänen bereits zu.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Der Betriebsrat will die Pläne erst prüfen und über Garantien verhandeln."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_18",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Vortrag: Wasserstoff im Verkehr",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Wasserstoff gilt als Hoffnungsträger für Lastwagen und Schiffe, bei denen Batterien zu schwer wären. Ein Problem ist jedoch die Herstellung: Nur wenn der Strom für die Elektrolyse aus erneuerbaren Quellen stammt, ist Wasserstoff wirklich klimafreundlich. Derzeit wird der größte Teil noch aus Erdgas gewonnen. Außerdem geht bei der Umwandlung viel Energie verloren, weshalb Wasserstoff für Pkw als wenig sinnvoll gilt. Ein Experte erwartet, dass sich die Technik zunächst im Schwerlastverkehr durchsetzt, während im Pkw-Bereich die Batterie dominiert. Entscheidend sei der Ausbau der Tankstellen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_18_q1",
+     "stemDe": "Wofür gilt Wasserstoff als besonders geeignet?",
+     "options": [
+      "Für Lastwagen und Schiffe.",
+      "Für Fahrräder.",
+      "Für Flugzeuge.",
+      "Für Pkw."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Vortrag nennt Lastwagen und Schiffe. Für Pkw gilt Wasserstoff laut Text als wenig sinnvoll."
+    },
+    {
+     "id": "hoeren_t2_mc_18_q2",
+     "stemDe": "Wann ist Wasserstoff klimafreundlich?",
+     "options": [
+      "Wenn er billig ist.",
+      "Wenn der Strom aus erneuerbaren Quellen kommt.",
+      "Wenn er aus Erdgas gewonnen wird.",
+      "Wenn er in Pkw verwendet wird."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Entscheidend ist der Strom für die Elektrolyse. Wasserstoff aus Erdgas ist derzeit üblich, aber nicht klimafreundlich."
+    },
+    {
+     "id": "hoeren_t2_mc_18_q3",
+     "stemDe": "Was erwartet der Experte?",
+     "options": [
+      "Wasserstoff ersetzt die Batterie im Pkw.",
+      "Zuerst setzt sich die Technik im Schwerlastverkehr durch.",
+      "Die Technik verschwindet.",
+      "Tankstellen sind unwichtig."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Er sieht den Schwerlastverkehr vorn. Im Pkw-Bereich dominiert seiner Ansicht nach die Batterie."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_19",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Gespräch: Wissenschaft verständlich machen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Immer mehr Forschende berichten in sozialen Netzwerken über ihre Arbeit. Eine Chemikerin erzählt, dass sie damit angefangen hat, weil sie sich über falsche Behauptungen zu ihrem Fachgebiet geärgert hatte. Anfangs habe sie zu kompliziert formuliert, inzwischen erkläre sie ihre Themen mit Alltagsbeispielen. Ihre Fachkollegen reagierten zunächst skeptisch, weil Öffentlichkeitsarbeit bei Berufungen kaum zählt. Mittlerweile sehe das Institut den Nutzen, da Studierende häufig über ihre Beiträge auf den Studiengang aufmerksam werden. Allerdings kostet das Ganze viel Zeit, und Kritik in den Kommentaren kann belastend sein.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_19_q1",
+     "stemDe": "Warum hat die Chemikerin angefangen?",
+     "options": [
+      "Sie suchte neue Studierende.",
+      "Ihr Institut hat es verlangt.",
+      "Sie ärgerte sich über falsche Behauptungen.",
+      "Sie wollte berühmt werden."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Ausgangspunkt war der Ärger über falsche Behauptungen. Die Studierenden werden erst später als Nutzen genannt."
+    },
+    {
+     "id": "hoeren_t2_mc_19_q2",
+     "stemDe": "Wie reagierten die Kollegen zunächst?",
+     "options": [
+      "Sie waren skeptisch.",
+      "Sie machten sofort mit.",
+      "Sie ignorierten sie völlig.",
+      "Sie belohnten sie."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Kollegen waren zunächst skeptisch. Sofortige Begeisterung wird nicht berichtet."
+    },
+    {
+     "id": "hoeren_t2_mc_19_q3",
+     "stemDe": "Was ist ein Nachteil?",
+     "options": [
+      "Es kostet viel Geld.",
+      "Es bringt keine Studierenden.",
+      "Es verbietet die Forschung.",
+      "Es kostet viel Zeit, und Kritik kann belasten."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Genannt werden Zeitaufwand und belastende Kritik. Geld wird nicht erwähnt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_23",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Ansage zu einer Wartung",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Nutzerinnen und Nutzer, unser Online-Portal ist am Samstag zwischen zwei und sechs Uhr wegen Wartungsarbeiten nicht erreichbar. Bereits begonnene Vorgänge werden nicht gespeichert, bitte schließen Sie diese vorher ab. Dokumente, die Sie hochgeladen haben, bleiben erhalten. Falls Sie in dieser Zeit eine Frist einhalten müssen, können Sie Ihre Unterlagen per E-Mail an den Kundenservice senden. Dieser ist am Samstag ab acht Uhr erreichbar. Wir bitten um Verständnis.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_23_q1",
+     "stemDe": "Das Portal ist am Samstag nachts mehrere Stunden nicht erreichbar.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Wartung dauert von zwei bis sechs Uhr. Ein ganzer Tag Ausfall wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_23_q2",
+     "stemDe": "Begonnene Vorgänge werden automatisch gespeichert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie werden nicht gespeichert und sollten vorher abgeschlossen werden."
+    },
+    {
+     "id": "hoeren_t1_rf_23_q3",
+     "stemDe": "Hochgeladene Dokumente gehen verloren.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Hochgeladene Dokumente bleiben erhalten, nur offene Vorgänge gehen verloren."
+    },
+    {
+     "id": "hoeren_t1_rf_23_q4",
+     "stemDe": "Unterlagen können in dringenden Fällen per E-Mail gesendet werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Bei Fristen kann man den Kundenservice per E-Mail erreichen. Eine telefonische Abgabe wird nicht genannt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_24",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Bericht über ein Festival",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Das Filmfestival in der Altstadt beginnt am Donnerstag und dauert vier Tage. Gezeigt werden mehr als sechzig Filme aus fünfzehn Ländern, darunter viele Dokumentarfilme. Karten für einzelne Vorstellungen sind online und an der Abendkasse erhältlich, ein Festivalpass kostet vierzig Euro. Für Schülergruppen gibt es am Freitagvormittag ein kostenloses Programm. Die Veranstalter bitten Besucher, wegen der engen Gassen mit Bahn oder Fahrrad anzureisen. Parkplätze in der Altstadt sind nicht vorhanden.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_24_q1",
+     "stemDe": "Das Festival dauert vier Tage.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Es beginnt am Donnerstag und dauert vier Tage. Eine Woche wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_24_q2",
+     "stemDe": "Karten gibt es nur online.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Karten gibt es auch an der Abendkasse, nicht nur online."
+    },
+    {
+     "id": "hoeren_t1_rf_24_q3",
+     "stemDe": "Für Schülergruppen gibt es ein kostenloses Programm.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Am Freitagvormittag läuft ein Gratisprogramm. Ein Festivalpass für Schüler wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_24_q4",
+     "stemDe": "In der Altstadt gibt es genug Parkplätze.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Parkplätze sind nicht vorhanden, deshalb wird Bahn oder Fahrrad empfohlen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_20",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Vortrag: Rechte bei Flugverspätung",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Fluggäste haben bei großen Verspätungen oder Ausfällen unter bestimmten Bedingungen Anspruch auf eine Entschädigung. Voraussetzung ist, dass die Verspätung am Ziel mindestens drei Stunden beträgt und nicht auf außergewöhnliche Umstände wie Unwetter zurückgeht. Die Höhe hängt von der Entfernung ab und liegt zwischen zweihundertfünfzig und sechshundert Euro. Viele Reisende verzichten jedoch auf ihre Ansprüche, weil sie das Verfahren für kompliziert halten. Verbraucherzentralen raten, die Fluggesellschaft schriftlich aufzufordern und eine Frist zu setzen. Wer keine Antwort erhält, kann sich an eine Schlichtungsstelle wenden, was kostenlos ist.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_20_q1",
+     "stemDe": "Ab wann besteht in der Regel Anspruch auf Entschädigung?",
+     "options": [
+      "Bei drei Stunden Verspätung am Ziel.",
+      "Bei jedem Flug.",
+      "Nur bei Unwetter.",
+      "Bei einer Stunde Verspätung."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Maßgeblich sind drei Stunden am Ziel. Bei Unwetter besteht gerade kein Anspruch."
+    },
+    {
+     "id": "hoeren_t2_mc_20_q2",
+     "stemDe": "Wovon hängt die Höhe ab?",
+     "options": [
+      "Von der Anzahl der Gepäckstücke.",
+      "Von der Entfernung.",
+      "Vom Ticketpreis.",
+      "Von der Fluggesellschaft."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Höhe richtet sich nach der Entfernung. Der Ticketpreis wird nicht als Maßstab genannt."
+    },
+    {
+     "id": "hoeren_t2_mc_20_q3",
+     "stemDe": "Was raten die Verbraucherzentralen?",
+     "options": [
+      "Auf Ansprüche zu verzichten.",
+      "Die Fluggesellschaft schriftlich mit Frist aufzufordern.",
+      "Sofort zu klagen.",
+      "Eine Versicherung abzuschließen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie raten zur schriftlichen Aufforderung. Eine sofortige Klage empfehlen sie nicht, zuerst kommt die Schlichtung."
+    }
+   ]
   }
  ]
 }
