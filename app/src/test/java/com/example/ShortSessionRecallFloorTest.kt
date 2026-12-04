@@ -13,9 +13,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Short-session recall floor (3 Dec 2026, Instinct; SHSVL candidate spec,
- * model-only, weak-to-medium evidence): sessions under 15 minutes rank scheduled
- * cards by recall probability and defer cards below the floor to the end.
+ * Short-session recall floor (3 Dec 2026, Instinct; SHSVL release spec v1
+ * item 3, model-only, weak-to-medium evidence): sessions under 25 minutes rank
+ * scheduled cards by recall probability and defer cards below the floor to the end.
  * The floor is a parameter and defaults OFF until the SHSVL sweep lands.
  */
 class ShortSessionRecallFloorTest {
@@ -110,14 +110,14 @@ class ShortSessionRecallFloorTest {
     }
 
     @Test
-    fun boundaryTwentyMinutesKeepsLegacyOrder() {
-        // Exactly 20 minutes is NOT a short session (sweep threshold).
+    fun boundaryTwentyFiveMinutesKeepsLegacyOrder() {
+        // Exactly 25 minutes is NOT a short session (sweep threshold).
         val ids = order(minutes = SHORT_SESSION_MINUTES, floor = 0.6f)
         assertEquals("new", ids.last())
     }
 
     @Test
-    fun nineteenMinutesActivatesShortSessionOrdering() {
+    fun twentyFourMinutesActivatesShortSessionOrdering() {
         val ids = order(minutes = SHORT_SESSION_MINUTES - 1, floor = 0.6f)
         assertEquals("high", ids.first())
         assertEquals("low", ids.last())

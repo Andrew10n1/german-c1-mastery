@@ -7,8 +7,8 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
 import kotlin.math.roundToInt
 
-/** Sessions shorter than this (minutes) use short-session ordering when a floor is set. 20 per the SHSVL floor sweep (4 Dec 2026). */
-const val SHORT_SESSION_MINUTES = 20
+/** Sessions shorter than this (minutes) use short-session ordering when a floor is set. 25 per the SHSVL floor sweep (4 Dec 2026, release spec v1 item 3; 28 also tested safe; model-only). */
+const val SHORT_SESSION_MINUTES = 25
 
 data class SrsCardProjection(
     val orderedSrs: List<PrioritizedSrsCard>,
