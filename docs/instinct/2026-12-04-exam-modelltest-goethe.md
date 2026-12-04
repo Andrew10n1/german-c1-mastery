@@ -1,0 +1,1 @@
+- 13:35: shots/s4-renders merged with feat/exam-modelltest-goethe; GoetheMockShotTest added to the s4-renders shard for render proof.
