@@ -1360,9 +1360,9 @@
       "id": "w_x_01",
       "goethePart": "Schreiben T1",
       "topic": "Lärmschutz an der Bahnstrecke",
-      "promptDe": "Schreiben Sie einen Leserbrief an die Lokalzeitung. Nehmen Sie Stellung zu fehlenden Lärmschutzwänden an der Bahnstrecke in Ihrem Wohnviertel. Begründen Sie Ihre Meinung und gehen Sie auf mögliche Gegenargumente ein. (ca. 230 Wörter)",
+      "promptDe": "Schreiben Sie einen Leserbrief an die Lokalzeitung. Nehmen Sie Stellung zu fehlenden Lärmschutzwänden an der Bahnstrecke in Ihrem Wohnviertel. Begründen Sie Ihre Meinung und gehen Sie auf mögliche Gegenargumente ein. (ca. 180 Wörter)",
       "requiredRegister": "Formell, Nominalstil, Konzessivklammer",
-      "minWords": 230,
+      "minWords": 180,
       "targetCollocations": [
         "Angesichts der nächtlichen Belastung …",
         "zwar … allerdings …",
@@ -1371,7 +1371,7 @@
       "trapCollocations": [
         "Es ist laut"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrte Damen und Herren, angesichts der nächtlichen Güterzüge ist an Schlaf in unserem Viertel kaum zu denken. Zwar sind Lärmschutzwände teuer, allerdings übersteigt der gesundheitliche Schaden langfristig die Kosten. Ich fordere die Stadt auf, beim Bund Mittel zu beantragen und zügig Abhilfe zu schaffen. Mit freundlichen Grüßen",
+      "modelResponse": "Sehr geehrte Damen und Herren,\n\nmit wachsendem Unmut habe ich Ihren Bericht über die Pläne der Bahn gelesen, die Taktfrequenz der Güterzüge auf der Strecke durch unser Wohnviertel zu erhöhen. Angesichts der bereits jetzt bestehenden nächtlichen Belastung ist es unverständlich, dass Lärmschutzwände weiterhin nicht vorgesehen sind.\n\nSeit drei Jahren wohne ich in unmittelbarer Nähe der Gleise. Obwohl ich die Fenster geschlossen halte, werde ich zwischen 22 und 5 Uhr mehrfach geweckt. Studien belegen, dass chronischer Nachtlärm das Risiko für Herz-Kreislauf-Erkrankungen erhöht. Der gesundheitliche Schaden für Hunderte von Anwohnern dürfte langfristig höher ausfallen als die Kosten für entsprechende Schutzmaßnahmen.\n\nZwar wird häufig eingewandt, Lärmschutzwände seien teuer und veränderten das Stadtbild, allerdings gibt es längst Konzepte, die beides berücksichtigen: begrünte Wände, niedrige Schienenstegdämpfer oder Schallschutzfenster auf Kosten des Bundes. Dass andere Kommunen solche Lösungen erfolgreich umgesetzt haben, zeigt, dass Abhilfe machbar ist.\n\nIch fordere die Stadt daher auf, umgehend einen Förderantrag beim Bund zu stellen und die betroffenen Anwohner an der Planung zu beteiligen. Wer den Güterverkehr auf die Schiene verlagern will, muss auch denen Schutz bieten, die neben den Gleisen leben.\n\nMit freundlichen Grüßen\nThomas Brandt",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1381,9 +1381,9 @@
       "id": "w_x_02",
       "goethePart": "Schreiben T2",
       "topic": "Anfrage zur Praktikumsstelle",
-      "promptDe": "Schreiben Sie eine formelle E-Mail an ein Unternehmen. Sie interessieren sich für ein dreimonatiges Praktikum und möchten Details zu Aufgaben, Vergütung und Beginn erfragen. (ca. 150 Wörter)",
+      "promptDe": "Schreiben Sie eine formelle E-Mail an ein Unternehmen. Sie interessieren sich für ein dreimonatiges Praktikum und möchten Details zu Aufgaben, Vergütung und Beginn erfragen. (ca. 130 Wörter)",
       "requiredRegister": "Formell, höfliche Anfrage, Konjunktiv II",
-      "minWords": 150,
+      "minWords": 130,
       "targetCollocations": [
         "Ich wende mich an Sie, da …",
         "Könnten Sie mir mitteilen, …",
@@ -1392,7 +1392,7 @@
       "trapCollocations": [
         "Hallo"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrte Frau Berger, ich wende mich an Sie, da ich mich für ein Praktikum in Ihrer Entwicklungsabteilung interessiere. Könnten Sie mir mitteilen, welche Aufgaben vorgesehen sind und ob das Praktikum vergütet wird? Außerdem wüsste ich gern, ob ein Beginn im April möglich wäre. Mit freundlichen Grüßen",
+      "modelResponse": "Sehr geehrte Frau Berger,\n\nich wende mich an Sie, da ich mich derzeit im vierten Semester meines Maschinenbaustudiums an der Universität Stuttgart befinde und mich sehr für ein dreimonatiges Praktikum in Ihrer Entwicklungsabteilung interessiere.\n\nIm Anschluss an Ihre Stellenausschreibung vom 12. März hätte ich einige Fragen. Könnten Sie mir bitte mitteilen, welche Aufgaben im Rahmen des Praktikums vorgesehen sind und ob eine Mitarbeit an konkreten Projekten möglich wäre? Außerdem wüsste ich gern, ob das Praktikum vergütet wird und welche Unterlagen Sie neben Lebenslauf und Zeugnissen benötigen.\n\nEin Beginn zum 1. April wäre für mich ideal. Sollte ein späterer Start erforderlich sein, bin ich bis zum Sommer flexibel.\n\nÜber eine kurze Rückmeldung per E-Mail oder Telefon würde ich mich sehr freuen. Gern stelle ich mich auch persönlich oder per Videogespräch vor.\n\nMit freundlichen Grüßen\nAndreas Weiß",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1402,9 +1402,9 @@
       "id": "w_x_03",
       "goethePart": "Schreiben T2",
       "topic": "Beschwerde über defekte Küchengeräte",
-      "promptDe": "Sie haben vor zwei Wochen eine Küche bestellt. Geliefert wurde ein defekter Backofen. Schreiben Sie eine Beschwerde und fordern Sie eine Lösung. (ca. 180 Wörter)",
+      "promptDe": "Sie haben vor zwei Wochen eine Küche bestellt. Geliefert wurde ein defekter Backofen. Schreiben Sie eine Beschwerde und fordern Sie eine Lösung. (ca. 150 Wörter)",
       "requiredRegister": "Formell, sachlich, Fristsetzung",
-      "minWords": 180,
+      "minWords": 150,
       "targetCollocations": [
         "Hiermit beanstande ich …",
         "Ich setze Ihnen eine Frist bis …",
@@ -1413,7 +1413,7 @@
       "trapCollocations": [
         "Das ist unmöglich"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrte Damen und Herren, hiermit beanstande ich den am 3. März gelieferten Backofen, der trotz Anschluss nicht heizt. Zwar wurde der Techniker bereits informiert, allerdings kam bisher keine Rückmeldung. Ich setze Ihnen eine Frist bis zum 20. März und erwarte Ersatz oder Reparatur. Mit freundlichen Grüßen",
+      "modelResponse": "Sehr geehrte Damen und Herren,\n\nhiermit beanstande ich den am 3. März gelieferten Backofen (Bestellnummer 48213), der trotz fachgerechten Anschlusses nicht heizt. Ich habe das Gerät am selben Tag gemeldet und erhielt die Zusage, dass sich ein Techniker innerhalb von drei Werktagen melden werde. Bis heute ist dies nicht geschehen.\n\nZwar kann ich nachvollziehen, dass bei Lieferengpässen auch Reparaturtermine länger dauern, allerdings ist mir dieser Zustand nach zwei Wochen nicht mehr zuzumuten. Die Küche, für die ich 6.400 Euro bezahlt habe, ist ohne funktionierenden Backofen nur eingeschränkt nutzbar.\n\nIch setze Ihnen daher eine Frist bis zum 20. März. Bis dahin erwarte ich, dass Sie entweder ein mangelfreies Ersatzgerät liefern oder den Backofen reparieren. Sollte dies nicht geschehen, behalte ich mir vor, vom Vertrag zurückzutreten und die Kosten für den Backofen zurückzufordern. Fotos des Defekts und die Rechnung füge ich bei.\n\nIch bitte um eine schriftliche Bestätigung des Eingangs dieses Schreibens.\n\nMit freundlichen Grüßen\nMaria Lehmann",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1423,9 +1423,9 @@
       "id": "w_x_04",
       "goethePart": "Schreiben T1",
       "topic": "Kostenloser Nahverkehr",
-      "promptDe": "Schreiben Sie einen Kommentar für eine Zeitung zum Thema ‚Kostenloser öffentlicher Nahverkehr in Großstädten‘. Beziehen Sie klar Stellung. (ca. 230 Wörter)",
+      "promptDe": "Schreiben Sie einen Kommentar für eine Zeitung zum Thema ‚Kostenloser öffentlicher Nahverkehr in Großstädten‘. Beziehen Sie klar Stellung. (ca. 190 Wörter)",
       "requiredRegister": "Meinungsstark, rhetorische Frage, Konzession",
-      "minWords": 230,
+      "minWords": 190,
       "targetCollocations": [
         "Man muss sich fragen, …",
         "Das Argument, … greift zu kurz",
@@ -1434,7 +1434,7 @@
       "trapCollocations": [
         "Ich finde"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Kostenloser Nahverkehr klingt verlockend, doch wer bezahlt ihn? Das Argument, mehr Fahrgäste bedeuteten weniger Autos, greift zu kurz, solange Takt und Netz nicht stimmen. Zwar entlastet ein Nulltarif Geringverdiener, allerdings fehlen dann Mittel für den Ausbau. Unter dem Strich wäre ein günstiges, verlässliches Angebot die klügere Investition.",
+      "modelResponse": "Kostenloser Nahverkehr klingt nach einer Lösung, die allen nützt. Doch wer bezahlt sie? Man muss sich fragen, ob ein Nulltarif tatsächlich das ist, was Fahrgäste sich wünschen, oder ob nicht vielmehr verlässliche Verbindungen im Vordergrund stehen.\n\nDas Argument, ein kostenloses Ticket bringe Autofahrer in Busse und Bahnen, greift zu kurz. Wer heute das Auto nutzt, tut das selten wegen des Fahrpreises, sondern weil der Bus nur alle halbe Stunde fährt oder der Anschluss fehlt. Solange Takt, Netz und Pünktlichkeit nicht stimmen, bleibt der Umstieg unattraktiv, egal was die Fahrkarte kostet.\n\nZwar entlastet ein Nulltarif Menschen mit geringem Einkommen, allerdings gibt es dafür bereits Sozialtickets, die gezielter wirken. Ein Nulltarif würde dagegen auch jene entlasten, die ohnehin gut zurechtkommen. Gleichzeitig fehlten den Verkehrsbetrieben jährlich Milliarden, die für Fahrzeuge, Personal und Ausbau gebraucht werden.\n\nDie Erfahrungen aus anderen Städten, in denen Fahrscheine abgeschafft wurden, sind gemischt: Die Fahrgastzahlen stiegen, doch ein Teil der Zuwächse ging auf Fußgänger und Radfahrer zurück, nicht auf Autofahrer.\n\nUnter dem Strich wäre ein günstiges, verlässliches Angebot die klügere Investition. Wer die Verkehrswende will, sollte zuerst in Takt, Netz und Komfort investieren und erst dann über den Preis reden.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1444,9 +1444,9 @@
       "id": "w_x_05",
       "goethePart": "Schreiben T1",
       "topic": "Weiterbildung im Beruf",
-      "promptDe": "Sie schreiben einen Gastbeitrag für eine Fachzeitschrift zum Thema ‚Lebenslanges Lernen als Pflicht des Arbeitgebers‘. (ca. 250 Wörter)",
+      "promptDe": "Sie schreiben einen Gastbeitrag für eine Fachzeitschrift zum Thema ‚Lebenslanges Lernen als Pflicht des Arbeitgebers‘. (ca. 190 Wörter)",
       "requiredRegister": "Formell, Gliederung, Beispiele",
-      "minWords": 250,
+      "minWords": 190,
       "targetCollocations": [
         "Im Zuge des Wandels …",
         "nicht zuletzt …",
@@ -1455,7 +1455,7 @@
       "trapCollocations": [
         "Alle wissen"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Im Zuge der Digitalisierung veralten Kenntnisse schneller denn je. Arbeitgeber stehen daher in der Verantwortung, Weiterbildung zu ermöglichen. Zwar liegt es auch an den Beschäftigten, sich zu engagieren, allerdings fehlt vielen Zeit und Budget. Nicht zuletzt profitieren Unternehmen selbst von qualifizierten Teams.",
+      "modelResponse": "Im Zuge der Digitalisierung und des demografischen Wandels veralten berufliche Kenntnisse schneller denn je. Wer heute einen Abschluss erwirbt, kann nicht davon ausgehen, dass dieses Wissen bis zur Rente trägt. Lebenslanges Lernen ist deshalb keine Kür mehr, sondern Voraussetzung für die Beschäftigungsfähigkeit.\n\nDaraus folgt eine Frage der Verantwortung: Wer soll Weiterbildung bezahlen und organisieren? Aus meiner Sicht stehen Arbeitgeber hier an erster Stelle in der Pflicht. Sie profitieren unmittelbar von qualifizierten Teams, sinkender Fluktuation und höherer Innovationskraft. Studien zeigen, dass Unternehmen mit systematischer Personalentwicklung seltener Fachkräfte verlieren.\n\nZwar liegt es auch an den Beschäftigten, sich zu engagieren und Lernangebote anzunehmen, allerdings fehlt vielen schlicht die Zeit. Wer in Vollzeit arbeitet und Familie hat, kann Kurse kaum in den Feierabend schieben. Deshalb braucht es feste Lernzeiten während der Arbeit, transparente Budgets und individuelle Bildungspläne.\n\nKritiker wenden ein, kleine Betriebe seien damit überfordert. Dieses Argument ist ernst zu nehmen. Es spricht jedoch eher für staatliche Förderung und Verbundlösungen, etwa regionale Bildungsnetzwerke, als gegen die Verantwortung der Arbeitgeber.\n\nNicht zuletzt profitieren auch Gesellschaft und Sozialsysteme, wenn Beschäftigte länger im Beruf bleiben können. Lebenslanges Lernen muss daher als gemeinsame Aufgabe verstanden werden, die Arbeitgeber aktiv gestalten sollten.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1465,9 +1465,9 @@
       "id": "w_x_06",
       "goethePart": "Schreiben T1",
       "topic": "Einheitliche Handynutzung an Schulen",
-      "promptDe": "Verfassen Sie eine Stellungnahme für den Elternbeirat zur geplanten Handyregel. (ca. 220 Wörter)",
+      "promptDe": "Verfassen Sie eine Stellungnahme für den Elternbeirat zur geplanten Handyregel. (ca. 190 Wörter)",
       "requiredRegister": "Sachlich, Konjunktiv I, Konzession",
-      "minWords": 220,
+      "minWords": 190,
       "targetCollocations": [
         "Dem Vorschlag lässt sich entnehmen, …",
         "Die Schulleitung betont, …",
@@ -1476,7 +1476,7 @@
       "trapCollocations": [
         "Man sollte"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Dem Vorschlag der Schulleitung lässt sich entnehmen, dass Handys im Unterricht künftig verboten sein sollen. Aus Sicht der Eltern ist das nachvollziehbar. Zwar betont die Schulleitung, Notfälle seien weiterhin möglich, allerdings fehlt eine klare Regelung für die Pausen. Wir empfehlen daher eine abgestufte Lösung.",
+      "modelResponse": "Stellungnahme des Elternbeirats zur geplanten Handyregel\n\nDem Entwurf der Schulleitung lässt sich entnehmen, dass die private Nutzung von Mobiltelefonen auf dem gesamten Schulgelände künftig untersagt sein soll. Aus Sicht der Eltern ist das Anliegen, die Konzentration im Unterricht zu stärken, grundsätzlich nachvollziehbar.\n\nDie Schulleitung betont, dass Geräte in Notfällen weiterhin im Sekretariat abgegeben oder dort genutzt werden könnten. Zwar halten wir diese Lösung für praktikabel, allerdings bleibt offen, wie Eltern ihre Kinder erreichen, wenn sich Unterrichtszeiten kurzfristig ändern oder Kinder nach Unfällen abgeholt werden müssen. Hier fehlt eine klare, verbindliche Regelung.\n\nDarüber hinaus sehen wir die Gefahr, dass ein generelles Verbot den Umgang mit digitalen Medien nicht fördert, sondern lediglich aus dem Schulalltag verdrängt. Medienkompetenz lässt sich nicht verbieten, sie muss vermittelt werden. Einige Fächer nutzen Tablets und Handys zudem sinnvoll im Unterricht, etwa für Recherchen oder Sprachübungen.\n\nWir empfehlen daher eine abgestufte Lösung: Während des Unterrichts bleiben Handys ausgeschaltet in der Tasche, außer die Lehrkraft erlaubt ausdrücklich die Nutzung. In den Pausen ist die Nutzung in ausgewiesenen Bereichen erlaubt. Ergänzend sollte ein Medienkompetenzprojekt in den Klassen 5 bis 7 eingeführt werden.\n\nWir bitten die Schulleitung, diesen Vorschlag in der nächsten Schulkonferenz zu beraten.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1486,9 +1486,9 @@
       "id": "w_x_07",
       "goethePart": "Schreiben T1",
       "topic": "Ausbau erneuerbarer Energien",
-      "promptDe": "Verfassen Sie ein Positionspapier für einen Verband zum Thema ‚Beschleunigter Ausbau von Windkraft‘. (ca. 250 Wörter)",
+      "promptDe": "Verfassen Sie ein Positionspapier für einen Verband zum Thema ‚Beschleunigter Ausbau von Windkraft‘. (ca. 180 Wörter)",
       "requiredRegister": "Formell, Nominalstil, Forderungen",
-      "minWords": 250,
+      "minWords": 180,
       "targetCollocations": [
         "Der Verband fordert …",
         "angesichts der Klimaziele …",
@@ -1497,7 +1497,7 @@
       "trapCollocations": [
         "Windkraft ist toll"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Angesichts der Klimaziele fordert der Verband eine Verkürzung der Genehmigungsverfahren für Windkraftanlagen. Zwar bestehen berechtigte Anliegen des Naturschutzes, allerdings dürfen sie den Ausbau nicht blockieren. Die Beteiligung der Anwohner an den Erträgen erhöht die Akzeptanz.",
+      "modelResponse": "Positionspapier: Beschleunigter Ausbau der Windkraft\n\nAngesichts der verbindlichen Klimaziele und der steigenden Strompreise fordert der Verband einen deutlich schnelleren Ausbau der Windkraft an Land. Derzeit dauern Genehmigungsverfahren im Schnitt mehr als vier Jahre. Diese Dauer ist mit den politisch gesetzten Zielen nicht vereinbar.\n\nDer Verband fordert daher erstens eine Verkürzung und Digitalisierung der Genehmigungsverfahren mit festen Bearbeitungsfristen. Zweitens sollen ausreichend Flächen ausgewiesen werden, die nicht durch Einzelfallklagen blockiert werden können. Drittens ist das Personal der Genehmigungsbehörden aufzustocken.\n\nZwar bestehen berechtigte Anliegen des Natur- und Artenschutzes sowie der Anwohner, allerdings dürfen sie nicht zu einer faktischen Blockade führen. Der Verband schlägt vor, Artenschutzprüfungen zu standardisieren und Ausgleichsmaßnahmen zentral zu organisieren. Dadurch werden Verfahren verlässlicher, ohne dass der Schutzstandard sinkt.\n\nDie Akzeptanz vor Ort lässt sich nach den Erfahrungen mehrerer Länder steigern, wenn Anwohner und Kommunen finanziell an den Erträgen beteiligt werden. Der Verband empfiehlt eine verpflichtende Bürgerbeteiligung bei neuen Windparks sowie eine jährliche Gewinnbeteiligung der Standortgemeinden.\n\nZusammenfassend ist festzuhalten: Ein beschleunigter Ausbau ist notwendig, wirtschaftlich sinnvoll und bei guter Beteiligung auch gesellschaftlich tragfähig. Der Verband bittet die Politik, die genannten Forderungen bis Jahresende umzusetzen.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1518,7 +1518,7 @@
       "trapCollocations": [
         "Die Grafik zeigt viel"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Der Grafik ist zu entnehmen, dass die Homeoffice-Quote von 13 Prozent im Jahr 2019 auf 25 Prozent im Jahr 2020 stieg. Bemerkenswert ist, dass sie danach nur leicht auf 23 Prozent sank. Daraus lässt sich schließen, dass sich Homeoffice dauerhaft etabliert hat.",
+      "modelResponse": "Der Grafik ist zu entnehmen, wie sich der Anteil der Beschäftigten in Deutschland, die zumindest teilweise von zu Hause arbeiten, zwischen 2019 und 2024 entwickelt hat.\n\nIm Jahr 2019 lag die Homeoffice-Quote bei 13 Prozent. Mit Beginn der Corona-Pandemie stieg sie bis 2020 sprunghaft auf 25 Prozent und hatte sich damit fast verdoppelt. Bemerkenswert ist, dass sie danach nicht wieder auf das Ausgangsniveau zurückfiel: 2022 betrug sie 24 Prozent, 2024 noch 23 Prozent. Der Rückgang nach dem Höchststand fällt also mit zwei Prozentpunkten vergleichsweise gering aus.\n\nIm Vergleich zur Zeit vor der Pandemie arbeiten heute fast doppelt so viele Menschen im Homeoffice. Als Ursache lässt sich vermuten, dass Unternehmen in die technische Ausstattung investiert und Erfahrungen mit hybriden Modellen gesammelt haben. Außerdem schätzen viele Beschäftigte die Zeitersparnis durch den entfallenden Arbeitsweg.\n\nDaraus lässt sich schließen, dass sich Homeoffice dauerhaft als Arbeitsform etabliert hat. Zu erwarten ist, dass die Quote in den kommenden Jahren auf diesem Niveau bleibt, sofern sich die Rahmenbedingungen nicht ändern.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1539,7 +1539,7 @@
       "trapCollocations": [
         "Quatsch"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Du schreibst, dass Einwegbecher praktischer seien. Dem kann ich nur bedingt zustimmen, denn Pfandsysteme funktionieren in vielen Städten problemlos. Zwar ist der erste Becher mühsamer, allerdings gewöhnt man sich schnell daran. Mein Vorschlag wäre ein Rabatt für mitgebrachte Becher.",
+      "modelResponse": "Du schreibst, dass Einwegbecher praktischer seien, weil man sich nicht um Abwasch und Rückgabe kümmern müsse. Dem kann ich nur bedingt zustimmen.\n\nZwar ist es richtig, dass man beim ersten Mal ein wenig mehr Aufwand hat, allerdings gewöhnt man sich erstaunlich schnell daran. In meiner Stadt gibt es seit einem Jahr ein Pfandsystem, bei dem man den Becher in jedem teilnehmenden Café zurückgeben kann. Ich zahle einen Euro Pfand, bekomme ihn bei der Rückgabe zurück und muss nichts spülen. Das ist sogar bequemer als mein Einwegbecher früher, der nach zehn Minuten durchweichte.\n\nDie Zahlen sprechen außerdem eine klare Sprache: Allein in Deutschland werden stündlich Hunderttausende Einwegbecher verbraucht. Selbst wenn jeder einzelne Becher klein wirkt, summiert sich der Abfall zu einem enormen Berg, der kaum recycelt wird.\n\nMein Vorschlag wäre, dass Cafés einen Rabatt für mitgebrachte Becher geben und Einwegbecher zusätzlich kosten. Dann entscheidet nicht die Bequemlichkeit, sondern der Preis, und das würde viele zum Umdenken bewegen. Was meint ihr dazu?",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1549,9 +1549,9 @@
       "id": "w_x_10",
       "goethePart": "Schreiben T1",
       "topic": "Gleiche Bezahlung von Frauen und Männern",
-      "promptDe": "Verfassen Sie eine Erörterung zum Thema ‚Entgelttransparenz als Mittel gegen die Lohnlücke‘. Wägen Sie Pro und Contra ab. (ca. 280 Wörter)",
+      "promptDe": "Verfassen Sie eine Erörterung zum Thema ‚Entgelttransparenz als Mittel gegen die Lohnlücke‘. Wägen Sie Pro und Contra ab. (ca. 180 Wörter)",
       "requiredRegister": "Formell, Gegenüberstellung, Fazit",
-      "minWords": 280,
+      "minWords": 180,
       "targetCollocations": [
         "einerseits … andererseits …",
         "Dafür spricht, dass …",
@@ -1560,7 +1560,7 @@
       "trapCollocations": [
         "Frauen verdienen weniger"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Die Lohnlücke zwischen Frauen und Männern beschäftigt Politik und Gesellschaft. Einerseits macht Entgelttransparenz Unterschiede sichtbar. Andererseits fürchten Betriebe Mehraufwand und Unfrieden. Dafür spricht, dass Betroffene Ansprüche besser begründen können. Abschließend lässt sich festhalten, dass Transparenz ein sinnvoller, aber nicht alleiniger Schritt ist.",
+      "modelResponse": "Die Lohnlücke zwischen Frauen und Männern beschäftigt Politik und Gesellschaft seit Jahren. In Deutschland verdienen Frauen im Durchschnitt rund 18 Prozent weniger pro Stunde. Ob Entgelttransparenz ein geeignetes Mittel dagegen ist, wird kontrovers diskutiert.\n\nEinerseits macht Transparenz Unterschiede sichtbar, die sonst im Verborgenen bleiben. Dafür spricht, dass Beschäftigte ihre Ansprüche besser begründen können, wenn sie wissen, was vergleichbare Kolleginnen und Kollegen erhalten. Länder wie Island haben nach der Einführung strenger Regeln deutliche Fortschritte erzielt. Außerdem zwingt Transparenz Unternehmen dazu, ihre Gehaltsstrukturen zu überprüfen und Kriterien offenzulegen.\n\nAndererseits fürchten Betriebe zusätzlichen Verwaltungsaufwand, vor allem kleine und mittlere Unternehmen. Dagegen lässt sich einwenden, dass Berichtspflichten sich schlank gestalten lassen. Ein weiteres Argument der Kritiker lautet, dass Offenheit Unfrieden im Team schaffe, wenn Unterschiede sichtbar werden. Dieses Risiko besteht tatsächlich, lässt sich aber durch klare Kriterien und gute Kommunikation verringern.\n\nEntscheidend ist zudem, dass die Lohnlücke nicht allein durch ungleiche Bezahlung entsteht, sondern auch durch Teilzeit, Berufswahl und Karrierepausen. Transparenz allein wird diese Ursachen nicht beseitigen.\n\nAbschließend lässt sich festhalten, dass Entgelttransparenz ein sinnvoller, aber nicht alleiniger Schritt ist. Sie sollte durch bessere Kinderbetreuung und gerechtere Aufteilung der Sorgearbeit ergänzt werden.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1570,9 +1570,9 @@
       "id": "w_x_11",
       "goethePart": "Schreiben T2",
       "topic": "Kundenanfrage im Fachbereich",
-      "promptDe": "Sie arbeiten im technischen Vertrieb. Beantworten Sie die E-Mail eines Kunden, der eine Lieferverzögerung beanstandet. Entschuldigen Sie sich und nennen Sie neue Termine. (ca. 160 Wörter)",
+      "promptDe": "Sie arbeiten im technischen Vertrieb. Beantworten Sie die E-Mail eines Kunden, der eine Lieferverzögerung beanstandet. Entschuldigen Sie sich und nennen Sie neue Termine. (ca. 150 Wörter)",
       "requiredRegister": "Formell, Entschuldigung, Verbindlichkeit",
-      "minWords": 160,
+      "minWords": 150,
       "targetCollocations": [
         "Wir bedauern, Ihnen mitteilen zu müssen, …",
         "Als Entschädigung bieten wir …",
@@ -1581,7 +1581,7 @@
       "trapCollocations": [
         "Leider ist es passiert"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrter Herr Koch, wir bedauern, dass sich die Lieferung verzögert. Ursache war ein Lieferengpass bei einem Bauteil. Wir sagen Ihnen verbindlich den 14. April zu. Als Entschädigung bieten wir Ihnen fünf Prozent Nachlass. Mit freundlichen Grüßen",
+      "modelResponse": "Sehr geehrter Herr Koch,\n\nvielen Dank für Ihre Nachricht vom 6. April. Wir bedauern sehr, dass sich die Lieferung Ihrer Steuerungseinheiten verzögert hat, und entschuldigen uns für die Unannehmlichkeiten, die Ihnen dadurch entstanden sind.\n\nUrsache der Verzögerung war ein unerwarteter Lieferengpass bei einem Halbleiterbauteil, das wir nicht selbst herstellen. Wir haben inzwischen Ersatz bei einem zweiten Lieferanten bestellt und die Qualität der Teile geprüft. Die Produktion läuft seit gestern wieder.\n\nWir können Ihnen daher verbindlich zusagen, dass die erste Teillieferung am 14. April bei Ihnen eintrifft. Die restlichen Einheiten folgen bis zum 28. April. Über jeden Schritt halten wir Sie per E-Mail auf dem Laufenden, und Ihr Ansprechpartner steht Ihnen jederzeit telefonisch zur Verfügung.\n\nAls Entschädigung für die verspätete Lieferung bieten wir Ihnen fünf Prozent Nachlass auf die Rechnung an. Wir hoffen, dass Sie damit einverstanden sind, und bedanken uns für Ihr Verständnis.\n\nMit freundlichen Grüßen\nJulia Maurer\nTechnischer Vertrieb",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
       "difficulty": "C1",
@@ -1591,9 +1591,9 @@
       "id": "w_x_12",
       "goethePart": "Schreiben T1",
       "topic": "Tempolimit im Stadtgebiet",
-      "promptDe": "Sie schreiben eine Stellungnahme an den Gemeinderat zu Tempo 30 im gesamten Stadtgebiet. (ca. 230 Wörter)",
+      "promptDe": "Sie schreiben eine Stellungnahme an den Gemeinderat zu Tempo 30 im gesamten Stadtgebiet. (ca. 160 Wörter)",
       "requiredRegister": "Formell, Konzession, Empfehlung",
-      "minWords": 230,
+      "minWords": 160,
       "targetCollocations": [
         "Ich plädiere für …",
         "vor dem Hintergrund …",
@@ -1602,7 +1602,7 @@
       "trapCollocations": [
         "Tempo ist zu schnell"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Vor dem Hintergrund steigender Unfallzahlen plädiere ich für Tempo 30 im gesamten Stadtgebiet. Zwar verlängern sich Fahrzeiten geringfügig, allerdings sinken Lärm und Unfallschwere deutlich. Ich empfehle eine Testphase von einem Jahr mit begleitender Auswertung.",
+      "modelResponse": "Stellungnahme zu Tempo 30 im gesamten Stadtgebiet\n\nSehr geehrte Mitglieder des Gemeinderats,\n\nvor dem Hintergrund steigender Unfallzahlen im Innenstadtbereich plädiere ich dafür, Tempo 30 im gesamten Stadtgebiet einzuführen. Allein im letzten Jahr wurden in unserer Stadt 41 Radfahrer und Fußgänger bei Verkehrsunfällen verletzt, davon sieben schwer.\n\nDie Erfahrungen anderer Städte zeigen, dass die Unfallschwere bei niedrigeren Geschwindigkeiten deutlich sinkt. Ein Fußgänger überlebt einen Zusammenstoß mit Tempo 30 mit hoher Wahrscheinlichkeit, bei Tempo 50 dagegen oft nicht. Zusätzlich verringert sich der Verkehrslärm spürbar, was die Lebensqualität in dicht bebauten Vierteln erhöht.\n\nZwar wird eingewandt, dass sich Fahrzeiten verlängern und der Verkehr auf Hauptstraßen stockt, allerdings zeigen Messungen, dass der Zeitverlust im Alltag meist weniger als eine Minute pro Fahrt beträgt. Gleichmäßigeres Fahren verringert zudem Staus.\n\nIch empfehle daher, zunächst eine Testphase von einem Jahr durchzuführen und die Ergebnisse begleitend auszuwerten: Unfallzahlen, Lärmpegel und Fahrzeiten. Ausnahmen für Hauptverkehrsachsen mit Straßenbahn oder Bus sollten geprüft werden.\n\nIch bitte den Gemeinderat, diesem Vorschlag zuzustimmen.\n\nMit freundlichen Grüßen\nKatrin Vogel",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1612,9 +1612,9 @@
       "id": "w_x_13",
       "goethePart": "Schreiben T1",
       "topic": "Fußball und Finanzen im Verein",
-      "promptDe": "Schreiben Sie einen Kommentar zur Frage, ob Vereine in der Jugend Erfolg oder Entwicklung priorisieren sollten. (ca. 230 Wörter)",
+      "promptDe": "Schreiben Sie einen Kommentar zur Frage, ob Vereine in der Jugend Erfolg oder Entwicklung priorisieren sollten. (ca. 180 Wörter)",
       "requiredRegister": "Meinungsstark, Beispiele aus dem Sport",
-      "minWords": 230,
+      "minWords": 180,
       "targetCollocations": [
         "Wer … verkennt, dass …",
         "langfristig zahlt sich … aus",
@@ -1623,7 +1623,7 @@
       "trapCollocations": [
         "Spaß ist wichtiger"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Wer in der Jugend allein auf Siege setzt, verkennt, dass Talente Zeit brauchen. Zwar bringen Titel Aufmerksamkeit, allerdings verbrennen sie Spieler, die später zu den Besten gehören könnten. Langfristig zahlt sich Geduld aus. Vereine müssen Trainer daran messen, wie sich Spieler entwickeln.",
+      "modelResponse": "Wer in der Jugend allein auf Siege setzt, verkennt, dass Talente Zeit brauchen. Immer wieder höre ich von Vereinen, die Zwölfjährige wie Profis behandeln, weil der Aufstieg Geld und Aufmerksamkeit bringen soll. Das ist kurzsichtig.\n\nZwar bringen Titel Prestige und locken Sponsoren an, allerdings verbrennen sie Spieler, die später zu den Besten gehören könnten. Wer jedes Wochenende gewinnen muss, stellt die körperlich Stärksten auf und lässt die Späteinsteiger auf der Bank. Dadurch entwickeln sich genau jene nicht weiter, die noch am meisten lernen müssten. Studien zur Nachwuchsförderung zeigen, dass viele spätere Nationalspieler in der Jugend nicht zu den Auffälligsten gehörten.\n\nLangfristig zahlt sich Geduld aus. Ein Verein, der Spielern Zeit gibt, Fehler zu machen und Technik zu verfeinern, bildet am Ende bessere und selbstbewusstere Spieler aus. Außerdem bleiben Kinder dem Sport länger treu, wenn sie Spaß und Spielzeit haben.\n\nNatürlich darf der Wettkampfgedanke nicht verschwinden, denn Kinder lernen auch, mit Druck und Niederlagen umzugehen. Doch Vereine müssen Trainer daran messen, wie sich Spieler entwickeln, und nicht allein an der Tabelle.\n\nWer das begreift, gewinnt am Ende mehr als einen Pokal.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "COACHING",
       "difficulty": "C1",
@@ -1633,9 +1633,9 @@
       "id": "w_x_14",
       "goethePart": "Schreiben T1",
       "topic": "Elektromobilität in der Industrie",
-      "promptDe": "Verfassen Sie ein Positionspapier für ein Unternehmen zum Thema ‚Umstellung der Produktion auf Elektrofahrzeuge‘. (ca. 250 Wörter)",
+      "promptDe": "Verfassen Sie ein Positionspapier für ein Unternehmen zum Thema ‚Umstellung der Produktion auf Elektrofahrzeuge‘. (ca. 180 Wörter)",
       "requiredRegister": "Formell, Nominalstil, Handlungsempfehlungen",
-      "minWords": 250,
+      "minWords": 180,
       "targetCollocations": [
         "Das Unternehmen empfiehlt …",
         "unter Berücksichtigung der Lieferketten …",
@@ -1644,7 +1644,7 @@
       "trapCollocations": [
         "E-Autos sind gut"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Unter Berücksichtigung der Lieferketten empfiehlt das Unternehmen, die Umstellung schrittweise vorzunehmen. Zwar erfordert die Batteriefertigung hohe Investitionen, allerdings sichern frühe Entscheidungen Marktanteile. Wesentlich ist die Qualifizierung der Beschäftigten.",
+      "modelResponse": "Positionspapier: Umstellung der Produktion auf Elektrofahrzeuge\n\nUnter Berücksichtigung der Entwicklung des Marktes, der politischen Vorgaben und der Lieferketten empfiehlt das Unternehmen, die Produktion schrittweise und mit klaren Zwischenzielen auf Elektrofahrzeuge umzustellen. Dieses Papier fasst die wichtigsten Positionen der Geschäftsleitung zusammen.\n\nErstens sollten bis 2028 mindestens die Hälfte der Montagelinien flexibel für Verbrenner und Elektroantriebe ausgelegt werden. Dadurch lässt sich auf Nachfrageschwankungen reagieren, ohne dass Anlagen stillgelegt werden müssen. Zweitens ist die Batteriefertigung entweder selbst aufzubauen oder über langfristige Partnerschaften zu sichern, da die Abhängigkeit von einzelnen Zulieferern ein erhebliches Risiko darstellt.\n\nZwar erfordert dieser Umbau hohe Investitionen von mehreren Milliarden Euro, allerdings sichern frühe Entscheidungen Marktanteile und beugen späteren Strafzahlungen vor. Wer abwartet, riskiert, im Wettbewerb mit neuen Anbietern ins Hintertreffen zu geraten.\n\nWesentlich ist drittens die Qualifizierung der Beschäftigten. Elektromobilität verlangt andere Fähigkeiten in der Montage, Software und Qualitätssicherung. Das Unternehmen empfiehlt ein Programm, das alle Beschäftigten bis 2030 in Weiterbildung einbindet, ergänzt durch Angebote zur Umschulung. Betriebsrat und Gewerkschaft sollten von Beginn an beteiligt werden.\n\nDas Unternehmen bittet die Politik, verlässliche Rahmenbedingungen zu schaffen: Ladeinfrastruktur, Förderprogramme und stabile Regeln bis 2035.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
       "difficulty": "C1",
@@ -1654,9 +1654,9 @@
       "id": "w_x_15",
       "goethePart": "Schreiben T2",
       "topic": "Studienanfänger nach Fachrichtung",
-      "promptDe": "Beschreiben Sie eine Grafik zu Studienanfängern in Ingenieurwissenschaften, Medizin und Sprachen (2015 bis 2024) und erklären Sie mögliche Ursachen für Veränderungen. (ca. 160 Wörter)",
+      "promptDe": "Beschreiben Sie eine Grafik zu Studienanfängern in Ingenieurwissenschaften, Medizin und Sprachen (2015 bis 2024) und erklären Sie mögliche Ursachen für Veränderungen. (ca. 130 Wörter)",
       "requiredRegister": "Sachlich, Datenbeschreibung, Ursachen",
-      "minWords": 160,
+      "minWords": 130,
       "targetCollocations": [
         "Auffällig ist, dass …",
         "Dies lässt sich damit erklären, dass …",
@@ -1665,7 +1665,7 @@
       "trapCollocations": [
         "Die Zahlen gehen hoch"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Auffällig ist, dass die Zahl der Anfänger in den Ingenieurwissenschaften im Zeitraum von 2015 bis 2024 kontinuierlich stieg, während Sprachfächer an Zulauf verloren. Dies lässt sich damit erklären, dass technische Berufe als krisensicher gelten.",
+      "modelResponse": "Auffällig ist, dass sich die Zahl der Studienanfänger in den drei dargestellten Fachrichtungen zwischen 2015 und 2024 sehr unterschiedlich entwickelt hat.\n\nIm Zeitraum von 2015 bis 2024 stieg die Zahl der Anfänger in den Ingenieurwissenschaften kontinuierlich von rund 100.000 auf etwa 125.000. In der Medizin blieb sie dagegen nahezu konstant bei etwa 10.000, was sich durch die begrenzte Zahl der Studienplätze erklären lässt. Die Sprachwissenschaften verloren im selben Zeitraum etwa ein Viertel ihrer Anfänger.\n\nDies lässt sich damit erklären, dass technische Berufe als krisensicher und gut bezahlt gelten und Unternehmen verstärkt um Fachkräfte werben. Außerdem haben viele Hochschulen ihr Angebot an Studiengängen, etwa in Informatik und Mechatronik, ausgebaut. Sprachfächer wirken auf viele Schulabgänger weniger berufsorientiert.\n\nInsgesamt deutet die Entwicklung darauf hin, dass sich der Trend zu technischen Studiengängen fortsetzen dürfte, sofern der Arbeitsmarkt weiterhin hohe Nachfrage zeigt.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1686,7 +1686,7 @@
       "trapCollocations": [
         "Das ist einfach"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Ein Tipp von mir: Fang früh mit der Suche an und bereite eine vollständige Bewerbungsmappe vor. Wichtig ist, dass du Schufa-Auskunft und Gehaltsnachweise parat hast. Zwar sind die Preise hoch, allerdings helfen Wohngemeinschaften zu Beginn.",
+      "modelResponse": "Ein Tipp von mir vorweg: Fang so früh wie möglich mit der Suche an, am besten schon zwei bis drei Monate vor dem Umzug. Viele Wohnungen sind innerhalb weniger Tage vergeben.\n\nWichtig ist, dass du eine vollständige Bewerbungsmappe vorbereitest. Dazu gehören Schufa-Auskunft, Gehaltsnachweise der letzten drei Monate, eine Kopie des Arbeitsvertrags und eine Bescheinigung über frühere Mietzahlungen. Du solltest unbedingt alles als PDF griffbereit haben, weil du dich oft online bewerben musst.\n\nZwar sind die Preise in Großstädten hoch, allerdings helfen Wohngemeinschaften zu Beginn enorm. Du kannst dort Kontakte knüpfen und die Stadt kennenlernen, bevor du dich langfristig bindest. Auch Zwischenmiete oder möblierte Wohnungen kommen für die ersten Monate in Frage.\n\nZu deiner Frage nach den Fristen: Die Kündigungsfrist beträgt in der Regel drei Monate zum Monatsende, bei Staffelmietverträgen kann es Abweichungen geben. Lies den Vertrag genau und frag lieber nach, bevor du unterschreibst.\n\nViel Erfolg bei der Suche! Wenn du magst, schick mir deine Stadt, dann kann ich dir Portale empfehlen.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1696,9 +1696,9 @@
       "id": "w_x_17",
       "goethePart": "Schreiben T1",
       "topic": "Digitale Behördengänge",
-      "promptDe": "Verfassen Sie eine Erörterung zum Thema ‚Sollten alle Behördengänge digital möglich sein?‘ (ca. 280 Wörter)",
+      "promptDe": "Verfassen Sie eine Erörterung zum Thema ‚Sollten alle Behördengänge digital möglich sein?‘ (ca. 190 Wörter)",
       "requiredRegister": "Formell, Abwägung, Fazit",
-      "minWords": 280,
+      "minWords": 190,
       "targetCollocations": [
         "Für … spricht …",
         "dagegen lässt sich einwenden, dass …",
@@ -1707,7 +1707,7 @@
       "trapCollocations": [
         "Alles muss digital sein"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Immer mehr Menschen erledigen Bankgeschäfte online, doch Behörden hinken hinterher. Dafür spricht, dass Wartezeiten entfallen. Dagegen lässt sich einwenden, dass nicht alle Bürger digital kompetent sind. Im Ergebnis sollte ein digitaler Weg ergänzt, aber nicht allein angeboten werden.",
+      "modelResponse": "Digitale Behördengänge: Chance oder Zumutung?\n\nImmer mehr Menschen erledigen Bankgeschäfte, Einkäufe und Arztbesuche online, doch bei vielen Behörden bleibt der Gang zum Amt unvermeidlich. Die Frage, ob künftig alle Behördengänge digital möglich sein sollten, wird politisch intensiv diskutiert.\n\nFür eine konsequente Digitalisierung spricht zunächst, dass sie Wartezeiten und Fahrtwege erspart. Wer berufstätig ist oder auf dem Land lebt, kann Anträge dann rund um die Uhr stellen. Außerdem lassen sich Abläufe in der Verwaltung standardisieren, was Fehler verringert und Personal entlastet. Länder wie Estland zeigen, dass der Staat dadurch Kosten sparen kann.\n\nDagegen lässt sich einwenden, dass nicht alle Bürgerinnen und Bürger über die notwendige technische Ausstattung oder Kompetenz verfügen. Ältere Menschen, Menschen mit Behinderung oder Neuankömmlinge könnten benachteiligt werden, wenn der Weg zum Schalter wegfällt. Zudem stellen sich Fragen des Datenschutzes, wenn sensible Informationen zentral gespeichert werden.\n\nHinzu kommt, dass viele digitale Angebote bislang kompliziert gestaltet sind. Solange ein Antrag online länger dauert als im Amt, wird er kaum angenommen.\n\nIm Ergebnis sollte der digitale Weg zum Standard werden, aber nicht der einzige bleiben. Wer den persönlichen Kontakt braucht, muss ihn weiterhin erhalten, und die digitalen Angebote müssen verständlich, sicher und barrierefrei sein.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1717,9 +1717,9 @@
       "id": "w_x_18",
       "goethePart": "Schreiben T2",
       "topic": "Beschwerde beim Arbeitgeber",
-      "promptDe": "Sie beschweren sich beim Betriebsrat über kurzfristige Schichtänderungen. (ca. 180 Wörter)",
+      "promptDe": "Sie beschweren sich beim Betriebsrat über kurzfristige Schichtänderungen. (ca. 150 Wörter)",
       "requiredRegister": "Formell, sachlich, Lösungsvorschlag",
-      "minWords": 180,
+      "minWords": 150,
       "targetCollocations": [
         "Ich möchte Sie darauf aufmerksam machen, …",
         "Ich bitte um Prüfung …",
@@ -1728,7 +1728,7 @@
       "trapCollocations": [
         "Das ist unfair"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrter Betriebsrat, ich möchte Sie darauf aufmerksam machen, dass Schichtpläne wiederholt weniger als 24 Stunden vorher geändert wurden. Zwar sind kurzfristige Ausfälle unvermeidlich, allerdings fehlt eine verbindliche Regelung. Ich bitte um Prüfung einer Ankündigungsfrist.",
+      "modelResponse": "Sehr geehrter Betriebsrat,\n\nich möchte Sie darauf aufmerksam machen, dass in meiner Abteilung die Schichtpläne in den letzten drei Monaten wiederholt weniger als 24 Stunden vor Schichtbeginn geändert wurden. Allein im März war dies bei mir viermal der Fall.\n\nZwar sind kurzfristige Ausfälle durch Krankheit oder Maschinenstörungen nicht vollständig vermeidbar, allerdings fehlt bisher eine verbindliche Regelung, wie mit solchen Änderungen umzugehen ist. Für Beschäftigte mit Kindern oder Pflegeaufgaben bedeuten sie erhebliche Belastungen, da sie Betreuung kaum so kurzfristig organisieren können.\n\nIch bitte daher um Prüfung, ob in Absprache mit der Geschäftsleitung eine Ankündigungsfrist von mindestens 72 Stunden vereinbart werden kann. Für dringende Ausnahmen könnte eine Bereitschaftsliste mit freiwilligen Springern und einem finanziellen Ausgleich eingeführt werden. Außerdem wäre es hilfreich, wenn Änderungen künftig schriftlich und über die Mitarbeiter-App bekannt gegeben würden.\n\nIch bin gern bereit, meine Erfahrungen im Gespräch darzulegen, und bitte um eine Rückmeldung bis Ende des Monats.\n\nMit freundlichen Grüßen\nDaniel Hoffmann",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1738,9 +1738,9 @@
       "id": "w_x_19",
       "goethePart": "Schreiben T1",
       "topic": "Leserbrief zur Krankenhausschließung",
-      "promptDe": "Schreiben Sie einen Leserbrief zur geplanten Schließung des Kreiskrankenhauses. (ca. 230 Wörter)",
+      "promptDe": "Schreiben Sie einen Leserbrief zur geplanten Schließung des Kreiskrankenhauses. (ca. 160 Wörter)",
       "requiredRegister": "Formell, emotional kontrolliert, Argumentation",
-      "minWords": 230,
+      "minWords": 160,
       "targetCollocations": [
         "Mit Besorgnis habe ich gelesen, …",
         "Zwar … allerdings …",
@@ -1749,7 +1749,7 @@
       "trapCollocations": [
         "Das ist eine Katastrophe"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Sehr geehrte Redaktion, mit Besorgnis habe ich von der geplanten Schließung gelesen. Zwar sind Zentralisierung und Spezialisierung sinnvoll, allerdings gefährdet der weite Weg im Notfall die Versorgung. Ich bitte den Kreistag, Alternativen wie eine Notfallambulanz zu prüfen.",
+      "modelResponse": "Sehr geehrte Redaktion,\n\nmit großer Besorgnis habe ich Ihren Bericht über die geplante Schließung des Kreiskrankenhauses gelesen. Als Bewohner einer ländlichen Gemeinde, in der der nächste größere Standort 45 Minuten entfernt liegt, halte ich diese Entscheidung für gefährlich.\n\nZwar mag die Zentralisierung medizinischer Leistungen in größeren Häusern aus fachlicher und finanzieller Sicht sinnvoll erscheinen, allerdings gefährdet der weite Weg im Notfall die Versorgung. Bei Herzinfarkt und Schlaganfall zählt jede Minute. Ein Rettungswagen, der erst nach 30 Minuten eintrifft und danach weitere 45 Minuten zur Klinik braucht, kann über Leben und Tod entscheiden.\n\nHinzu kommt, dass das Krankenhaus ein wichtiger Arbeitgeber ist. Rund 300 Beschäftigte verlieren ihre Stelle oder müssen weite Wege in Kauf nehmen, was die Region weiter schwächt. Auch Hausärzte, die dort Patienten einweisen, verlieren ihre Anlaufstelle.\n\nIch bitte den Kreistag deshalb, Alternativen zu prüfen, etwa die Umwandlung in ein Gesundheitszentrum mit Notfallambulanz, Tagesklinik und Facharztpraxen. Eine Schließung ohne tragfähigen Ersatz wäre das falsche Signal an die ländliche Bevölkerung.\n\nMit freundlichen Grüßen\nMarkus Engel",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "GENERAL",
       "difficulty": "C1",
@@ -1759,9 +1759,9 @@
       "id": "w_x_20",
       "goethePart": "Schreiben T1",
       "topic": "Vier-Tage-Woche in der Technik",
-      "promptDe": "Sie schreiben einen Gastbeitrag für ein Fachmagazin zum Thema ‚Vier-Tage-Woche in der Entwicklung‘. (ca. 250 Wörter)",
+      "promptDe": "Sie schreiben einen Gastbeitrag für ein Fachmagazin zum Thema ‚Vier-Tage-Woche in der Entwicklung‘. (ca. 180 Wörter)",
       "requiredRegister": "Formell, Beispiele, Fazit",
-      "minWords": 250,
+      "minWords": 180,
       "targetCollocations": [
         "Erfahrungen aus Pilotprojekten zeigen, …",
         "nicht außer Acht lassen",
@@ -1770,7 +1770,7 @@
       "trapCollocations": [
         "Alle wollen weniger arbeiten"
       ],
-      "modelResponse": "[Skizze, keine Mustertext-Vollversion] Erfahrungen aus Pilotprojekten zeigen, dass die Produktivität bei verkürzter Arbeitszeit stabil bleiben kann. Man darf jedoch nicht außer Acht lassen, dass Entwicklungsprojekte feste Termine haben. Zwar sind Anpassungen nötig, allerdings überwiegt der Gewinn an Motivation.",
+      "modelResponse": "Erfahrungen aus Pilotprojekten in Großbritannien, Island und mehreren deutschen Unternehmen zeigen, dass die Produktivität bei verkürzter Arbeitszeit stabil bleiben kann. Für Entwicklungsabteilungen, in denen Konzentration und Kreativität über den Erfolg entscheiden, ist das ein bemerkenswertes Ergebnis.\n\nMan darf jedoch nicht außer Acht lassen, dass Entwicklungsprojekte oft feste Meilensteine und enge Abstimmung mit Kunden haben. Wer am Freitag nicht erreichbar ist, kann Abläufe verzögern, wenn der Kunde dringend eine Rückmeldung braucht. Eine Vier-Tage-Woche gelingt daher nur, wenn Verantwortlichkeiten klar geregelt und Vertretungen organisiert sind.\n\nZwar sind organisatorische Anpassungen nötig, allerdings überwiegt der Gewinn an Motivation und Gesundheit. Beschäftigte berichten von weniger Erschöpfung und höherer Zufriedenheit, und Unternehmen verzeichnen eine geringere Fluktuation. Gerade im Wettbewerb um knappe Ingenieurinnen und Ingenieure ist dies ein Argument, das nicht unterschätzt werden sollte.\n\nEmpfehlenswert ist ein Pilotprojekt über sechs Monate mit klaren Kennzahlen: Termintreue, Fehlerquote und Mitarbeiterzufriedenheit. Besprechungen sollten gebündelt und Kernzeiten festgelegt werden. So lässt sich prüfen, ob das Modell für das eigene Team funktioniert.\n\nAls Fazit lässt sich festhalten, dass die Vier-Tage-Woche keine Wundermaßnahme ist, aber unter den richtigen Bedingungen ein überzeugendes Instrument der Personalpolitik.",
       "rubricVersion": "goethe-c1-schreiben-v1",
       "contextTrack": "ENGINEERING",
       "difficulty": "C1",
