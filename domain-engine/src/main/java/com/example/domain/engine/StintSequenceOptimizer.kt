@@ -83,6 +83,10 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage> = emptyList(),
         authenticListeningMissions: List<AuthenticListeningMission> = emptyList(),
         weekdayFocusSkills: Set<C1SkillDomain> = emptySet(),
+        // Vocab block (owner-approved, 4 Dec 2026, Instinct): known-vocab coverage
+        // 0..1 shrinks the LANGUAGE floor; share stays a config parameter.
+        vocabCoverage: Double = 0.0,
+        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE,
         declaredInterestTopics: Set<String> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
@@ -1323,6 +1327,8 @@ object StintSequenceOptimizer {
             weaknessEvidenceCounts = evidenceBySkill,
             recentPerformanceScores = recentBySkill,
             dueSrsRatio = dueRatio,
+            vocabCoverage = vocabCoverage,
+            vocabBlockShare = vocabBlockShare,
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 

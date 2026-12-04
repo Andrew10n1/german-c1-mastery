@@ -80,6 +80,10 @@ data class PlannerInput(
     val weaknessEvidenceCounts: Map<C1SkillDomain, Int> = emptyMap(),
     val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
     val dueSrsRatio: Float = 0f,
+    /** Known-vocabulary coverage 0..1 (VocabCoverage math). Shrinks the vocab block. */
+    val vocabCoverage: Double = 0.0,
+    /** Vocab-block share config parameter (owner decision 4 Dec 2026: not hard-coded). */
+    val vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE,
     val interestScores: Map<String, Float> = emptyMap()
 ) {
     init {
@@ -276,7 +280,20 @@ object DailySessionPlanner {
         // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
-        val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
+        val targetTotal = input.targetMinutes ?: input.duration.minutes
+        val rawBudgets = phaseBudgets(profile, input.duration, targetTotal)
+        // Frequency-first vocab block (owner-approved, 4 Dec 2026, Instinct): ~25%
+        // of session time as a config parameter, shrinking with vocab coverage,
+        // never below the speaking minimum (the SPEAKING profile's PRODUCE budget).
+        val speakingProduceMinimum = phaseBudgets(
+            SessionProfile.SPEAKING, input.duration, targetTotal
+        )[SessionPhase.PRODUCE] ?: 0
+        val budgets = VocabBlockPolicy.enforceLanguageFloor(
+            budgets = rawBudgets,
+            coverage = input.vocabCoverage,
+            baseShare = input.vocabBlockShare,
+            speakingProduceMinimum = speakingProduceMinimum
+        )
         val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
