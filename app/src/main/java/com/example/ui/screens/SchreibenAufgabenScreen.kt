@@ -50,8 +50,16 @@ import com.example.data.curriculum.SchreibenTaskLoader
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
-import com.example.ui.ds.AccentButton
-import com.example.ui.ds.ExamHero
+import com.example.ui.ds.GlassChip
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveSheet
+import com.example.ui.ds.ImmersiveTopBar
+import com.example.ui.ds.SheetLine
+import com.example.ui.ds.pressScale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.ExamBadge
@@ -92,15 +100,22 @@ fun SchreibenAufgabenScreen(
     val body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
     val stepLabel = when (step) { 0 -> "Schreiben"; 1 -> "Aufgabe"; else -> "Schreiben" }
 
-    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("schreiben_aufgaben")) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-            ExamTopBar(stepLabel, (step + 1) / 3f, { if (step == 0) onBack() else step -= 1 }, "schreiben", accent = SkillAccent.Schreiben)
-            Spacer(Modifier.height(20.dp))
+    val ac = SkillAccent.Schreiben
+    var sheetKind by remember { mutableStateOf(if (infoOpen) "info" else "") }
+    Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
+      ImmersiveBackdrop(ac, decor = HeroDecor.Pages) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+            ImmersiveTopBar(stepLabel, step + 1, 3, { if (step == 0) onBack() else step -= 1 }, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
+            Spacer(Modifier.height(18.dp))
+            val ticked = remember { mutableStateMapOf<String, Boolean>() }
+            var text by remember(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
-                    ExamHero(SkillAccent.Schreiben, Icons.Rounded.Edit, "Was möchtest du schreiben?", null, HeroDecor.Pages, "schreiben_title", height = 230)
-                    Spacer(Modifier.height(20.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Was schreibst du heute?", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
+                    Spacer(Modifier.height(8.dp))
+                    Text("Wähle eine Textsorte.", style = body.copy(fontSize = 17.sp), color = Color.White.copy(alpha = 0.8f))
+                    Spacer(Modifier.height(24.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         listOf(
                             Triple("FORUMSBEITRAG", "Forumsbeitrag", Icons.Rounded.Forum),
                             Triple("LESERBRIEF", "Leserbrief", Icons.Rounded.Email),
@@ -115,105 +130,115 @@ fun SchreibenAufgabenScreen(
                     }
                     if (loaded.isEmpty()) {
                         Spacer(Modifier.height(16.dp))
-                        Text("Noch keine Aufgaben verfügbar.", style = body, color = PaletteB.TextSecondary, modifier = Modifier.testTag("schreiben_empty"))
+                        Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("schreiben_empty"))
                     }
                 } else androidx.compose.runtime.key(task.id) {
-                    var text by remember { mutableStateOf(initialText) }
-                    val ticked = remember { mutableStateMapOf<String, Boolean>() }
                     val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
                     val target = Regex("\\d+").findAll(task.targetWords).lastOrNull()?.value?.toIntOrNull() ?: task.minWords
                     if (step == 1) {
-                        ExamHero(SkillAccent.Schreiben, Icons.Rounded.Edit, task.topicDe, "${task.formatDe} · ${task.register}", HeroDecor.Pages, "schreiben_head", height = 270)
-                        Spacer(Modifier.height(12.dp))
-                        Text(task.situationDe, style = body, color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("schreiben_situation"))
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("schreiben_head")) { GlassChip(task.formatDe); GlassChip(task.register) }
+                        Spacer(Modifier.height(16.dp))
+                        Text(task.topicDe, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White)
+                        Spacer(Modifier.height(14.dp))
+                        Text(task.situationDe, style = body.copy(fontSize = 17.sp, lineHeight = 25.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
                         task.inputDe?.let {
-                            Spacer(Modifier.height(10.dp))
-                            Text("Beginne so: $it", style = body, color = PaletteB.TextPrimary, modifier = Modifier.testTag("schreiben_input_sentence"))
+                            Spacer(Modifier.height(12.dp))
+                            Text("Beginne so: $it", style = body.copy(fontSize = 17.sp), color = ac.glow, modifier = Modifier.testTag("schreiben_input_sentence"))
                         }
-                        Spacer(Modifier.height(20.dp))
+                        Spacer(Modifier.height(22.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             task.leitpunkteDe.forEachIndexed { i, p -> PointRow(i + 1, p) }
                         }
-                        Spacer(Modifier.height(24.dp))
-                        AccentButton("Schreiben", SkillAccent.Schreiben, { step = 2 }, "schreiben_start")
+                        Spacer(Modifier.height(16.dp))
                     } else {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(task.topicDe, style = daylightSerif(24.sp), color = PaletteB.TextPrimary, maxLines = 2)
+                                Text(task.topicDe, style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Black, lineHeight = 32.sp), color = Color.White, maxLines = 2)
                                 Spacer(Modifier.height(4.dp))
-                                Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("schreiben_count"))
+                                Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("schreiben_count"))
                             }
-                            ExamWordRing(words, task.minWords, target, "schreiben_ring", accent = SkillAccent.Schreiben)
+                            ExamWordRing(words, task.minWords, target, "schreiben_ring", accent = ac, diameter = 84)
                         }
                         Spacer(Modifier.height(16.dp))
-                        Fold("Aufgabe ansehen", "schreiben_fold_task") {
-                            Text(task.taskDe, style = body, color = PaletteB.TextSecondary)
-                            Spacer(Modifier.height(8.dp))
-                            task.leitpunkteDe.forEachIndexed { i, p -> Text("${i + 1}. $p", style = body, color = PaletteB.TextPrimary) }
-                        }
-                        Spacer(Modifier.height(12.dp))
                         BasicTextField(
                             value = text, onValueChange = { text = it },
-                            textStyle = body.copy(color = PaletteB.TextPrimary, lineHeight = 24.sp), cursorBrush = SolidColor(SkillAccent.Schreiben.glow),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp).clip(RoundedCornerShape(18.dp)).background(PaletteB.ElevatedSurface).padding(16.dp).testTag("schreiben_input")
+                            textStyle = body.copy(color = Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(ac.glow),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(18.dp).testTag("schreiben_input")
                         )
                         Spacer(Modifier.height(12.dp))
-                        Fold("Kriterien: ${ticked.values.count { it }} von ${task.criteria.size}", "schreiben_fold_criteria") {
-                            task.criteria.forEach { c ->
-                                val on = ticked[c.key] == true
-                                Row(
-                                    Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}").clickable { ticked[c.key] = !on }.heightIn(min = 48.dp).padding(vertical = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, contentDescription = null,
-                                        tint = if (on) PaletteB.PrimaryFill else PaletteB.TextSecondary.copy(alpha = 0.5f), modifier = Modifier.size(24.dp))
-                                    Spacer(Modifier.width(12.dp))
-                                    Column {
-                                        Text(c.labelDe, style = body.copy(fontSize = 15.sp), color = PaletteB.TextPrimary)
-                                        Text(c.descriptorDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.65f))
-                                    }
-                                }
-                            }
-                        }
-                        Spacer(Modifier.height(16.dp))
-                        if (pool.size > 1) DsButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, tone = DsButtonTone.Secondary, tag = "schreiben_next")
                     }
                 }
-                Spacer(Modifier.height(20.dp))
-                ExamInfoRow(
-                    "Wer hat die Aufgaben geschrieben?",
-                    listOf(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert."),
-                    "schreiben_info", initiallyOpen = infoOpen
-                )
-                Spacer(Modifier.height(16.dp))
+            }
+            Spacer(Modifier.height(10.dp))
+            if (step == 1 && task != null) {
+                ImmersiveButton("Schreiben", { step = 2 }, "schreiben_start", accent = ac, icon = Icons.Rounded.Edit)
+            } else if (step == 2 && task != null) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ImmersiveButton("Aufgabe", { sheetKind = "task" }, "schreiben_fold_task", Modifier.weight(1f), primary = false, accent = ac)
+                    ImmersiveButton("Kriterien ${ticked.values.count { it }}/${task.criteria.size}", { sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), primary = false, accent = ac)
+                }
+                if (pool.size > 1) {
+                    Spacer(Modifier.height(10.dp))
+                    ImmersiveButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, "schreiben_next", accent = ac)
+                }
+            }
+            if (task != null) {
+                ImmersiveSheet(sheetKind == "task", "Aufgabe", { sheetKind = "" }, "schreiben_sheet_task") {
+                    SheetLine(task.taskDe, "schreiben_task_text")
+                    task.leitpunkteDe.forEachIndexed { i, p -> SheetLine("${i + 1}. $p", "schreiben_task_point_$i") }
+                }
+                ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {
+                    task.criteria.forEach { c ->
+                        val on = ticked[c.key] == true
+                        Row(
+                            Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}").pressScale { ticked[c.key] = !on }.heightIn(min = 52.dp).padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, contentDescription = null,
+                                tint = if (on) Immersive.Good else Color.White.copy(alpha = 0.5f), modifier = Modifier.size(28.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Column {
+                                Text(c.labelDe, style = body.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = Color.White)
+                                Text(c.descriptorDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.7f))
+                            }
+                        }
+                    }
+                }
+            }
+            ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
+                SheetLine(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "schreiben_info_line_0")
+                SheetLine("Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert.", "schreiben_info_line_1")
             }
         }
+      }
     }
 }
 
 @Composable
 internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
+    val ac = SkillAccent.Schreiben
     Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(PaletteB.ElevatedSurface)
-            .clickable(onClick = onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(28.dp))
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.07f))))
+            .pressScale(onClick).heightIn(min = 92.dp).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(SkillAccent.Schreiben.deep, SkillAccent.Schreiben.bright))), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(26.dp))
+        Box(Modifier.size(58.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color.White, ac.glow))), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = ac.deep, modifier = Modifier.size(30.dp))
         }
         Spacer(Modifier.width(16.dp))
-        Text(label, style = daylightSerif(22.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
+        Text(label, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
     }
 }
 
 @Composable
 internal fun PointRow(n: Int, text: String) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PaletteB.CardSurface).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(30.dp).clip(RoundedCornerShape(15.dp)).background(SkillAccent.Schreiben.deep), contentAlignment = Alignment.Center) {
-            Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp), color = androidx.compose.ui.graphics.Color.White)
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(Color.White), contentAlignment = Alignment.Center) {
+            Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = SkillAccent.Schreiben.deep)
         }
         Spacer(Modifier.width(12.dp))
-        Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 21.sp), color = PaletteB.TextPrimary)
+        Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White)
     }
 }
 
