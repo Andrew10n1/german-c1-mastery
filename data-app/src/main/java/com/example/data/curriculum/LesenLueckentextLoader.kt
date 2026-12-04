@@ -26,6 +26,26 @@ data class LueckentextItem(
     val explanationDe: String
 )
 
+/**
+ * Exam-mock form of a Lückentext item: the gapped sentence is the prompt, the four
+ * options are the choices. The tested feature goes into the trap note.
+ */
+fun LueckentextItem.toQuizItem(): com.example.domain.model.C1QuizItem =
+    com.example.domain.model.C1QuizItem(
+        id = "lesen-teil1-$id",
+        pillar = com.example.domain.model.C1Pillar.NOMINALISIERUNG,
+        difficulty = 3,
+        archetype = com.example.domain.model.ErrorArchetype.CASE_GOVERNMENT,
+        promptDe = sentence,
+        contextSnippet = "",
+        options = options,
+        correctIndex = correctIndex,
+        visualDiagram = com.example.domain.model.VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
+        explanationDe = explanationDe,
+        explanationEn = "",
+        trapNote = testedFeature
+    )
+
 object LesenLueckentextLoader {
     private const val TAG = "LesenLueckentextLoader"
     const val GAP_MARKER = "___"

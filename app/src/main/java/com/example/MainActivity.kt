@@ -76,6 +76,7 @@ import com.example.ui.ArticleReaderUiState
 import com.example.ui.MainViewModel
 import com.example.ui.journalMistake
 import com.example.ui.AdaptiveProductionPreparationState
+import com.example.data.curriculum.toQuizItem
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.toProficiencyProfile
 import com.example.ui.screens.SpeakHomeScreen
@@ -1416,7 +1417,9 @@ fun GermanC1AppRoot(
                                     quizProbes = examRepo.getAllQuizItems(),
                                     listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
                                     writingPrompts = examRepo.getWritingPrompts(examProfile),
-                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile)
+                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile),
+                                    lueckentextItems = com.example.data.curriculum.LesenLueckentextLoader.load(appContext)
+                                        .map { it.toQuizItem() }
                                 )
                             }
                             ExamSimulationScreen(

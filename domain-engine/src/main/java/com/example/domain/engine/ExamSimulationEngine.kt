@@ -24,6 +24,12 @@ object ExamSimulationEngine {
 
     const val VERSION = "exam-simulation-v1"
 
+    /** Pass mark per module (gap doc 3 Dec 2026, Goethe C1 handbook): 60 percent. */
+    const val PASS_PERCENT = 60
+
+    /** Items in the Lesen Teil 1 Lückentext block of one mock. */
+    const val TEIL1_ITEM_COUNT = 6
+
     enum class SectionKind(val labelDe: String, val goethePart: String, val budgetMinutes: Int) {
         LESEN("Lesen", "Lesen", 65),
         HOEREN("Hören", "Hören", 40),
@@ -115,13 +121,16 @@ object ExamSimulationEngine {
         val listeningMissions: List<AuthenticListeningMission>
         val writingPrompts: List<WritingPromptSpec>
         val speakingScenarios: List<GoetheSpeakingScenario>
+        /** Lesen Teil 1 Lückentext items (exam-format bank, authored simulation content). */
+        val lueckentextItems: List<C1QuizItem> get() = emptyList()
 
         data class FromSessionState(
             override val readingPassages: List<C1ReadingPassage>,
             override val quizProbes: List<C1QuizItem>,
             override val listeningMissions: List<AuthenticListeningMission>,
             override val writingPrompts: List<WritingPromptSpec>,
-            override val speakingScenarios: List<GoetheSpeakingScenario>
+            override val speakingScenarios: List<GoetheSpeakingScenario>,
+            override val lueckentextItems: List<C1QuizItem> = emptyList()
         ) : AssemblyInput
     }
 
@@ -142,6 +151,22 @@ object ExamSimulationEngine {
 
     fun assemble(input: AssemblyInput, nowMs: Long = System.currentTimeMillis()): ExamPaper {
         val lesenTasks = buildList {
+            // Lesen Teil 1 (4 Dec 2026, Instinct): Lückentext-MC first, as in the official
+            // order. A day-rotated window keeps repeat mocks from showing the same gaps.
+            val teil1 = input.lueckentextItems.distinctBy { it.id }
+            if (teil1.isNotEmpty()) {
+                val size = minOf(TEIL1_ITEM_COUNT, teil1.size)
+                val start = (((nowMs / 86_400_000L) % teil1.size) + teil1.size).toInt() % teil1.size
+                val window = (0 until size).map { teil1[(start + it) % teil1.size] }
+                add(
+                    ExamTask.ReadingProbes(
+                        id = "lesen-teil1-lueckentext",
+                        passageTitleDe = "Teil 1 · Lückentext",
+                        passageTextDe = null,
+                        items = window
+                    )
+                )
+            }
             input.readingPassages.take(2).forEach { passage ->
                 if (passage.comprehensionTasks.isNotEmpty()) {
                     add(
@@ -256,8 +281,20 @@ object ExamSimulationEngine {
         val reportVersion: String = VERSION,
         val rubricVersion: String = C1AssessmentRubric.VERSION,
         val disclaimerDe: String =
-            "Simulierte Prüfung auf Basis der Trainingsinhalte dieser App - kein offizielles Goethe-Zertifikat."
+            "Simulierte Prüfung auf Basis der Trainingsinhalte dieser App - kein offizielles Goethe-Zertifikat.",
+        /** Per module: evaluated and at or above [PASS_PERCENT]. */
+        val modulePassed: Map<SectionKind, Boolean> = emptyMap(),
+        /** All four modules present, evaluated and passed. */
+        val passedAllModules: Boolean = false
     )
+
+    fun modulePassed(results: List<SectionResult>): Map<SectionKind, Boolean> =
+        results.associate { it.kind to (it.evaluated && it.scorePercent >= PASS_PERCENT) }
+
+    fun passedAllModules(results: List<SectionResult>): Boolean {
+        val passed = modulePassed(results)
+        return SectionKind.entries.all { passed[it] == true }
+    }
 
     fun bandFor(scorePercent: Int): Pair<String, String> = when {
         scorePercent < 40 -> "0-39"
@@ -426,7 +463,9 @@ object ExamSimulationEngine {
             sectionResults = sectionResults,
             weakestSection = weakestSection,
             recommendationsDe = recommendations,
-            completedAtMs = completedAtMs
+            completedAtMs = completedAtMs,
+            modulePassed = modulePassed(sectionResults),
+            passedAllModules = passedAllModules(sectionResults)
         )
     }
 
