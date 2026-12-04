@@ -1147,6 +1147,8 @@ object StintSequenceOptimizer {
             ordered = ordered,
             dailyGoalMinutes = effectiveGoalMinutes,
             effectiveGoalMinutes = effectiveGoalMinutes,
+            vocabCoverage = vocabCoverage,
+            vocabBlockShare = vocabBlockShare,
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
             orderedSrs = orderedSrs,
@@ -1240,7 +1242,9 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
         stintOffset: Int,
-        effectiveGoalMinutes: Int
+        effectiveGoalMinutes: Int,
+        vocabCoverage: Double = 0.0,
+        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
